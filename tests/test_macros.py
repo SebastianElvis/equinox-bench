@@ -41,6 +41,113 @@ def _inputs() -> dict[str, dict[str, object]]:
     }
 
 
+def _three_seed_inputs() -> dict[str, dict[str, object]]:
+    """Expand the committed one-seed records into a three-seed campaign.
+
+    The macro generator cross-checks every record against the others, so a
+    three-seed fixture has to scale each dependent count with the runs. This
+    exercises the whole generator at the attempt count the campaign uses,
+    which the committed records cannot reach on their own.
+    """
+
+    inputs = _inputs()
+    runs = [dict(row) for row in inputs["runs"]["runs"]]
+    expanded = []
+    for seed in (1, 2, 3):
+        for row in runs:
+            copy = dict(row)
+            copy["seed"] = seed
+            expanded.append(copy)
+    inputs["runs"] = {**inputs["runs"], "runs": expanded, "run_count": len(expanded)}
+
+    factor = 3
+    audit = dict(inputs["audit"])
+    audit["run_count"] = len(expanded)
+    audit["evaluator_infrastructure_errors"] = factor * int(
+        audit["evaluator_infrastructure_errors"]
+    )
+    inputs["audit"] = audit
+
+    summary = json.loads(json.dumps(inputs["summary"]))
+    overall = summary["overall"]
+    overall["passed"] = factor * int(overall["passed"])
+    overall["eligible"] = factor * int(overall["eligible"])
+    for record in summary["by_agent"].values():
+        record["passed"] = factor * int(record["passed"])
+        record["eligible"] = factor * int(record["eligible"])
+    inputs["summary"] = summary
+
+    process = json.loads(json.dumps(inputs["process"]))
+    process["run_records"] = [
+        {**row, "seed": seed}
+        for seed in (1, 2, 3)
+        for row in process["run_records"]
+    ]
+    inputs["process"] = process
+
+    # The behavior gate counts describe runs, so they scale with the runs. The
+    # rates they carry are ratios and stay as they are.
+    insights = json.loads(json.dumps(inputs["insights"]))
+    counted = (
+        "admitted_runs",
+        "eligible_runs",
+        "admitted_extra_behavior",
+        "omitted_source_behavior",
+        "bidirectional_behavior_disagreement",
+        "required_behavior_passes",
+        "extra_behavior_passes",
+        "trace_equivalence_passes",
+        "one_direction_only",
+        "expected_bidirectional_if_independent",
+    )
+    def _scale(node: object) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "behavior_gates" and isinstance(value, dict):
+                    for name in counted:
+                        if isinstance(value.get(name), int):
+                            value[name] = factor * value[name]
+                else:
+                    _scale(value)
+        elif isinstance(node, list):
+            for item in node:
+                _scale(item)
+
+    _scale(insights)
+    inputs["insights"] = insights
+
+    structure = json.loads(json.dumps(inputs["structure"]))
+    structure["run_count"] = factor * int(structure["run_count"])
+    inputs["structure"] = structure
+    return inputs
+
+
+def test_generate_reports_pass_at_three_over_a_three_seed_campaign() -> None:
+    """Every run passes or fails the same way on each seed in this fixture.
+
+    A task therefore solves exactly when its single attempt did, so pass@3
+    equals the one-seed task rate and the attempt count reaches the macros.
+    """
+
+    text = _macro_values(generate(**_three_seed_inputs()))
+
+    assert text["AttemptsPerTask"] == "3"
+    assert text["ReportedK"] == "3"
+    assert int(text["CampaignRuns"]) == 3 * 472
+    assert int(text["AttemptGroups"]) == 472
+    assert int(text["SolvedAttemptGroups"]) == 57
+
+
+def _macro_values(text: str) -> dict[str, str]:
+    values: dict[str, str] = {}
+    for line in text.splitlines():
+        if not line.startswith("\\newcommand{\\"):
+            continue
+        name, _, rest = line[len("\\newcommand{\\") :].partition("}")
+        values[name] = rest.strip().removeprefix("{").removesuffix("}")
+    return values
+
+
 def test_generate_creates_the_required_result_macros() -> None:
     text = generate(**_inputs())
 
