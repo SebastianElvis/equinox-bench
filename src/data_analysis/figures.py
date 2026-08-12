@@ -703,6 +703,13 @@ def _plain_bar_axis(axis: Any) -> None:
     axis.grid(axis="y", visible=False)
 
 
+def _labelled_bar_limit(values: tuple[float, ...], label_offset: float) -> float:
+    """Return an upper limit that leaves space for the largest bar label."""
+
+    maximum = max(values, default=0.0)
+    return max(1.0, maximum + label_offset + max(label_offset, maximum * 0.08))
+
+
 def render_rq3(data: RQ3FigureData, output: Path) -> None:
     """Show why more tokens do not identify the missing capability."""
 
@@ -736,7 +743,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
             va="center",
         )
     token_axis.set_yticks(token_positions, labels=token_labels)
-    token_axis.set_xlim(0, 175)
+    token_axis.set_xlim(0, _labelled_bar_limit(token_values, 3))
     token_axis.set_xlabel("Recorded tokens (thousands)")
     token_axis.set_title("(a) Median token use", loc="left", fontsize=8)
     _plain_bar_axis(token_axis)
@@ -765,7 +772,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
             va="center",
         )
     behavior_axis.set_yticks(behavior_positions, labels=behavior_labels)
-    behavior_axis.set_xlim(0, 105)
+    behavior_axis.set_xlim(0, _labelled_bar_limit(behavior_values, 1.5))
     behavior_axis.set_xlabel(f"Solutions ({data.behavior_failures} failures)")
     behavior_axis.set_title("(b) Which behavior errors occur", loc="left", fontsize=8)
     _plain_bar_axis(behavior_axis)
