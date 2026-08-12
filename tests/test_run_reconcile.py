@@ -58,6 +58,7 @@ def test_a_retry_reuses_the_exact_identity_and_pinned_image(monkeypatch) -> None
         stage=Stage.SCORE,
         evaluator_image="tla-agent-bench:local@sha256:abc",
         workers=8,
+        behavior_timeout_seconds=600,
         rescore=True,
     )
 
@@ -67,6 +68,7 @@ def test_a_retry_reuses_the_exact_identity_and_pinned_image(monkeypatch) -> None
     assert call["evaluator_image"] == "tla-agent-bench:local@sha256:abc"
     assert call["start"] is Stage.SCORE and call["through"] is Stage.SCORE
     assert call["rescore"] is True
+    assert call["behavior_timeout_seconds"] == 600
     assert call["agent"] is AgentKind.CODEX
 
 

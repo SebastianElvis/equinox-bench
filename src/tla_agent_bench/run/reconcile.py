@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from ..executor import AgentKind
+from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from .stages import Stage, plan_scored_evaluation, run_evaluation
 
 
@@ -123,6 +124,7 @@ def _settle(
     stage: Stage,
     evaluator_image: str,
     workers: int,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     rescore: bool = False,
 ) -> None:
     """Run one stage for one planned run, and report a failure rather than stop.
@@ -142,6 +144,7 @@ def _settle(
             through=stage,
             evaluator_image=evaluator_image,
             workers=workers,
+            behavior_timeout_seconds=behavior_timeout_seconds,
             rescore=rescore,
         )
     except Exception as error:  # noqa: BLE001
@@ -197,6 +200,7 @@ def reconcile_scores(
     seeds: list[int],
     evaluator_image: str,
     workers: int,
+    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> None:
     """Score every planned run again until each one reaches a settled record."""
 
@@ -226,6 +230,7 @@ def reconcile_scores(
                 stage=Stage.SCORE,
                 evaluator_image=evaluator_image,
                 workers=workers,
+                behavior_timeout_seconds=behavior_timeout_seconds,
                 rescore=rescore,
             )
         delay = _sleep(delay)
@@ -283,6 +288,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument(
+        "--behavior-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+        help="budget for one direction of the source comparison",
+    )
 
 
 def run(args: argparse.Namespace) -> int:
@@ -298,6 +309,7 @@ def run(args: argparse.Namespace) -> int:
         seeds=seeds,
         evaluator_image=args.evaluator_image,
         workers=args.workers,
+        behavior_timeout_seconds=args.behavior_timeout_seconds,
     )
     audit_matrix(args.config, seeds=seeds)
     return 0

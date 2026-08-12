@@ -520,6 +520,24 @@ contract, so it can finish while an evaluator repair is still in progress.
 `--from score` then applies the evaluator to the archived submissions without
 paying for generation again.
 
+Reconcile provider failures and evaluator failures with the same comparison
+budget as the campaign:
+
+```sh
+tlabench reconcile-evaluation \
+  results/k3-opus=claude,claude-opus-5,high \
+  results/k3-sonnet=claude,claude-sonnet-5,high \
+  results/k3-sol=codex,gpt-5.6-sol,max \
+  results/k3-terra=codex,gpt-5.6-terra,max \
+  --seed 1 --seed 2 --seed 3 \
+  --behavior-timeout-seconds 600
+```
+
+The reconciliation command keeps a declared limit outcome. It moves a
+provider or CLI failure to its quarantine directory and runs that identity
+again. It also retries an evaluator infrastructure error. It must use the
+campaign comparison budget. A smaller budget changes the measurement.
+
 Finalize the four roots together:
 
 ```sh
