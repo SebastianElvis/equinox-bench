@@ -276,6 +276,8 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
         raise ValueError("each model must have the same positive run count")
 
     points: list[PlotPoint] = []
+    expected_tasks: set[str] | None = None
+    expected_attempts: int | None = None
     for model in AGENT_STYLES:
         rows = grouped[model]
         # One model and one task make one attempt group, and the group counts
@@ -285,11 +287,21 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
         groups: dict[str, list[dict[str, Any]]] = {}
         for row in rows:
             groups.setdefault(str(row.get("task")), []).append(row)
+        tasks = set(groups)
+        if expected_tasks is None:
+            expected_tasks = tasks
+        elif tasks != expected_tasks:
+            raise ValueError("each model must use the same task set")
         attempts = {len(group) for group in groups.values()}
         if len(attempts) != 1:
             raise ValueError(
                 f"{model} does not run the same attempt count on every task"
             )
+        attempt_count = attempts.pop()
+        if expected_attempts is None:
+            expected_attempts = attempt_count
+        elif attempt_count != expected_attempts:
+            raise ValueError("each model must use the same attempt count")
         solved = sum(
             any(row.get("official_pass") is True for row in group)
             for group in groups.values()
@@ -306,7 +318,7 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
                 name=model,
                 solve_rate_percent=100 * solved / len(groups),
                 successful_runs_per_million_tokens=1_000_000 * passed / tokens,
-                reported_k=attempts.pop(),
+                reported_k=attempt_count,
                 task_count=len(groups),
             )
         )

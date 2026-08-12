@@ -1,26 +1,64 @@
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 import pytest
 
 from data_analysis.figures import RQ3FigureData, _labelled_bar_limit, parse_rq3
 
 
+def _row(
+    *,
+    tokens: int,
+    passed: bool,
+    required: str = "pass",
+    extra: str = "pass",
+) -> dict[str, object]:
+    return {
+        "tokens_used": tokens,
+        "official_pass": passed,
+        "submission_valid": True,
+        "evaluator_error": None,
+        "checks": {
+            "package_build": "pass",
+            "execution": "pass",
+            "multiple_state": "pass",
+            "required_behavior": required,
+            "extra_behavior": extra,
+        },
+    }
+
+
 def _record() -> dict[str, object]:
-    return json.loads(
-        Path("paper/records/clean-evaluation-runs.json").read_text(encoding="utf-8")
-    )
+    return {
+        "runs": [
+            _row(tokens=10, passed=True),
+            _row(tokens=30, passed=True),
+            _row(
+                tokens=40,
+                passed=False,
+                required="behavior_mismatch",
+                extra="behavior_mismatch",
+            ),
+            _row(
+                tokens=60,
+                passed=False,
+                extra="behavior_mismatch",
+            ),
+            _row(
+                tokens=80,
+                passed=False,
+                required="behavior_mismatch",
+            ),
+        ]
+    }
 
 
 def test_parse_rq3_reads_token_use_and_behavior_failures() -> None:
     assert parse_rq3(_record()) == RQ3FigureData(
-        passed_median_tokens=73_746,
-        failed_median_tokens=155_124,
-        both_mismatch=92,
-        extra_only=11,
-        missing_only=6,
+        passed_median_tokens=20,
+        failed_median_tokens=60,
+        both_mismatch=1,
+        extra_only=1,
+        missing_only=1,
     )
 
 

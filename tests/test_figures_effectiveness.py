@@ -135,6 +135,26 @@ def test_parse_runs_counts_a_task_solved_on_any_attempt() -> None:
     assert points[0].task_count == 2
 
 
+def test_parse_runs_requires_the_same_task_set_for_each_model() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": task,
+            "official_pass": False,
+            "tokens_used": 100,
+        }
+        for model in figures.AGENT_STYLES
+        for task in (
+            ("alpha", "beta")
+            if model != "gpt-5.6-terra"
+            else ("alpha", "gamma")
+        )
+    ]
+
+    with pytest.raises(ValueError, match="same task set"):
+        figures.parse_effectiveness_runs({"runs": rows})
+
+
 def test_render_figure_writes_a_pdf(tmp_path: Path) -> None:
     points = figures.parse_findings(_findings())
     output = tmp_path / "figure.pdf"

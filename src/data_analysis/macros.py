@@ -46,6 +46,12 @@ CHECK_ORDER = (
 #: these three, so the two direction counts share one input set.
 PREREQUISITE_STAGE = 3
 
+#: The executor uses the first three names. The public record reader also
+#: accepts ``wall_time`` as the old spelling of ``wall_time_limit``.
+GENERATION_LIMIT_TERMINATIONS = frozenset(
+    {"token_limit", "tool_call_limit", "wall_time", "wall_time_limit"}
+)
+
 
 #: The record that each `generate` input reads, under the file name that the
 #: evidence release publishes. The entry point derives one option from each.
@@ -432,7 +438,7 @@ def generate(
         row.get("termination") == "completed" for row in run_rows
     )
     hard_limit_runs = sum(
-        row.get("termination") in {"tool_call_limit", "wall_time_limit"}
+        row.get("termination") in GENERATION_LIMIT_TERMINATIONS
         for row in run_rows
     )
     if completed_generations + hard_limit_runs != run_count:

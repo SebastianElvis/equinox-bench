@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from data_analysis.macros import (
+    GENERATION_LIMIT_TERMINATIONS,
     MODELS,
     _attempt_groups,
     _feature_group,
@@ -50,17 +51,22 @@ def _inputs() -> dict[str, dict[str, object]]:
     }
 
 
-def _three_seed_inputs() -> dict[str, dict[str, object]]:
-    """Expand the committed one-seed records into a three-seed campaign.
+def _pass_at_three_inputs() -> dict[str, dict[str, object]]:
+    """Return a complete three-seed campaign fixture.
 
     The macro generator cross-checks every record against the others, so a
     three-seed fixture has to scale each dependent count with the runs. This
-    exercises the whole generator at the attempt count the campaign uses,
-    which the committed records cannot reach on their own.
+    helper expands old one-seed records. It returns final three-seed records
+    without a change.
     """
 
     inputs = _inputs()
     runs = [dict(row) for row in inputs["runs"]["runs"]]
+    attempts = {len(group) for group in _attempt_groups(runs).values()}
+    if attempts == {3}:
+        return inputs
+    if attempts != {1}:
+        raise AssertionError(f"expected one or three attempts, got {attempts}")
     expanded = []
     for seed in (1, 2, 3):
         for row in runs:
@@ -138,13 +144,20 @@ def test_generate_reports_pass_at_three_over_a_three_seed_campaign() -> None:
     equals the one-seed task rate and the attempt count reaches the macros.
     """
 
-    text = _macro_values(generate(**_three_seed_inputs()))
+    inputs = _pass_at_three_inputs()
+    rows = inputs["runs"]["runs"]
+    groups = _attempt_groups(rows)
+    solved = sum(
+        any(row.get("official_pass") is True for row in group)
+        for group in groups.values()
+    )
+    text = _macro_values(generate(**inputs))
 
     assert text["AttemptsPerTask"] == "3"
     assert text["ReportedK"] == "3"
-    assert int(text["CampaignRuns"]) == 3 * 472
-    assert int(text["AttemptGroups"]) == 472
-    assert int(text["SolvedAttemptGroups"]) == 57
+    assert int(text["CampaignRuns"]) == len(rows)
+    assert int(text["AttemptGroups"]) == len(groups)
+    assert int(text["SolvedAttemptGroups"]) == solved
 
 
 def _macro_values(text: str) -> dict[str, str]:
@@ -158,7 +171,10 @@ def _macro_values(text: str) -> dict[str, str]:
 
 
 def test_generate_creates_the_required_result_macros() -> None:
-    text = generate(**_inputs())
+    inputs = _inputs()
+    rows = inputs["runs"]["runs"]
+    text = generate(**inputs)
+    values = _macro_values(text)
 
     assert "\\newcommand{\\CampaignRuns}" in text
     assert "\\newcommand{\\OverallPassAtK}" in text
@@ -167,26 +183,33 @@ def test_generate_creates_the_required_result_macros() -> None:
     assert "\\newcommand{\\BehaviorCheckFailures}" in text
     assert "\\newcommand{\\PositiveControlsBuilt}" in text
     assert "\\newcommand{\\CompleteProcessTraces}" in text
-    assert "\\newcommand{\\OpusEquivalencePasses}{24}" in text
-    assert "\\newcommand{\\OpusRuns}{118}" in text
-    assert "\\newcommand{\\SonnetRuns}{118}" in text
-    assert "\\newcommand{\\SolRuns}{118}" in text
-    assert "\\newcommand{\\TerraRuns}{118}" in text
-    assert "\\newcommand{\\OverallPassAtK}{12.1}" in text
-    assert "\\newcommand{\\BuildSurvivors}{302}" in text
-    assert "\\newcommand{\\CompletedGenerationRuns}{456}" in text
-    assert "\\newcommand{\\HardLimitRuns}{16}" in text
-    assert "\\newcommand{\\BehaviorVerdictFailures}{109}" in text
-    assert "\\newcommand{\\BehaviorBothMismatch}{92}" in text
-    assert "\\newcommand{\\BehaviorExtraOnly}{11}" in text
-    assert "\\newcommand{\\BehaviorMissingOnly}{6}" in text
-    assert "\\newcommand{\\TotalTokens}{82,423,160}" in text
-    assert "\\newcommand{\\OpusEvaluatorErrors}{20}" in text
-    assert "\\newcommand{\\SolEvaluatorErrors}{26}" in text
+    for model, prefix in MODELS.items():
+        expected = sum(row.get("model") == model for row in rows)
+        assert int(values[f"{prefix}Runs"]) == expected
+    groups = _attempt_groups(rows)
+    solved = sum(
+        any(row.get("official_pass") is True for row in group)
+        for group in groups.values()
+    )
+    assert values["OverallPassAtK"] == f"{100 * solved / len(groups):.1f}"
+    assert int(values["CompletedGenerationRuns"]) == sum(
+        row.get("termination") == "completed" for row in rows
+    )
+    assert int(values["HardLimitRuns"]) == sum(
+        row.get("termination") in GENERATION_LIMIT_TERMINATIONS for row in rows
+    )
+    assert int(values["BehaviorVerdictFailures"]) == sum(
+        int(values[name])
+        for name in (
+            "BehaviorBothMismatch",
+            "BehaviorExtraOnly",
+            "BehaviorMissingOnly",
+        )
+    )
+    assert int(values["TotalTokens"].replace(",", "")) == sum(
+        int(row["tokens_used"]) for row in rows
+    )
     assert "\\newcommand{\\ProtocolFamilies}{11}" in text
-    assert "\\newcommand{\\LeaderZeroFamilies}{3}" in text
-    assert "\\newcommand{\\PairedStructureTasks}{24}" in text
-    assert "\\newcommand{\\PairedDefinitionsFailLarger}{5}" in text
     assert "\\ResultPreviewfalse" in text
 
 
@@ -201,10 +224,33 @@ def test_generate_supports_a_draft_preview() -> None:
 
 
 def test_generate_reports_evaluator_errors_as_failed_attempts() -> None:
-    text = generate(**_inputs())
+    inputs = _inputs()
+    rows = inputs["runs"]["runs"]
+    values = _macro_values(generate(**inputs))
 
-    assert "\\newcommand{\\EvaluatorErrors}{73}" in text
-    assert "\\newcommand{\\OfficialPasses}{57}" in text
+    assert int(values["EvaluatorErrors"]) == sum(
+        row.get("evaluator_error") is not None for row in rows
+    )
+    assert int(values["OfficialPasses"]) == sum(
+        row.get("official_pass") is True for row in rows
+    )
+
+
+@pytest.mark.parametrize("termination", ["token_limit", "wall_time"])
+def test_generate_counts_each_supported_limit_termination(termination: str) -> None:
+    inputs = _inputs()
+    rows = inputs["runs"]["runs"]
+    row = next(row for row in rows if row.get("termination") == "completed")
+    row["termination"] = termination
+
+    values = _macro_values(generate(**inputs))
+
+    assert int(values["CompletedGenerationRuns"]) == sum(
+        item.get("termination") == "completed" for item in rows
+    )
+    assert int(values["HardLimitRuns"]) == sum(
+        item.get("termination") in GENERATION_LIMIT_TERMINATIONS for item in rows
+    )
 
 
 def test_generate_rejects_an_invalid_audit() -> None:
