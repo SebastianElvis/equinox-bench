@@ -98,6 +98,37 @@ def test_source_candidate_uses_private_paths_and_public_state_aliases() -> None:
     assert "Next == Source!Machine!Step /\\ (Source!Bounded)'" in candidate
 
 
+def test_source_rewrite_keeps_record_labels_and_field_access() -> None:
+    """A record label is not a variable.
+
+    `[value |-> value]` names a field on the left and reads a variable on the
+    right, and `record.value` reads a field. Renaming either one changes the
+    shape of the record, so the source-derived control stopped agreeing with
+    the source it came from.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        variables=["V1"],
+        source_variables={"value": "V1"},
+    )
+
+    candidate = rewrite_source_as_candidate(
+        """---- MODULE Protocol ----
+VARIABLE value
+Init == value = [tag |-> "a", value |-> 0]
+Next == value' = [value EXCEPT !.value = value.value + 1]
+====
+""",
+        contract,
+    )
+
+    assert "VARIABLE V1" in candidate
+    assert 'Init == V1 = [tag |-> "a", value |-> 0]' in candidate
+    assert "V1' = [V1 EXCEPT !.value = V1.value + 1]" in candidate
+    assert "V1 |->" not in candidate
+
+
 def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
     contract = ObservableBehaviorContract(
         source_module="Protocol",

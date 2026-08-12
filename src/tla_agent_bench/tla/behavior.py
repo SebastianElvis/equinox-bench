@@ -1579,10 +1579,15 @@ def rewrite_source_as_candidate(
     )
     if substitutions:
         aliases = dict(substitutions)
+        # A record label is not a variable. `[value |-> value]` names a field
+        # on the left and reads a variable on the right, and `record.value`
+        # reads a field. Renaming either one changes the shape of the record,
+        # which makes the control disagree with the source it came from.
+        # Exclude a name that a `.` precedes or a `|->` follows.
         identifier = re.compile(
-            r"\b(?:"
+            r"(?<![.\w])(?:"
             + "|".join(re.escape(name) for name, _ in substitutions)
-            + r")\b"
+            + r")\b(?!\s*\|->)"
         )
         string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
         pieces = string_literal.split(rewritten)
