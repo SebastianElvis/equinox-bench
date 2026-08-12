@@ -52,6 +52,7 @@ RECORD_NAMES = {
 
 #: A full Git commit hash. The evaluator image carries one in this label.
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
+IMAGE_ID_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 REVISION_LABEL = "org.opencontainers.image.revision"
 
 #: The artifacts that a completed plan must list, beyond what it already names.
@@ -99,26 +100,66 @@ def campaign_shape(roots: list[Path]) -> CampaignShape:
     )
 
 
+def evaluator_image_identity(image: str) -> tuple[str, str]:
+    """Return the immutable image reference and its source commit.
+
+    The final records pin an image ID. The source commit must come from that
+    same image. Reading only the label from a mutable tag can bind the records
+    to a different image when another build moves the tag.
+    """
+
+    try:
+        completed = subprocess.run(
+            [
+                "docker",
+                "image",
+                "inspect",
+                image,
+                "--format",
+                (
+                    f'{{{{ .Id }}}} '
+                    f'{{{{ index .Config.Labels "{REVISION_LABEL}" }}}}'
+                ),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError("cannot inspect the evaluator image") from exc
+    fields = completed.stdout.split()
+    if (
+        completed.returncode != 0
+        or len(fields) != 2
+        or IMAGE_ID_PATTERN.fullmatch(fields[0]) is None
+    ):
+        raise ValueError("cannot resolve the evaluator image to an image ID")
+    image_id, commit = fields
+    if COMMIT_PATTERN.fullmatch(commit) is None:
+        raise ValueError("the evaluator image has no source commit label")
+    image_name = image.split("@", maxsplit=1)[0]
+    return f"{image_name}@{image_id}", commit
+
+
 def evaluator_source_commit(image: str) -> str:
     """Return the source commit that the evaluator image records."""
 
-    completed = subprocess.run(
-        [
-            "docker",
-            "image",
-            "inspect",
-            image,
-            "--format",
-            f'{{{{ index .Config.Labels "{REVISION_LABEL}" }}}}',
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    commit = completed.stdout.strip()
-    if COMMIT_PATTERN.fullmatch(commit) is None:
-        raise ValueError("the evaluator image has no source commit label")
-    return commit
+    return evaluator_image_identity(image)[1]
+
+
+def evaluator_source_for_runs(
+    image: str, runs: list[dict[str, Any]]
+) -> str:
+    """Return the source commit after the run image identity agrees."""
+
+    resolved_image, source_commit = evaluator_image_identity(image)
+    recorded_images = {str(run.get("evaluator_image")) for run in runs}
+    if recorded_images != {resolved_image}:
+        raise ValueError(
+            "the final runs do not use the requested evaluator image"
+        )
+    return source_commit
 
 
 def snapshot_generation(
@@ -266,11 +307,13 @@ def finalize_campaign(
         raise ValueError("the generation process evidence is not settled")
 
     dump_json(export_generation_retries(quarantine, roots), path["retries"])
-    export_saved_records(roots, path["runs"])
+    run_records = export_saved_records(roots, path["runs"])
     stamp_plan(
         plan_path=path["plan"],
         runs_path=path["runs"],
-        source_commit=evaluator_source_commit(evaluator_image),
+        source_commit=evaluator_source_for_runs(
+            evaluator_image, run_records["runs"]
+        ),
     )
 
     summary = summarize_pilot(path["runs"], bootstrap_replicates=bootstrap_replicates)
