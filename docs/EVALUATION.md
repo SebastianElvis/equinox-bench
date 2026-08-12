@@ -538,6 +538,10 @@ provider or CLI failure to its quarantine directory and runs that identity
 again. It also retries an evaluator infrastructure error. It must use the
 campaign comparison budget. A smaller budget changes the measurement.
 
+Add `--through generate` to settle only the generation matrix. Take the
+generation snapshot after that command exits. Then run the command again
+without this option to settle the evaluator records.
+
 Finalize the four roots together:
 
 ```sh

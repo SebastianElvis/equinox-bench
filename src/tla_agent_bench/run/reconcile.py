@@ -284,6 +284,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--seed", type=int, action="append", dest="seeds")
     parser.add_argument(
+        "--through",
+        choices=(Stage.GENERATE.value, Stage.SCORE.value),
+        default=Stage.SCORE.value,
+        help="last reconciliation stage to run",
+    )
+    parser.add_argument(
         "--quarantine", type=Path, default=Path(".context/quarantine-clean-evaluation")
     )
     parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
@@ -304,6 +310,8 @@ def run(args: argparse.Namespace) -> int:
         quarantine=args.quarantine,
         evaluator_image=args.evaluator_image,
     )
+    if args.through == Stage.GENERATE.value:
+        return 0
     reconcile_scores(
         args.config,
         seeds=seeds,

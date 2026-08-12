@@ -101,3 +101,34 @@ def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
     assert len(runs) == 118  # 118 scored tasks x 1 run label
     restored = json.loads((configuration.root / "plan.json").read_text())
     assert len(restored["runs"]) == 118
+
+
+def test_reconciliation_can_stop_after_generation(monkeypatch) -> None:
+    calls: list[str] = []
+    monkeypatch.setattr(
+        reconcile,
+        "reconcile_generation",
+        lambda *args, **kwargs: calls.append("generate"),
+    )
+    monkeypatch.setattr(
+        reconcile,
+        "reconcile_scores",
+        lambda *args, **kwargs: calls.append("score"),
+    )
+    monkeypatch.setattr(
+        reconcile,
+        "audit_matrix",
+        lambda *args, **kwargs: calls.append("audit"),
+    )
+    arguments = argparse.Namespace(
+        config=[],
+        seeds=[1, 2, 3],
+        through="generate",
+        quarantine=Path("quarantine"),
+        evaluator_image="image",
+        workers=8,
+        behavior_timeout_seconds=600,
+    )
+
+    assert reconcile.run(arguments) == 0
+    assert calls == ["generate"]
