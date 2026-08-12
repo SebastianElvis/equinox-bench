@@ -166,6 +166,143 @@ def test_generation_retry_limit_must_be_positive() -> None:
         reconcile._positive_int("0")
 
 
+def test_retry_limit_arguments_have_finite_defaults() -> None:
+    parser = argparse.ArgumentParser()
+    reconcile.add_arguments(parser)
+
+    arguments = parser.parse_args(["results/a=codex,model-a,high"])
+
+    assert arguments.generation_retry_limit == 3
+    assert arguments.scoring_retry_limit == 3
+    with pytest.raises(SystemExit):
+        parser.parse_args(
+            [
+                "results/a=codex,model-a,high",
+                "--scoring-retry-limit",
+                "0",
+            ]
+        )
+
+
+def test_score_reconciliation_stops_at_the_retry_limit(monkeypatch) -> None:
+    configuration = reconcile.Configuration(
+        Path("results/model-a"), "codex", "model-a", "high"
+    )
+    planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
+    attempts: list[str] = []
+    monkeypatch.setattr(reconcile, "resolve_evaluator_image", lambda image: image)
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
+    monkeypatch.setattr(
+        reconcile,
+        "_read_json",
+        lambda path: {"score": None, "evaluator_error": "container failed"},
+    )
+    monkeypatch.setattr(
+        reconcile,
+        "_settle",
+        lambda *args, **kwargs: attempts.append(str(args[1]["run_id"])),
+    )
+    monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
+
+    with pytest.raises(RuntimeError, match="scoring retry limit of 2") as error:
+        reconcile.reconcile_scores(
+            [configuration],
+            seeds=[1],
+            evaluator_image="image",
+            workers=1,
+            retry_limit=2,
+        )
+
+    assert attempts == ["task-a-seed1", "task-a-seed1"]
+    assert "inspect the evaluator records" in str(error.value)
+    assert "results/model-a/task-a-seed1" in str(error.value)
+
+
+def test_score_reconciliation_stops_after_a_success(
+    tmp_path: Path, monkeypatch
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
+    attempts: list[str] = []
+    run_root = configuration.root / "task-a-seed1"
+    run_root.mkdir(parents=True)
+    record = run_root / "run.json"
+    record.write_text('{"score": null, "evaluator_error": null}\n', encoding="utf-8")
+    monkeypatch.setattr(reconcile, "resolve_evaluator_image", lambda image: image)
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
+    monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
+
+    def succeed(*args: Any, **kwargs: Any) -> None:
+        attempts.append(str(args[1]["run_id"]))
+        record.write_text(
+            '{"score": {"verdict": "pass"}, "evaluator_image": "image"}\n',
+            encoding="utf-8",
+        )
+
+    monkeypatch.setattr(reconcile, "_settle", succeed)
+
+    reconcile.reconcile_scores(
+        [configuration],
+        seeds=[1],
+        evaluator_image="image",
+        workers=1,
+        retry_limit=2,
+    )
+
+    assert attempts == ["task-a-seed1"]
+
+
+def test_score_reconciliation_replaces_a_score_from_another_image(
+    tmp_path: Path, monkeypatch
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
+    pinned = "bench:local@sha256:" + "a" * 64
+    run_root = configuration.root / "task-a-seed1"
+    run_root.mkdir(parents=True)
+    record = run_root / "run.json"
+    record.write_text(
+        json.dumps(
+            {
+                "score": {"passed": True},
+                "evaluator_error": None,
+                "evaluator_image": "bench:local@sha256:" + "b" * 64,
+            }
+        ),
+        encoding="utf-8",
+    )
+    calls: list[dict[str, Any]] = []
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
+    monkeypatch.setattr(
+        reconcile, "resolve_evaluator_image", lambda image: pinned
+    )
+    monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
+
+    def rescore(*args: Any, **kwargs: Any) -> None:
+        calls.append(kwargs)
+        payload = json.loads(record.read_text(encoding="utf-8"))
+        payload["evaluator_image"] = pinned
+        record.write_text(json.dumps(payload), encoding="utf-8")
+
+    monkeypatch.setattr(reconcile, "_settle", rescore)
+
+    reconcile.reconcile_scores(
+        [configuration],
+        seeds=[1],
+        evaluator_image="bench:local",
+        workers=1,
+        retry_limit=2,
+    )
+
+    assert len(calls) == 1
+    assert calls[0]["rescore"] is True
+    assert calls[0]["evaluator_image"] == pinned
+
+
 def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
@@ -211,8 +348,34 @@ def test_reconciliation_can_stop_after_generation(monkeypatch) -> None:
         evaluator_image="image",
         workers=8,
         generation_retry_limit=4,
+        scoring_retry_limit=5,
         behavior_timeout_seconds=600,
     )
 
     assert reconcile.run(arguments) == 0
     assert calls == ["generate:4"]
+
+
+def test_reconciliation_passes_the_score_retry_limit(monkeypatch) -> None:
+    calls: list[str] = []
+    monkeypatch.setattr(reconcile, "reconcile_generation", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        reconcile,
+        "reconcile_scores",
+        lambda *args, **kwargs: calls.append(f"score:{kwargs['retry_limit']}"),
+    )
+    monkeypatch.setattr(reconcile, "audit_matrix", lambda *args, **kwargs: None)
+    arguments = argparse.Namespace(
+        config=[],
+        seeds=[1, 2, 3],
+        through="score",
+        quarantine=Path("quarantine"),
+        evaluator_image="image",
+        workers=8,
+        generation_retry_limit=4,
+        scoring_retry_limit=5,
+        behavior_timeout_seconds=600,
+    )
+
+    assert reconcile.run(arguments) == 0
+    assert calls == ["score:5"]

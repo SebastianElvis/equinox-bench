@@ -3,10 +3,10 @@
 A provider can drop a generation, and an evaluator container can fail. Both
 leave a run that the plan opened but no record settles. This module derives
 the plan again, quarantines each unsettled run, and runs the stage that
-settles it. A circuit breaker limits paid generation retries for one command.
-The retry interval grows after each pass, because a provider outage does not
-clear in one second. The final audit refuses a duplicate run identity and any
-count other than the planned one.
+settles it. Circuit breakers limit generation and scoring retries for one
+command. The retry interval grows after each pass, because an external failure
+does not clear in one second. The final audit refuses a duplicate run identity
+and any count other than the planned one.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from ..evaluator import resolve_evaluator_image
 from ..executor import AgentKind
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from .stages import Stage, plan_scored_evaluation, run_evaluation
@@ -40,6 +41,9 @@ MAX_DELAY = 300
 
 #: Maximum paid generation retries for one run identity during one command.
 DEFAULT_GENERATION_RETRY_LIMIT = 3
+
+#: Maximum scoring retries for one run identity during one command.
+DEFAULT_SCORING_RETRY_LIMIT = 3
 
 
 @dataclass(frozen=True)
@@ -172,6 +176,7 @@ def _positive_int(value: str) -> int:
 
 
 def _retry_limit_error(
+    stage: str,
     retry_limit: int,
     exhausted: list[tuple[Configuration, dict[str, Any]]],
 ) -> RuntimeError:
@@ -182,10 +187,15 @@ def _retry_limit_error(
     shown = ", ".join(identities[:10])
     if len(identities) > 10:
         shown += f", and {len(identities) - 10} more"
+    action = (
+        "inspect the quarantine and correct the failure"
+        if stage == "generation"
+        else "inspect the evaluator records and correct the failure"
+    )
     return RuntimeError(
-        f"the generation retry limit of {retry_limit} was reached for "
-        f"{len(identities)} run(s): {shown}; inspect the quarantine and "
-        "correct the failure before you start a new reconciliation command"
+        f"the {stage} retry limit of {retry_limit} was reached for "
+        f"{len(identities)} run(s): {shown}; {action} before you start a new "
+        "reconciliation command"
     )
 
 
@@ -217,7 +227,7 @@ def reconcile_generation(
                 else:
                     work.append((configuration, planned))
         if exhausted:
-            raise _retry_limit_error(retry_limit, exhausted)
+            raise _retry_limit_error("generation", retry_limit, exhausted)
         if not work:
             return
         print(f"retrying {len(work)} incomplete or provider-failed runs", flush=True)
@@ -241,34 +251,55 @@ def reconcile_scores(
     evaluator_image: str,
     workers: int,
     behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    retry_limit: int = DEFAULT_SCORING_RETRY_LIMIT,
 ) -> None:
-    """Score every planned run again until each one reaches a settled record."""
+    """Retry each unsettled score a bounded number of times."""
 
+    resolved_evaluator_image = resolve_evaluator_image(evaluator_image)
     delay = FIRST_DELAY
+    retry_counts: dict[tuple[Path, str], int] = {}
     while True:
-        work = []
+        work: list[tuple[Configuration, dict[str, Any], bool]] = []
+        exhausted: list[tuple[Configuration, dict[str, Any]]] = []
         for configuration in configurations:
             for planned in planned_runs(configuration, seeds):
                 record = _read_json(
                     configuration.root / str(planned["run_id"]) / "run.json"
                 )
                 evaluator_error = record.get("evaluator_error")
+                image_mismatch = (
+                    record.get("evaluator_image") != resolved_evaluator_image
+                )
                 pending = (
                     record.get("score") is None
                     and not record.get("submission_error")
                     and not evaluator_error
                 )
-                if pending or evaluator_error:
-                    work.append((configuration, planned, bool(evaluator_error)))
+                if pending or evaluator_error or image_mismatch:
+                    identity = (configuration.root, str(planned["run_id"]))
+                    if retry_counts.get(identity, 0) >= retry_limit:
+                        exhausted.append((configuration, planned))
+                    else:
+                        work.append(
+                            (
+                                configuration,
+                                planned,
+                                bool(evaluator_error or image_mismatch),
+                            )
+                        )
+        if exhausted:
+            raise _retry_limit_error("scoring", retry_limit, exhausted)
         if not work:
             return
         print(f"settling {len(work)} pending evaluator records", flush=True)
         for configuration, planned, rescore in work:
+            identity = (configuration.root, str(planned["run_id"]))
+            retry_counts[identity] = retry_counts.get(identity, 0) + 1
             _settle(
                 configuration,
                 planned,
                 stage=Stage.SCORE,
-                evaluator_image=evaluator_image,
+                evaluator_image=resolved_evaluator_image,
                 workers=workers,
                 behavior_timeout_seconds=behavior_timeout_seconds,
                 rescore=rescore,
@@ -344,6 +375,15 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         ),
     )
     parser.add_argument(
+        "--scoring-retry-limit",
+        type=_positive_int,
+        default=DEFAULT_SCORING_RETRY_LIMIT,
+        help=(
+            "maximum scoring retries for one run during this command "
+            f"(default: {DEFAULT_SCORING_RETRY_LIMIT})"
+        ),
+    )
+    parser.add_argument(
         "--behavior-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
@@ -368,6 +408,7 @@ def run(args: argparse.Namespace) -> int:
         evaluator_image=args.evaluator_image,
         workers=args.workers,
         behavior_timeout_seconds=args.behavior_timeout_seconds,
+        retry_limit=args.scoring_retry_limit,
     )
     audit_matrix(args.config, seeds=seeds)
     return 0

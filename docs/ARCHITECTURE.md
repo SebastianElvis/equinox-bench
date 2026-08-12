@@ -144,9 +144,13 @@ For each run, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and requested TLA+
 tools. A request service runs the tools in a separate network-disabled
 container. The service handles one request at a time for each run. An agent can
-start concurrent wrapper commands, so their 900-second deadlines can include
-time in the service queue. The public process evidence records the fixed timeout
-event count. It does not record the command or tool output.
+start concurrent wrapper commands. Each tool container gets a 900-second
+execution deadline after it starts. Each wrapper gets a 1080-second response
+deadline after it creates its request. Thus, time in the service queue uses
+part of the wrapper deadline. The request service uses the state of the named
+container as the lifecycle record. It does not use the state of an attached
+Docker client as that record. The public process evidence records the fixed
+timeout event count. It does not record the command or tool output.
 
 The runner can open more than one run at a time. Each run keeps its own
 workspace, so concurrent runs stay independent. A thread pool bounds how many

@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -28,6 +29,16 @@ WRAPPERS = {
     "run-sany": "sany",
     "run-tlc": "tlc",
 }
+
+# A tool can run for 900 seconds inside its container. The wrapper gets an
+# additional response interval for four bounded Docker control operations and
+# scheduling overhead. This interval does not increase the execution budget.
+TOOL_CONTAINER_TIMEOUT_SECONDS = 900
+TOOL_RESPONSE_TIMEOUT_SECONDS = 1080
+DOCKER_COMMAND_TIMEOUT_SECONDS = 30
+DOCKER_START_POLL_SECONDS = 0.1
+DOCKER_WAIT_POLL_SECONDS = 1.0
+TERMINAL_CONTAINER_STATES = {"dead", "exited"}
 
 
 def request_wrapper(tool_name: str) -> str:
@@ -58,7 +69,7 @@ request = requests / (identifier + ".json")
 temporary.write_text(json.dumps(payload), encoding="utf-8")
 temporary.replace(request)
 response = responses / (identifier + ".json")
-deadline = time.monotonic() + 900
+deadline = time.monotonic() + {TOOL_RESPONSE_TIMEOUT_SECONDS}
 while not response.exists():
     if time.monotonic() >= deadline:
         print("TLA tool request service timed out", file=sys.stderr)
@@ -144,6 +155,224 @@ class ToolRequestService:
         except (subprocess.SubprocessError, OSError):
             pass
 
+    @staticmethod
+    def _terminate_cli(process: subprocess.Popen[str]) -> None:
+        """Stop and reap one Docker CLI process."""
+
+        if process.poll() is not None:
+            process.communicate()
+            return
+        try:
+            process.terminate()
+        except OSError:
+            pass
+        try:
+            process.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                process.kill()
+            except OSError:
+                pass
+            process.communicate()
+
+    @staticmethod
+    def _inspect_container_state(container_name: str) -> dict[str, object] | None:
+        """Return a named container state, or None when it does not exist."""
+
+        try:
+            process = subprocess.run(
+                [
+                    "docker",
+                    "inspect",
+                    "--format",
+                    "{{json .State}}",
+                    container_name,
+                ],
+                text=True,
+                capture_output=True,
+                timeout=DOCKER_COMMAND_TIMEOUT_SECONDS,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError("TLA tool container state check timed out") from exc
+        if process.returncode != 0:
+            return None
+        try:
+            state = json.loads(process.stdout)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError("TLA tool container returned invalid state") from exc
+        if not isinstance(state, dict) or not isinstance(state.get("Status"), str):
+            raise RuntimeError("TLA tool container returned invalid state")
+        return state
+
+    def _create_container(self, command: list[str], container_name: str) -> None:
+        """Create the named container and verify its daemon-owned state."""
+
+        try:
+            process = subprocess.run(
+                command,
+                text=True,
+                capture_output=True,
+                timeout=DOCKER_COMMAND_TIMEOUT_SECONDS,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            # The daemon can create the object before the Docker CLI hangs.
+            # The named object is the source of truth in that case.
+            if self._inspect_container_state(container_name) is None:
+                raise RuntimeError("TLA tool container create timed out") from exc
+            return
+        if process.returncode != 0:
+            detail = (process.stderr or process.stdout)[-1000:]
+            raise RuntimeError(
+                f"TLA tool container create failed with exit {process.returncode}: "
+                f"{detail}"
+            )
+        if self._inspect_container_state(container_name) is None:
+            raise RuntimeError("TLA tool container disappeared after create")
+
+    def _start_container(
+        self,
+        container_name: str,
+        execution_deadline: float,
+    ) -> dict[str, object]:
+        """Start a container without trusting the Docker CLI to close."""
+
+        process = subprocess.Popen(
+            ["docker", "start", container_name],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        start_deadline = min(
+            execution_deadline,
+            time.monotonic() + DOCKER_COMMAND_TIMEOUT_SECONDS,
+        )
+        cli_output: tuple[str, str] | None = None
+        try:
+            while True:
+                if self.stop_event.is_set():
+                    raise RuntimeError("TLA tool request service stopped")
+                if cli_output is None:
+                    try:
+                        cli_output = process.communicate(
+                            timeout=DOCKER_START_POLL_SECONDS
+                        )
+                    except subprocess.TimeoutExpired:
+                        pass
+                state = self._inspect_container_state(container_name)
+                if state is None:
+                    raise RuntimeError("TLA tool container disappeared during start")
+                status = state["Status"]
+                if status == "running" or status in TERMINAL_CONTAINER_STATES:
+                    return state
+                if cli_output is not None and process.returncode != 0:
+                    detail = (cli_output[1] or cli_output[0])[-1000:]
+                    raise RuntimeError(
+                        "TLA tool container start failed with exit "
+                        f"{process.returncode}: {detail}"
+                    )
+                if time.monotonic() >= start_deadline:
+                    raise RuntimeError("TLA tool container start timed out")
+                if cli_output is not None:
+                    self.stop_event.wait(DOCKER_START_POLL_SECONDS)
+        finally:
+            self._terminate_cli(process)
+
+    @staticmethod
+    def _exit_code(state: dict[str, object]) -> int:
+        """Return the verified exit code from one terminal state."""
+
+        exit_code = state.get("ExitCode")
+        if isinstance(exit_code, bool) or not isinstance(exit_code, int):
+            raise RuntimeError("TLA tool container returned invalid exit status")
+        return exit_code
+
+    def _wait_for_container(
+        self,
+        container_name: str,
+        deadline: float,
+    ) -> int:
+        """Wait for a terminal state and tolerate a hung Docker wait client."""
+
+        process = subprocess.Popen(
+            ["docker", "wait", container_name],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            while True:
+                if self.stop_event.is_set():
+                    raise RuntimeError("TLA tool request service stopped")
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise RuntimeError("TLA tool container timed out")
+                cli_output: tuple[str, str] | None = None
+                try:
+                    cli_output = process.communicate(
+                        timeout=min(DOCKER_WAIT_POLL_SECONDS, remaining)
+                    )
+                except subprocess.TimeoutExpired:
+                    pass
+                state = self._inspect_container_state(container_name)
+                if state is None:
+                    raise RuntimeError("TLA tool container disappeared while running")
+                if state["Status"] in TERMINAL_CONTAINER_STATES:
+                    exit_code = self._exit_code(state)
+                    if cli_output is not None:
+                        if process.returncode != 0:
+                            detail = (cli_output[1] or cli_output[0])[-1000:]
+                            raise RuntimeError(
+                                "TLA tool container wait failed with exit "
+                                f"{process.returncode}: {detail}"
+                            )
+                        try:
+                            waited_exit_code = int(cli_output[0].strip())
+                        except ValueError as exc:
+                            raise RuntimeError(
+                                "TLA tool container wait returned invalid exit status"
+                            ) from exc
+                        if waited_exit_code != exit_code:
+                            raise RuntimeError(
+                                "TLA tool container exit status did not match its state"
+                            )
+                    return exit_code
+                if cli_output is not None:
+                    if process.returncode != 0:
+                        detail = (cli_output[1] or cli_output[0])[-1000:]
+                        raise RuntimeError(
+                            "TLA tool container wait failed with exit "
+                            f"{process.returncode}: {detail}"
+                        )
+                    raise RuntimeError(
+                        "TLA tool container wait ended before the container exited"
+                    )
+        finally:
+            self._terminate_cli(process)
+
+    @staticmethod
+    def _container_logs(container_name: str) -> tuple[str, str]:
+        """Read separate standard output and standard error container logs."""
+
+        try:
+            process = subprocess.run(
+                ["docker", "logs", container_name],
+                text=True,
+                capture_output=True,
+                timeout=DOCKER_COMMAND_TIMEOUT_SECONDS,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError("TLA tool container logs timed out") from exc
+        if process.returncode != 0:
+            detail = (process.stderr or process.stdout)[-1000:]
+            raise RuntimeError(
+                f"TLA tool container logs failed with exit {process.returncode}: "
+                f"{detail}"
+            )
+        return process.stdout, process.stderr
+
     def _serve(self) -> None:
         requests = self.workspace / ".tool-requests/requests"
         while not self.stop_event.is_set():
@@ -183,8 +412,7 @@ class ToolRequestService:
                 effective_args = ["-metadir", "/tmp/tlc", *effective_args]
             command = [
                 "docker",
-                "run",
-                "--rm",
+                "create",
                 "--name",
                 container_name,
                 "--network",
@@ -219,27 +447,29 @@ class ToolRequestService:
             with self._active_lock:
                 self._active_container = container_name
             try:
-                try:
-                    process = subprocess.run(
-                        command,
-                        text=True,
-                        capture_output=True,
-                        timeout=900,
-                        check=False,
+                self._create_container(command, container_name)
+                if self.stop_event.is_set():
+                    raise RuntimeError("TLA tool request service stopped")
+                execution_deadline = (
+                    time.monotonic() + TOOL_CONTAINER_TIMEOUT_SECONDS
+                )
+                state = self._start_container(container_name, execution_deadline)
+                if state["Status"] in TERMINAL_CONTAINER_STATES:
+                    exit_code = self._exit_code(state)
+                else:
+                    exit_code = self._wait_for_container(
+                        container_name,
+                        execution_deadline,
                     )
-                except subprocess.TimeoutExpired as exc:
-                    # Killing the Docker CLI does not stop its daemon-owned
-                    # container. Remove the named container before the service
-                    # accepts another request.
-                    self._force_remove_active_container()
-                    raise RuntimeError("TLA tool container timed out") from exc
+                stdout, stderr = self._container_logs(container_name)
             finally:
+                self._force_remove_active_container()
                 with self._active_lock:
                     self._active_container = None
             result = {
-                "exit_code": process.returncode,
-                "stdout": process.stdout,
-                "stderr": process.stderr,
+                "exit_code": exit_code,
+                "stdout": stdout,
+                "stderr": stderr,
             }
         except Exception as exc:
             result = {

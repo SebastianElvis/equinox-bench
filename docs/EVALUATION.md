@@ -244,10 +244,25 @@ container uses `--network none`, 8 CPUs, 16 GB RAM, and no capabilities.
 
 The request service handles one SANY or TLC request at a time for each run.
 An agent can start more than one wrapper command at the same time. Each wrapper
-starts its 900-second deadline when it creates the request. Time in the service
-queue therefore uses part of that deadline. A wrapper timeout is process
-evidence. It is not an official evaluator verdict. The public process artifact
-stores only the count of these fixed timeout events.
+starts its 1080-second response deadline when it creates the request. Time in
+the service queue and bounded Docker control operations use part of that
+deadline. The service gives the tool container a separate 900-second execution
+deadline after the container starts. The additional wrapper time does not
+increase the tool execution budget.
+
+The service creates a named container and keeps it until it reads the exit
+status and logs. The Docker daemon can finish an operation while its client
+stays open. Therefore, the service uses the state of the named container as
+the lifecycle record. It starts the container, inspects its state, waits for a
+terminal state, reads standard output and standard error, and then removes the
+container. The service stops and reaps a Docker client that stays open after
+the container reaches a terminal state. A stop request force-removes the named
+container and waits for the request-service thread.
+
+A wrapper timeout or a container timeout is process evidence. It is not an
+official evaluator verdict. The public process artifact stores only the count
+of these fixed timeout events. It does not store the tool output or the Docker
+client state.
 
 The benchmark does not check a run on host capacity. The container CPU and
 memory settings are a declared runtime profile, not a scored limit and not an
@@ -531,6 +546,7 @@ tlabench reconcile-evaluation \
   results/k3-terra=codex,gpt-5.6-terra,max \
   --seed 1 --seed 2 --seed 3 \
   --generation-retry-limit 3 \
+  --scoring-retry-limit 3 \
   --behavior-timeout-seconds 600
 ```
 
@@ -545,6 +561,18 @@ the quarantine and stops with an error when an identity reaches the limit.
 Inspect and correct a deterministic provider, CLI, or harness failure before
 you start a new reconciliation command. This limit prevents an unattended
 command from making an unlimited number of paid generation requests.
+
+The scoring retry limit also applies to each run identity during one command.
+The default value is three. The command keeps the last evaluator record and
+stops with an error when an identity reaches the limit. Inspect and correct a
+deterministic evaluator, container, or host failure before you start a new
+reconciliation command. This limit prevents an unattended command from
+repeating the same scoring failure without a limit.
+
+The command resolves the requested evaluator image to one immutable image ID
+before scoring starts. It treats a record from a different evaluator image as
+unsettled. It scores that submission again with the requested image. Thus, the
+final matrix cannot silently reuse a score from an earlier evaluator build.
 
 Add `--through generate` to settle only the generation matrix. Take the
 generation snapshot after that command exits. Then run the command again
