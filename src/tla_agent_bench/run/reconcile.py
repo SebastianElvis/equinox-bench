@@ -3,9 +3,10 @@
 A provider can drop a generation, and an evaluator container can fail. Both
 leave a run that the plan opened but no record settles. This module derives
 the plan again, quarantines each unsettled run, and runs the stage that
-settles it, until nothing remains. The retry interval grows after each pass,
-because a provider outage does not clear in one second. The final audit
-refuses a duplicate run identity and any count other than the planned one.
+settles it. A circuit breaker limits paid generation retries for one command.
+The retry interval grows after each pass, because a provider outage does not
+clear in one second. The final audit refuses a duplicate run identity and any
+count other than the planned one.
 """
 
 from __future__ import annotations
@@ -36,6 +37,9 @@ LIMIT_TERMINATIONS = {
 #: The first retry pause, in seconds, and the cap that the growth reaches.
 FIRST_DELAY = 30
 MAX_DELAY = 300
+
+#: Maximum paid generation retries for one run identity during one command.
+DEFAULT_GENERATION_RETRY_LIMIT = 3
 
 
 @dataclass(frozen=True)
@@ -160,18 +164,46 @@ def _sleep(delay: int) -> int:
     return min(delay * 2, MAX_DELAY)
 
 
+def _positive_int(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be positive")
+    return number
+
+
+def _retry_limit_error(
+    retry_limit: int,
+    exhausted: list[tuple[Configuration, dict[str, Any]]],
+) -> RuntimeError:
+    identities = [
+        f"{configuration.root}/{planned['run_id']}"
+        for configuration, planned in exhausted
+    ]
+    shown = ", ".join(identities[:10])
+    if len(identities) > 10:
+        shown += f", and {len(identities) - 10} more"
+    return RuntimeError(
+        f"the generation retry limit of {retry_limit} was reached for "
+        f"{len(identities)} run(s): {shown}; inspect the quarantine and "
+        "correct the failure before you start a new reconciliation command"
+    )
+
+
 def reconcile_generation(
     configurations: list[Configuration],
     *,
     seeds: list[int],
     quarantine: Path,
     evaluator_image: str,
+    retry_limit: int = DEFAULT_GENERATION_RETRY_LIMIT,
 ) -> None:
-    """Run every planned generation again until each one is eligible."""
+    """Retry each failed generation a bounded number of times."""
 
     delay = FIRST_DELAY
+    retry_counts: dict[tuple[Path, str], int] = {}
     while True:
-        work = []
+        work: list[tuple[Configuration, dict[str, Any]]] = []
+        exhausted: list[tuple[Configuration, dict[str, Any]]] = []
         for configuration in configurations:
             for planned in planned_runs(configuration, seeds):
                 run_id = str(planned["run_id"])
@@ -179,11 +211,19 @@ def reconcile_generation(
                 if record.is_file() and generation_is_eligible(_read_json(record)):
                     continue
                 quarantine_run(configuration, run_id, quarantine)
-                work.append((configuration, planned))
+                identity = (configuration.root, run_id)
+                if retry_counts.get(identity, 0) >= retry_limit:
+                    exhausted.append((configuration, planned))
+                else:
+                    work.append((configuration, planned))
+        if exhausted:
+            raise _retry_limit_error(retry_limit, exhausted)
         if not work:
             return
         print(f"retrying {len(work)} incomplete or provider-failed runs", flush=True)
         for configuration, planned in work:
+            identity = (configuration.root, str(planned["run_id"]))
+            retry_counts[identity] = retry_counts.get(identity, 0) + 1
             _settle(
                 configuration,
                 planned,
@@ -295,6 +335,15 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument(
+        "--generation-retry-limit",
+        type=_positive_int,
+        default=DEFAULT_GENERATION_RETRY_LIMIT,
+        help=(
+            "maximum paid generation retries for one run during this command "
+            f"(default: {DEFAULT_GENERATION_RETRY_LIMIT})"
+        ),
+    )
+    parser.add_argument(
         "--behavior-timeout-seconds",
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
@@ -309,6 +358,7 @@ def run(args: argparse.Namespace) -> int:
         seeds=seeds,
         quarantine=args.quarantine,
         evaluator_image=args.evaluator_image,
+        retry_limit=args.generation_retry_limit,
     )
     if args.through == Stage.GENERATE.value:
         return 0

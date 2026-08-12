@@ -530,6 +530,7 @@ tlabench reconcile-evaluation \
   results/k3-sol=codex,gpt-5.6-sol,max \
   results/k3-terra=codex,gpt-5.6-terra,max \
   --seed 1 --seed 2 --seed 3 \
+  --generation-retry-limit 3 \
   --behavior-timeout-seconds 600
 ```
 
@@ -537,6 +538,13 @@ The reconciliation command keeps a declared limit outcome. It moves a
 provider or CLI failure to its quarantine directory and runs that identity
 again. It also retries an evaluator infrastructure error. It must use the
 campaign comparison budget. A smaller budget changes the measurement.
+
+The generation retry limit applies to each run identity during one command.
+The default value is three. The command preserves the last failed attempt in
+the quarantine and stops with an error when an identity reaches the limit.
+Inspect and correct a deterministic provider, CLI, or harness failure before
+you start a new reconciliation command. This limit prevents an unattended
+command from making an unlimited number of paid generation requests.
 
 Add `--through generate` to settle only the generation matrix. Take the
 generation snapshot after that command exits. Then run the command again
