@@ -19,8 +19,8 @@ Thus, neither behavior direction is downstream of the other.
 \begin{table}[h]
 \centering
 \caption{Gate survival and official acceptance over all planned attempts.
-``1'' is package build, and ``1--3'' adds execution and multiple-state. Gate
-``4'' decides $\Ssrc \subseteq \Sout$, and gate ``5'' decides
+``1'' is the static gate, and ``1--3'' adds execution and vacuity. Gate ``4''
+decides $\Ssrc \subseteq \Sout$, and gate ``5'' decides
 $\Sout \subseteq \Ssrc$. ``Both'' requires gates 4 and 5. ``Official'' also
 applies the accounting limit.}
 \label{tab:survival}
@@ -56,9 +56,9 @@ does not pass.}
 First rejection & Runs \\
 \midrule
 Invalid submission, no gate runs & \InvalidSubmissions{} \\
-G1 package build & \BuildFailures{} \\
+G1 static & \BuildFailures{} \\
 G2 execution & \ExecutionFailures{} \\
-G3 multiple state & \MultipleStateFailures{} \\
+G3 vacuity & \MultipleStateFailures{} \\
 G4 or G5, one direction & \OneDirectionOnly{} \\
 G4 and G5, both directions & \BidirectionalMismatch{} \\
 \midrule
@@ -123,8 +123,8 @@ not identify a causal effect.
 \label{sec:appendix-rq3}
 
 The behavior groups exclude evaluator errors. Each included solution has a
-valid submission. It also passes the build, execution, and multiple-state
-checks. Both behavior checks return a protocol verdict.
+valid submission. It also passes the static, execution, and vacuity gates.
+Both behavior gates return a protocol verdict.
 
 An omitted-behavior failure means that the solution blocks behavior that the
 source allows. An extra-behavior failure means that the solution allows

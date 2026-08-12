@@ -28,13 +28,13 @@
     \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
     \caption{Evaluation. Generation receives only public task input. Afterward,
     a network-disabled evaluator mounts the hidden reference and runs five
-    gates as a funnel: the static, execution, and vacuity checks form a chain,
-    then the equivalence check tests opposite inclusions on the same
+    gates as a funnel: the static, execution, and vacuity gates form a chain,
+    then the equivalence check decides opposite inclusions on the same
     submissions. Their intersection is the acceptance rule. Saved records
     support reporting and rescoring.}
     \label{fig:evaluation}
   \end{subfigure}
-  \caption{TLA+-Equiv constructs source-grounded tasks and evaluates agents
+  \caption{EQUINOX constructs source-grounded tasks and evaluates agents
   against hidden behavioral references.}
   \label{fig:architecture}
 \end{figure*}

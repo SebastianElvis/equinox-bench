@@ -33,8 +33,6 @@ one shot without behavior feedback. The AI agent can run SANY and TLC on its
 own module, but it can compare that module against nothing. It cannot learn
 from its own output that the module is wrong. This is the hardest setting, and
 the records show the cost: \BidirectionalMismatch{} of
-\BehaviorDisagreements{} disagreements fail both directions at once. The
-evaluator already holds a witness behavior for each failed direction. Whether a
-counterexample-guided loop closes this gap is open, and a benchmark that
-returns such a witness must report how much of the hidden reference it gives
-back.
+\BehaviorDisagreements{} disagreements fail both directions at once.
+Section~\ref{sec:intro} states what a counterexample-guided loop would have to
+report.

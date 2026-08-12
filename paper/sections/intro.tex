@@ -1,66 +1,103 @@
 % The policy sources are docs/DATASET.md and docs/EVALUATION.md. Result counts
 % come from records/results-macros.tex and its audited inputs. The 118 tasks
 % import 37 distinct repositories in their admitted task manifests.
+% The run-in headings follow the standard order: background, why the problem
+% matters, the problem, the existing benchmarks, our criterion, contributions,
+% results, and the outlook. Each contribution names the section that delivers
+% it. Keep this section short and keep the sentences short. Every number here
+% returns in Section 5, and every design detail returns in Section 3.
 \section{Introduction}
 \label{sec:intro}
 
+\paragraph{Background.}
 The distributed computing community writes TLA+ specifications to state what a
-protocol may do and to check that it stays safe and makes progress. TLA+
-describes a system as a transition relation, TLC explores its finite reachable
-state space \citep{lamport1994tla,lamport2002specifying,yu1999tlc}, and PlusCal
-provides an algorithm-like syntax \citep{lamport2009pluscal}. Engineering teams
-find concurrency defects this way that testing and design review miss
-\citep{newcombe2015amazon}. Writing the specification is the expensive step and
-needs a scarce skill. This paper asks whether an AI agent can write one, and how
-we would know that it did.
+protocol may do, and TLC explores the finite reachable state space to check
+them \citep{lamport1994tla,lamport2002specifying,yu1999tlc}. PlusCal adds an
+algorithm-like syntax \citep{lamport2009pluscal}. Engineering teams use this
+method to find concurrency defects that testing and design review miss
+\citep{newcombe2015amazon}. Writing the specification is the expensive step, and
+it needs a scarce skill. This paper asks whether an AI agent can write one, and
+how we would know that it did.
 
-Specification generation is not code generation in another syntax. An
-executable specification must contain the complete transition relation. One
-omitted enabled action removes a required execution. One extra enabled action
-admits behavior that the protocol does not permit. Either fault can be absent
-from any single test run.
+\paragraph{Why an AI agent for formal verification matters.}
+The second question decides the first. An AI agent helps here only if a machine
+can check what the agent produces. A test suite reports one execution. A model
+checker decides every execution at a finite scope, and it returns a
+counterexample when the module is wrong. The AI agent therefore receives a
+verdict that it did not write itself. That verdict must come from outside: an AI
+agent that reviews its own reasoning does not reliably improve it, and it can
+degrade it \citep{huang2024selfcorrect}. Formal mathematics already shows the
+payoff. A machine checks every step there, so a system can train against the
+checker and not against human labels, and such systems now reach olympiad level
+\citep{trinh2024alphageometry,hubert2025alphaproof}.
+\citet{spencer2026tlaprover} run the same loop for TLA+, with TLC as the reward
+signal and no learned reward model. Formal verification is therefore the first
+place where an AI agent can improve on protocol work and not only produce it.
 
-Current natural-language-to-TLA+ benchmarks test syntax, execution, declared
+\paragraph{The problem.}
+A specification denotes a set of behaviors, so it must contain the complete
+transition relation. One omitted action removes a required execution. One extra
+action admits behavior that the protocol forbids. Any single run can miss either
+fault. An acceptance criterion must therefore decide the transition relation,
+and not a sample of it.
+
+\paragraph{Existing benchmarks.}
+Current natural-language-to-TLA+ benchmarks check syntax, execution, declared
 properties, or vacuity \citep{bisharat2026tlaplus,spencer2026tlaprover,
-bisharat2026tlabench,cao2025informal}. These tests establish useful facts, but
-not that a candidate recovered the intended transition relation. A property set
-constrains behavior but does not define it.
-A restrictive candidate can satisfy every safety property by reaching too few
-states. A permissive candidate can add a transition that no declared property
-mentions. Both candidates can parse and run.
+bisharat2026tlabench,cao2025informal}, and Table~\ref{tab:benchmark-comparison}
+records what each one decides. A property set constrains behavior, but it does
+not define it. The strongest prior criterion states this limit itself.
+\citet{bisharat2026tlabench} report that their oracle decides property
+satisfaction for one configuration, and not correctness in general. They also
+report that the correct rate moves sixfold, from 10.0\% to 1.7\%, when only the
+grading choices vary. An AI agent that works against such a check learns to
+write a module that runs, not one that is right.
 
-An acceptance test for the full transition relation needs a behavioral
-reference and comparisons in both directions. TLA+-Equiv supplies both. Let
-\Ssrc{} contain the behaviors of a hidden source module and \Sout{} contain
-those of the AI agent output. Both sets use the declared observable variables
-at one finite scope. The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted
-behavior and \(\Sout\subseteq\Ssrc\) for extra behavior. It accepts only when
-both hold.
+\paragraph{Our criterion.}
+The two-way check is not ours. \citet{liu2025beq} accept a formal statement only
+when it and a reference statement prove each other, and
+\citet{poiroux2025autoformalization} decide that check symbolically. CLEVER
+proves the candidate equal to a held-out reference \citep{thakur2025clever}. We
+move the criterion from logical statements to transition systems, where a model
+checker decides the two directions that an incomplete proof search can miss.
+Let \Ssrc{} and \Sout{} hold the behaviors of a hidden source module and of the
+AI agent output, over the declared observable
+variables at one finite scope. The evaluator checks \(\Ssrc\subseteq\Sout\) for
+omitted behavior and \(\Sout\subseteq\Ssrc\) for extra behavior. It accepts only
+when both hold.
 
-We make three contributions:
-
+\paragraph{Contributions.}
 \begin{itemize}
-\item We bring the two-way equivalence test, which prior work applies to
-logical statements \citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}, to TLA+ specifications: a model checker decides both
-directions against a reference module held in a private evaluator.
+\item We move the two-way equivalence check to TLA+ specifications. A model
+checker decides both directions against a reference module that stays inside a
+private evaluator (Section~\ref{sec:design-inclusion}).
 \item We construct 118 tasks from executable modules in 37 public
-repositories. Each task uses the published module as its hidden reference;
-curators do not write or repair the protocol.
-\item We evaluate four AI agents, two command-line interfaces with two models
-each, on \AttemptsPerTask{} attempts per task, and release the submissions and
-privacy-safe run, score, control, and audit records.
+repositories. The published module is the hidden reference, and curators do not
+repair the protocol (Section~\ref{sec:design-curation}).
+\item We evaluate four AI agents on \AttemptsPerTask{} attempts per task, and
+we release the submissions, the evaluator controls, and privacy-safe records
+(Sections~\ref{sec:setup} and~\ref{sec:results}).
 \end{itemize}
 
-The results separate executability from equivalence.
-\MultipleStateSurvivors{} of \CampaignRuns{} attempts build, execute, and reach
-multiple states, but only \EquivalencePasses{} pass both behavior gates before
-the accounting limit. The two directions are both necessary:
-\BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements fail both,
-while each direction alone accepts candidates that the other rejects. Tasks
-with at most four observable variables pass \SmallInterfaceRate\%, compared
-with \LargeInterfaceRate\% for larger interfaces.
+\paragraph{Results.}
+The equivalence check cuts the rate sharply. A check that stops at execution
+would report \MultipleStateRate\%, because \MultipleStateSurvivors{} of
+\CampaignRuns{} attempts build, execute, and reach multiple states. The
+equivalence check reports \EquivalenceRate\%, and the accounting limit leaves
+\OfficialPassRate\%. The failures are not near misses:
+\BidirectionalMismatch{} of \BehaviorDisagreements{} disagreements omit required
+behavior and admit forbidden behavior at the same time. A larger budget does not
+close the gap, because failed attempts already use \FailedPassedTokenRatio{}
+times the token median of successful attempts. The four AI agents also fail
+together, and \NeverPassTasks{} of the \TaskCount{} tasks pass for no AI agent.
 
-These results do not rank models or prove general correctness. Every verdict
-is agreement with one published module, projected on a declared interface, at
-one finite scope.
+\paragraph{Outlook.}
+These results give three directions for a better AI agent. First, the agent must
+not trust its own tools too far. SANY and TLC certify that a module runs, which
+is the \MultipleStateRate\% figure and not the \EquivalenceRate\% one. Second,
+the agent needs a behavioral reference that it does not own, so it must write
+positive and negative examples from the description and rerun them after each
+change (Section~\ref{sec:results-failure}). Third, repair must work in both
+directions, because most wrong modules are too permissive and too restrictive at
+once. Every verdict here is agreement with one published module at one finite
+scope, and the results do not rank models.

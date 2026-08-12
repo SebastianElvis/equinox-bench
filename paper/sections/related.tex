@@ -3,8 +3,6 @@
 \section{Related Work}
 \label{sec:related}
 
-\input{tables/benchmark-comparison}
-
 \paragraph{Natural-language-to-TLA+ benchmarks.}
 Table~\ref{tab:benchmark-comparison} compares the closest work. FormalLM
 separates parser acceptance from checker acceptance, which measures whether a
@@ -18,7 +16,7 @@ named property carry weight \citep{bisharat2026tlabench}. This is the strongest
 prior criterion, and it is exact for those properties at the declared scope.
 
 Two limits remain. Only 291 of the 403 configurations name a property, and the
-paper states that it does not certify equality of behavior. TLA+-Equiv instead
+paper states that it does not certify equality of behavior. EQUINOX instead
 compares both behavior sets against a hidden reference. Equality at the declared
 scope entails agreement on all stutter-insensitive properties over the observed
 variables, but the converse fails because a property set can leave behavior

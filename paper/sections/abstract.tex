@@ -1,18 +1,24 @@
 % Result counts come from records/results-macros.tex. The audited inputs are in
 % paper/records/. Task provenance comes from the admitted task manifests.
-An executable TLA+ specification can parse, run, and satisfy its declared
-properties while still describing a different protocol. It can omit required
-behavior, admit forbidden behavior, or both.
+% Three paragraphs: the gap, the benchmark and its criterion, the results.
+The distributed computing community writes TLA+ specifications to state what a
+protocol may do. Writing one is expensive and needs a scarce skill, so an AI
+agent could help. An AI agent helps only if a machine can check what it writes.
+Current natural-language-to-TLA+ benchmarks accept a module that parses, runs,
+and satisfies its declared properties. A module can pass all three checks and
+still describe a different protocol. It can omit required behavior, admit
+forbidden behavior, or both.
 
-We present TLA+-Equiv, 118 protocol formalization tasks scored by bounded trace
-equivalence. A private, network-isolated evaluator compares each candidate with
-a hidden published module in both directions at one finite scope.
+We present EQUINOX, \TaskCount{} protocol formalization tasks scored by
+bounded trace equivalence. Each task uses a published module as a hidden
+reference. A private, network-isolated evaluator compares the candidate and the
+reference in both directions at one finite scope, and it passes no mutated
+reference.
 
 Four AI agents, two command-line interfaces with two models each, pass
-\OpusRate\%, \SonnetRate\%, \SolRate\%, and \TerraRate\% of their 118 attempts.
-Of \CampaignRuns{} total attempts, \MultipleStateSurvivors{} build, execute,
-and reach multiple states, but only \EquivalencePasses{} pass both behavior
-gates. The accounting limit leaves \OfficialPasses{} official passes. Of the
-\BehaviorDisagreements{} behavior disagreements, \BidirectionalMismatch{} both
-admit forbidden behavior and omit required behavior. We release all tasks and
-run records.
+\OfficialPassRate\% of \CampaignRuns{} attempts. No AI agent passes
+\NeverPassTasks{} of the \TaskCount{} tasks. A check that stops at execution
+would report \MultipleStateRate\%, where the equivalence check reports
+\EquivalenceRate\%. Of \BehaviorDisagreements{} behavior disagreements,
+\BidirectionalMismatch{} omit required behavior and admit forbidden behavior at
+the same time. We release all tasks and run records.
