@@ -263,12 +263,9 @@ def score_task(
             )
         )
 
-        # The candidate names its own finite configuration. A candidate that
-        # declares none has nothing to execute, so the check fails.
-        configuration = (
-            manifest.configurations[0] if manifest.configurations else None
-        )
-        if build_passed and configuration is not None:
+        # The submission contract requires exactly one finite configuration.
+        configuration = manifest.configurations[0]
+        if build_passed:
             result = toolchain.tlc(
                 "Solution.tla",
                 work,
@@ -333,7 +330,10 @@ def score_task(
     return TaskResult(
         task_id=task.task_id,
         task_digest=directory_digest(task_root),
-        submission_digest=directory_digest(submission_root),
+        submission_digest=directory_digest(
+            submission_root,
+            include_runtime_artifacts=True,
+        ),
         passed=all(item.verdict == "pass" for item in checks),
         infrastructure_error=", ".join(blocked) or None,
         checks=checks,

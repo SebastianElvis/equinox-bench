@@ -1,8 +1,9 @@
 """Export the agent submissions that support public result analysis.
 
 Raw result trees contain event logs, temporary paths, and tool requests.
-Those files are not public evidence. This module preserves the exact declared
-submission files. It also preserves the scorer digest of the full directory.
+Those files are not public evidence. This module preserves public-safe
+declared submission files. It records a digest for each omitted declared file
+and for the full directory.
 """
 
 from __future__ import annotations
@@ -10,16 +11,29 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 from typing import Any, Mapping
 
 from ..evaluator import MAX_SUBMISSION_BYTES, MAX_SUBMISSION_FILES
-from ..io import DIGEST_IGNORED_NAMES
+from ..io import directory_digest
 from ..run.records import submission_dir
 from .runs import read_json
 
 MAX_ARCHIVED_SUBMISSION_FILES = 1_024
 MAX_ARCHIVED_SUBMISSION_BYTES = 5_000_000
+PRIVATE_TEXT_PATTERN = (
+    r"(?:/Users/|/home/|/tmp/|/var/folders/|/private/(?:tmp|var)/|"
+    r"[A-Za-z]:\\|file://|"
+    r"event_log\.jsonl|hidden-eval-data|source-adapter|behavior\.cfg|"
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----|Bearer\s+|"
+    r"(?:api[_-]?key|auth[_-]?token|access[_-]?token|secret[_-]?access[_-]?key|"
+    r"authorization|password|secret|token)\s*[\"']?\s*[:=])"
+)
+PRIVATE_TEXT = re.compile(
+    PRIVATE_TEXT_PATTERN.encode(),
+    re.IGNORECASE,
+)
 
 
 def _safe_declared_path(value: Any) -> str:
@@ -57,7 +71,26 @@ def submission_files_digest(
     return f"sha256:{digest.hexdigest()}"
 
 
-def _submission_files(root: Path) -> tuple[dict[str, str], dict[str, str]]:
+def submission_evidence_digest(
+    archive_digest: str,
+    omitted_files: Mapping[str, str],
+) -> str:
+    """Bind the public archive digest to each omitted declared file digest."""
+
+    digest = hashlib.sha256()
+    digest.update(archive_digest.encode())
+    digest.update(b"\0")
+    for relative, file_digest in sorted(omitted_files.items()):
+        digest.update(relative.encode())
+        digest.update(b"\0")
+        digest.update(file_digest.encode())
+        digest.update(b"\0")
+    return f"sha256:{digest.hexdigest()}"
+
+
+def _submission_files(
+    root: Path,
+) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
     if not root.is_dir():
         raise ValueError(f"saved submission is missing: {root}")
     paths: list[Path] = []
@@ -66,68 +99,68 @@ def _submission_files(root: Path) -> tuple[dict[str, str], dict[str, str]]:
             raise ValueError("saved submission contains a symbolic link")
         if not path.is_file():
             continue
-        relative_path = path.relative_to(root)
-        if (
-            any(part in DIGEST_IGNORED_NAMES for part in relative_path.parts)
-            or path.suffix == ".pyc"
-        ):
-            continue
         paths.append(path)
-    byte_count = sum(path.stat().st_size for path in paths)
-    if len(paths) > MAX_SUBMISSION_FILES or byte_count > MAX_SUBMISSION_BYTES:
-        manifest_path = root / "submission.json"
-        try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        except (OSError, TypeError, UnicodeError, ValueError) as exc:
-            raise ValueError(
-                "oversize saved submission has no usable manifest"
-            ) from exc
-        if not isinstance(manifest, dict):
-            raise ValueError("saved submission manifest is not an object")
-        try:
-            configurations = manifest["configurations"]
-            auxiliary_files = manifest["auxiliary_files"]
-        except KeyError as exc:
-            raise ValueError(
-                "oversize saved submission has no usable manifest"
-            ) from exc
+    manifest_path = root / "submission.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        configurations = manifest["configurations"]
+        auxiliary_files = manifest["auxiliary_files"]
+    except (KeyError, OSError, TypeError, UnicodeError, ValueError):
+        declared = {"Solution.tla", "submission.json"}
+    else:
         if not isinstance(configurations, list) or not isinstance(
             auxiliary_files, list
         ):
-            raise ValueError("saved submission manifest has no file list")
-        declared = {
-            _safe_declared_path(value)
-            for value in [
-                "Solution.tla",
-                "submission.json",
-                *configurations,
-                *auxiliary_files,
-            ]
-        }
-        paths = [root / relative for relative in sorted(declared)]
-        if not all(path.is_file() for path in paths):
-            raise ValueError("saved submission has a missing declared file")
+            declared = {"Solution.tla", "submission.json"}
+        else:
+            try:
+                declared = {
+                    _safe_declared_path(value)
+                    for value in [
+                        "Solution.tla",
+                        "submission.json",
+                        *configurations,
+                        *auxiliary_files,
+                    ]
+                }
+            except ValueError:
+                declared = {"Solution.tla", "submission.json"}
+    paths = [root / relative for relative in sorted(declared)]
+    paths = [path for path in paths if path.is_file()]
 
     files: dict[str, str] = {}
     binary_files: dict[str, str] = {}
+    omitted_files: dict[str, str] = {}
     byte_count = 0
     for path in paths:
         relative_path = path.relative_to(root)
         relative = relative_path.as_posix()
         data = path.read_bytes()
         byte_count += len(data)
+        if (
+            path.suffix.lower() not in {".tla", ".cfg", ".json"}
+            or (path.suffix.lower() == ".json" and relative != "submission.json")
+            or (
+            PRIVATE_TEXT.search(data) is not None
+            )
+        ):
+            omitted_files[relative] = hashlib.sha256(data).hexdigest()
+            continue
         try:
             files[relative] = data.decode("utf-8")
         except UnicodeDecodeError:
             binary_files[relative] = base64.b64encode(data).decode("ascii")
-    if len(files) + len(binary_files) > MAX_ARCHIVED_SUBMISSION_FILES:
+    if (
+        len(files) + len(binary_files) + len(omitted_files)
+        > MAX_ARCHIVED_SUBMISSION_FILES
+    ):
         raise ValueError(
             "saved submission archive contains more than "
             f"{MAX_ARCHIVED_SUBMISSION_FILES} declared files"
         )
     if byte_count > MAX_ARCHIVED_SUBMISSION_BYTES:
         raise ValueError("saved submission archive exceeds 5 MB")
-    return files, binary_files
+    return files, binary_files, omitted_files
 
 
 def export_agent_submissions(result_roots: list[Path]) -> dict[str, Any]:
@@ -149,11 +182,19 @@ def export_agent_submissions(result_roots: list[Path]) -> dict[str, Any]:
                     "cannot export duplicate agent-model-task-seed submissions"
                 )
             identities.add(identity)
-            files, binary_files = _submission_files(
-                submission_dir(path.parent, run)
+            saved_submission = submission_dir(path.parent, run)
+            files, binary_files, omitted_files = _submission_files(
+                saved_submission
             )
             archive_digest = submission_files_digest(files, binary_files)
-            full_digest = run.get("submission_digest") or archive_digest
+            evidence_digest = submission_evidence_digest(
+                archive_digest,
+                omitted_files,
+            )
+            full_digest = run.get("submission_digest") or directory_digest(
+                saved_submission,
+                include_runtime_artifacts=True,
+            )
             records.append(
                 {
                     "agent": identity[0],
@@ -164,6 +205,8 @@ def export_agent_submissions(result_roots: list[Path]) -> dict[str, Any]:
                     "archive_digest": archive_digest,
                     "files": files,
                     "binary_files": binary_files,
+                    "omitted_file_digests": omitted_files,
+                    "evidence_digest": evidence_digest,
                 }
             )
     records.sort(
@@ -175,13 +218,14 @@ def export_agent_submissions(result_roots: list[Path]) -> dict[str, Any]:
         )
     )
     return {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "kind": "clean_evaluation_agent_submissions",
         "note": (
-            "Exact declared files from each saved submission. UTF-8 files "
-            "contain text. Other declared files use base64. An invalid "
-            "submission can contain undeclared scratch files. The archive "
-            "omits those files but keeps the full scorer digest. Raw event "
+            "Public-safe declared files from each saved submission. UTF-8 "
+            "files contain text. Other declared files use base64. The record "
+            "keeps a SHA-256 for each omitted declared file and the full "
+            "scorer digest. The private raw repository keeps all bytes. "
+            "Undeclared scratch files are absent. Raw event "
             "logs, tool requests, prompts, evaluator records, and local paths "
             "are absent."
         ),

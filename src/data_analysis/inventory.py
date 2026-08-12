@@ -145,7 +145,7 @@ def _package_lines(rows: list[PackageRow]) -> list[str]:
             f"\\quad \\texttt{{{_tex(row.task_id)}}} & "
             f"\\texttt{{{_tex(row.root_module)}}} & "
             f"{_tex(row.family)} & "
-            f"{'yes' if row.scored else '---'} \\\\"
+            f"{'yes' if row.bounded else '---'} \\\\"
         )
     return lines
 
@@ -172,6 +172,7 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
         chunks.extend(
             rest[start : start + per_page] for start in range(0, len(rest), per_page)
         )
+    bounded = sum(1 for row in rows if row.bounded)
     scored = sum(1 for row in rows if row.scored)
     tables = []
     for index, chunk in enumerate(chunks):
@@ -184,11 +185,12 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
                 "SHA-256, and the paths and hashes of every dependency. "
                 "\\texttt{Protocol family} is the family of "
                 "Table~\\ref{tab:task-families}, which also fixes the "
-                "domain. \\texttt{Scored} marks the "
-                f"{scored} packages that satisfy bounded execution and "
-                "are eligible for a new score plan; a frozen experiment plan "
-                "can keep an earlier subset. A dash marks a package that "
-                "stays in the collection with its recorded defect. "
+                "domain. \\texttt{Bounded} marks the "
+                f"{bounded} packages that satisfy bounded execution. "
+                "The official score plan also requires a complete private "
+                f"source-state alias map. It contains {scored} packages. A dash "
+                "marks a package that stays in the collection with its "
+                "recorded defect. "
                 "Table~\\ref{tab:source-inventory} gives the pinned revision "
                 "and the license of each project. The table continues over "
                 f"{len(chunks)} pages."
@@ -213,7 +215,7 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
                     "\\renewcommand{\\arraystretch}{0.95}",
                     "\\begin{tabular}{@{}llll@{}}",
                     "\\toprule",
-                    "Task package & Root module & Protocol family & Scored \\\\",
+                    "Task package & Root module & Protocol family & Bounded \\\\",
                     "\\midrule",
                     "\n".join(chunk),
                     "\\bottomrule",
@@ -242,10 +244,11 @@ def render_families(rows: list[PackageRow]) -> str:
 
     order = list(CATEGORY_LABELS.values())
     committed = Counter(row.family for row in rows)
-    scored = Counter(row.family for row in rows if row.scored)
+    bounded = Counter(row.family for row in rows if row.bounded)
+    scored = sum(1 for row in rows if row.scored)
     lines = [
         f"{_tex(family)} & {DOMAIN_LABELS[_family_domain(rows, family)]} & "
-        f"{committed[family]} & {scored[family]} \\\\"
+        f"{committed[family]} & {bounded[family]} \\\\"
         for family in order
         if committed[family]
     ]
@@ -254,9 +257,10 @@ def render_families(rows: list[PackageRow]) -> str:
         "\\texttt{Domain} is \\texttt{dist.} for distributed and "
         "\\texttt{conc.} for concurrent; the family fixes it. "
         "\\texttt{Committed} counts every imported task package and "
-        "\\texttt{Scored} the packages that satisfy bounded execution and "
-        "are eligible for a new score plan. A frozen experiment plan can keep "
-        "an earlier subset. Table~\\ref{tab:task-inventory} names the "
+        "\\texttt{Bounded} the packages that satisfy bounded execution. "
+        "The official score plan also requires a complete private "
+        f"source-state alias map and contains {scored} packages. "
+        "Table~\\ref{tab:task-inventory} names the "
         "family of every package."
     )
     return "\n".join(
@@ -272,11 +276,11 @@ def render_families(rows: list[PackageRow]) -> str:
             "\\setlength{\\tabcolsep}{4pt}",
             "\\begin{tabular}{@{}llrr@{}}",
             "\\toprule",
-            "Protocol family & Domain & Committed & Scored \\\\",
+            "Protocol family & Domain & Committed & Bounded \\\\",
             "\\midrule",
             "\n".join(lines),
             "\\midrule",
-            f"Total & --- & {len(rows)} & {sum(scored.values())} \\\\",
+            f"Total & --- & {len(rows)} & {sum(bounded.values())} \\\\",
             "\\bottomrule",
             "\\end{tabular}",
             "\\end{table}",

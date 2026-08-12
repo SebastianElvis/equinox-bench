@@ -508,6 +508,16 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     run_eval.add_argument(
+        "--preserve-existing-plan",
+        action="store_true",
+        help="validate and use plan.json without replacing its task set",
+    )
+    run_eval.add_argument(
+        "--no-write-plan",
+        action="store_true",
+        help="run the selected stages without replacing plan.json",
+    )
+    run_eval.add_argument(
         "--rescore",
         action="store_true",
         help="run the evaluator again on records that already carry a score",
@@ -762,6 +772,8 @@ def main(argv: list[str] | None = None) -> int:
                 behavior_timeout_seconds=args.behavior_timeout_seconds,
                 preflight=args.preflight,
                 generate_jobs=args.generate_jobs,
+                preserve_existing_plan=args.preserve_existing_plan,
+                write_plan=not args.no_write_plan,
             )
             print(json.dumps(summary, indent=2, sort_keys=True))
             return 0

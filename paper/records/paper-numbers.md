@@ -13,9 +13,10 @@ is wrong.
 
 - The repository contains 207 task packages from 52 repositories.
 - The `source_record` property is satisfied for 201 packages.
-- The `bounded_execution` property is satisfied for 118 packages.
+- The `bounded_execution` property is satisfied for 119 packages.
 - The `task_definition` property is satisfied for 206 packages.
-- All 118 packages that satisfy bounded execution enter the score plan.
+- The score plan contains the 118 bounded packages that also have a complete
+  private source-state alias map.
 - The release contains the 201 packages with complete license records.
 
 ## Clean run matrix

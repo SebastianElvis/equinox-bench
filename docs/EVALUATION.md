@@ -363,11 +363,13 @@ forwarded through the Docker boundary. The container CPU quota and TLC worker
 count are separate controls and both are recorded by the scoring invocation.
 
 The Python validator rejects symbolic links, path traversal, undeclared files,
-unexpected file types, incorrect entry modules, and evaluator/submission
-filename collisions. A submission may include a byte-identical copy of a
+oversize packages, incorrect entry modules, and evaluator/submission filename
+collisions. A submission may include a byte-identical copy of a
 task-supplied public module so that local module resolution works; altered
 copies and all private-file collisions are rejected. These checks are defense
 in depth and do not replace the container boundary.
+The validator also rejects standard-module shadow files and reserved runtime
+artifact paths. It requires exactly one declared `.cfg` file.
 
 The private service must redact the pinned source module names, the behavior
 contract, the counterexample states of the two source comparisons, the
@@ -548,10 +550,10 @@ an idle host and took three to five minutes beside eight generating agents. Run
 A score that a contended host produced is not a measurement. Re-score it with
 `--rescore` rather than keeping it.
 
-Run the four commands again to resume. The plan is a pure function of the
-dataset index, the model, the reasoning effort, and the seed set. Thus, a
-second run rebuilds the same 354 identities and reuses every run that already
-holds a record. Nothing is generated or scored twice.
+Add `--preserve-existing-plan` when you run one of the four commands again.
+The option validates the saved plan against the current task packages. It does
+not replace the frozen task set. The command reuses each run that already has a
+terminal record. It does not generate or score that identity again.
 
 Add `--through generate` to stop before scoring. Generation reads no behavior
 contract, so it can finish while an evaluator repair is still in progress.
@@ -570,10 +572,13 @@ tlabench reconcile-evaluation \
   --seed 1 --seed 2 --seed 3 \
   --generation-retry-limit 3 \
   --scoring-retry-limit 3 \
+  --preserve-existing-plans \
   --behavior-timeout-seconds 600
 ```
 
-The reconciliation command keeps a declared limit outcome. It moves a
+The `--preserve-existing-plans` option validates each saved plan against the
+current task packages. It does not replace the frozen task set. The
+reconciliation command keeps a declared limit outcome. It moves a
 provider or CLI failure to its quarantine directory and runs that identity
 again. It also retries an evaluator infrastructure error. It must use the
 campaign comparison budget. A smaller budget changes the measurement.
@@ -679,8 +684,8 @@ Create a public checkpoint while generation or scoring is in progress:
 uv run tlabench snapshot-generation results/<campaign>/*
 ```
 
-This command writes the current generation records, exact declared submission
-files, and count-only process evidence to `paper/records/`. The generation checkpoint
+This command writes the current generation records, public-safe declared
+submission files, and count-only process evidence to `paper/records/`. The generation checkpoint
 keeps the terminal status, resource counts, budget status, submission status,
 agent version, limits, task features, and run times. It removes raw paths,
 prompts, event logs, stderr, tool output, submission text, and evaluator
@@ -689,7 +694,7 @@ retry artifact preserves an attempt that the reconciliation stage replaces.
 The checkpoint records generation eligibility before scoring. A later
 evaluator infrastructure error does not change that field.
 
-Preserve the exact declared agent submission files in a separate public record:
+Preserve public-safe declared agent submission files in a separate public record:
 
 ```sh
 uv run tlabench export-agent-submissions \
@@ -697,13 +702,13 @@ uv run tlabench export-agent-submissions \
   --output paper/records/clean-agent-submissions.json
 ```
 
-This record stores UTF-8 files as text and other declared files as base64. It
-does not store prompts, event logs, tool requests, evaluator records, or
-workspace paths. It rejects symbolic links and unsafe paths. An invalid
-submission directory can exceed the evaluator limits because of undeclared
-scratch files. In that case, the record archives only the declared files. It
-keeps the full scorer digest and adds a digest for the archived files. The
-public artifact audit verifies both digests and every run identity.
+This record stores public-safe UTF-8 files as text and public-safe binary files
+as base64. It omits an arbitrary auxiliary file or private-looking text. It
+stores a SHA-256 for each omitted declared file. The private raw repository
+stores all bytes. The public record does not store prompts, event logs, tool
+requests, evaluator records, or workspace paths. It rejects symbolic links and
+unsafe paths. It keeps the full scorer digest and adds a digest for the public
+files. The public artifact audit verifies the digests and every run identity.
 
 The process evidence stores one count-only row for each run. It retains the
 public identity, outcome, failure signature, submission status, and declared

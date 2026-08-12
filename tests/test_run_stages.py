@@ -15,12 +15,14 @@ import pytest
 from pydantic import ValidationError
 
 from tla_agent_bench.executor import OFFICIAL_ACCOUNTING_TOKENS, AgentKind
+from tla_agent_bench.io import sha256_file
 from tla_agent_bench.run.stages import (
     STAGE_ORDER,
     ScoredPlan,
     PlannedScoredRun,
     Stage,
     run_generate_stage,
+    run_evaluation,
     plan_scored_evaluation,
     score_archived_run,
     run_score_stage,
@@ -43,6 +45,9 @@ def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
     ]
     return ScoredPlan(
         dataset_metadata_path="dataset/metadata.yaml",
+        dataset_metadata_sha256=sha256_file(
+            Path(__file__).resolve().parents[1] / "dataset/metadata.yaml"
+        ),
         agent=AgentKind.CLAUDE,
         model="claude-opus-5",
         reasoning_effort="high",
@@ -120,7 +125,7 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
 
     assert len(plan.task_ids) == SCORED_TASK_COUNT
-    assert plan.schema_version == "3.0"
+    assert plan.schema_version == "4.0"
     assert plan.reasoning_effort == "max"
     assert {run.reasoning_effort for run in plan.runs} == {"max"}
     for run in plan.runs:
@@ -131,6 +136,86 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
         assert (
             task_root / "hidden-eval-data/behavior.cfg"
         ).is_file()
+
+
+def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="gpt-5.6-sol",
+        effort="max",
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+    )
+    plan.dataset_metadata_path = "/another/checkout/dataset/metadata.yaml"
+    result_root = tmp_path / "results"
+    result_root.mkdir()
+    plan_path = result_root / "plan.json"
+    plan_path.write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+    original = plan_path.read_bytes()
+
+    summary = run_evaluation(
+        result_root=result_root,
+        agent=AgentKind.CODEX,
+        model="gpt-5.6-sol",
+        effort="max",
+        seeds=[1],
+        start=Stage.PLAN,
+        through=Stage.PLAN,
+        preserve_existing_plan=True,
+    )
+
+    assert summary["run_count"] == 1
+    assert plan_path.read_bytes() == original
+
+
+def test_run_evaluation_rejects_a_changed_dataset_digest(
+    tmp_path: Path,
+) -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="gpt-5.6-sol",
+        effort="max",
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+    )
+    plan.dataset_metadata_sha256 = "0" * 64
+    result_root = tmp_path / "results"
+    result_root.mkdir()
+    (result_root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="current task contracts"):
+        run_evaluation(
+            result_root=result_root,
+            agent=AgentKind.CODEX,
+            model="gpt-5.6-sol",
+            effort="max",
+            seeds=[1],
+            start=Stage.PLAN,
+            through=Stage.PLAN,
+            preserve_existing_plan=True,
+        )
+
+
+def test_no_write_plan_requires_a_frozen_or_narrow_plan(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(ValueError, match="requires"):
+        run_evaluation(
+            result_root=tmp_path / "results",
+            agent=AgentKind.CODEX,
+            model="gpt-5.6-sol",
+            effort="max",
+            seeds=[1],
+            start=Stage.PLAN,
+            through=Stage.PLAN,
+            write_plan=False,
+        )
 
 
 def test_generate_skips_a_run_that_already_terminated(tmp_path: Path) -> None:
@@ -300,7 +385,7 @@ def test_archived_score_records_the_resolved_evaluator_image(
         assert image == pinned
         assert behavior_timeout_seconds == 600
         return {
-            "schema_version": "3.0",
+            "schema_version": "4.0",
             "task_id": "alpha",
             "task_digest": "sha256:" + "b" * 64,
             "submission_digest": "sha256:" + "c" * 64,

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import base64
+import hashlib
 from pathlib import Path
 
 import pytest
@@ -96,7 +97,6 @@ def test_export_agent_submissions_keeps_exact_candidate_files(
     ]
     record = payload["records"][1]
     assert set(record["files"]) == {
-        "Probe.cfg",
         "Solution.cfg",
         "Solution.tla",
         "submission.json",
@@ -105,7 +105,7 @@ def test_export_agent_submissions_keeps_exact_candidate_files(
     assert record["submission_digest"] == directory_digest(
         first / "workspace" / "submission"
     )
-    assert record["archive_digest"] == record["submission_digest"]
+    assert record["archive_digest"] != record["submission_digest"]
     assert "/Users/private" not in json.dumps(payload)
 
 
@@ -120,18 +120,57 @@ def test_export_agent_submissions_preserves_a_binary_file(
         seed=1,
     )
     data = b"\x00\xff\x01state"
-    (run / "workspace" / "submission" / "states.bin").write_bytes(data)
+    submission = run / "workspace" / "submission"
+    (submission / "states.bin").write_bytes(data)
+    manifest_path = submission / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = ["states.bin"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
     payload = export_agent_submissions([tmp_path / "root"])
 
     record = payload["records"][0]
-    assert record["binary_files"] == {
-        "states.bin": base64.b64encode(data).decode("ascii")
+    assert record["binary_files"] == {}
+    assert record["omitted_file_digests"] == {
+        "states.bin": hashlib.sha256(data).hexdigest()
     }
+    assert record["evidence_digest"].startswith("sha256:")
     assert record["submission_digest"] == directory_digest(
         run / "workspace" / "submission"
     )
-    assert record["archive_digest"] == record["submission_digest"]
+    assert record["archive_digest"] != record["submission_digest"]
+
+
+def test_export_agent_submissions_preserves_a_reserved_runtime_file(
+    tmp_path: Path,
+) -> None:
+    run = _run(
+        tmp_path / "root",
+        agent="codex",
+        model="model-a",
+        task="task-a",
+        seed=1,
+    )
+    submission = run / "workspace" / "submission"
+    data = b"\x00\xffcandidate runtime artifact"
+    (submission / "probe.pyc").write_bytes(data)
+    manifest_path = submission / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = ["probe.pyc"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    payload = export_agent_submissions([tmp_path / "root"])
+
+    record = payload["records"][0]
+    assert record["binary_files"] == {}
+    assert record["omitted_file_digests"] == {
+        "probe.pyc": hashlib.sha256(data).hexdigest()
+    }
+    assert record["evidence_digest"].startswith("sha256:")
+    assert record["archive_digest"] != directory_digest(
+        submission,
+        include_runtime_artifacts=True,
+    )
 
 
 def test_export_agent_submissions_rejects_a_symbolic_link(
@@ -183,7 +222,7 @@ def test_export_agent_submissions_archives_only_declared_oversize_files(
     assert record["archive_digest"] != full_digest
 
 
-def test_export_agent_submissions_rejects_an_unsafe_declared_path(
+def test_export_agent_submissions_falls_back_for_an_unsafe_declared_path(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     run = _run(
@@ -204,5 +243,61 @@ def test_export_agent_submissions_rejects_an_unsafe_declared_path(
     (submission / "scratch.bin").write_bytes(b"scratch")
     monkeypatch.setattr(submissions, "MAX_SUBMISSION_FILES", 3)
 
-    with pytest.raises(ValueError, match="unsafe path"):
-        export_agent_submissions([tmp_path / "root"])
+    payload = export_agent_submissions([tmp_path / "root"])
+
+    assert set(payload["records"][0]["files"]) == {
+        "Solution.tla",
+        "submission.json",
+    }
+
+
+def test_export_agent_submissions_falls_back_for_a_non_text_path(
+    tmp_path: Path,
+) -> None:
+    run = _run(
+        tmp_path / "root",
+        agent="codex",
+        model="model-a",
+        task="task-a",
+        seed=1,
+    )
+    submission = run / "workspace" / "submission"
+    manifest_path = submission / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [42]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    payload = export_agent_submissions([tmp_path / "root"])
+
+    assert set(payload["records"][0]["files"]) == {
+        "Solution.tla",
+        "submission.json",
+    }
+
+
+def test_export_agent_submissions_omits_a_private_auxiliary_json(
+    tmp_path: Path,
+) -> None:
+    run = _run(
+        tmp_path / "root",
+        agent="codex",
+        model="model-a",
+        task="task-a",
+        seed=1,
+    )
+    submission = run / "workspace" / "submission"
+    private_data = b'{"token":"sk-secret","cwd":"/tmp/tlabench-agent-123"}'
+    (submission / "probe.json").write_bytes(private_data)
+    manifest_path = submission / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = ["probe.json"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    payload = export_agent_submissions([tmp_path / "root"])
+
+    record = payload["records"][0]
+    assert "probe.json" not in record["files"]
+    assert record["omitted_file_digests"] == {
+        "probe.json": hashlib.sha256(private_data).hexdigest()
+    }
+    assert "sk-secret" not in json.dumps(payload)

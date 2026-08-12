@@ -23,7 +23,13 @@ from typing import Any
 from ..evaluator import resolve_evaluator_image
 from ..executor import AgentKind
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
-from .stages import Stage, plan_scored_evaluation, run_evaluation
+from .stages import (
+    ScoredPlan,
+    Stage,
+    plan_scored_evaluation,
+    run_evaluation,
+    validate_frozen_plan,
+)
 
 
 #: A generation that stopped at a declared limit is a complete attempt. Every
@@ -73,13 +79,34 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 
 def planned_runs(
-    configuration: Configuration, seeds: list[int]
+    configuration: Configuration,
+    seeds: list[int],
+    preserve_existing: bool = False,
 ) -> list[dict[str, Any]]:
     """Derive the plan again and write it into the result root.
 
     The dataset decides the task count, so compare against tasks times seeds
     rather than a fixed number. A short plan stops the reconciliation.
     """
+
+    if preserve_existing:
+        plan_path = configuration.root / "plan.json"
+        if not plan_path.is_file():
+            raise RuntimeError(f"the frozen plan is missing: {plan_path}")
+        plan = ScoredPlan.model_validate(_read_json(plan_path))
+        try:
+            validate_frozen_plan(
+                plan,
+                agent=AgentKind(configuration.agent),
+                model=configuration.model,
+                effort=configuration.effort,
+                seeds=seeds,
+            )
+        except ValueError as exc:
+            raise RuntimeError(
+                f"the frozen plan is invalid for {configuration.root}: {exc}"
+            ) from exc
+        return [run.model_dump(mode="json") for run in plan.runs]
 
     plan = plan_scored_evaluation(
         agent=AgentKind(configuration.agent),
@@ -126,6 +153,23 @@ def generation_is_eligible(record: dict[str, Any]) -> bool:
     )
 
 
+def generation_matches_plan(
+    record: dict[str, Any],
+    planned: dict[str, Any],
+) -> bool:
+    """Return whether a terminal generation has the exact planned identity."""
+
+    expected = {
+        "task_id": planned["task_id"],
+        "run_id": planned["run_id"],
+        "run_seed": planned["run_seed"],
+        "agent": planned["agent"],
+        "model": planned["model"],
+        "reasoning_effort": planned["reasoning_effort"],
+    }
+    return all(record.get(name) == value for name, value in expected.items())
+
+
 def _settle(
     configuration: Configuration,
     planned: dict[str, Any],
@@ -155,6 +199,7 @@ def _settle(
             workers=workers,
             behavior_timeout_seconds=behavior_timeout_seconds,
             rescore=rescore,
+            write_plan=False,
         )
     except Exception as error:  # noqa: BLE001
         print(
@@ -207,6 +252,7 @@ def reconcile_generation(
     quarantine: Path,
     evaluator_image: str,
     retry_limit: int = DEFAULT_GENERATION_RETRY_LIMIT,
+    preserve_existing_plans: bool = False,
 ) -> None:
     """Retry each failed generation a bounded number of times."""
 
@@ -215,12 +261,28 @@ def reconcile_generation(
     while True:
         work: list[tuple[Configuration, dict[str, Any]]] = []
         exhausted: list[tuple[Configuration, dict[str, Any]]] = []
+        expected_by_root: dict[Path, set[str]] = {}
         for configuration in configurations:
-            for planned in planned_runs(configuration, seeds):
+            planned_for_root = planned_runs(
+                configuration,
+                seeds,
+                preserve_existing_plans,
+            )
+            expected_by_root[configuration.root] = {
+                str(planned["run_id"]) for planned in planned_for_root
+            }
+            for planned in planned_for_root:
                 run_id = str(planned["run_id"])
                 record = configuration.root / run_id / "run.json"
-                if record.is_file() and generation_is_eligible(_read_json(record)):
-                    continue
+                if record.is_file():
+                    payload = _read_json(record)
+                    if not generation_matches_plan(payload, planned):
+                        raise RuntimeError(
+                            "a terminal record differs from its planned "
+                            f"identity: {record}"
+                        )
+                    if generation_is_eligible(payload):
+                        continue
                 quarantine_run(configuration, run_id, quarantine)
                 identity = (configuration.root, run_id)
                 if retry_counts.get(identity, 0) >= retry_limit:
@@ -230,6 +292,17 @@ def reconcile_generation(
         if exhausted:
             raise _retry_limit_error("generation", retry_limit, exhausted)
         if not work:
+            for configuration in configurations:
+                actual = {
+                    path.parent.name
+                    for path in configuration.root.glob("*/run.json")
+                }
+                extra = sorted(actual - expected_by_root[configuration.root])
+                if extra:
+                    raise RuntimeError(
+                        f"the result root has runs outside the plan: "
+                        f"{configuration.root}: {', '.join(extra)}"
+                    )
             return
         print(f"retrying {len(work)} incomplete or provider-failed runs", flush=True)
         for configuration, planned in work:
@@ -253,6 +326,7 @@ def reconcile_scores(
     workers: int,
     behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     retry_limit: int = DEFAULT_SCORING_RETRY_LIMIT,
+    preserve_existing_plans: bool = False,
 ) -> None:
     """Retry each unsettled score a bounded number of times."""
 
@@ -263,7 +337,11 @@ def reconcile_scores(
         work: list[tuple[Configuration, dict[str, Any], bool]] = []
         exhausted: list[tuple[Configuration, dict[str, Any]]] = []
         for configuration in configurations:
-            for planned in planned_runs(configuration, seeds):
+            for planned in planned_runs(
+                configuration,
+                seeds,
+                preserve_existing_plans,
+            ):
                 record = _read_json(
                     configuration.root / str(planned["run_id"]) / "run.json"
                 )
@@ -308,16 +386,31 @@ def reconcile_scores(
         delay = _sleep(delay)
 
 
-def audit_matrix(configurations: list[Configuration], *, seeds: list[int]) -> int:
+def audit_matrix(
+    configurations: list[Configuration],
+    *,
+    seeds: list[int],
+    preserve_existing_plans: bool = False,
+) -> int:
     """Refuse a duplicate identity or a run that did not settle."""
 
     identities: set[tuple[str, str, str, int]] = set()
     terminal = eligible = settled = 0
     for configuration in configurations:
-        for planned in planned_runs(configuration, seeds):
+        planned_for_configuration = planned_runs(
+            configuration,
+            seeds,
+            preserve_existing_plans,
+        )
+        for planned in planned_for_configuration:
             record = _read_json(
                 configuration.root / str(planned["run_id"]) / "run.json"
             )
+            if not generation_matches_plan(record, planned):
+                raise RuntimeError(
+                    "a terminal record differs from its planned identity: "
+                    f"{configuration.root / str(planned['run_id'])}"
+                )
             identity = (
                 str(record["agent"]),
                 str(record["model"]),
@@ -331,6 +424,17 @@ def audit_matrix(configurations: list[Configuration], *, seeds: list[int]) -> in
             eligible += int(record.get("eligible_for_official_score") is True)
             settled += int(
                 record.get("score") is not None or bool(record.get("submission_error"))
+            )
+        planned_ids = {str(run["run_id"]) for run in planned_for_configuration}
+        actual_ids = {
+            path.parent.name
+            for path in configuration.root.glob("*/run.json")
+        }
+        extra = sorted(actual_ids - planned_ids)
+        if extra:
+            raise RuntimeError(
+                f"the result root has runs outside the plan: "
+                f"{configuration.root}: {', '.join(extra)}"
             )
     expected = len(identities)
     if not expected or (terminal, eligible, settled) != (expected,) * 3:
@@ -367,6 +471,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument(
+        "--preserve-existing-plans",
+        action="store_true",
+        help="validate and use each existing plan without replacing its task set",
+    )
+    parser.add_argument(
         "--generation-retry-limit",
         type=_positive_int,
         default=DEFAULT_GENERATION_RETRY_LIMIT,
@@ -394,12 +503,25 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 def run(args: argparse.Namespace) -> int:
     seeds = args.seeds or [1]
+    for configuration in args.config:
+        root = configuration.root.resolve()
+        quarantine = args.quarantine.resolve()
+        try:
+            quarantine.relative_to(root)
+        except ValueError:
+            continue
+        raise RuntimeError(
+            f"the quarantine must stay outside the result root: {root}"
+        )
     reconcile_generation(
         args.config,
         seeds=seeds,
         quarantine=args.quarantine,
         evaluator_image=args.evaluator_image,
         retry_limit=args.generation_retry_limit,
+        preserve_existing_plans=getattr(
+            args, "preserve_existing_plans", False
+        ),
     )
     if args.through == Stage.GENERATE.value:
         return 0
@@ -410,6 +532,15 @@ def run(args: argparse.Namespace) -> int:
         workers=args.workers,
         behavior_timeout_seconds=args.behavior_timeout_seconds,
         retry_limit=args.scoring_retry_limit,
+        preserve_existing_plans=getattr(
+            args, "preserve_existing_plans", False
+        ),
     )
-    audit_matrix(args.config, seeds=seeds)
+    audit_matrix(
+        args.config,
+        seeds=seeds,
+        preserve_existing_plans=getattr(
+            args, "preserve_existing_plans", False
+        ),
+    )
     return 0

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..interface import declared_interface
-from ..io import load_model
+from ..io import DIGEST_IGNORED_NAMES, load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES, declared_module_name
 from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
@@ -166,14 +166,24 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
         raise ValidationFailure(f"submission contains more than {MAX_SUBMISSION_FILES} files")
     if sum(path.stat().st_size for path in files) > MAX_SUBMISSION_BYTES:
         raise ValidationFailure("submission exceeds 2 MB")
-    allowed_suffixes = {".tla", ".cfg", ".json"}
-    bad = [path.name for path in files if path.suffix.lower() not in allowed_suffixes]
-    if bad:
-        raise ValidationFailure(f"unsupported submission files: {', '.join(sorted(bad))}")
     manifest_path = submission_root / "submission.json"
     if not manifest_path.is_file():
         raise ValidationFailure("submission.json is required")
     manifest = load_model(manifest_path, SubmissionManifest)
+    ignored_declared = sorted(
+        relative
+        for relative in [*manifest.configurations, *manifest.auxiliary_files]
+        if Path(relative).suffix.lower() == ".pyc"
+        or any(
+            part in DIGEST_IGNORED_NAMES
+            for part in Path(relative).parts
+        )
+    )
+    if ignored_declared:
+        raise ValidationFailure(
+            "submission uses reserved runtime artifact paths: "
+            + ", ".join(ignored_declared)
+        )
     if manifest.entry_module != "Solution":
         raise ValidationFailure("entry_module must be Solution")
     module_path = submission_root / "Solution.tla"
@@ -207,6 +217,7 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     }
     public_modules = _public_task_modules(task_root, task)
     private_collisions = helper_modules.intersection(source_modules)
+    standard_collisions = helper_modules.intersection(STANDARD_MODULES)
     invalid_collisions = {
         module
         for module in private_collisions
@@ -227,6 +238,10 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
         # failure. Keep the source module name private.
         raise ValidationFailure(
             "an auxiliary module collides with a private task module"
+        )
+    if standard_collisions:
+        raise ValidationFailure(
+            "an auxiliary module collides with a reserved module"
         )
     # The TLA+ standard library is always permitted. It carries no protocol
     # content, so an import of it cannot expose the source. A

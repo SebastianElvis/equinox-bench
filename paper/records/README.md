@@ -13,7 +13,7 @@ The following files form the final clean evidence set:
 | `eval-task-set.json` | Exact task identifiers in the scored set |
 | `clean-generation-checkpoint.json` | Sanitized generation result for each run |
 | `clean-generation-retries.json` | Sanitized record and digests for each replaced attempt |
-| `clean-agent-submissions.json` | Exact declared files from each final agent submission |
+| `clean-agent-submissions.json` | Public-safe declared files and digests from each final agent submission |
 | `clean-evaluation-runs.json` | Public score and check result for each run |
 | `clean-agent-process.json` | Count-only process evidence for each run |
 | `clean-agent-behavior-insights.json` | Derived attrition, failure direction, consistency, resource, and process contrasts |
@@ -62,8 +62,9 @@ PDF.
 Do not commit raw prompts, event text, standard error, tool output, local
 paths, workspaces, or private evaluator records. These files can expose the
 private evaluation boundary or local machine data. The public evidence keeps
-exact declared submission files, safe counts, failure categories, and digests
-where they support analysis.
+public-safe declared submission files, safe counts, failure categories, and
+digests where they support analysis. The private raw repository keeps all
+submitted bytes.
 
 ## Historical pilot records
 

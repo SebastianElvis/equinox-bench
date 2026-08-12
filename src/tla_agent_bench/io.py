@@ -64,12 +64,15 @@ def dump_json(value: BaseModel | dict | list, path: Path | None = None) -> str:
     return text
 
 
-def directory_digest(root: Path) -> str:
+def directory_digest(root: Path, *, include_runtime_artifacts: bool = False) -> str:
+    """Digest one directory, with optional runtime artifact inclusion."""
+
     digest = hashlib.sha256()
     for path in sorted(
         p
         for p in root.rglob("*")
-        if p.is_file() and not _is_digest_artifact(p, root)
+        if p.is_file()
+        and (include_runtime_artifacts or not _is_digest_artifact(p, root))
     ):
         relative = path.relative_to(root).as_posix()
         digest.update(relative.encode())

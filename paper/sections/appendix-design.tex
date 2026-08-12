@@ -51,17 +51,17 @@ behavior roots.
 The three property states also keep different results separate.
 \texttt{not\_satisfied} means that a current hash-linked analysis refutes a
 property. \texttt{unknown} means that the available record cannot settle it.
-Table~\ref{tab:suitability} gives the complete property matrix. The planner
-selects the 118 packages that satisfy bounded execution and then verifies that
-they also satisfy the other two properties.
+Table~\ref{tab:suitability} gives the complete property matrix. A total of
+119 packages satisfy bounded execution. The planner selects the 118 packages
+that also have a complete private source-state alias map.
 % source: dataset/metadata.yaml (summary block);
 % src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
 
 \begin{table}[h]
 \centering
 \caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. The 118 packages that satisfy bounded execution enter the score
-plan.}
+sums to 207. Of the 119 packages that satisfy bounded execution, 118 also have
+a complete source-state alias map and enter the score plan.}
 \label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -70,7 +70,7 @@ plan.}
 Property & Satisfied & Not sat. & Unknown \\
 \midrule
 \texttt{source\_record}        & 201 &   0 &   6 \\
-\texttt{bounded\_execution}    & 118 &  82 &   7 \\
+\texttt{bounded\_execution}    & 119 &  81 &   7 \\
 \texttt{task\_definition}      & 206 &   0 &   1 \\
 \bottomrule
 \end{tabular}
@@ -78,21 +78,21 @@ Property & Satisfied & Not sat. & Unknown \\
 
 The diagnostic uses the pinned TLA+ Tools 1.7.4, a 60-second SANY timeout,
 eight TLC workers, 16\,GB of memory, and 600 seconds of TLC per configuration.
-Of the 89 packages that do not satisfy bounded execution, 82 have a measured
+Of the 88 packages that do not satisfy bounded execution, 81 have a measured
 refutation and seven remain unknown. Six unknown packages declare no observable
 interface, and one reaches its TLC timeout before that check.
 
 Table~\ref{tab:bounded} applies the diagnostic causes in order and counts each
-package once. The 33 timeouts depend on the declared budget and machine. The
+package once. The 32 timeouts depend on the declared budget and machine. The
 remaining 56 failures do not change with a larger timeout. Seventeen packages
 attempt no TLC configuration: 14 declare no finite configuration, and three
 fail at SANY first.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml; recomputed over all
-% 207 packages on 2026-08-05
+% 207 packages on 2026-08-12
 
 \begin{table}[h]
 \centering
-\caption{The first cause that prevents 89 pinned sources from satisfying
+\caption{The first cause that prevents 88 pinned sources from satisfying
 bounded execution. The deadlock or property-violation row contains three
 deadlocks and one safety violation.}
 \label{tab:bounded}
@@ -101,7 +101,7 @@ deadlocks and one safety violation.}
 \toprule
 First blocking cause & Packages \\
 \midrule
-TLC timeout at 600\,s               &  33 \\
+TLC timeout at 600\,s               &  32 \\
 Required action not reached         &  16 \\
 No observable interface declared    &   6 \\
 No finite configuration to run      &  14 \\
@@ -109,7 +109,7 @@ Entry-module or configuration error &  12 \\
 Deadlock or property violation      &   4 \\
 SANY failure                        &   4 \\
 \midrule
-Total                               &  89 \\
+Total                               &  88 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -173,8 +173,8 @@ outer deadline from the three declared TLC limits and a cleanup margin. The
 outer deadline cannot preempt a healthy inner stage.
 
 A package validator rejects symbolic links, path traversal, undeclared files,
-unexpected file types, an incorrect entry module, and filename collisions with
-the evaluator. The scoring container has no network access, drops Linux
+an incorrect entry module, and filename collisions with the evaluator. The
+scoring container has no network access, drops Linux
 capabilities, and bounds its processes, CPUs, and memory. Its image fixes
 Python 3.12.11 and Java 21 by image hash. Public results retain tool versions,
 image hashes, limits, and verdicts. They remove source module names, private
@@ -234,8 +234,9 @@ their archive SHA-256 so that the private source record remains reproducible.
 Table~\ref{tab:source-inventory} lists each source project and pinned revision.
 Table~\ref{tab:source-modules} lists the shared TLA+ module libraries.
 Table~\ref{tab:task-inventory} lists every committed task package, its root
-module, its protocol family, and whether it enters the score plan. A reader can
-therefore map a public task record to its source project and exact revision.
+module, its protocol family, and whether it satisfies bounded execution. A
+reader can therefore map a public task record to its source project and exact
+revision.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 \input{tables/source-inventory}

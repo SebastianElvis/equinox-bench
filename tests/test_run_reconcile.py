@@ -70,6 +70,7 @@ def test_a_retry_reuses_the_exact_identity_and_pinned_image(monkeypatch) -> None
     assert call["rescore"] is True
     assert call["behavior_timeout_seconds"] == 600
     assert call["agent"] is AgentKind.CODEX
+    assert call["write_plan"] is False
 
 
 def test_a_failed_retry_reports_and_does_not_stop_the_loop(monkeypatch, capsys) -> None:
@@ -91,7 +92,14 @@ def test_generation_reconciliation_stops_at_the_retry_limit(monkeypatch) -> None
     configuration = reconcile.Configuration(
         Path("results/model-a"), "codex", "model-a", "high"
     )
-    planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
+    planned = {
+        "run_seed": 1,
+        "task_id": "task-a",
+        "run_id": "task-a-seed1",
+        "agent": "codex",
+        "model": "model-a",
+        "reasoning_effort": "high",
+    }
     attempts: list[str] = []
     quarantines: list[str] = []
     monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
@@ -126,7 +134,14 @@ def test_generation_reconciliation_stops_after_a_success(
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
     )
-    planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
+    planned = {
+        "run_seed": 1,
+        "task_id": "task-a",
+        "run_id": "task-a-seed1",
+        "agent": "codex",
+        "model": "model-a",
+        "reasoning_effort": "high",
+    }
     attempts: list[str] = []
     monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
     monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
@@ -138,6 +153,12 @@ def test_generation_reconciliation_stops_after_a_success(
         (run_root / "run.json").write_text(
             json.dumps(
                 {
+                    "task_id": "task-a",
+                    "run_id": "task-a-seed1",
+                    "run_seed": 1,
+                    "agent": "codex",
+                    "model": "model-a",
+                    "reasoning_effort": "high",
                     "termination_reason": "completed",
                     "exit_code": 0,
                     "agent_completed": True,
@@ -319,6 +340,96 @@ def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
     assert len(restored["runs"]) == 118
     assert restored["reasoning_effort"] == "high"
     assert {run["reasoning_effort"] for run in restored["runs"]} == {"high"}
+
+
+def test_reconciliation_preserves_and_validates_a_frozen_plan(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    configuration.root.mkdir(parents=True)
+    plan = reconcile.plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="model-a",
+        effort="high",
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+    )
+    plan_path = configuration.root / "plan.json"
+    plan_path.write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+    original = plan_path.read_bytes()
+    monkeypatch.setattr(
+        reconcile,
+        "plan_scored_evaluation",
+        lambda **kwargs: plan,
+    )
+
+    runs = reconcile.planned_runs(configuration, [1], True)
+
+    assert [run["run_id"] for run in runs] == [
+        "abstract-thread-barrier-codex-seed1"
+    ]
+    assert plan_path.read_bytes() == original
+
+
+def test_reconciliation_rejects_an_extra_terminal_run(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    expected = {
+        "task_id": "task-a",
+        "run_id": "task-a-seed1",
+        "run_seed": 1,
+        "agent": "codex",
+        "model": "model-a",
+        "reasoning_effort": "high",
+        "termination_reason": "completed",
+        "exit_code": 0,
+        "agent_completed": True,
+        "usage_verified": True,
+    }
+    for run_id, payload in (
+        ("task-a-seed1", expected),
+        ("extra-seed1", {"run_id": "extra-seed1"}),
+    ):
+        directory = configuration.root / run_id
+        directory.mkdir(parents=True)
+        (directory / "run.json").write_text(
+            json.dumps(payload),
+            encoding="utf-8",
+        )
+    planned = {
+        name: expected[name]
+        for name in (
+            "task_id",
+            "run_id",
+            "run_seed",
+            "agent",
+            "model",
+            "reasoning_effort",
+        )
+    }
+    monkeypatch.setattr(
+        reconcile,
+        "planned_runs",
+        lambda *args: [planned],
+    )
+
+    with pytest.raises(RuntimeError, match="runs outside the plan"):
+        reconcile.reconcile_generation(
+            [configuration],
+            seeds=[1],
+            quarantine=tmp_path / "quarantine",
+            evaluator_image="image",
+        )
 
 
 def test_reconciliation_can_stop_after_generation(monkeypatch) -> None:

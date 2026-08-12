@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any, Callable, Literal
 
 import yaml
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from ..evaluator import (
     SandboxFailure,
@@ -52,6 +52,7 @@ from ..executor import (
     accounting_budget_compliant,
     get_executor,
 )
+from ..io import sha256_file
 from ..models import StrictModel
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from ..task_package import (
@@ -111,9 +112,10 @@ class PlannedScoredRun(StrictModel):
 class ScoredPlan(StrictModel):
     """A dry, resumable plan. It carries no score and claims none."""
 
-    schema_version: Literal["3.0"] = "3.0"
+    schema_version: Literal["4.0"] = "4.0"
     kind: Literal["scored_evaluation_plan"] = "scored_evaluation_plan"
     dataset_metadata_path: str
+    dataset_metadata_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     agent: AgentKind
     model: str
     reasoning_effort: Literal["low", "medium", "high", "max"]
@@ -235,11 +237,14 @@ def plan_scored_evaluation(
                 continue
             records_with_reference.append(item)
     wanted = set(task_ids or [])
-    records = [
-        item
-        for item in records_with_reference
-        if not wanted or item["task_id"] in wanted
-    ]
+    records = sorted(
+        [
+            item
+            for item in records_with_reference
+            if not wanted or item["task_id"] in wanted
+        ],
+        key=lambda item: item["task_id"],
+    )
     missing = wanted - {item["task_id"] for item in records}
     if missing:
         raise ValueError(
@@ -261,6 +266,7 @@ def plan_scored_evaluation(
     ]
     return ScoredPlan(
         dataset_metadata_path=str(metadata_path),
+        dataset_metadata_sha256=sha256_file(metadata_path),
         agent=agent,
         model=model,
         reasoning_effort=reasoning_effort,
@@ -268,6 +274,34 @@ def plan_scored_evaluation(
         task_ids=sorted(item["task_id"] for item in records),
         runs=runs,
     )
+
+
+def validate_frozen_plan(
+    frozen: ScoredPlan,
+    *,
+    metadata_path: Path = REPOSITORY / DEFAULT_DATASET_METADATA,
+    agent: AgentKind,
+    model: str | None,
+    effort: str | None,
+    seeds: list[int] | None,
+) -> ScoredPlan:
+    """Validate one frozen plan without using its checkout-specific path."""
+
+    current = plan_scored_evaluation(
+        metadata_path=metadata_path,
+        agent=agent,
+        model=model,
+        effort=effort,
+        seeds=seeds,
+        task_ids=frozen.task_ids,
+    )
+    frozen_identity = frozen.model_dump(exclude={"dataset_metadata_path"})
+    current_identity = current.model_dump(exclude={"dataset_metadata_path"})
+    if frozen_identity != current_identity:
+        raise ValueError(
+            "the existing plan differs from the current task contracts"
+        )
+    return frozen
 
 
 def _terminal_generation(path: Path, planned_run: PlannedScoredRun) -> dict[str, Any] | None:
@@ -575,6 +609,8 @@ def run_evaluation(
     bootstrap_replicates: int = 10_000,
     preflight: int | None = None,
     generate_jobs: int | None = None,
+    write_plan: bool = True,
+    preserve_existing_plan: bool = False,
 ) -> dict[str, Any]:
     """Run a contiguous range of stages over one result root.
 
@@ -595,11 +631,37 @@ def run_evaluation(
         seeds=seeds,
         task_ids=task_ids,
     )
+    plan_path = result_root / "plan.json"
+    if preserve_existing_plan:
+        if task_ids:
+            raise ValueError(
+                "--preserve-existing-plan cannot select a task subset"
+            )
+        if not plan_path.is_file():
+            raise ValueError(f"the existing plan is missing: {plan_path}")
+        frozen = ScoredPlan.model_validate(read_json(plan_path))
+        plan = validate_frozen_plan(
+            frozen,
+            metadata_path=metadata_path,
+            agent=agent,
+            model=model,
+            effort=effort,
+            seeds=seeds,
+        )
     if preflight is not None:
+        if preserve_existing_plan:
+            raise ValueError(
+                "--preserve-existing-plan cannot use --preflight"
+            )
         plan = _preflight_plan(plan, preflight)
-    (result_root / "plan.json").write_text(
-        plan.model_dump_json(indent=2) + "\n", encoding="utf-8"
-    )
+    if write_plan:
+        plan_path.write_text(
+            plan.model_dump_json(indent=2) + "\n", encoding="utf-8"
+        )
+    elif not preserve_existing_plan and not task_ids:
+        raise ValueError(
+            "--no-write-plan requires --preserve-existing-plan or --task-id"
+        )
 
     outcomes: list[StageOutcome] = []
     if Stage.PLAN in stages:

@@ -4,6 +4,8 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
+from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.run.stages import plan_scored_evaluation
 from tla_agent_bench.dataset import (
     DatasetMetadata,
     PropertyName,
@@ -46,7 +48,7 @@ def test_source_inventory_covers_every_task_package() -> None:
             )
 
 
-def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
+def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     """The appendix must enumerate every package and agree with the property."""
 
     packages = collect_packages()
@@ -54,14 +56,19 @@ def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
     assert len(packages) == len(manifests)
     assert len({row.task_id for row in packages}) == len(manifests)
 
-    scored = {row.task_id for row in packages if row.scored}
+    bounded = {row.task_id for row in packages if row.bounded}
     expected = {
         task.task_id
         for task in (load_model(manifest, TaskSpec) for manifest in manifests)
         if task.dataset_properties.bounded_execution
         is DatasetPropertyState.SATISFIED
     }
-    assert scored == expected
+    assert bounded == expected
+
+    scored = {row.task_id for row in packages if row.scored}
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+    assert scored == set(plan.task_ids)
+    assert bounded - scored == {"practical-smr-multipaxos"}
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:

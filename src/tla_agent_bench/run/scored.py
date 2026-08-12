@@ -81,7 +81,7 @@ Read task/interface.yaml, task/configurations/, task/files/ when present,
 docs/TLA_QUICK_REFERENCE.md, and the protocol
 description below. Produce the final package under submission/. You must create
 submission/Solution.tla, submission/Solution.cfg, and
-submission/submission.json, plus only declared helper modules.
+submission/submission.json, plus only declared auxiliary files.
 
 Use the pinned wrappers `../tools/run-sany Solution.tla` and
 `../tools/run-tlc -cleanup -workers {limits.cpus} -config Solution.cfg Solution`
@@ -91,8 +91,9 @@ Parse and model-check your work locally. Do not use the network, external reposi
 specifications, or files outside this workspace. Continue until the package is
 as behaviorally faithful as possible. A prose answer is not a submission.
 
-submission/submission.json must use exactly this public schema (with additional
-helper filenames listed in auxiliary_files when needed):
+submission/submission.json must use exactly this public schema. List exactly
+one configuration. List each remaining regular file, including a helper,
+probe, or script, in auxiliary_files:
 
 {{"schema_version":"1.0","entry_module":"Solution",
 "configurations":["Solution.cfg"],"auxiliary_files":[]}}

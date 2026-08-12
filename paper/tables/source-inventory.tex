@@ -91,14 +91,14 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Scored} marks the 119 packages that satisfy bounded execution and are eligible for a new score plan; a frozen experiment plan can keep an earlier subset. A dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
+\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Bounded} marks the 119 packages that satisfy bounded execution. The official score plan also requires a complete private source-state alias map. It contains 118 packages. A dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
 \label{tab:task-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \multicolumn{4}{@{}l@{}}{\texttt{aio-libs/aiorwlock}\hfill\textit{1 package}} \\
 \quad \texttt{aiorwlock-current-production} & \texttt{aiorwlock.tla} & Mutual exclusion & --- \\
@@ -177,7 +177,7 @@ Task package & Root module & Protocol family & Scored \\
 \renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \quad \texttt{serverbox-task-scheduler} & \texttt{TaskScheduler.tla} & Scheduling and barriers & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{iotaledger/wasp-legacy}\hfill\textit{3 packages}} \\
@@ -256,7 +256,7 @@ Task package & Root module & Protocol family & Scored \\
 \renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \quad \texttt{scalene-lock-queue-topology} & \texttt{Deadlock.tla} & Mutual exclusion & yes \\
 \quad \texttt{scalene-signal-snapshot-safety} & \texttt{SignalSafety.tla} & Data structures & --- \\
@@ -335,7 +335,7 @@ Task package & Root module & Protocol family & Scored \\
 \renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & yes \\
 \quad \texttt{resource-allocator-implementation} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & yes \\

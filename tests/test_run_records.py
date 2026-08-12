@@ -48,6 +48,14 @@ def test_submission_digest_changes_with_the_candidate(tmp_path: Path) -> None:
     assert submission_digest(first) != submission_digest(second)
 
 
+def test_submission_digest_includes_a_runtime_artifact(tmp_path: Path) -> None:
+    submission = _submission(tmp_path)
+    first = submission_digest(submission)
+    (submission / "probe.pyc").write_bytes(b"candidate bytes")
+
+    assert submission_digest(submission) != first
+
+
 def test_submission_digest_names_an_absent_candidate(tmp_path: Path) -> None:
     assert submission_digest(tmp_path / "missing") == "sha256:absent"
 

@@ -109,6 +109,31 @@ def test_submission_manifest_rejects_traversal() -> None:
         )
 
 
+def test_submission_manifest_rejects_a_different_schema_version() -> None:
+    with pytest.raises(ValueError):
+        SubmissionManifest.model_validate({"schema_version": "2.0"})
+
+
+@pytest.mark.parametrize(
+    "configurations",
+    [[], ["Solution.cfg", "Second.cfg"], ["Solution.tla"]],
+)
+def test_submission_manifest_requires_one_cfg_configuration(
+    configurations: list[str],
+) -> None:
+    with pytest.raises(ValueError):
+        SubmissionManifest.model_validate(
+            {"configurations": configurations}
+        )
+
+
+def test_submission_manifest_rejects_a_core_path_as_an_auxiliary() -> None:
+    with pytest.raises(ValueError, match="reserved core path"):
+        SubmissionManifest.model_validate(
+            {"auxiliary_files": ["Solution.tla"]}
+        )
+
+
 def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
     source = ROOT / "examples/submissions/chang-roberts-election/direct"
     for path in source.iterdir():
@@ -118,6 +143,69 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
     validate_task_package(task_root)
     with pytest.raises(ValidationFailure, match="undeclared"):
         validate_submission(task_root, tmp_path)
+
+
+def test_submission_accepts_a_declared_non_tla_auxiliary_file(
+    tmp_path: Path,
+) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    script = tmp_path / "probe.py"
+    script.write_text("print('not executed by the scorer')\n", encoding="utf-8")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [script.name]
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    validate_submission(
+        ROOT / "dataset/tasks/chang-roberts-election",
+        tmp_path,
+    )
+
+
+@pytest.mark.parametrize("relative", ["probe.pyc", "__pycache__/probe.bin"])
+def test_submission_rejects_a_reserved_runtime_artifact(
+    tmp_path: Path,
+    relative: str,
+) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    artifact = tmp_path / relative
+    artifact.parent.mkdir(parents=True, exist_ok=True)
+    artifact.write_bytes(b"runtime artifact")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [relative]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(ValidationFailure, match="runtime artifact"):
+        validate_submission(
+            ROOT / "dataset/tasks/chang-roberts-election",
+            tmp_path,
+        )
+
+
+def test_submission_rejects_a_standard_module_shadow(tmp_path: Path) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    helper = tmp_path / "Naturals.tla"
+    helper.write_text("---- MODULE Naturals ----\n====\n", encoding="utf-8")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [helper.name]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(ValidationFailure, match="reserved module"):
+        validate_submission(
+            ROOT / "dataset/tasks/chang-roberts-election",
+            tmp_path,
+        )
 
 
 def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
