@@ -10,8 +10,8 @@
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figures/effectiveness-efficiency.pdf}
-    \caption{Pass rate and token efficiency over \TaskCount{} attempts per
-    AI agent. Efficiency is official passes per million recorded tokens;
+    \caption{Pass@\ReportedK{} over \TaskCount{} tasks and attempt-level token
+    efficiency. Efficiency is official passes per million recorded tokens;
     failures remain in the denominator. Provider efficiencies are not directly
     comparable because accounting limits differ
     (Section~\ref{sec:limitations}).}
@@ -23,7 +23,7 @@
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/check-results}
-    \caption{Gate survival over \TaskCount{} attempts per AI agent.
+    \caption{Gate survival over all planned attempts for each AI agent.
     G1--G3 form a chain. The hollow G4 and G5 marks decide opposite inclusions on
     the same \MultipleStateSurvivors{} submissions; their intersection contains
     \EquivalencePasses{} equivalent runs. The accounting limit removes
@@ -32,7 +32,7 @@
     % by_model behavior_gates); coordinates in docs/assets/check-results.tex
     \label{fig:check-results}
   \end{subfigure}
-  \caption{RQ1. Every AI agent passes few attempts, and the loss lands on
+  \caption{RQ1. Pass@\ReportedK{} remains low. The attempt-level loss lands on
   the two behavior gates rather than on syntax.}
   \label{fig:rq1}
 \end{figure*}
