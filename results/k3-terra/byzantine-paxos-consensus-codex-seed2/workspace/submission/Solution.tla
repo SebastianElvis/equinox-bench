@@ -1,0 +1,35 @@
+---------------- MODULE Solution ----------------
+EXTENDS FiniteSets
+
+CONSTANT Value
+
+VARIABLE V1
+
+vars == <<V1>>
+
+Init ==
+    V1 = {}
+
+Next ==
+    /\ V1 = {}
+    /\ \E value \in Value :
+        V1' = {value}
+
+Spec ==
+    Init /\ [][Next]_vars
+
+O4 ==
+    /\ IsFiniteSet(V1)
+    /\ V1 \subseteq Value
+
+O1 ==
+    /\ O4
+    /\ Cardinality(V1) <= 1
+
+O2 ==
+    Spec /\ WF_vars(Next)
+
+O3 ==
+    <>(V1 # {})
+
+=================================================

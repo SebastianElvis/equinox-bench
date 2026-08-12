@@ -6,6 +6,12 @@ __pycache__/
 # submission of a campaign, so a later analysis can start from the raw evidence
 # instead of the redacted release records. The first campaign kept only the
 # release records, and its raw roots were then unavailable for a re-score.
+#
+# The staged toolchain is the one exception. Each run workspace holds a copy of
+# the pinned TLA+ Tools JAR, and every copy carries the SHA-256 that
+# `scripts/fetch-tools` verifies. One campaign stages it 1,416 times, which is
+# about 3 GB that reproduces nothing the pin does not already fix.
+results/**/workspace/tools/tla2tools.jar
 tools/tla2tools.jar
 # Fetched for the evaluator image build, and pinned by uv.lock.
 tools/wheelhouse/

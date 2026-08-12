@@ -1,0 +1,36 @@
+schema_version: '1.0'
+prompt_version: '1.2'
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+observable:
+  constants:
+  - Keys
+  - MISSING
+  - NIL
+  - Vals
+  variables:
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  actions:
+  - A1(key)
+  - A2
+  - A3(key)
+  - A4
+  - A5(key, val)
+  - A6
+  - A7(key, val)
+  - A8
+  operators:
+  - Init
+  - Next
+  - O1(key)
+  - O2
+  - O3(key)
+  - O4
+  - Spec

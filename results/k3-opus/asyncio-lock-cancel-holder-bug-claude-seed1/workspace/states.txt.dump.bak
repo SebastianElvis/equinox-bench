@@ -1,0 +1,1475 @@
+State 1:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> running @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 2:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 3:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 4:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 5:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 6:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> running @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 7:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 8:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 9:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 10:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 11:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 12:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 13:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 14:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 15:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 16:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 17:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> running @@ Task3 :> acquired)
+/\ V3 = <<Task1>>
+
+State 18:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 19:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task2>>
+
+State 20:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 21:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 22:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 23:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 24:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 25:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 26:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 27:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 28:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 29:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 30:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 31:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 32:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 33:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 34:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 35:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 36:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 37:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> running @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 38:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 39:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 40:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> acquired)
+/\ V3 = <<Task1>>
+
+State 41:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task2>>
+
+State 42:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task1, Task2>>
+
+State 43:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 44:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task1>>
+
+State 45:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 46:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 47:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 48:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 49:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 50:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 51:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 52:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 53:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 54:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> acquired @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 55:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 56:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 57:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 58:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 59:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 60:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 61:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task2, Task1>>
+
+State 62:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 63:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 64:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 65:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 66:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task2>>
+
+State 67:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 68:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 69:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> wakeup @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 70:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> wakeup @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 71:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 72:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 73:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 74:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task1>>
+
+State 75:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 76:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 77:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 78:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 79:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 80:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 81:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 82:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 83:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 84:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 85:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> acquired @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 86:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 87:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 88:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 89:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 90:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task2>>
+
+State 91:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 92:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task1, Task2>>
+
+State 93:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 94:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task1, Task2>>
+
+State 95:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 96:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task2>>
+
+State 97:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 98:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 99:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task1>>
+
+State 100:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> waiting @@ Task3 :> done)
+/\ V3 = <<Task1, Task2>>
+
+State 101:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 102:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 103:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 104:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 105:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 106:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 107:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 108:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 109:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 110:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 111:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 112:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 113:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 114:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 115:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 116:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> done @@ Task3 :> acquired)
+/\ V3 = <<Task1>>
+
+State 117:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 118:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 119:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 120:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task2, Task1>>
+
+State 121:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<>>
+
+State 122:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 123:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 124:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task2, Task1>>
+
+State 125:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 126:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> done @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 127:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 128:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> wakeup @@ Task3 :> done)
+/\ V3 = <<Task2, Task1>>
+
+State 129:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 130:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 131:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 132:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> waiting @@ Task3 :> acquired)
+/\ V3 = <<Task2>>
+
+State 133:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 134:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> done @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 135:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 136:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> wakeup @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 137:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 138:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 139:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 140:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 141:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 142:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 143:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 144:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 145:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task1>>
+
+State 146:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 147:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 148:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task1>>
+
+State 149:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task2>>
+
+State 150:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 151:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 152:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> done @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task1>>
+
+State 153:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 154:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 155:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 156:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 157:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 158:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 159:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 160:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 161:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 162:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> acquired @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 163:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 164:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 165:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 166:
+/\ V1 = locked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 167:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> waiting @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task2>>
+
+State 168:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 169:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 170:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 171:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task1, Task2>>
+
+State 172:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 173:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 174:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 175:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task2>>
+
+State 176:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> done)
+/\ V3 = <<Task1, Task2>>
+
+State 177:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> done)
+/\ V3 = <<Task1, Task2>>
+
+State 178:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 179:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task1, Task2>>
+
+State 180:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 181:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 182:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 183:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 184:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 185:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task1>>
+
+State 186:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 187:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 188:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> acquired)
+/\ V3 = <<>>
+
+State 189:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> acquired)
+/\ V3 = <<Task1>>
+
+State 190:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> wakeup)
+/\ V3 = <<Task1, Task3>>
+
+State 191:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 192:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 193:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 194:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> waiting)
+/\ V3 = <<Task3>>
+
+State 195:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 196:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task2, Task1>>
+
+State 197:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> wakeup)
+/\ V3 = <<Task3>>
+
+State 198:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> done)
+/\ V3 = <<Task2, Task1>>
+
+State 199:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 200:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2, Task1>>
+
+State 201:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 202:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 203:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> running)
+/\ V3 = <<Task2>>
+
+State 204:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 205:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 206:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 207:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 208:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 209:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2, Task1>>
+
+State 210:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> acquired)
+/\ V3 = <<Task2>>
+
+State 211:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 212:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> wakeup @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 213:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 214:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 215:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 216:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 217:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 218:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 219:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 220:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> acquired @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 221:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task1>>
+
+State 222:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 223:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task3, Task2>>
+
+State 224:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task1>>
+
+State 225:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 226:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 227:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 228:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 229:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 230:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 231:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 232:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task1>>
+
+State 233:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 234:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 235:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> acquired @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 236:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task2>>
+
+State 237:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task2, Task3>>
+
+State 238:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 239:
+/\ V1 = locked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 240:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 241:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task2>>
+
+State 242:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 243:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> running @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 244:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 245:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 246:
+/\ V1 = locked
+/\ V2 = (Task1 :> acquired @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 247:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task1, Task2>>
+
+State 248:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 249:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 250:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 251:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task1, Task3>>
+
+State 252:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 253:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 254:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task1, Task3>>
+
+State 255:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 256:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 257:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 258:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task1>>
+
+State 259:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 260:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<>>
+
+State 261:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 262:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2, Task1>>
+
+State 263:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 264:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3>>
+
+State 265:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 266:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 267:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> waiting)
+/\ V3 = <<Task2, Task3>>
+
+State 268:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 269:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 270:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 271:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 272:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 273:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 274:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2>>
+
+State 275:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 276:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 277:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task1>>
+
+State 278:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> done @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 279:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 280:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> wakeup @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 281:
+/\ V1 = locked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<>>
+
+State 282:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> waiting @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 283:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task1>>
+
+State 284:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task3, Task2>>
+
+State 285:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> waiting @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 286:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> done @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 287:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> wakeup @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+
+State 288:
+/\ V1 = locked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)
+/\ V3 = <<Task2>>
+
+State 289:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> wakeup)
+/\ V3 = <<Task2, Task3>>
+
+State 290:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task2>>
+
+State 291:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task1, Task3>>
+
+State 292:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task1>>
+
+State 293:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task2, Task3>>
+
+State 294:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task1>>
+
+State 295:
+/\ V1 = unlocked
+/\ V2 = (Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)
+/\ V3 = <<Task3, Task2>>
+

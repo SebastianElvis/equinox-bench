@@ -1,0 +1,38 @@
+schema_version: '1.0'
+prompt_version: '1.1'
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+allowed_modules:
+- FiniteSets
+- Naturals
+- TLC
+observable:
+  constants:
+  - Data
+  - Key
+  - LBA
+  - MaxTxn
+  - MetaSlots
+  - NONE
+  variables:
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  actions:
+  - A1(k, d)
+  - A2
+  - A3
+  - A4
+  - A5
+  operators:
+  - Init
+  - Next
+  - O1(k)
+  - O2
+  - O3
+  - Spec

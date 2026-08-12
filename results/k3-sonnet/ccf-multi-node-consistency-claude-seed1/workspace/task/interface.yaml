@@ -1,0 +1,28 @@
+schema_version: '1.0'
+prompt_version: '1.2'
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
+observable:
+  constants:
+  - CommittedStatus
+  - FirstBranch
+  - HistoryLimit
+  - InvalidStatus
+  - RoTxRequest
+  - RoTxResponse
+  - RwTxRequest
+  - RwTxResponse
+  - TxStatusReceived
+  - ViewLimit
+  variables:
+  - V1
+  - V2
+  actions: []
+  operators:
+  - O1
+  - O2
+  - O3
+  - O4
