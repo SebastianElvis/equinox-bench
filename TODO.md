@@ -49,6 +49,32 @@ To watch: nothing statically checks that every name in a task's `behavior.cfg`
 resolves in the generated wrapper. A curator lint over the rendered wrapper and
 config would catch this whole defect family without running TLC.
 
+## Six tasks exceed the behavior comparison budget
+
+The behavior comparison enumerates the whole state graph of the source and of
+the candidate, then compares the observable traces. Six tasks declare a finite
+scope that bounded execution satisfies but that this comparison does not.
+
+`linux-qspinlock` shows the shape. SANY accepts both modules. Both TLC runs
+then reach the 600-second budget and stop, the source graph at 30,764 distinct
+states with 4,893 states still on the queue and the queue still growing. A
+larger budget does not close that gap, and the candidate graph behaves the
+same way, so caching the source graph would not help either. The other five are
+`asynchronous-termination-abstraction`, `bosco-one-step-core`,
+`disruptor-mpmc`, `disruptor-spmc`, and `unodb-olc-upsert-erase`, which time
+out on their positive controls.
+
+This is a dataset-suitability defect, not an evaluator defect, and it predates
+the repairs: three of the four `linux-qspinlock` runs of the reported campaign
+recorded the same infrastructure error. Every attempt on these tasks stays in
+the denominator as a failed attempt, so the reported rate never counts them as
+passes.
+
+To close: state a second dataset property for bounded behavior comparison, and
+admit a task to the scored set only when its finite scope satisfies that
+property as well. Do not shrink a declared finite bound to make a task fit; a
+bound invented to satisfy a check is not a bound the source states.
+
 ## The evaluator cannot score 60 of the 200 negative controls
 
 The evaluator detects 102 of the 200 generated negative controls and misses 38.
