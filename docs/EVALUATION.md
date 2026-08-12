@@ -548,9 +548,9 @@ A score that a contended host produced is not a measurement. Re-score it with
 `--rescore` rather than keeping it.
 
 Run the four commands again to resume. The plan is a pure function of the
-dataset index, the model, and the seed set, so a second run rebuilds the same
-354 identities and reuses every run that already holds a record. Nothing is
-generated or scored twice.
+dataset index, the model, the reasoning effort, and the seed set. Thus, a
+second run rebuilds the same 354 identities and reuses every run that already
+holds a record. Nothing is generated or scored twice.
 
 Add `--through generate` to stop before scoring. Generation reads no behavior
 contract, so it can finish while an evaluator repair is still in progress.
