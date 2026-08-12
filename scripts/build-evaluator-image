@@ -1,0 +1,34 @@
+#!/bin/sh
+# Build an evaluator image from one committed repository revision.
+set -eu
+
+revision="${1:-HEAD}"
+image="${2:-tla-agent-bench:local}"
+platform="linux/arm64"
+
+source_commit="$(git rev-parse --verify "${revision}^{commit}")"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+context="$work/context"
+wheels="$work/wheels"
+mkdir -p "$context" "$wheels"
+
+# The archive excludes each uncommitted file. The archived script derives the
+# wheelhouse from the archived lock file.
+git archive "$source_commit" | tar -x -C "$context"
+(
+  cd "$context"
+  ./scripts/fetch-wheels "$wheels"
+)
+
+docker build \
+  --platform "$platform" \
+  --build-context "wheels=$wheels" \
+  --label "org.opencontainers.image.revision=$source_commit" \
+  --file "$context/docker/Dockerfile" \
+  --tag "$image" \
+  "$context"
+
+docker image inspect "$image" \
+  --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}}'

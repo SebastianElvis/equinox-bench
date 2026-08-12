@@ -3,8 +3,8 @@
 #
 # The image build runs `uv pip install` with no index, so it needs each wheel
 # on disk first. This script writes them to a local wheelhouse. It pins each
-# wheel by hash from `uv.lock`, so the wheelhouse holds the same versions that
-# the repository resolves. Run it once before you build the image.
+# wheel by a hash from `uv.lock`. Thus, the wheelhouse holds the same versions
+# that the repository resolves. Run it before you build the image.
 set -eu
 
 destination="${1:-tools/wheelhouse}"
@@ -29,16 +29,16 @@ fi
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$destination"
+wheelhouse="$work/wheelhouse"
+mkdir -p "$wheelhouse"
 
-# The runtime requirements come from the lock file, so the wheelhouse cannot
-# drift from the resolved environment. The build backend is not a project
-# dependency, so it is resolved apart and pinned the same way.
-uv export --no-dev --no-emit-project --format requirements-txt \
+# The runtime and build requirements come from one locked environment. The
+# command fails if pyproject.toml and uv.lock do not agree.
+uv export --locked --no-default-groups --no-emit-project \
+  --format requirements-txt \
   >"$work/runtime.txt"
-printf 'hatchling>=1.27\n' \
-  | uv pip compile - --quiet --generate-hashes \
-    --index-url "$index_url" --output-file "$work/build.txt"
+uv export --locked --only-group evaluator-build --format requirements-txt \
+  >"$work/build.txt"
 
 # The image is linux/arm64. The host is macOS, so pip must resolve for the
 # target platform instead of the running one. A wheel that carries several
@@ -56,7 +56,7 @@ download() {
       --platform manylinux_2_28_aarch64 \
       --platform any \
       --python-version "$python_version" \
-      --dest "$destination" \
+      --dest "$wheelhouse" \
       --quiet; then
       return 0
     fi
@@ -70,6 +70,12 @@ download() {
 
 download "$work/runtime.txt"
 download "$work/build.txt"
+
+# Remove only old wheel files. Keep an unrelated file if the operator gave a
+# directory that also contains other records.
+mkdir -p "$destination"
+find "$destination" -type f -name '*.whl' -delete
+cp "$wheelhouse"/*.whl "$destination"/
 
 count="$(find "$destination" -name '*.whl' | wc -l | tr -d ' ')"
 echo "Installed ${count} wheels at ${destination}"

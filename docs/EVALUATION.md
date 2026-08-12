@@ -401,13 +401,19 @@ plan records that scoring smoke after finalization.
 
 - Python 3.12.11 slim Bookworm base, digest-pinned in `docker/Dockerfile`;
 - Eclipse Temurin Java 21 JRE, digest-pinned in `docker/Dockerfile`;
+- Eclipse Temurin Java 21 JDK build stage, digest-pinned in
+  `docker/Dockerfile`;
 - TLA+ Tools 1.7.4 with SHA-256
   `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`;
 - `tla-agent-bench` evaluator installed from the committed `pyproject.toml`
-  and `src/` tree.
+  and `src/` tree;
+- Python runtime and build dependencies from the committed `uv.lock`, with
+  the selected wheel hashes checked before installation.
 
-The build requires network access to fetch the pinned TLA+ Tools JAR. Scoring
-uses `docker run --network none`, a read-only root filesystem, dropped
+The build script requires network access to fetch the hash-checked Python
+wheels. Docker also fetches the digest-pinned base images and the pinned TLA+
+Tools JAR. Python package installation reads only the named wheelhouse context.
+Scoring uses `docker run --network none`, a read-only root filesystem, dropped
 capabilities, a PID limit, and explicit CPU and memory limits.
 
 ### Reproduction and inspection
@@ -427,6 +433,20 @@ The expected inspection result is:
 ```text
 sha256:0ca6fc015dd57862d97133e83e832ff23fdfd276d51e5a38f57e47a671c5ed58
 ```
+
+Build each new evaluator image with the repository build script. Commit the
+source first. The script archives that commit, derives the Linux ARM64
+wheelhouse from its lock file, and supplies the wheelhouse as a named build
+context. It records the full commit in the image label.
+
+```sh
+./scripts/build-evaluator-image HEAD tla-agent-bench:local
+```
+
+The script checks each downloaded wheel against `uv.lock`. The Dockerfile
+checks the selected wheel hashes again during installation. The Dockerfile
+also checks the TLA+ Tools JAR against its fixed SHA-256 value. The image build
+does not read an uncommitted source file or resolve a Python dependency.
 
 The scoring stage resolves a mutable image tag to this image ID before it
 validates a submission. It records the immutable reference on the run. The
