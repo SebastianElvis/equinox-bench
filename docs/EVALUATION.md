@@ -88,6 +88,30 @@ module. It uses the private source adapter in
 A task package without both files has no scoring reference, and the evaluator
 reports an error.
 
+#### Binding a name that the configuration overrides
+
+The finite configuration binds names that the two compared modules do not
+declare the same way, so one reader decides for both. `ModuleNames.of` asks
+SANY what each instantiated module declares as a constant and what it defines,
+and the wrapper binds each name accordingly:
+
+- a module that declares the name as a constant takes an INSTANCE
+  substitution, because TLA+ needs every declared constant of an instantiated
+  module substituted;
+- a module that defines the name takes a module-scoped TLC override, because
+  TLC refuses an override for a name that its module does not define;
+- a module that does neither is not named in the configuration at all.
+
+The source adapter states the binding. `config_scope_substitutions` binds a
+declared constant. An operator override needs `exported_operator_substitutions`
+with a target that the wrapper owns, either a `config_scope_operators` entry or
+a name from `config_scope_extends` listed in `config_scope_exported_operators`.
+
+A source root reaches a name through EXTENDS as readily as it declares one, and
+a bare `INSTANCE` of a module that declares its own variables needs those
+variables substituted at every level. The wrapper generator follows both. A
+source that does neither renders exactly as before.
+
 An official scored task must also map the complete source state to generated
 public variable aliases. The default scored planner excludes a task without
 `source_variables`. A task with inherited or auxiliary state stays outside the
