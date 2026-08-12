@@ -1,8 +1,8 @@
 """The estimators that the reported result needs.
 
 The evaluation reports one measure: pass@k over the attempts of one task. The
-attempt-level estimators that pass@1 needed are gone, because a second
-reported rate is a second story about the same runs.
+attempt-level estimators are gone. A second reported rate would tell a second
+story about the same runs.
 """
 
 from __future__ import annotations

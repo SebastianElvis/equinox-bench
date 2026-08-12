@@ -211,10 +211,10 @@ incomplete event trace. The derived process contrasts exclude that row. The
 official score and all non-process analyses retain the run.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
-reports mean pass@1, pass@3, and a confidence interval. It also splits the
+reports pass@3 and a task-clustered confidence interval. It also splits the
 same tasks by domain, by difficulty, by safety or liveness, and by weak-memory
-status, and reports pass@1 and pass@3 for each group. The scored run record
-states these four facets, so the report needs no join against the dataset.
+status. It reports pass@3 for each group. The scored run record states these
+four facets, so the report needs no join against the dataset.
 
 ```sh
 uv run tlabench run-task-batch \
