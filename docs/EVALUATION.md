@@ -476,6 +476,16 @@ a large task needs more than the 120-second default, and a source that runs out
 of budget produces an evaluator infrastructure error rather than a verdict. The
 budget is a ceiling, so a small task still finishes in seconds.
 
+Do not score while generation runs. Generation holds the processors, every
+check timeout is a wall-clock value, and a starved container reports an
+infrastructure error for a candidate that nothing is wrong with. The effect is
+plain in the timing: `abstract-thread-barrier` scores in about two seconds on
+an idle host and took three to five minutes beside eight generating agents. Run
+`--through generate` for the whole campaign first, and score afterwards.
+
+A score that a contended host produced is not a measurement. Re-score it with
+`--rescore` rather than keeping it.
+
 Run the four commands again to resume. The plan is a pure function of the
 dataset index, the model, and the seed set, so a second run rebuilds the same
 354 identities and reuses every run that already holds a record. Nothing is
