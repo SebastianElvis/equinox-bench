@@ -215,6 +215,14 @@ def _median(rows: list[dict[str, Any]], key: str) -> float:
     return float(median(values))
 
 
+def _format_median(rows: list[dict[str, Any]], key: str) -> str:
+    """Format a median, or state that an empty group has no value."""
+
+    if not rows:
+        return "not applicable"
+    return _format_number(_median(rows, key))
+
+
 def _feature_group(
     *,
     rows: list[dict[str, Any]],
@@ -223,13 +231,36 @@ def _feature_group(
 ) -> dict[str, float | int]:
     tasks = {task for task, feature in features.items() if predicate(feature)}
     group_rows = [row for row in rows if str(row.get("task")) in tasks]
+    groups = _attempt_groups(group_rows)
     passes = sum(_official_pass(row) for row in group_rows)
+    solved = sum(any(_official_pass(row) for row in group) for group in groups.values())
     return {
         "tasks": len(tasks),
         "runs": len(group_rows),
         "passes": passes,
-        "rate": passes / len(group_rows),
+        "groups": len(groups),
+        "solved": solved,
+        "rate": solved / len(groups),
     }
+
+
+def _task_outcome_counts(
+    groups: dict[tuple[str, str], list[dict[str, Any]]],
+    tasks: set[str],
+) -> tuple[int, int, int]:
+    """Count tasks that all, some, or no configurations solve."""
+
+    passers = {
+        task: sum(
+            any(_official_pass(row) for row in group)
+            for (model, group_task), group in groups.items()
+            if group_task == task and model in MODELS
+        )
+        for task in tasks
+    }
+    always = sum(value == len(MODELS) for value in passers.values())
+    never = sum(value == 0 for value in passers.values())
+    return always, len(tasks) - always - never, never
 
 
 def generate(
@@ -623,17 +654,9 @@ def generate(
         predicate=lambda feature: feature.get("domain") == "distributed",
     )
 
-    task_passes = {
-        task: sum(
-            _official_pass(row)
-            for row in run_rows
-            if str(row.get("task")) == task
-        )
-        for task in features
-    }
-    always_pass = sum(value == len(MODELS) for value in task_passes.values())
-    never_pass = sum(value == 0 for value in task_passes.values())
-    mixed = task_count - always_pass - never_pass
+    always_pass, mixed, never_pass = _task_outcome_counts(
+        campaign_groups, set(features)
+    )
 
     source_gap = abs(float(canonical["rate"]) - float(other["rate"]))
     interface_gap = abs(float(small["rate"]) - float(large["rate"]))
@@ -645,7 +668,7 @@ def generate(
     leader_zero = [
         family
         for family in families
-        if family.passes_by_model[LEADING_MODEL] == 0
+        if family.solved_by_model[LEADING_MODEL] == 0
     ]
     # `protocol_families` sorts by rising rate, so the last one is the best.
     best_family = families[-1]
@@ -725,7 +748,7 @@ def generate(
         _macro("PrerequisiteFailureRuns", len(prerequisite_rows)),
         _macro(
             "PrerequisiteMedianTlcCalls",
-            _format_number(_median(prerequisite_rows, "tlc_calls")),
+            _format_median(prerequisite_rows, "tlc_calls"),
         ),
         # The first check that rejects the run, over the planned matrix. These
         # come from the check ladder, so they use the same accounting as every
@@ -736,17 +759,17 @@ def generate(
         _macro("BehaviorFailureRuns", len(depth_groups["behavior"])),
         _macro(
             "BehaviorFailureMedianTlcCalls",
-            _format_number(_median(depth_groups["behavior"], "tlc_calls")),
+            _format_median(depth_groups["behavior"], "tlc_calls"),
         ),
         _macro(
             "AllCheckMedianTlcCalls",
-            _format_number(_median(depth_groups["all_check"], "tlc_calls")),
+            _format_median(depth_groups["all_check"], "tlc_calls"),
         ),
         # The submission-validity channel: work that never reaches a check.
         _macro("MissingRequiredFileRuns", missing_required_file),
         _macro(
             "InvalidMedianTlcCalls",
-            _format_number(_median(depth_groups["invalid"], "tlc_calls")),
+            _format_median(depth_groups["invalid"], "tlc_calls"),
         ),
         _macro("MinConfigurationInvalid", min(invalid_by_model)),
         _macro("MaxConfigurationInvalid", max(invalid_by_model)),
@@ -757,8 +780,8 @@ def generate(
         ),
         _macro(
             "EvaluatorErrorMedianTimeouts",
-            _format_number(
-                _median(depth_groups["evaluator_error"], "tool_timeout_events")
+            _format_median(
+                depth_groups["evaluator_error"], "tool_timeout_events"
             ),
         ),
         _macro(
@@ -851,11 +874,11 @@ def generate(
         _macro("BestFamilyRate", f"{best_family.rate_percent:.1f}"),
         _macro(
             "ZeroPassFamilies",
-            sum(family.passes == 0 for family in families),
+            sum(family.solved_groups == 0 for family in families),
         ),
         _macro("LeaderZeroFamilies", len(leader_zero)),
         _macro("LeaderZeroFamilyTasks", sum(f.tasks for f in leader_zero)),
-        _macro("LeaderZeroFamilyRuns", sum(f.runs for f in leader_zero)),
+        _macro("LeaderZeroFamilyRuns", sum(f.attempts for f in leader_zero)),
         # The surface structure of the submitted modules.
         _macro(
             "StructureMeasuredRuns",

@@ -5,7 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from data_analysis.macros import generate
+from data_analysis.macros import (
+    MODELS,
+    _attempt_groups,
+    _feature_group,
+    _format_median,
+    _task_outcome_counts,
+    generate,
+)
 
 
 def _record(name: str) -> dict[str, object]:
@@ -204,3 +211,66 @@ def test_generate_rejects_an_invalid_audit() -> None:
 
     with pytest.raises(ValueError, match="audit is not valid"):
         generate(**inputs)
+
+
+def test_rq2_feature_rates_use_pass_at_three() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": "task-a",
+            "official_pass": model == "claude-opus-5" and seed == 3,
+        }
+        for model in MODELS
+        for seed in (1, 2, 3)
+    ]
+    record = _feature_group(
+        rows=rows,
+        features={"task-a": {"selected": True}},
+        predicate=lambda feature: feature["selected"] is True,
+    )
+
+    assert record["runs"] == 12
+    assert record["passes"] == 1
+    assert record["groups"] == 4
+    assert record["solved"] == 1
+    assert record["rate"] == 0.25
+
+
+def test_rq2_task_counts_use_configuration_outcomes() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": task,
+            "official_pass": (
+                task == "all" and seed == 1
+            )
+            or (
+                task == "some"
+                and model == "claude-opus-5"
+                and seed == 1
+            ),
+        }
+        for task in ("all", "some", "none")
+        for model in MODELS
+        for seed in (1, 2, 3)
+    ]
+
+    assert _task_outcome_counts(
+        _attempt_groups(rows), {"all", "some", "none"}
+    ) == (1, 1, 1)
+
+
+def test_the_final_paper_build_rejects_preview_macros() -> None:
+    makefile = Path("paper/Makefile").read_text(encoding="utf-8")
+    main = Path("paper/main.tex").read_text(encoding="utf-8")
+
+    macro_rule = makefile.split("$(RESULT_MACROS):", 1)[1].split("\n\n", 1)[0]
+    assert "--preview" not in macro_rule
+    assert "||" not in macro_rule
+    assert "-halt-on-error" in makefile
+    assert r"\ifResultPreview" in main
+    assert r"\PackageError{equinox}" in main
+
+
+def test_an_empty_result_group_has_no_median() -> None:
+    assert _format_median([], "tool_timeout_events") == "not applicable"

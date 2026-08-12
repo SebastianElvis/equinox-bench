@@ -1,16 +1,20 @@
 # Build the ARR submission PDF.
 
 MAIN := main
-LATEXMK_FLAGS := -pdf -interaction=nonstopmode
+LATEXMK_FLAGS := -pdf -interaction=nonstopmode -halt-on-error
 EFFECTIVENESS_FIGURE := figures/effectiveness-efficiency.pdf
 ANALYSIS := $(wildcard ../src/data_analysis/*.py)
 EFFECTIVENESS_DATA := records/clean-evaluation-runs.json
+SUBMISSION_DATA := records/clean-agent-submissions.json
+STRUCTURE_DATA := records/clean-candidate-structure.json
 FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
 RQ3_FIGURE := figures/rq3-budget-and-checks.pdf
 INVENTORY_TABLE := tables/source-inventory.tex
 FAMILY_TABLE := tables/task-families.tex
 MANIFESTS := $(wildcard ../dataset/tasks/*/hidden-eval-data/manifest.yaml)
+INTERFACES := $(wildcard ../dataset/tasks/*/task-input/interface.yaml)
+DATASET_METADATA := ../dataset/metadata.yaml
 CHECK_FIGURE := ../docs/assets/check-results.pdf
 CHECK_SOURCE := ../docs/assets/check-results.tex
 PANEL_STYLE := ../docs/assets/figure-style.tex
@@ -23,7 +27,7 @@ RESULT_MACRO_DATA := records/clean-evaluation-audit.json \
 	records/clean-task-mix-findings.json \
 	records/clean-agent-behavior-insights.json \
 	records/clean-agent-process.json \
-	records/clean-candidate-structure.json \
+	$(STRUCTURE_DATA) \
 	records/reference-calibration.json \
 	records/behavior-control-calibration.json
 
@@ -79,13 +83,20 @@ $(RQ3_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
 
 # One command writes both source tables. Make 3.81 has no grouped target, so
 # the second table takes the first as its prerequisite.
-$(INVENTORY_TABLE): $(ANALYSIS) $(MANIFESTS)
+$(INVENTORY_TABLE): $(ANALYSIS) $(MANIFESTS) $(DATASET_METADATA)
 	cd .. && uv run tlaanalysis tables
 
 $(FAMILY_TABLE): $(INVENTORY_TABLE)
 
+$(STRUCTURE_DATA): $(ANALYSIS) $(SUBMISSION_DATA) $(EFFECTIVENESS_DATA) \
+	$(INTERFACES)
+	cd .. && uv run tlaanalysis candidate-structure \
+		paper/$(SUBMISSION_DATA) paper/$(EFFECTIVENESS_DATA) \
+		--task-root dataset/tasks \
+		--output paper/$(STRUCTURE_DATA)
+
 $(RESULT_MACROS): $(ANALYSIS) $(RESULT_MACRO_DATA)
-	cd .. && uv run tlaanalysis macros || uv run tlaanalysis macros --preview
+	cd .. && uv run tlaanalysis macros
 
 $(CHECK_FIGURE): $(CHECK_SOURCE) $(RESULT_MACROS)
 	cd .. && pdflatex -interaction=nonstopmode -halt-on-error \

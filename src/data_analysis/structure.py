@@ -159,7 +159,11 @@ def analyze_candidate_structure(
     """Return one structure record for each archived candidate module."""
 
     files = {
-        (str(record.get("model")), str(record.get("task"))): record.get("files") or {}
+        (
+            str(record.get("model")),
+            str(record.get("task")),
+            int(record.get("seed") or 0),
+        ): record.get("files") or {}
         for record in submissions
     }
     observable: dict[str, set[str]] = {}
@@ -168,7 +172,8 @@ def analyze_candidate_structure(
     for run in runs:
         task = str(run.get("task"))
         model = str(run.get("model"))
-        text = files.get((model, task), {}).get(CANDIDATE_MODULE)
+        seed = int(run.get("seed") or 0)
+        text = files.get((model, task, seed), {}).get(CANDIDATE_MODULE)
         if text is None:
             unparsed += 1
             continue
@@ -180,6 +185,7 @@ def analyze_candidate_structure(
         row = {
             "model": model,
             "task": task,
+            "seed": seed,
             "group": _group(run),
             "official_pass": run.get("official_pass") is True,
         }
@@ -205,6 +211,6 @@ def analyze_candidate_structure(
         "by_group": by_group,
         "paired_outcome": _paired(rows),
         "run_records": sorted(
-            rows, key=lambda row: (row["task"], row["model"])
+            rows, key=lambda row: (row["task"], row["model"], row["seed"])
         ),
     }

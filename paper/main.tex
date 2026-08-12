@@ -45,6 +45,10 @@
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
 \input{records/results-macros}
+\ifResultPreview
+  \PackageError{equinox}{The result macros are a preview}{Run the final
+  campaign audit and generate strict result macros before you build the PDF.}
+\fi
 
 \title{EQUINOX: Benchmarking Natural-Language-to-TLA+ Formalization\\
 by Bounded Equivalence}

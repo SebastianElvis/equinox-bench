@@ -52,9 +52,10 @@ counts. It requires a successful package build before it classifies behavior.
 Run `make -C paper figures` after the clean evaluation run record changes.
 This command regenerates the effectiveness and efficiency figure and the
 check-survival figure from the audited records.
-Before a new campaign finishes, the build can use the previous audited summary
-for a draft preview. The PDF marks this state with a visible warning. Final
-record generation removes the warning.
+Before a new campaign finishes, `tlaanalysis macros --preview` can write a
+draft macro file for inspection. The final PDF build rejects this file. Run
+the final campaign audit to generate strict result macros before you build the
+PDF.
 
 ## Excluded private data
 

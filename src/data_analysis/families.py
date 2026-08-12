@@ -1,4 +1,4 @@
-"""Group the planned attempts by the protocol family of the task.
+"""Group pass@k task units by the protocol family of the task.
 
 RQ2 asks which protocols the agents fail. Both the macro file and the family
 figure read this grouping, so one module owns it and the two cannot disagree.
@@ -21,25 +21,27 @@ FAMILY_LABELS = {
 
 @dataclass(frozen=True)
 class Family:
-    """One protocol family, over the planned attempts of every model."""
+    """One protocol family, over one pass@k unit per model and task."""
 
     label: str
     tasks: int
-    passes: int
-    runs: int
-    passes_by_model: dict[str, int]
-    runs_by_model: dict[str, int]
+    solved_groups: int
+    groups: int
+    attempts: int
+    attempts_per_group: int
+    solved_by_model: dict[str, int]
+    groups_by_model: dict[str, int]
 
     @property
     def rate_percent(self) -> float:
-        return 100 * self.passes / self.runs
+        return 100 * self.solved_groups / self.groups
 
     def model_rate_percent(self, model: str) -> float:
-        return 100 * self.passes_by_model[model] / self.runs_by_model[model]
+        return 100 * self.solved_by_model[model] / self.groups_by_model[model]
 
 
 def protocol_families(rows: list[dict[str, Any]], models: tuple[str, ...]) -> list[Family]:
-    """Return one record for each family, in rising order of pass rate.
+    """Return one record for each family, in rising pass@k order.
 
     A rising order lets a reader read the hardest families off the bottom of
     the figure and the last rows of a table.
@@ -57,23 +59,53 @@ def protocol_families(rows: list[dict[str, Any]], models: tuple[str, ...]) -> li
             family,
             {
                 "tasks": set(),
-                "runs": dict.fromkeys(models, 0),
-                "passes": dict.fromkeys(models, 0),
+                "groups": {},
             },
         )
-        counts["tasks"].add(str(row.get("task")))
-        counts["runs"][model] += 1
-        counts["passes"][model] += row.get("official_pass") is True
+        task = str(row.get("task"))
+        counts["tasks"].add(task)
+        counts["groups"].setdefault((model, task), []).append(row)
 
-    families = [
-        Family(
-            label=FAMILY_LABELS[family],
-            tasks=len(counts["tasks"]),
-            passes=sum(counts["passes"].values()),
-            runs=sum(counts["runs"].values()),
-            passes_by_model=dict(counts["passes"]),
-            runs_by_model=dict(counts["runs"]),
+    families = []
+    for family, counts in grouped.items():
+        tasks = counts["tasks"]
+        groups = counts["groups"]
+        for (model, task), attempt_rows in groups.items():
+            seeds = {int(row.get("seed") or 0) for row in attempt_rows}
+            if len(seeds) != len(attempt_rows):
+                raise ValueError(f"{model} repeats a run seed on {task}")
+        group_sizes = {len(attempt_rows) for attempt_rows in groups.values()}
+        if len(group_sizes) != 1:
+            raise ValueError(
+                f"protocol family {family} has unequal attempt counts"
+            )
+        attempts_per_group = group_sizes.pop()
+        solved_by_model = {
+            model: sum(
+                any(row.get("official_pass") is True for row in attempt_rows)
+                for (group_model, _), attempt_rows in groups.items()
+                if group_model == model
+            )
+            for model in models
+        }
+        groups_by_model = {
+            model: sum(group_model == model for group_model, _ in groups)
+            for model in models
+        }
+        if set(groups_by_model.values()) != {len(tasks)}:
+            raise ValueError(
+                f"protocol family {family} does not contain every model and task"
+            )
+        families.append(
+            Family(
+                label=FAMILY_LABELS[family],
+                tasks=len(tasks),
+                solved_groups=sum(solved_by_model.values()),
+                groups=sum(groups_by_model.values()),
+                attempts=sum(len(attempt_rows) for attempt_rows in groups.values()),
+                attempts_per_group=attempts_per_group,
+                solved_by_model=solved_by_model,
+                groups_by_model=groups_by_model,
+            )
         )
-        for family, counts in grouped.items()
-    ]
     return sorted(families, key=lambda family: (family.rate_percent, family.label))

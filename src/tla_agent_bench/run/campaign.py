@@ -31,6 +31,20 @@ CONTROLS = (
     ("negative_controls", "calibrate-controls", "a built negative control was not detected"),
 )
 
+#: The paper records that the macro generator reads. Keep this list here so
+#: `finalize-campaign --records` does not fall back to `paper/records`.
+MACRO_INPUTS = (
+    ("audit", finalize.RECORD_NAMES["audit"]),
+    ("summary", finalize.RECORD_NAMES["summary"]),
+    ("findings", finalize.RECORD_NAMES["findings"]),
+    ("insights", finalize.RECORD_NAMES["insights"]),
+    ("runs", finalize.RECORD_NAMES["runs"]),
+    ("process", finalize.RECORD_NAMES["process"]),
+    ("structure", "clean-candidate-structure.json"),
+    ("positive-controls", finalize.RECORD_NAMES["positive_controls"]),
+    ("negative-controls", finalize.RECORD_NAMES["negative_controls"]),
+)
+
 
 def _command(*arguments: str) -> int:
     print("+", " ".join(arguments), flush=True)
@@ -73,7 +87,13 @@ def generate_analysis_records(records: Path, task_root: Path) -> None:
         str(records / "clean-candidate-structure.json"),
     ):
         raise RuntimeError("the candidate-structure generator failed")
-    if _command("tlaanalysis", "macros"):
+    macro_arguments = ["tlaanalysis", "macros"]
+    for option, name in MACRO_INPUTS:
+        macro_arguments.extend((f"--{option}", str(records / name)))
+    macro_arguments.extend(
+        ("--output", str(records / "results-macros.tex"))
+    )
+    if _command(*macro_arguments):
         raise RuntimeError("the paper macro generator failed")
 
 

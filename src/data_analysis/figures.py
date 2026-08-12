@@ -601,7 +601,10 @@ def render_families(rows: list[Family], output: Path) -> None:
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
     axis.grid(axis="y", visible=False)
-    axis.set_xlabel("Pass rate inside the family")
+    attempts = {row.attempts_per_group for row in rows}
+    if len(attempts) != 1:
+        raise ValueError("protocol families do not use one attempt count")
+    axis.set_xlabel(f"Pass@{attempts.pop()} inside the family")
     axis.legend(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.0),
@@ -613,7 +616,7 @@ def render_families(rows: list[Family], output: Path) -> None:
         borderaxespad=0.0,
     )
 
-    _save(figure, output, "Pass rate by protocol family")
+    _save(figure, output, "Pass@k by protocol family")
 
 
 @dataclass(frozen=True)

@@ -24,9 +24,10 @@ def _rows() -> list[dict[str, object]]:
         rows.extend(
             {
                 "category": family,
-                "task": task,
-                "model": model,
-                "official_pass": model in passing,
+            "task": task,
+            "model": model,
+            "seed": 1,
+            "official_pass": model in passing,
             }
             for model in MODELS
         )
@@ -49,6 +50,29 @@ def test_protocol_families_reports_one_rate_for_each_configuration() -> None:
     assert families[1].rate_percent == pytest.approx(62.5)
 
 
+def test_protocol_families_reports_pass_at_three_instead_of_attempt_rate() -> None:
+    rows = [
+        {
+            "category": "consensus_smr",
+            "task": "task-a",
+            "model": model,
+            "seed": seed,
+            "official_pass": model == "claude-opus-5" and seed == 3,
+        }
+        for model in MODELS
+        for seed in (1, 2, 3)
+    ]
+
+    family = protocol_families(rows, MODELS)[0]
+
+    assert family.attempts_per_group == 3
+    assert family.attempts == 12
+    assert family.groups == 4
+    assert family.solved_groups == 1
+    assert family.model_rate_percent("claude-opus-5") == 100.0
+    assert family.rate_percent == 25.0
+
+
 def test_protocol_families_rejects_an_unknown_family() -> None:
     rows = _rows()
     rows[0]["category"] = "not-a-family"
@@ -62,6 +86,14 @@ def test_protocol_families_rejects_an_unknown_model() -> None:
     rows[0]["model"] = "not-a-model"
 
     with pytest.raises(ValueError, match="unexpected model"):
+        protocol_families(rows, MODELS)
+
+
+def test_protocol_families_rejects_a_repeated_seed() -> None:
+    rows = _rows()
+    rows.append(dict(rows[0]))
+
+    with pytest.raises(ValueError, match="repeats a run seed"):
         protocol_families(rows, MODELS)
 
 

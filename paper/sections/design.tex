@@ -153,8 +153,8 @@ describes the evaluator. The records preserve this distinction, but the primary
 rate counts only an official pass as success. An evaluator error is therefore a
 failed attempt without evidence that the candidate protocol is wrong.
 
-The reporting stage reads only saved records. It computes pass rate over all
-planned attempts and token efficiency over their recorded token use.
+The reporting stage reads only saved records. It computes pass@k over one task
+group for each AI agent. It computes token efficiency over all attempts.
 Section~\ref{sec:setup} defines the eligibility and accounting rules.
 
 \subsection{Dataset curation}

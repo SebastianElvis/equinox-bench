@@ -71,8 +71,8 @@ Passes all five gates & \EquivalencePasses{} \\
 \label{sec:appendix-rq2}
 
 Table~\ref{tab:task-families} gives the family and domain composition of the
-collection and the scored set. Each scored task has one planned attempt from
-each AI agent. Of the \TaskCount{} scored tasks, \NeverPassTasks{} have no pass
+collection and the scored set. Each scored task has \AttemptsPerTask{} planned
+attempts from each AI agent. Of the \TaskCount{} scored tasks, \NeverPassTasks{} have no pass
 and \AlwaysPassTasks{} pass for all four AI agents. The released
 task-level findings record each task's domain, interface size, model result,
 and failure signature.
@@ -89,8 +89,8 @@ raw split and then holds the observable-interface band fixed.
 \begin{table}[h]
 \centering
 \caption{Pass rate by source-exposure proxy and observable-interface size.
-Each task contributes four planned attempts. Parentheses give the task count
-inside an interface band.}
+Each task contributes four pass@\ReportedK{} groups. Parentheses give the task
+count inside an interface band.}
 \label{tab:source-exposure}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
