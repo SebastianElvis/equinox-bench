@@ -11,8 +11,10 @@ from __future__ import annotations
 import json
 import shutil
 import tempfile
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from ..executor import AgentKind, AgentLimits, TokenEnforcement
 from ..models import StrictModel
@@ -129,10 +131,29 @@ def save_workspace(paths: RunPaths) -> None:
 def write_run_record(result: StrictModel, destination: Path) -> None:
     """Write one `run.json` with deterministic key order."""
 
-    (destination / "run.json").write_text(
-        json.dumps(result.model_dump(mode="json"), indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+    write_run_payload(result.model_dump(mode="json"), destination)
+
+
+def write_run_payload(payload: dict[str, Any], destination: Path) -> None:
+    """Replace one run record without exposing an incomplete JSON file.
+
+    Put the temporary file beside the run directory. A raw-data checkpoint
+    stages only complete run directories, so it cannot publish this file.
+    The rename stays on one file system and is atomic.
+    """
+
+    final = destination / "run.json"
+    temporary = destination.parent / (
+        f".{destination.name}.run-{uuid.uuid4().hex}.tmp"
     )
+    try:
+        temporary.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        temporary.replace(final)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def budget_prose(limits: AgentLimits) -> str:

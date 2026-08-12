@@ -26,7 +26,6 @@ No stage invents a rule. Selection reuses the dataset index, eligibility reuses
 
 from __future__ import annotations
 
-import json
 import os
 import shutil
 from dataclasses import dataclass
@@ -65,7 +64,7 @@ from ..report.runs import RESOURCE_TERMINATIONS, read_json
 from .records import submission_dir
 from .batch import DEFAULT_DATASET_METADATA, _load_selection
 from .scored import AgentRunResult, _official_eligibility, run_agent
-from .workflow import run_id_for
+from .workflow import run_id_for, write_run_payload
 
 
 class Stage(StrEnum):
@@ -480,9 +479,7 @@ def score_archived_run(
             ),
         }
     )
-    record_path.write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    write_run_payload(payload, record_path.parent)
     return payload
 
 
