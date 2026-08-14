@@ -680,9 +680,9 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
     """Show why more tokens do not identify the missing capability."""
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axes = plt.subplots(2, 1, figsize=(PANEL_WIDTH, 2.70))
+    figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.65))
     figure.subplots_adjust(
-        left=0.36, right=0.96, bottom=0.15, top=0.90, hspace=0.88
+        left=0.105, right=0.985, bottom=0.32, top=0.84, wspace=0.65
     )
 
     token_axis, behavior_axis = axes

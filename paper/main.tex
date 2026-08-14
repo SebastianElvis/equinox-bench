@@ -1,27 +1,31 @@
-\documentclass[11pt]{article}
+\documentclass{article}
 
-% ARR submissions are anonymous. Keep the "review" option.
-% Change "review" to "final" only for a camera-ready version.
-\usepackage[review]{acl}
+% Use the numeric citation style that appears in many NeurIPS papers.
+\PassOptionsToPackage{numbers,compress}{natbib}
 
-\usepackage{times}
-\usepackage{latexsym}
+% The workshop uses double-blind review. Keep this option for submission.
+% Add `final` only after acceptance.
+\usepackage[dblblindworkshop]{neurips_2026}
+\workshoptitle{Who Verifies the Agents?}
+
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{url}
 \usepackage{microtype}
 \usepackage{inconsolata}
 \usepackage{graphicx}
 \usepackage{amssymb}
+\usepackage{xcolor}
 \usepackage{array}
 \usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{threeparttable}
 \usepackage{makecell}
+\usepackage{adjustbox}
 
-% A table caption goes above its table. acl.sty already loads `caption`, so
-% only the skip needs the table-specific value; each table environment places
-% \caption before its tabular.
-\captionsetup[table]{position=top, skip=4pt}
+% Keep links active without adding colored boxes to the review copy.
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
 
 % A frame that spans one column. The package and wrapper figures use it.
 \newsavebox{\framedbox}
@@ -49,7 +53,8 @@
 \title{EQUINOX: Benchmarking Natural-Language-to-TLA+ Formalization\\
 by Bounded Equivalence}
 
-% Anonymous submission: do not add author names or affiliations here.
+% The submission style supplies the anonymous author block. Do not add author
+% names or affiliations here.
 
 \begin{document}
 \maketitle
@@ -76,16 +81,18 @@ by Bounded Equivalence}
 
 \input{sections/conclusion}
 
-\input{sections/limitations}
-
-\input{sections/ethics}
-
+\bibliographystyle{plainnat}
 \bibliography{refs}
 
 \appendix
 
+\input{sections/limitations}
+\input{sections/ethics}
 \input{sections/appendix-design}
 \input{sections/appendix-setup}
 \input{sections/appendix-results}
+
+\clearpage
+\input{checklist}
 
 \end{document}

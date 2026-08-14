@@ -98,7 +98,7 @@
 % is free of contamination, and this benchmark is not: 57 of the 118 tasks come
 % from the canonical public TLA+ example repository, and every imported source
 % is public. Section~\ref{sec:results} reports the contamination gap. The
-% Limitations section states this. Do not strengthen this column into a
+% The limitations appendix states this. Do not strengthen this column into a
 % freedom-from-contamination claim.
 %
 % TERMS. The paper uses one word for semantic equality: "equivalence". Do not
@@ -129,19 +129,19 @@ check that the output makes meaningless.}
 Work & Formal output & Tasks & Static\tnote{a} & Exec.\tnote{b} & Prop.\tnote{c} & Vacuity\tnote{d} & Equiv.\tnote{e} & Contam.\tnote{f} \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ TLA+ specification}
-FormalLM \citeyearpar{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
-TLA-Prover \citeyearpar{spencer2026tlaprover} & TLA+ & 30 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
-TLA+-Bench \citeyearpar{bisharat2026tlabench} & TLA+ & 403 & \cmark & \cmark & \cmark\tnote{g} & \cmark & \xmark & \xmark \\
+FormalLM~\citep{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+TLA-Prover~\citep{spencer2026tlaprover} & TLA+ & 30 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
+TLA+-Bench~\citep{bisharat2026tlabench} & TLA+ & 403 & \cmark & \cmark & \cmark\tnote{g} & \cmark & \xmark & \xmark \\
 \textbf{EQUINOX} (ours)                 & TLA+ & 118 & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ other formal language}
-nl2spec \citeyearpar{cosler2023nl2spec}       & LTL & 36 & \cmark & \xmark & -- & -- & \xmark & \xmark \\
-nl2postcond \citeyearpar{endres2024postconditions} & program assertions & 164 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
-CLEVER \citeyearpar{thakur2025clever}         & Lean~4 & 161 & \cmark & \xmark & -- & -- & \cmark & \xmark \\
+nl2spec~\citep{cosler2023nl2spec}       & LTL & 36 & \cmark & \xmark & -- & -- & \xmark & \xmark \\
+nl2postcond~\citep{endres2024postconditions} & program assertions & 164 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
+CLEVER~\citep{thakur2025clever}         & Lean~4 & 161 & \cmark & \xmark & -- & -- & \cmark & \xmark \\
 \citet{poiroux2025autoformalization}    & Lean~4, statement only & 990 & \cmark & \cmark & -- & -- & \cmark\tnote{h} & \cmark \\
-FM-Bench \citeyearpar{cao2025informal}        & Coq, Dafny, Lean~4, ACSL, TLA+ & 175\tnote{i} & \cmark & \cmark & \nmark & \xmark & \xmark & \xmark \\
+FM-Bench~\citep{cao2025informal}        & Coq, Dafny, Lean~4, ACSL, TLA+ & 175\tnote{i} & \cmark & \cmark & \nmark & \xmark & \xmark & \xmark \\
 \citet{mao2025protocolmodels}           & Tamarin & 18 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
-CrypFormBench \citeyearpar{li2026crypformbench} & 7 verifier languages & 700 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+CrypFormBench~\citep{li2026crypformbench} & 7 verifier languages & 700 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\scriptsize
@@ -153,7 +153,7 @@ CrypFormBench \citeyearpar{li2026crypformbench} & 7 verifier languages & 700 & \
   rejects an output that holds only because it reaches too few states, or that
   is trivially true. \textbf{(f)}~The work controls training contamination of
   its reference artifacts and reports the effect; this does not establish that
-  contamination is absent (Section~\ref{sec:limitations}).
+  contamination is absent (Appendix~\ref{sec:limitations}).
 \item[e] The evaluator decides whether the output means the same as a hidden
   reference, and checks both directions. Ours checks $\Sout \subseteq \Ssrc$ and
   $\Ssrc \subseteq \Sout$ over the declared observable variables at one finite

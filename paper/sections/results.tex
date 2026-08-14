@@ -5,7 +5,7 @@
 % One subsection per research question, in the order of Section~\ref{sec:setup},
 % and one figure for each of the first two. The instrument result sits inside
 % RQ1, because it reads the same gate-survival panel.
-\section{Results and Discussion}
+\section{Results and discussion}
 \label{sec:results}
 
 The plan contains \CampaignRuns{} attempts. \InvalidSubmissions{} submissions
@@ -19,28 +19,9 @@ per-agent rate includes a different nonbehavioral failure term.
 \subsection{RQ1: Pass rate, and where the attempts fail}
 \label{sec:results-effectiveness}
 
-\begin{table}[t]
-\centering
-\caption{Pass@1 and token efficiency across 118 tasks. Rates include all
-planned attempts; task ranges are task-clustered 95\% intervals.}
-\label{tab:agent-results}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}
-\toprule
-AI agent & Pass & Rate & Task range & Pass/1M tok. \\
-\midrule
-\texttt{claude-opus-5}   & \OpusPasses/\OpusRuns & \OpusRate\% & \OpusRange\% & \OpusEfficiency \\
-\texttt{claude-sonnet-5} & \SonnetPasses/\SonnetRuns & \SonnetRate\% & \SonnetRange\% & \SonnetEfficiency \\
-\texttt{gpt-5.6-sol}     & \SolPasses/\SolRuns & \SolRate\% & \SolRange\% & \SolEfficiency \\
-\texttt{gpt-5.6-terra}   & \TerraPasses/\TerraRuns & \TerraRate\% & \TerraRange\% & \TerraEfficiency \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \input{figures/rq1-results}
 
-Table~\ref{tab:agent-results} reports one attempt for every task and AI agent.
+The evaluation records one attempt for every task and AI agent.
 Together, the AI agents pass \OfficialPassRate\% of
 planned attempts. They use \TotalTokens{} recorded tokens and produce
 \OverallEfficiency{} passes per million tokens. The highest AI agent rate
