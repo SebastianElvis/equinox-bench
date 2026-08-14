@@ -111,6 +111,7 @@ Exchanging the driver and target gives the other direction.
 ---- MODULE BehaviorSourceToCandidate ----
 VARIABLES <observable>, behaviorViolation
 
+\* Source drives; Target matches observable steps.
 observableVars == <<observable>>
 allVars == <<observable, behaviorViolation>>
 
@@ -131,9 +132,9 @@ BehaviorAgreement == ~behaviorViolation
 ====
 \end{lstlisting}
 \end{framedblock}
-\caption{One generated inclusion wrapper. \texttt{Source} drives, and
-\texttt{Target} matches each observable step. Swapping them checks the reverse
-direction.}
+\caption{Generated wrapper for one inclusion direction. \texttt{Source} drives;
+\texttt{Target} matches each observable step. This decides G4; swapping the
+instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
 \label{fig:wrapper}
 \end{minipage}
 \hfill
@@ -146,26 +147,25 @@ direction.}
 \begin{framedblock}
 \dirtree{%
 .1 dataset/tasks/<task-id>/.
-.2 task-input/\DTcomment{AI agent reads}.
-.3 prompt{.}md\DTcomment{protocol prose}.
-.3 interface{.}yaml\DTcomment{public names}.
-.3 configurations/\DTcomment{finite scopes}.
-.2 hidden-eval-data/\DTcomment{evaluator reads}.
-.3 manifest{.}yaml\DTcomment{paths and hashes}.
-.3 source-adapter{.}yaml\DTcomment{aliases}.
-.3 behavior{.}cfg\DTcomment{scope}.
-.2 upstream/\DTcomment{imported bytes}.
-.3 <source module>{.}tla\DTcomment{reference}.
-.3 LICENSE\DTcomment{source license}.
-.2 analysis/\DTcomment{admission run}.
+.2 task-input/\DTcomment{agent input}.
+.3 prompt{.}md.
+.3 interface{.}yaml.
+.3 configurations/.
+.2 hidden-eval-data/\DTcomment{private evaluator metadata}.
+.3 manifest{.}yaml.
+.3 source-adapter{.}yaml.
+.3 behavior{.}cfg.
+.2 upstream/\DTcomment{unchanged scoring source}.
+.3 <source module>{.}tla.
+.3 LICENSE.
+.2 analysis/\DTcomment{admission evidence}.
 .3 bounded-execution{.}yaml.
 .2 README{.}md\DTcomment{curator rationale}.
 }
 \end{framedblock}
-\caption{Task package and trust boundary. The AI agent reads only
-\texttt{task-input/}. During scoring, the evaluator uses
-\texttt{hidden-eval-data/} to compare the submission with the unchanged source
-in \texttt{upstream/}. Generated aliases keep source names out of the prompt.}
+\caption{One task package. The AI agent and evaluator read disjoint halves. The
+hidden half points to the byte-identical imported source; generated aliases
+hide source names.}
 \label{fig:package}
 \end{minipage}
 \end{figure}
