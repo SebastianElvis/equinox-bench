@@ -131,9 +131,9 @@ BehaviorAgreement == ~behaviorViolation
 ====
 \end{lstlisting}
 \end{framedblock}
-\caption{Generated wrapper for one inclusion direction. \texttt{Source} drives;
-\texttt{Target} matches each observable step. This decides G4; swapping the
-instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
+\caption{One generated inclusion wrapper. \texttt{Source} drives, and
+\texttt{Target} matches each observable step. Swapping them checks the reverse
+direction.}
 \label{fig:wrapper}
 \end{minipage}
 \hfill
@@ -162,9 +162,10 @@ instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
 .2 README{.}md\DTcomment{curator rationale}.
 }
 \end{framedblock}
-\caption{One task package. The AI agent and evaluator read disjoint halves. The
-hidden half points to the byte-identical imported source; generated aliases
-hide source names.}
+\caption{Task package and trust boundary. The AI agent reads only
+\texttt{task-input/}. During scoring, the evaluator uses
+\texttt{hidden-eval-data/} to compare the submission with the unchanged source
+in \texttt{upstream/}. Generated aliases keep source names out of the prompt.}
 \label{fig:package}
 \end{minipage}
 \end{figure}
