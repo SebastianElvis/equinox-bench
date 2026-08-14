@@ -23,6 +23,32 @@
 \usepackage{threeparttable}
 \usepackage{makecell}
 \usepackage{adjustbox}
+\usepackage{listings}
+\usepackage{dirtree}
+
+% Figure 2 uses a local TLA+ listing. Keep this definition self-contained so
+% the submission builds without shell escape or an external highlighter.
+\lstdefinelanguage{TLAplus}{
+  morekeywords={MODULE,VARIABLE,VARIABLES,CONSTANT,CONSTANTS,INSTANCE,WITH,
+    EXTENDS,LOCAL,ASSUME,THEOREM,PROOF,QED,UNCHANGED},
+  sensitive=true,
+  morecomment=[l]{\\*},
+  morestring=[b]"
+}
+\lstdefinestyle{tlaplus}{
+  language=TLAplus,
+  basicstyle=\ttfamily\tiny,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{purple},
+  emph={Source,Target,Init,Next,Spec,BehaviorAgreement},
+  emphstyle=\color{purple},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=0pt,
+  belowskip=0pt
+}
 
 % A frame that spans one column. The package and wrapper figures use it.
 \newsavebox{\framedbox}

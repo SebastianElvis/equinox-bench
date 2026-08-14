@@ -103,9 +103,11 @@ exploration without a violation proves inclusion at the declared finite scope.
 Exchanging the driver and target gives the other direction.
 
 \begin{figure}[t]
-\scriptsize
+\centering
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
 \begin{framedblock}
-\begin{verbatim}
+\begin{lstlisting}[style=tlaplus]
 ---- MODULE BehaviorSourceToCandidate ----
 VARIABLES <observable>, behaviorViolation
 
@@ -127,12 +129,44 @@ Next ==
 Spec == Init /\ [][Next]_allVars
 BehaviorAgreement == ~behaviorViolation
 ====
-\end{verbatim}
+\end{lstlisting}
 \end{framedblock}
 \caption{Generated wrapper for one inclusion direction. \texttt{Source} drives;
 \texttt{Target} matches each observable step. This decides G4; swapping the
 instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
 \label{fig:wrapper}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
+\scriptsize
+\setlength{\DTbaselineskip}{\baselineskip}
+\renewcommand*\DTstyle{\ttfamily}
+\renewcommand*\DTstylecomment{\rmfamily\itshape}
+\begin{framedblock}
+\dirtree{%
+.1 dataset/tasks/<task-id>/.
+.2 task-input/\DTcomment{AI agent reads}.
+.3 prompt{.}md\DTcomment{protocol prose}.
+.3 interface{.}yaml\DTcomment{public names}.
+.3 configurations/\DTcomment{finite scopes}.
+.2 hidden-eval-data/\DTcomment{evaluator reads}.
+.3 manifest{.}yaml\DTcomment{paths and hashes}.
+.3 source-adapter{.}yaml\DTcomment{aliases}.
+.3 behavior{.}cfg\DTcomment{scope}.
+.2 upstream/\DTcomment{imported bytes}.
+.3 <source module>{.}tla\DTcomment{reference}.
+.3 LICENSE\DTcomment{source license}.
+.2 analysis/\DTcomment{admission run}.
+.3 bounded-execution{.}yaml.
+.2 README{.}md\DTcomment{curator rationale}.
+}
+\end{framedblock}
+\caption{One task package. The AI agent and evaluator read disjoint halves. The
+hidden half points to the byte-identical imported source; generated aliases
+hide source names.}
+\label{fig:package}
+\end{minipage}
 \end{figure}
 
 This construction permits stuttering on both sides. It therefore compares
@@ -159,33 +193,6 @@ Section~\ref{sec:setup} defines the eligibility and accounting rules.
 
 \subsection{Dataset curation}
 \label{sec:design-curation}
-
-\begin{figure}[t]
-\scriptsize
-\begin{framedblock}
-\begin{verbatim}
-dataset/tasks/<task-id>/
-  task-input/            # the AI agent reads
-    prompt.md            #   the protocol, in prose
-    interface.yaml       #   names to declare, aliased
-    configurations/      #   finite scopes to check
-  hidden-eval-data/      # the evaluator reads
-    manifest.yaml        #   source paths and hashes
-    source-adapter.yaml  #   alias -> source name
-    behavior.cfg         #   scope of the comparison
-  upstream/              # the import, byte for byte
-    <source module>.tla  #   the scoring reference
-    LICENSE              #   the source license
-  analysis/              # the admission run
-    bounded-execution.yaml
-  README.md              # the curator rationale
-\end{verbatim}
-\end{framedblock}
-\caption{One task package. The AI agent and evaluator read disjoint halves. The
-hidden half points to the byte-identical imported source; generated aliases
-hide source names.}
-\label{fig:package}
-\end{figure}
 
 \paragraph{External references.}
 Every task starts from an executable TLA+ or PlusCal module in a public project.
