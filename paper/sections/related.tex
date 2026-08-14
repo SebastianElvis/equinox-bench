@@ -1,6 +1,6 @@
 % Each comparison fact comes from the cited paper. The table comments record
 % the exact facts. This section compares evaluation evidence, not model quality.
-\section{Related Work}
+\section{Related work}
 \label{sec:related}
 
 \paragraph{Natural-language-to-TLA+ benchmarks.}
@@ -8,8 +8,9 @@ Table~\ref{tab:benchmark-comparison} compares the closest work. FormalLM
 separates parser acceptance from checker acceptance, which measures whether a
 module that reads as TLA+ also runs as a finite transition system
 \citep{bisharat2026tlaplus}. TLA-Prover adds a fourth tier that changes the
-invariant and requires TLC to find a violation, so a candidate that holds only
-because it reaches too few states fails \citep{spencer2026tlaprover}. TLA+-Bench
+invariant and requires TLC to find a violation, so an agent output that holds
+only because it reaches too few states fails \citep{spencer2026tlaprover}.
+TLA+-Bench
 applies that idea at scale: TLC walks each full reachable state space, a screen
 rejects tautologies and plain type invariants, and a mutation test makes the
 named property carry weight \citep{bisharat2026tlabench}. This is the strongest
