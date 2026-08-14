@@ -115,8 +115,8 @@ Total                               &  89 \\
 \end{table}
 
 A positive control does not admit or reject a task. A thin
-\texttt{INSTANCE} wrapper can prevent the control rewriter from building a
-candidate. An incorrect initial-state or next-state operator in the task
+\texttt{INSTANCE} wrapper can prevent the control rewriter from building an
+agent output. An incorrect initial-state or next-state operator in the task
 record can instead make the rewritten source disagree with itself. The first
 case is a rewriter limit, and the second is a dataset defect. Scoring uses the
 pinned source directly and does not use the rewriter.
@@ -158,10 +158,10 @@ Generation ends before the evaluator mounts the hidden source. The language
 model process cannot read or write the repository.
 % source: docs/ARCHITECTURE.md; docs/EVALUATION.md sections 1 and 2
 
-The build gate generates a \texttt{CandidateInterface} module and asks SANY to
-resolve every required action and operator at its declared arity. The same
-interface defines the observable projection for both behavior directions. A
-candidate can therefore use a different internal representation without
+The build gate generates an interface module for the agent output. It asks SANY
+to resolve every required action and operator at its declared arity. The same
+interface defines the observable projection for both behavior directions. An
+agent output can therefore use a different internal representation without
 changing the comparison contract.
 % source: src/tla_agent_bench/evaluator/scoring.py;
 % src/tla_agent_bench/interface.py

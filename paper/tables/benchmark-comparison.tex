@@ -62,7 +62,7 @@
 %     from natural-language mathematics to Lean 4. ProofNet# holds the 371
 %     ProofNet items ported to Lean 4, with 118 of them corrected. RLM25 adds
 %     619 pairs from six Lean blueprint research projects. The evaluator type
-%     checks the candidate and then runs BEq+, which tries to prove each
+%     checks the agent output and then runs BEq+, which tries to prove each
 %     statement from the other by bounded automatic proof search. The search is
 %     incomplete, so the check can miss an equivalent pair. Contamination
 %     control: the six projects all began after October 2023, and the authors
@@ -79,7 +79,7 @@
 %     come from the Tamarin repository and the descriptions come from RFCs,
 %     papers, and teaching material. The generated artifact is a Sapic+ model
 %     that the Sapic+ compiler exports to Tamarin. Every safety property that
-%     holds on the reference must hold on the candidate. The paper calls that
+%     holds on the reference must hold on the agent output. The paper calls that
 %     agreement equivalence. It does not compare trace sets.
 %   P2FGPT (Scientific Reports 15:11866, 2025): 106 subprotocols formed by
 %     truncating four ProVerif demo protocols. The system emits only the
