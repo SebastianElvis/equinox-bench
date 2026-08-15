@@ -9,7 +9,7 @@ process evaluates an agent on that dataset.
 
 Read the first panel from the external repository to the versioned dataset.
 Read the second panel as two flows. The dataset contains the task input and the
-hidden evaluation data. In the upper flow, the agent harness runs the agent.
+hidden evaluation data. In the upper flow, the agent executor runs the agent.
 The agent reads the task input and writes the raw results. In the lower flow,
 the evaluator reads the raw results and the hidden evaluation data. It writes
 the pass rate and the token efficiency. The evaluation system creates one
@@ -161,11 +161,11 @@ workspace, so concurrent runs stay independent. A thread pool bounds how many
 run at once. The batch record follows plan order whatever the completion order
 was, so a concurrent batch and a serial batch produce the same record.
 
-An **executor** invokes the agent. One executor contains one agent CLI, one
-language-model configuration, and one reasoning effort. It builds the command
-line and reads the event stream of that CLI. It reports the token and tool
-counts. The supervision loop is the
-same for every executor. It writes the run log, stops the agent at the first
+An **agent executor** invokes an agent. The agent combines one language-model
+configuration, one reasoning effort, and one harness. The harness builds the
+command line and reads the event stream of the agent CLI. The agent executor
+reports the token and tool counts. The supervision loop is the same for every
+agent executor. It writes the run log, stops the agent at the first
 exceeded budget, and returns an execution record. The execution record states
 what the agent did. It makes no benchmark claim.
 

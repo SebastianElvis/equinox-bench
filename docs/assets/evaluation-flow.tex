@@ -2,7 +2,7 @@
 % Build with: cd docs/assets && pdflatex evaluation-flow.tex
 %
 % The dataset contains the public task input and the hidden evaluation data.
-% The upper flow shows only data that the agent can access. The agent harness
+% The upper flow shows only data that the agent can access. The agent executor
 % runs the agent and its TLA+ tools. The agent reads the task input and writes
 % the raw results.
 %
@@ -39,18 +39,18 @@
 % ---- upper part: the agent flow ---------------------------------- %
 \stage{3.55}{\faRobot\ AGENT FLOW}
 
-% The harness owns the agent process, its tool services, and its budgets.
+% The agent executor owns the agent process, its tool services, and its budgets.
 \node[bx, draw=teal, line width=0.9pt, fill=tealbg,
-      text width=5.55cm, minimum height=1.67cm] (harness) at (3.55,-0.40) {};
+      text width=5.55cm, minimum height=1.67cm] (executor) at (3.55,-0.40) {};
 \node[lbl, anchor=north west, align=left, inner sep=0pt, text=teal]
       at (3.72,-0.56)
-  {\hdi{\faCogs\ AGENT HARNESS}};
+  {\hdi{\faCogs\ AGENT EXECUTOR}};
 \node[bx, draw=teal!55, fill=white, text width=2.35cm,
       minimum height=1.03cm] (agent) at (3.72,-0.86)
-  {\hd{\textcolor{teal}{\faRobot}\ Agent}CLI and model; reasoning effort};
-\node[bx, draw=teal!55, fill=white, text width=2.22cm,
-      minimum height=1.03cm] (tools) at (6.78,-0.86)
-  {\hd{\textcolor{teal}{\faTools}\ TLA+ tools}SANY and TLC; fixed budgets};
+  {\hd{\textcolor{teal}{\faRobot}\ Agent}model, effort, and harness};
+\node[bx, draw=teal!55, fill=white, align=center, text width=2.22cm,
+      minimum height=0.75cm] (tools) at (6.78,-1.00)
+  {\hdi{\textcolor{teal}{\faTools}\ SANY + TLC}};
 \draw[ar2, draw=teal] (agent.east) -- (tools.west);
 
 \node[bx, draw=teal, line width=0.8pt, fill=tealbg2,
@@ -59,7 +59,7 @@
    TLA+ module and token-use record};
 
 \draw[ar, draw=teal] (task.east) -- (agent.west);
-\draw[ar, draw=teal] (harness.east) -- (raw.west);
+\draw[ar, draw=teal] (executor.east) -- (raw.west);
 
 % ---- lower part: the evaluator flow ------------------------------ %
 \node[anchor=north west, text=slate, inner sep=0pt] at (3.55,-2.18)

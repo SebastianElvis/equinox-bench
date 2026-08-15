@@ -7,7 +7,7 @@ terms and the two-process overview.
 ![Benchmark evaluation system run](assets/evaluation-flow.svg)
 
 Read the figure as two flows. The dataset contains the task input and the hidden
-evaluation data. In the upper flow, the agent harness runs the agent. The agent
+evaluation data. In the upper flow, the agent executor runs the agent. The agent
 reads the task input and writes the raw results. The raw results contain the
 TLA+ module and the token-use record. In the lower flow, the evaluator reads
 the raw results and the hidden evaluation data. The hidden evaluation data
@@ -229,10 +229,10 @@ may run a separate behavior evaluator process; that evaluator process result is 
 official score. `README.md` and `ARCHITECTURE.md` show the batch command
 because it drives the current dataset work, not because it scores a run.
 
-An executor contains one agent CLI, one language-model configuration, and one
-reasoning effort. The
-`--agent` option selects the executor. The `--model` and `--effort` options
-override the defaults of that executor. The runner records all three values in
+An agent combines one language-model configuration, one reasoning effort, and
+one harness. The agent executor invokes and supervises that agent. The
+`--agent` option selects the agent configuration. The `--model` and `--effort`
+options override its defaults. The runner records all three values in
 `run.json`. Omit `--effort` to use the default for the agent: `max` for Codex
 and `high` for Claude.
 
