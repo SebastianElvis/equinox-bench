@@ -22,6 +22,18 @@ config_model_values:
   c1: c1
   c2: c2
   c3: c3
+config_scope_constants:
+- c1
+- c2
+- c3
+config_scope_operators:
+  Key: '{1, 2, 3}'
+  Client: '{c1, c2, c3}'
+  ClientPrimaryKey: c1 :> 1 @@ c2 :> 1 @@ c3 :> 1
+config_scope_substitutions:
+  KEY: Key
+  CLIENT: Client
+  CLIENT_PRIMARY_KEY: ClientPrimaryKey
 source_init_operator_path:
 - Init
 source_next_operator_path:

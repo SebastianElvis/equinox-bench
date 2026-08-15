@@ -421,7 +421,7 @@ def audit_matrix(
                 raise RuntimeError(f"duplicate run identity: {identity}")
             identities.add(identity)
             terminal += 1
-            eligible += int(record.get("eligible_for_official_score") is True)
+            eligible += int(generation_is_eligible(record))
             settled += int(
                 record.get("score") is not None or bool(record.get("submission_error"))
             )

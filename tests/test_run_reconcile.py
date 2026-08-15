@@ -437,6 +437,80 @@ def test_reconciliation_rejects_an_extra_terminal_run(
         )
 
 
+def test_matrix_accepts_a_settled_evaluator_exclusion(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    planned = {
+        "task_id": "task-a",
+        "run_id": "task-a-seed1",
+        "run_seed": 1,
+        "agent": "codex",
+        "model": "model-a",
+        "reasoning_effort": "high",
+    }
+    run_root = configuration.root / planned["run_id"]
+    run_root.mkdir(parents=True)
+    (run_root / "run.json").write_text(
+        json.dumps(
+            {
+                **planned,
+                "termination_reason": "completed",
+                "exit_code": 0,
+                "agent_completed": True,
+                "usage_verified": True,
+                "score": {"checks": []},
+                "evaluator_error": "required_behavior: TLC timed out",
+                "eligible_for_official_score": False,
+                "official_pass": False,
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
+
+    assert reconcile.audit_matrix([configuration], seeds=[1]) == 1
+
+
+def test_matrix_rejects_a_provider_generation_failure(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    planned = {
+        "task_id": "task-a",
+        "run_id": "task-a-seed1",
+        "run_seed": 1,
+        "agent": "codex",
+        "model": "model-a",
+        "reasoning_effort": "high",
+    }
+    run_root = configuration.root / planned["run_id"]
+    run_root.mkdir(parents=True)
+    (run_root / "run.json").write_text(
+        json.dumps(
+            {
+                **planned,
+                "termination_reason": "agent_error",
+                "exit_code": 1,
+                "agent_completed": False,
+                "usage_verified": False,
+                "score": {"checks": []},
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
+
+    with pytest.raises(RuntimeError, match="matrix is not complete"):
+        reconcile.audit_matrix([configuration], seeds=[1])
+
+
 def test_reconciliation_can_stop_after_generation(monkeypatch) -> None:
     calls: list[str] = []
 
