@@ -6,55 +6,49 @@
 \label{sec:design}
 
 A task asks an AI agent to write one TLA+ module from a protocol description.
-The benchmark must define the target behavior without giving that target to the
-AI agent. Figure~\ref{fig:architecture} shows the evaluation workflow.
+The design has three goals. It must test semantic correctness, keep the target
+behavior outside the generation environment, and ground each target in an
+executable published source. Figure~\ref{fig:architecture} gives the full
+architecture. Its upper panel shows how published sources become task input
+and hidden evaluation data. Its lower panel shows how an agent executor and a
+private evaluator use those two parts.
 
-Each task package therefore has two halves. The AI agent reads a prompt, an
-observable interface, and finite configurations. The evaluator reads a hidden
-reference module and the map back to its source names.
-Section~\ref{sec:design-evaluation} defines the acceptance criterion.
-Section~\ref{sec:design-curation} then explains how a task enters the benchmark.
+The benchmark has two main components. The evaluation pipeline turns raw agent
+output into gate verdicts and capability measures. Dataset construction creates
+tasks that provide enough public information for generation and enough private
+information for equivalence. We describe the pipeline first because its
+requirements determine the task design.
 
-\subsection{Evaluation}
+\subsection{Evaluation pipeline}
 \label{sec:design-evaluation}
 
-The run has separate generation, scoring, and reporting stages. The AI agent
-runs without network access in a fresh workspace and can call sandboxed SANY
-and TLC services. Generation ends before the evaluator mounts the hidden
-reference. The evaluator then runs the untrusted submission in a separate
-network-disabled container with pinned tools. It removes private paths, hidden
-module names, and TLC traces from public output. Saved submissions can be
-scored again without a new generation run.
+The pipeline has separate generation, scoring, and reporting stages. The agent
+executor gives the agent the task input and sandboxed SANY and TLC tools.
+Generation ends before the evaluator mounts the hidden reference. The private
+evaluator then scores the saved output with pinned tools in an isolated
+container. It removes private paths, hidden module names, and TLC traces from
+public records. A saved submission can be scored again without a new generation
+run.
 Appendix~\ref{sec:appendix-isolation} gives the workspace, sandbox, and
 public-record details.
 
 \paragraph{Five gates.}
 \label{sec:design-gates}
 
-Each gate asks one question, and the questions are the columns of
-Table~\ref{tab:benchmark-comparison}. A submission passes only if all five
-gates pass. The evaluator records every gate that it can decide and does not
-compare source text. G1--G3 form a chain:
+Each gate asks one question, and a submission passes only if all five gates
+pass. The evaluator records every verdict that it can decide and never compares
+source text. G1--G3 form a validity chain. G1 validates the package and uses
+SANY to resolve the required interface. G2 uses TLC to execute the generated
+transition system at the task scope. G3 requires at least two distinct states
+and rejects an inert system. These checks establish nontrivial execution, not
+agreement with the intended protocol.
 
-\begin{description}
-\item[G1, static check.] A file validator accepts the package, and SANY
-resolves the module together with every required interface name at its declared
-arity. Failure means that the submission is not a TLA+ module of the required
-shape.
-
-\item[G2, execution check.] TLC explores the agent output under the task's
-finite configuration and terminates normally within its timeout. Failure means
-that a parsed module does not execute as the required finite transition system.
-
-\item[G3, vacuity check.] The exploration reaches at least two distinct
-states. This gate rejects an empty or inert transition system, which can satisfy
-every safety property vacuously.
-\end{description}
-
-G1--G3 establish executability, not agreement with the protocol. The last two
-gates form the equivalence check, one gate per direction. Let \Ssrc{} and
-\Sout{} denote the behaviors of the source and the agent output, projected on
-the declared observable variables at the finite scope:
+Two-way equivalence is an established semantic criterion for generated formal
+statements \citep{liu2025beq,poiroux2025autoformalization,
+thakur2025clever}. EQUINOX adapts it to executable TLA+ transition systems. Let
+\Ssrc{} and \Sout{} denote the behaviors of the source and the agent output,
+projected on the declared observable variables at the finite scope. G4 and G5
+implement the two directions:
 
 \begin{description}
 \item[G4, equivalence check, required behavior.] The evaluator checks
@@ -66,28 +60,18 @@ that the source admits.
 that the source excludes.
 \end{description}
 
-The evaluator applies G4 and G5 to the same eligible submissions. The gates are
-not a chain, and acceptance requires both. Thus, an accepted agent output
-satisfies \(\Ssrc=\Sout\) at the declared scope. One direction is insufficient:
-an agent output that admits every behavior passes G4, while one that admits
-too little can pass G5. G3 removes only the extreme case of the second fault.
-An acceptance criterion that stops at G3 is therefore weaker by construction:
-G1--G3 accept an executable module of any protocol, and they are also the only
-evidence that an AI agent can collect from its own SANY and TLC calls, because
-the hidden reference stays outside the generation workspace.
-Section~\ref{sec:results-instrument} measures the distance between the two
-criteria.
+The evaluator applies G4 and G5 to the same eligible submissions. They are not
+a chain, and acceptance requires both. Thus, an accepted output satisfies
+\(\Ssrc=\Sout\) at the declared scope. One direction is insufficient. An output
+that admits every behavior can pass G4, while an output that admits too little
+can pass G5. Figure~\ref{fig:wrapper} shows how EQUINOX implements one
+direction; exchanging the two module instances implements the other.
 
-\paragraph{The property check.}
-The five gates run no separate property check because the equivalence check
-subsumes it. If \(\Ssrc=\Sout\), the two modules satisfy the same
-stutter-insensitive properties over the observed variables. Equality therefore
-entails declared-property agreement at that scope. The converse fails because a
-property set can leave transitions unconstrained. An agent output can omit
-behavior while preserving every safety property, or add behavior that no
-declared property forbids. Too few behaviors give
-\(\Sout\subsetneq\Ssrc\), so G4 also rejects the family whose extreme case is
-vacuity.
+Equivalence also subsumes a separate property check at this scope. If
+\(\Ssrc=\Sout\), the modules satisfy the same stutter-insensitive properties
+over the observed variables. The converse fails because a selected property
+set can leave transitions unconstrained. This distinction marks the transition
+from validity evidence to semantic evidence.
 
 \paragraph{Behavior inclusion with TLC.}
 \label{sec:design-inclusion}
@@ -186,7 +170,7 @@ exhaustive at the declared scope. An incomplete comparison is an infrastructure
 error, never a pass. Appendix~\ref{sec:appendix-isolation} gives additional
 interface and evaluator-isolation details.
 
-\paragraph{Verdicts and reporting.}
+\paragraph{Metrics and reporting.}
 \label{sec:design-report}
 
 Each gate returns \texttt{pass}, \texttt{fail}, or
@@ -195,23 +179,31 @@ last describes the evaluator. The records preserve this distinction, but the
 primary rate counts only an official pass as success. An evaluator error is
 therefore a failed attempt without evidence that the agent output is wrong.
 
-The reporting stage reads only saved records. It computes pass@k over one task
-group for each AI agent. It computes token efficiency over all attempts.
-Section~\ref{sec:setup} defines the eligibility and accounting rules.
+The pipeline produces two types of measure. Gate survival is the share of all
+planned attempts that reach a given validity milestone. G4 and G5 also report
+directional success over the submissions that reach both behavior checks.
+Pass@k is the share of task groups with at least one official pass in $k$
+attempts. Token efficiency is the number of official passes per million
+recorded tokens. Success and efficiency are separate dimensions: more token use
+does not by itself show greater capability. Section~\ref{sec:experiment}
+defines the experiment-specific denominator and accounting rules.
 
-\subsection{Dataset curation}
+Having defined the evaluation method, we now describe how we construct tasks
+that satisfy its requirements.
+
+\subsection{Dataset construction}
 \label{sec:design-curation}
 
-\paragraph{External references.}
-Every task starts from an executable TLA+ or PlusCal module in a public project.
-The importer pins one revision, copies the source and its dependencies without
-changes, and records a hash for each file. The evaluator reads those same bytes
-as the scoring reference. The benchmark therefore measures agreement with a
-published transition system, not with a reference that a curator wrote from
-the prose. A hash proves file identity; it does not prove that the source model
-is correct.
+\paragraph{Source and scope.}
+The repository contains 207 task packages from 52 public repositories. The
+scored set contains \TaskCount{} tasks from executable TLA+ or PlusCal modules.
+The importer pins one revision, copies each source and its dependencies without
+changes, and records a hash for every file. The evaluator reads those same
+bytes as the reference. EQUINOX therefore measures agreement with a published
+transition system, not with a reference that a curator wrote from the prompt.
+A hash proves file identity; it does not prove that the source model is correct.
 
-\paragraph{Source-based admission.}
+\paragraph{Selection and quality control.}
 A task enters the benchmark only after a bounded TLC run finishes within the
 curator budget and reaches every declared action. This decision occurs before
 any AI agent run and cannot depend on AI agent performance. A failed source
@@ -220,7 +212,7 @@ may add namespaces, adapters, and finite configurations, but they may not add
 or repair protocol transitions. Appendix~\ref{sec:appendix-admission} groups
 the 13 source checks and gives the admission results.
 
-\paragraph{Prompt independence.}
+\paragraph{Task design and hidden evaluation data.}
 The AI agent receives a prompt, an observable interface, and finite
 configurations. Curators write the prompt from project documentation and record
 how each requirement maps to that documentation. A scored prompt contains no
@@ -236,11 +228,14 @@ reverse map with the hidden reference. The AI agent learns the required public
 shape but not the source vocabulary or implementation. The same interface
 defines the projection used by the behavior gates.
 
-All admitted tasks contain a source adapter and a finite evaluation
-configuration. Without either record, the evaluator returns no verdict rather
-than inventing a comparison target. All sources are public, so a model can have
-seen them during training. We report the canonical TLA+ example repository and
-the other sources separately, but this split is only a contamination proxy.
+The public-input and private-evaluation split follows established benchmark
+practice \citep{chen2021humaneval,jimenez2024swebench}. EQUINOX adapts the split
+to TLA+ by storing the published source, source adapter, reverse name map, and
+finite behavior configuration as hidden evaluation data. Without the adapter
+or configuration, the evaluator returns no verdict instead of inventing a
+comparison target. All sources are public, so a model can have seen them during
+training. We report the canonical TLA+ example repository and other sources
+separately, but this split is only a contamination proxy.
 
 Every package also declares one protocol family from a closed taxonomy, and the
 family fixes the domain. The 207 committed packages cover 12 families; the 118

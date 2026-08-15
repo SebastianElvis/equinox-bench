@@ -12,10 +12,11 @@
   \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/protocol-families.pdf}
-    \caption{Pass@\ReportedK{} for each protocol family. One mark is one AI
-    agent. A task counts as solved when any attempt passes. The gray line spans
-    the four AI agents, so its length is the disagreement inside one family.
-    The number after each name is how many tasks the family holds.}
+    \caption{Pass@\ReportedK{} for each protocol family. One mark is one
+    AI-agent configuration. A task counts as solved when any attempt passes.
+    The gray line spans the four configurations, so its length is the
+    disagreement inside one family. The number after each name is how many
+    tasks the family holds.}
     % source: paper/records/clean-evaluation-runs.json (category, model,
     % official_pass); coordinates in src/data_analysis/figures.py
     \label{fig:protocol-families}
@@ -24,15 +25,16 @@
   \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/task-overlap.pdf}
-    \caption{One column for each task that at least one AI agent solves, in
-    groups by the number of AI agents that solve it. A filled mark means that
-    the AI agent solves the task in at least one attempt. A gray dot means that
-    it does not. The \NeverPassTasks{} tasks that no AI agent solves hold no
+    \caption{One column for each task that at least one AI-agent configuration
+    solves, in groups by the number of configurations that solve it. A filled
+    mark means that the configuration solves the task in at least one attempt.
+    A gray dot means that it does not. The \NeverPassTasks{} tasks that no
+    configuration solves hold no
     column.}
     % source: paper/records/clean-evaluation-runs.json (official_pass per task)
     \label{fig:task-overlap}
   \end{subfigure}
-  \caption{RQ2. The AI agents differ in level, and they agree on which
-  protocols and which tasks they fail.}
+  \caption{RQ2. The AI-agent configurations differ in level, and they agree on
+  which protocols and tasks they fail.}
   \label{fig:rq2}
 \end{figure}

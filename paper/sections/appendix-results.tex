@@ -5,11 +5,11 @@
 % Section~\ref{sec:results}. Every result comes from the audited records in
 % paper/records/. This appendix names no hidden check, trace, or private module.
 
-This section provides supporting detail for Section~\ref{sec:results}. Its
-first three subsections follow RQ1, RQ2, and RQ3. The final subsection reports
-the evaluator controls.
+This section provides supporting detail for Section~\ref{sec:results}. The
+first two subsections follow RQ1 and RQ2. The third states the planned RQ3
+protocol. The final subsection reports the evaluator controls.
 
-\subsection{RQ1: Pass rate and rejection points}
+\subsection{RQ1: Capability and rejection points}
 \label{sec:appendix-rq1}
 
 Table~\ref{tab:survival} gives the gate counts for each AI agent. Both
@@ -67,7 +67,7 @@ Passes all five gates & \EquivalencePasses{} \\
 \end{tabular}
 \end{table}
 
-\subsection{RQ2: Protocol properties}
+\subsection{RQ2: Observable task properties}
 \label{sec:appendix-rq2}
 
 Table~\ref{tab:task-families} gives the family and domain composition of the
@@ -80,15 +80,15 @@ and failure signature.
 
 \input{tables/task-families}
 
-\paragraph{Source-exposure analysis.}
+\paragraph{Source-contamination proxy.}
 Every source module is public, so the experiment cannot identify whether a
 model saw it during training. We use membership in the canonical TLA+ example
-repository as an exposure proxy. Table~\ref{tab:source-exposure} reports the
+repository as a contamination proxy. Table~\ref{tab:source-exposure} reports the
 raw split and then holds the observable-interface band fixed.
 
 \begin{table}[h]
 \centering
-\caption{Pass rate by source-exposure proxy and observable-interface size.
+\caption{Pass rate by source-contamination proxy and observable-interface size.
 Each task contributes four pass@\ReportedK{} groups. Parentheses give the task
 count inside an interface band.}
 \label{tab:source-exposure}
@@ -113,27 +113,29 @@ Other public sources
 The unstratified canonical advantage is \SourceExposureGap{} points. It falls
 to \SmallExposureGap{} points for small interfaces and
 \LargeExposureGap{} points for large interfaces. The canonical repository
-supplies most small-interface tasks, so the raw split confounds source exposure
+supplies most small-interface tasks, so the raw split confounds source group
 with interface size. The proxy also misses exposure through papers, mirrors,
 and other copies. These results therefore do not measure contamination and do
 not identify a causal effect.
 % source: paper/records/clean-task-mix-findings.json
 
-\subsection{RQ3: Budget and behavior checks}
+\subsection{RQ3: Planned robustness study}
 \label{sec:appendix-rq3}
 
-The behavior groups exclude evaluator errors. Each included solution has a
-valid submission. It also passes the static, execution, and vacuity gates.
-Both behavior gates return a protocol verdict.
+The new study will use the current matrix only to form three task strata:
+solved, mixed, and unsolved across the four configurations. The selection rule,
+random seed, task count per stratum, attempt count, and two token budgets must
+be fixed before the repeated results are read. The study will use
+\texttt{claude-opus-5} with the same prompt, tools, effort, harness, machine
+resources, and evaluator as the main study.
 
-An omitted-behavior failure means that the solution blocks behavior that the
-source allows. An extra-behavior failure means that the solution allows
-behavior that the source blocks. A solution can fail both checks. Such a
-solution is not only too strict or only too loose.
-
-The token records measure total fresh input, cache creation, and output. They
-do not measure the context window. The experiment keeps one context policy for
-each executor. It cannot estimate the effect of a larger context window.
+For each selected task and budget, the study will report success by attempt,
+pass@k as $k$ increases, variance across attempts, and the share of tasks that
+never pass. It will also report the first rejecting gate for every attempt and
+separate repeated prerequisite failures from repeated semantic failures. These
+measures test whether observed failures are stochastic or persistent under the
+fixed setup. They do not test a fundamental limit that applies to other prompts,
+tools, models, or training methods.
 
 \subsection{Control checks}
 

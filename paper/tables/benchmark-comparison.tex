@@ -118,15 +118,16 @@
 \centering
 \begin{threeparttable}
 \caption{Benchmarks that turn a natural-language description into a formal
-specification. Each of the last six columns records one check. A dash marks a
-check that the output makes meaningless.}
+specification. The last six columns show whether the evaluator checks static
+validity, execution, properties, vacuity, equivalence with a hidden reference,
+and training contamination. A dash marks a check that does not apply.}
 \label{tab:benchmark-comparison}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.5cm}rcccccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}rcccccc@{}}
 \toprule
-Work & Formal output & Tasks & Static\tnote{a} & Exec.\tnote{b} & Prop.\tnote{c} & Vacuity\tnote{d} & Equiv.\tnote{e} & Contam.\tnote{f} \\
+Work & \makecell{Formal\\output} & Tasks & \makecell{Static\\check} & Execution & \makecell{Property\\check} & \makecell{Vacuity\\check} & Equivalence & \makecell{Contamination\\control} \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ TLA+ specification}
 FormalLM~\citep{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
@@ -145,21 +146,15 @@ CrypFormBench~\citep{li2026crypformbench} & 7 verifier languages & 700 & \cmark 
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\scriptsize
-\item \cmark~yes; \xmark~no; \nmark~not reported.
-\quad\textbf{(a)}~A frontend for the target language parses or type-checks the
-  output. \textbf{(b)}~An engine for the target language analyzes the output
-  further. \textbf{(c)}~The evaluator checks declared properties with that
-  engine or with runs of a reference program. \textbf{(d)}~The evaluator
-  rejects an output that holds only because it reaches too few states, or that
-  is trivially true. \textbf{(f)}~The work controls training contamination of
-  its reference artifacts and reports the effect; this does not establish that
-  contamination is absent (Appendix~\ref{sec:limitations}).
-\item[e] The evaluator decides whether the output means the same as a hidden
-  reference, and checks both directions. Ours checks $\Sout \subseteq \Ssrc$ and
-  $\Ssrc \subseteq \Sout$ over the declared observable variables at one finite
-  scope (Section~\ref{sec:design-gates}). Equality there entails (c) and (d)
-  over those variables. Agreement on a property set does not establish
-  equivalence.
+\item \cmark~yes; \xmark~no; \nmark~not reported. EQUINOX checks
+  $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$ over the declared
+  observable variables at one finite scope
+  (Section~\ref{sec:design-gates}). This equivalence entails property and
+  vacuity agreement over those variables. Agreement on selected properties
+  does not establish equivalence. Contamination control means that the work
+  measures or limits training contamination of its reference artifacts. It
+  does not establish that contamination is absent
+  (Appendix~\ref{sec:limitations}).
 \item[g] 291 of the 403 configurations name a property; the other 112 name the
   specification alone. \textbf{(h)}~Each statement must be provable from the
   other, decided by a bounded automatic proof search; the search is incomplete,

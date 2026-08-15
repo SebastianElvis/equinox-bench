@@ -1,38 +1,37 @@
-% The scope limits come from docs/EVALUATION.md. Counts come from the same
-% audited records as Section 5. Each heading names the part of the work that
-% the limit applies to. Each paragraph then gives the consequence and the
-% change that removes it. No paragraph adds a new claim about the records.
-% Keep the limitations outside the workshop's main-text page count.
+% Keep the limitations outside the workshop's main-text page count. Each
+% paragraph states the affected claim and the study that can remove the limit.
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{A limit of the acceptance criterion.}
-The criterion is bounded equivalence with one published module: one reference,
-one finite configuration, one reading of the prose, and containment rather than
-fairness or termination. Every verdict carries that bound. A pass claims no
-agreement at a larger scope or on hidden state, and a failure does not prove a
-wrong reading, because a description can permit several transition systems. Two
-changes would raise the bound. Scoring one task at increasing scopes shows
-where a verdict changes. Replacing equality with an order, such as refinement
-of the reference, would separate a wrong specification from a different one,
-and each task would then state which choices the description leaves free.
+\paragraph{Acceptance scope.}
+The criterion checks equivalence with one published module, at one finite
+configuration, over one observable interface. It does not check larger scopes,
+hidden state, fairness, termination, or every reasonable interpretation of the
+prompt. A pass therefore establishes bounded agreement, not unbounded
+correctness. A failure can also reflect an ambiguous description. Future work
+can evaluate increasing scopes and use refinement when the prompt permits more
+than one correct transition system.
 
-\paragraph{A limit of the measured rates.}
-The rates come from public repositories and from task properties that vary
-together. \InvalidSubmissions{} submissions also fail package validation,
-\EvaluatorErrors{} runs record evaluator errors, and the positive controls
-decide \PositiveControlsAssessed{} of \TaskCount{} tasks. A rate here therefore
-measures a level, not a cause, and no split in
-Section~\ref{sec:results-protocols} names the responsible factor. A follow-up
-study removes one term at a time. It varies interface size inside one protocol
-family and reports verdict coverage beside the rate.
+\paragraph{Dataset and association scope.}
+Every source is public, so the benchmark cannot establish that a model did not
+see a reference during training. Canonical-repository membership is only a
+contamination proxy. Protocol family, interface size, domain, and source group
+also vary together. The observed splits measure associations in this task set
+and do not identify causes. Controlled task variants and new private or
+post-training sources can reduce these limits.
 
-\paragraph{A limit of the experimental setup.}
-Generation ends before the evaluator mounts the reference, so each attempt is
-one shot without behavior feedback. The AI agent can run SANY and TLC on its
-own module, but it can compare that module against nothing. It cannot learn
-from its own output that the module is wrong. This is the hardest setting, and
-the records show the cost: \BidirectionalMismatch{} of
-\BehaviorDisagreements{} disagreements fail both directions at once.
-Section~\ref{sec:intro} states what a counterexample-guided loop would have to
-report.
+\paragraph{Experimental scope.}
+The current matrix has one attempt per configuration-task pair and does not vary
+the token budget. It therefore cannot estimate sampling variance, recovery,
+persistent failure, or the effect of more inference resources. RQ3 remains open
+until the repeated-run experiment in Section~\ref{sec:results-rq3} is complete.
+The tested configurations also combine a model, effort setting, and harness.
+Their results do not isolate one component or rank model families.
+
+\paragraph{Evaluator coverage.}
+The evaluator records \EvaluatorErrors{} errors, and the positive controls
+reach both behavior verdicts for \PositiveControlsAssessed{} of
+\TaskCount{} tasks. These limits remain in the denominator and reduce the
+strength of a rate claim. They do not prove that an agent output is wrong.
+Broader control coverage and fewer evaluator errors would make the capability
+estimate more precise.

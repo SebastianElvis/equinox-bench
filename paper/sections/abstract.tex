@@ -1,23 +1,21 @@
-% Result counts come from records/results-macros.tex. The audited inputs are in
-% paper/records/. Task provenance comes from the admitted task manifests.
-% One paragraph: the gap, the benchmark and its criterion, and the results.
-The distributed computing community writes TLA+ specifications to state what a
-protocol may do. Writing one is expensive and needs a scarce skill, so an AI
-agent could help. An AI agent helps only if a machine can check what it writes.
-Current natural-language-to-TLA+ benchmarks accept a module that parses, runs,
-and satisfies its declared properties. A module can pass all three checks and
-still describe a different protocol. It can omit required behavior, admit
-forbidden behavior, or both.
-We present EQUINOX, \TaskCount{} protocol formalization tasks scored by
-bounded trace equivalence. Each task uses a published module as a hidden
-reference. A private, network-isolated evaluator compares the agent output and
-the reference in both directions at one finite scope, and it passes no mutated
-reference.
-Four AI agents, two command-line interfaces with two models each, solve
-\OverallPassAtK\% of the tasks they attempt, with \AttemptsPerTask{} attempts
-on each. No AI agent solves \NeverPassTasks{} of the \TaskCount{} tasks. A
-check that stops at execution
-would report \MultipleStateRate\%, where the equivalence check reports
-\EquivalenceRate\%. Of \BehaviorDisagreements{} behavior disagreements,
-\BidirectionalMismatch{} omit required behavior and admit forbidden behavior at
-the same time. We release all tasks and run records.
+% Result counts come from records/results-macros.tex and its audited inputs.
+% This paragraph states the gap, the benchmark, and the supported findings.
+TLA+ helps engineers find protocol defects before deployment, but writing a
+useful specification needs scarce expertise. AI agents can reduce this cost
+only if an evaluator can decide whether their output describes the intended
+protocol. Current natural-language-to-TLA+ benchmarks check syntax, execution,
+or selected properties. These checks can accept an executable module with the
+wrong transition relation. We present EQUINOX, a benchmark of
+\TaskCount{} protocol-formalization tasks scored by bounded equivalence with a
+hidden published reference. A private evaluator first checks validity and then
+uses TLC to compare required and extra behavior at a finite scope. We apply
+this method to four AI-agent configurations on one attempt per task. The
+configurations achieve an aggregate pass@\ReportedK{} of
+\OverallPassAtK\%. A criterion that stops after nontrivial execution would
+report \MultipleStateRate\%, while equivalence reports
+\EquivalenceRate\%. The observable interface is also associated with a large
+performance gap: tasks with at most four observable variables pass
+\SmallInterfaceRate\%, compared with \LargeInterfaceRate\% for larger
+interfaces. These results show that executable output is not sufficient
+evidence of semantic capability. We release the tasks, submissions, evaluator
+controls, and privacy-safe run records.
