@@ -12,6 +12,8 @@
 % is visible to the agent, and rose data stays private to the evaluator.
 \documentclass[11pt,border=1pt]{standalone}
 \input{figure-style}
+\figureonestyle
+\renewcommand{\familydefault}{\sfdefault}
 
 \begin{document}
 \hyphenpenalty=10000\exhyphenpenalty=10000\relax
@@ -19,45 +21,49 @@
 \path (-0.05,0.10) rectangle (15.95,-4.35);
 
 % ---- the dataset ------------------------------------------------- %
-\node[bx, text width=2.85cm, minimum height=3.72cm] at (0.00,-0.40) {};
-\node[anchor=north west, inner sep=0pt] at (0.13,-0.50) {\hd{Dataset}};
+\node[bx, line width=0.8pt, text width=3.05cm, minimum height=3.72cm]
+  at (0.00,-0.40) {};
+\node[anchor=north west, inner sep=0pt] at (0.13,-0.50)
+  {\hd{\textcolor{slate}{\faDatabase}\ Dataset}};
 
-\node[bx, draw=teal, fill=tealbg2, text width=2.59cm,
+\node[bx, draw=teal, fill=tealbg2, text width=2.79cm,
       minimum height=1.05cm] (task) at (0.13,-0.86)
-  {\hdi{\textcolor{teal}{TASK INPUT}}\ prompt, interface, configuration};
-
-\node[bx, draw=rose, fill=rosebg2, text width=2.59cm,
-      minimum height=1.33cm] (hidden) at (0.13,-2.55)
-  {\hdi{\textcolor{rose}{HIDDEN EVALUATION DATA}}\ source module, adapter,
+  {\hdi{\textcolor{teal}{\faEye\ TASK INPUT}}\ prompt, interface,
    configuration};
 
+\node[bx, draw=rose, fill=rosebg2, text width=2.79cm,
+      minimum height=1.48cm] (hidden) at (0.13,-2.35)
+  {\hdi{\textcolor{rose}{\faLock\ HIDDEN EVALUATION DATA}}\ source module,
+   adapter, configuration};
+
 % ---- upper part: the agent flow ---------------------------------- %
-\stage{3.55}{AGENT FLOW}
+\stage{3.55}{\faRobot\ AGENT FLOW}
 
 % The harness owns the agent process, its tool services, and its budgets.
 \node[bx, draw=teal, line width=0.9pt, fill=tealbg,
-      text width=5.55cm, minimum height=1.48cm] (harness) at (3.55,-0.40) {};
+      text width=5.55cm, minimum height=1.67cm] (harness) at (3.55,-0.40) {};
 \node[lbl, anchor=north west, align=left, inner sep=0pt, text=teal]
       at (3.72,-0.56)
-  {\hdi{AGENT HARNESS}};
-\node[lbl, anchor=north west, align=left, inner sep=0pt, text width=2.45cm]
-      (agent) at (3.72,-1.02)
-  {\hd{Agent}one agent CLI, model, and reasoning effort};
-\node[lbl, anchor=north west, align=left, inner sep=0pt, text width=2.18cm]
-      (tools) at (6.76,-1.02)
-  {\hd{TLA+ tools}SANY and TLC with fixed budgets};
+  {\hdi{\faCogs\ AGENT HARNESS}};
+\node[bx, draw=teal!55, fill=white, text width=2.35cm,
+      minimum height=1.03cm] (agent) at (3.72,-0.86)
+  {\hd{\textcolor{teal}{\faRobot}\ Agent}CLI and model; reasoning effort};
+\node[bx, draw=teal!55, fill=white, text width=2.22cm,
+      minimum height=1.03cm] (tools) at (6.78,-0.86)
+  {\hd{\textcolor{teal}{\faTools}\ TLA+ tools}SANY and TLC; fixed budgets};
 \draw[ar2, draw=teal] (agent.east) -- (tools.west);
 
 \node[bx, draw=teal, line width=0.8pt, fill=tealbg2,
       text width=2.45cm, minimum height=1.14cm] (raw) at (10.55,-0.55)
-  {\hd{Raw results}TLA+ module and token-use record};
+  {\hd{\textcolor{teal}{\faFileCode}\ Raw results}%
+   TLA+ module and token-use record};
 
 \draw[ar, draw=teal] (task.east) -- (agent.west);
 \draw[ar, draw=teal] (harness.east) -- (raw.west);
 
 % ---- lower part: the evaluator flow ------------------------------ %
 \node[anchor=north west, text=slate, inner sep=0pt] at (3.55,-2.18)
-  {\fontsize{8}{9}\selectfont\bfseries EVALUATOR FLOW};
+  {\fontsize{9.2}{10.2}\selectfont\bfseries \faFilter\ EVALUATOR FLOW};
 
 % The gates taper from left to right. Gates 4 and 5 use the same eligible
 % submissions. They therefore branch from gate 3 and join at the equality.
@@ -65,7 +71,7 @@
       text width=8.30cm, minimum height=1.52cm] (evaluator) at (3.55,-2.58) {};
 \node[lbl, anchor=north west, align=left, inner sep=0pt, text=rose]
       at (3.72,-2.74)
-  {\hdi{EVALUATOR}};
+  {\hdi{\faFilter\ EVALUATOR}};
 
 % One tapered shape holds the three prerequisite gates. Divider lines retain
 % the gate order without adding nested boxes.
@@ -74,7 +80,7 @@
 \draw[draw=rose!45, line width=0.4pt] (5.18,-3.24) -- (5.18,-3.79);
 \draw[draw=rose!45, line width=0.4pt] (6.46,-3.30) -- (6.46,-3.72);
 \node[lbl] at (4.50,-3.52) {\hdi{1}\ static};
-\node[lbl] at (5.82,-3.52) {\hdi{2}\ execution};
+\node[lbl] at (5.82,-3.52) {\hdi{2}\ TLC run};
 \node[lbl] at (7.05,-3.52) {\hdi{3}\ vacuity};
 
 \coordinate (fork) at (7.82,-3.52);
@@ -92,18 +98,19 @@
 \draw[draw=rose, line width=0.6pt] (g5.east) -| (join);
 \draw[ar, draw=rose] (join) -- (eq.west);
 
-\node[bx, text width=2.45cm, minimum height=1.33cm] (results)
-      at (13.18,-2.68)
-  {\hd{Evaluation results}\hdi{pass rate}\ by task\par\vspace{3pt}
-   \hdi{token efficiency}\ passes per million tokens};
+\node[bx, text width=2.45cm, minimum height=1.15cm] (results)
+      at (13.18,-2.78)
+  {\hd{\textcolor{slate}{\faChartBar}\ Evaluation results}%
+   \hdi{pass rate}\par\vspace{3pt}
+   \hdi{token efficiency}};
 
 \draw[ar, draw=rose] (hidden.east) -- (evaluator.west);
 \draw[ar] (evaluator.east) -- (results.west);
 
 % Raw results cross from the completed agent flow into the evaluator flow.
-\draw[ar, draw=teal] (raw.south) -- (11.83,-2.28) -- (11.15,-2.28)
+\draw[ar, draw=teal] (raw.south) -- (11.83,-2.43) -- (11.15,-2.43)
   -- (11.15,-2.58);
-\node[lbl, anchor=south, text=teal] at (11.00,-2.28)
+\node[lbl, anchor=south, text=teal] at (10.15,-2.43)
   {\note{after the agent exits}};
 
 \end{tikzpicture}

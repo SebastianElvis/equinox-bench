@@ -15,25 +15,22 @@
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/dataset-pipeline}
     \caption{Dataset construction. The curator imports 207 tasks from 52 pinned
-    repositories; source checks and a bounded TLC run admit 119. The other 88
-    remain recorded defects. The official score plan contains the 118 bounded
-    tasks that also have a complete private source-state alias map. Scored
-    tasks separate public prompts from hidden source references and replace
-    source names with generated aliases.}
+    repositories. Source checks and one bounded TLC run admit 119 and retain
+    88 recorded defects. The score plan uses 118 bounded tasks with complete
+    alias maps. Each scored task separates public input from hidden reference
+    data and uses generated aliases for source names.}
     \label{fig:dataset}
   \end{subfigure}
 
-  \vspace{6pt}
+  \vspace{3pt}
 
   \begin{subfigure}{\textwidth}
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
-    \caption{Evaluation. The dataset contains the public task input and the
-    hidden evaluation data. The upper flow shows how the agent harness gives
-    the public input to the agent and records its raw results. The lower flow
-    shows how the network-disabled evaluator combines those results with the
-    hidden reference. It reports the pass rate and token efficiency. The
-    evaluator accepts an output only when all five gates pass.}
+    \caption{Evaluation. The agent harness gives the public task input to the
+    agent and records its raw results. The evaluator combines those results
+    with the hidden evaluation data. It applies five gates and reports the
+    pass rate and token efficiency.}
     \label{fig:evaluation}
   \end{subfigure}
   \caption{EQUINOX constructs source-grounded tasks and evaluates agents
