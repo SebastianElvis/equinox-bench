@@ -193,8 +193,13 @@ def test_retry_limit_arguments_have_finite_defaults() -> None:
 
     arguments = parser.parse_args(["results/a=codex,model-a,high"])
 
+    assert arguments.start == "generate"
     assert arguments.generation_retry_limit == 3
     assert arguments.scoring_retry_limit == 3
+    score_arguments = parser.parse_args(
+        ["results/a=codex,model-a,high", "--from", "score"]
+    )
+    assert score_arguments.start == "score"
     with pytest.raises(SystemExit):
         parser.parse_args(
             [
@@ -492,3 +497,66 @@ def test_reconciliation_passes_the_score_retry_limit(monkeypatch) -> None:
 
     assert reconcile.run(arguments) == 0
     assert calls == ["score:5"]
+
+
+def test_score_only_reconciliation_skips_generation(monkeypatch) -> None:
+    configurations = [
+        reconcile.Configuration(Path("results/sol"), "codex", "sol", "max"),
+    ]
+    calls: list[
+        tuple[str, list[reconcile.Configuration], dict[str, object]]
+    ] = []
+    monkeypatch.setattr(
+        reconcile,
+        "reconcile_generation",
+        lambda configs, **kwargs: calls.append(("generate", configs, kwargs)),
+    )
+    monkeypatch.setattr(
+        reconcile,
+        "reconcile_scores",
+        lambda configs, **kwargs: calls.append(("score", configs, kwargs)),
+    )
+    monkeypatch.setattr(
+        reconcile,
+        "audit_matrix",
+        lambda configs, **kwargs: calls.append(("audit", configs, kwargs)),
+    )
+    arguments = argparse.Namespace(
+        config=configurations,
+        seeds=[1, 2, 3],
+        start="score",
+        through="score",
+        quarantine=Path("results/sol/quarantine"),
+        evaluator_image="image",
+        workers=8,
+        generation_retry_limit=4,
+        scoring_retry_limit=5,
+        behavior_timeout_seconds=600,
+        preserve_existing_plans=True,
+    )
+
+    assert reconcile.run(arguments) == 0
+    assert [call[:2] for call in calls] == [
+        ("score", configurations),
+        ("audit", configurations),
+    ]
+    assert calls[0][2]["preserve_existing_plans"] is True
+    assert calls[1][2]["preserve_existing_plans"] is True
+
+
+def test_score_only_reconciliation_rejects_a_generation_end() -> None:
+    arguments = argparse.Namespace(
+        config=[],
+        seeds=[1, 2, 3],
+        start="score",
+        through="generate",
+        quarantine=Path("quarantine"),
+        evaluator_image="image",
+        workers=8,
+        generation_retry_limit=4,
+        scoring_retry_limit=5,
+        behavior_timeout_seconds=600,
+    )
+
+    with pytest.raises(ValueError, match="--from score"):
+        reconcile.run(arguments)

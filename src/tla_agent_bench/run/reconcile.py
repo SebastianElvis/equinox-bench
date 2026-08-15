@@ -460,6 +460,13 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--seed", type=int, action="append", dest="seeds")
     parser.add_argument(
+        "--from",
+        dest="start",
+        choices=(Stage.GENERATE.value, Stage.SCORE.value),
+        default=Stage.GENERATE.value,
+        help="first reconciliation stage to run",
+    )
+    parser.add_argument(
         "--through",
         choices=(Stage.GENERATE.value, Stage.SCORE.value),
         default=Stage.SCORE.value,
@@ -503,26 +510,30 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 def run(args: argparse.Namespace) -> int:
     seeds = args.seeds or [1]
-    for configuration in args.config:
-        root = configuration.root.resolve()
-        quarantine = args.quarantine.resolve()
-        try:
-            quarantine.relative_to(root)
-        except ValueError:
-            continue
-        raise RuntimeError(
-            f"the quarantine must stay outside the result root: {root}"
+    start = getattr(args, "start", Stage.GENERATE.value)
+    if start == Stage.SCORE.value and args.through == Stage.GENERATE.value:
+        raise ValueError("--from score cannot use --through generate")
+    if start == Stage.GENERATE.value:
+        for configuration in args.config:
+            root = configuration.root.resolve()
+            quarantine = args.quarantine.resolve()
+            try:
+                quarantine.relative_to(root)
+            except ValueError:
+                continue
+            raise RuntimeError(
+                f"the quarantine must stay outside the result root: {root}"
+            )
+        reconcile_generation(
+            args.config,
+            seeds=seeds,
+            quarantine=args.quarantine,
+            evaluator_image=args.evaluator_image,
+            retry_limit=args.generation_retry_limit,
+            preserve_existing_plans=getattr(
+                args, "preserve_existing_plans", False
+            ),
         )
-    reconcile_generation(
-        args.config,
-        seeds=seeds,
-        quarantine=args.quarantine,
-        evaluator_image=args.evaluator_image,
-        retry_limit=args.generation_retry_limit,
-        preserve_existing_plans=getattr(
-            args, "preserve_existing_plans", False
-        ),
-    )
     if args.through == Stage.GENERATE.value:
         return 0
     reconcile_scores(

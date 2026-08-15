@@ -281,6 +281,25 @@ for. A pilot run measured 255,960 tokens with cache reads and 61,014
 without, so the accounting rule decides eligibility more than the agent
 does. Report the rule with any token number.
 
+To score only selected agent configurations, pass only their result roots to
+`reconcile-evaluation` and start at the score stage. This command does not
+start an agent and does not read another result root:
+
+```sh
+uv run tlabench reconcile-evaluation \
+  results/k3-sol=codex,gpt-5.6-sol,max \
+  results/k3-terra=codex,gpt-5.6-terra,max \
+  --seed 1 --seed 2 --seed 3 \
+  --from score --through score \
+  --preserve-existing-plans \
+  --workers 8 \
+  --behavior-timeout-seconds 600 \
+  --evaluator-image IMAGE_ID
+```
+
+Run scoring serially when wall-clock checks apply. Do not score one agent
+configuration at the same time as generation for another configuration.
+
 The two providers report cache usage differently, so the evaluation system cannot apply
 one subtraction to both. Claude reports fresh input, cache creation, and cache
 reads as disjoint fields. Codex reports `input_tokens` as the whole prompt and
