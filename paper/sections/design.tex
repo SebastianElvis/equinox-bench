@@ -166,18 +166,16 @@ observable behaviors without requiring the agent output to use the source's
 internal state or step granularity. If a module declares state outside the
 observable contract, the evaluator instead extracts both finite state graphs
 and checks trace-language inclusion after projection. Both methods are
-exhaustive at the declared scope. An incomplete comparison is an infrastructure
-error, never a pass. Appendix~\ref{sec:appendix-isolation} gives additional
-interface and evaluator-isolation details.
+exhaustive at the declared scope. A comparison that does not complete cannot
+pass. Appendix~\ref{sec:appendix-isolation} gives additional interface and
+evaluator-isolation details.
 
 \paragraph{Metrics and reporting.}
 \label{sec:design-report}
 
-Each gate returns \texttt{pass}, \texttt{fail}, or
-\texttt{infrastructure\_error}. The first two describe the agent output; the
-last describes the evaluator. The records preserve this distinction, but the
-primary rate counts only an official pass as success. An evaluator error is
-therefore a failed attempt without evidence that the agent output is wrong.
+Each gate records whether the agent output passes its criterion. The primary
+rate counts only an official pass as success. All planned attempts remain in
+the denominator.
 
 The pipeline produces two types of measure. Gate survival is the share of all
 planned attempts that reach a given validity milestone. G4 and G5 also report

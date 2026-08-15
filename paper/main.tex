@@ -59,6 +59,18 @@
   {\end{minipage}\end{lrbox}%
    \noindent\fbox{\usebox{\framedbox}}\par\medskip}
 
+% Red callouts mark work that must be complete before submission. Keep the
+% action text in the same color as the TODO label.
+\newsavebox{\todoframebox}
+\newenvironment{todoframedblock}
+  {\par\medskip\noindent
+   \begin{lrbox}{\todoframebox}%
+   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}%
+   \color{red!75!black}}
+  {\end{minipage}\end{lrbox}%
+   \noindent\fcolorbox{red!75!black}{red!3}{\usebox{\todoframebox}}%
+   \par\medskip}
+
 % Comparison-table marks. Table~\ref{tab:benchmark-comparison} uses one glyph
 % for each verdict, so a reader compares columns instead of reading sentences.
 \newcommand{\cmark}{\ensuremath{\checkmark}}

@@ -57,6 +57,13 @@ submission, tools, evaluator image, and limits. Generation uses only the public
 task input and sandboxed SANY and TLC services. The hidden reference becomes
 available only after the agent exits.
 
+\begin{todoframedblock}
+\textbf{TODO -- replace pass@1 with audited pass@3 results before submission.}
+Complete and audit three attempts for each configuration-task pair. Regenerate
+all result macros, confidence intervals, figures, tables, and result text from
+the pass@3 records. Check each quantitative claim after regeneration.
+\end{todoframedblock}
+
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds, 300 agent tool calls, and a
 250,000-token accounting limit. A separate 20,000,000-token safety ceiling
@@ -67,9 +74,9 @@ the end, so the analysis applies the same limit after generation.
 
 A provider or command-line failure before the final generation record permits a
 same-identity retry. It does not create another sample. A generation timeout,
-tool limit, invalid submission, evaluator error, or over-budget result remains
-in the planned denominator. Appendix~\ref{sec:appendix-setup} gives the exact
-enforcement and retry rules.
+tool limit, invalid submission, or over-budget result remains in the planned
+denominator. Appendix~\ref{sec:appendix-setup} gives the exact enforcement and
+retry rules.
 
 \paragraph{Common measures.}
 An official pass satisfies all five gates and the accounting limit. For one

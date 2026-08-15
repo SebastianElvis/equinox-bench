@@ -40,9 +40,8 @@ define an official pass.
 
 A provider or command-line failure before the final generation record permits
 a retry with the same run identity. The retry does not create another sample.
-A generation timeout, tool limit, invalid submission, evaluator error, or
-completed over-budget run remains the final attempt and stays in the planned
-denominator.
+A generation timeout, tool limit, invalid submission, or completed over-budget
+run remains the final attempt and stays in the planned denominator.
 % source: docs/EVALUATION.md section 1;
 % paper/records/clean-evaluation-audit.json
 
@@ -78,9 +77,8 @@ without a new generation run.
 
 The process analysis has \CompleteProcessTraces{} complete traces and
 \IncompleteProcessTraces{} incomplete traces. The release records
-\EvaluatorErrors{} evaluator errors and \BudgetNoncompliantRuns{} final runs
-over the accounting limit. It also records \GenerationRetries{} provider or
-command-line retries. These retries keep the same run identity and do not
-become alternate samples. Every outcome analysis uses all \CampaignRuns{}
-planned attempts.
+\BudgetNoncompliantRuns{} final runs over the accounting limit and
+\GenerationRetries{} provider or command-line retries. These retries keep the
+same run identity and do not become alternate samples. Every outcome analysis
+uses all \CampaignRuns{} planned attempts.
 % source: docs/EVALUATION.md sections 1 and 2; paper/records/
