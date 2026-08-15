@@ -28,12 +28,12 @@
   \begin{subfigure}{\textwidth}
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
-    \caption{Evaluation. Generation receives only public task input. Afterward,
-    a network-disabled evaluator mounts the hidden reference and runs five
-    gates as a funnel: the static, execution, and vacuity gates form a chain,
-    then the equivalence check decides opposite inclusions on the same
-    submissions. Their intersection is the acceptance rule. Saved records
-    support reporting and rescoring.}
+    \caption{Evaluation. The dataset contains the public task input and the
+    hidden evaluation data. The upper flow shows how the agent harness gives
+    the public input to the agent and records its raw results. The lower flow
+    shows how the network-disabled evaluator combines those results with the
+    hidden reference. It reports the pass rate and token efficiency. The
+    evaluator accepts an output only when all five gates pass.}
     \label{fig:evaluation}
   \end{subfigure}
   \caption{EQUINOX constructs source-grounded tasks and evaluates agents

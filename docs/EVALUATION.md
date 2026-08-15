@@ -6,14 +6,15 @@ terms and the two-process overview.
 
 ![Benchmark evaluation system run](assets/evaluation-flow.svg)
 
-Read the figure from left to right through the three numbered stages of one
-evaluation. The dataset on the left supplies one task package per task. Each
-package has a task input and hidden evaluation data. The hidden evaluation data
-is the pinned source module, the source adapter, and the finite configuration
-that the evaluator reads. Stage 1 runs the agent in the agent harness. Stage 2
-applies the evaluator to the saved submission. Stage 3 reports the result. The
-green area is visible to the agent. The red area stays hidden until the agent
-exits.
+Read the figure as two flows. The dataset contains the task input and the hidden
+evaluation data. In the upper flow, the agent harness runs the agent. The agent
+reads the task input and writes the raw results. The raw results contain the
+TLA+ module and the token-use record. In the lower flow, the evaluator reads
+the raw results and the hidden evaluation data. The hidden evaluation data
+contains the pinned source module, the source adapter, and the finite
+configuration. The evaluator writes the pass rate and the token efficiency.
+The green area is visible to the agent. The red area stays hidden until the
+agent exits.
 
 The evaluation system opens one planned run per task and seed under a fixed
 agent, model, and reasoning effort. In each run, it gives the agent the task

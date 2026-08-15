@@ -8,11 +8,13 @@ process evaluates an agent on that dataset.
 ![Evaluation](assets/evaluation-flow.svg)
 
 Read the first panel from the external repository to the versioned dataset.
-Read the second panel from left to right through the three numbered stages of
-one evaluation. The evaluation system creates one independent run for each
-selected task and seed. The green area is visible to the agent. The red area stays
-hidden until the agent exits. The red area contains one evaluator. The
-evaluator compares the candidate with the pinned source module of the task.
+Read the second panel as two flows. The dataset contains the task input and the
+hidden evaluation data. In the upper flow, the agent harness runs the agent.
+The agent reads the task input and writes the raw results. In the lower flow,
+the evaluator reads the raw results and the hidden evaluation data. It writes
+the pass rate and the token efficiency. The evaluation system creates one
+independent run for each selected task and seed. The green area is visible to
+the agent. The red area stays hidden until the agent exits.
 
 ## Contents
 
