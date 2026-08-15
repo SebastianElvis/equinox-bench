@@ -5,7 +5,7 @@
 % One subsection per research question, in the order of Section~\ref{sec:setup},
 % and one figure for each of the first two. The instrument result sits inside
 % RQ1, because it reads the same gate-survival panel.
-\section{Results and Discussion}
+\section{Results and discussion}
 \label{sec:results}
 
 The plan contains \CampaignRuns{} attempts. \InvalidSubmissions{} submissions
@@ -19,29 +19,9 @@ per-agent rate includes a different nonbehavioral failure term.
 \subsection{RQ1: Pass rate, and where the attempts fail}
 \label{sec:results-effectiveness}
 
-\begin{table}[t]
-\centering
-\caption{Pass@\ReportedK{} and token efficiency across \TaskCount{} tasks. A
-task counts as solved when any of an AI agent's \AttemptsPerTask{} attempts
-passes; task ranges are task-clustered 95\% intervals.}
-\label{tab:agent-results}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}
-\toprule
-AI agent & Solved & Pass@\ReportedK{} & Task range & Pass/1M tok. \\
-\midrule
-\texttt{claude-opus-5}   & \OpusSolved/\OpusTasks & \OpusPassAtK\% & \OpusPassAtKRange\% & \OpusEfficiency \\
-\texttt{claude-sonnet-5} & \SonnetSolved/\SonnetTasks & \SonnetPassAtK\% & \SonnetPassAtKRange\% & \SonnetEfficiency \\
-\texttt{gpt-5.6-sol}     & \SolSolved/\SolTasks & \SolPassAtK\% & \SolPassAtKRange\% & \SolEfficiency \\
-\texttt{gpt-5.6-terra}   & \TerraSolved/\TerraTasks & \TerraPassAtK\% & \TerraPassAtKRange\% & \TerraEfficiency \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \input{figures/rq1-results}
 
-Table~\ref{tab:agent-results} reports \AttemptsPerTask{} attempts for every task
+Figure~\ref{fig:effectiveness-efficiency} reports \AttemptsPerTask{} attempts for every task
 and AI agent. Together, the AI agents solve \SolvedAttemptGroups{} of the
 \AttemptGroups{} attempt groups, so pass@\ReportedK{} is
 \OverallPassAtK\%. They use \TotalTokens{} recorded tokens and produce
@@ -98,9 +78,9 @@ them and G5 \ExtraGateRate\%, rejecting \AnyOmittedBehavior{} and
 cumulative pipeline would hide this symmetry by applying the second direction
 only to the \RequiredGatePasses{} submissions that passed the first. Nor does
 equivalence imply the prerequisites: \EquivalentBlockedRuns{} attempts pass
-both directions and still fail candidate execution, because the two stages use
-different finite configurations. Executability is an intermediate milestone,
-and syntax repair and behavior repair are separate tasks.
+both directions and still fail execution of the agent output, because the two
+stages use different finite configurations. Executability is an intermediate
+milestone, and syntax repair and behavior repair are separate tasks.
 
 \textbf{RQ1 answer.} Pass@\ReportedK{} is low, greater recorded expenditure does
 not recover the difficult attempts, and the loss lands on meaning and on

@@ -1,4 +1,4 @@
-# Build the ARR submission PDF.
+# Build the NeurIPS 2026 workshop submission PDF.
 
 MAIN := main
 LATEXMK_FLAGS := -pdf -interaction=nonstopmode -halt-on-error

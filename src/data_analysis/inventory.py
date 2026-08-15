@@ -108,6 +108,7 @@ def _table(rows: list[SourceRow], caption: str, label: str) -> str:
             f"\\label{{{label}}}",
             "\\scriptsize",
             "\\setlength{\\tabcolsep}{5pt}",
+            "\\begin{adjustbox}{max width=\\textwidth}",
             "\\begin{tabular}{@{}llrl@{}}",
             "\\toprule",
             "Project & Pinned revision & Packages & License \\\\",
@@ -115,6 +116,7 @@ def _table(rows: list[SourceRow], caption: str, label: str) -> str:
             body,
             "\\bottomrule",
             "\\end{tabular}",
+            "\\end{adjustbox}",
             "\\end{table*}",
         )
     )
@@ -213,6 +215,7 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
                     "\\scriptsize",
                     "\\setlength{\\tabcolsep}{5pt}",
                     "\\renewcommand{\\arraystretch}{0.95}",
+                    "\\begin{adjustbox}{max width=\\textwidth}",
                     "\\begin{tabular}{@{}llll@{}}",
                     "\\toprule",
                     "Task package & Root module & Protocol family & Bounded \\\\",
@@ -220,6 +223,7 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
                     "\n".join(chunk),
                     "\\bottomrule",
                     "\\end{tabular}",
+                    "\\end{adjustbox}",
                     "\\end{table*}",
                 )
                 if part

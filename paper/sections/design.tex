@@ -2,7 +2,7 @@
 % docs/EVALUATION.md. The task counts come from dataset/metadata.yaml. The
 % evaluator definitions come from src/tla_agent_bench/evaluator/scoring.py and
 % src/tla_agent_bench/tla/behavior.py.
-\section{Benchmark Design}
+\section{Benchmark design}
 \label{sec:design}
 
 A task asks an AI agent to write one TLA+ module from a protocol description.
@@ -42,9 +42,9 @@ resolves the module together with every required interface name at its declared
 arity. Failure means that the submission is not a TLA+ module of the required
 shape.
 
-\item[G2, execution check.] TLC explores the candidate under the task's finite
-configuration and terminates normally within its timeout. Failure means that a
-parsed module does not execute as the required finite transition system.
+\item[G2, execution check.] TLC explores the agent output under the task's
+finite configuration and terminates normally within its timeout. Failure means
+that a parsed module does not execute as the required finite transition system.
 
 \item[G3, vacuity check.] The exploration reaches at least two distinct
 states. This gate rejects an empty or inert transition system, which can satisfy
@@ -53,23 +53,23 @@ every safety property vacuously.
 
 G1--G3 establish executability, not agreement with the protocol. The last two
 gates form the equivalence check, one gate per direction. Let \Ssrc{} and
-\Sout{} denote the source and candidate behaviors, projected on the declared
-observable variables at the finite scope:
+\Sout{} denote the behaviors of the source and the agent output, projected on
+the declared observable variables at the finite scope:
 
 \begin{description}
 \item[G4, equivalence check, required behavior.] The evaluator checks
-\(\Ssrc\subseteq\Sout\). Failure means that the candidate omits behavior that
-the source admits.
+\(\Ssrc\subseteq\Sout\). Failure means that the agent output omits behavior
+that the source admits.
 
 \item[G5, equivalence check, extra behavior.] The evaluator checks
-\(\Sout\subseteq\Ssrc\). Failure means that the candidate admits behavior that
-the source excludes.
+\(\Sout\subseteq\Ssrc\). Failure means that the agent output admits behavior
+that the source excludes.
 \end{description}
 
 The evaluator applies G4 and G5 to the same eligible submissions. The gates are
-not a chain, and acceptance requires both. Thus, an accepted candidate
+not a chain, and acceptance requires both. Thus, an accepted agent output
 satisfies \(\Ssrc=\Sout\) at the declared scope. One direction is insufficient:
-a candidate that admits every behavior passes G4, while a candidate that admits
+an agent output that admits every behavior passes G4, while one that admits
 too little can pass G5. G3 removes only the extreme case of the second fault.
 An acceptance criterion that stops at G3 is therefore weaker by construction:
 G1--G3 accept an executable module of any protocol, and they are also the only
@@ -83,9 +83,9 @@ The five gates run no separate property check because the equivalence check
 subsumes it. If \(\Ssrc=\Sout\), the two modules satisfy the same
 stutter-insensitive properties over the observed variables. Equality therefore
 entails declared-property agreement at that scope. The converse fails because a
-property set can leave transitions unconstrained. A candidate can omit behavior
-while preserving every safety property, or add behavior that no declared
-property forbids. Too few behaviors give
+property set can leave transitions unconstrained. An agent output can omit
+behavior while preserving every safety property, or add behavior that no
+declared property forbids. Too few behaviors give
 \(\Sout\subsetneq\Ssrc\), so G4 also rejects the family whose extreme case is
 vacuity.
 
@@ -103,40 +103,82 @@ exploration without a violation proves inclusion at the declared finite scope.
 Exchanging the driver and target gives the other direction.
 
 \begin{figure}[t]
-\scriptsize
+\centering
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
 \begin{framedblock}
-\begin{verbatim}
----- MODULE BehaviorSourceToCandidate ----
+\begin{lstlisting}[style=tlaplus]
+---- MODULE BehaviorSourceToAgentOutput ----
 VARIABLES <observable>, behaviorViolation
 
+\* Name the visible variables and then all variables.
 observableVars == <<observable>>
 allVars == <<observable, behaviorViolation>>
 
-Source == INSTANCE <source>    WITH ...
-Target == INSTANCE <candidate> WITH ...
+\* Load the reference and the agent output as modules.
+Source == INSTANCE <source>      WITH ...
+Target == INSTANCE <agentOutput> WITH ...
 
+\* Source!Init calls Init in Source. /\ means "and."
+\* Set the flag if the same state is not (~) valid in Target.
 Init ==
   /\ Source!Init
   /\ behaviorViolation = ~Target!Init
 
+\* Source!Next calls Next in Source; \/ means "or."
+\* Move Source. Then ' sets the flag's next value.
+\* The flag becomes true if Target cannot match the move.
 Next ==
   /\ (Source!Next \/ UNCHANGED observableVars)
   /\ behaviorViolation' = (behaviorViolation \/
        ~(Target!Next \/ UNCHANGED observableVars))
 
+\* [] repeats Next. The last line checks the flag stays false.
 Spec == Init /\ [][Next]_allVars
 BehaviorAgreement == ~behaviorViolation
 ====
-\end{verbatim}
+\end{lstlisting}
 \end{framedblock}
 \caption{Generated wrapper for one inclusion direction. \texttt{Source} drives;
 \texttt{Target} matches each observable step. This decides G4; swapping the
 instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
 \label{fig:wrapper}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
+\scriptsize
+\setlength{\DTbaselineskip}{\baselineskip}
+\renewcommand*\DTstyle{\ttfamily}
+\renewcommand*\DTstylecomment{\rmfamily\itshape}
+\begin{framedblock}
+\dirtree{%
+.1 dataset/tasks/<task-id>/.
+.2 task-input/\DTcomment{agent input}.
+.3 prompt{.}md.
+.3 interface{.}yaml.
+.3 configurations/.
+.2 hidden-eval-data/\DTcomment{private evaluator metadata}.
+.3 manifest{.}yaml.
+.3 source-adapter{.}yaml.
+.3 behavior{.}cfg.
+.2 upstream/\DTcomment{unchanged scoring source}.
+.3 <source module>{.}tla.
+.3 LICENSE.
+.2 analysis/\DTcomment{admission evidence}.
+.3 bounded-execution{.}yaml.
+.2 README{.}md\DTcomment{curator rationale}.
+}
+\end{framedblock}
+\caption{One task package. The AI agent and evaluator read disjoint halves. The
+hidden half points to the byte-identical imported source; generated aliases
+hide source names.}
+\label{fig:package}
+\end{minipage}
 \end{figure}
 
 This construction permits stuttering on both sides. It therefore compares
-observable behaviors without requiring the candidate to use the source's
+observable behaviors without requiring the agent output to use the source's
 internal state or step granularity. If a module declares state outside the
 observable contract, the evaluator instead extracts both finite state graphs
 and checks trace-language inclusion after projection. Both methods are
@@ -148,10 +190,10 @@ interface and evaluator-isolation details.
 \label{sec:design-report}
 
 Each gate returns \texttt{pass}, \texttt{fail}, or
-\texttt{infrastructure\_error}. The first two describe the candidate; the last
-describes the evaluator. The records preserve this distinction, but the primary
-rate counts only an official pass as success. An evaluator error is therefore a
-failed attempt without evidence that the candidate protocol is wrong.
+\texttt{infrastructure\_error}. The first two describe the agent output; the
+last describes the evaluator. The records preserve this distinction, but the
+primary rate counts only an official pass as success. An evaluator error is
+therefore a failed attempt without evidence that the agent output is wrong.
 
 The reporting stage reads only saved records. It computes pass@k over one task
 group for each AI agent. It computes token efficiency over all attempts.
@@ -159,33 +201,6 @@ Section~\ref{sec:setup} defines the eligibility and accounting rules.
 
 \subsection{Dataset curation}
 \label{sec:design-curation}
-
-\begin{figure}[t]
-\scriptsize
-\begin{framedblock}
-\begin{verbatim}
-dataset/tasks/<task-id>/
-  task-input/            # the AI agent reads
-    prompt.md            #   the protocol, in prose
-    interface.yaml       #   names to declare, aliased
-    configurations/      #   finite scopes to check
-  hidden-eval-data/      # the evaluator reads
-    manifest.yaml        #   source paths and hashes
-    source-adapter.yaml  #   alias -> source name
-    behavior.cfg         #   scope of the comparison
-  upstream/              # the import, byte for byte
-    <source module>.tla  #   the scoring reference
-    LICENSE              #   the source license
-  analysis/              # the admission run
-    bounded-execution.yaml
-  README.md              # the curator rationale
-\end{verbatim}
-\end{framedblock}
-\caption{One task package. The AI agent and evaluator read disjoint halves. The
-hidden half points to the byte-identical imported source; generated aliases
-hide source names.}
-\label{fig:package}
-\end{figure}
 
 \paragraph{External references.}
 Every task starts from an executable TLA+ or PlusCal module in a public project.
