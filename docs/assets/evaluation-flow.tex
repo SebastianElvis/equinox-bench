@@ -98,11 +98,13 @@
 \draw[draw=rose, line width=0.6pt] (g5.east) -| (join);
 \draw[ar, draw=rose] (join) -- (eq.west);
 
-\node[bx, text width=2.45cm, minimum height=1.15cm] (results)
-      at (13.18,-2.78)
-  {\hd{\textcolor{slate}{\faChartBar}\ Evaluation results}%
-   \hdi{pass rate}\par\vspace{3pt}
-   \hdi{token efficiency}};
+\node[bx, text width=2.58cm, minimum height=1.15cm] (results)
+  at (13.05,-2.78)
+  {\hd{\textcolor{slate}{\faChartBar}\ Results}%
+   \hdi{{\textcolor{teal}{\fontsize{5.5}{5.5}\selectfont\faCircle}}\ pass rate}%
+   \par\vspace{3pt}
+   \hdi{{\textcolor{teal}{\fontsize{5.5}{5.5}\selectfont\faCircle}}%
+   \ token efficiency}};
 
 \draw[ar, draw=rose] (hidden.east) -- (evaluator.west);
 \draw[ar] (evaluator.east) -- (results.west);
