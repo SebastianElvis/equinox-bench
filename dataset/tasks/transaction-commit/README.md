@@ -60,6 +60,7 @@ All are exhaustive and comfortably below the published resource limits.
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
+| `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
@@ -67,6 +68,7 @@ All are exhaustive and comfortably below the published resource limits.
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
+- `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

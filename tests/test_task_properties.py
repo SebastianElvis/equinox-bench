@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.executor import AgentKind
@@ -13,6 +15,7 @@ from tla_agent_bench.dataset import (
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
+from tla_dataset_curator.build_metadata import _bounded_behavior_comparison
 from tla_dataset_curator.rationales import synchronized_text
 from tla_dataset_curator.source_inventory import collect_packages, collect_sources
 
@@ -68,7 +71,15 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     scored = {row.task_id for row in packages if row.scored}
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
     assert scored == set(plan.task_ids)
-    assert bounded - scored == {"practical-smr-multipaxos"}
+    assert bounded - scored == {
+        "asynchronous-termination-abstraction",
+        "bosco-one-step-core",
+        "disruptor-mpmc",
+        "disruptor-spmc",
+        "linux-qspinlock",
+        "practical-smr-multipaxos",
+        "unodb-olc-upsert-erase",
+    }
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:
@@ -122,15 +133,71 @@ def test_profiles_select_reproducible_subsets() -> None:
     )
 
 
-def test_the_property_set_holds_only_the_three_derived_records() -> None:
+def test_the_property_set_holds_only_the_four_derived_records() -> None:
     """Dropping a property must remove it from every generated record."""
 
     assert {name.value for name in PropertyName} == {
         "source_record",
         "bounded_execution",
+        "bounded_behavior_comparison",
         "task_definition",
     }
     metadata = load_model(METADATA, DatasetMetadata)
     assert all(
         set(record.properties) == set(PropertyName) for record in metadata.tasks
     )
+
+
+def test_behavior_comparison_property_records_the_six_budget_failures() -> None:
+    metadata = load_model(METADATA, DatasetMetadata)
+    not_satisfied = {
+        task.task_id
+        for task in metadata.tasks
+        if task.properties[PropertyName.BOUNDED_BEHAVIOR_COMPARISON].state
+        is DatasetPropertyState.NOT_SATISFIED
+    }
+    assert not_satisfied == {
+        "asynchronous-termination-abstraction",
+        "bosco-one-step-core",
+        "disruptor-mpmc",
+        "disruptor-spmc",
+        "linux-qspinlock",
+        "unodb-olc-upsert-erase",
+    }
+
+
+def test_behavior_comparison_record_becomes_unknown_after_an_input_change(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    package = ROOT / "dataset/tasks/linux-qspinlock"
+    manifest = package / "hidden-eval-data/manifest.yaml"
+    task = load_model(manifest, TaskSpec)
+
+    assert (
+        _bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.NOT_SATISFIED
+    )
+    current = build_metadata._behavior_comparison_inputs(package, task)
+    changed = {**current, "behavior_config_sha256": "0" * 64}
+    monkeypatch.setattr(
+        build_metadata,
+        "_behavior_comparison_inputs",
+        lambda _package, _task: changed,
+    )
+    assert (
+        build_metadata._bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.UNKNOWN
+    )
+
+
+def test_scored_planner_rejects_a_known_comparison_budget_failure() -> None:
+    try:
+        plan_scored_evaluation(
+            agent=AgentKind.CODEX,
+            seeds=[1],
+            task_ids=["linux-qspinlock"],
+        )
+    except ValueError as exc:
+        assert "not ready for scoring" in str(exc)
+    else:
+        raise AssertionError("the scored planner selected an unsuitable task")

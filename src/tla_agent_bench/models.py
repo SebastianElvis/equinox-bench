@@ -73,6 +73,7 @@ class DatasetProperties(StrictModel):
 
     source_record: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     bounded_execution: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    bounded_behavior_comparison: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     task_definition: DatasetPropertyState = DatasetPropertyState.UNKNOWN
 
 

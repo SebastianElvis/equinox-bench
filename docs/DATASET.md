@@ -191,7 +191,7 @@ configuration copies are also prohibited.
 
 ## 2. Dataset properties
 
-Every task declares three compact dataset-suitability properties in
+Every task declares four compact dataset-suitability properties in
 `hidden-eval-data/manifest.yaml`. The generated `dataset/metadata.yaml` collects these properties
 for filtering. The metadata does not classify a task as ready or not ready;
 different experiments can require different property values, and the
@@ -210,9 +210,10 @@ Missing analysis is always `unknown`. It is never an implicit pass.
 |---|---|---|
 | `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
+| `bounded_behavior_comparison` | A source-derived positive control completes both behavior directions in the declared budget. | `analysis/bounded-behavior-comparison.yaml`, `hidden-eval-data/source-adapter.yaml`, and `hidden-eval-data/behavior.cfg` |
 | `task_definition` | The prompt and the observable interface are present. | `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
 
-`src/tla_dataset_curator/build_metadata.py` derives all three states. It is the
+`src/tla_dataset_curator/build_metadata.py` derives all four states. It is the
 definition. These rules follow it.
 
 The curator reads `source_record` from the manifest and the imported bytes.
@@ -244,6 +245,16 @@ action with a zero count is unreachable at this finite configuration, and the
 check fails. A declared action that TLC does not report is unmeasured, and the
 check stays undecided.
 
+The curator reads `bounded_behavior_comparison` from
+`analysis/bounded-behavior-comparison.yaml`. An absent or stale report gives
+`unknown`. An invalid report gives `not_satisfied`. A source-derived positive
+control that does not complete in either 600-second direction budget gives
+`not_satisfied`. Only a control that completes both directions gives
+`satisfied`. The separate control verdict still detects a behavior mismatch.
+The record binds the source record, interface, curator model,
+source adapter, and finite configuration by SHA-256. Do not reduce a source
+bound to make this property pass.
+
 The curator reads `task_definition` from the manifest, the prompt, and the
 observable interface. A curator status earlier than `prompt_ready` gives
 `unknown`. A task that declares no observable interface gives `unknown`. A
@@ -257,8 +268,11 @@ Read [File layout](#file-layout) for the two shapes.
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
 records 119 tasks with `bounded_execution: satisfied`, 81 with
-`not_satisfied`, and 7 with `unknown`. It records 206 tasks with
-`task_definition: satisfied` and 1 with `unknown`.
+`not_satisfied`, and 7 with `unknown`. It records 6 tasks with
+`bounded_behavior_comparison: not_satisfied` and 201 with `unknown`. The 67
+legacy scored tasks without a buildable source-derived control remain
+`unknown`. This state does not mean that they are suitable. It records 206
+tasks with `task_definition: satisfied` and 1 with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties. Every `README.md` contains a generated
@@ -266,12 +280,13 @@ table of these records and a generated list of open gaps; these sections
 summarize the current machine records but do not replace them. Synchronize
 them with `uv run tlacurator sync`.
 
-Every `hidden-eval-data/manifest.yaml` records the three properties directly:
+Every `hidden-eval-data/manifest.yaml` records the four properties directly:
 
 ```yaml
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
+  bounded_behavior_comparison: satisfied
   task_definition: satisfied
 ```
 
@@ -291,6 +306,7 @@ An experiment selects tasks with one `--require` option per required property:
 uv run tlabench run-task-batch \
   --require source_record=satisfied \
   --require bounded_execution=satisfied \
+  --require bounded_behavior_comparison=satisfied \
   --require task_definition=satisfied \
   --agent codex \
   --dry-run
@@ -298,6 +314,11 @@ uv run tlabench run-task-batch \
 
 The options form a conjunctive filter. Omit all `--require` options to select
 all tasks. The batch plan records the metadata hash and the exact filter.
+
+The first frozen scored plan predates this property. The scored planner keeps
+its `unknown` legacy tasks but excludes a task with `not_satisfied` evidence.
+This compatibility rule does not make `unknown` a pass. Require
+`bounded_behavior_comparison=satisfied` before you freeze each new experiment.
 
 ## 3. Source validation rules
 

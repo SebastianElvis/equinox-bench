@@ -207,6 +207,18 @@ def plan_scored_evaluation(
         metadata_path,
         {PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED},
     )
+    # The first campaign predates the behavior-comparison property. Keep its
+    # unassessed tasks in a preserved plan, but remove every task for which a
+    # source-derived control gives negative evidence. A new campaign must
+    # select tasks whose property is satisfied before it freezes its plan.
+    selected = [
+        item
+        for item in selected
+        if item["properties"][PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value][
+            "state"
+        ]
+        != DatasetPropertyState.NOT_SATISFIED.value
+    ]
     implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
     for item in selected:
         unmet = sorted(

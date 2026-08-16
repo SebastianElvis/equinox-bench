@@ -51,6 +51,11 @@ config would catch this whole defect family without running TLC.
 
 ## Six tasks exceed the behavior comparison budget
 
+Closed for new plans. The dataset now records the
+`bounded_behavior_comparison` property. The scored planner excludes the six
+tasks with negative source-derived control evidence. The first frozen plan
+keeps its historical task identities. It does not change after scoring.
+
 The behavior comparison enumerates the whole state graph of the source and of
 the candidate, then compares the observable traces. Six tasks declare a finite
 scope that bounded execution satisfies but that this comparison does not.
@@ -70,10 +75,11 @@ recorded the same infrastructure error. Every attempt on these tasks stays in
 the denominator as a failed attempt, so the reported rate never counts them as
 passes.
 
-To close: state a second dataset property for bounded behavior comparison, and
-admit a task to the scored set only when its finite scope satisfies that
-property as well. Do not shrink a declared finite bound to make a task fit; a
-bound invented to satisfy a check is not a bound the source states.
+For each new experiment, require this property to be `satisfied`. The 67 legacy
+tasks without a buildable source-derived control remain `unknown`. Complete
+their evidence before a new plan admits them. Do not shrink a declared finite
+bound to make a task fit. A bound invented to satisfy a check is not a bound
+the source states.
 
 ## The evaluator cannot score 60 of the 200 negative controls
 

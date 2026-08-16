@@ -20,7 +20,10 @@ from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec  # noqa: E402
 from tla_agent_bench.tla.modules import stage1_input_digests  # noqa: E402
 from tla_agent_bench.task_package import (  # noqa: E402
+    BOUNDED_BEHAVIOR_COMPARISON,
     BOUNDED_EXECUTION,
+    BEHAVIOR_CONFIG,
+    SOURCE_ADAPTER,
     TASK_INTERFACE,
     TASK_MANIFEST,
     package_root_from_manifest,
@@ -156,6 +159,78 @@ def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
     )
 
 
+def _behavior_comparison_inputs(
+    package: Path,
+    task: TaskSpec,
+) -> dict[str, str | None]:
+    """Digest the package inputs that define one behavior comparison."""
+
+    inputs = stage1_input_digests(task, package)
+    for name, relative in (
+        ("source_adapter_sha256", SOURCE_ADAPTER),
+        ("behavior_config_sha256", BEHAVIOR_CONFIG),
+    ):
+        path = package / relative
+        inputs[name] = sha256_file(path) if path.is_file() else None
+    return inputs
+
+
+def _bounded_behavior_comparison(
+    package: Path,
+    task: TaskSpec,
+) -> PropertyObservation:
+    report = package / BOUNDED_BEHAVIOR_COMPARISON
+    if not report.is_file():
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "a bounded behavior comparison is not recorded",
+        )
+    try:
+        payload = yaml.safe_load(report.read_text(encoding="utf-8"))
+    except yaml.YAMLError:
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the bounded behavior comparison report is invalid YAML",
+            report,
+        )
+    if not isinstance(payload, dict):
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the bounded behavior comparison report is not a mapping",
+            report,
+        )
+    if payload.get("inputs") != _behavior_comparison_inputs(package, task):
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "the bounded behavior comparison record does not match the current "
+            "package records",
+            report,
+        )
+    if payload.get("comparison_attempted") is not True:
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the source-derived control ran no behavior comparison",
+            report,
+        )
+    if payload.get("comparison_completed") is True:
+        return _observation(
+            DatasetPropertyState.SATISFIED,
+            "the source-derived control completed its bounded behavior comparison",
+            report,
+        )
+    if payload.get("comparison_completed") is False:
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the source-derived control exceeded the behavior comparison budget",
+            report,
+        )
+    return _observation(
+        DatasetPropertyState.UNKNOWN,
+        "the bounded behavior comparison report has no completion result",
+        report,
+    )
+
+
 def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / TASK_MANIFEST
     prompt = package / task.prompt_path
@@ -197,6 +272,9 @@ def derive_properties(
     return {
         PropertyName.SOURCE_RECORD: _source_record(package, task),
         PropertyName.BOUNDED_EXECUTION: _bounded_execution(package, task),
+        PropertyName.BOUNDED_BEHAVIOR_COMPARISON: _bounded_behavior_comparison(
+            package, task
+        ),
         PropertyName.TASK_DEFINITION: _task_definition(package, task),
     }
 

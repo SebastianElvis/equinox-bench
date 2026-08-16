@@ -1,0 +1,19 @@
+schema_version: '1.0'
+kind: source_derived_bounded_behavior_comparison
+inputs:
+  source_record_sha256: adcceb4dfea2c6a47dd008e404d79ff68e7c4279fbab86f7816d67152e4cd9ee
+  interface_sha256: e12bb1bffaa87321262454419d4e4c595ca048e6d23581ce39936ff8a25efd22
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  source_adapter_sha256: 3be2319c2a46cef4fa74ef58964eb6e0e6858669b8a5fdb09864b238cdebcfb9
+  behavior_config_sha256: 1e6194fe3801fd7fa2086c7a5c8bc287040fc898408f2cc8afc7ec185b851778
+comparison_attempted: true
+comparison_completed: false
+control: source_derived_positive
+checks:
+  required_behavior: timeout
+  extra_behavior: timeout
+limits:
+  timeout_seconds_per_direction: 600
+  workers: 1
+  max_heap_gb: 48
+reason: The source-derived control did not complete in the declared budget.

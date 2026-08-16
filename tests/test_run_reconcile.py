@@ -340,9 +340,9 @@ def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
 
     runs = reconcile.planned_runs(configuration, [1])
 
-    assert len(runs) == 118  # 118 scored tasks x 1 run label
+    assert len(runs) == 112  # 112 scored tasks x 1 run label
     restored = json.loads((configuration.root / "plan.json").read_text())
-    assert len(restored["runs"]) == 118
+    assert len(restored["runs"]) == 112
     assert restored["reasoning_effort"] == "high"
     assert {run["reasoning_effort"] for run in restored["runs"]} == {"high"}
 

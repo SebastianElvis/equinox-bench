@@ -119,6 +119,12 @@ public variable aliases. The default scored planner excludes a task without
 `source_variables`. A task with inherited or auxiliary state stays outside the
 official tier until the alias-aware projection supports that state.
 
+The scored planner also excludes a task whose
+`bounded_behavior_comparison` property is `not_satisfied`. The first frozen
+plan predates this property, so the compatibility path preserves its
+`unknown` tasks. This does not establish suitability. A new experiment must
+require `bounded_behavior_comparison=satisfied` before it freezes its plan.
+
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every

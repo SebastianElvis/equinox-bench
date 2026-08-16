@@ -707,6 +707,7 @@ The fixture does not define a finite execution scope.
 |---|---|---|
 | `source_record` | `unknown` | Source files are not imported. |
 | `bounded_execution` | `unknown` | No bounded execution is recorded. |
+| `bounded_behavior_comparison` | `unknown` | No behavior comparison is recorded. |
 | `task_definition` | `unknown` | The task definition is not ready. |
 <!-- tlacurator:records:end -->
 

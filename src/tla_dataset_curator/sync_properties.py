@@ -21,12 +21,12 @@ from .build_metadata import derive_properties
 ROOT = Path(__file__).resolve().parents[2]
 
 
-# Matches the current three-property block and the retired five-property block,
-# so one run rewrites a manifest that still declares the removed properties.
+# Match the current property block and the two retired property blocks. One run
+# can then rewrite a manifest that still declares an old property set.
 BLOCK = re.compile(
     r"(?m)^dataset_properties:\n"
-    r"(?:  (?:source_record|bounded_execution|task_definition|"
-    r"behavior_validation|evaluator_validation): [a-z_]+\n){3,5}"
+    r"(?:  (?:source_record|bounded_execution|bounded_behavior_comparison|"
+    r"task_definition|behavior_validation|evaluator_validation): [a-z_]+\n){3,6}"
 )
 
 

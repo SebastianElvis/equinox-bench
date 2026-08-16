@@ -29,6 +29,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `not_satisfied` | the pinned source executed no finite configuration. |
+| `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
 | `task_definition` | `unknown` | the observable interface is missing. |
 <!-- tlacurator:records:end -->
 
@@ -36,6 +37,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `not_satisfied`: the pinned source executed no finite configuration.
+- `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
 - `task_definition` is `unknown`: the observable interface is missing.
 <!-- tlacurator:gaps:end -->
 

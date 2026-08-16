@@ -14,6 +14,7 @@ README = Path("README.md")
 UPSTREAM = Path("upstream")
 ANALYSIS = Path("analysis")
 BOUNDED_EXECUTION = ANALYSIS / "bounded-execution.yaml"
+BOUNDED_BEHAVIOR_COMPARISON = ANALYSIS / "bounded-behavior-comparison.yaml"
 
 TASK_INPUT = Path("task-input")
 TASK_PROMPT = TASK_INPUT / "prompt.md"

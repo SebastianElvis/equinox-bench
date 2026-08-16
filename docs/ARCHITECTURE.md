@@ -92,7 +92,8 @@ package that omits one file is not eligible for behavior scoring. The
 refactor does not create a missing input for an unqualified task.
 
 The curator imports the pinned source, runs one bounded execution, and writes
-the prompt and the observable interface. These records determine three
+the prompt and the observable interface. A source-derived control also records
+whether behavior comparison fits the declared budget. These records determine four
 property states in `hidden-eval-data/manifest.yaml`. The metadata builder collects
 the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
