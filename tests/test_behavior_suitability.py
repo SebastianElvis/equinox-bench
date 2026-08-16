@@ -28,6 +28,12 @@ from tla_dataset_curator.behavior_suitability import (
     control_submission_digest,
     control_task_digest,
     current_provenance,
+    record_is_current,
+    stage_control_task,
+)
+from tla_dataset_curator.rationales import synchronized_text as synchronized_rationale
+from tla_dataset_curator.sync_properties import (
+    synchronized_text as synchronized_properties,
 )
 
 
@@ -61,6 +67,7 @@ def _payload(*, required: str = "pass", extra: str = "pass") -> dict:
             "evaluator_code_sha256": DIGEST,
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_image": "control@sha256:" + "b" * 64,
+            "evaluator_image_source_commit": "c" * 40,
             "evaluator_image_code_sha256": DIGEST,
             "evaluator_image_rootfs_sha256": DIGEST,
             "evaluator_image_runtime_sha256": DIGEST,
@@ -69,6 +76,7 @@ def _payload(*, required: str = "pass", extra: str = "pass") -> dict:
             "control_submission_digest": "sha256:" + DIGEST,
             "evaluator_submission_digest": "sha256:" + DIGEST,
             "control_task_digest": "sha256:" + DIGEST,
+            "control_input_task_digest": "sha256:" + DIGEST,
             "evaluator_task_digest": "sha256:" + DIGEST,
         },
         "comparison_method": "shared_complete_state_monitor",
@@ -130,7 +138,7 @@ def test_strict_record_rejects_a_different_evaluator_task_digest() -> None:
     payload = _payload()
     payload["provenance"]["evaluator_task_digest"] = "sha256:" + "b" * 64
 
-    with pytest.raises(ValidationError, match="task digest does not match"):
+    with pytest.raises(ValidationError, match="input task digest does not match"):
         BoundedBehaviorComparisonRecord.model_validate(payload)
 
 
@@ -285,10 +293,10 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
     report = package / "analysis/bounded-behavior-comparison.yaml"
     report.unlink(missing_ok=True)
+    monkeypatch.setattr(build_metadata, "ROOT", repository)
     code_digest = evaluator_code_sha256(repository)
     submission_digest = control_submission_digest(package, task)
     task_digest = control_task_digest(package)
-    assert task_digest == directory_digest(package)
     record = BoundedBehaviorComparisonRecord(
         task_id=task.task_id,
         inputs=behavior_comparison_inputs(package, task),
@@ -298,10 +306,12 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
             task,
             repository=repository,
             evaluator_image="control@sha256:" + "c" * 64,
+            evaluator_image_source_commit="b" * 40,
             evaluator_image_code_sha256=code_digest,
             evaluator_image_rootfs_sha256="d" * 64,
             evaluator_image_runtime_sha256="f" * 64,
             evaluator_submission_digest=submission_digest,
+            control_input_task_digest=task_digest,
             evaluator_task_digest=task_digest,
         ),
         comparison_method="shared_complete_state_monitor",
@@ -313,8 +323,6 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
             extra_behavior="pass",
         ),
     )
-    monkeypatch.setattr(build_metadata, "ROOT", repository)
-
     def write() -> None:
         report.write_text(
             yaml.safe_dump(record.model_dump(mode="json"), sort_keys=False),
@@ -322,6 +330,17 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
         )
 
     write()
+    assert (
+        build_metadata._bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.SATISFIED
+    )
+
+    manifest = package / "hidden-eval-data/manifest.yaml"
+    manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
+    rationale = package / "README.md"
+    rationale.write_text(synchronized_rationale(manifest), encoding="utf-8")
+    task = load_model(manifest, TaskSpec)
+    assert record_is_current(record, package, task, repository=repository)
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
         is DatasetPropertyState.SATISFIED
@@ -408,6 +427,42 @@ def test_control_submission_bytes_include_the_public_small_config() -> None:
         b'    "Solution.cfg"\n  ],\n  "entry_module": "Solution",\n'
         b'  "schema_version": "1.0"\n}\n'
     )
+
+
+def test_canonical_control_task_has_a_stable_no_record_state(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    repository = tmp_path / "repository"
+    (repository / "src/tla_dataset_curator").mkdir(parents=True)
+    (repository / "pyproject.toml").write_text("[project]\n", encoding="utf-8")
+    package = repository / "dataset/tasks/source"
+    shutil.copytree(
+        ROOT / "dataset/tasks/asynchronous-termination-abstraction",
+        package,
+    )
+    monkeypatch.setattr(build_metadata, "ROOT", repository)
+    first = tmp_path / "first"
+    task = stage_control_task(package, first)
+
+    assert not (first / "analysis/bounded-behavior-comparison.yaml").exists()
+    assert (
+        task.dataset_properties.bounded_behavior_comparison
+        is DatasetPropertyState.UNKNOWN
+    )
+    assert "a bounded behavior comparison is not recorded" in (
+        first / "README.md"
+    ).read_text(encoding="utf-8")
+
+    (package / "analysis/bounded-behavior-comparison.yaml").unlink()
+    manifest = package / "hidden-eval-data/manifest.yaml"
+    manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
+    rationale = package / "README.md"
+    rationale.write_text(synchronized_rationale(manifest), encoding="utf-8")
+    second = tmp_path / "second"
+    stage_control_task(package, second)
+
+    assert directory_digest(first) == directory_digest(second)
 
 
 @pytest.mark.parametrize("task_id", ["disruptor-mpmc", "disruptor-spmc"])

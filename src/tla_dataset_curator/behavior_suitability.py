@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Literal
 
@@ -26,8 +28,10 @@ from tla_agent_bench.scored_profile import (
 from tla_agent_bench.task_package import (
     BEHAVIOR_CONFIG,
     BOUNDED_BEHAVIOR_COMPARISON,
+    README,
     SOURCE_ADAPTER,
     TASK_FILES,
+    TASK_MANIFEST,
 )
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
@@ -87,6 +91,7 @@ class BehaviorComparisonProvenance(StrictModel):
     evaluator_code_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
     evaluator_profile_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
     evaluator_image: str = Field(pattern=r"^.+@sha256:[0-9a-f]{64}$")
+    evaluator_image_source_commit: str = Field(pattern=r"^[0-9a-f]{40}$")
     evaluator_image_code_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
     evaluator_image_rootfs_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
     evaluator_image_runtime_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
@@ -99,6 +104,7 @@ class BehaviorComparisonProvenance(StrictModel):
         pattern=_DIRECTORY_DIGEST_PATTERN
     )
     control_task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
+    control_input_task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
     evaluator_task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
 
     @model_validator(mode="after")
@@ -107,8 +113,8 @@ class BehaviorComparisonProvenance(StrictModel):
 
         if self.evaluator_submission_digest != self.control_submission_digest:
             raise ValueError("the evaluator submission digest does not match")
-        if self.evaluator_task_digest != self.control_task_digest:
-            raise ValueError("the evaluator task digest does not match")
+        if self.evaluator_task_digest != self.control_input_task_digest:
+            raise ValueError("the evaluator input task digest does not match")
         return self
 
 
@@ -260,15 +266,55 @@ def control_submission_digest(package: Path, task: TaskSpec) -> str:
     return named_content_digest(control_submission_contents(package, task).items())
 
 
-def control_task_digest(package: Path) -> str:
-    """Digest the exact control task without its output evidence file."""
+def _repository_root(package: Path) -> Path:
+    for directory in (package, *package.parents):
+        if (directory / "pyproject.toml").is_file() and (
+            directory / "src/tla_dataset_curator"
+        ).is_dir():
+            return directory
+    raise ValueError(f"the task package is outside a curator repository: {package}")
 
-    return directory_digest(
-        package,
-        excluded_relative_paths=frozenset(
-            {BOUNDED_BEHAVIOR_COMPARISON.as_posix()}
-        ),
-    )
+
+def _normalize_control_task(task_root: Path) -> None:
+    """Normalize derived task records in one private task copy."""
+
+    (task_root / BOUNDED_BEHAVIOR_COMPARISON).unlink(missing_ok=True)
+
+    # Import here to keep the property derivation modules free of an import
+    # cycle. The call occurs only after this module is fully loaded.
+    from .rationales import synchronized_text as synchronized_rationale
+    from .sync_properties import synchronized_text as synchronized_properties
+
+    manifest = task_root / TASK_MANIFEST
+    manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
+    rationale = task_root / README
+    rationale.write_text(synchronized_rationale(manifest), encoding="utf-8")
+
+
+def stage_control_task(package: Path, destination: Path) -> TaskSpec:
+    """Stage the stable task state that one positive control reads."""
+
+    if destination.exists():
+        raise ValueError(f"the control task destination exists: {destination}")
+    repository = _repository_root(package.resolve())
+    with tempfile.TemporaryDirectory(
+        prefix=".tlabench-control-task-", dir=repository
+    ) as raw:
+        private_task = Path(raw) / package.name
+        shutil.copytree(package, private_task, symlinks=True)
+        _normalize_control_task(private_task)
+        shutil.copytree(private_task, destination, symlinks=True)
+    manifest = destination / TASK_MANIFEST
+    return load_model(manifest, TaskSpec)
+
+
+def control_task_digest(package: Path) -> str:
+    """Digest the canonical no-record task that a control must read."""
+
+    with tempfile.TemporaryDirectory(prefix="tlabench-control-task-") as raw:
+        staged = Path(raw) / package.name
+        stage_control_task(package, staged)
+        return directory_digest(staged)
 
 
 def control_writer_code_sha256(repository: Path) -> str:
@@ -277,6 +323,7 @@ def control_writer_code_sha256(repository: Path) -> str:
     files = (
         repository / "src/tla_dataset_curator/behavior_suitability.py",
         repository / "src/tla_dataset_curator/calibrate_reference_candidates.py",
+        repository / "src/tla_dataset_curator/amend_behavior_records.py",
     )
     if not all(path.is_file() for path in files):
         raise ValueError("control writer source files are missing")
@@ -296,19 +343,25 @@ def current_provenance(
     *,
     repository: Path,
     evaluator_image: str,
+    evaluator_image_source_commit: str,
     evaluator_image_code_sha256: str,
     evaluator_image_rootfs_sha256: str,
     evaluator_image_runtime_sha256: str,
     evaluator_submission_digest: str,
+    control_input_task_digest: str,
     evaluator_task_digest: str,
 ) -> BehaviorComparisonProvenance:
     """Build the provenance that one current control record must carry."""
 
+    canonical_task_digest = control_task_digest(package)
+    if control_input_task_digest != canonical_task_digest:
+        raise ValueError("the staged control task is not canonical")
     return BehaviorComparisonProvenance(
         tlaplus_jar_sha256=SCORED_TLAPLUS_JAR_SHA256,
         evaluator_code_sha256=evaluator_code_sha256(repository),
         evaluator_profile_sha256=scored_profile_sha256(),
         evaluator_image=evaluator_image,
+        evaluator_image_source_commit=evaluator_image_source_commit,
         evaluator_image_code_sha256=evaluator_image_code_sha256,
         evaluator_image_rootfs_sha256=evaluator_image_rootfs_sha256,
         evaluator_image_runtime_sha256=evaluator_image_runtime_sha256,
@@ -316,7 +369,8 @@ def current_provenance(
         control_candidate_sha256=control_candidate_sha256(package, task),
         control_submission_digest=control_submission_digest(package, task),
         evaluator_submission_digest=evaluator_submission_digest,
-        control_task_digest=control_task_digest(package),
+        control_task_digest=canonical_task_digest,
+        control_input_task_digest=control_input_task_digest,
         evaluator_task_digest=evaluator_task_digest,
     )
 
