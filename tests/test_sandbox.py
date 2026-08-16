@@ -238,6 +238,56 @@ def test_timeout_reports_a_container_cleanup_failure(
     assert isinstance(error.value.__cause__, subprocess.TimeoutExpired)
 
 
+def test_interrupt_force_removes_named_container_and_propagates(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    calls: list[list[str]] = []
+
+    def fake_run(command: list[str], **kwargs):
+        calls.append(command)
+        if command[:2] == ["docker", "run"]:
+            raise KeyboardInterrupt
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    with pytest.raises(KeyboardInterrupt):
+        score_in_docker(
+            tmp_path / "task",
+            tmp_path / "submission",
+            timeout_seconds=17,
+        )
+
+    run_command = calls[0]
+    container_name = run_command[run_command.index("--name") + 1]
+    assert calls[1] == ["docker", "rm", "--force", container_name]
+
+
+def test_interrupt_reports_a_container_cleanup_failure(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    def fake_run(command: list[str], **kwargs):
+        if command[:2] == ["docker", "run"]:
+            raise KeyboardInterrupt
+        return subprocess.CompletedProcess(command, 1, "", "remove failed")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    with pytest.raises(
+        SandboxFailure,
+        match="interrupted and cannot remove",
+    ) as error:
+        score_in_docker(
+            tmp_path / "task",
+            tmp_path / "submission",
+            timeout_seconds=17,
+        )
+
+    assert isinstance(error.value.__cause__, KeyboardInterrupt)
+
+
 def test_docker_score_forwards_tlc_workers(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,

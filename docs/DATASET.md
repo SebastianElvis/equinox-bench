@@ -322,6 +322,13 @@ schema 4.0 addition. A preserved plan must match the requested policy. Add
 `--require-behavior-suitability` when you create each new scored plan. This
 option requires `bounded_behavior_comparison=satisfied`.
 
+The policy field records task selection only. It does not activate runtime
+enforcement. A plan can independently store `evaluator_profile_sha256`,
+`evaluator_rootfs_sha256`, and `evaluator_runtime_sha256`. All three fields are
+absent or all three fields are present. A behavior-suitability plan requires
+these fields. A legacy subset can store them while the policy field stays
+`false`.
+
 ## 3. Source validation rules
 
 This section explains how we record whether an open-source TLA+ project can

@@ -323,6 +323,13 @@ def score_in_docker(
             exc,
         )
         raise SandboxFailure("cannot run the evaluator container") from exc
+    except BaseException as exc:
+        _cleanup_after_failed_run(
+            container_name,
+            "evaluator container execution was interrupted",
+            exc,
+        )
+        raise
     try:
         oom_killed = _container_oom_killed(container_name)
     finally:

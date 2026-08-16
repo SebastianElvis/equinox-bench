@@ -22,7 +22,11 @@ from typing import Any
 
 from ..evaluator import resolve_control_image, resolve_evaluator_image
 from ..executor import REPOSITORY, AgentKind
-from ..scored_profile import SCORED_EVALUATOR_PROFILE, evaluator_code_sha256
+from ..scored_profile import (
+    SCORED_EVALUATOR_PROFILE,
+    evaluator_code_sha256,
+    scored_profile_sha256,
+)
 from .stages import (
     ScoredPlan,
     Stage,
@@ -334,26 +338,34 @@ def reconcile_scores(
 ) -> None:
     """Retry each unsettled score a bounded number of times."""
 
-    strict_attestations: set[tuple[str, str]] = set()
+    score_bindings: set[tuple[str, str, str]] = set()
     if preserve_existing_plans:
         for configuration in configurations:
             plan = ScoredPlan.model_validate(
                 _read_json(configuration.root / "plan.json")
             )
-            if plan.behavior_suitability_required:
+            if plan.evaluator_profile_sha256 is not None:
                 assert plan.evaluator_rootfs_sha256 is not None
                 assert plan.evaluator_runtime_sha256 is not None
-                strict_attestations.add(
+                score_bindings.add(
                     (
+                        plan.evaluator_profile_sha256,
                         plan.evaluator_rootfs_sha256,
                         plan.evaluator_runtime_sha256,
                     )
                 )
-    if len(strict_attestations) > 1:
+    if len(score_bindings) > 1:
         raise RuntimeError(
-            "preserved strict plans use different evaluator image attestations"
+            "preserved plans use different evaluator score bindings"
         )
-    if strict_attestations:
+    if score_bindings:
+        profile_digest, expected_rootfs, expected_runtime = next(
+            iter(score_bindings)
+        )
+        if profile_digest != scored_profile_sha256():
+            raise ValueError(
+                "the plan evaluator profile differs from the scored profile"
+            )
         if (
             workers != SCORED_EVALUATOR_PROFILE.workers
             or behavior_timeout_seconds
@@ -372,9 +384,12 @@ def reconcile_scores(
             raise ValueError(
                 "the evaluator image code digest differs from the checkout"
             )
-        if (rootfs_digest, runtime_digest) not in strict_attestations:
+        if (rootfs_digest, runtime_digest) != (
+            expected_rootfs,
+            expected_runtime,
+        ):
             raise ValueError(
-                "the evaluator image differs from strict control evidence"
+                "the evaluator image differs from the plan score binding"
             )
     else:
         resolved_evaluator_image = resolve_evaluator_image(evaluator_image)

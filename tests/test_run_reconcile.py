@@ -10,6 +10,7 @@ import pytest
 from tla_agent_bench.executor import AgentKind
 from tla_agent_bench.run import reconcile
 from tla_agent_bench.run.stages import Stage
+from tla_agent_bench.scored_profile import scored_profile_sha256
 
 
 def test_reconciliation_keeps_agent_limit_outcomes() -> None:
@@ -329,7 +330,14 @@ def test_score_reconciliation_replaces_a_score_from_another_image(
     assert calls[0]["evaluator_image"] == pinned
 
 
-def _write_strict_plan(root: Path, rootfs: str, runtime: str = "e" * 64) -> None:
+def _write_strict_plan(
+    root: Path,
+    rootfs: str,
+    runtime: str = "e" * 64,
+    *,
+    behavior_suitability_required: bool = True,
+    profile: str | None = None,
+) -> None:
     root.mkdir(parents=True, exist_ok=True)
     (root / "plan.json").write_text(
         json.dumps(
@@ -342,7 +350,12 @@ def _write_strict_plan(root: Path, rootfs: str, runtime: str = "e" * 64) -> None
                 "model": "model-a",
                 "reasoning_effort": "high",
                 "seeds": [1],
-                "behavior_suitability_required": True,
+                "behavior_suitability_required": (
+                    behavior_suitability_required
+                ),
+                "evaluator_profile_sha256": (
+                    profile or scored_profile_sha256()
+                ),
                 "evaluator_rootfs_sha256": rootfs,
                 "evaluator_runtime_sha256": runtime,
                 "task_ids": [],
@@ -403,6 +416,30 @@ def test_strict_reconciliation_rejects_a_nonprofile_worker_count(
             seeds=[1],
             evaluator_image="image",
             workers=1,
+            behavior_timeout_seconds=600,
+            preserve_existing_plans=True,
+        )
+
+
+def test_bound_legacy_reconciliation_enforces_the_profile(
+    tmp_path: Path,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    _write_strict_plan(
+        configuration.root,
+        "b" * 64,
+        behavior_suitability_required=False,
+        profile="a" * 64,
+    )
+
+    with pytest.raises(ValueError, match="profile differs"):
+        reconcile.reconcile_scores(
+            [configuration],
+            seeds=[1],
+            evaluator_image="image",
+            workers=8,
             behavior_timeout_seconds=600,
             preserve_existing_plans=True,
         )
