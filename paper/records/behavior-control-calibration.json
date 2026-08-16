@@ -1268,7 +1268,7 @@
     {
       "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
+      "detected": true,
       "error": null,
       "expected_verdicts": {
         "extra_behavior": [
@@ -1279,16 +1279,16 @@
         ]
       },
       "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
       },
       "task": "ewd840-ring-termination",
-      "task_digest": "sha256:fea58ff4b3350fe7f8e18c80c05615332749d7aa9f8f6d0499b77e66aacdb372"
+      "task_digest": "sha256:b344bb1252a5728895c06c61a38870f1782ca5d519c032436da2f6bbc4b6af2d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
       "control": "add_initial_shape_change_behavior",
-      "detected": false,
+      "detected": true,
       "error": null,
       "expected_verdicts": {
         "extra_behavior": [
@@ -1300,11 +1300,11 @@
         ]
       },
       "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
       },
       "task": "ewd840-ring-termination",
-      "task_digest": "sha256:fea58ff4b3350fe7f8e18c80c05615332749d7aa9f8f6d0499b77e66aacdb372"
+      "task_digest": "sha256:b344bb1252a5728895c06c61a38870f1782ca5d519c032436da2f6bbc4b6af2d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",

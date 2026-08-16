@@ -140,7 +140,7 @@ def test_the_property_set_holds_only_the_four_derived_records() -> None:
     )
 
 
-def test_legacy_behavior_comparison_records_are_unknown() -> None:
+def test_behavior_comparison_records_have_the_expected_task_set() -> None:
     metadata = load_model(METADATA, DatasetMetadata)
     legacy = {
         task.task_id
@@ -162,14 +162,14 @@ def test_legacy_behavior_comparison_records_are_unknown() -> None:
     }
 
 
-def test_legacy_behavior_comparison_record_is_unknown() -> None:
+def test_resource_limited_behavior_comparison_is_not_satisfied() -> None:
     package = ROOT / "dataset/tasks/linux-qspinlock"
     manifest = package / "hidden-eval-data/manifest.yaml"
     task = load_model(manifest, TaskSpec)
 
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
-        is DatasetPropertyState.UNKNOWN
+        is DatasetPropertyState.NOT_SATISFIED
     )
 
 
