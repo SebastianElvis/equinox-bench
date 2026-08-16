@@ -1725,6 +1725,31 @@ def test_contract_requires_both_shared_scope_fields() -> None:
         )
 
 
+def test_contract_requires_one_explicit_symmetry_alias_pair() -> None:
+    with pytest.raises(ValueError, match="must be declared together"):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            source_symmetry_operator="Perms",
+        )
+    with pytest.raises(ValueError, match="must match one source operator alias"):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            source_operators={"Perms": "PublicPerms"},
+            source_symmetry_operator="Perms",
+            wrapper_symmetry_operator="WrongPerms",
+        )
+
+
+def test_behavior_config_rejects_an_unsafe_symmetry_name() -> None:
+    with pytest.raises(ValueError, match="simple identifier"):
+        render_behavior_config(
+            "CONSTANT Node = n1",
+            symmetry_operator="Perms\\nINVARIANT Unsafe",
+        )
+
+
 class _FakeToolchain:
     def __init__(self, jar: Path) -> None:
         self.jar = jar

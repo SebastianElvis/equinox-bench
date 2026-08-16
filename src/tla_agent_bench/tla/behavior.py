@@ -91,6 +91,7 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "Spec",
     "BehaviorAgreement",
     "BehaviorStateConstraint",
+    "BehaviorSymmetry",
     "allVars",
     "observableVars",
     "behaviorViolation",
@@ -301,6 +302,8 @@ class ObservableBehaviorContract(StrictModel):
     wrapper_action_constraints: list[Identifier] = Field(default_factory=list)
     source_state_constraint: Identifier | None = None
     wrapper_state_constraint: Identifier | None = None
+    source_symmetry_operator: Identifier | None = None
+    wrapper_symmetry_operator: Identifier | None = None
     shared_scope_module: ModuleIdentifier | None = None
     shared_scope_state_constraint: Identifier | None = None
     allow_stuttering: bool = True
@@ -790,6 +793,21 @@ class ObservableBehaviorContract(StrictModel):
                 "shared_scope_module and shared_scope_state_constraint "
                 "must be declared together"
             )
+        if (self.source_symmetry_operator is None) != (
+            self.wrapper_symmetry_operator is None
+        ):
+            raise ValueError(
+                "source_symmetry_operator and wrapper_symmetry_operator "
+                "must be declared together"
+            )
+        if (
+            self.source_symmetry_operator is not None
+            and self.source_operators.get(self.source_symmetry_operator)
+            != self.wrapper_symmetry_operator
+        ):
+            raise ValueError(
+                "the symmetry operators must match one source operator alias"
+            )
         return self
 
     def source_variable_names(self) -> list[StateIdentifier]:
@@ -822,6 +840,44 @@ def extract_constant_config(finite_config: str) -> str:
         if collecting:
             retained.append(line)
     return "\n".join(retained).strip()
+
+
+def extract_symmetry_operator(finite_config: str) -> str | None:
+    """Return one simple TLC symmetry operator, or no operator."""
+
+    operators: list[str] = []
+    for line in strip_comments(finite_config).splitlines():
+        stripped = line.strip()
+        directive = _CFG_DIRECTIVE.match(stripped)
+        if directive is None or directive.group(1).upper() != "SYMMETRY":
+            continue
+        match = re.fullmatch(
+            r"SYMMETRY\s+([A-Za-z][A-Za-z0-9_]*)",
+            stripped,
+            re.IGNORECASE,
+        )
+        if match is None:
+            raise ValueError("SYMMETRY must name one simple operator")
+        operators.append(match.group(1))
+    if len(operators) > 1:
+        raise ValueError("finite config must declare SYMMETRY at most once")
+    return operators[0] if operators else None
+
+
+def validate_symmetry_config(
+    finite_config: str,
+    contract: ObservableBehaviorContract,
+) -> None:
+    """Bind the public finite symmetry to the audited candidate operator."""
+
+    actual = extract_symmetry_operator(finite_config)
+    expected = contract.wrapper_symmetry_operator
+    if actual != expected:
+        rendered = "none" if actual is None else actual
+        required = "none" if expected is None else expected
+        raise ValueError(
+            f"finite config symmetry is {rendered}; expected {required}"
+        )
 
 
 def extract_config_self_assignments(finite_config: str) -> dict[str, str]:
@@ -902,6 +958,7 @@ def render_behavior_config(
     config_scope_substitutions: dict[str, str] | None = None,
     configured_behavior_substitutions: dict[str, str] | None = None,
     module_names: Mapping[str, ModuleNames] | None = None,
+    symmetry_operator: str | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
@@ -979,6 +1036,10 @@ def render_behavior_config(
     sections.extend(["SPECIFICATION Spec", "INVARIANT BehaviorAgreement"])
     if state_constraint is not None:
         sections.append("CONSTRAINT BehaviorStateConstraint")
+    if symmetry_operator is not None:
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", symmetry_operator) is None:
+            raise ValueError("symmetry operator must be a simple identifier")
+        sections.append(f"SYMMETRY {symmetry_operator}")
     return "\n\n".join(sections) + "\n"
 
 
@@ -1686,6 +1747,19 @@ def rewrite_source_as_candidate(
     return rewritten
 
 
+def _symmetry_operator(
+    contract: ObservableBehaviorContract,
+    module: str,
+) -> str | None:
+    """Return the audited symmetry operator for one protocol module."""
+
+    if module == contract.source_module:
+        return contract.source_symmetry_operator
+    if module == contract.wrapper_module:
+        return contract.wrapper_symmetry_operator
+    raise ValueError("symmetry module is not named by the contract")
+
+
 def render_refinement_wrapper(
     *,
     module_name: str,
@@ -1867,6 +1941,12 @@ def render_refinement_wrapper(
         )
     elif source_state_constraint is not None:
         constraint = f"\nBehaviorStateConstraint == Source!{source_state_constraint}\n"
+    symmetry_name = _symmetry_operator(contract, source_module)
+    symmetry = (
+        f"\nBehaviorSymmetry == Source!{symmetry_name}\n"
+        if symmetry_name is not None
+        else ""
+    )
     return (
         f"---- MODULE {module_name} ----\n"
         f"{scope_extends}"
@@ -1878,6 +1958,7 @@ def render_refinement_wrapper(
         f"allVars == <<{observable}, behaviorViolation>>\n\n"
         f"{_instance('Source', source_module, contract, module_names=module_names)}\n\n"
         f"{_instance('Target', target_module, contract, module_names=module_names)}\n\n"
+        f"{symmetry}"
         f"Init ==\n"
         f"    /\\ {source_init}\n"
         f"    /\\ behaviorViolation = ~{target_init}\n\n"
@@ -2052,6 +2133,12 @@ def render_graph_wrapper(
         )
     elif state_constraint is not None:
         constraint = f"\nBehaviorStateConstraint == Model!{state_constraint}\n"
+    symmetry_name = _symmetry_operator(contract, protocol_module)
+    symmetry = (
+        f"\nBehaviorSymmetry == Model!{symmetry_name}\n"
+        if symmetry_name is not None
+        else ""
+    )
     all_variables = ", ".join(graph_variables)
     return (
         f"---- MODULE {module_name} ----\n"
@@ -2060,6 +2147,7 @@ def render_graph_wrapper(
         f"{scope_operators}"
         f"graphVars == <<{all_variables}>>\n\n"
         f"{_instance('Model', protocol_module, contract, state_variables=state_variables, module_names=module_names)}\n\n"
+        f"{symmetry}"
         f"GraphInit == {init}\n\n"
         f"GraphNext == {next_action}\n"
         f"{constraint}"
@@ -2092,6 +2180,11 @@ def render_graph_config(
         config_scope_substitutions=contract.config_scope_substitutions,
         configured_behavior_substitutions=contract.configured_behavior_substitutions,
         module_names=module_names,
+        symmetry_operator=(
+            "BehaviorSymmetry"
+            if _symmetry_operator(contract, protocol_module) is not None
+            else None
+        ),
     )
     lines = base.splitlines()
     if lines.count("SPECIFICATION Spec") != 1 or lines.count(
@@ -2298,6 +2391,29 @@ def evaluate_task_behavior(
     contract_file = _safe_package_file(contract_path, root, label="contract")
     config_file = _safe_package_file(finite_config_path, root, label="finite config")
     contract = load_model(contract_file, ObservableBehaviorContract)
+    validate_symmetry_config(
+        config_file.read_text(encoding="utf-8"),
+        contract,
+    )
+    small_configurations = [
+        configuration
+        for configuration in task.configurations
+        if configuration.kind == "small"
+    ]
+    if len(small_configurations) > 1:
+        raise ValueError("behavior comparison requires one small configuration")
+    if small_configurations:
+        public_config_file = _safe_package_file(
+            root / small_configurations[0].config,
+            root,
+            label="public finite config",
+        )
+        validate_symmetry_config(
+            public_config_file.read_text(encoding="utf-8"),
+            contract,
+        )
+    elif contract.wrapper_symmetry_operator is not None:
+        raise ValueError("behavior symmetry requires one small configuration")
     scope_file: Path | None = None
     if contract.shared_scope_module is not None:
         scope_file = _safe_package_file(
@@ -2525,6 +2641,11 @@ def evaluate_task_behavior(
                             contract.configured_behavior_substitutions
                         ),
                         module_names=module_names,
+                        symmetry_operator=(
+                            "BehaviorSymmetry"
+                            if _symmetry_operator(contract, source) is not None
+                            else None
+                        ),
                     ),
                     encoding="utf-8",
                 )
