@@ -15,8 +15,16 @@ variables:
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
-config_model_values:
+nullary_operator_overrides:
   NoNode: NoNode
+config_scope_operators:
+  N1: '{"a", "b", "c"}'
+  I1: 'CHOOSE n \in N1 : TRUE'
+  R1: '[edge \in (N1 \X N1) |-> IF edge[1] = edge[2] THEN FALSE ELSE TRUE]'
+config_scope_substitutions:
+  Node: N1
+  initiator: I1
+  R: R1
 source_init_operator_path:
 - Init
 source_next_operator_path:
