@@ -99,6 +99,12 @@ property states in `hidden-eval-data/manifest.yaml`. The metadata builder collec
 the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
 does not compute one general readiness state.
 
+Before the source-derived control enters the evaluator, the curator stages one
+canonical task copy. It removes the control output record from this copy. It
+sets the derived comparison property and the generated rationale blocks to the
+no-record state. The evaluator and the curator digest this exact copy. A later
+property sync therefore does not make the control record stale.
+
 ```sh
 uv run tlacurator validate-source inventory.yaml \
   --checkout /path/to/source-checkout --output dataset/tasks/<task_id>

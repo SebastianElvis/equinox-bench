@@ -43,7 +43,7 @@ DIGEST = "a" * 64
 
 def _payload(*, required: str = "pass", extra: str = "pass") -> dict:
     return {
-        "schema_version": "2.0",
+        "schema_version": "3.0",
         "kind": "source_derived_bounded_behavior_comparison",
         "task_id": "transaction-commit",
         "inputs": {

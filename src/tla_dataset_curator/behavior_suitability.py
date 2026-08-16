@@ -119,7 +119,7 @@ class BehaviorComparisonProvenance(StrictModel):
 
 
 class BoundedBehaviorComparisonRecord(StrictModel):
-    schema_version: Literal["2.0"] = "2.0"
+    schema_version: Literal["3.0"] = "3.0"
     kind: Literal["source_derived_bounded_behavior_comparison"] = (
         "source_derived_bounded_behavior_comparison"
     )

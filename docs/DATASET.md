@@ -916,12 +916,29 @@ binds the complete control submission. The submission contains `Solution.tla`,
 `Solution.cfg`, and `submission.json`. It also contains each exact non-root
 module in the pinned source dependency closure. The manifest declares these
 modules as auxiliary files. The evaluator must return the same
-submission digest that the curator computes. The evaluator must also return
-the same filtered task digest that the curator computes. This task digest
-excludes the output evidence file. The record separately binds the curator
-writer code, the evaluator code, the resource profile, and the TLA+ Tools JAR.
-Keep an infrastructure failure distinct from a resource limit and a behavior
-mismatch.
+submission digest that the curator computes.
+
+A schema 3.0 record binds two task digests. The
+`control_input_task_digest` names the exact task copy that entered the
+evaluator. The evaluator must return this same digest. New controls send the
+canonical task form, so their two task digests match. An amended legacy input
+can differ from the canonical current form. Its reconstruction and amendment
+receipt validate that difference. The
+`control_task_digest` names the same canonical form of the current task
+package. To build this form, the curator removes the output record. It then
+sets the comparison property and the generated rationale blocks to the
+no-record state. Thus, `tlacurator sync` can update the real manifest and
+README without making the control stale. The record also binds the source
+commit from the control image label, the curator writer code, the evaluator
+code, the resource profile, and the TLA+ Tools JAR. Keep an infrastructure
+failure distinct from a resource limit and a behavior mismatch.
+
+The strict `amend-behavior-records` command migrates the six audited final
+schema 2.0 records to schema 3.0. It does not run TLC. It reconstructs the
+exact task bytes from the recorded source commit and the saved README
+snapshots. It requires the reconstructed digest, the calibration checks, the
+image identity, and the prior amendment receipt to match. It writes a new
+receipt that binds each input path and digest. A mismatch stops the amendment.
 
 The legacy positive control is a diagnostic. A prospective scored plan uses
 its strict task record as an admission property. The evaluator builds the

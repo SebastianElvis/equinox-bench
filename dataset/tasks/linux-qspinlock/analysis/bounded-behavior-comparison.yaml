@@ -1,19 +1,48 @@
-schema_version: '1.0'
+schema_version: '3.0'
 kind: source_derived_bounded_behavior_comparison
+task_id: linux-qspinlock
 inputs:
   source_record_sha256: adab016011caf9404ee3e287e630d0196fd7798f310e78d8e64131c690f65d7d
   interface_sha256: bb185b796da170285077db462c05e54c092390e558ecf7b6ce800b7ea7c42df0
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  source_adapter_sha256: f7ce207bd786e4a1054c5bf300a3eb0a1d7a224b18f05b251f051d321895972a
-  behavior_config_sha256: 161a671757921fe604095f2602471fd67b3524372acb7ab6f30f5465ad1b19d5
-comparison_attempted: true
-comparison_completed: false
-control: source_derived_positive
+  source_adapter_sha256: 58fe8645d9d7b7c8d42ff677b5fac10dc84739a6614cbbb7ded9fc89bff8bbdb
+  behavior_config_sha256: 684e91110401e37c97360dd2d5b4e8ece03c090235884e8597f9b35676e08fcf
+  small_configuration:
+    id: small
+    config: task-input/configurations/small.cfg
+    kind: small
+    timeout_seconds: 600
+    max_states: null
+  task_files_digest: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+profile:
+  schema_version: '1.0'
+  behavior_timeout_seconds: 600
+  workers: 8
+  container_cpus: 8
+  container_memory_gb: 16
+  java_heap_gb: 12
+  max_graph_bytes: 536870912
+  max_product_states: 1000000
+provenance:
+  tlaplus_jar_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  evaluator_code_sha256: 07f33db054d4841deead16c6f2e978be4660d274688429c427b2a8a6556ede0b
+  evaluator_profile_sha256: 4292931c3c963eca12c9de16b73ceca79b750676b617b6ddeb487635261b4243
+  evaluator_image: tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659
+  evaluator_image_source_commit: b6ad7e8c2731311600ab82ebcadc5a61ddb36dfb
+  evaluator_image_code_sha256: 07f33db054d4841deead16c6f2e978be4660d274688429c427b2a8a6556ede0b
+  evaluator_image_rootfs_sha256: 065e8bc74d2d8a19c2b1206e1f5bd0ed09334b6d67c9953286e65e6601b28628
+  evaluator_image_runtime_sha256: 4acbfe5a4d5d14aef8978a35f5b4912a9394f9e7db8cb23d7c82dcff5d14e5fb
+  control_writer_sha256: db8f85650cfb4a34a5b0688c33f60e352f31dbe414a18f3ced75245032433137
+  control_candidate_sha256: cfcf46fba5360ab60cd03ea880fda55a8f0b7afcb3fa9e94cae64a4ffdb6074c
+  control_submission_digest: sha256:8a1613c0502b69137230e69da3aa8de3ab8bf27d677e4deb3cb29926823c5649
+  evaluator_submission_digest: sha256:8a1613c0502b69137230e69da3aa8de3ab8bf27d677e4deb3cb29926823c5649
+  control_task_digest: sha256:ba633e89f67ff309f4dda4eb763aeaa9bb70dee7e5c29c6b0bf0b5a72d62f65a
+  control_input_task_digest: sha256:2c821beffb2cd5ea29e327ed8031ba31c56e173373c5499f67351a3de4c85711
+  evaluator_task_digest: sha256:2c821beffb2cd5ea29e327ed8031ba31c56e173373c5499f67351a3de4c85711
+comparison_method: finite_observable_trace_language_inclusion
 checks:
-  required_behavior: infrastructure_error
-  extra_behavior: infrastructure_error
-limits:
-  timeout_seconds_per_direction: 600
-  workers: 1
-  max_heap_gb: 48
-reason: The source-derived control did not complete in the declared budget.
+  package_build: pass
+  execution: pass
+  multiple_state: pass
+  required_behavior: resource_limit
+  extra_behavior: resource_limit

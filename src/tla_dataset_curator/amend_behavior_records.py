@@ -76,6 +76,25 @@ CALIBRATION_RECORD_KEYS = {
     "comparison_method",
     "error",
 }
+PRIOR_RECEIPT_KEYS = {
+    "schema_version",
+    "kind",
+    "source_commit",
+    "evaluator_image",
+    "calibration_records",
+    "snapshot_root",
+    "tasks",
+}
+PRIOR_TASK_KEYS = {
+    "task_id",
+    "record_path",
+    "record_before_sha256",
+    "record_after_sha256",
+    "control_input_task_digest",
+    "canonical_control_task_digest",
+    "readme_snapshot",
+}
+PRIOR_SNAPSHOT_KEYS = {"path", "sha256", "applied"}
 
 
 @dataclass(frozen=True)
@@ -99,6 +118,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--calibration-record", type=Path, action="append", required=True
     )
+    parser.add_argument("--prior-amendment-receipt", type=Path, required=True)
     parser.add_argument("--evaluator-image", required=True)
     parser.add_argument("--output", type=Path, required=True)
 
@@ -304,10 +324,68 @@ def _validate_calibration_task(
         raise ValueError("the calibration task digest is invalid")
 
 
+def _prior_amendment_tasks(
+    path: Path,
+    repository: Path,
+    snapshot_root: Path,
+    calibration_paths: tuple[Path, ...],
+    image: ControlImageIdentity,
+) -> dict[str, dict[str, Any]]:
+    receipt = _read_object(path)
+    if set(receipt) != PRIOR_RECEIPT_KEYS:
+        raise ValueError("the prior amendment receipt fields differ")
+    if (
+        receipt.get("schema_version") != "1.0"
+        or receipt.get("kind") != "bounded_behavior_control_record_amendment"
+        or receipt.get("source_commit") != SOURCE_COMMIT
+    ):
+        raise ValueError("the prior amendment receipt identity differs")
+    expected_image = {
+        "reference": image.reference,
+        "source_commit": image.source_commit,
+        "code_sha256": image.code_sha256,
+        "rootfs_sha256": image.rootfs_sha256,
+        "runtime_sha256": image.runtime_sha256,
+    }
+    if receipt.get("evaluator_image") != expected_image:
+        raise ValueError("the prior amendment image identity differs")
+    if receipt.get("snapshot_root") != _relative_control_path(
+        snapshot_root, repository
+    ):
+        raise ValueError("the prior amendment snapshot root differs")
+    expected_calibrations = [
+        {
+            "path": _relative_control_path(item, repository),
+            "sha256": sha256_file(item),
+        }
+        for item in calibration_paths
+    ]
+    if receipt.get("calibration_records") != expected_calibrations:
+        raise ValueError("the prior amendment calibration records differ")
+    tasks = receipt.get("tasks")
+    if not isinstance(tasks, list) or len(tasks) != len(TASKS):
+        raise ValueError("the prior amendment task set differs")
+    by_task: dict[str, dict[str, Any]] = {}
+    for item in tasks:
+        if not isinstance(item, dict) or set(item) != PRIOR_TASK_KEYS:
+            raise ValueError("a prior amendment task record is invalid")
+        snapshot = item.get("readme_snapshot")
+        if not isinstance(snapshot, dict) or set(snapshot) != PRIOR_SNAPSHOT_KEYS:
+            raise ValueError("a prior amendment README snapshot is invalid")
+        task_id = item.get("task_id")
+        if not isinstance(task_id, str) or task_id in by_task:
+            raise ValueError("a prior amendment task identity is invalid")
+        by_task[task_id] = item
+    if tuple(sorted(by_task)) != tuple(sorted(TASKS)):
+        raise ValueError("the prior amendment task identities differ")
+    return by_task
+
+
 def build_amendments(
     repository: Path,
     snapshot_root: Path,
     calibration_paths: tuple[Path, ...],
+    prior_amendment_path: Path,
     image: ControlImageIdentity,
 ) -> tuple[list[Amendment], dict[str, Any]]:
     repository = repository.resolve()
@@ -319,6 +397,14 @@ def build_amendments(
     snapshots = _snapshot_inventory(snapshot_root.resolve())
     calibration_paths = tuple(path.resolve() for path in calibration_paths)
     calibration = _calibration_records(calibration_paths, image)
+    prior_amendment_path = prior_amendment_path.resolve()
+    prior_tasks = _prior_amendment_tasks(
+        prior_amendment_path,
+        repository,
+        snapshot_root,
+        calibration_paths,
+        image,
+    )
     amendments: list[Amendment] = []
     receipt_tasks: list[dict[str, Any]] = []
     for task_id in TASKS:
@@ -331,17 +417,23 @@ def build_amendments(
         provenance = raw.get("provenance")
         if not isinstance(provenance, dict):
             raise ValueError(f"the {task_id} record has no provenance")
-        if "control_input_task_digest" in provenance or (
-            "evaluator_image_source_commit" in provenance
-        ):
-            raise ValueError(f"the {task_id} record was already amended")
-        old_control_digest = provenance.get("control_task_digest")
+        if provenance.get("evaluator_image_source_commit") != SOURCE_COMMIT:
+            raise ValueError(f"the {task_id} source amendment differs")
+        old_control_digest = provenance.get("control_input_task_digest")
         if old_control_digest != provenance.get("evaluator_task_digest"):
             raise ValueError(f"the {task_id} raw task digests differ")
+        prior = prior_tasks[task_id]
+        if prior.get("record_after_sha256") != _digest_bytes(before):
+            raise ValueError(f"the {task_id} prior amended record differs")
+        if prior.get("control_input_task_digest") != old_control_digest:
+            raise ValueError(f"the {task_id} prior input digest differs")
+        if prior.get("canonical_control_task_digest") != provenance.get(
+            "control_task_digest"
+        ):
+            raise ValueError(f"the {task_id} prior canonical digest differs")
         amended_raw = copy.deepcopy(raw)
+        amended_raw["schema_version"] = "3.0"
         amended_provenance = amended_raw["provenance"]
-        amended_provenance["evaluator_image_source_commit"] = SOURCE_COMMIT
-        amended_provenance["control_input_task_digest"] = old_control_digest
         legacy = BoundedBehaviorComparisonRecord.model_validate(amended_raw)
         _validate_calibration_task(calibration[task_id], legacy)
         if legacy.profile != SCORED_EVALUATOR_PROFILE:
@@ -356,6 +448,16 @@ def build_amendments(
             raise ValueError(f"the {task_id} evaluator image differs")
 
         snapshot_record = snapshots[task_id]
+        expected_snapshot = {
+            "path": _relative_control_path(snapshot_record, snapshot_root),
+            "sha256": sha256_file(snapshot_record),
+            "applied": task_id in SNAPSHOT_TASKS,
+        }
+        if prior.get("readme_snapshot") != expected_snapshot:
+            raise ValueError(f"the {task_id} prior README snapshot differs")
+        expected_record_path = _relative_control_path(record_path, repository)
+        if prior.get("record_path") != expected_record_path:
+            raise ValueError(f"the {task_id} prior record path differs")
         snapshot = snapshot_record if task_id in SNAPSHOT_TASKS else None
         reconstructed, temporary = _reconstruct_control_input(
             repository, task_id, snapshot
@@ -369,6 +471,8 @@ def build_amendments(
 
         task = load_model(package / TASK_MANIFEST, TaskSpec)
         canonical_digest = control_task_digest(package)
+        if canonical_digest != provenance.get("control_task_digest"):
+            raise ValueError(f"the {task_id} v2 canonical digest differs")
         amended_provenance["control_task_digest"] = canonical_digest
         amended_provenance["control_writer_sha256"] = (
             control_writer_code_sha256(repository)
@@ -379,11 +483,7 @@ def build_amendments(
         after = yaml.safe_dump(
             amended.model_dump(mode="json"), sort_keys=False
         ).encode("utf-8")
-        snapshot_entry = {
-            "path": _relative_control_path(snapshot_record, snapshot_root),
-            "sha256": sha256_file(snapshot_record),
-            "applied": task_id in SNAPSHOT_TASKS,
-        }
+        snapshot_entry = expected_snapshot
         amendments.append(Amendment(record_path, before, after))
         receipt_tasks.append(
             {
@@ -414,6 +514,10 @@ def build_amendments(
             }
             for path in calibration_paths
         ],
+        "prior_amendment_receipt": {
+            "path": _relative_control_path(prior_amendment_path, repository),
+            "sha256": sha256_file(prior_amendment_path),
+        },
         "snapshot_root": _relative_control_path(snapshot_root, repository),
         "tasks": receipt_tasks,
     }
@@ -438,6 +542,7 @@ def run(args: argparse.Namespace) -> int:
         ROOT,
         args.snapshot_root.resolve(),
         tuple(path.resolve() for path in args.calibration_record),
+        args.prior_amendment_receipt.resolve(),
         image,
     )
     written: list[Amendment] = []

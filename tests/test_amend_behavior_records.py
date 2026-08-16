@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -12,6 +13,72 @@ from tla_agent_bench.io import directory_digest
 from tla_agent_bench.scored_profile import SCORED_EVALUATOR_PROFILE
 from tla_dataset_curator import amend_behavior_records as amendment
 from tla_dataset_curator.behavior_suitability import BehaviorComparisonChecks
+
+
+def _prior_receipt_fixture(
+    repository: Path,
+) -> tuple[Path, Path, tuple[Path, ...], amendment.ControlImageIdentity]:
+    snapshot_root = repository / ".context/snapshots"
+    snapshot_root.mkdir(parents=True)
+    image = amendment.ControlImageIdentity(
+        reference="control@sha256:" + "a" * 64,
+        source_commit=amendment.SOURCE_COMMIT,
+        code_sha256="b" * 64,
+        rootfs_sha256="c" * 64,
+        runtime_sha256="d" * 64,
+    )
+    tasks = []
+    for task in amendment.TASKS:
+        snapshot = snapshot_root / f"{task}.README.md"
+        snapshot.write_text(task, encoding="utf-8")
+        tasks.append(
+            {
+                "task_id": task,
+                "record_path": (
+                    f"dataset/tasks/{task}/analysis/"
+                    "bounded-behavior-comparison.yaml"
+                ),
+                "record_before_sha256": "e" * 64,
+                "record_after_sha256": "f" * 64,
+                "control_input_task_digest": "sha256:" + "1" * 64,
+                "canonical_control_task_digest": "sha256:" + "2" * 64,
+                "readme_snapshot": {
+                    "path": snapshot.name,
+                    "sha256": amendment.sha256_file(snapshot),
+                    "applied": task in amendment.SNAPSHOT_TASKS,
+                },
+            }
+        )
+    calibration_paths = (
+        repository / ".context/calibration-one.json",
+        repository / ".context/calibration-two.json",
+    )
+    for index, path in enumerate(calibration_paths):
+        path.write_text(f"{{\"index\": {index}}}\n", encoding="utf-8")
+    receipt = {
+        "schema_version": "1.0",
+        "kind": "bounded_behavior_control_record_amendment",
+        "source_commit": amendment.SOURCE_COMMIT,
+        "evaluator_image": {
+            "reference": image.reference,
+            "source_commit": image.source_commit,
+            "code_sha256": image.code_sha256,
+            "rootfs_sha256": image.rootfs_sha256,
+            "runtime_sha256": image.runtime_sha256,
+        },
+        "calibration_records": [
+            {
+                "path": path.relative_to(repository).as_posix(),
+                "sha256": amendment.sha256_file(path),
+            }
+            for path in calibration_paths
+        ],
+        "snapshot_root": snapshot_root.relative_to(repository).as_posix(),
+        "tasks": tasks,
+    }
+    receipt_path = repository / ".context/prior-amendment.json"
+    receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+    return receipt_path, snapshot_root, calibration_paths, image
 
 
 def _commit(repository: Path) -> str:
@@ -48,6 +115,63 @@ def _commit(repository: Path) -> str:
         capture_output=True,
         text=True,
     ).stdout.strip()
+
+
+def test_command_requires_the_prior_amendment_receipt() -> None:
+    parser = argparse.ArgumentParser()
+    amendment.add_arguments(parser)
+    arguments = [
+        "--snapshot-root",
+        "snapshots",
+        "--calibration-record",
+        "calibration.json",
+        "--evaluator-image",
+        "control@sha256:" + "a" * 64,
+        "--output",
+        "receipt.json",
+    ]
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(arguments)
+
+    parsed = parser.parse_args(
+        [
+            *arguments,
+            "--prior-amendment-receipt",
+            "prior-receipt.json",
+        ]
+    )
+    assert parsed.prior_amendment_receipt == Path("prior-receipt.json")
+
+
+def test_prior_amendment_receipt_rejects_tampered_calibration_hash(
+    tmp_path: Path,
+) -> None:
+    repository = tmp_path / "repository"
+    receipt, snapshot_root, calibration_paths, image = _prior_receipt_fixture(
+        repository
+    )
+    tasks = amendment._prior_amendment_tasks(
+        receipt,
+        repository,
+        snapshot_root,
+        calibration_paths,
+        image,
+    )
+    assert set(tasks) == set(amendment.TASKS)
+
+    payload = json.loads(receipt.read_text(encoding="utf-8"))
+    payload["calibration_records"][0]["sha256"] = "0" * 64
+    receipt.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="calibration records differ"):
+        amendment._prior_amendment_tasks(
+            receipt,
+            repository,
+            snapshot_root,
+            calibration_paths,
+            image,
+        )
 
 
 def test_reconstruction_uses_only_the_named_readme_snapshot(

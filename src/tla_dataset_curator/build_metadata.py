@@ -181,7 +181,7 @@ def _bounded_behavior_comparison(
         raise ValueError(
             f"the bounded behavior comparison report is not a mapping: {report}"
         )
-    if payload.get("schema_version") != "2.0":
+    if payload.get("schema_version") != "3.0":
         return _observation(
             DatasetPropertyState.UNKNOWN,
             "the bounded behavior comparison uses a legacy evidence schema",

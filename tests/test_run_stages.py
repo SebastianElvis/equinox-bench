@@ -149,13 +149,15 @@ def test_prospective_plan_requires_behavior_suitability(
     payload = yaml.safe_load((ROOT / "dataset/metadata.yaml").read_text())
     selected = "abstract-thread-barrier"
     for task in payload["tasks"]:
+        task["properties"]["bounded_behavior_comparison"]["state"] = "unknown"
         if task["task_id"] == selected:
             task["properties"]["bounded_behavior_comparison"]["state"] = (
                 "satisfied"
             )
     summary = payload["summary"]["bounded_behavior_comparison"]
     summary["satisfied"] = 1
-    summary["unknown"] -= 1
+    summary["not_satisfied"] = 0
+    summary["unknown"] = len(payload["tasks"]) - 1
     metadata_path = tmp_path / "metadata.yaml"
     metadata_path.write_text(yaml.safe_dump(payload), encoding="utf-8")
     rootfs = "a" * 64
