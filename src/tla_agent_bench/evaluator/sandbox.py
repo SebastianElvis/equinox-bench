@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
 import uuid
 from pathlib import Path
 
-from ..io import load_model
+from .. import __version__
+from ..io import directory_digest, load_model
 from ..models import TaskSpec
 from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from ..task_package import TASK_MANIFEST
+from .schema import Check, CheckResult, TaskResult
 from .scoring import execution_configuration
 
 #: Each direction of the source comparison parses before it runs TLC.
@@ -50,8 +53,8 @@ def resolve_evaluator_image(image: str) -> str:
     return f"{name}@{image_id}"
 
 
-def resolve_control_image(image: str) -> tuple[str, str]:
-    """Resolve an image and return its evaluator-code digest label."""
+def resolve_control_image(image: str) -> tuple[str, str, str, str]:
+    """Resolve an image and return its code, rootfs, and runtime digests."""
 
     try:
         process = subprocess.run(
@@ -61,7 +64,7 @@ def resolve_control_image(image: str) -> tuple[str, str]:
                 "inspect",
                 image,
                 "--format",
-                f'{{{{.Id}}}} {{{{index .Config.Labels "{EVALUATOR_CODE_LABEL}"}}}}',
+                "{{json .}}",
             ],
             text=True,
             capture_output=True,
@@ -70,16 +73,59 @@ def resolve_control_image(image: str) -> tuple[str, str]:
         )
     except (OSError, subprocess.SubprocessError) as exc:
         raise SandboxFailure("cannot inspect the evaluator image") from exc
-    fields = process.stdout.split()
+    try:
+        inspected = json.loads(process.stdout)
+    except json.JSONDecodeError as exc:
+        raise SandboxFailure("evaluator image inspection is invalid") from exc
+    if process.returncode != 0 or not isinstance(inspected, dict):
+        raise SandboxFailure("cannot inspect the evaluator image")
+    image_id = inspected.get("Id")
+    config = inspected.get("Config")
+    rootfs = inspected.get("RootFS")
+    layers = rootfs.get("Layers") if isinstance(rootfs, dict) else None
+    labels = config.get("Labels") if isinstance(config, dict) else None
+    code_digest = (
+        labels.get(EVALUATOR_CODE_LABEL) if isinstance(labels, dict) else None
+    )
     if (
-        process.returncode != 0
-        or len(fields) != 2
-        or _IMAGE_ID.fullmatch(fields[0]) is None
-        or re.fullmatch(r"[0-9a-f]{64}", fields[1]) is None
+        not isinstance(image_id, str)
+        or _IMAGE_ID.fullmatch(image_id) is None
+        or not isinstance(code_digest, str)
+        or re.fullmatch(r"[0-9a-f]{64}", code_digest) is None
     ):
         raise SandboxFailure("evaluator image has no evaluator-code digest")
+    if not isinstance(layers, list) or not layers or not all(
+        isinstance(layer, str) and _IMAGE_ID.fullmatch(layer)
+        for layer in layers
+    ):
+        raise SandboxFailure("evaluator image has invalid rootfs layers")
+    rootfs_sha256 = hashlib.sha256(
+        json.dumps(layers, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    normalized_config = dict(config)
+    normalized_labels = dict(labels)
+    normalized_labels.pop("org.opencontainers.image.revision", None)
+    normalized_config["Labels"] = normalized_labels
+    runtime_record = {
+        "architecture": inspected.get("Architecture"),
+        "config": normalized_config,
+        "os": inspected.get("Os"),
+        "rootfs_layers": layers,
+    }
+    if not all(
+        isinstance(runtime_record[name], str)
+        for name in ("architecture", "os")
+    ):
+        raise SandboxFailure("evaluator image has no platform attestation")
+    runtime_sha256 = hashlib.sha256(
+        json.dumps(
+            runtime_record,
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
     name = image.split("@", maxsplit=1)[0]
-    return f"{name}@{fields[0]}", fields[1]
+    return f"{name}@{image_id}", code_digest, rootfs_sha256, runtime_sha256
 
 
 def total_evaluator_timeout_seconds(
@@ -110,6 +156,94 @@ def total_evaluator_timeout_seconds(
     return max(900, declared + max(120, declared // 10))
 
 
+def _remove_container(container_name: str) -> None:
+    """Force removal of one evaluator container."""
+
+    try:
+        process = subprocess.run(
+            ["docker", "rm", "--force", container_name],
+            text=True,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise SandboxFailure("cannot remove the evaluator container") from exc
+    if process.returncode != 0:
+        raise SandboxFailure("cannot remove the evaluator container")
+
+
+def _cleanup_after_failed_run(
+    container_name: str,
+    message: str,
+    original: BaseException,
+) -> None:
+    """Remove a failed container and keep the first failure as the cause."""
+
+    try:
+        _remove_container(container_name)
+    except SandboxFailure:
+        raise SandboxFailure(
+            f"{message} and cannot remove the evaluator container"
+        ) from original
+
+
+def _container_oom_killed(container_name: str) -> bool | None:
+    """Read the Docker OOM state, or return nothing when it is unavailable."""
+
+    try:
+        process = subprocess.run(
+            [
+                "docker",
+                "container",
+                "inspect",
+                "--format",
+                "{{.State.OOMKilled}}",
+                container_name,
+            ],
+            text=True,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except (subprocess.SubprocessError, OSError):
+        return None
+    state = process.stdout.strip()
+    if process.returncode != 0 or state not in {"true", "false"}:
+        return None
+    return state == "true"
+
+
+def _container_oom_result(task_root: Path, submission_root: Path) -> dict:
+    """Return a conservative result after a confirmed container OOM kill."""
+
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
+    summary = "The evaluator container reached its memory limit."
+    result = TaskResult(
+        task_id=task.task_id,
+        task_digest=directory_digest(task_root),
+        submission_digest=directory_digest(
+            submission_root,
+            include_runtime_artifacts=True,
+        ),
+        passed=False,
+        infrastructure_error=None,
+        checks=[
+            CheckResult(
+                check=check,
+                passed=False,
+                verdict="resource_limit",
+                checks_run=0,
+                summary=summary,
+            )
+            for check in Check
+        ],
+        metrics={},
+        evaluator_version=__version__,
+    )
+    return result.model_dump(mode="json")
+
+
 def score_in_docker(
     task_root: Path,
     submission_root: Path,
@@ -126,7 +260,6 @@ def score_in_docker(
     command = [
         "docker",
         "run",
-        "--rm",
         "--name",
         container_name,
         "--network",
@@ -177,20 +310,27 @@ def score_in_docker(
             check=False,
         )
     except subprocess.TimeoutExpired as exc:
-        # Killing the Docker CLI does not stop its daemon-owned container.
-        # Explicitly remove it so timeout handling cannot leave an evaluator
-        # with mounted task/private inputs.
-        try:
-            subprocess.run(
-                ["docker", "rm", "--force", container_name],
-                text=True,
-                capture_output=True,
-                timeout=30,
-                check=False,
-            )
-        except (subprocess.SubprocessError, OSError):
-            pass
+        _cleanup_after_failed_run(
+            container_name,
+            "evaluator container timed out",
+            exc,
+        )
         raise SandboxFailure("evaluator container timed out") from exc
+    except (subprocess.SubprocessError, OSError) as exc:
+        _cleanup_after_failed_run(
+            container_name,
+            "cannot run the evaluator container",
+            exc,
+        )
+        raise SandboxFailure("cannot run the evaluator container") from exc
+    try:
+        oom_killed = _container_oom_killed(container_name)
+    finally:
+        _remove_container(container_name)
+    if oom_killed is None:
+        raise SandboxFailure("cannot inspect the evaluator container state")
+    if oom_killed:
+        return _container_oom_result(task_root, submission_root)
     if process.returncode not in {0, 2}:
         raise SandboxFailure(
             f"evaluator container failed with exit {process.returncode}: "

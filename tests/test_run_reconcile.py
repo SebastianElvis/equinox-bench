@@ -329,6 +329,85 @@ def test_score_reconciliation_replaces_a_score_from_another_image(
     assert calls[0]["evaluator_image"] == pinned
 
 
+def _write_strict_plan(root: Path, rootfs: str, runtime: str = "e" * 64) -> None:
+    root.mkdir(parents=True, exist_ok=True)
+    (root / "plan.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "4.0",
+                "kind": "scored_evaluation_plan",
+                "dataset_metadata_path": "dataset/metadata.yaml",
+                "dataset_metadata_sha256": "a" * 64,
+                "agent": "codex",
+                "model": "model-a",
+                "reasoning_effort": "high",
+                "seeds": [1],
+                "behavior_suitability_required": True,
+                "evaluator_rootfs_sha256": rootfs,
+                "evaluator_runtime_sha256": runtime,
+                "task_ids": [],
+                "runs": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def test_strict_reconciliation_attests_image_and_profile(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    rootfs = "b" * 64
+    code = "c" * 64
+    _write_strict_plan(configuration.root, rootfs)
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [])
+    monkeypatch.setattr(
+        reconcile,
+        "resolve_control_image",
+        lambda image: (
+            "image@sha256:" + "d" * 64,
+            code,
+            rootfs,
+            "e" * 64,
+        ),
+    )
+    monkeypatch.setattr(
+        reconcile, "evaluator_code_sha256", lambda repository: code
+    )
+
+    reconcile.reconcile_scores(
+        [configuration],
+        seeds=[1],
+        evaluator_image="image",
+        workers=8,
+        behavior_timeout_seconds=600,
+        preserve_existing_plans=True,
+    )
+
+
+def test_strict_reconciliation_rejects_a_nonprofile_worker_count(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    _write_strict_plan(configuration.root, "b" * 64)
+
+    with pytest.raises(ValueError, match="scored resource profile"):
+        reconcile.reconcile_scores(
+            [configuration],
+            seeds=[1],
+            evaluator_image="image",
+            workers=1,
+            behavior_timeout_seconds=600,
+            preserve_existing_plans=True,
+        )
+
+
 def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"

@@ -32,6 +32,7 @@ from tla_dataset_curator.behavior_suitability import (
     BoundedBehaviorComparisonRecord,
     behavior_comparison_inputs,
     current_provenance,
+    write_control_submission,
 )
 
 
@@ -62,46 +63,6 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help="write strict suitability evidence with the scored Docker profile",
     )
     parser.add_argument("--output", type=Path)
-
-
-def _write_submission(
-    candidate: Path,
-    task_root: Path,
-    task: TaskSpec,
-    text: str,
-) -> None:
-    """Write the source-derived control as one valid scored submission."""
-
-    small = next(
-        (
-            configuration
-            for configuration in task.configurations
-            if configuration.kind == "small"
-        ),
-        None,
-    )
-    if small is None:
-        raise ValueError(f"{task.task_id} has no small configuration")
-    (candidate / "Solution.tla").write_text(text, encoding="utf-8")
-    (candidate / "Solution.cfg").write_text(
-        "INIT Init\nNEXT Next\n\n"
-        + (task_root / small.config).read_text(encoding="utf-8"),
-        encoding="utf-8",
-    )
-    (candidate / "submission.json").write_text(
-        json.dumps(
-            {
-                "schema_version": "1.0",
-                "entry_module": "Solution",
-                "configurations": ["Solution.cfg"],
-                "auxiliary_files": [],
-            },
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
 
 
 def _control_checks(result: dict) -> BehaviorComparisonChecks:
@@ -153,6 +114,8 @@ def _write_property_record(
     *,
     evaluator_image: str,
     evaluator_image_code_sha256: str,
+    evaluator_image_rootfs_sha256: str,
+    evaluator_image_runtime_sha256: str,
 ) -> None:
     """Write strict evidence from one scored-profile control."""
 
@@ -166,6 +129,10 @@ def _write_property_record(
             repository=ROOT,
             evaluator_image=evaluator_image,
             evaluator_image_code_sha256=evaluator_image_code_sha256,
+            evaluator_image_rootfs_sha256=evaluator_image_rootfs_sha256,
+            evaluator_image_runtime_sha256=evaluator_image_runtime_sha256,
+            evaluator_submission_digest=str(result.get("submission_digest")),
+            evaluator_task_digest=str(result.get("task_digest")),
         ),
         comparison_method=_comparison_method(result),
         checks=_control_checks(result),
@@ -201,10 +168,15 @@ def run(args: argparse.Namespace) -> int:
     )
     evaluator_image: str | None = None
     image_code_digest: str | None = None
+    image_rootfs_digest: str | None = None
+    image_runtime_digest: str | None = None
     if args.write_property_records:
-        evaluator_image, image_code_digest = resolve_control_image(
-            args.evaluator_image
-        )
+        (
+            evaluator_image,
+            image_code_digest,
+            image_rootfs_digest,
+            image_runtime_digest,
+        ) = resolve_control_image(args.evaluator_image)
         if image_code_digest != evaluator_code_sha256(ROOT):
             raise ValueError(
                 "the evaluator image code digest differs from the checkout"
@@ -250,11 +222,13 @@ def run(args: argparse.Namespace) -> int:
                 if args.write_property_records:
                     assert evaluator_image is not None
                     assert image_code_digest is not None
+                    assert image_rootfs_digest is not None
+                    assert image_runtime_digest is not None
                     # A failed refresh must not leave earlier positive evidence.
                     (task_root / BOUNDED_BEHAVIOR_COMPARISON).unlink(
                         missing_ok=True
                     )
-                    _write_submission(candidate, task_root, task, candidate_text)
+                    write_control_submission(candidate, task_root, task)
                     result = score_in_docker(
                         task_root,
                         candidate,
@@ -268,6 +242,8 @@ def run(args: argparse.Namespace) -> int:
                         result,
                         evaluator_image=evaluator_image,
                         evaluator_image_code_sha256=image_code_digest,
+                        evaluator_image_rootfs_sha256=image_rootfs_digest,
+                        evaluator_image_runtime_sha256=image_runtime_digest,
                     )
                     public_checks = _control_checks(result)
                     behavior_pass = public_checks == BehaviorComparisonChecks(
@@ -355,6 +331,8 @@ def run(args: argparse.Namespace) -> int:
         "workers": args.workers,
         "max_heap_gb": args.max_heap_gb,
         "evaluator_image": evaluator_image,
+        "evaluator_image_rootfs_sha256": image_rootfs_digest,
+        "evaluator_image_runtime_sha256": image_runtime_digest,
         "records": records,
     }
     text = json.dumps(payload, indent=2, sort_keys=True) + "\n"

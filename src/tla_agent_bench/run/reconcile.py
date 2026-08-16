@@ -20,9 +20,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from ..evaluator import resolve_evaluator_image
-from ..executor import AgentKind
-from ..scored_profile import SCORED_EVALUATOR_PROFILE
+from ..evaluator import resolve_control_image, resolve_evaluator_image
+from ..executor import REPOSITORY, AgentKind
+from ..scored_profile import SCORED_EVALUATOR_PROFILE, evaluator_code_sha256
 from .stages import (
     ScoredPlan,
     Stage,
@@ -334,7 +334,50 @@ def reconcile_scores(
 ) -> None:
     """Retry each unsettled score a bounded number of times."""
 
-    resolved_evaluator_image = resolve_evaluator_image(evaluator_image)
+    strict_attestations: set[tuple[str, str]] = set()
+    if preserve_existing_plans:
+        for configuration in configurations:
+            plan = ScoredPlan.model_validate(
+                _read_json(configuration.root / "plan.json")
+            )
+            if plan.behavior_suitability_required:
+                assert plan.evaluator_rootfs_sha256 is not None
+                assert plan.evaluator_runtime_sha256 is not None
+                strict_attestations.add(
+                    (
+                        plan.evaluator_rootfs_sha256,
+                        plan.evaluator_runtime_sha256,
+                    )
+                )
+    if len(strict_attestations) > 1:
+        raise RuntimeError(
+            "preserved strict plans use different evaluator image attestations"
+        )
+    if strict_attestations:
+        if (
+            workers != SCORED_EVALUATOR_PROFILE.workers
+            or behavior_timeout_seconds
+            != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+        ):
+            raise ValueError(
+                "strict reconciliation requires the scored resource profile"
+            )
+        (
+            resolved_evaluator_image,
+            code_digest,
+            rootfs_digest,
+            runtime_digest,
+        ) = resolve_control_image(evaluator_image)
+        if code_digest != evaluator_code_sha256(REPOSITORY):
+            raise ValueError(
+                "the evaluator image code digest differs from the checkout"
+            )
+        if (rootfs_digest, runtime_digest) not in strict_attestations:
+            raise ValueError(
+                "the evaluator image differs from strict control evidence"
+            )
+    else:
+        resolved_evaluator_image = resolve_evaluator_image(evaluator_image)
     delay = FIRST_DELAY
     retry_counts: dict[tuple[Path, str], int] = {}
     while True:

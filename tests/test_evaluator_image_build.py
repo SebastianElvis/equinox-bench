@@ -42,6 +42,7 @@ def test_build_script_uses_only_the_committed_source_tree() -> None:
     assert "EVALUATOR_PLATFORM" not in script
     assert 'git rev-parse --verify "${revision}^{commit}"' in script
     assert 'git archive "$source_commit"' in script
+    assert '"$context/java/SanySemantics.java"' in script
     assert './scripts/fetch-wheels "$wheels"' in script
     assert '--build-context "wheels=$wheels"' in script
     assert 'org.opencontainers.image.revision=$source_commit' in script

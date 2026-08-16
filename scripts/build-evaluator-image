@@ -25,6 +25,7 @@ evaluator_code_sha256="$(
     printf '%s\n' \
       "$context/docker/Dockerfile" \
       "$context/docker/compose.yaml" \
+      "$context/java/SanySemantics.java" \
       "$context/pyproject.toml" \
       "$context/scripts/build-evaluator-image" \
       "$context/uv.lock"; } \

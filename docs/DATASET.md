@@ -897,10 +897,22 @@ uv run tlacurator calibrate-references \
 The command rewrites the unchanged source root under the public names. It then
 runs all five gates in the resolved evaluator image. The image must carry the
 evaluator-code digest for the current checkout. The task record stores the
-immutable control image ID and its evaluator-code label. The image does not
-need to equal the later campaign image. The current checkout must have the
-same evaluator-code digest. Keep an infrastructure failure distinct from a
-resource limit and a behavior mismatch.
+immutable control image ID, its evaluator-code label, and two image digests.
+One digest binds the ordered root filesystem layers. The runtime-image digest
+also binds the normalized image configuration, operating system, and
+architecture. The normalization excludes only the source-revision label. The
+image does not need to equal the later campaign image. A strict campaign image
+must have the same evaluator code and both image digests.
+
+The record binds the selected small configuration and `task-input/files`. It
+binds all three generated submission files. These files are `Solution.tla`,
+`Solution.cfg`, and `submission.json`. The evaluator must return the same
+submission digest that the curator computes. The evaluator must also return
+the same filtered task digest that the curator computes. This task digest
+excludes the output evidence file. The record separately binds the curator
+writer code, the evaluator code, the resource profile, and the TLA+ Tools JAR.
+Keep an infrastructure failure distinct from a resource limit and a behavior
+mismatch.
 
 The legacy positive control is a diagnostic. A prospective scored plan uses
 its strict task record as an admission property. The evaluator builds the

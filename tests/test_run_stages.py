@@ -141,7 +141,10 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
         ).is_file()
 
 
-def test_prospective_plan_requires_behavior_suitability(tmp_path: Path) -> None:
+def test_prospective_plan_requires_behavior_suitability(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     payload = yaml.safe_load((ROOT / "dataset/metadata.yaml").read_text())
     selected = "abstract-thread-barrier"
     for task in payload["tasks"]:
@@ -154,6 +157,12 @@ def test_prospective_plan_requires_behavior_suitability(tmp_path: Path) -> None:
     summary["unknown"] -= 1
     metadata_path = tmp_path / "metadata.yaml"
     metadata_path.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    rootfs = "a" * 64
+    runtime = "b" * 64
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages._strict_evaluator_image_attestation",
+        lambda records: (rootfs, runtime),
+    )
     plan = plan_scored_evaluation(
         metadata_path=metadata_path,
         agent=AgentKind.CODEX,
@@ -163,6 +172,8 @@ def test_prospective_plan_requires_behavior_suitability(tmp_path: Path) -> None:
 
     assert plan.behavior_suitability_required
     assert plan.task_ids == [selected]
+    assert plan.evaluator_rootfs_sha256 == rootfs
+    assert plan.evaluator_runtime_sha256 == runtime
 
 
 def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
@@ -238,6 +249,122 @@ def test_prospective_plan_requires_the_scored_resource_profile(
             require_behavior_suitability=True,
             workers=1,
         )
+
+
+def test_strict_score_stage_attests_image_code_and_rootfs(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    code_digest = "b" * 64
+    rootfs_digest = "c" * 64
+    runtime_digest = "e" * 64
+    plan = ScoredPlan.model_validate(
+        {
+            **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
+            "evaluator_rootfs_sha256": rootfs_digest,
+            "evaluator_runtime_sha256": runtime_digest,
+            "task_ids": [],
+            "runs": [],
+        }
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.evaluator_code_sha256",
+        lambda repository: code_digest,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_control_image",
+        lambda image: (
+            "image@sha256:" + "d" * 64,
+            code_digest,
+            rootfs_digest,
+            runtime_digest,
+        ),
+    )
+
+    outcome = run_score_stage(plan, result_root=tmp_path)
+
+    assert outcome.ran == 0
+
+
+def test_strict_score_stage_rejects_a_different_image_rootfs(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    plan = ScoredPlan.model_validate(
+        {
+            **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
+            "evaluator_rootfs_sha256": "c" * 64,
+            "evaluator_runtime_sha256": "f" * 64,
+            "task_ids": [],
+            "runs": [],
+        }
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.evaluator_code_sha256",
+        lambda repository: "b" * 64,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_control_image",
+        lambda image: (
+            "image@sha256:" + "d" * 64,
+            "b" * 64,
+            "e" * 64,
+            "f" * 64,
+        ),
+    )
+
+    with pytest.raises(ValueError, match="rootfs differs"):
+        run_score_stage(plan, result_root=tmp_path)
+
+
+def test_strict_score_stage_rejects_nonprofile_workers(tmp_path: Path) -> None:
+    plan = ScoredPlan.model_validate(
+        {
+            **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
+            "evaluator_rootfs_sha256": "c" * 64,
+            "evaluator_runtime_sha256": "d" * 64,
+            "task_ids": [],
+            "runs": [],
+        }
+    )
+
+    with pytest.raises(ValueError, match="scored resource profile"):
+        run_score_stage(plan, result_root=tmp_path, workers=1)
+
+
+def test_strict_score_stage_rejects_a_different_image_runtime(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    plan = ScoredPlan.model_validate(
+        {
+            **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
+            "evaluator_rootfs_sha256": "c" * 64,
+            "evaluator_runtime_sha256": "d" * 64,
+            "task_ids": [],
+            "runs": [],
+        }
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.evaluator_code_sha256",
+        lambda repository: "b" * 64,
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.resolve_control_image",
+        lambda image: (
+            "image@sha256:" + "e" * 64,
+            "b" * 64,
+            "c" * 64,
+            "f" * 64,
+        ),
+    )
+
+    with pytest.raises(ValueError, match="runtime differs"):
+        run_score_stage(plan, result_root=tmp_path)
 
 
 def test_legacy_plan_file_omits_the_optional_policy_field(tmp_path: Path) -> None:

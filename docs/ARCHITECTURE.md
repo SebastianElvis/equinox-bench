@@ -195,10 +195,11 @@ scorer applies to every submission that reaches them. It writes
 digests, usage, eligibility, a redacted check summary, and the verdict to
 `results/<run>/run.json`.
 
-A check ends with one of three verdicts: `pass`, `fail`, or
-`infrastructure_error`. An infrastructure failure is not a protocol failure, so
-the two stay distinct. A run that names an infrastructure error leaves the
-official denominator. Only a `fail` verdict counts against the candidate. Read
+A check ends with one of four verdicts: `pass`, `fail`, `resource_limit`, or
+`infrastructure_error`. A resource limit is a scored gate failure. An
+infrastructure failure is not a protocol failure, so the two stay distinct. A
+run that names an infrastructure error leaves the official denominator. A
+`fail` or `resource_limit` verdict counts against the candidate. Read
 `docs/EVALUATION.md` for the check list and the exact rule.
 
 An evaluator can also run as a separate stage. `tlabench evaluate` reads a

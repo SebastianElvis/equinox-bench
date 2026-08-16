@@ -150,6 +150,11 @@ failure gives this verdict. The result names the blocked checks in
 `evaluator_error`. The run leaves the denominator because an infrastructure
 failure is not a candidate failure.
 
+A confirmed Docker memory kill is a resource limit. The wrapper inspects the
+container OOM state before it removes the container. It gives all five checks
+`resource_limit` when Docker reports an OOM kill. A generic exit 137 does not
+prove an OOM kill. It stays an infrastructure error.
+
 A candidate whose package does not build reaches no comparison. That is a
 `fail`, because nothing about the evaluator went wrong.
 
@@ -175,6 +180,14 @@ a 12 GB maximum heap. This leaves 4 GB for Python, graph parsing, and container
 overhead. The profile also limits one graph to 512 MiB and trace inclusion to
 1,000,000 product states. The source-derived suitability control uses the same
 evaluator code and profile. Its record stores the immutable image that ran.
+A strict plan stores two image digests. One digest binds the ordered root
+filesystem layers. The runtime-image digest binds these layers, the normalized
+image configuration, the operating system, and the architecture. The
+normalization excludes only the source-revision label. Thus, an evidence-only
+image can have a different image ID after its revision label changes. Its
+runtime-image digest stays equal. Scoring requires the current evaluator-code
+label and both image digests. Reconciliation applies the same check and rejects
+a worker count or timeout outside the scored profile.
 
 The host `--workers` setting is forwarded into the container. The execution
 check and each behavior-comparison TLC process use this setting. The behavior

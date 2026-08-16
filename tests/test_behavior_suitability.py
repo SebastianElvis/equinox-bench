@@ -7,7 +7,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from tla_agent_bench.io import load_model
+from tla_agent_bench.io import directory_digest, load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.scored_profile import (
     SCORED_EVALUATOR_PROFILE,
@@ -20,6 +20,9 @@ from tla_dataset_curator.behavior_suitability import (
     BehaviorComparisonChecks,
     BoundedBehaviorComparisonRecord,
     behavior_comparison_inputs,
+    control_submission_contents,
+    control_submission_digest,
+    control_task_digest,
     current_provenance,
 )
 
@@ -39,6 +42,14 @@ def _payload(*, required: str = "pass", extra: str = "pass") -> dict:
             "curator_model_sha256": DIGEST,
             "source_adapter_sha256": DIGEST,
             "behavior_config_sha256": DIGEST,
+            "small_configuration": {
+                "id": "small",
+                "config": "task-input/configurations/small.cfg",
+                "kind": "small",
+                "timeout_seconds": 60,
+                "max_states": None,
+            },
+            "task_files_digest": "sha256:" + DIGEST,
         },
         "profile": SCORED_EVALUATOR_PROFILE.model_dump(mode="json"),
         "provenance": {
@@ -47,7 +58,14 @@ def _payload(*, required: str = "pass", extra: str = "pass") -> dict:
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_image": "control@sha256:" + "b" * 64,
             "evaluator_image_code_sha256": DIGEST,
+            "evaluator_image_rootfs_sha256": DIGEST,
+            "evaluator_image_runtime_sha256": DIGEST,
+            "control_writer_sha256": DIGEST,
             "control_candidate_sha256": DIGEST,
+            "control_submission_digest": "sha256:" + DIGEST,
+            "evaluator_submission_digest": "sha256:" + DIGEST,
+            "control_task_digest": "sha256:" + DIGEST,
+            "evaluator_task_digest": "sha256:" + DIGEST,
         },
         "comparison_method": "shared_complete_state_monitor",
         "checks": {
@@ -91,6 +109,24 @@ def test_strict_record_rejects_a_different_scored_profile() -> None:
     payload["profile"]["workers"] = 1
 
     with pytest.raises(ValidationError, match="workers"):
+        BoundedBehaviorComparisonRecord.model_validate(payload)
+
+
+def test_strict_record_rejects_a_different_evaluator_submission_digest() -> None:
+    payload = _payload()
+    payload["provenance"]["evaluator_submission_digest"] = (
+        "sha256:" + "b" * 64
+    )
+
+    with pytest.raises(ValidationError, match="submission digest does not match"):
+        BoundedBehaviorComparisonRecord.model_validate(payload)
+
+
+def test_strict_record_rejects_a_different_evaluator_task_digest() -> None:
+    payload = _payload()
+    payload["provenance"]["evaluator_task_digest"] = "sha256:" + "b" * 64
+
+    with pytest.raises(ValidationError, match="task digest does not match"):
         BoundedBehaviorComparisonRecord.model_validate(payload)
 
 
@@ -173,8 +209,10 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     repository = tmp_path / "repository"
     for relative in (
         "src/tla_agent_bench",
+        "src/tla_dataset_curator",
         "src/tla",
         "docker",
+        "java",
         "pyproject.toml",
         "scripts/build-evaluator-image",
         "uv.lock",
@@ -189,7 +227,12 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
             shutil.copy2(source, target)
     package = repository / "dataset/tasks/asynchronous-termination-abstraction"
     task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
+    report = package / "analysis/bounded-behavior-comparison.yaml"
+    report.unlink(missing_ok=True)
     code_digest = evaluator_code_sha256(repository)
+    submission_digest = control_submission_digest(package, task)
+    task_digest = control_task_digest(package)
+    assert task_digest == directory_digest(package)
     record = BoundedBehaviorComparisonRecord(
         task_id=task.task_id,
         inputs=behavior_comparison_inputs(package, task),
@@ -200,6 +243,10 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
             repository=repository,
             evaluator_image="control@sha256:" + "c" * 64,
             evaluator_image_code_sha256=code_digest,
+            evaluator_image_rootfs_sha256="d" * 64,
+            evaluator_image_runtime_sha256="f" * 64,
+            evaluator_submission_digest=submission_digest,
+            evaluator_task_digest=task_digest,
         ),
         comparison_method="shared_complete_state_monitor",
         checks=BehaviorComparisonChecks(
@@ -210,7 +257,6 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
             extra_behavior="pass",
         ),
     )
-    report = package / "analysis/bounded-behavior-comparison.yaml"
     monkeypatch.setattr(build_metadata, "ROOT", repository)
 
     def write() -> None:
@@ -234,9 +280,75 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
 
     record.checks.required_behavior = "pass"
     write()
-    adapter = package / "hidden-eval-data/source-adapter.yaml"
-    adapter.write_text(adapter.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    small = package / record.inputs.small_configuration.config
+    original_small = small.read_bytes()
+    small.write_bytes(original_small + b"\n")
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
         is DatasetPropertyState.UNKNOWN
+    )
+    small.write_bytes(original_small)
+
+    writer = repository / "src/tla_dataset_curator/calibrate_reference_candidates.py"
+    original_writer = writer.read_bytes()
+    writer.write_bytes(original_writer + b"\n")
+    assert evaluator_code_sha256(repository) == code_digest
+    assert (
+        build_metadata._bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.UNKNOWN
+    )
+    writer.write_bytes(original_writer)
+
+    current_digest = record.provenance.control_submission_digest
+    record.provenance.control_submission_digest = "sha256:" + "e" * 64
+    record.provenance.evaluator_submission_digest = "sha256:" + "e" * 64
+    write()
+    assert (
+        build_metadata._bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.UNKNOWN
+    )
+    record.provenance.control_submission_digest = current_digest
+    record.provenance.evaluator_submission_digest = current_digest
+    write()
+
+    task_files = package / "task-input/files"
+    task_files.mkdir(exist_ok=True)
+    public_file = task_files / "Public.tla"
+    public_file.write_text("---- MODULE Public ----\n====\n", encoding="utf-8")
+    assert (
+        build_metadata._bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.UNKNOWN
+    )
+    public_file.unlink()
+    task_files.rmdir()
+
+    configurations = [
+        item.model_copy(
+            update={"timeout_seconds": item.timeout_seconds + 1}
+        )
+        if item.kind == "small"
+        else item
+        for item in task.configurations
+    ]
+    changed_task = task.model_copy(update={"configurations": configurations})
+    assert (
+        build_metadata._bounded_behavior_comparison(package, changed_task).state
+        is DatasetPropertyState.UNKNOWN
+    )
+
+
+def test_control_submission_bytes_include_the_public_small_config() -> None:
+    package = ROOT / "dataset/tasks/asynchronous-termination-abstraction"
+    task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
+    contents = control_submission_contents(package, task)
+    small = next(item for item in task.configurations if item.kind == "small")
+
+    assert set(contents) == {"Solution.tla", "Solution.cfg", "submission.json"}
+    assert contents["Solution.cfg"] == (
+        b"INIT Init\nNEXT Next\n\n" + (package / small.config).read_bytes()
+    )
+    assert contents["submission.json"] == (
+        b'{\n  "auxiliary_files": [],\n  "configurations": [\n'
+        b'    "Solution.cfg"\n  ],\n  "entry_module": "Solution",\n'
+        b'  "schema_version": "1.0"\n}\n'
     )
