@@ -139,6 +139,10 @@ rejects changed bytes and an ambiguous source module name. This rule lets a
 source-derived control carry its exact dependency closure. It does not publish
 the private dependency in `task-input`.
 
+A behavior gate reports `not_run` when a failed prerequisite blocks the
+comparison. This verdict is not a behavior mismatch. The positive-control
+aggregate marks behavior equivalence as not assessed.
+
 ### Resource limits and infrastructure errors
 
 A check ends with one of four verdicts: `pass`, `fail`, `resource_limit`, or

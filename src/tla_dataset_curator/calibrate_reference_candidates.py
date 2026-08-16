@@ -69,16 +69,24 @@ def _control_checks(result: dict) -> BehaviorComparisonChecks:
     """Read all gates that establish a valid positive control."""
 
     checks = {
-        item.get("check"): item.get("verdict")
+        item.get("check"): item
         for item in result.get("checks", [])
         if isinstance(item, dict)
     }
 
     def gate_verdict(name: str) -> str:
-        return str(checks.get(name))
+        check = checks.get(name)
+        return str(check.get("verdict") if check is not None else None)
 
     def behavior_verdict(name: str) -> str:
-        verdict = checks.get(name)
+        check = checks.get(name)
+        verdict = check.get("verdict") if check is not None else None
+        if (
+            verdict == "fail"
+            and check is not None
+            and check.get("checks_run") == 0
+        ):
+            return "not_run"
         return "behavior_mismatch" if verdict == "fail" else str(verdict)
 
     return BehaviorComparisonChecks(
@@ -87,6 +95,18 @@ def _control_checks(result: dict) -> BehaviorComparisonChecks:
         multiple_state=gate_verdict("multiple_state"),
         required_behavior=behavior_verdict("required_behavior"),
         extra_behavior=behavior_verdict("extra_behavior"),
+    )
+
+
+def _behavior_equivalence_assessed(checks: BehaviorComparisonChecks) -> bool:
+    """Return whether both behavior directions produced comparison results."""
+
+    return all(
+        verdict in {"pass", "behavior_mismatch"}
+        for verdict in (
+            checks.required_behavior,
+            checks.extra_behavior,
+        )
     )
 
 
@@ -253,12 +273,8 @@ def run(args: argparse.Namespace) -> int:
                         required_behavior="pass",
                         extra_behavior="pass",
                     )
-                    equivalence_assessed = all(
-                        verdict in {"pass", "behavior_mismatch"}
-                        for verdict in (
-                            public_checks.required_behavior,
-                            public_checks.extra_behavior,
-                        )
+                    equivalence_assessed = _behavior_equivalence_assessed(
+                        public_checks
                     )
                     comparison_method = _comparison_method(result)
                 else:

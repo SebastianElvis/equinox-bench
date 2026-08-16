@@ -16,7 +16,10 @@ from tla_agent_bench.scored_profile import (
     scored_profile_sha256,
 )
 from tla_dataset_curator import build_metadata
-from tla_dataset_curator.calibrate_reference_candidates import _control_checks
+from tla_dataset_curator.calibrate_reference_candidates import (
+    _behavior_equivalence_assessed,
+    _control_checks,
+)
 from tla_dataset_curator.behavior_suitability import (
     BehaviorComparisonChecks,
     BoundedBehaviorComparisonRecord,
@@ -138,6 +141,7 @@ def test_strict_record_rejects_a_different_evaluator_task_digest() -> None:
         ("resource_limit", "pass", DatasetPropertyState.NOT_SATISFIED),
         ("pass", "resource_limit", DatasetPropertyState.NOT_SATISFIED),
         ("behavior_mismatch", "pass", DatasetPropertyState.UNKNOWN),
+        ("not_run", "pass", DatasetPropertyState.UNKNOWN),
         ("infrastructure_error", "pass", DatasetPropertyState.UNKNOWN),
     ],
 )
@@ -183,6 +187,57 @@ def test_docker_control_record_requires_all_five_gates() -> None:
         required_behavior="pass",
         extra_behavior="resource_limit",
     )
+
+
+def test_docker_control_records_behavior_gates_that_did_not_run() -> None:
+    result = {
+        "checks": [
+            {"check": "package_build", "verdict": "fail", "checks_run": 2},
+            {"check": "execution", "verdict": "fail", "checks_run": 0},
+            {"check": "multiple_state", "verdict": "fail", "checks_run": 0},
+            {
+                "check": "required_behavior",
+                "verdict": "fail",
+                "checks_run": 0,
+            },
+            {
+                "check": "extra_behavior",
+                "verdict": "fail",
+                "checks_run": 0,
+            },
+        ]
+    }
+
+    checks = _control_checks(result)
+
+    assert checks.required_behavior == "not_run"
+    assert checks.extra_behavior == "not_run"
+    assert not _behavior_equivalence_assessed(checks)
+
+
+def test_docker_control_keeps_a_resource_limit_with_zero_checks_run() -> None:
+    result = {
+        "checks": [
+            {"check": "package_build", "verdict": "resource_limit"},
+            {"check": "execution", "verdict": "resource_limit"},
+            {"check": "multiple_state", "verdict": "resource_limit"},
+            {
+                "check": "required_behavior",
+                "verdict": "resource_limit",
+                "checks_run": 0,
+            },
+            {
+                "check": "extra_behavior",
+                "verdict": "resource_limit",
+                "checks_run": 0,
+            },
+        ]
+    }
+
+    checks = _control_checks(result)
+
+    assert checks.required_behavior == "resource_limit"
+    assert checks.extra_behavior == "resource_limit"
 
 
 def test_malformed_evidence_is_an_explicit_error(

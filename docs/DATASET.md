@@ -935,6 +935,8 @@ The command therefore records three outcomes. A control that passes reports
 `buildable: true` and `behavior_pass: true`. A control the rewriter cannot
 build reports `buildable: false`. A control that was built and did not pass
 reports `behavior_pass: false`, and that is a dataset defect to investigate.
+A behavior gate that a failed prerequisite blocks reports `not_run`. The
+aggregate sets `behavior_equivalence_assessed` to `false` for that result.
 Report the counts with the run. Preserve a frozen task set. Apply the property
 only before a prospective plan freezes its task identities.
 
