@@ -75,11 +75,11 @@ recorded the same infrastructure error. Every attempt on these tasks stays in
 the denominator as a failed attempt, so the reported rate never counts them as
 passes.
 
-For each new experiment, require this property to be `satisfied`. The 67 legacy
-tasks without a buildable source-derived control remain `unknown`. Complete
-their evidence before a new plan admits them. Do not shrink a declared finite
-bound to make a task fit. A bound invented to satisfy a check is not a bound
-the source states.
+For each new experiment, require this property to be `satisfied`. The 113
+bounded tasks without negative evidence remain `unknown`. Complete their
+records before a new plan admits them. Do not shrink a declared finite bound to
+make a task fit. A bound invented to satisfy a check is not a bound the source
+states.
 
 ## The evaluator cannot score 60 of the 200 negative controls
 

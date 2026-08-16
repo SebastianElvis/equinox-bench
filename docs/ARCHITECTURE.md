@@ -8,6 +8,7 @@ process evaluates an agent on that dataset.
 ![Evaluation](assets/evaluation-flow.svg)
 
 Read the first panel from the external repository to the versioned dataset.
+The analysis row contains the records that support the dataset properties.
 Read the second panel as two flows. The dataset contains the task input and the
 hidden evaluation data. In the upper flow, the agent executor runs the agent.
 The agent reads the task input and writes the raw results. In the lower flow,

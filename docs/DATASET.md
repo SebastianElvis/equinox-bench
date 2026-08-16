@@ -12,7 +12,8 @@ operation that carries the tasks to the next block. One gate admits a task, so
 the figure shows only what that gate removes. A task that fails the gate stays
 as a recorded defect. The last step draws the prompt rule: the curator writes
 the prompt from the natural-language documents, and the source module becomes
-the hidden scoring reference. No arrow runs from the module to the prompt.
+the hidden scoring reference. No arrow runs from the module to the prompt. The
+analysis row holds the records that support the dataset properties.
 
 ## Contents
 
@@ -268,11 +269,11 @@ Read [File layout](#file-layout) for the two shapes.
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
 records 119 tasks with `bounded_execution: satisfied`, 81 with
-`not_satisfied`, and 7 with `unknown`. It records 6 tasks with
-`bounded_behavior_comparison: not_satisfied` and 201 with `unknown`. The 67
-legacy scored tasks without a buildable source-derived control remain
-`unknown`. This state does not mean that they are suitable. It records 206
-tasks with `task_definition: satisfied` and 1 with `unknown`.
+`not_satisfied`, and 7 with `unknown`. It records no task with
+`bounded_behavior_comparison: satisfied`, 6 with `not_satisfied`, and 201 with
+`unknown`. Among the 119 bounded tasks, 113 have `unknown` for this property.
+This state does not mean that they are suitable. It records 206 tasks with
+`task_definition: satisfied` and 1 with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties. Every `README.md` contains a generated
