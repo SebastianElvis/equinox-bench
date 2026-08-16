@@ -145,11 +145,12 @@ check bound and the two source comparisons, with cleanup margin. This outer
 deadline is not a second fixed per-task scoring budget and must never be
 shorter than the declared inner work.
 
-The host `--workers` setting is forwarded into the container and applied to the
-execution check. Allocating CPUs to the container without forwarding this
-setting would silently leave TLC single-threaded and make declared stage
-timeouts depend on the invocation path. Each source comparison runs one TLC
-worker, because a two-model composition contends for local TLC resources.
+The host `--workers` setting is forwarded into the container. The execution
+check and each behavior-comparison TLC process use this setting. The behavior
+comparison runs its TLC processes in series. It never runs the source graph,
+the candidate graph, or the two direct comparison directions at the same time.
+Allocating CPUs to the container without forwarding this setting would leave
+TLC single-threaded and make a declared timeout depend on the invocation path.
 
 ### Repeated runs
 

@@ -70,7 +70,9 @@ _BEHAVIOR_VALUE_MISMATCH = re.compile(
     r"check\s+equality\s+of|"
     r"compare|"
     r"check\s+if\s+the\s+non-enumerable\s+value|"
-    r"check\s+if\s+non-\w+"
+    r"check\s+if\s+non-\w+|"
+    r"check\s+if\s+[\s\S]{1,512}?\s+which\s+is\s+not\s+a\s+TLC\s+function\s+value,"
+    r"\s+is\s+in\s+the\s+set\s+of\s+functions"
     r")\b",
     re.IGNORECASE,
 )
@@ -2097,6 +2099,7 @@ def _extract_full_graph(
     finite_config: str,
     state_constraint: str | None,
     timeout_seconds: int,
+    workers: int,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> tuple[RawGraph | None, dict[str, Any]]:
     wrapper = work / f"{module_name}.tla"
@@ -2137,7 +2140,7 @@ def _extract_full_graph(
         work,
         config.name,
         timeout_seconds,
-        workers=1,
+        workers=workers,
         check_deadlocks=False,
         dump_graph=graph_name,
     )
@@ -2214,6 +2217,7 @@ def evaluate_task_behavior(
     *,
     package_root: Path | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = 1,
 ) -> dict[str, Any]:
     """Compare finite source and wrapper behavior in both directions.
 
@@ -2223,6 +2227,8 @@ def evaluate_task_behavior(
     """
 
     _validate_timeout(timeout_seconds)
+    if workers < 1:
+        raise ValueError("workers must be positive")
     root = (package_root or package_root_from_manifest(manifest_path)).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=root)
     if task.curator_status not in PROMPT_READY_STATUSES:
@@ -2347,6 +2353,7 @@ def evaluate_task_behavior(
                 finite_config=finite_config,
                 state_constraint=contract.source_state_constraint,
                 timeout_seconds=timeout_seconds,
+                workers=workers,
                 module_names=module_names,
             )
             wrapper_graph, wrapper_graph_result = _extract_full_graph(
@@ -2359,6 +2366,7 @@ def evaluate_task_behavior(
                 finite_config=finite_config,
                 state_constraint=contract.wrapper_state_constraint,
                 timeout_seconds=timeout_seconds,
+                workers=workers,
                 module_names=module_names,
             )
             graph_pairs = (
@@ -2475,7 +2483,7 @@ def evaluate_task_behavior(
                         work,
                         cfg_name,
                         timeout_seconds,
-                        workers=1,
+                        workers=workers,
                         check_deadlocks=False,
                     )
                     check["tlc"] = _check_summary(tlc, work)

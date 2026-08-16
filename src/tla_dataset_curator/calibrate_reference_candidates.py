@@ -22,6 +22,7 @@ from tla_agent_bench.tla.probe import pinned_toolchain
 def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("task", type=Path, nargs="+")
     parser.add_argument("--timeout-seconds", type=int, default=600)
+    parser.add_argument("--workers", type=int, default=8)
     # The reference check runs one direction at a time, so one TLC process
     # holds this heap alone.
     parser.add_argument("--max-heap-gb", type=int, default=48)
@@ -79,6 +80,7 @@ def run(args: argparse.Namespace) -> int:
                     config_path,
                     toolchain,
                     timeout_seconds=args.timeout_seconds,
+                    workers=args.workers,
                 )
             records.append(
                 {
@@ -121,6 +123,7 @@ def run(args: argparse.Namespace) -> int:
         "schema_version": "1.0",
         "kind": "source_derived_reference_candidate_calibration",
         "timeout_seconds_per_direction": args.timeout_seconds,
+        "workers": args.workers,
         "records": records,
     }
     text = json.dumps(payload, indent=2, sort_keys=True) + "\n"

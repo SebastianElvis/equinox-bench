@@ -30,10 +30,10 @@ from typing import Any
 
 from .. import __version__
 from ..interface import declared_interface, signature
-from ..io import directory_digest
+from ..io import directory_digest, load_model
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
 from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
-from ..tla.behavior import evaluate_task_behavior
+from ..tla.behavior import ObservableBehaviorContract, evaluate_task_behavior
 from ..task_package import (
     BEHAVIOR_CONFIG as BEHAVIOR_CONFIG_PATH,
     SOURCE_ADAPTER as SOURCE_ADAPTER_PATH,
@@ -41,6 +41,7 @@ from ..task_package import (
     TASK_MANIFEST,
 )
 from tla.signatures import parse_signature_parameters
+from tla.semantics import Module, read_module
 from tla.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
@@ -73,7 +74,10 @@ _BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
 }
 
 
-def _candidate_interface_module(interface: DeclaredInterface) -> str:
+def _candidate_interface_module(
+    interface: DeclaredInterface,
+    parameterized_constant_arities: dict[str, int] | None = None,
+) -> str:
     """Force SANY to resolve every required public name at its exact arity.
 
     An action and an operator carry a declared signature, so this module
@@ -93,6 +97,13 @@ def _candidate_interface_module(interface: DeclaredInterface) -> str:
         for value in values:
             rendered = signature(*parse_signature_parameters(value))
             lines.append(f"TlaAgentBenchReserved{label}_{rendered} == {rendered}")
+    for name, arity in sorted((parameterized_constant_arities or {}).items()):
+        parameters = [f"parameter{index}" for index in range(1, arity + 1)]
+        constant_signature = f"{name}({', '.join(parameters)})"
+        lines.append(
+            f"TlaAgentBenchReservedConstant_{constant_signature} == "
+            f"{constant_signature}"
+        )
     if interface.variables:
         lines.append(
             "TlaAgentBenchReservedObservableVariables == <<"
@@ -101,6 +112,46 @@ def _candidate_interface_module(interface: DeclaredInterface) -> str:
         )
     lines.extend(["", "=" * 64, ""])
     return "\n".join(lines)
+
+
+def _candidate_contract_errors(
+    interface: DeclaredInterface,
+    module: Module,
+    *,
+    required_constants: list[str] | None = None,
+) -> list[str]:
+    """Return candidate declaration-kind errors from the SANY module.
+
+    A candidate can add helper definitions and auxiliary state variables. It
+    cannot add a configuration constant or change a required operator into a
+    constant. Such a module can pass a use-site SANY check but cannot share the
+    finite behavior configuration with the source module.
+    """
+
+    expected_constants = set(
+        interface.constants if required_constants is None else required_constants
+    )
+    candidate_constants = set(module.constants)
+    required_operators = {
+        parse_signature_parameters(value)[0]
+        for value in [*interface.actions, *interface.operators]
+    }
+    missing_constants = sorted(expected_constants - candidate_constants)
+    extra_constants = sorted(candidate_constants - expected_constants)
+    operator_constants = sorted(required_operators & candidate_constants)
+    errors: list[str] = []
+    if missing_constants:
+        errors.append(
+            "missing required constants: " + ", ".join(missing_constants)
+        )
+    if extra_constants:
+        errors.append("extra candidate constants: " + ", ".join(extra_constants))
+    if operator_constants:
+        errors.append(
+            "required operators declared as constants: "
+            + ", ".join(operator_constants)
+        )
+    return errors
 
 
 def _copy_tree_without_overwrite(
@@ -214,6 +265,7 @@ def score_task(
     if interface is None:
         raise ValidationFailure("the task package declares no observable interface")
     contract_path, config_path = behavior_reference(task_root)
+    contract = load_model(contract_path, ObservableBehaviorContract)
     bound = execution_configuration(task)
 
     checks: list[CheckResult] = []
@@ -233,12 +285,34 @@ def score_task(
                 f"{INTERFACE_MODULE}"
             )
         (work / INTERFACE_MODULE).write_text(
-            _candidate_interface_module(interface), encoding="utf-8"
+            _candidate_interface_module(
+                interface,
+                contract.parameterized_constant_arities,
+            ),
+            encoding="utf-8",
         )
 
         solution = toolchain.sany("Solution.tla", work)
-        interface = toolchain.sany(INTERFACE_MODULE, work)
-        build_passed = sany_succeeded(solution) and sany_succeeded(interface)
+        interface_result = toolchain.sany(INTERFACE_MODULE, work)
+        contract_errors: list[str] = []
+        if sany_succeeded(solution) and sany_succeeded(interface_result):
+            search_paths = tuple(
+                dict.fromkeys(path.parent for path in sorted(work.rglob("*.tla")))
+            )
+            candidate_module = read_module(
+                work / "Solution.tla",
+                search_paths=search_paths,
+            ).root_module()
+            contract_errors = _candidate_contract_errors(
+                interface,
+                candidate_module,
+                required_constants=contract.constants,
+            )
+        build_passed = (
+            sany_succeeded(solution)
+            and sany_succeeded(interface_result)
+            and not contract_errors
+        )
         checks.append(
             CheckResult(
                 check=Check.PACKAGE_BUILD,
@@ -256,9 +330,10 @@ def score_task(
                         "timed_out": solution.timed_out,
                     },
                     "interface_sany": {
-                        "exit_code": interface.exit_code,
-                        "timed_out": interface.timed_out,
+                        "exit_code": interface_result.exit_code,
+                        "timed_out": interface_result.timed_out,
                     },
+                    "contract_errors": contract_errors,
                 },
             )
         )
@@ -320,6 +395,7 @@ def score_task(
             toolchain,
             package_root=task_root,
             timeout_seconds=behavior_timeout_seconds,
+            workers=workers,
         )
     for check, direction in BEHAVIOR_DIRECTIONS.items():
         checks.append(_behavior_check(check, direction, behavior))

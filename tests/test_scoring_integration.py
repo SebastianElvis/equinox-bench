@@ -15,6 +15,7 @@ import pytest
 from tla_agent_bench.evaluator.sandbox import redact_result
 from tla_agent_bench.evaluator.schema import Check, CheckResult
 from tla_agent_bench.evaluator.scoring import (
+    _candidate_contract_errors,
     _candidate_interface_module,
     _copy_tree_without_overwrite,
     _behavior_check,
@@ -23,7 +24,9 @@ from tla_agent_bench.evaluator.scoring import (
     behavior_reference,
 )
 from tla_agent_bench.interface import declared_interface
+from tla_agent_bench.models import DeclaredInterface
 from tla.toolchain import TlaToolchain
+from tla.semantics import Module
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     rewrite_source_as_candidate,
@@ -104,6 +107,55 @@ def test_candidate_interface_sany_rejects_wrong_action_arity(
     assert "Semantic errors:" in (
         _toolchain().sany("CandidateInterface.tla", tmp_path).stdout
     )
+
+
+def test_candidate_interface_sany_rejects_wrong_constant_arity(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "CONSTANT Lookup(_)\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "CandidateInterface.tla").write_text(
+        _candidate_interface_module(
+            DeclaredInterface(constants=["Lookup"]),
+            {"Lookup": 3},
+        ),
+        encoding="utf-8",
+    )
+
+    output = _toolchain().sany("CandidateInterface.tla", tmp_path)
+
+    assert "Semantic errors:" in output.stdout + output.stderr
+
+
+def test_candidate_contract_rejects_extra_and_wrong_kind_constants() -> None:
+    interface = DeclaredInterface(
+        constants=["Node"],
+        operators=["Init", "Next"],
+    )
+    module = Module(
+        name="Solution",
+        constants=("Node", "Init", "HelperScope"),
+    )
+
+    errors = _candidate_contract_errors(interface, module)
+
+    assert errors == [
+        "extra candidate constants: HelperScope, Init",
+        "required operators declared as constants: Init",
+    ]
+
+
+def test_candidate_contract_rejects_a_missing_required_constant() -> None:
+    errors = _candidate_contract_errors(
+        DeclaredInterface(constants=["Node"]),
+        Module(name="Solution"),
+    )
+
+    assert errors == ["missing required constants: Node"]
 
 
 def test_task_public_copy_allows_only_identical_submission_copy(

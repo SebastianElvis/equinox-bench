@@ -12,6 +12,7 @@ from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     _classify_tlc,
     _copy_behavior_modules,
+    _extract_full_graph,
     _module_state_variables,
     evaluate_task_behavior,
     extract_config_model_values,
@@ -419,6 +420,65 @@ def test_graph_wrapper_maps_source_state_to_public_aliases() -> None:
     assert "VARIABLES V1" in wrapper
     assert "state <- V1" in wrapper
     assert "graphVars == <<V1>>" in wrapper
+
+
+def test_full_graph_extraction_forwards_the_declared_workers(
+    tmp_path: Path,
+) -> None:
+    class GraphToolchain:
+        def __init__(self) -> None:
+            self.workers: list[int] = []
+
+        def sany(
+            self, module: str, cwd: Path, timeout: int = 60
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["sany", module], exit_code=0, duration_seconds=0.01
+            )
+
+        def tlc(
+            self,
+            module: str,
+            cwd: Path,
+            config: str | None,
+            timeout: int,
+            workers: int = 1,
+            **options: object,
+        ) -> ProcessResult:
+            self.workers.append(workers)
+            graph_name = options["dump_graph"]
+            assert isinstance(graph_name, str)
+            (cwd / graph_name).write_text(
+                'digraph {\n0 [label="state = 0", style=filled];\n}\n',
+                encoding="utf-8",
+            )
+            return ProcessResult(
+                command=["tlc", module],
+                exit_code=0,
+                duration_seconds=0.01,
+                distinct_states=1,
+            )
+
+    toolchain = GraphToolchain()
+    graph, result = _extract_full_graph(
+        toolchain=toolchain,
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=20,
+        workers=7,
+    )
+
+    assert graph is not None
+    assert result["verdict"] == "pass"
+    assert toolchain.workers == [7]
 
 
 def test_wrapper_preserves_parameterized_constant_signatures() -> None:
@@ -1433,6 +1493,15 @@ def test_tlc_result_classification_is_honest() -> None:
             "Error: Attempted to compare an integer with non-integer: k1."
         ),
     )
+    equality_shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            'Error: Attempted to check equality of the string "white" with '
+            "the integer 0."
+        ),
+    )
     membership_mismatch = ProcessResult(
         command=[],
         exit_code=75,
@@ -1465,6 +1534,24 @@ def test_tlc_result_classification_is_honest() -> None:
             "{<<\"blue\", 0>>}"
         ),
     )
+    function_shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if\n"
+            "FALSE\n"
+            "which is not a TLC function value, is in the set of functions "
+            "from 0..3 to BOOLEAN.\n"
+            "TLC was unable to fingerprint."
+        ),
+    )
+    unrelated_fingerprint_error = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout="Error: TLC was unable to fingerprint.",
+    )
     timeout = ProcessResult(
         command=[],
         exit_code=None,
@@ -1476,9 +1563,12 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(mismatch) == "behavior_mismatch"
     assert _classify_tlc(value_mismatch) == "behavior_mismatch"
     assert _classify_tlc(ordering_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(equality_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(membership_mismatch) == "behavior_mismatch"
     assert _classify_tlc(shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(unrelated_fingerprint_error) == "infrastructure_error"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "timeout"
 
