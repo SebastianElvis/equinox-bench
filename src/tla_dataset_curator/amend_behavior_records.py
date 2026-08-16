@@ -440,11 +440,18 @@ def run(args: argparse.Namespace) -> int:
         tuple(path.resolve() for path in args.calibration_record),
         image,
     )
-    for amendment in amendments:
-        _write_atomic(amendment.path, amendment.after)
-    _write_atomic(
-        output,
-        (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8"),
-    )
+    written: list[Amendment] = []
+    try:
+        for amendment in amendments:
+            _write_atomic(amendment.path, amendment.after)
+            written.append(amendment)
+        _write_atomic(
+            output,
+            (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8"),
+        )
+    except Exception:
+        for amendment in written:
+            _write_atomic(amendment.path, amendment.before)
+        raise
     print(f"amended {len(amendments)} bounded behavior records")
     return 0
