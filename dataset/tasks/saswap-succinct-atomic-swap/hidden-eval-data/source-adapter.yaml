@@ -13,6 +13,16 @@ variables:
 - V4
 - V5
 - V6
+config_scope_operators:
+  const_BLOCKS_PER_DAY: '1'
+  const_MAX_DAYS_STALLING: '1'
+  const_PARTICIPANTS_IRRATIONAL: 'FALSE'
+  const_STEALTHY_SEND_POSSIBLE: 'FALSE'
+config_scope_substitutions:
+  BLOCKS_PER_DAY: const_BLOCKS_PER_DAY
+  MAX_DAYS_STALLING: const_MAX_DAYS_STALLING
+  PARTICIPANTS_IRRATIONAL: const_PARTICIPANTS_IRRATIONAL
+  STEALTHY_SEND_POSSIBLE: const_STEALTHY_SEND_POSSIBLE
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
