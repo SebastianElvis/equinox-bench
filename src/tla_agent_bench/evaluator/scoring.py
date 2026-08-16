@@ -99,10 +99,21 @@ def _candidate_interface_module(
         ("Operator", interface.operators),
     ):
         for value in values:
-            rendered = signature(*parse_signature_parameters(value))
-            lines.append(f"TlaAgentBenchReserved{label}_{rendered} == {rendered}")
+            name, declared_parameters = parse_signature_parameters(value)
+            parameters = [
+                f"TlaAgentBenchReservedParameter{index}"
+                for index in range(1, len(declared_parameters) + 1)
+            ]
+            probe = signature(
+                f"TlaAgentBenchReserved{label}_{name}", parameters
+            )
+            reference = signature(name, parameters)
+            lines.append(f"{probe} == {reference}")
     for name, arity in sorted((parameterized_constant_arities or {}).items()):
-        parameters = [f"parameter{index}" for index in range(1, arity + 1)]
+        parameters = [
+            f"TlaAgentBenchReservedParameter{index}"
+            for index in range(1, arity + 1)
+        ]
         constant_signature = f"{name}({', '.join(parameters)})"
         lines.append(
             f"TlaAgentBenchReservedConstant_{constant_signature} == "

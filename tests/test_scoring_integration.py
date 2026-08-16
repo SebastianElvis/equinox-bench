@@ -131,6 +131,31 @@ def test_candidate_interface_sany_rejects_wrong_constant_arity(
     assert "Semantic errors:" in output.stdout + output.stderr
 
 
+def test_candidate_interface_uses_reserved_probe_parameters(
+    tmp_path: Path,
+) -> None:
+    """An imported variable cannot also name an interface probe parameter."""
+
+    (tmp_path / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "VARIABLE val\n"
+        "O9(argument) == argument\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    probe = _candidate_interface_module(
+        DeclaredInterface(variables=["val"], operators=["O9(val)"])
+    )
+    (tmp_path / "CandidateInterface.tla").write_text(probe, encoding="utf-8")
+
+    output = _toolchain().sany("CandidateInterface.tla", tmp_path)
+
+    assert output.exit_code == 0
+    assert "Semantic errors:" not in output.stdout + output.stderr
+    assert "TlaAgentBenchReservedOperator_O9(" in probe
+    assert "O9(TlaAgentBenchReservedParameter1)" in probe
+
+
 def test_candidate_contract_rejects_extra_and_wrong_kind_constants() -> None:
     interface = DeclaredInterface(
         constants=["Node"],
