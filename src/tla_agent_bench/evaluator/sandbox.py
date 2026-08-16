@@ -8,14 +8,15 @@ from pathlib import Path
 
 from ..io import load_model
 from ..models import TaskSpec
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from ..task_package import TASK_MANIFEST
-from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
 from .scoring import execution_configuration
 
 #: Each direction of the source comparison parses before it runs TLC.
 #: `evaluate_task_behavior` caps that parse at 60 seconds.
 _BEHAVIOR_PARSE_SECONDS = 60
 _IMAGE_ID = re.compile(r"sha256:[0-9a-f]{64}")
+EVALUATOR_CODE_LABEL = "org.tla-agent-bench.evaluator-code-sha256"
 
 
 class SandboxFailure(RuntimeError):
@@ -49,10 +50,44 @@ def resolve_evaluator_image(image: str) -> str:
     return f"{name}@{image_id}"
 
 
+def resolve_control_image(image: str) -> tuple[str, str]:
+    """Resolve an image and return its evaluator-code digest label."""
+
+    try:
+        process = subprocess.run(
+            [
+                "docker",
+                "image",
+                "inspect",
+                image,
+                "--format",
+                f'{{{{.Id}}}} {{{{index .Config.Labels "{EVALUATOR_CODE_LABEL}"}}}}',
+            ],
+            text=True,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise SandboxFailure("cannot inspect the evaluator image") from exc
+    fields = process.stdout.split()
+    if (
+        process.returncode != 0
+        or len(fields) != 2
+        or _IMAGE_ID.fullmatch(fields[0]) is None
+        or re.fullmatch(r"[0-9a-f]{64}", fields[1]) is None
+    ):
+        raise SandboxFailure("evaluator image has no evaluator-code digest")
+    name = image.split("@", maxsplit=1)[0]
+    return f"{name}@{fields[0]}", fields[1]
+
+
 def total_evaluator_timeout_seconds(
     task_root: Path,
     *,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
 ) -> int:
     """Return a container deadline that cannot preempt declared inner stages."""
 
@@ -81,8 +116,10 @@ def score_in_docker(
     *,
     image: str = "tla-agent-bench:local",
     timeout_seconds: int | None = None,
-    workers: int = 1,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = SCORED_EVALUATOR_PROFILE.workers,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
 ) -> dict:
     """Score an untrusted submission in a network-disabled container."""
     container_name = f"tlabench-{uuid.uuid4().hex}"
@@ -96,9 +133,9 @@ def score_in_docker(
         "none",
         "--read-only",
         "--cpus",
-        "8",
+        str(SCORED_EVALUATOR_PROFILE.container_cpus),
         "--memory",
-        "16g",
+        f"{SCORED_EVALUATOR_PROFILE.container_memory_gb}g",
         "--pids-limit",
         "256",
         "--security-opt",
@@ -117,6 +154,8 @@ def score_in_docker(
         "/input/submission",
         "--workers",
         str(workers),
+        "--max-heap-gb",
+        str(SCORED_EVALUATOR_PROFILE.java_heap_gb),
         "--behavior-timeout-seconds",
         str(behavior_timeout_seconds),
     ]

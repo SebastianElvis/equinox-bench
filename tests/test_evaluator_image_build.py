@@ -45,3 +45,7 @@ def test_build_script_uses_only_the_committed_source_tree() -> None:
     assert './scripts/fetch-wheels "$wheels"' in script
     assert '--build-context "wheels=$wheels"' in script
     assert 'org.opencontainers.image.revision=$source_commit' in script
+    assert (
+        'org.tla-agent-bench.evaluator-code-sha256=$evaluator_code_sha256'
+        in script
+    )

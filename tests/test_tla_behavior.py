@@ -1674,6 +1674,18 @@ def test_tlc_result_classification_is_honest() -> None:
         duration_seconds=1.0,
         timed_out=True,
     )
+    heap_exhaustion = ProcessResult(
+        command=[],
+        exit_code=1,
+        duration_seconds=0.1,
+        stderr="java.lang.OutOfMemoryError: Java heap space",
+    )
+    graph_storage_exhaustion = ProcessResult(
+        command=[],
+        exit_code=1,
+        duration_seconds=0.1,
+        stderr="Cannot write BehaviorGraph.dot: No space left on device",
+    )
 
     assert _classify_tlc(ok) == "pass"
     assert _classify_tlc(mismatch) == "behavior_mismatch"
@@ -1687,6 +1699,8 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(unrelated_fingerprint_error) == "infrastructure_error"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "resource_limit"
+    assert _classify_tlc(heap_exhaustion) == "resource_limit"
+    assert _classify_tlc(graph_storage_exhaustion) == "resource_limit"
 
 
 def test_contract_rejects_duplicate_or_overlapping_state_names() -> None:

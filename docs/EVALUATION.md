@@ -119,11 +119,14 @@ public variable aliases. The default scored planner excludes a task without
 `source_variables`. A task with inherited or auxiliary state stays outside the
 official tier until the alias-aware projection supports that state.
 
-The scored planner also excludes a task whose
-`bounded_behavior_comparison` property is `not_satisfied`. The first frozen
-plan predates this property, so the compatibility path preserves its
-`unknown` tasks. This does not establish suitability. A new experiment must
-require `bounded_behavior_comparison=satisfied` before it freezes its plan.
+The legacy scored planner does not apply the
+`bounded_behavior_comparison` property. This rule preserves its frozen task
+identities. A new experiment must use
+`--require-behavior-suitability`. This option selects only tasks whose
+property is `satisfied`. The plan records this requirement.
+The schema 4.0 field is optional in old plans. A missing field means `false`.
+A legacy plan file omits the field, so an old strict reader can still read it.
+A preserved plan must use the same policy as the command.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
@@ -165,6 +168,13 @@ the declared file-size limit, or trace inclusion reaches the product-state
 limit. Do not increase a finite bound or a resource limit after you inspect a
 candidate result. A timeout outside the evaluator process, such as a container
 failure, stays an `infrastructure_error`.
+
+The scored profile uses 8 TLC workers and 600 seconds for each behavior
+direction. The evaluator container has 8 CPUs and 16 GB of memory. Java uses
+a 12 GB maximum heap. This leaves 4 GB for Python, graph parsing, and container
+overhead. The profile also limits one graph to 512 MiB and trace inclusion to
+1,000,000 product states. The source-derived suitability control uses the same
+evaluator code and profile. Its record stores the immutable image that ran.
 
 The host `--workers` setting is forwarded into the container. The execution
 check and each behavior-comparison TLC process use this setting. The behavior

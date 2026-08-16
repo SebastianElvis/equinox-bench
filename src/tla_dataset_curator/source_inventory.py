@@ -164,8 +164,6 @@ def collect_packages(root: Path = ROOT) -> list[PackageRow]:
         )
         scored = bool(
             bounded
-            and task.dataset_properties.bounded_behavior_comparison
-            is not DatasetPropertyState.NOT_SATISFIED
             and behavior_path.is_file()
             and isinstance(adapter, dict)
             and adapter.get("source_variables")

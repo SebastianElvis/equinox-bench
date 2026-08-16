@@ -32,7 +32,7 @@ from .. import __version__
 from ..interface import declared_interface, signature
 from ..io import directory_digest, load_model
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
-from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from ..tla.behavior import ObservableBehaviorContract, evaluate_task_behavior
 from ..task_package import (
     BEHAVIOR_CONFIG as BEHAVIOR_CONFIG_PATH,
@@ -258,8 +258,10 @@ def score_task(
     submission_root: Path,
     toolchain: TlaToolchain,
     *,
-    workers: int = 1,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = SCORED_EVALUATOR_PROFILE.workers,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
 ) -> TaskResult:
     """Apply the five mandatory checks to one saved candidate."""
 

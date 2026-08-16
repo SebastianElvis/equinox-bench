@@ -248,13 +248,13 @@ check stays undecided.
 
 The curator reads `bounded_behavior_comparison` from
 `analysis/bounded-behavior-comparison.yaml`. An absent or stale report gives
-`unknown`. An invalid report gives `not_satisfied`. A source-derived positive
-control that does not complete in either 600-second direction budget gives
-`not_satisfied`. Only a control that completes both directions gives
-`satisfied`. The separate control verdict still detects a behavior mismatch.
-The record binds the source record, interface, curator model,
-source adapter, and finite configuration by SHA-256. Do not reduce a source
-bound to make this property pass.
+`unknown`. A malformed current report is an explicit validation error. Only a
+source-derived positive control that passes both directions gives `satisfied`.
+An explicit `resource_limit` gives `not_satisfied`. A behavior mismatch or an
+infrastructure error gives `unknown` and requires investigation. The record
+binds the package inputs, generated control, TLA+ JAR, evaluator code, and
+scored resource profile by SHA-256. Do not reduce a source bound to make this
+property pass.
 
 The curator reads `task_definition` from the manifest, the prompt, and the
 observable interface. A curator status earlier than `prompt_ready` gives
@@ -270,8 +270,8 @@ The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
 records 119 tasks with `bounded_execution: satisfied`, 81 with
 `not_satisfied`, and 7 with `unknown`. It records no task with
-`bounded_behavior_comparison: satisfied`, 6 with `not_satisfied`, and 201 with
-`unknown`. Among the 119 bounded tasks, 113 have `unknown` for this property.
+`bounded_behavior_comparison: satisfied` or `not_satisfied`, and 207 with
+`unknown`. All 119 bounded tasks have `unknown` for this property.
 This state does not mean that they are suitable. It records 206 tasks with
 `task_definition: satisfied` and 1 with `unknown`.
 
@@ -316,10 +316,11 @@ uv run tlabench run-task-batch \
 The options form a conjunctive filter. Omit all `--require` options to select
 all tasks. The batch plan records the metadata hash and the exact filter.
 
-The first frozen scored plan predates this property. The scored planner keeps
-its `unknown` legacy tasks but excludes a task with `not_satisfied` evidence.
-This compatibility rule does not make `unknown` a pass. Require
-`bounded_behavior_comparison=satisfied` before you freeze each new experiment.
+The plan schema keeps `behavior_suitability_required` as an optional field.
+An old plan reads a missing field as `false`. This is a backward-compatible
+schema 4.0 addition. A preserved plan must match the requested policy. Add
+`--require-behavior-suitability` when you create each new scored plan. This
+option requires `bounded_behavior_comparison=satisfied`.
 
 ## 3. Source validation rules
 
@@ -864,8 +865,9 @@ concurrent sweep no longer corrupts a parse.
 
 Raise `--jobs` only as far as the host holds. Each process takes its own heap,
 and independent TLC processes still contend for local liveness and RMI
-resources. Keep one TLC process for a record that measures a time budget,
-because a loaded host makes a timeout report the load and not the source.
+resources. A bounded source-execution record uses one TLC worker. A behavior
+suitability record runs serially in the scored container and uses the scored
+8-worker profile.
 
 ### Release check
 
@@ -886,15 +888,23 @@ Run the source-derived positive controls with:
 
 ```sh
 uv run tlacurator calibrate-references \
-  dataset/tasks/<task> --output reference-calibration.json
+  dataset/tasks/<task> \
+  --evaluator-image IMAGE_ID \
+  --write-property-records \
+  --output reference-calibration.json
 ```
 
 The command rewrites the unchanged source root under the public names. It then
-runs both behavior directions. Keep an infrastructure timeout distinct from a
-behavior mismatch.
+runs all five gates in the resolved evaluator image. The image must carry the
+evaluator-code digest for the current checkout. The task record stores the
+immutable control image ID and its evaluator-code label. The image does not
+need to equal the later campaign image. The current checkout must have the
+same evaluator-code digest. Keep an infrastructure failure distinct from a
+resource limit and a behavior mismatch.
 
-The positive control is a diagnostic. It does not admit a task to the scored
-set. The evaluator builds the control by rewriting the pinned source, and a
+The legacy positive control is a diagnostic. A prospective scored plan uses
+its strict task record as an admission property. The evaluator builds the
+control by rewriting the pinned source, and a
 source module that a thin `INSTANCE` wrapper hides offers no definition to
 rewrite. That property belongs to the rewriter, not to the task, and it does
 not change whether the evaluator can score a submission for that task. Scoring
@@ -904,9 +914,8 @@ The command therefore records three outcomes. A control that passes reports
 `buildable: true` and `behavior_pass: true`. A control the rewriter cannot
 build reports `buildable: false`. A control that was built and did not pass
 reports `behavior_pass: false`, and that is a dataset defect to investigate.
-Report the counts with the run. Never remove a task from the scored set
-because its control did not pass, because that hides the defect and biases the
-scored set toward packages with a simple module structure.
+Report the counts with the run. Preserve a frozen task set. Apply the property
+only before a prospective plan freezes its task identities.
 
 Run the source-derived negative controls with:
 

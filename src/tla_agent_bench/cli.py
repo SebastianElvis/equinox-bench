@@ -26,6 +26,7 @@ from .report.pilot import format_pilot_summary, summarize_pilot
 from .report.runs import export_saved_records
 from .run import campaign, finalize, reconcile
 from .run.stages import Stage, run_evaluation
+from .scored_profile import SCORED_EVALUATOR_PROFILE
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
@@ -167,7 +168,14 @@ def _parser() -> argparse.ArgumentParser:
     score.add_argument("task", type=Path)
     score.add_argument("submission", type=Path)
     score.add_argument("--jar", type=Path)
-    score.add_argument("--workers", type=int, default=1)
+    score.add_argument(
+        "--workers", type=int, default=SCORED_EVALUATOR_PROFILE.workers
+    )
+    score.add_argument(
+        "--max-heap-gb",
+        type=int,
+        default=SCORED_EVALUATOR_PROFILE.java_heap_gb,
+    )
     score.add_argument("--output", type=Path)
     score.add_argument("--redacted", action="store_true")
     score.add_argument(
@@ -182,7 +190,7 @@ def _parser() -> argparse.ArgumentParser:
     score.add_argument(
         "--behavior-timeout-seconds",
         type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
+        default=SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds,
     )
 
     diagnose_candidate = sub.add_parser("diagnose-task-candidate")
@@ -513,6 +521,11 @@ def _parser() -> argparse.ArgumentParser:
         help="validate and use plan.json without replacing its task set",
     )
     run_eval.add_argument(
+        "--require-behavior-suitability",
+        action="store_true",
+        help="select only tasks with passing scored-profile control evidence",
+    )
+    run_eval.add_argument(
         "--no-write-plan",
         action="store_true",
         help="run the selected stages without replacing plan.json",
@@ -523,11 +536,13 @@ def _parser() -> argparse.ArgumentParser:
         help="run the evaluator again on records that already carry a score",
     )
     run_eval.add_argument("--jar", type=Path)
-    run_eval.add_argument("--workers", type=int, default=1)
+    run_eval.add_argument(
+        "--workers", type=int, default=SCORED_EVALUATOR_PROFILE.workers
+    )
     run_eval.add_argument(
         "--behavior-timeout-seconds",
         type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
+        default=SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds,
         help=(
             "budget for one direction of the source comparison; the source "
             "state graph of a large task needs more than the default"
@@ -571,7 +586,10 @@ def main(argv: list[str] | None = None) -> int:
                 if args.output is None:
                     print(text, end="")
                 return 0 if result.get("passed") else 2
-            toolchain = TlaToolchain(args.jar)
+            toolchain = TlaToolchain(
+                args.jar,
+                max_heap_mb=args.max_heap_gb * 1024,
+            )
             result = score_task(
                 args.task,
                 args.submission,
@@ -773,6 +791,9 @@ def main(argv: list[str] | None = None) -> int:
                 preflight=args.preflight,
                 generate_jobs=args.generate_jobs,
                 preserve_existing_plan=args.preserve_existing_plan,
+                require_behavior_suitability=(
+                    args.require_behavior_suitability
+                ),
                 write_plan=not args.no_write_plan,
             )
             print(json.dumps(summary, indent=2, sort_keys=True))

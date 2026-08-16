@@ -4,7 +4,9 @@ import subprocess
 import pytest
 
 from tla_agent_bench.evaluator.sandbox import (
+    EVALUATOR_CODE_LABEL,
     SandboxFailure,
+    resolve_control_image,
     resolve_evaluator_image,
     total_evaluator_timeout_seconds,
     redact_result,
@@ -55,6 +57,26 @@ def test_evaluator_image_resolution_rejects_an_invalid_id(
 
     with pytest.raises(SandboxFailure, match="resolve"):
         resolve_evaluator_image("tla-agent-bench:local")
+
+
+def test_control_image_requires_the_evaluator_code_digest(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    image_id = "sha256:" + "a" * 64
+    code_digest = "b" * 64
+
+    def fake_run(command: list[str], **kwargs):
+        assert EVALUATOR_CODE_LABEL in command[-1]
+        return subprocess.CompletedProcess(
+            command, 0, f"{image_id} {code_digest}\n", ""
+        )
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    assert resolve_control_image("tla-agent-bench:local") == (
+        f"tla-agent-bench:local@{image_id}",
+        code_digest,
+    )
 
 
 def test_public_result_redacts_diagnostics() -> None:
@@ -173,9 +195,11 @@ def test_docker_score_forwards_tlc_workers(
 
     image_index = command_seen.index("tla-agent-bench:local")
     inner_command = command_seen[image_index + 1 :]
-    assert inner_command[-4:] == [
+    assert inner_command[-6:] == [
         "--workers",
         "4",
+        "--max-heap-gb",
+        "12",
         "--behavior-timeout-seconds",
         "300",
     ]

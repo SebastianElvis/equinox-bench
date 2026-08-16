@@ -35,6 +35,7 @@ from ..models import (
     TaskSpec,
 )
 from ..task_package import package_root_from_manifest
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from tla.trace_basis import (
     RawGraph,
     parse_dot_graph,
@@ -76,6 +77,14 @@ _BEHAVIOR_VALUE_MISMATCH = re.compile(
     r")\b",
     re.IGNORECASE,
 )
+_JAVA_HEAP_EXHAUSTION = re.compile(
+    r"(?:java\.lang\.)?OutOfMemoryError|Java heap space|GC overhead limit exceeded",
+    re.IGNORECASE,
+)
+_GRAPH_STORAGE_EXHAUSTION = re.compile(
+    r"No space left on device",
+    re.IGNORECASE,
+)
 _WRAPPER_RESERVED_IDENTIFIERS = {
     "Source",
     "Target",
@@ -87,7 +96,18 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "behaviorViolation",
 }
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
-_MAX_GRAPH_BYTES = 512 * 1024 * 1024
+_MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
+
+
+def _resource_exhaustion(result: ProcessResult) -> str | None:
+    """Name a recognized evaluator resource failure."""
+
+    output = result.stdout + "\n" + result.stderr
+    if _JAVA_HEAP_EXHAUSTION.search(output):
+        return "java_heap"
+    if _GRAPH_STORAGE_EXHAUSTION.search(output):
+        return "graph_storage"
+    return None
 
 
 def _copy_behavior_modules(
@@ -2148,11 +2168,16 @@ def _extract_full_graph(
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
     summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
     if not tlc_ok:
-        summary["verdict"] = (
-            "resource_limit" if tlc.timed_out else "infrastructure_error"
+        resource_limit = (
+            "timeout_seconds" if tlc.timed_out else _resource_exhaustion(tlc)
         )
-        if tlc.timed_out:
-            summary["resource_limit"] = "timeout_seconds"
+        summary["verdict"] = (
+            "resource_limit"
+            if resource_limit is not None
+            else "infrastructure_error"
+        )
+        if resource_limit is not None:
+            summary["resource_limit"] = resource_limit
         return None, summary
     graph_path = work / graph_name
     if not graph_path.is_file():
@@ -2190,6 +2215,8 @@ def _classify_tlc(
 ]:
     if result.timed_out:
         return "resource_limit"
+    if _resource_exhaustion(result) is not None:
+        return "resource_limit"
     if result.exit_code == 0:
         return "pass"
     output = result.stdout + "\n" + result.stderr
@@ -2206,8 +2233,11 @@ def _check_summary(result: ProcessResult, work: Path) -> dict[str, Any]:
         "verdict": verdict,
         **_process_summary(result, passed=verdict == "pass", work=work),
     }
-    if result.timed_out:
-        summary["resource_limit"] = "timeout_seconds"
+    resource_limit = (
+        "timeout_seconds" if result.timed_out else _resource_exhaustion(result)
+    )
+    if resource_limit is not None:
+        summary["resource_limit"] = resource_limit
     return summary
 
 
@@ -2430,6 +2460,9 @@ def evaluate_task_behavior(
                         target_graph,
                         contract.variables,
                         allow_stuttering=contract.allow_stuttering,
+                        max_product_states=(
+                            SCORED_EVALUATOR_PROFILE.max_product_states
+                        ),
                     )
                     check["trace_inclusion"] = inclusion
                     check["verdict"] = _trace_inclusion_verdict(inclusion)

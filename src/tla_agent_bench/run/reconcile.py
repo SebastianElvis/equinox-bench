@@ -22,7 +22,7 @@ from typing import Any
 
 from ..evaluator import resolve_evaluator_image
 from ..executor import AgentKind
-from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from .stages import (
     ScoredPlan,
     Stage,
@@ -177,7 +177,9 @@ def _settle(
     stage: Stage,
     evaluator_image: str,
     workers: int,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
     rescore: bool = False,
 ) -> None:
     """Run one stage for one planned run, and report a failure rather than stop.
@@ -324,7 +326,9 @@ def reconcile_scores(
     seeds: list[int],
     evaluator_image: str,
     workers: int,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
     retry_limit: int = DEFAULT_SCORING_RETRY_LIMIT,
     preserve_existing_plans: bool = False,
 ) -> None:
@@ -476,7 +480,9 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         "--quarantine", type=Path, default=Path(".context/quarantine-clean-evaluation")
     )
     parser.add_argument("--evaluator-image", default="tla-agent-bench:local")
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument(
+        "--workers", type=int, default=SCORED_EVALUATOR_PROFILE.workers
+    )
     parser.add_argument(
         "--preserve-existing-plans",
         action="store_true",
@@ -503,7 +509,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--behavior-timeout-seconds",
         type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
+        default=SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds,
         help="budget for one direction of the source comparison",
     )
 

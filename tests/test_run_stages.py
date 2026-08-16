@@ -12,6 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import yaml
 from pydantic import ValidationError
 
 from tla_agent_bench.executor import OFFICIAL_ACCOUNTING_TOKENS, AgentKind
@@ -28,6 +29,8 @@ from tla_agent_bench.run.stages import (
     run_score_stage,
     stage_range,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
@@ -118,7 +121,7 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
 # The scored planner takes a task whose properties hold and whose package
 # carries a private behavior reference. The dataset decides the count, so
 # this states the count the current dataset yields.
-SCORED_TASK_COUNT = 112
+SCORED_TASK_COUNT = 118
 
 
 def test_default_scored_plan_requires_private_reference_inputs() -> None:
@@ -136,6 +139,30 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
         assert (
             task_root / "hidden-eval-data/behavior.cfg"
         ).is_file()
+
+
+def test_prospective_plan_requires_behavior_suitability(tmp_path: Path) -> None:
+    payload = yaml.safe_load((ROOT / "dataset/metadata.yaml").read_text())
+    selected = "abstract-thread-barrier"
+    for task in payload["tasks"]:
+        if task["task_id"] == selected:
+            task["properties"]["bounded_behavior_comparison"]["state"] = (
+                "satisfied"
+            )
+    summary = payload["summary"]["bounded_behavior_comparison"]
+    summary["satisfied"] = 1
+    summary["unknown"] -= 1
+    metadata_path = tmp_path / "metadata.yaml"
+    metadata_path.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    plan = plan_scored_evaluation(
+        metadata_path=metadata_path,
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        require_behavior_suitability=True,
+    )
+
+    assert plan.behavior_suitability_required
+    assert plan.task_ids == [selected]
 
 
 def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
@@ -169,6 +196,63 @@ def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
 
     assert summary["run_count"] == 1
     assert plan_path.read_bytes() == original
+
+
+def test_frozen_plan_must_match_the_requested_suitability_policy(
+    tmp_path: Path,
+) -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+    )
+    result_root = tmp_path / "results"
+    result_root.mkdir()
+    (result_root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="different behavior-suitability policy"):
+        run_evaluation(
+            result_root=result_root,
+            agent=AgentKind.CODEX,
+            seeds=[1],
+            start=Stage.PLAN,
+            through=Stage.PLAN,
+            preserve_existing_plan=True,
+            require_behavior_suitability=True,
+        )
+
+
+def test_prospective_plan_requires_the_scored_resource_profile(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(ValueError, match="scored resource profile"):
+        run_evaluation(
+            result_root=tmp_path / "results",
+            agent=AgentKind.CODEX,
+            seeds=[1],
+            start=Stage.PLAN,
+            through=Stage.PLAN,
+            require_behavior_suitability=True,
+            workers=1,
+        )
+
+
+def test_legacy_plan_file_omits_the_optional_policy_field(tmp_path: Path) -> None:
+    result_root = tmp_path / "results"
+    run_evaluation(
+        result_root=result_root,
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+        start=Stage.PLAN,
+        through=Stage.PLAN,
+    )
+
+    payload = json.loads((result_root / "plan.json").read_text(encoding="utf-8"))
+    assert "behavior_suitability_required" not in payload
 
 
 def test_run_evaluation_rejects_a_changed_dataset_digest(

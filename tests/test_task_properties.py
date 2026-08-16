@@ -71,15 +71,7 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     scored = {row.task_id for row in packages if row.scored}
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
     assert scored == set(plan.task_ids)
-    assert bounded - scored == {
-        "asynchronous-termination-abstraction",
-        "bosco-one-step-core",
-        "disruptor-mpmc",
-        "disruptor-spmc",
-        "linux-qspinlock",
-        "practical-smr-multipaxos",
-        "unodb-olc-upsert-erase",
-    }
+    assert bounded - scored == {"practical-smr-multipaxos"}
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:
@@ -148,15 +140,19 @@ def test_the_property_set_holds_only_the_four_derived_records() -> None:
     )
 
 
-def test_behavior_comparison_property_records_the_six_budget_failures() -> None:
+def test_legacy_behavior_comparison_records_are_unknown() -> None:
     metadata = load_model(METADATA, DatasetMetadata)
-    not_satisfied = {
+    legacy = {
         task.task_id
         for task in metadata.tasks
-        if task.properties[PropertyName.BOUNDED_BEHAVIOR_COMPARISON].state
-        is DatasetPropertyState.NOT_SATISFIED
+        if (
+            ROOT
+            / "dataset/tasks"
+            / task.task_id
+            / "analysis/bounded-behavior-comparison.yaml"
+        ).is_file()
     }
-    assert not_satisfied == {
+    assert legacy == {
         "asynchronous-termination-abstraction",
         "bosco-one-step-core",
         "disruptor-mpmc",
@@ -166,38 +162,22 @@ def test_behavior_comparison_property_records_the_six_budget_failures() -> None:
     }
 
 
-def test_behavior_comparison_record_becomes_unknown_after_an_input_change(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_legacy_behavior_comparison_record_is_unknown() -> None:
     package = ROOT / "dataset/tasks/linux-qspinlock"
     manifest = package / "hidden-eval-data/manifest.yaml"
     task = load_model(manifest, TaskSpec)
 
-    assert (
-        _bounded_behavior_comparison(package, task).state
-        is DatasetPropertyState.NOT_SATISFIED
-    )
-    current = build_metadata._behavior_comparison_inputs(package, task)
-    changed = {**current, "behavior_config_sha256": "0" * 64}
-    monkeypatch.setattr(
-        build_metadata,
-        "_behavior_comparison_inputs",
-        lambda _package, _task: changed,
-    )
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
         is DatasetPropertyState.UNKNOWN
     )
 
 
-def test_scored_planner_rejects_a_known_comparison_budget_failure() -> None:
-    try:
-        plan_scored_evaluation(
-            agent=AgentKind.CODEX,
-            seeds=[1],
-            task_ids=["linux-qspinlock"],
-        )
-    except ValueError as exc:
-        assert "not ready for scoring" in str(exc)
-    else:
-        raise AssertionError("the scored planner selected an unsuitable task")
+def test_legacy_scored_planner_preserves_a_frozen_task_identity() -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        task_ids=["linux-qspinlock"],
+    )
+
+    assert plan.task_ids == ["linux-qspinlock"]

@@ -22,12 +22,14 @@ from tla_agent_bench.tla.modules import stage1_input_digests  # noqa: E402
 from tla_agent_bench.task_package import (  # noqa: E402
     BOUNDED_BEHAVIOR_COMPARISON,
     BOUNDED_EXECUTION,
-    BEHAVIOR_CONFIG,
-    SOURCE_ADAPTER,
     TASK_INTERFACE,
     TASK_MANIFEST,
     package_root_from_manifest,
     task_manifests,
+)
+from tla_dataset_curator.behavior_suitability import (  # noqa: E402
+    BoundedBehaviorComparisonRecord,
+    record_is_current,
 )
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
@@ -159,22 +161,6 @@ def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
     )
 
 
-def _behavior_comparison_inputs(
-    package: Path,
-    task: TaskSpec,
-) -> dict[str, str | None]:
-    """Digest the package inputs that define one behavior comparison."""
-
-    inputs = stage1_input_digests(task, package)
-    for name, relative in (
-        ("source_adapter_sha256", SOURCE_ADAPTER),
-        ("behavior_config_sha256", BEHAVIOR_CONFIG),
-    ):
-        path = package / relative
-        inputs[name] = sha256_file(path) if path.is_file() else None
-    return inputs
-
-
 def _bounded_behavior_comparison(
     package: Path,
     task: TaskSpec,
@@ -187,46 +173,61 @@ def _bounded_behavior_comparison(
         )
     try:
         payload = yaml.safe_load(report.read_text(encoding="utf-8"))
-    except yaml.YAMLError:
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the bounded behavior comparison report is invalid YAML",
-            report,
-        )
+    except yaml.YAMLError as exc:
+        raise ValueError(
+            f"the bounded behavior comparison report is invalid YAML: {report}"
+        ) from exc
     if not isinstance(payload, dict):
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the bounded behavior comparison report is not a mapping",
-            report,
+        raise ValueError(
+            f"the bounded behavior comparison report is not a mapping: {report}"
         )
-    if payload.get("inputs") != _behavior_comparison_inputs(package, task):
+    if payload.get("schema_version") != "2.0":
         return _observation(
             DatasetPropertyState.UNKNOWN,
-            "the bounded behavior comparison record does not match the current "
-            "package records",
+            "the bounded behavior comparison uses a legacy evidence schema",
             report,
         )
-    if payload.get("comparison_attempted") is not True:
+    record = BoundedBehaviorComparisonRecord.model_validate(payload)
+    try:
+        current = record_is_current(record, package, task, repository=ROOT)
+    except (OSError, ValueError):
+        current = False
+    if not current:
         return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the source-derived control ran no behavior comparison",
+            DatasetPropertyState.UNKNOWN,
+            "the bounded behavior comparison record is stale",
             report,
         )
-    if payload.get("comparison_completed") is True:
+    setup_verdicts = (
+        record.checks.package_build,
+        record.checks.execution,
+        record.checks.multiple_state,
+    )
+    behavior_verdicts = (
+        record.checks.required_behavior,
+        record.checks.extra_behavior,
+    )
+    if setup_verdicts == ("pass", "pass", "pass") and behavior_verdicts == (
+        "pass",
+        "pass",
+    ):
         return _observation(
             DatasetPropertyState.SATISFIED,
-            "the source-derived control completed its bounded behavior comparison",
+            "the source-derived control passed both behavior directions",
             report,
         )
-    if payload.get("comparison_completed") is False:
+    if setup_verdicts == ("pass", "pass", "pass") and (
+        "resource_limit" in behavior_verdicts
+    ):
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
-            "the source-derived control exceeded the behavior comparison budget",
+            "the source-derived control reached a scored resource limit",
             report,
         )
     return _observation(
         DatasetPropertyState.UNKNOWN,
-        "the bounded behavior comparison report has no completion result",
+        "the source-derived control did not pass all prerequisite gates or "
+        "found a mismatch or infrastructure error",
         report,
     )
 

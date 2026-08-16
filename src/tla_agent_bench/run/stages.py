@@ -54,7 +54,7 @@ from ..executor import (
 )
 from ..io import sha256_file
 from ..models import StrictModel
-from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from ..task_package import (
     BEHAVIOR_CONFIG,
     SOURCE_ADAPTER,
@@ -120,6 +120,7 @@ class ScoredPlan(StrictModel):
     model: str
     reasoning_effort: Literal["low", "medium", "high", "max"]
     seeds: list[int]
+    behavior_suitability_required: bool = False
     task_ids: list[str]
     runs: list[PlannedScoredRun]
 
@@ -176,6 +177,7 @@ def plan_scored_evaluation(
     effort: str | None = None,
     seeds: list[int] | None = None,
     task_ids: list[str] | None = None,
+    require_behavior_suitability: bool = False,
 ) -> ScoredPlan:
     """Select scored tasks and make one planned run for each task and seed.
 
@@ -207,18 +209,15 @@ def plan_scored_evaluation(
         metadata_path,
         {PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED},
     )
-    # The first campaign predates the behavior-comparison property. Keep its
-    # unassessed tasks in a preserved plan, but remove every task for which a
-    # source-derived control gives negative evidence. A new campaign must
-    # select tasks whose property is satisfied before it freezes its plan.
-    selected = [
-        item
-        for item in selected
-        if item["properties"][PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value][
-            "state"
+    if require_behavior_suitability:
+        selected = [
+            item
+            for item in selected
+            if item["properties"][
+                PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
+            ]["state"]
+            == DatasetPropertyState.SATISFIED.value
         ]
-        != DatasetPropertyState.NOT_SATISFIED.value
-    ]
     implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
     for item in selected:
         unmet = sorted(
@@ -283,6 +282,7 @@ def plan_scored_evaluation(
         model=model,
         reasoning_effort=reasoning_effort,
         seeds=seeds,
+        behavior_suitability_required=require_behavior_suitability,
         task_ids=sorted(item["task_id"] for item in records),
         runs=runs,
     )
@@ -306,6 +306,7 @@ def validate_frozen_plan(
         effort=effort,
         seeds=seeds,
         task_ids=frozen.task_ids,
+        require_behavior_suitability=frozen.behavior_suitability_required,
     )
     frozen_identity = frozen.model_dump(exclude={"dataset_metadata_path"})
     current_identity = current.model_dump(exclude={"dataset_metadata_path"})
@@ -457,8 +458,10 @@ def score_archived_run(
     *,
     task_root: Path,
     evaluator_image: str = "tla-agent-bench:local",
-    workers: int = 1,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = SCORED_EVALUATOR_PROFILE.workers,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
 ) -> dict[str, Any]:
     """Apply the evaluator to one saved submission and update its record.
 
@@ -556,9 +559,11 @@ def run_score_stage(
     *,
     result_root: Path,
     evaluator_image: str = "tla-agent-bench:local",
-    workers: int = 1,
+    workers: int = SCORED_EVALUATOR_PROFILE.workers,
     rescore: bool = False,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
 ) -> StageOutcome:
     """Score every generated submission that does not already carry a score.
 
@@ -615,14 +620,17 @@ def run_evaluation(
     effort: str | None = None,
     tool_jar: Path | None = None,
     evaluator_image: str = "tla-agent-bench:local",
-    workers: int = 1,
+    workers: int = SCORED_EVALUATOR_PROFILE.workers,
     rescore: bool = False,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
     bootstrap_replicates: int = 10_000,
     preflight: int | None = None,
     generate_jobs: int | None = None,
     write_plan: bool = True,
     preserve_existing_plan: bool = False,
+    require_behavior_suitability: bool = False,
 ) -> dict[str, Any]:
     """Run a contiguous range of stages over one result root.
 
@@ -634,6 +642,14 @@ def run_evaluation(
     stages = stage_range(start, through)
     result_root = result_root.resolve()
     result_root.mkdir(parents=True, exist_ok=True)
+    if require_behavior_suitability and (
+        workers != SCORED_EVALUATOR_PROFILE.workers
+        or behavior_timeout_seconds
+        != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ):
+        raise ValueError(
+            "--require-behavior-suitability requires the scored resource profile"
+        )
 
     plan = plan_scored_evaluation(
         metadata_path=metadata_path,
@@ -642,6 +658,7 @@ def run_evaluation(
         effort=effort,
         seeds=seeds,
         task_ids=task_ids,
+        require_behavior_suitability=require_behavior_suitability,
     )
     plan_path = result_root / "plan.json"
     if preserve_existing_plan:
@@ -652,6 +669,13 @@ def run_evaluation(
         if not plan_path.is_file():
             raise ValueError(f"the existing plan is missing: {plan_path}")
         frozen = ScoredPlan.model_validate(read_json(plan_path))
+        if (
+            frozen.behavior_suitability_required
+            != require_behavior_suitability
+        ):
+            raise ValueError(
+                "the existing plan uses a different behavior-suitability policy"
+            )
         plan = validate_frozen_plan(
             frozen,
             metadata_path=metadata_path,
@@ -666,11 +690,17 @@ def run_evaluation(
                 "--preserve-existing-plan cannot use --preflight"
             )
         plan = _preflight_plan(plan, preflight)
-    if write_plan:
-        plan_path.write_text(
-            plan.model_dump_json(indent=2) + "\n", encoding="utf-8"
+    if write_plan and not preserve_existing_plan:
+        excluded = (
+            set()
+            if plan.behavior_suitability_required
+            else {"behavior_suitability_required"}
         )
-    elif not preserve_existing_plan and not task_ids:
+        plan_path.write_text(
+            plan.model_dump_json(indent=2, exclude=excluded) + "\n",
+            encoding="utf-8",
+        )
+    elif not write_plan and not preserve_existing_plan and not task_ids:
         raise ValueError(
             "--no-write-plan requires --preserve-existing-plan or --task-id"
         )
