@@ -6,22 +6,22 @@
 % paper/records/. This appendix names no hidden check, trace, or private module.
 
 This section provides supporting detail for Section~\ref{sec:results}. The
-first two subsections follow RQ1 and RQ2. The third states the planned RQ3
+first two subsections follow RQ1 and RQ2. The third states the pending pass@3
 protocol. The final subsection reports the evaluator controls.
 
 \subsection{RQ1: Capability and rejection points}
 \label{sec:appendix-rq1}
 
-Table~\ref{tab:survival} gives the gate counts for each AI agent. Both
-behavior columns read the same set of submissions that pass gates G1--G3.
+Table~\ref{tab:survival} gives the check counts for each AI agent. Both
+behavior columns read the same set of submissions that pass checks G1--G3.
 Thus, neither behavior direction is downstream of the other.
 
 \begin{table}[h]
 \centering
-\caption{Gate survival and official acceptance over all planned attempts.
-``1'' is the static gate, and ``1--3'' adds execution and vacuity. Gate ``4''
-decides $\Ssrc \subseteq \Sout$, and gate ``5'' decides
-$\Sout \subseteq \Ssrc$. ``Both'' requires gates 4 and 5. ``Official'' also
+\caption{Check survival and official acceptance over all planned attempts.
+``1'' is the static check, and ``1--3'' adds execution and nontrivial output.
+Check ``4'' decides $\Ssrc \subseteq \Sout$, and check ``5'' decides
+$\Sout \subseteq \Ssrc$. ``Both'' requires checks 4 and 5. ``Official'' also
 applies the accounting limit.}
 \label{tab:survival}
 \scriptsize
@@ -45,7 +45,7 @@ rejection. It keeps invalid submissions in the planned denominator.
 
 \begin{table}[h]
 \centering
-\caption{The first gate that rejects each of the \CampaignRuns{} planned
+\caption{The first check that rejects each of the \CampaignRuns{} planned
 attempts. Every attempt appears once.}
 \label{tab:failure-distribution}
 \scriptsize
@@ -53,14 +53,14 @@ attempts. Every attempt appears once.}
 \toprule
 First rejection & Runs \\
 \midrule
-Invalid submission, no gate runs & \InvalidSubmissions{} \\
+Invalid submission, no check runs & \InvalidSubmissions{} \\
 G1 static & \BuildFailures{} \\
 G2 execution & \ExecutionFailures{} \\
-G3 vacuity & \MultipleStateFailures{} \\
+G3 nontrivial output & \MultipleStateFailures{} \\
 G4 or G5, one direction & \OneDirectionOnly{} \\
 G4 and G5, both directions & \BidirectionalMismatch{} \\
 \midrule
-Passes all five gates & \EquivalencePasses{} \\
+Passes all five checks & \EquivalencePasses{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -117,25 +117,23 @@ and other copies. These results therefore do not measure contamination and do
 not identify a causal effect.
 % source: paper/records/clean-task-mix-findings.json
 
-\subsection{RQ3: Planned robustness study}
+\subsection{RQ3: Pending pass@3 study}
 \label{sec:appendix-rq3}
 
 \begin{todoframedblock}
-\textbf{TODO -- run and report the planned robustness study.}
-The new study will use the current matrix only to form three task strata:
-solved, mixed, and unsolved across the four configurations. The selection rule,
-random seed, task count per stratum, attempt count, and two token budgets must
-be fixed before the repeated results are read. The study will use
-\texttt{claude-opus-5} with the same prompt, tools, effort, harness, machine
-resources, and evaluator as the main study.
+\textbf{TODO -- run and report the pass@3 study.}
+Run three independent attempts for every configuration-task pair in the final
+task set. Keep the task input, tools, effort, harness, limits, and evaluator
+fixed. The run identifier distinguishes attempts; the providers expose no
+controlled sampling seed. Finalize all four configuration roots together and
+require three complete attempts before a group receives a pass@3 value.
 
-For each selected task and budget, the study will report success by attempt,
-pass@k as $k$ increases, variance across attempts, and the share of tasks that
-never pass. It will also report the first rejecting gate for every attempt and
-separate repeated prerequisite failures from repeated semantic failures. These
-measures test whether observed failures are stochastic or persistent under the
-fixed setup. They do not test a fundamental limit that applies to other prompts,
-tools, models, or training methods.
+Report pass@3 as the primary result. Also report the number of groups with
+zero, one, two, or three successful attempts, the first rejecting check for
+each attempt, and whether prerequisite or semantic failures repeat inside a
+group. These measures test repeated failure under the fixed setup. They do not
+establish a limit that applies to other prompts, tools, models, or training
+methods.
 \end{todoframedblock}
 
 \subsection{Control checks}

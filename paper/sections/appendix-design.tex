@@ -158,7 +158,7 @@ Generation ends before the evaluator mounts the hidden source. The language
 model process cannot read or write the repository.
 % source: docs/ARCHITECTURE.md; docs/EVALUATION.md sections 1 and 2
 
-The build gate generates an interface module for the agent output. It asks SANY
+The build check generates an interface module for the agent output. It asks SANY
 to resolve every required action and operator at its declared arity. The same
 interface defines the observable projection for both behavior directions. An
 agent output can therefore use a different internal representation without
@@ -166,7 +166,7 @@ changing the comparison contract.
 % source: src/tla_agent_bench/evaluator/scoring.py;
 % src/tla_agent_bench/interface.py
 
-Every TLC invocation uses its declared timeout. The execution gate uses the
+Every TLC invocation uses its declared timeout. The execution check uses the
 host worker setting. Each two-model behavior comparison uses one TLC worker to
 avoid contention for local TLC resources. The container launcher derives an
 outer deadline from the three declared TLC limits and a cleanup margin. The

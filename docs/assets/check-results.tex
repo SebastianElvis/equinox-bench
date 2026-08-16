@@ -1,4 +1,4 @@
-% Figure 4b: gate survival, the two behavior directions, and official
+% Figure 4b: check survival, the two behavior directions, and official
 % acceptance.
 %
 % Artwork source of truth. Rebuild the PDF that paper/figures/check-results.tex
@@ -7,13 +7,13 @@
 %
 % What the figure shows. Every point is a percentage of all planned attempts
 % for one language-model configuration.
-%   - Gates 1 to 3 are a chain, so a falling line joins them.
-%   - Gates 4 and 5 are the two directions of the equivalence check. The
+%   - Checks 1 to 3 are a chain, so a falling line joins them.
+%   - Checks 4 and 5 are the two directions of the equivalence check. The
 %     evaluator applies both to every scored submission, so the curve forks:
 %     each hollow mark measures one direction over the same input set, the runs
-%     that pass gate 3. Neither direction is downstream of the other.
+%     that pass check 3. Neither direction is downstream of the other.
 %   - The two arrows join where both directions hold. That join is bounded
-%     trace equivalence, and it is the acceptance rule.
+%     equivalence, and it is the acceptance rule.
 % The figure ends there. The 250,000-token accounting limit that follows is a
 % reporting rule and not an evaluator check, so it would add a sixth position
 % that no check produced. Each legend entry carries that official rate instead.
@@ -88,7 +88,7 @@
   % Figure 1b. Neither direction is downstream of the other. The join carries
   % no number, because it is the acceptance rule rather than a further gate.
   xticklabels={%
-    {1\\Static},{2\\Execu-\\tion},{3\\Vacuity},
+    {1\\Static},{2\\Execu-\\tion},{3\\Non-\\trivial},
     {4\\$\Ssrc{\subseteq}$\\$\Sout$},{5\\$\Sout{\subseteq}$\\$\Ssrc$},
     {Both\\hold}},
   xticklabel style={align=center, font=\scriptsize, text=inkmuted,
@@ -108,7 +108,7 @@
 ]
 
 % The band holds the two behavior directions. A hollow mark inside it is one
-% direction measured on the runs that pass gate 3, not a further stage of the
+% direction measured on the runs that pass check 3, not a further stage of the
 % curve, so no line joins the two marks or joins either mark to the curve.
 \fill[ctxgray, opacity=0.10]
   (axis cs:3.55,-4) rectangle (axis cs:5.45,101);

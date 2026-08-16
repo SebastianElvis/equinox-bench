@@ -22,11 +22,12 @@ post-training sources can reduce these limits.
 
 \paragraph{Experimental scope.}
 The current matrix has one attempt per configuration-task pair and does not vary
-the token budget. It therefore cannot estimate sampling variance, recovery,
-persistent failure, or the effect of more inference resources. RQ3 remains open
-until the repeated-run experiment in Section~\ref{sec:results-rq3} is complete.
-The tested configurations also combine a model, effort setting, and harness.
-Their results do not isolate one component or rank model families.
+the token budget. It therefore cannot measure repeated failure or the effect of
+more inference resources. RQ3 remains open until the pass@3 experiment in
+Section~\ref{sec:results-rq3} is complete. A separate controlled intervention
+is needed to measure a larger budget. The tested configurations also combine a
+model, effort setting, and harness. Their results do not isolate one component
+or rank model families.
 
 \paragraph{Evaluator coverage.}
 The positive controls reach both behavior verdicts for

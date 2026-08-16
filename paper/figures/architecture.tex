@@ -8,7 +8,7 @@
 %
 % Panel (b) presents the framework and carries no result of this campaign.
 % Section~\ref{sec:results} and Figure~\ref{fig:check-results} report what the
-% gates measured.
+% checks measured.
 \begin{figure*}[t]
   \centering
   \begin{subfigure}{\textwidth}
@@ -17,7 +17,7 @@
     \caption{Dataset construction. The curator imports 207 tasks from 52 pinned
     repositories. Source checks and one bounded TLC run admit 119 and retain
     88 recorded defects. The score plan uses 118 bounded tasks with complete
-    alias maps. Each scored task separates public input from hidden reference
+    alias maps. Each scored task separates task input from hidden evaluation
     data and uses generated aliases for source names.}
     \label{fig:dataset}
   \end{subfigure}
@@ -27,9 +27,9 @@
   \begin{subfigure}{\textwidth}
     \centering
     \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
-    \caption{Evaluation. The agent executor gives the public task input to the
+    \caption{Evaluation. The agent executor gives the task input to the
     agent and records its raw results. The evaluator combines those results
-    with the hidden evaluation data. It applies five gates and reports the
+    with the hidden evaluation data. It applies five checks and reports the
     pass rate and token efficiency.}
     \label{fig:evaluation}
   \end{subfigure}

@@ -4,24 +4,24 @@
 \label{sec:experiment}
 \label{sec:setup}
 
-The study moves from capability, to observable difficulty factors, to
-robustness. These questions separate three claims that a benchmark can support:
-how well current agents perform, which recorded task properties are associated
-with performance, and whether failures persist across samples and budgets. We
-state the questions first, then give the shared setup, and finally report the
-experiment and answer for each question.
+This section evaluates capability, task characteristics, and repeated-attempt
+robustness. These questions separate three claims: how well current agents
+perform, which recorded task properties are associated with performance, and
+whether failures repeat across attempts. Section~\ref{sec:experiment-shared}
+gives the shared setup. Section~\ref{sec:results} reports the evidence for each
+question.
 
 \subsection{Research questions}
 
-\paragraph{RQ1: Current capability.}
+\paragraph{RQ1 (Capability).}
 \emph{How capable are current AI agents at natural-language-to-TLA+
 formalization under semantic evaluation?} This question establishes the state
 of the field under a criterion that checks the transition relation. We compare
 four configurations with the same task set and acceptance rules. Pass@k and
-token efficiency measure final capability and cost. Gate survival shows where
+token efficiency measure final capability and cost. Check survival shows where
 the evidence for correctness decreases.
 
-\paragraph{RQ2: Observable difficulty factors.}
+\paragraph{RQ2 (Task characteristics).}
 \emph{Which observable benchmark characteristics are associated with agent
 success or failure?} A benchmark must provide insight beyond one aggregate
 rate. We stratify the fixed results by protocol family, observable-interface
@@ -29,17 +29,17 @@ size, domain, and a source-contamination proxy. We also compare the task sets
 that each configuration solves. This analysis measures association. It does
 not identify an internal or causal failure mechanism.
 
-\paragraph{RQ3: Robustness and persistent failure.}
-\emph{How robust is current agent performance, and how persistent are semantic
-failures across budgets and repeated attempts?} One result per agent-task pair
-cannot separate a persistent failure from sampling variation. RQ3 therefore
-needs an additional repeated-run experiment. It will measure recovery with
-more attempts, variation across runs, the share of persistent failures, the
-effect of a larger token budget, and changes between early-gate and semantic
-failures. Section~\ref{sec:results-rq3} records the required work and leaves the
-answer open.
+\paragraph{RQ3 (Repeated-attempt robustness).}
+\emph{Do failures repeat across independent attempts, and do repeated failures
+occur at the same evaluation check?} One result per configuration-task pair
+cannot separate a repeated failure from run-to-run variation. RQ3 therefore
+needs three attempts for every pair. It will measure pass@3, the distribution
+of successful attempts inside each group, and the stability of the first
+rejecting check. Section~\ref{sec:results-rq3} records the required work and
+leaves the answer open.
 
 \subsection{Shared experimental setup}
+\label{sec:experiment-shared}
 
 \paragraph{AI-agent configurations.}
 We evaluate two agent command-line interfaces with two models each. Claude Code
@@ -53,15 +53,17 @@ general.
 Each configuration makes \AttemptsPerTask{} attempt on each of the
 \TaskCount{} tasks, for \CampaignRuns{} planned attempts. The executors set no
 temperature and expose no sampling seed. Each final record pins the task,
-submission, tools, evaluator image, and limits. Generation uses only the public
-task input and sandboxed SANY and TLC services. The hidden reference becomes
+submission, tools, evaluator image, and limits. Generation uses only the task
+input and sandboxed SANY and TLC services. The hidden reference becomes
 available only after the agent exits.
 
 \begin{todoframedblock}
-\textbf{TODO -- replace pass@1 with audited pass@3 results before submission.}
-Complete and audit three attempts for each configuration-task pair. Regenerate
-all result macros, confidence intervals, figures, tables, and result text from
-the pass@3 records. Check each quantitative claim after regeneration.
+\textbf{TODO -- run and audit the pass@3 experiment before submission.}
+Complete three independent attempts for each configuration-task pair with the
+same prompt, tools, effort, limits, and evaluator. The run identifier records
+the attempt; the model providers expose no controlled sampling seed. Finalize
+the four result roots together. Then regenerate all result macros, intervals,
+figures, tables, and result text. Recheck every quantitative claim.
 \end{todoframedblock}
 
 \paragraph{Limits and attempt policy.}
@@ -78,16 +80,17 @@ tool limit, invalid submission, or over-budget result remains in the planned
 denominator. Appendix~\ref{sec:appendix-setup} gives the exact enforcement and
 retry rules.
 
-\paragraph{Common measures.}
-An official pass satisfies all five gates and the accounting limit. For one
-configuration and task, pass@k is one when any of its $k$ attempts passes.
-The present matrix uses $k=\ReportedK$. The reported pass@\ReportedK{} is the
-share of the \AttemptGroups{} configuration-task groups that pass. Gate
-survival uses all planned attempts. Token efficiency is the number of official
-passes per million recorded tokens, including fresh input, cache creation, and
-output but excluding cache reads.
+\paragraph{Experiment-specific measures.}
+An official pass satisfies all five checks and the accounting limit. The
+present audited matrix uses $k=\ReportedK$. The pending experiment will use
+$k=3$, and a configuration-task group will pass when any of its three attempts
+passes. A group with fewer than three complete attempts will receive no pass@3
+value. Check survival will use all eligible planned attempts. Token accounting
+will include fresh input, cache creation, and output, but it will exclude cache
+reads.
 
-We report 95\% percentile intervals from 10,000 bootstrap samples over tasks.
-Each sample keeps all configurations for a selected task together. These
+We form 95\% percentile intervals by resampling tasks 10,000 times. Each sample
+keeps every configuration and the complete attempt group for a selected task
+together. The 10,000 samples are resampled task sets, not new agent runs. These
 intervals measure sensitivity to task selection inside EQUINOX. The tasks are
 not a probability sample of all protocols.

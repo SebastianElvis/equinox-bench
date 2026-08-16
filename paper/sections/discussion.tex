@@ -1,34 +1,36 @@
-\section{Discussion}
+\section{Discussion and conclusion}
 \label{sec:discussion}
+\label{sec:conclusion}
 
-EQUINOX changes the evidence behind a success claim. It does not ask only
-whether an agent wrote executable TLA+. It asks whether the generated and
-reference transition systems admit the same observable behavior at a finite
-scope. This distinction reduces the observed rate from
-\MultipleStateRate\% after nontrivial execution to \EquivalenceRate\% after
-equivalence. The result shows that current evaluations can measure different
-capabilities even when they use the same generated output.
+Natural-language-to-TLA+ formalization needs semantic evaluation because an
+executable module can describe the wrong protocol. EQUINOX checks whether the
+generated and source transition systems admit the same observable behavior at
+a finite scope. In the current audited matrix, this criterion reduces the
+observed rate from \MultipleStateRate\% after nontrivial execution to
+\EquivalenceRate\% after equivalence. The aggregate pass@\ReportedK{} is
+\OverallPassAtK\%. The pending pass@3 experiment will replace these interim
+values and answer the repeated-attempt question.
 
-The task analysis gives a second insight. Performance is not spread uniformly
-through the benchmark. It is higher for smaller observable interfaces, and the
-four configurations solve strongly overlapping task sets. These patterns do
-not explain internal model behavior. Protocol family, interface size, domain,
-and source group vary together. The evidence supports controlled experiments on
-these variables, not a claim that one variable causes failure.
+The study gives more than one aggregate rate. Most outputs that reach the
+semantic checks disagree with the hidden source, often in both directions.
+Performance is also higher for smaller observable interfaces, and the four
+configurations solve strongly overlapping task sets. Protocol family,
+interface size, domain, and source group vary together. These observations
+identify variables for controlled study, but they do not explain why an agent
+fails.
 
-The measured weaknesses define a grounded research agenda. First, an agent
-needs behavior-level feedback that is independent of its own output. Most
-completed disagreements fail both inclusion directions, so a repair method must
-test behavior that the output must allow and behavior that it must reject.
-Second, the agent executor must validate the required submission before generation
-ends; otherwise useful work can produce no scorable artifact. Third, benchmark
-coverage should grow through new source projects and controlled task variants
-that separate interface size from protocol family. Finally, repeated-run and
-budget-controlled experiments must determine whether hard tasks are stable or
-stochastic. The present token association cannot answer that question, because
-the experiment does not vary the budget.
+The measured weaknesses define a research agenda. An agent needs independent
+behavior feedback that tests both required and forbidden behavior. The agent
+harness must also validate the required submission before generation ends, or
+useful work can produce no scorable artifact. Benchmark coverage should grow
+through new source projects and controlled task variants that separate
+interface size from protocol family. Repeated-attempt studies must determine
+whether hard tasks fail consistently. A separate controlled intervention is
+needed to measure the effect of a larger token budget.
 
 These conclusions remain bounded. An EQUINOX pass means agreement with one
 published module, over one observable interface, at one finite scope. It does
 not establish unbounded correctness or a unique interpretation of the prose.
-The benchmark is valuable because it makes this claim explicit and testable.
+This explicit claim is a foundation for trustworthy AI-assisted protocol
+design: the community must check not only that an agent produces a formal
+artifact, but also that the artifact states the intended system.

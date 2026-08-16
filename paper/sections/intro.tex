@@ -4,7 +4,7 @@
 \section{Introduction}
 \label{sec:intro}
 
-\paragraph{Motivation and state of the art.}
+\paragraph{Motivation and prior work.}
 TLA+ lets engineers state the allowed behaviors of a concurrent or distributed
 system, and TLC explores the reachable states at a finite scope
 \citep{lamport1994tla,lamport2002specifying,yu1999tlc}. PlusCal provides an
@@ -25,7 +25,6 @@ However, a checker is useful only when its acceptance criterion matches the
 task. An agent that reviews its own reasoning does not reliably supply this
 guarantee \citep{huang2024selfcorrect}.
 
-\paragraph{The evaluation gap.}
 A TLA+ specification denotes a set of behaviors. A generated module is wrong
 if it omits required behavior, admits forbidden behavior, or does both. Syntax,
 execution, and selected properties provide useful evidence, but they do not
@@ -38,7 +37,7 @@ reference during training. Contamination is a design risk, not the main
 technical contribution of this paper, but an evaluation must report how it
 handles that risk.
 
-\paragraph{How EQUINOX closes the gap.}
+\paragraph{The EQUINOX benchmark (Section~\ref{sec:design}).}
 EQUINOX adopts two-way equivalence, an established evaluation idea in
 autoformalization \citep{liu2025beq,poiroux2025autoformalization,
 thakur2025clever}. It applies that idea to executable transition systems. Let
@@ -58,15 +57,15 @@ records source provenance and reports a contamination proxy instead of claiming
 that public sources are unseen. Section~\ref{sec:design-curation} gives the
 construction and quality controls.
 
-We then run a controlled empirical study of four AI-agent configurations
-(Section~\ref{sec:experiment}). The study asks how capable current agents are
-under semantic evaluation, and which observable task properties are associated
-with success. It also defines a robustness question that needs an additional
-repeated-run experiment. We release the tasks, submissions, evaluator controls,
-and privacy-safe records so that later work can reproduce the current results
-and extend that experiment.
+\paragraph{Evaluation (Section~\ref{sec:experiment}).}
+We run a controlled empirical study of four AI-agent configurations. The study
+asks how capable current agents are under semantic evaluation and which
+observable task properties are associated with success. A planned pass@3
+experiment will test whether failures repeat across independent attempts. We
+release the tasks, submissions, evaluator controls, and privacy-safe records so
+that later work can reproduce and extend the study.
 
-\paragraph{What we learn.}
+\paragraph{What we learn (Section~\ref{sec:results}).}
 The first finding is that current semantic performance is weak. The aggregate
 pass@\ReportedK{} is \OverallPassAtK\%, while a criterion that stops after
 nontrivial execution would report \MultipleStateRate\%. The gap is evidence
@@ -76,4 +75,4 @@ is concentrated in a small part of the task set. Of the \TaskCount{} tasks,
 most four observable variables pass \SmallInterfaceRate\%, compared with
 \LargeInterfaceRate\% for larger interfaces. These are associations, not
 causal explanations. They motivate stronger behavior feedback, controlled
-studies of task complexity, and a repeated-run study of failure persistence.
+studies of task complexity, and the planned repeated-attempt experiment.

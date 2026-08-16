@@ -2,7 +2,7 @@
 %
 % Shape: a three-part, full-width table. One column names the formal output
 % language and one gives the task count. Each evaluation check keeps its own
-% column, and the check names match the five gates in
+% column, and the check names match the five checks in
 % Section~\ref{sec:design-gates}. The names are language-neutral because the
 % rows use several formal languages. A dash marks a check that the output makes
 % meaningless.
@@ -16,7 +16,7 @@
 %     from the tlaplus/examples repository. The natural-language input is the
 %     comment text already inside each module. SANY parses the output and TLC
 %     runs it against the shipped configuration. BLEU, ROUGE-L, and edit
-%     distance are reported as surface metrics. No vacuity check, no
+%     distance are reported as surface metrics. No nontrivial-output check, no
 %     equivalence check, and no contamination control. The follow-up papers name this benchmark FormalLM.
 %   TLA-Prover (arXiv 2606.06133, ICSOFT 2026 pages 627--636): method paper,
 %     30 held-out modules whose names are disjoint from the training modules.
@@ -73,7 +73,7 @@
 %     descriptions from the formal artifacts. Scoring is the verifier exit
 %     status as Pass@k. The paper names TLC but publishes no configuration, no
 %     bounds, and no statement of what TLC was asked to check, so the property
-%     column stays unreported. No vacuity check, no equivalence check, and no
+%     column stays unreported. No nontrivial-output check, no equivalence check, and no
 %     contamination control.
 %   Mao et al. (ICSE 2025 pages 642--654): 18 protocols. The reference models
 %     come from the Tamarin repository and the descriptions come from RFCs,
@@ -118,16 +118,20 @@
 \centering
 \begin{threeparttable}
 \caption{Benchmarks that turn a natural-language description into a formal
-specification. The last six columns show whether the evaluator checks static
-validity, execution, properties, vacuity, equivalence with a hidden reference,
-and training contamination. A dash marks a check that does not apply.}
+specification. The five evaluation columns show which forms of evidence the
+acceptance criterion establishes. The final column reports training
+contamination control. A dash marks evidence that does not apply.}
 \label{tab:benchmark-comparison}
 \scriptsize
 \setlength{\tabcolsep}{1.8pt}
 \renewcommand{\arraystretch}{1.0}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}rcccccc@{}}
 \toprule
-Work & \makecell{Formal\\output} & Tasks & \makecell{Static\\check} & Execution & \makecell{Property\\check} & \makecell{Vacuity\\check} & Equivalence & \makecell{Contamination\\control} \\
+\multicolumn{3}{c}{Benchmark} &
+\multicolumn{5}{c}{Evaluation evidence} &
+\multicolumn{1}{c}{Data control} \\
+\cmidrule(lr){1-3}\cmidrule(lr){4-8}\cmidrule(l){9-9}
+Work & \makecell{Formal\\output} & Tasks & \makecell{Static\\validity} & Execution & \makecell{Selected\\properties} & \makecell{Nontrivial\\output} & Equivalence & \makecell{Contamination\\control} \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ TLA+ specification}
 FormalLM~\citep{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
@@ -146,12 +150,14 @@ CrypFormBench~\citep{li2026crypformbench} & 7 verifier languages & 700 & \cmark 
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\scriptsize
-\item \cmark~yes; \xmark~no; \nmark~not reported. EQUINOX checks
+\item \cmark~yes; \xmark~no; \nmark~not reported. A mark can denote a direct
+  check or evidence entailed by a stronger criterion. EQUINOX checks
   $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$ over the declared
   observable variables at one finite scope
   (Section~\ref{sec:design-gates}). This equivalence entails property and
-  vacuity agreement over those variables. Agreement on selected properties
-  does not establish equivalence. Contamination control means that the work
+  nontriviality agreement over those variables. Agreement on selected
+  properties does not establish equivalence. Contamination control means that
+  the work
   measures or limits training contamination of its reference artifacts. It
   does not establish that contamination is absent
   (Appendix~\ref{sec:limitations}).

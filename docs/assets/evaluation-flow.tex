@@ -1,13 +1,13 @@
 % Panel (b) of Figure 1: the agent flow and the evaluator flow.
 % Build with: cd docs/assets && pdflatex evaluation-flow.tex
 %
-% The dataset contains the public task input and the hidden evaluation data.
+% The dataset contains the task input and the hidden evaluation data.
 % The upper flow shows only data that the agent can access. The agent executor
 % runs the agent and its TLA+ tools. The agent reads the task input and writes
 % the raw results.
 %
 % The lower flow starts after the agent exits. The evaluator reads the raw
-% results and the hidden evaluation data. It applies all five gates and writes
+% results and the hidden evaluation data. It applies all five checks and writes
 % the evaluation results. The colors keep the access rule explicit: teal data
 % is visible to the agent, and rose data stays private to the evaluator.
 \documentclass[11pt,border=1pt]{standalone}
@@ -65,23 +65,23 @@
 \node[anchor=north west, text=slate, inner sep=0pt] at (3.55,-2.18)
   {\fontsize{9.2}{10.2}\selectfont\bfseries \faFilter\ EVALUATOR FLOW};
 
-% The gates taper from left to right. Gates 4 and 5 use the same eligible
-% submissions. They therefore branch from gate 3 and join at the equality.
+% The checks taper from left to right. Checks 4 and 5 use the same eligible
+% submissions. They therefore branch from check 3 and join at the equality.
 \node[bx, draw=rose, line width=0.9pt, fill=rosebg,
       text width=8.30cm, minimum height=1.52cm] (evaluator) at (3.55,-2.58) {};
 \node[lbl, anchor=north west, align=left, inner sep=0pt, text=rose]
       at (3.72,-2.74)
   {\hdi{\faFilter\ EVALUATOR}};
 
-% One tapered shape holds the three prerequisite gates. Divider lines retain
-% the gate order without adding nested boxes.
+% One tapered shape holds the three prerequisite checks. Divider lines retain
+% the check order without adding nested boxes.
 \path[draw=rose!55, fill=rosebg2, line width=0.5pt, rounded corners=1.6pt]
   (3.82,-3.18) -- (7.64,-3.36) -- (7.64,-3.66) -- (3.82,-3.86) -- cycle;
 \draw[draw=rose!45, line width=0.4pt] (5.18,-3.24) -- (5.18,-3.79);
 \draw[draw=rose!45, line width=0.4pt] (6.46,-3.30) -- (6.46,-3.72);
-\node[lbl] at (4.50,-3.52) {\hdi{1}\ static};
-\node[lbl] at (5.82,-3.52) {\hdi{2}\ TLC run};
-\node[lbl] at (7.05,-3.52) {\hdi{3}\ vacuity};
+\node[lbl] at (4.50,-3.52) {\hdi{Static}};
+\node[lbl] at (5.82,-3.52) {\hdi{TLC}};
+\node[lbl] at (7.05,-3.52) {\hdi{Vacuity}};
 
 \coordinate (fork) at (7.82,-3.52);
 \node[lbl, anchor=west, inner sep=1pt] (g4) at (8.08,-3.29)

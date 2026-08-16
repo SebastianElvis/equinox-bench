@@ -6,16 +6,16 @@
 
 The analysis includes all \CampaignRuns{} planned attempts.
 \InvalidSubmissions{} submissions fail package validation and remain in the
-denominator. \EquivalencePasses{} attempts pass all five gates. The accounting
+denominator. \EquivalencePasses{} attempts pass all five checks. The accounting
 limit removes \FiveCheckBudgetExclusions{} of them and leaves \OfficialPasses{}
 official passes.
 
-\subsubsection{RQ1: Current capability}
+\subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
 
-\textbf{Current agents show weak semantic capability under EQUINOX.}
+\textbf{End-to-end semantic success is low.}
 Figure~\ref{fig:rq1} reports pass@\ReportedK{}, token efficiency, and survival
-through the five gates for every tested configuration.
+through the five checks for every tested configuration.
 
 \input{figures/rq1-results}
 
@@ -27,12 +27,13 @@ configuration rate is \OpusPassAtK\%, but all task-clustered intervals overlap.
 The experiment therefore establishes a low level and does not order any pair of
 configurations.
 
+\paragraph{Token use does not identify a budget effect.}
 Successful attempts use a median of \PassedMedianTokens{} tokens and failed
 attempts use \FailedMedianTokens{}. This \FailedPassedTokenRatio{}-fold
 difference is descriptive. A difficult task can cause both more work and a
 failed result, so the comparison does not estimate the effect of more budget.
 
-\paragraph{Where the evidence decreases.}
+\paragraph{Most scored disagreements occur at the semantic checks.}
 Validity is not the main semantic barrier. G1 accepts \BuildSurvivors{}
 attempts, and G2 and G3 leave \MultipleStateSurvivors{} executable,
 nontrivial outputs. Of the \CompletedBehaviorComparisons{} attempts that
@@ -41,12 +42,13 @@ reference. \BidirectionalMismatch{} omit required behavior and admit extra
 behavior at the same time. The evaluator therefore detects a transition from
 valid TLA+ to wrong protocol behavior, not only a syntax-repair problem.
 
-Delivery remains a separate loss. \InvalidSubmissions{} attempts reach no gate,
+\paragraph{Submission delivery causes a separate loss.}
+\InvalidSubmissions{} attempts reach no check,
 including \MissingRequiredFileRuns{} that omit a required file. These outcomes
 measure the full agent configuration, including its harness, because the agent
 can do substantial work and still provide no scorable output.
 
-\paragraph{How much a weaker criterion overstates capability.}
+\paragraph{A weaker criterion overstates capability.}
 \label{sec:results-instrument}
 A criterion that stops after G3 accepts \MultipleStateSurvivors{} attempts, or
 \MultipleStateRate\% of the planned matrix. Equivalence accepts
@@ -62,16 +64,17 @@ passes per million tokens. Most outputs that reach semantic evaluation do not
 match the hidden reference. A nontrivial-execution criterion would overstate
 equivalence by \BuildBehaviorGap{} percentage points.
 
-\subsubsection{RQ2: Observable difficulty factors}
+\subsubsection{RQ2 (Task characteristics)}
 \label{sec:results-protocols}
 
-\textbf{Success is associated most strongly with observable-interface size,
-and the tested configurations tend to solve the same tasks.}
+\textbf{Performance varies across task characteristics, but the tested
+configurations tend to solve the same tasks.}
 Figure~\ref{fig:rq2} shows protocol-family rates and overlap between solved
 task sets.
 
 \input{figures/rq2-results}
 
+\paragraph{Performance varies across protocol families.}
 The \TaskCount{} tasks cover \ProtocolFamilies{} protocol families. The best
 family passes \BestFamilyRate\% of its planned attempts, while
 \ZeroPassFamilies{} family receives no pass. Even the configuration with the
@@ -80,7 +83,7 @@ contain \LeaderZeroFamilyTasks{} tasks. These family rates describe the fixed
 collection. Their task counts are too small and too confounded for causal
 claims.
 
-\paragraph{Interface size and source contamination.}
+\paragraph{Interface size gives the largest recorded association.}
 The \SmallInterfaceTasks{} tasks with at most four observable variables pass
 \SmallInterfaceRate\%. The \LargeInterfaceTasks{} tasks with larger interfaces
 pass \LargeInterfaceRate\%, a gap of \InterfaceSizeGap{} points. Tasks from the
@@ -91,7 +94,7 @@ contains more small-interface tasks. Within an interface band, its
 \LargeExposureGap{} points. This proxy cannot show whether any model saw a
 source during training.
 
-\paragraph{Overlap between configurations.}
+\paragraph{The configurations fail on overlapping task sets.}
 \NeverPassTasks{} of the \TaskCount{} tasks receive no pass from any tested
 configuration. The union contains only \UnionPassTasks{} solved tasks, and
 \texttt{claude-opus-5} solves \OpusSolved{} of them. The other three
@@ -104,23 +107,22 @@ recorded split. Source-group differences become small after interface size is
 held fixed. These associations identify useful variables for controlled
 follow-up studies, but they do not identify why an agent fails.
 
-\subsubsection{RQ3: Robustness and persistent failure}
+\subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}
 \label{sec:results-failure}
 
-The current matrix contains one attempt per configuration-task pair and one
-budget policy. It can report baseline failures, but it cannot estimate recovery
-across attempts, run-to-run variance, persistence, or the effect of a larger
-budget. We therefore do not answer RQ3 from these records.
+The current matrix contains one attempt per configuration-task pair. It can
+report baseline failures, but it cannot show whether a failure repeats or
+whether the first rejecting check changes across attempts. We therefore do not
+answer RQ3 from these records.
 
 \begin{todoframedblock}
-\textbf{TODO -- complete RQ3 before submission.}
-Fix a task-selection rule before the new results are read. Select a stratified
-subset from tasks that the current matrix marks as solved, mixed, and unsolved.
-Run \texttt{claude-opus-5} for a fixed and reported number of attempts at the
-current budget and at one larger budget. Keep the prompt, tools, effort, and
-harness fixed. Report pass@k recovery, run-to-run variance, the share of tasks
-that fail every attempt, and the first rejecting gate for each repeated run.
-Replace this box with the direct RQ3 answer. Limit the conclusion to this tested
-setup; repeated failure is not proof of a fundamental capability limit.
+\textbf{TODO -- replace this block with the audited pass@3 result.}
+Run three independent attempts for every configuration-task pair in the final
+task set. Keep the prompt, tools, effort, harness, limits, and evaluator fixed.
+Report pass@3 as the primary result. Also report the number of groups with zero,
+one, two, or three successful attempts and whether the first rejecting check is
+stable inside each group. Regenerate every RQ1 and RQ2 value from the same
+campaign. Describe a three-attempt failure only as a repeated failure in this
+setup, not as a fundamental capability limit.
 \end{todoframedblock}

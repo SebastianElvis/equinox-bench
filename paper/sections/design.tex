@@ -14,77 +14,55 @@ and hidden evaluation data. Its lower panel shows how an agent executor and a
 private evaluator use those two parts.
 
 The benchmark has two main components. The evaluation pipeline turns raw agent
-output into gate verdicts and capability measures. Dataset construction creates
-tasks that provide enough public information for generation and enough private
-information for equivalence. We describe the pipeline first because its
-requirements determine the task design.
+output into check results and capability measures. Dataset construction creates
+task input for generation and hidden evaluation data for equivalence. We
+describe the pipeline first because its
+requirements determine the task design. Section~\ref{sec:design-evaluation}
+defines the evaluator. Section~\ref{sec:design-curation} explains how a
+published specification becomes a task.
 
 \subsection{Evaluation pipeline}
 \label{sec:design-evaluation}
 
-The pipeline has separate generation, scoring, and reporting stages. The agent
-executor gives the agent the task input and sandboxed SANY and TLC tools.
-Generation ends before the evaluator mounts the hidden reference. The private
-evaluator then scores the saved output with pinned tools in an isolated
-container. It removes private paths, hidden module names, and TLC traces from
-public records. A saved submission can be scored again without a new generation
-run.
-Appendix~\ref{sec:appendix-isolation} gives the workspace, sandbox, and
-public-record details.
-
-\paragraph{Five gates.}
+\paragraph{Criterion and checks.}
 \label{sec:design-gates}
-
-Each gate asks one question, and a submission passes only if all five gates
-pass. The evaluator records every verdict that it can decide and never compares
-source text. G1--G3 form a validity chain. G1 validates the package and uses
-SANY to resolve the required interface. G2 uses TLC to execute the generated
-transition system at the task scope. G3 requires at least two distinct states
-and rejects an inert system. These checks establish nontrivial execution, not
-agreement with the intended protocol.
-
-Two-way equivalence is an established semantic criterion for generated formal
+Two-way equivalence is an established criterion for generated formal
 statements \citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}. EQUINOX adapts it to executable TLA+ transition systems. Let
-\Ssrc{} and \Sout{} denote the behaviors of the source and the agent output,
-projected on the declared observable variables at the finite scope. G4 and G5
-implement the two directions:
+thakur2025clever}. EQUINOX applies it to transition systems at a declared
+finite scope. Let \Ssrc{} and \Sout{} be the hidden source and output behaviors
+after projection on the observable variables. Acceptance requires
+\(\Ssrc=\Sout\), which combines \(\Ssrc\subseteq\Sout\) for omitted behavior
+and \(\Sout\subseteq\Ssrc\) for extra behavior. One direction alone can accept
+a system that allows too much or too little behavior.
 
-\begin{description}
-\item[G4, equivalence check, required behavior.] The evaluator checks
-\(\Ssrc\subseteq\Sout\). Failure means that the agent output omits behavior
-that the source admits.
+Five checks implement this criterion. G1 validates the package and interface.
+G2 executes the output with TLC. G3 requires at least two states. These checks
+establish nontrivial execution, not semantic agreement. G4 checks
+\(\Ssrc\subseteq\Sout\), and G5 checks \(\Sout\subseteq\Ssrc\). G4 and G5 use
+the same eligible submissions, so they are not a chain.
 
-\item[G5, equivalence check, extra behavior.] The evaluator checks
-\(\Sout\subseteq\Ssrc\). Failure means that the agent output admits behavior
-that the source excludes.
-\end{description}
+The generated wrapper in Figure~\ref{fig:wrapper} lets one module drive while
+the other matches each observable step. Swapping the instances checks the
+other direction. The comparison permits stuttering. For state outside the
+observable contract, the evaluator instead checks inclusion between projected
+finite state graphs. An incomplete comparison cannot pass. Equality also
+entails agreement on every stutter-insensitive property over the observed
+variables at this scope; selected properties do not entail equality.
 
-The evaluator applies G4 and G5 to the same eligible submissions. They are not
-a chain, and acceptance requires both. Thus, an accepted output satisfies
-\(\Ssrc=\Sout\) at the declared scope. One direction is insufficient. An output
-that admits every behavior can pass G4, while an output that admits too little
-can pass G5. Figure~\ref{fig:wrapper} shows how EQUINOX implements one
-direction; exchanging the two module instances implements the other.
+\paragraph{Isolation.}
+The agent receives only the task input and sandboxed SANY and TLC tools. After
+generation ends, a private evaluator mounts the hidden source and scores the
+saved output in an isolated container. Public records remove private paths,
+hidden names, and TLC traces. Appendix~\ref{sec:appendix-isolation} gives the
+isolation and record details.
 
-Equivalence also subsumes a separate property check at this scope. If
-\(\Ssrc=\Sout\), the modules satisfy the same stutter-insensitive properties
-over the observed variables. The converse fails because a selected property
-set can leave transitions unconstrained. This distinction marks the transition
-from validity evidence to semantic evidence.
-
-\paragraph{Behavior inclusion with TLC.}
-\label{sec:design-inclusion}
-
-TLC checks invariants over one reachable state space; it does not directly
-decide language inclusion between modules. For one direction, the evaluator
-creates a product module that instantiates both protocols over shared observable
-variables. One instance drives the exploration. A Boolean variable starts true
-when the target cannot match the driver's initial state and latches true when
-the target cannot match an observable step. TLC checks that the variable remains
-false. A violation is a driver behavior outside the target set. Exhaustive
-exploration without a violation proves inclusion at the declared finite scope.
-Exchanging the driver and target gives the other direction.
+\paragraph{Measures.}
+\label{sec:design-report}
+EQUINOX reports official-pass rate and official passes per million recorded
+tokens. The first measures capability; the second measures token efficiency.
+Check survival is a diagnostic, not a correctness metric. Section~\ref{sec:experiment}
+defines the attempt count, pass@k rule, denominator, and token accounting for
+this study.
 
 \begin{figure}[t]
 \centering
@@ -95,29 +73,21 @@ Exchanging the driver and target gives the other direction.
 ---- MODULE BehaviorSourceToAgentOutput ----
 VARIABLES <observable>, behaviorViolation
 
-\* Name the visible variables and then all variables.
 observableVars == <<observable>>
 allVars == <<observable, behaviorViolation>>
 
-\* Load the reference and the agent output as modules.
 Source == INSTANCE <source>      WITH ...
 Target == INSTANCE <agentOutput> WITH ...
 
-\* Source!Init calls Init in Source. /\ means "and."
-\* Set the flag if the same state is not (~) valid in Target.
 Init ==
   /\ Source!Init
   /\ behaviorViolation = ~Target!Init
 
-\* Source!Next calls Next in Source; \/ means "or."
-\* Move Source. Then ' sets the flag's next value.
-\* The flag becomes true if Target cannot match the move.
 Next ==
   /\ (Source!Next \/ UNCHANGED observableVars)
   /\ behaviorViolation' = (behaviorViolation \/
        ~(Target!Next \/ UNCHANGED observableVars))
 
-\* [] repeats Next. The last line checks the flag stays false.
 Spec == Init /\ [][Next]_allVars
 BehaviorAgreement == ~behaviorViolation
 ====
@@ -142,7 +112,7 @@ instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
 .3 prompt{.}md.
 .3 interface{.}yaml.
 .3 configurations/.
-.2 hidden-eval-data/\DTcomment{private evaluator metadata}.
+.2 hidden-eval-data/\DTcomment{hidden evaluation data}.
 .3 manifest{.}yaml.
 .3 source-adapter{.}yaml.
 .3 behavior{.}cfg.
@@ -161,38 +131,19 @@ hide source names.}
 \end{minipage}
 \end{figure}
 
-This construction permits stuttering on both sides. It therefore compares
-observable behaviors without requiring the agent output to use the source's
-internal state or step granularity. If a module declares state outside the
-observable contract, the evaluator instead extracts both finite state graphs
-and checks trace-language inclusion after projection. Both methods are
-exhaustive at the declared scope. A comparison that does not complete cannot
-pass. Appendix~\ref{sec:appendix-isolation} gives additional interface and
-evaluator-isolation details.
-
-\paragraph{Metrics and reporting.}
-\label{sec:design-report}
-
-Each gate records whether the agent output passes its criterion. The primary
-rate counts only an official pass as success. All planned attempts remain in
-the denominator.
-
-The pipeline produces two types of measure. Gate survival is the share of all
-planned attempts that reach a given validity milestone. G4 and G5 also report
-directional success over the submissions that reach both behavior checks.
-Pass@k is the share of task groups with at least one official pass in $k$
-attempts. Token efficiency is the number of official passes per million
-recorded tokens. Success and efficiency are separate dimensions: more token use
-does not by itself show greater capability. Section~\ref{sec:experiment}
-defines the experiment-specific denominator and accounting rules.
-
 Having defined the evaluation method, we now describe how we construct tasks
 that satisfy its requirements.
 
-\subsection{Dataset construction}
+\subsection{From a published specification to a task}
 \label{sec:design-curation}
 
-\paragraph{Source and scope.}
+Task construction follows the artifact-derived method used by executable
+software benchmarks \citep{just2014defects4j,tomassi2019bugswarm,
+silva2024gitbugjava}. EQUINOX starts from an existing executable artifact and
+builds task input and hidden evaluation data around it. The benchmark
+does not write a new transition system from a prose description.
+
+\paragraph{Published source and validation.}
 The repository contains 207 task packages from 52 public repositories. The
 scored set contains \TaskCount{} tasks from executable TLA+ or PlusCal modules.
 The importer pins one revision, copies each source and its dependencies without
@@ -201,16 +152,17 @@ bytes as the reference. EQUINOX therefore measures agreement with a published
 transition system, not with a reference that a curator wrote from the prompt.
 A hash proves file identity; it does not prove that the source model is correct.
 
-\paragraph{Selection and quality control.}
 A task enters the benchmark only after a bounded TLC run finishes within the
 curator budget and reaches every declared action. This decision occurs before
 any AI agent run and cannot depend on AI agent performance. A failed source
 stays a recorded curation result rather than becoming an easier task. Curators
 may add namespaces, adapters, and finite configurations, but they may not add
-or repair protocol transitions. Appendix~\ref{sec:appendix-admission} groups
-the 13 source checks and gives the admission results.
+or repair protocol transitions. The 13 source checks cover four concerns:
+legal release, executable behavior, task scope, and source integrity.
+Appendix~\ref{sec:appendix-admission} lists the checks and gives the admission
+results.
 
-\paragraph{Task design and hidden evaluation data.}
+\paragraph{Task transformation and responsibilities.}
 The AI agent receives a prompt, an observable interface, and finite
 configurations. Curators write the prompt from project documentation and record
 how each requirement maps to that documentation. A scored prompt contains no
@@ -218,15 +170,22 @@ TLA+ fragment, citation, protocol name, or distinctive source identifier. This
 rule makes the task a formalization problem rather than a transcription
 problem.
 
+The source project supplies the transition system. Scripts generate
+namespaces, aliases, interfaces, hashes, and metadata. Curators derive the
+prompt, source adapter, and finite configuration from source records. No
+model-generated transition system becomes a scoring reference, and agent
+results never change task admission.
+
 Behavior comparison still requires shared names. The observable interface
 therefore lists the constants, variables, actions, and operators that a
 submission must declare. The curator derives this interface from the parsed
 source graph, replaces source names with generated aliases, and stores the
-reverse map with the hidden reference. The AI agent learns the required public
-shape but not the source vocabulary or implementation. The same interface
-defines the projection used by the behavior gates.
+reverse map with the hidden reference. The AI agent learns the required
+interface but not the source vocabulary or implementation. The same interface
+defines the projection used by the behavior checks.
 
-The public-input and private-evaluation split follows established benchmark
+\paragraph{Hidden evaluation data and release control.}
+The split between task input and hidden evaluation data follows benchmark
 practice \citep{chen2021humaneval,jimenez2024swebench}. EQUINOX adapts the split
 to TLA+ by storing the published source, source adapter, reverse name map, and
 finite behavior configuration as hidden evaluation data. Without the adapter

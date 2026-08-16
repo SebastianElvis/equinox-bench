@@ -61,7 +61,7 @@ PDF.
 
 Do not commit raw prompts, event text, standard error, tool output, local
 paths, workspaces, or private evaluator records. These files can expose the
-private evaluation boundary or local machine data. The public evidence keeps
+hidden evaluation data or local machine data. The public evidence keeps
 public-safe declared submission files, safe counts, failure categories, and
 digests where they support analysis. The private raw repository keeps all
 submitted bytes.
