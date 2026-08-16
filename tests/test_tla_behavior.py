@@ -14,6 +14,7 @@ from tla_agent_bench.tla.behavior import (
     _copy_behavior_modules,
     _extract_full_graph,
     _module_state_variables,
+    _trace_inclusion_verdict,
     evaluate_task_behavior,
     extract_config_model_values,
     extract_config_self_assignments,
@@ -479,6 +480,121 @@ def test_full_graph_extraction_forwards_the_declared_workers(
     assert graph is not None
     assert result["verdict"] == "pass"
     assert toolchain.workers == [7]
+
+
+def test_full_graph_timeout_is_a_resource_limit(tmp_path: Path) -> None:
+    class TimeoutToolchain:
+        def sany(
+            self, module: str, cwd: Path, timeout: int = 60
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["sany", module], exit_code=0, duration_seconds=0.01
+            )
+
+        def tlc(
+            self,
+            module: str,
+            cwd: Path,
+            config: str | None,
+            timeout: int,
+            workers: int = 1,
+            **options: object,
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["tlc", module],
+                exit_code=None,
+                duration_seconds=float(timeout),
+                timed_out=True,
+            )
+
+    graph, result = _extract_full_graph(
+        toolchain=TimeoutToolchain(),
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=20,
+        workers=1,
+    )
+
+    assert graph is None
+    assert result["verdict"] == "resource_limit"
+    assert result["resource_limit"] == "timeout_seconds"
+
+
+def test_full_graph_size_limit_is_a_resource_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class LargeGraphToolchain:
+        def sany(
+            self, module: str, cwd: Path, timeout: int = 60
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["sany", module], exit_code=0, duration_seconds=0.01
+            )
+
+        def tlc(
+            self,
+            module: str,
+            cwd: Path,
+            config: str | None,
+            timeout: int,
+            workers: int = 1,
+            **options: object,
+        ) -> ProcessResult:
+            graph_name = options["dump_graph"]
+            assert isinstance(graph_name, str)
+            (cwd / graph_name).write_text("large", encoding="utf-8")
+            return ProcessResult(
+                command=["tlc", module],
+                exit_code=0,
+                duration_seconds=0.01,
+                distinct_states=1,
+            )
+
+    monkeypatch.setattr("tla_agent_bench.tla.behavior._MAX_GRAPH_BYTES", 4)
+    graph, result = _extract_full_graph(
+        toolchain=LargeGraphToolchain(),
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=20,
+        workers=1,
+    )
+
+    assert graph is None
+    assert result["verdict"] == "resource_limit"
+    assert result["resource_limit"] == "max_graph_bytes"
+
+
+def test_trace_inclusion_resource_limit_has_a_scored_verdict() -> None:
+    assert (
+        _trace_inclusion_verdict(
+            {
+                "complete": False,
+                "included": None,
+                "resource_limit": "max_product_states",
+            }
+        )
+        == "resource_limit"
+    )
+    assert (
+        _trace_inclusion_verdict({"complete": False, "included": None})
+        == "infrastructure_error"
+    )
 
 
 def test_wrapper_preserves_parameterized_constant_signatures() -> None:
@@ -1570,7 +1686,7 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(unrelated_fingerprint_error) == "infrastructure_error"
     assert _classify_tlc(parse_error) == "infrastructure_error"
-    assert _classify_tlc(timeout) == "timeout"
+    assert _classify_tlc(timeout) == "resource_limit"
 
 
 def test_contract_rejects_duplicate_or_overlapping_state_names() -> None:

@@ -406,7 +406,8 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
     [
         ({"verdict": "pass"}, "pass"),
         ({"verdict": "behavior_mismatch"}, "fail"),
-        ({"verdict": "timeout"}, "infrastructure_error"),
+        ({"verdict": "resource_limit"}, "resource_limit"),
+        ({"verdict": "timeout"}, "resource_limit"),
         ({"verdict": "infrastructure_error"}, "infrastructure_error"),
         ({}, "infrastructure_error"),
         (None, "infrastructure_error"),
@@ -429,6 +430,33 @@ def test_absent_direction_record_is_an_infrastructure_error() -> None:
 
     assert check.verdict == "infrastructure_error"
     assert not check.passed
+
+
+def test_resource_limit_is_a_public_gate_failure() -> None:
+    check = _behavior_check(
+        Check.EXTRA_BEHAVIOR,
+        "candidate_behavior_in_source",
+        {
+            "checks": {
+                "candidate_behavior_in_source": {
+                    "verdict": "resource_limit",
+                    "resource_limit": "max_product_states",
+                }
+            }
+        },
+    )
+
+    public = redact_result(
+        {
+            "schema_version": "4.0",
+            "checks": [check.model_dump(mode="json")],
+        }
+    )
+
+    assert check.verdict == "resource_limit"
+    assert not check.passed
+    assert public["checks"][0]["verdict"] == "resource_limit"
+    assert public["checks"][0]["passed"] is False
 
 
 def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:

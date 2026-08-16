@@ -87,6 +87,7 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "behaviorViolation",
 }
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
+_MAX_GRAPH_BYTES = 512 * 1024 * 1024
 
 
 def _copy_behavior_modules(
@@ -2147,11 +2148,22 @@ def _extract_full_graph(
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
     summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
     if not tlc_ok:
-        summary["verdict"] = "timeout" if tlc.timed_out else "infrastructure_error"
+        summary["verdict"] = (
+            "resource_limit" if tlc.timed_out else "infrastructure_error"
+        )
+        if tlc.timed_out:
+            summary["resource_limit"] = "timeout_seconds"
         return None, summary
     graph_path = work / graph_name
-    if not graph_path.is_file() or graph_path.stat().st_size > 512 * 1024 * 1024:
+    if not graph_path.is_file():
         summary["verdict"] = "infrastructure_error"
+        return None, summary
+    graph_bytes = graph_path.stat().st_size
+    if graph_bytes > _MAX_GRAPH_BYTES:
+        summary["verdict"] = "resource_limit"
+        summary["resource_limit"] = "max_graph_bytes"
+        summary["graph_bytes"] = graph_bytes
+        summary["max_graph_bytes"] = _MAX_GRAPH_BYTES
         return None, summary
     try:
         graph = parse_dot_graph(graph_path.read_text(encoding="utf-8"))
@@ -2173,9 +2185,11 @@ def _extract_full_graph(
 
 def _classify_tlc(
     result: ProcessResult,
-) -> Literal["pass", "behavior_mismatch", "timeout", "infrastructure_error"]:
+) -> Literal[
+    "pass", "behavior_mismatch", "resource_limit", "infrastructure_error"
+]:
     if result.timed_out:
-        return "timeout"
+        return "resource_limit"
     if result.exit_code == 0:
         return "pass"
     output = result.stdout + "\n" + result.stderr
@@ -2188,10 +2202,27 @@ def _classify_tlc(
 
 def _check_summary(result: ProcessResult, work: Path) -> dict[str, Any]:
     verdict = _classify_tlc(result)
-    return {
+    summary = {
         "verdict": verdict,
         **_process_summary(result, passed=verdict == "pass", work=work),
     }
+    if result.timed_out:
+        summary["resource_limit"] = "timeout_seconds"
+    return summary
+
+
+def _trace_inclusion_verdict(
+    inclusion: Mapping[str, Any],
+) -> Literal[
+    "pass", "behavior_mismatch", "resource_limit", "infrastructure_error"
+]:
+    """Convert one trace-inclusion result to a behavior verdict."""
+
+    if inclusion.get("complete") is True:
+        return "pass" if inclusion.get("included") is True else "behavior_mismatch"
+    if inclusion.get("resource_limit") is not None:
+        return "resource_limit"
+    return "infrastructure_error"
 
 
 def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
@@ -2401,16 +2432,13 @@ def evaluate_task_behavior(
                         allow_stuttering=contract.allow_stuttering,
                     )
                     check["trace_inclusion"] = inclusion
-                    if inclusion.get("complete") is not True:
-                        check["verdict"] = "infrastructure_error"
-                        check["passed"] = False
-                    else:
-                        check["verdict"] = (
-                            "pass"
-                            if inclusion["included"]
-                            else "behavior_mismatch"
-                        )
-                        check["passed"] = inclusion["included"]
+                    check["verdict"] = _trace_inclusion_verdict(inclusion)
+                    check["passed"] = check["verdict"] == "pass"
+                elif "resource_limit" in {
+                    source_result.get("verdict"),
+                    target_result.get("verdict"),
+                }:
+                    check["verdict"] = "resource_limit"
                 checks[check_name] = check
         else:
             for check_name, wrapper_name, source, target, constraint in directions:

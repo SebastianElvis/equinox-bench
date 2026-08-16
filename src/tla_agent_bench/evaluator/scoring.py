@@ -16,9 +16,9 @@ Checks 4 and 5 read the two comparison directions from
 module with ``Solution``. It uses the behavior contract and finite
 configuration in the task package.
 
-A check the evaluator could not complete gets the verdict
-``infrastructure_error``, and the result names it. An infrastructure failure is
-not a protocol failure, so such a result never counts against the candidate.
+A behavior comparison that uses its declared resource budget gets the verdict
+``resource_limit``. This verdict fails the behavior gate. A broken evaluator
+operation gets ``infrastructure_error``. It never counts against the candidate.
 """
 
 from __future__ import annotations
@@ -60,16 +60,20 @@ BEHAVIOR_DIRECTIONS: dict[Check, str] = {
     Check.EXTRA_BEHAVIOR: "candidate_behavior_in_source",
 }
 
-#: The behavior verdicts that report a protocol difference. Every other
-#: verdict says the evaluator could not complete the comparison.
+#: The behavior verdicts that give a scored gate result. A resource limit is a
+#: scored failure after the task passed its suitability controls. The legacy
+#: `timeout` value stays readable as the same result.
 _BEHAVIOR_VERDICTS: dict[str | None, CheckVerdict] = {
     "pass": "pass",
     "behavior_mismatch": "fail",
+    "resource_limit": "resource_limit",
+    "timeout": "resource_limit",
 }
 
 _BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
     "pass": "The source comparison agreed in this direction.",
     "fail": "The source comparison found a behavior difference.",
+    "resource_limit": "The comparison used its declared resource limit.",
     "infrastructure_error": "The evaluator could not complete this comparison.",
 }
 
@@ -223,8 +227,8 @@ def _behavior_check(
 
     A candidate that SANY rejects reaches no comparison. That failure belongs
     to the candidate. An absent or unknown direction record instead means the
-    evaluator could not complete the comparison, which is an infrastructure
-    error and never a protocol failure.
+    evaluator could not produce a record, which is an infrastructure error.
+    An explicit resource-limit record is a scored gate failure.
     """
 
     if behavior is None:

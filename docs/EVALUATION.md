@@ -124,15 +124,22 @@ no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
 required operator, so a wrong arity fails the package.
 
-### Infrastructure errors
+### Resource limits and infrastructure errors
 
-A check ends with one of three verdicts: `pass`, `fail`, or
-`infrastructure_error`. An infrastructure failure is not a protocol failure, so
-the two must stay distinct. A TLC crash, a TLC timeout, an absent direction
-record, or an evaluator container failure gives `infrastructure_error`. The
-result then names the blocked checks in `infrastructure_error`, the run record
-carries the same text in `evaluator_error`, and the run leaves the denominator.
-Only a `fail` verdict counts against the candidate.
+A check ends with one of four verdicts: `pass`, `fail`, `resource_limit`, or
+`infrastructure_error`. A `resource_limit` verdict means that a behavior
+comparison used its declared timeout, graph-size limit, or product-state
+limit. This verdict fails the applicable behavior gate. The run stays in the
+denominator. Task suitability controls must show that the source-derived
+positive control finishes under the same limits before the campaign starts.
+This rule prevents candidate-specific state growth from changing eligibility.
+
+An `infrastructure_error` means that an evaluator operation failed. A TLC
+crash, a parse failure, an absent direction record, or an evaluator container
+failure gives this verdict. The result names the blocked checks in
+`infrastructure_error`. The run record carries the same text in
+`evaluator_error`. The run leaves the denominator because an infrastructure
+failure is not a candidate failure.
 
 A candidate whose package does not build reaches no comparison. That is a
 `fail`, because nothing about the evaluator went wrong.
@@ -144,6 +151,14 @@ wrapper computes a separate aggregate behavior-comparison deadline from the exec
 check bound and the two source comparisons, with cleanup margin. This outer
 deadline is not a second fixed per-task scoring budget and must never be
 shorter than the declared inner work.
+
+The behavior timeout is also a scored comparison limit. A direct comparison
+that reaches this timeout gives `resource_limit`. A full-graph comparison gives
+the same verdict when graph extraction reaches this timeout, the graph exceeds
+the declared file-size limit, or trace inclusion reaches the product-state
+limit. Do not increase a finite bound or a resource limit after you inspect a
+candidate result. A timeout outside the evaluator process, such as a container
+failure, stays an `infrastructure_error`.
 
 The host `--workers` setting is forwarded into the container. The execution
 check and each behavior-comparison TLC process use this setting. The behavior
