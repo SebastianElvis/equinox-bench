@@ -119,6 +119,13 @@ public variable aliases. The default scored planner excludes a task without
 `source_variables`. A task with inherited or auxiliary state stays outside the
 official tier until the alias-aware projection supports that state.
 
+The campaign task-set migration also requires `task_definition: satisfied`.
+A current negative task-definition review therefore excludes the task before
+the migration freezes the new identities. A stale review gives `unknown` and
+also stays outside the migrated task set. A frozen legacy plan keeps its
+fail-closed identity check. The current default public scored set has 117
+tasks after this task-definition filter and the private-reference check.
+
 The legacy scored planner does not apply the
 `bounded_behavior_comparison` property. This rule preserves its frozen task
 identities. A new experiment must use

@@ -28,6 +28,37 @@ def test_release_gate_rejects_a_missing_selected_task(tmp_path: Path) -> None:
     assert failures == [("missing-task", "selected task directory is missing")]
 
 
+def test_release_gate_selects_only_satisfied_task_definitions(
+    tmp_path: Path,
+) -> None:
+    metadata = tmp_path / "metadata.yaml"
+    metadata.write_text(
+        yaml.safe_dump(
+            {
+                "tasks": [
+                    {
+                        "task_id": "accepted",
+                        "properties": {
+                            "bounded_execution": {"state": "satisfied"},
+                            "task_definition": {"state": "satisfied"},
+                        },
+                    },
+                    {
+                        "task_id": "prompt-defect",
+                        "properties": {
+                            "bounded_execution": {"state": "satisfied"},
+                            "task_definition": {"state": "not_satisfied"},
+                        },
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert validate_public_inputs.evaluation_task_ids(metadata) == {"accepted"}
+
+
 def test_release_gate_redacts_a_source_scan_error(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -105,7 +136,8 @@ dataset_properties:
                     {
                         "task_id": "task-a",
                         "properties": {
-                            "bounded_execution": {"state": "satisfied"}
+                            "bounded_execution": {"state": "satisfied"},
+                            "task_definition": {"state": "satisfied"},
                         },
                     }
                 ]

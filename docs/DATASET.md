@@ -131,8 +131,8 @@ The process has two stages.
    Read [Independent construction](#independent-construction) for the prompt
    rule.
 
-A release check closes stage 2. The check adds no file. It confirms that the
-task is already complete. Read [Release check](#release-check) for the checks.
+A release check closes stage 2. A failed prompt review adds a hash-bound
+negative record. Read [Release check](#release-check) for the checks.
 
 Record the result of each check in the applicable task property. Do not derive
 one general ready state.
@@ -205,14 +205,16 @@ Each property takes one of three states:
 - `not_satisfied`: current analysis shows that the property does not hold; or
 - `unknown`: the required analysis is absent or incomplete.
 
-Missing analysis is always `unknown`. It is never an implicit pass.
+Missing required analysis is always `unknown`. It is never an implicit pass.
+The task-definition review is optional. Its absence keeps the structural
+task-definition result.
 
 | Property | Meaning | Analysis location |
 |---|---|---|
 | `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
 | `bounded_behavior_comparison` | A source-derived positive control completes both behavior directions in the declared budget. | `analysis/bounded-behavior-comparison.yaml`, `hidden-eval-data/source-adapter.yaml`, and `hidden-eval-data/behavior.cfg` |
-| `task_definition` | The prompt and the observable interface are present. | `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
+| `task_definition` | The prompt and the observable interface are present, and no current review finds a prompt defect. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all four states. It is the
 definition. These rules follow it.
@@ -256,24 +258,33 @@ binds the package inputs, generated control, TLA+ JAR, evaluator code, and
 scored resource profile by SHA-256. Do not reduce a source bound to make this
 property pass.
 
-The curator reads `task_definition` from the manifest, the prompt, and the
-observable interface. A curator status earlier than `prompt_ready` gives
-`unknown`. A task that declares no observable interface gives `unknown`. A
-ready status with an absent prompt file gives `not_satisfied`. The property is
-`satisfied` when three facts hold together: the curator status is
-`prompt_ready` or later, the prompt file exists, and the task declares an
-observable interface in either shape. A committed `task-input/interface.yaml` satisfies
-the interface rule. An `observable` block in `hidden-eval-data/manifest.yaml` satisfies it as well.
-Read [File layout](#file-layout) for the two shapes.
+The curator reads `task_definition` from the manifest, the prompt, the
+observable interface, and an optional `analysis/task-definition.yaml` review.
+A curator status earlier than `prompt_ready` gives `unknown`. A task that
+declares no observable interface gives `unknown`. A ready status with an
+absent prompt file gives `not_satisfied`. The structural result is `satisfied`
+when the status is `prompt_ready` or later, the prompt exists, and the task
+declares an observable interface in either shape. A committed
+`task-input/interface.yaml` satisfies the interface rule. An `observable`
+block in `hidden-eval-data/manifest.yaml` also satisfies it.
+
+A current negative review overrides this structural result and gives
+`not_satisfied`. The record binds the source record, prompt, interface, source
+adapter, behavior configuration, and each source document by SHA-256. A stale
+record gives `unknown`. A malformed record is an explicit validation error.
+The only review verdict is `not_satisfied`, and the only current reason is
+`prompt_not_self_contained`. Remove the defect and run a new review before you
+remove the negative record. Read [File layout](#file-layout) for the interface
+shapes.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
-records 119 tasks with `bounded_execution: satisfied`, 81 with
-`not_satisfied`, and 7 with `unknown`. It records no task with
-`bounded_behavior_comparison: satisfied` or `not_satisfied`, and 207 with
-`unknown`. All 119 bounded tasks have `unknown` for this property.
-This state does not mean that they are suitable. It records 206 tasks with
-`task_definition: satisfied` and 1 with `unknown`.
+records 118 tasks with `bounded_execution: satisfied`, 81 with
+`not_satisfied`, and 8 with `unknown`. It records 4 tasks with
+`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 201 with
+`unknown`.
+This state does not mean that they are suitable. It records 205 tasks with
+`task_definition: satisfied`, 1 with `not_satisfied`, and 1 with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties. Every `README.md` contains a generated
@@ -477,7 +488,8 @@ test natural-language formalization. Missing assumptions also create unfair
 failures.
 
 **Records:** Main assumptions, state, transitions, faults, fairness,
-properties, and observable interface.
+properties, observable interface, and `analysis/task-definition.yaml` for a
+confirmed prompt defect.
 
 #### 12. No benchmark-authored protocol repair
 
@@ -561,6 +573,7 @@ dataset/tasks/<task_id>/
   upstream/                     # immutable imported source files
   analysis/                     # curator analysis records
     bounded-execution.yaml      # backs the bounded_execution property
+    task-definition.yaml        # optional negative prompt review
     model/                      # optional curator source-run model files
   task-input/                   # files that define the agent task
     prompt.md                   # scored prompt
@@ -878,8 +891,34 @@ suitability record runs serially in the scored container and uses the scored
 
 ### Release check
 
-The release check closes stage 2. It adds no file. Each check confirms that
-the task is already complete.
+The release check closes stage 2. Each check confirms that the task is
+complete. Write `analysis/task-definition.yaml` when the review confirms that
+the prompt is not self-contained. Do not use this record for an evaluator or
+candidate failure.
+
+Use this strict negative-record shape:
+
+```yaml
+schema_version: '1.0'
+kind: task_definition_review
+task_id: example-task
+verdict: not_satisfied
+reason: prompt_not_self_contained
+explanation: The prompt omits a required observable meaning.
+inputs:
+  source_record_sha256: 0123... # 64 lowercase hexadecimal characters
+  prompt_sha256: 0123...
+  interface_sha256: 0123...
+  source_adapter_sha256: 0123...
+  behavior_config_sha256: 0123...
+  source_documents:
+    - path: upstream/docs/protocol.md
+      sha256: 0123...
+```
+
+Use package-relative source-document paths. Do not use an absolute path or
+`..`. List each path once. The metadata builder recomputes every digest. A
+changed input makes the review stale.
 
 Run the pinned source module through the five checks as the reference
 submission. It must pass every check. A failed reference run is a dataset defect

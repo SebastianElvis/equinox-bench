@@ -11,16 +11,16 @@ summary:
     not_satisfied: 0
     unknown: 6
   bounded_execution:
-    satisfied: 119
+    satisfied: 118
     not_satisfied: 81
-    unknown: 7
+    unknown: 8
   bounded_behavior_comparison:
     satisfied: 4
     not_satisfied: 2
     unknown: 201
   task_definition:
-    satisfied: 206
-    not_satisfied: 0
+    satisfied: 205
+    not_satisfied: 1
     unknown: 1
 tasks:
 - task_id: abstract-thread-barrier
@@ -7777,7 +7777,7 @@ tasks:
         sha256: 999d9f3a5f270fadb6be09e0dbc8e88c6f241137ef02bae44f957677860f60e8
 - task_id: sdp-zero-trust-access-protocol
   manifest_path: dataset/tasks/sdp-zero-trust-access-protocol/hidden-eval-data/manifest.yaml
-  manifest_sha256: c263a575b3ea164aaadda2c1b6b5edb6a5d0f2b20e205a17fe730ace01b4a31b
+  manifest_sha256: b9823c71e44c2f888c890b7b03a8bda43eb72f0a44c14202d314ecfdcc0cc227
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -7788,7 +7788,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/hidden-eval-data/manifest.yaml
-        sha256: c263a575b3ea164aaadda2c1b6b5edb6a5d0f2b20e205a17fe730ace01b4a31b
+        sha256: b9823c71e44c2f888c890b7b03a8bda43eb72f0a44c14202d314ecfdcc0cc227
       - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Bitwise.tla
@@ -7801,6 +7801,9 @@ tasks:
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/README.md
         sha256: 0a906e4c069f13bdf2ad4d2ac2c5a85415f07ddef072d9ae8cd1df3c253a7bbc
+      - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/Specifying
+          and Verifying SDP Protocol Based Zero Trust Architecture Using TLA+.pptx
+        sha256: 4e01625ba05c9933e56f9ddadec94158b5c4474d6194f623a948e33534e2df53
       - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
         sha256: 6ed0c71c0bd9442d2e91c78f65a112a08d90aa8d729ef89f2619a07ee2f2218c
       - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
@@ -7808,8 +7811,8 @@ tasks:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla
         sha256: 48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0
     bounded_execution:
-      state: satisfied
-      reason: the pinned source passed its recorded bounded execution
+      state: unknown
+      reason: the bounded execution record does not match the current package records
       records:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/analysis/bounded-execution.yaml
         sha256: df5d4114bba593395bf9bc2e74640d12fb4f87cf0f8c9ecf80d81d2aa5e3d0d4
@@ -7818,15 +7821,17 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: satisfied
-      reason: the prompt and observable interface are present
+      state: not_satisfied
+      reason: the current task definition review found that the prompt is not self-contained
       records:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/hidden-eval-data/manifest.yaml
-        sha256: c263a575b3ea164aaadda2c1b6b5edb6a5d0f2b20e205a17fe730ace01b4a31b
+        sha256: b9823c71e44c2f888c890b7b03a8bda43eb72f0a44c14202d314ecfdcc0cc227
       - path: dataset/tasks/sdp-zero-trust-access-protocol/task-input/prompt.md
         sha256: 41ab62eafa417ee348ba71da518724c80b2cc5f6ebc37b53c52c28d938dd56de
       - path: dataset/tasks/sdp-zero-trust-access-protocol/task-input/interface.yaml
         sha256: 1cc355cf883883021e15040c88b41805433a824db47f338214edc810fc4243f7
+      - path: dataset/tasks/sdp-zero-trust-access-protocol/analysis/task-definition.yaml
+        sha256: ac35b183b20a6c3369a838abb111a635782428bbd6c260f7ef624c06a79720ad
 - task_id: sequence-ring-multicast
   manifest_path: dataset/tasks/sequence-ring-multicast/hidden-eval-data/manifest.yaml
   manifest_sha256: f4e92aaf893358a44746dd716a9d4c3b2649c3bd0524b2fcb57c96569adfb331

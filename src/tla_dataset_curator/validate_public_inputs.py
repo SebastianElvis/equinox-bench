@@ -29,6 +29,8 @@ def evaluation_task_ids(metadata_path: Path | None = None) -> set[str]:
         for item in metadata["tasks"]
         if item["properties"]["bounded_execution"]["state"]
         == DatasetPropertyState.SATISFIED.value
+        and item["properties"]["task_definition"]["state"]
+        == DatasetPropertyState.SATISFIED.value
     }
 
 

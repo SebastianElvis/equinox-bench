@@ -5,15 +5,15 @@
 %   - A block states how many tasks exist at that point. An arrow states the
 %     operation that carries tasks from one block to the next. One gate admits
 %     a task, so the panel highlights only what that gate removes.
-%   - The last step draws the prompt rule instead of stating it. An admitted
+%   - The last step draws the prompt rule and its review. An admitted
 %     task holds two kinds of material, and two arrows that never cross carry
 %     them apart: the documents become the prompt, and the module becomes the
 %     hidden scoring reference. No arrow runs from the module to the prompt.
 %     The caption adds what the picture cannot: the observable interface is
 %     derived from the module under generated aliases that hide every source
 %     name.
-%   - Every count comes from a record. 52 repositories, 207 tasks, and 119
-%     admitted tasks come from the task manifests and
+%   - Every count comes from a record. 52 repositories, 207 tasks, and 118
+%     validated and admitted tasks come from the task manifests and
 %     dataset/metadata.yaml. The 13 source checks also reject candidate
 %     sources before import, and nothing records those, so the panel counts
 %     committed tasks only.
@@ -45,7 +45,7 @@
 % two three-line rows with clear space between them.
 \node[bx, text width=2.00cm, minimum height=2.88cm] at (7.60,-0.20) {};
 \node[anchor=north west, inner sep=0pt] at (7.72,-0.28)
-  {\hd{\badge[teal]{119}\ tasks}};
+  {\hd{\badge[teal]{118}\ tasks}};
 \node[bx, text width=1.94cm, minimum height=1.05cm] at (7.66,-0.64)
   {natural language documents};
 \node[bx, text width=1.94cm, minimum height=1.05cm] at (7.66,-1.76)
@@ -55,7 +55,7 @@
   at (11.39,-0.50) {};
 \node[anchor=north west, inner sep=0pt] at (11.55,-0.62)
   {\hdi{\textcolor{slate}{\faDatabase}\ Dataset}\quad
-   \badge[teal]{119}\ tasks};
+   \badge[teal]{118}\ tasks};
 \node[bx, draw=teal, fill=tealbg2, text width=4.03cm, minimum height=0.69cm]
   at (11.55,-1.02)
   {\hdi{\textcolor{teal}{\faEye\ TASK INPUT}}\ prompt, interface,
@@ -83,7 +83,7 @@
 % clear of both arrows and of the two blocks beside it.
 \draw[ar, draw=teal, line width=0.7pt] (9.91,-1.37) -- (11.55,-1.37);
 \node[lbl, anchor=south, text width=1.45cm, text=teal] at (10.66,-0.90)
-  {\hdi{write the prompt}};
+  {\hdi{write and audit the prompt}};
 
 \draw[ar, draw=rose, line width=0.7pt] (9.91,-2.38) -- (11.55,-2.38);
 \node[lbl, anchor=north, text width=1.45cm, text=rose] at (10.70,-2.48)

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
@@ -72,6 +74,31 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
     assert scored == set(plan.task_ids)
     assert bounded - scored == {"practical-smr-multipaxos"}
+
+
+def test_package_inventory_does_not_score_a_negative_task_definition(
+    tmp_path: Path,
+) -> None:
+    source = ROOT / "dataset/tasks/abstract-thread-barrier"
+    package = tmp_path / "dataset/tasks/abstract-thread-barrier"
+    manifest_source = source / "hidden-eval-data/manifest.yaml"
+    task = load_model(manifest_source, TaskSpec)
+    task.dataset_properties.bounded_execution = DatasetPropertyState.SATISFIED
+    task.dataset_properties.task_definition = DatasetPropertyState.NOT_SATISFIED
+    manifest = package / "hidden-eval-data/manifest.yaml"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(
+        yaml.safe_dump(task.model_dump(mode="json"), sort_keys=False),
+        encoding="utf-8",
+    )
+    for name in ("source-adapter.yaml", "behavior.cfg"):
+        shutil.copy2(source / "hidden-eval-data" / name, manifest.parent / name)
+
+    rows = collect_packages(tmp_path)
+
+    assert len(rows) == 1
+    assert rows[0].bounded
+    assert not rows[0].scored
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:

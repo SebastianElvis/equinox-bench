@@ -162,8 +162,13 @@ def collect_packages(root: Path = ROOT) -> list[PackageRow]:
             task.dataset_properties.bounded_execution
             is DatasetPropertyState.SATISFIED
         )
+        task_definition_ready = (
+            task.dataset_properties.task_definition
+            is DatasetPropertyState.SATISFIED
+        )
         scored = bool(
             bounded
+            and task_definition_ready
             and behavior_path.is_file()
             and isinstance(adapter, dict)
             and adapter.get("source_variables")

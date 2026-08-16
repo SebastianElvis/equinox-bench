@@ -31,6 +31,11 @@ from tla_dataset_curator.behavior_suitability import (  # noqa: E402
     BoundedBehaviorComparisonRecord,
     record_is_current,
 )
+from tla_dataset_curator.task_definition import (  # noqa: E402
+    TASK_DEFINITION_REVIEW,
+    TaskDefinitionReview,
+    task_definition_review_is_current,
+)
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
     FileRecord,
@@ -236,6 +241,7 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / TASK_MANIFEST
     prompt = package / task.prompt_path
     interface = package / TASK_INTERFACE
+    review_path = package / TASK_DEFINITION_REVIEW
     if task.curator_status not in PROMPT_READY_STATUSES:
         return _observation(
             DatasetPropertyState.UNKNOWN,
@@ -255,6 +261,37 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
             "the observable interface is missing",
             manifest,
             prompt,
+        )
+    if review_path.is_file():
+        try:
+            payload = yaml.safe_load(review_path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            raise ValueError(
+                f"the task definition review is invalid YAML: {review_path}"
+            ) from exc
+        if not isinstance(payload, dict):
+            raise ValueError(
+                f"the task definition review is not a mapping: {review_path}"
+            )
+        review = TaskDefinitionReview.model_validate(payload)
+        try:
+            current = task_definition_review_is_current(review, package, task)
+        except (OSError, ValueError):
+            current = False
+        if not current:
+            return _observation(
+                DatasetPropertyState.UNKNOWN,
+                "the task definition review is stale",
+                review_path,
+            )
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the current task definition review found that the prompt is "
+            "not self-contained",
+            manifest,
+            prompt,
+            interface,
+            review_path,
         )
     return _observation(
         DatasetPropertyState.SATISFIED,
