@@ -34,7 +34,11 @@ from tla_agent_bench.tla.behavior import (
     rewrite_source_as_candidate,
     source_closure_module_texts,
 )
-from tla_agent_bench.tla.modules import stage1_input_digests
+from tla_agent_bench.tla.modules import (
+    declared_module_name,
+    dependency_closure,
+    stage1_input_digests,
+)
 
 
 Digest = str
@@ -167,20 +171,53 @@ def control_candidate_sha256(package: Path, task: TaskSpec) -> str:
     ).hexdigest()
 
 
+def source_control_dependencies(
+    package: Path,
+    task: TaskSpec,
+) -> dict[str, bytes]:
+    """Return each exact non-root module in the pinned source closure.
+
+    The Docker submission is flat because SANY resolves a module by its file
+    name. Reject a missing or repeated declared name. Such a closure cannot
+    form one unambiguous submission.
+    """
+
+    checkout = package / "upstream"
+    root = (checkout / task.source_record.root).resolve()
+    dependencies: dict[str, bytes] = {}
+    for path in dependency_closure(
+        checkout,
+        task.source_record.root,
+        module_search_paths=task.source_record.module_search_paths,
+    ):
+        if path.resolve() == root:
+            continue
+        content = path.read_bytes()
+        module_name = declared_module_name(content.decode("utf-8"))
+        if module_name is None:
+            raise ValueError("a source dependency has no TLA+ module header")
+        filename = f"{module_name}.tla"
+        if filename in dependencies:
+            raise ValueError("a source dependency module name is ambiguous")
+        dependencies[filename] = content
+    return dict(sorted(dependencies.items()))
+
+
 def control_submission_contents(
     package: Path,
     task: TaskSpec,
 ) -> dict[str, bytes]:
-    """Build the exact three files that the Docker evaluator receives."""
+    """Build every exact file that the Docker evaluator receives."""
 
     small = selected_small_configuration(task)
+    dependencies = source_control_dependencies(package, task)
     manifest = (
         json.dumps(
             {
                 "schema_version": "1.0",
                 "entry_module": "Solution",
                 "configurations": ["Solution.cfg"],
-                "auxiliary_files": [],
+                "auxiliary_files": list(dependencies),
             },
             indent=2,
             sort_keys=True,
@@ -194,6 +231,7 @@ def control_submission_contents(
             + (package / small.config).read_text(encoding="utf-8")
         ).encode("utf-8"),
         "submission.json": manifest.encode("utf-8"),
+        **dependencies,
     }
 
 

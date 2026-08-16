@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -261,6 +262,76 @@ def test_submission_rejects_a_private_module_name_collision(
             ROOT / "dataset/tasks/chang-roberts-election",
             tmp_path,
         )
+
+
+def test_submission_accepts_one_exact_private_module(
+    tmp_path: Path,
+) -> None:
+    task = ROOT / "dataset/tasks/chang-roberts-election"
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    helper = tmp_path / "ChangRoberts.tla"
+    helper.write_bytes(
+        (
+            task
+            / "upstream/specifications/chang_roberts/ChangRoberts.tla"
+        ).read_bytes()
+    )
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [helper.name]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    validate_submission(task, tmp_path)
+
+    helper.write_bytes(helper.read_bytes() + b"\n")
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(task, tmp_path)
+
+
+def test_submission_rejects_an_ambiguous_exact_private_module(
+    tmp_path: Path,
+) -> None:
+    source_task = ROOT / "dataset/tasks/chang-roberts-election"
+    task = tmp_path / "task"
+    shutil.copytree(source_task, task)
+    original = task / "upstream/specifications/chang_roberts/ChangRoberts.tla"
+    duplicate = task / "upstream/specifications/chang_roberts/duplicate.tla"
+    duplicate.write_bytes(original.read_bytes())
+    manifest_path = task / "hidden-eval-data/manifest.yaml"
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest["local_files"].append(
+        {
+            "role": "dependency",
+            "source_path": "specifications/chang_roberts/duplicate.tla",
+            "local_path": "upstream/specifications/chang_roberts/duplicate.tla",
+            "sha256": hashlib.sha256(duplicate.read_bytes()).hexdigest(),
+        }
+    )
+    manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    submission = tmp_path / "submission"
+    source_submission = (
+        ROOT / "examples/submissions/chang-roberts-election/direct"
+    )
+    for path in source_submission.iterdir():
+        submission.mkdir(exist_ok=True)
+        (submission / path.name).write_bytes(path.read_bytes())
+    helper = submission / "ChangRoberts.tla"
+    helper.write_bytes(original.read_bytes())
+    submission_manifest = submission / "submission.json"
+    payload = json.loads(submission_manifest.read_text(encoding="utf-8"))
+    payload["auxiliary_files"] = [helper.name]
+    submission_manifest.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(task, submission)
 
 
 def test_submission_accepts_only_the_public_copy_of_an_imported_module(

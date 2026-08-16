@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import shutil
 
@@ -352,3 +353,31 @@ def test_control_submission_bytes_include_the_public_small_config() -> None:
         b'    "Solution.cfg"\n  ],\n  "entry_module": "Solution",\n'
         b'  "schema_version": "1.0"\n}\n'
     )
+
+
+@pytest.mark.parametrize("task_id", ["disruptor-mpmc", "disruptor-spmc"])
+def test_control_submission_includes_exact_source_dependencies(
+    task_id: str,
+) -> None:
+    package = ROOT / "dataset/tasks" / task_id
+    task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
+    contents = control_submission_contents(package, task)
+    dependency = package / "upstream/specifications/Disruptor/RingBuffer.tla"
+    manifest = json.loads(contents["submission.json"])
+
+    assert manifest["auxiliary_files"] == ["RingBuffer.tla"]
+    assert contents["RingBuffer.tla"] == dependency.read_bytes()
+
+
+def test_control_submission_digest_includes_a_source_dependency(
+    tmp_path: Path,
+) -> None:
+    source = ROOT / "dataset/tasks/disruptor-mpmc"
+    package = tmp_path / "disruptor-mpmc"
+    shutil.copytree(source, package)
+    task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
+    before = control_submission_digest(package, task)
+    dependency = package / "upstream/specifications/Disruptor/RingBuffer.tla"
+    dependency.write_bytes(dependency.read_bytes() + b"\n")
+
+    assert control_submission_digest(package, task) != before

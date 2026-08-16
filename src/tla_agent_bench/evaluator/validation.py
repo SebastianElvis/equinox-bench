@@ -87,6 +87,28 @@ def _public_task_modules(task_root: Path, task: TaskSpec) -> dict[str, Path]:
     return modules
 
 
+def _imported_task_modules(
+    task_root: Path,
+    task: TaskSpec,
+) -> dict[str, list[Path]]:
+    """Group imported TLA+ files by their declared module name.
+
+    A path or file stem does not establish a TLA+ module identity. The module
+    header does. Keep all matches so that submission validation can reject an
+    ambiguous private module name.
+    """
+
+    modules: dict[str, list[Path]] = {}
+    for record in task.local_files:
+        path = task_root / record.local_path
+        if path.suffix.lower() != ".tla":
+            continue
+        module_name = declared_module_name(path.read_text(encoding="utf-8"))
+        if module_name is not None:
+            modules.setdefault(module_name, []).append(path)
+    return modules
+
+
 def validate_task_package(task_root: Path) -> TaskSpec:
     """Check that one published task package is safe and self-consistent.
 
@@ -205,37 +227,36 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     for relative in declared:
         if not (submission_root / relative).is_file():
             raise ValidationFailure(f"declared file is missing: {relative}")
-    helper_modules = {
-        Path(relative).stem
-        for relative in manifest.auxiliary_files
-        if Path(relative).suffix.lower() == ".tla"
-    }
-    source_modules = {
-        Path(record.local_path).stem
-        for record in task.local_files
-        if Path(record.local_path).suffix.lower() == ".tla"
-    }
-    public_modules = _public_task_modules(task_root, task)
+    helper_paths: dict[str, list[Path]] = {}
+    for relative in manifest.auxiliary_files:
+        path = submission_root / relative
+        if path.suffix.lower() != ".tla":
+            continue
+        module_name = declared_module_name(path.read_text(encoding="utf-8"))
+        if module_name != path.stem:
+            raise ValidationFailure(
+                "an auxiliary TLA+ file must declare its file name"
+            )
+        helper_paths.setdefault(module_name, []).append(path)
+    if any(len(paths) != 1 for paths in helper_paths.values()):
+        raise ValidationFailure("an auxiliary module name is ambiguous")
+    helper_modules = set(helper_paths)
+    source_modules = _imported_task_modules(task_root, task)
     private_collisions = helper_modules.intersection(source_modules)
     standard_collisions = helper_modules.intersection(STANDARD_MODULES)
     invalid_collisions = {
         module
         for module in private_collisions
-        if module not in public_modules
-        or any(
-            Path(relative).stem == module
-            and (submission_root / relative).read_bytes()
-            != public_modules[module].read_bytes()
-            for relative in manifest.auxiliary_files
-            if Path(relative).suffix.lower() == ".tla"
-        )
+        if len(source_modules[module]) != 1
+        or helper_paths[module][0].read_bytes()
+        != source_modules[module][0].read_bytes()
     }
     if invalid_collisions:
         # The evaluator mounts the source only after generation. A candidate
-        # helper with the same module name makes SANY module resolution
-        # ambiguous unless the task supplies the same bytes publicly. This is
-        # a candidate package failure, not an evaluator infrastructure
-        # failure. Keep the source module name private.
+        # helper with the same module name makes SANY module resolution unsafe
+        # unless it is the one exact imported module. This is a candidate
+        # package failure, not an evaluator infrastructure failure. Keep the
+        # source module name private.
         raise ValidationFailure(
             "an auxiliary module collides with a private task module"
         )

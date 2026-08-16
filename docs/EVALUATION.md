@@ -133,6 +133,12 @@ no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
 required operator, so a wrong arity fails the package.
 
+An auxiliary module can have the name of an imported private task module only
+when its bytes equal the one pinned module with that declared name. Validation
+rejects changed bytes and an ambiguous source module name. This rule lets a
+source-derived control carry its exact dependency closure. It does not publish
+the private dependency in `task-input`.
+
 ### Resource limits and infrastructure errors
 
 A check ends with one of four verdicts: `pass`, `fail`, `resource_limit`, or

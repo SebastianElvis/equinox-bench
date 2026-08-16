@@ -912,8 +912,10 @@ image does not need to equal the later campaign image. A strict campaign image
 must have the same evaluator code and both image digests.
 
 The record binds the selected small configuration and `task-input/files`. It
-binds all three generated submission files. These files are `Solution.tla`,
-`Solution.cfg`, and `submission.json`. The evaluator must return the same
+binds the complete control submission. The submission contains `Solution.tla`,
+`Solution.cfg`, and `submission.json`. It also contains each exact non-root
+module in the pinned source dependency closure. The manifest declares these
+modules as auxiliary files. The evaluator must return the same
 submission digest that the curator computes. The evaluator must also return
 the same filtered task digest that the curator computes. This task digest
 excludes the output evidence file. The record separately binds the curator
