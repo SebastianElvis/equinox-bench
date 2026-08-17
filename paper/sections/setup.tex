@@ -1,96 +1,74 @@
-% Run configuration, limits, and usage fields come from the audited records in
-% paper/records/ and the rules in docs/EVALUATION.md.
 \section{Experimental evaluation}
 \label{sec:experiment}
 \label{sec:setup}
 
 This section evaluates capability, task characteristics, and repeated-attempt
-robustness. These questions separate three claims: how well current agents
-perform, which recorded task properties are associated with performance, and
-whether failures repeat across attempts. Section~\ref{sec:experiment-shared}
-gives the shared setup. Section~\ref{sec:results} reports the evidence for each
-question.
+robustness across four agent configurations.
 
 \subsection{Research questions}
 
 \paragraph{RQ1 (Capability).}
 \emph{How capable are current AI agents at natural-language-to-TLA+
-formalization under semantic evaluation?} This question establishes the state
-of the field under a criterion that checks the transition relation. We compare
-four configurations with the same task set and acceptance rules. Pass@k and
-token efficiency measure final capability and cost. Check survival shows where
+formalization under semantic evaluation?} Pass@3 measures whether one of three
+attempts produces an official pass. Attempt-level check survival shows where
 the evidence for correctness decreases.
 
 \paragraph{RQ2 (Task characteristics).}
 \emph{Which observable benchmark characteristics are associated with agent
-success or failure?} A benchmark must provide insight beyond one aggregate
-rate. We stratify the fixed results by protocol family, observable-interface
-size, domain, and a source-contamination proxy. We also compare the task sets
-that each configuration solves. This analysis measures association. It does
-not identify an internal or causal failure mechanism.
+success or failure?} We stratify results by protocol family and compare the
+task sets that each configuration solves. This analysis measures association.
+It does not identify a cause.
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
-\emph{Do failures repeat across independent attempts, and do repeated failures
-occur at the same evaluation check?} One result per configuration-task pair
-cannot separate a repeated failure from run-to-run variation. RQ3 therefore
-needs three attempts for every pair. It will measure pass@3, the distribution
-of successful attempts inside each group, and the stability of the first
-rejecting check. Section~\ref{sec:results-rq3} records the required work and
-leaves the answer open.
+\emph{Do failures repeat across three attempts, and do repeated failures occur
+at the same evaluation check?} We count groups with zero, one, two, or three
+successful attempts. For zero-pass groups, we also compare the first rejecting
+outcome across attempts.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}
 
 \paragraph{AI-agent configurations.}
-We evaluate two agent command-line interfaces with two models each. Claude Code
-runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at its
-\texttt{high} effort setting. Codex runs \texttt{gpt-5.6-sol} and
-\texttt{gpt-5.6-terra} at its \texttt{max} effort setting. Each configuration
-combines the model, effort, and harness supplied by its command-line interface.
-These labels identify the tested configurations, not model families in
-general.
+The study contains two command-line interfaces with two models each.
+Claude Code runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at
+\texttt{high} effort. Codex runs \texttt{gpt-5.6-sol} and
+\texttt{gpt-5.6-terra} at \texttt{max} effort. Each configuration combines a
+model, effort setting, and harness.
 
-Each configuration makes \AttemptsPerTask{} attempt on each of the
-\TaskCount{} tasks, for \CampaignRuns{} planned attempts. The executors set no
-temperature and expose no sampling seed. Each final record pins the task,
-submission, tools, evaluator image, and limits. Generation uses only the task
-input and sandboxed SANY and TLC services. The hidden reference becomes
-available only after the agent exits.
+Each configuration makes \PassThreeAttemptsPerTask{} attempts on each of the
+\PassThreeTaskCount{} tasks. This gives \AllAgentRuns{} planned attempts and
+\AllAgentGroups{} model--task groups. The executors set no temperature and
+expose no controlled sampling seed. The run identifier records the attempt
+identity. Each record pins the task, submission, tools, evaluator image, and
+limits.
 
-\begin{todoframedblock}
-\textbf{TODO -- run and audit the pass@3 experiment before submission.}
-Complete three independent attempts for each configuration-task pair with the
-same prompt, tools, effort, limits, and evaluator. The run identifier records
-the attempt; the model providers expose no controlled sampling seed. Finalize
-the four result roots together. Then regenerate all result macros, intervals,
-figures, tables, and result text. Recheck every quantitative claim.
-\end{todoframedblock}
+\paragraph{Task-set migration.}
+The repository contains 207 packages. A current bounded-execution record
+supports 118 packages. The campaign excludes three old score-plan tasks. The
+bounded behavior comparison refutes \texttt{bosco-one-step-core} and
+\texttt{linux-qspinlock}. A prompt review refutes the task definition of
+\texttt{sdp-zero-trust-access-protocol}. The fixed campaign therefore contains
+115 tasks. It retains unknown behavior-comparison states and excludes each
+known \texttt{not\_satisfied} state. This migration policy differs from the
+strict new-plan policy, which requires a satisfied behavior comparison.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds, 300 agent tool calls, and a
 250,000-token accounting limit. A separate 20,000,000-token safety ceiling
 stops abnormal generation. Each TLA+ tool and scoring container receives 8 CPUs
-and 16\,GB of memory. Every task receives the same limits. Claude can enforce
-the accounting limit between model calls. Codex reports authoritative usage at
-the end, so the analysis applies the same limit after generation.
+and 16\,GB of memory. A provider or command-line failure before the final
+generation record permits a same-identity retry. It does not create another
+sample. A timeout, tool limit, invalid submission, or over-budget result stays
+in the planned denominator.
 
-A provider or command-line failure before the final generation record permits a
-same-identity retry. It does not create another sample. A generation timeout,
-tool limit, invalid submission, or over-budget result remains in the planned
-denominator. Appendix~\ref{sec:appendix-setup} gives the exact enforcement and
-retry rules.
-
-\paragraph{Experiment-specific measures.}
-An official pass satisfies all five checks and the accounting limit. The
-present audited matrix uses $k=\ReportedK$. The pending experiment will use
-$k=3$, and a configuration-task group will pass when any of its three attempts
-passes. A group with fewer than three complete attempts will receive no pass@3
-value. Check survival will use all eligible planned attempts. Token accounting
-will include fresh input, cache creation, and output, but it will exclude cache
-reads.
+\paragraph{Measures.}
+An official pass satisfies all five checks and the accounting limit. A
+configuration-task group passes at three when any attempt passes. We count an
+evaluator error as a failed planned attempt in the binary analysis. This rule
+preserves the fixed denominator. It does not prove that the candidate protocol
+is wrong.
 
 We form 95\% percentile intervals by resampling tasks 10,000 times. Each sample
-keeps every configuration and the complete attempt group for a selected task
-together. The 10,000 samples are resampled task sets, not new agent runs. These
-intervals measure sensitivity to task selection inside EQUINOX. The tasks are
-not a probability sample of all protocols.
+keeps all four configurations and all three attempts for a selected task
+together. These intervals measure sensitivity to task selection inside
+EQUINOX. The tasks are not a probability sample of all protocols.

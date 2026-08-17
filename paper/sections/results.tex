@@ -1,128 +1,86 @@
-% Every result macro comes from records/results-macros.tex. The generator reads
-% the audited run, summary, process, task, behavior, structure, and control
-% records in paper/records/. No result below comes from a private trace.
 \subsection{Results and analysis}
 \label{sec:results}
 
-The analysis includes all \CampaignRuns{} planned attempts.
-\InvalidSubmissions{} submissions fail package validation and remain in the
-denominator. \EquivalencePasses{} attempts pass all five checks. The accounting
-limit removes \FiveCheckBudgetExclusions{} of them and leaves \OfficialPasses{}
-official passes.
+The analysis includes all \AllAgentRuns{} planned attempts from four agent
+configurations. \AllAgentInvalid{} submissions fail package validation.
+\AllAgentFiveGatePasses{} attempts pass all five checks. The accounting rule
+leaves \AllAgentAttemptPasses{} official passes.
 
 \subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
 
-\textbf{End-to-end semantic success is low.}
-Figure~\ref{fig:rq1} reports pass@\ReportedK{}, token efficiency, and survival
-through the five checks for every tested configuration.
+\textbf{End-to-end semantic success remains low at pass@3.}
+Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all four
+configurations.
 
 \input{figures/rq1-results}
 
-The four configurations produce \SolvedAttemptGroups{} successful groups from
-\AttemptGroups{}, for an aggregate pass@\ReportedK{} of
-\OverallPassAtK\%. They use \TotalTokens{} recorded tokens and produce
-\OverallEfficiency{} official passes per million tokens. The highest observed
-configuration rate is \OpusPassAtK\%, but all task-clustered intervals overlap.
-The experiment therefore establishes a low level and does not order any pair of
-configurations.
+Sol solves \PassThreeSolSolved{} of \PassThreeTaskCount{} tasks, for
+\PassThreeSolRate\% pass@3 (95\% task-cluster interval
+\PassThreeSolRateRange\%). Terra solves \PassThreeTerraSolved{} tasks, for
+\PassThreeTerraRate\% (\PassThreeTerraRateRange\%). Opus reaches
+\ClaudeOpusRate\% (\ClaudeOpusRateRange\%), and Sonnet reaches
+\ClaudeSonnetRate\% (\ClaudeSonnetRateRange\%). Across all
+\AllAgentGroups{} model--task groups, \AllAgentSolved{} pass. The combined rate
+is \AllAgentRate\% (\AllAgentRateRange\%). This aggregate describes the four
+tested configurations. It does not estimate one model family.
 
-\paragraph{Token use does not identify a budget effect.}
-Successful attempts use a median of \PassedMedianTokens{} tokens and failed
-attempts use \FailedMedianTokens{}. This \FailedPassedTokenRatio{}-fold
-difference is descriptive. A difficult task can cause both more work and a
-failed result, so the comparison does not estimate the effect of more budget.
+The attempts use \AllAgentTotalTokens{} recorded tokens and produce
+\AllAgentEfficiency{} official passes per million tokens. This measure describes
+cost inside the tested configuration. Provider accounting rules can differ.
 
-\paragraph{Most scored disagreements occur at the semantic checks.}
-Validity is not the main semantic barrier. G1 accepts \BuildSurvivors{}
-attempts, and G2 and G3 leave \MultipleStateSurvivors{} executable,
-nontrivial outputs. Of the \CompletedBehaviorComparisons{} attempts that
-complete both semantic directions, \BehaviorDisagreements{} disagree with the
-reference. \BidirectionalMismatch{} omit required behavior and admit extra
-behavior at the same time. The evaluator therefore detects a transition from
-valid TLA+ to wrong protocol behavior, not only a syntax-repair problem.
+\paragraph{The behavior checks cause the largest measured loss.}
+G1 accepts \AllAgentBuildSurvivors{} attempts. G2 and G3 leave
+\AllAgentMultipleStateSurvivors{} executable, nontrivial outputs. The two
+behavior directions accept \AllAgentEquivalenceSurvivors{}. Among the G1--G3
+survivors, \AllAgentBehaviorBoth{} attempts both omit required behavior and
+admit extra behavior. Another \AllAgentBehaviorExtraOnly{} admit extra behavior
+only, and \AllAgentBehaviorOmittedOnly{} omit behavior only. Thus, nontrivial
+execution accepts \AllAgentMultipleStateRate\% of planned attempts, while
+equivalence accepts \AllAgentEquivalenceRate\%.
 
-\paragraph{Submission delivery causes a separate loss.}
-\InvalidSubmissions{} attempts reach no check,
-including \MissingRequiredFileRuns{} that omit a required file. These outcomes
-measure the full agent configuration, including its harness, because the agent
-can do substantial work and still provide no scorable output.
-
-\paragraph{A weaker criterion overstates capability.}
-\label{sec:results-instrument}
-A criterion that stops after G3 accepts \MultipleStateSurvivors{} attempts, or
-\MultipleStateRate\% of the planned matrix. Equivalence accepts
-\EquivalenceRate\%, a difference of \BuildBehaviorGap{} percentage points.
-The accounting limit removes a further \BudgetPolicyGap{} points, but that
-change is a resource policy, not a semantic criterion. G4 and G5 are both
-necessary: they reject \AnyOmittedBehavior{} and \AnyExtraBehavior{} eligible
-outputs, and \OneDirectionOnly{} pass exactly one direction.
-
-\textbf{RQ1 answer.} The tested configurations achieve an aggregate
-pass@\ReportedK{} of \OverallPassAtK\% and \OverallEfficiency{} official
-passes per million tokens. Most outputs that reach semantic evaluation do not
-match the hidden reference. A nontrivial-execution criterion would overstate
-equivalence by \BuildBehaviorGap{} percentage points.
+\textbf{RQ1 answer.} Sol reaches \PassThreeSolRate\% pass@3, Terra reaches
+\PassThreeTerraRate\%, Opus reaches \ClaudeOpusRate\%, and Sonnet reaches
+\ClaudeSonnetRate\%. Most outputs that reach semantic evaluation do not match
+the hidden reference. A criterion that stops after nontrivial execution
+substantially overstates semantic success.
 
 \subsubsection{RQ2 (Task characteristics)}
 \label{sec:results-protocols}
 
-\textbf{Performance varies across task characteristics, but the tested
-configurations tend to solve the same tasks.}
-Figure~\ref{fig:rq2} shows protocol-family rates and overlap between solved
-task sets.
+\textbf{The configurations solve strongly overlapping task sets.}
+Figure~\ref{fig:rq2} shows pass@3 by protocol family and the union of solved
+tasks.
 
 \input{figures/rq2-results}
 
-\paragraph{Performance varies across protocol families.}
-The \TaskCount{} tasks cover \ProtocolFamilies{} protocol families. The best
-family passes \BestFamilyRate\% of its planned attempts, while
-\ZeroPassFamilies{} family receives no pass. Even the configuration with the
-highest observed rate passes no task in \LeaderZeroFamilies{} families, which
-contain \LeaderZeroFamilyTasks{} tasks. These family rates describe the fixed
-collection. Their task counts are too small and too confounded for causal
-claims.
+The \PassThreeTaskCount{} tasks cover \PassThreeProtocolFamilies{} protocol
+families. The highest combined rate is \AllAgentBestFamilyRate\% for
+\AllAgentBestFamily{}. The four configurations solve
+\AllAgentUnionSolvedTasks{} tasks in union. None solves the remaining
+\AllAgentNeverSolvedTasks{}. These family rates describe the fixed collection.
+Small family counts and correlated task properties do not support a causal
+claim.
 
-\paragraph{Interface size gives the largest recorded association.}
-The \SmallInterfaceTasks{} tasks with at most four observable variables pass
-\SmallInterfaceRate\%. The \LargeInterfaceTasks{} tasks with larger interfaces
-pass \LargeInterfaceRate\%, a gap of \InterfaceSizeGap{} points. Tasks from the
-canonical TLA+ example repository pass \CanonicalRate\%, compared with
-\OtherSourceRate\% for other public sources. However, the canonical repository
-contains more small-interface tasks. Within an interface band, its
-\SourceExposureGap{}-point raw advantage falls to \SmallExposureGap{} and
-\LargeExposureGap{} points. This proxy cannot show whether any model saw a
-source during training.
-
-\paragraph{The configurations fail on overlapping task sets.}
-\NeverPassTasks{} of the \TaskCount{} tasks receive no pass from any tested
-configuration. The union contains only \UnionPassTasks{} solved tasks, and
-\texttt{claude-opus-5} solves \OpusSolved{} of them. The other three
-configurations add few tasks outside that set. Thus, the observed differences
-are mainly differences in level, not broad differences in coverage.
-
-\textbf{RQ2 answer.} Within EQUINOX, success is associated with the observable
-interface, protocol family, and domain. Interface size gives the largest
-recorded split. Source-group differences become small after interface size is
-held fixed. These associations identify useful variables for controlled
-follow-up studies, but they do not identify why an agent fails.
+\textbf{RQ2 answer.} Protocol family is associated with pass@3 in this task
+set. The four configurations also fail on overlapping task sets. The result
+identifies tasks for follow-up studies. It does not explain a model failure.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}
 \label{sec:results-failure}
 
-The current matrix contains one attempt per configuration-task pair. It can
-report baseline failures, but it cannot show whether a failure repeats or
-whether the first rejecting check changes across attempts. We therefore do not
-answer RQ3 from these records.
+\input{figures/rq3-results}
 
-\begin{todoframedblock}
-\textbf{TODO -- replace this block with the audited pass@3 result.}
-Run three independent attempts for every configuration-task pair in the final
-task set. Keep the prompt, tools, effort, harness, limits, and evaluator fixed.
-Report pass@3 as the primary result. Also report the number of groups with zero,
-one, two, or three successful attempts and whether the first rejecting check is
-stable inside each group. Regenerate every RQ1 and RQ2 value from the same
-campaign. Describe a three-attempt failure only as a repeated failure in this
-setup, not as a fundamental capability limit.
-\end{todoframedblock}
+Failures usually repeat. Of \AllAgentGroups{} model--task groups,
+\AllAgentZeroPassGroups{} have zero successful attempts,
+\AllAgentOnePassGroups{} have one, \AllAgentTwoPassGroups{} have two, and
+\AllAgentThreePassGroups{} pass all three attempts. Among the zero-pass groups,
+\AllAgentStableZeroPassGroups{} first fail at the same check or evaluator
+outcome in all three attempts. This stability shows that most measured failures
+are not removed by three attempts under the fixed setup.
+
+\textbf{RQ3 answer.} \AllAgentZeroPassGroups{} of \AllAgentGroups{} groups
+never pass. The first rejection is also stable for most zero-pass groups. This
+result measures repeated failure in this setup. It does not establish a general
+capability limit.

@@ -601,8 +601,9 @@ applies the official evaluator, so its record can claim `official_pass`.
 
 ### 4.1.1 The reported campaign
 
-The reported campaign runs four configurations over the same 118 scored tasks
-with the same three seeds. One result root holds one configuration:
+The reported pass@3 campaign uses frozen plans with the same 115 tasks and
+three attempt identities. Its migration removed three known unsuitable tasks
+from the old 118-task plan. One result root holds one configuration:
 
 ```sh
 tlabench run-evaluation results/k3-opus \
@@ -619,7 +620,8 @@ tlabench run-evaluation results/k3-terra \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
 ```
 
-Each command plans 354 runs, one for each task and seed. Every run takes the
+Each frozen plan contains 345 runs, one for each task and attempt identity.
+Every run takes the
 official limits: 5,400 seconds, 300 agent tool calls, a 20,000,000-token
 ceiling, and a 250,000-token accounting limit.
 

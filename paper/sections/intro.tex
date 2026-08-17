@@ -49,7 +49,7 @@ hold. Section~\ref{sec:design-evaluation} explains this evaluation pipeline and
 its isolation boundary.
 
 The benchmark contribution is the integration of this criterion with a
-source-grounded task set. EQUINOX contains \TaskCount{} scored tasks built from
+source-grounded task set. EQUINOX contains \PassThreeTaskCount{} scored tasks built from
 published executable modules. Each task gives the agent a protocol
 description, an observable interface, and finite configurations. The published
 module and all source-name mappings remain hidden. The construction also
@@ -58,21 +58,16 @@ that public sources are unseen. Section~\ref{sec:design-curation} gives the
 construction and quality controls.
 
 \paragraph{Evaluation (Section~\ref{sec:experiment}).}
-We run a controlled empirical study of four AI-agent configurations. The study
-asks how capable current agents are under semantic evaluation and which
-observable task properties are associated with success. A planned pass@3
-experiment will test whether failures repeat across independent attempts. We
-release the tasks, submissions, evaluator controls, and privacy-safe records so
-that later work can reproduce and extend the study.
+We run a controlled study of four AI-agent configurations with three attempts
+per task. The study includes two Codex configurations and two Claude Code
+configurations. We release the tasks, submissions, evaluator controls, and
+privacy-safe records so that other work can reproduce and extend the study.
 
 \paragraph{What we learn (Section~\ref{sec:results}).}
-The first finding is that current semantic performance is weak. The aggregate
-pass@\ReportedK{} is \OverallPassAtK\%, while a criterion that stops after
-nontrivial execution would report \MultipleStateRate\%. The gap is evidence
-that validity is not semantic correctness. The second finding is that success
-is concentrated in a small part of the task set. Of the \TaskCount{} tasks,
-\NeverPassTasks{} receive no pass from any tested configuration. Tasks with at
-most four observable variables pass \SmallInterfaceRate\%, compared with
-\LargeInterfaceRate\% for larger interfaces. These are associations, not
-causal explanations. They motivate stronger behavior feedback, controlled
-studies of task complexity, and the planned repeated-attempt experiment.
+Semantic performance remains weak with repeated attempts. The combined pass@3
+is \AllAgentRate\%, while a criterion that stops after nontrivial execution
+accepts \AllAgentMultipleStateRate\% of attempts. Failures also repeat. Of
+\AllAgentGroups{} model--task groups, \AllAgentZeroPassGroups{} have no
+successful attempt. The four configurations solve
+\AllAgentUnionSolvedTasks{} of \PassThreeTaskCount{} tasks in union. These are
+descriptive results for the fixed benchmark and agent configurations.

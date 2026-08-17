@@ -52,16 +52,16 @@ The three property states also keep different results separate.
 \texttt{not\_satisfied} means that a current hash-linked analysis refutes a
 property. \texttt{unknown} means that the available record cannot settle it.
 Table~\ref{tab:suitability} gives the complete property matrix. A total of
-119 packages satisfy bounded execution. The planner selects the 118 packages
-that also have a complete private source-state alias map.
+118 packages satisfy bounded execution. One lacks a complete private
+source-state alias map. The campaign excludes two more because their bounded
+behavior comparison is \texttt{not\_satisfied}. It therefore selects 115 tasks.
 % source: dataset/metadata.yaml (summary block);
 % src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
 
 \begin{table}[h]
 \centering
 \caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. Of the 119 packages that satisfy bounded execution, 118 also have
-a complete source-state alias map and enter the score plan.}
+sums to 207. The migrated pass@3 campaign contains 115 tasks.}
 \label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -70,21 +70,23 @@ a complete source-state alias map and enter the score plan.}
 Property & Satisfied & Not sat. & Unknown \\
 \midrule
 \texttt{source\_record}        & 201 &   0 &   6 \\
-\texttt{bounded\_execution}    & 119 &  81 &   7 \\
-\texttt{task\_definition}      & 206 &   0 &   1 \\
+\texttt{bounded\_execution}    & 118 &  81 &   8 \\
+\texttt{bounded\_behavior\_comparison} & 4 & 2 & 201 \\
+\texttt{task\_definition}      & 205 &   1 &   1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The diagnostic uses the pinned TLA+ Tools 1.7.4, a 60-second SANY timeout,
 eight TLC workers, 16\,GB of memory, and 600 seconds of TLC per configuration.
-Of the 88 packages that do not satisfy bounded execution, 81 have a measured
-refutation and seven remain unknown. Six unknown packages declare no observable
-interface, and one reaches its TLC timeout before that check.
+Of the 89 packages that do not satisfy bounded execution, 81 have a measured
+refutation and eight remain unknown. Six unknown packages declare no observable
+interface. One reaches its TLC timeout before that check. One has a stale
+bounded record after its source import changed.
 
 Table~\ref{tab:bounded} applies the diagnostic causes in order and counts each
 package once. The 32 timeouts depend on the declared budget and machine. The
-remaining 56 failures do not change with a larger timeout. Seventeen packages
+remaining 57 outcomes do not change with a larger timeout. Seventeen packages
 attempt no TLC configuration: 14 declare no finite configuration, and three
 fail at SANY first.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml; recomputed over all
@@ -92,7 +94,7 @@ fail at SANY first.
 
 \begin{table}[h]
 \centering
-\caption{The first cause that prevents 88 pinned sources from satisfying
+\caption{The first cause that prevents 89 pinned sources from satisfying
 bounded execution. The deadlock or property-violation row contains three
 deadlocks and one safety violation.}
 \label{tab:bounded}
@@ -108,8 +110,9 @@ No finite configuration to run      &  14 \\
 Entry-module or configuration error &  12 \\
 Deadlock or property violation      &   4 \\
 SANY failure                        &   4 \\
+Stale bounded-execution record      &   1 \\
 \midrule
-Total                               &  88 \\
+Total                               &  89 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -184,8 +187,8 @@ paths, hidden expressions, TLC traces, and counterexample states.
 \subsection{Source projects and task packages}
 \label{sec:appendix-sources}
 
-The 207 committed packages import 52 projects. The 118 scored tasks come from
-37 of those projects. Each manifest records the project URL, the immutable
+The 207 committed packages import 52 projects. The 115 scored tasks come from
+36 of those projects. Each manifest records the project URL, the immutable
 revision, every imported path and SHA-256 hash, and the license record.
 Validation recomputes the hashes.
 
@@ -195,7 +198,7 @@ repositories supply 102 packages, while 36 of the 52 repositories supply at
 most two. A total of 37 packages import a separately licensed external source,
 and each dependency has its own revision, file list, hashes, and license
 record. Section~\ref{sec:appendix-rq2} reports the narrower source split over
-the 118 scored tasks.
+the 115 scored tasks.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 Table~\ref{tab:dataset-scale} reports the scale of the imported specifications
@@ -204,7 +207,7 @@ reports both root-module lines and all primary-source lines.
 
 \begin{table}[h]
 \centering
-\caption{Task-package scale. Prompt statistics use the 206 packages with a
+\caption{Task-package scale. Prompt statistics use the 205 packages with a
 satisfied task definition. Source statistics exclude separately licensed
 external modules.}
 \label{tab:dataset-scale}

@@ -3,49 +3,38 @@
 MAIN := main
 LATEXMK_FLAGS := -pdf -interaction=nonstopmode -halt-on-error
 EFFECTIVENESS_FIGURE := figures/effectiveness-efficiency.pdf
-ANALYSIS := $(wildcard ../src/data_analysis/*.py)
-EFFECTIVENESS_DATA := records/clean-evaluation-runs.json
-SUBMISSION_DATA := records/clean-agent-submissions.json
-STRUCTURE_DATA := records/clean-candidate-structure.json
+CHECK_FIGURE := figures/check-survival.pdf
 FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
-RQ3_FIGURE := figures/rq3-budget-and-checks.pdf
+RQ3_FIGURE := figures/rq3-repeat-robustness.pdf
+ANALYSIS := $(wildcard ../src/data_analysis/*.py)
+EFFECTIVENESS_DATA := records/pass3-codex/evaluation-runs.json
 INVENTORY_TABLE := tables/source-inventory.tex
 FAMILY_TABLE := tables/task-families.tex
 MANIFESTS := $(wildcard ../dataset/tasks/*/hidden-eval-data/manifest.yaml)
-INTERFACES := $(wildcard ../dataset/tasks/*/task-input/interface.yaml)
 DATASET_METADATA := ../dataset/metadata.yaml
-CHECK_FIGURE := ../docs/assets/check-results.pdf
-CHECK_SOURCE := ../docs/assets/check-results.tex
 PANEL_STYLE := ../docs/assets/figure-style.tex
 DATASET_FIGURE := ../docs/assets/dataset-pipeline.pdf
 EVALUATION_FIGURE := ../docs/assets/evaluation-flow.pdf
-RESULT_MACROS := records/results-macros.tex
-RESULT_MACRO_DATA := records/clean-evaluation-audit.json \
-	records/clean-evaluation-summary.json \
-	records/clean-evaluation-runs.json \
-	records/clean-task-mix-findings.json \
-	records/clean-agent-behavior-insights.json \
-	records/clean-agent-process.json \
-	$(STRUCTURE_DATA) \
-	records/reference-calibration.json \
-	records/behavior-control-calibration.json
+RESULT_MACROS := records/pass3-codex/results-macros.tex
+RESULT_SUMMARY := records/pass3-codex/summary.json
+TASK_SET := records/pass3-codex/eval-task-set.json
 
 .PHONY: pdf watch figures tables clean
 
 # `make` with no target opens the PDF and then watches the sources.
 .DEFAULT_GOAL := watch
 
-pdf: figures tables
+pdf: figures tables $(RESULT_MACROS)
 	latexmk $(LATEXMK_FLAGS) $(MAIN).tex
 
 # Build the PDF one time, open it in the default viewer, then rebuild it after
 # each change to a source file. Stop the watcher with Ctrl-C.
-watch: figures tables
+watch: figures tables $(RESULT_MACROS)
 	latexmk $(LATEXMK_FLAGS) -pvc -view=pdf $(MAIN).tex
 
-figures: $(EFFECTIVENESS_FIGURE) $(FAMILY_FIGURE) $(OVERLAP_FIGURE) \
-	$(RQ3_FIGURE) $(CHECK_FIGURE) $(DATASET_FIGURE) $(EVALUATION_FIGURE)
+figures: $(EFFECTIVENESS_FIGURE) $(CHECK_FIGURE) $(FAMILY_FIGURE) \
+	$(OVERLAP_FIGURE) $(RQ3_FIGURE) $(DATASET_FIGURE) $(EVALUATION_FIGURE)
 
 tables: $(INVENTORY_TABLE) $(FAMILY_TABLE)
 
@@ -64,44 +53,49 @@ $(EVALUATION_FIGURE): ../docs/assets/evaluation-flow.tex $(PANEL_STYLE)
 $(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
 	uv run --extra paper tlaanalysis figure-effectiveness \
 		--runs $(EFFECTIVENESS_DATA) \
+		--draft-claude-placeholders \
 		--output $(EFFECTIVENESS_FIGURE)
+
+$(CHECK_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+	uv run --extra paper tlaanalysis figure-check-survival \
+		--runs $(EFFECTIVENESS_DATA) \
+		--draft-claude-placeholders \
+		--output $(CHECK_FIGURE)
 
 $(FAMILY_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
 	uv run --extra paper tlaanalysis figure-families \
 		--runs $(EFFECTIVENESS_DATA) \
+		--draft-claude-placeholders \
 		--output $(FAMILY_FIGURE)
 
 $(OVERLAP_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
 	uv run --extra paper tlaanalysis figure-overlap \
 		--runs $(EFFECTIVENESS_DATA) \
+		--draft-claude-placeholders \
 		--output $(OVERLAP_FIGURE)
 
 $(RQ3_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
-	uv run --extra paper tlaanalysis figure-rq3 \
+	uv run --extra paper tlaanalysis figure-repeat-robustness \
 		--runs $(EFFECTIVENESS_DATA) \
+		--draft-claude-placeholders \
 		--output $(RQ3_FIGURE)
 
 # One command writes both source tables. Make 3.81 has no grouped target, so
 # the second table takes the first as its prerequisite.
-$(INVENTORY_TABLE): $(ANALYSIS) $(MANIFESTS) $(DATASET_METADATA)
-	cd .. && uv run tlaanalysis tables
+$(INVENTORY_TABLE): $(ANALYSIS) $(MANIFESTS) $(DATASET_METADATA) $(TASK_SET)
+	cd .. && uv run tlaanalysis tables \
+		--task-set paper/$(TASK_SET)
 
 $(FAMILY_TABLE): $(INVENTORY_TABLE)
 
-$(STRUCTURE_DATA): $(ANALYSIS) $(SUBMISSION_DATA) $(EFFECTIVENESS_DATA) \
-	$(INTERFACES)
-	cd .. && uv run tlaanalysis candidate-structure \
-		paper/$(SUBMISSION_DATA) paper/$(EFFECTIVENESS_DATA) \
-		--task-root dataset/tasks \
-		--output paper/$(STRUCTURE_DATA)
+$(RESULT_MACROS): $(ANALYSIS) $(EFFECTIVENESS_DATA) $(TASK_SET)
+	cd .. && uv run tlaanalysis pass3-checkpoint \
+		--runs paper/$(EFFECTIVENESS_DATA) \
+		--task-set paper/$(TASK_SET) \
+		--output-summary paper/$(RESULT_SUMMARY) \
+		--output-macros paper/$(RESULT_MACROS)
 
-$(RESULT_MACROS): $(ANALYSIS) $(RESULT_MACRO_DATA)
-	cd .. && uv run tlaanalysis macros
-
-$(CHECK_FIGURE): $(CHECK_SOURCE) $(RESULT_MACROS)
-	cd .. && pdflatex -interaction=nonstopmode -halt-on-error \
-		-output-directory=docs/assets docs/assets/check-results.tex
-	rm -f ../docs/assets/check-results.aux ../docs/assets/check-results.log
+$(RESULT_SUMMARY): $(RESULT_MACROS)
 
 clean:
 	latexmk -C

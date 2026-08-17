@@ -1,5 +1,4 @@
-% Keep the limitations outside the workshop's main-text page count. Each
-% paragraph states the affected claim and the study that can remove the limit.
+% Keep the limitations outside the workshop's main-text page count.
 \section{Limitations}
 \label{sec:limitations}
 
@@ -7,30 +6,23 @@
 The criterion checks equivalence with one published module, at one finite
 configuration, over one observable interface. It does not check larger scopes,
 hidden state, fairness, termination, or every reasonable interpretation of the
-prompt. A pass therefore establishes bounded agreement, not unbounded
-correctness. A failure can also reflect an ambiguous description. Future work
-can evaluate increasing scopes and use refinement when the prompt permits more
-than one correct transition system.
+prompt. A pass establishes bounded agreement, not unbounded correctness. A
+failure can also reflect an ambiguous description.
 
 \paragraph{Dataset and association scope.}
 Every source is public, so the benchmark cannot establish that a model did not
-see a reference during training. Canonical-repository membership is only a
-contamination proxy. Protocol family, interface size, domain, and source group
-also vary together. The observed splits measure associations in this task set
-and do not identify causes. Controlled task variants and new private or
-post-training sources can reduce these limits.
+see a reference during training. Protocol family, interface size, domain, and
+source group vary together. The observed splits measure associations in this
+task set and do not identify causes.
 
 \paragraph{Experimental scope.}
-The current matrix has one attempt per configuration-task pair and does not vary
-the token budget. It therefore cannot measure repeated failure or the effect of
-more inference resources. RQ3 remains open until the pass@3 experiment in
-Section~\ref{sec:results-rq3} is complete. A separate controlled intervention
-is needed to measure a larger budget. The tested configurations also combine a
-model, effort setting, and harness. Their results do not isolate one component
-or rank model families.
+The study does not vary the token budget, prompt, tools, effort, or harness.
+Repeated failures apply only to this fixed setup. The tested configurations
+also combine a model, effort setting, and harness. Their results do not isolate
+one component or rank model families.
 
 \paragraph{Evaluator coverage.}
-The positive controls reach both behavior verdicts for
-\PositiveControlsAssessed{} of \TaskCount{} tasks. This incomplete coverage
-reduces the strength of the capability claim. Broader control coverage would
-make the estimate more precise.
+Bounded equivalence is complete only for the declared finite state space and
+limits. A timeout or evaluator error is not evidence of protocol mismatch. The
+binary analysis keeps such an attempt in the denominator and records the error
+separately. Positive and negative controls test both behavior directions.

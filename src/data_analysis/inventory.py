@@ -152,7 +152,9 @@ def _package_lines(rows: list[PackageRow]) -> list[str]:
     return lines
 
 
-def _package_tables(rows: list[PackageRow]) -> list[str]:
+def _package_tables(
+    rows: list[PackageRow], campaign_task_ids: set[str] | None = None
+) -> list[str]:
     """Return the package table as one float for each page.
 
     A LaTeX float cannot break across pages, so the generator chunks the lines
@@ -175,7 +177,11 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
             rest[start : start + per_page] for start in range(0, len(rest), per_page)
         )
     bounded = sum(1 for row in rows if row.bounded)
-    scored = sum(1 for row in rows if row.scored)
+    scored = (
+        sum(1 for row in rows if row.scored)
+        if campaign_task_ids is None
+        else len(campaign_task_ids)
+    )
     tables = []
     for index, chunk in enumerate(chunks):
         if index == 0:
@@ -189,8 +195,9 @@ def _package_tables(rows: list[PackageRow]) -> list[str]:
                 "Table~\\ref{tab:task-families}, which also fixes the "
                 "domain. \\texttt{Bounded} marks the "
                 f"{bounded} packages that satisfy bounded execution. "
-                "The official score plan also requires a complete private "
-                f"source-state alias map. It contains {scored} packages. A dash "
+                "The current campaign also excludes each known unsuitable "
+                "task and requires a complete private source-state alias map. "
+                f"It contains {scored} packages. A dash "
                 "marks a package that stays in the collection with its "
                 "recorded defect. "
                 "Table~\\ref{tab:source-inventory} gives the pinned revision "
@@ -239,7 +246,9 @@ def _family_domain(rows: list[PackageRow], family: str) -> str:
     return domains.pop()
 
 
-def render_families(rows: list[PackageRow]) -> str:
+def render_families(
+    rows: list[PackageRow], campaign_task_ids: set[str] | None = None
+) -> str:
     """Return the dataset-composition table that the design section includes.
 
     The table reports the protocol families of the collection, so a reader
@@ -249,7 +258,11 @@ def render_families(rows: list[PackageRow]) -> str:
     order = list(CATEGORY_LABELS.values())
     committed = Counter(row.family for row in rows)
     bounded = Counter(row.family for row in rows if row.bounded)
-    scored = sum(1 for row in rows if row.scored)
+    scored = (
+        sum(1 for row in rows if row.scored)
+        if campaign_task_ids is None
+        else len(campaign_task_ids)
+    )
     lines = [
         f"{_tex(family)} & {DOMAIN_LABELS[_family_domain(rows, family)]} & "
         f"{committed[family]} & {bounded[family]} \\\\"
@@ -262,8 +275,8 @@ def render_families(rows: list[PackageRow]) -> str:
         "\\texttt{conc.} for concurrent; the family fixes it. "
         "\\texttt{Committed} counts every imported task package and "
         "\\texttt{Bounded} the packages that satisfy bounded execution. "
-        "The official score plan also requires a complete private "
-        f"source-state alias map and contains {scored} packages. "
+        "The current campaign also excludes each known unsuitable task and "
+        f"requires a complete private source-state alias map. It contains {scored} packages. "
         "Table~\\ref{tab:task-inventory} names the "
         "family of every package."
     )
@@ -292,7 +305,9 @@ def render_families(rows: list[PackageRow]) -> str:
     ) + "\n"
 
 
-def render_inventory(root: Path = ROOT) -> str:
+def render_inventory(
+    root: Path = ROOT, *, campaign_task_ids: set[str] | None = None
+) -> str:
     primary, modules = collect_sources(root)
     package_total = sum(row.task_count for row in primary)
     project_total = len({row.name for row in primary})
@@ -330,6 +345,6 @@ def render_inventory(root: Path = ROOT) -> str:
     tables = [
         _table(primary, primary_caption, "tab:source-inventory"),
         _table(modules, module_caption, "tab:source-modules"),
-        *_package_tables(collect_packages(root)),
+        *_package_tables(collect_packages(root), campaign_task_ids),
     ]
     return header + "\n\n".join(tables) + "\n"

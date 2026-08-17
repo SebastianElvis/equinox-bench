@@ -135,6 +135,72 @@ def test_parse_runs_counts_a_task_solved_on_any_attempt() -> None:
     assert points[0].task_count == 2
 
 
+def test_parse_runs_accepts_a_codex_only_checkpoint() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": task,
+            "official_pass": task == "alpha",
+            "tokens_used": 100_000,
+        }
+        for model in ("gpt-5.6-sol", "gpt-5.6-terra")
+        for task in ("alpha", "beta")
+    ]
+
+    points = figures.parse_effectiveness_runs({"runs": rows})
+
+    assert [point.name for point in points] == ["gpt-5.6-sol", "gpt-5.6-terra"]
+    assert all(point.solve_rate_percent == pytest.approx(50.0) for point in points)
+
+
+def test_draft_claude_placeholders_mirror_codex_outcomes() -> None:
+    payload = {
+        "runs": [
+            {
+                "model": model,
+                "task": "alpha",
+                "official_pass": model == "gpt-5.6-sol",
+                "tokens_used": 100,
+            }
+            for model in ("gpt-5.6-sol", "gpt-5.6-terra")
+        ]
+    }
+
+    draft = figures.add_draft_claude_placeholders(payload)
+    rows = draft["runs"]
+
+    assert len(rows) == 4
+    assert {row["model"] for row in payload["runs"]} == {
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+    }
+    assert next(row for row in rows if row["model"] == "claude-opus-5")[
+        "official_pass"
+    ] is True
+    assert next(row for row in rows if row["model"] == "claude-sonnet-5")[
+        "official_pass"
+    ] is False
+
+
+def test_overlap_omits_models_that_are_not_in_the_record(tmp_path: Path) -> None:
+    payload = {
+        "runs": [
+            {
+                "model": model,
+                "task": "alpha",
+                "official_pass": True,
+            }
+            for model in ("gpt-5.6-sol", "gpt-5.6-terra")
+        ]
+    }
+    columns = figures.parse_overlap_runs(payload)
+
+    assert columns[0].models == frozenset({"gpt-5.6-sol", "gpt-5.6-terra"})
+    output = tmp_path / "overlap.pdf"
+    figures.render_overlap(columns, output)
+    assert output.read_bytes().startswith(b"%PDF")
+
+
 def test_parse_runs_requires_the_same_task_set_for_each_model() -> None:
     rows = [
         {

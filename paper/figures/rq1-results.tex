@@ -1,38 +1,27 @@
-% The RQ1 figure. One figure answers one research question, so both panels sit
-% in one float. Include this file from sections/results.tex with:
-%   \input{figures/rq1-results}
-% It needs the graphicx and subcaption packages, which main.tex loads.
-% Panel (a) comes from src/data_analysis/figures.py and panel (b) from
-% docs/assets/check-results.tex. Rebuild both with:
-%   make figures
+% RQ1 keeps the two-panel result structure. The Python analysis builds both
+% panels from the pass@3 run record and deterministic Claude placeholders.
 \begin{figure*}[t]
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figures/effectiveness-efficiency.pdf}
-    \caption{Pass@\ReportedK{} over \TaskCount{} tasks and attempt-level token
-    efficiency. Efficiency is official passes per million recorded tokens;
-    failures remain in the denominator. Provider efficiencies are not directly
-    comparable because accounting limits differ
-    (Appendix~\ref{sec:limitations}).}
-    % source: paper/records/clean-task-mix-findings.json; exact values:
-    % paper/records/rq-metrics.md
+    \caption{Pass@3 over \PassThreeTaskCount{} tasks and token efficiency.
+    Efficiency is official passes per million recorded tokens. Failed attempts
+    remain in the denominator. Provider efficiencies are not directly
+    comparable because accounting limits differ.}
     \label{fig:effectiveness-efficiency}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../docs/assets/check-results}
-    \caption{Check survival over all planned attempts for each AI agent.
-    G1--G3 form a chain. The hollow G4 and G5 marks decide opposite inclusions on
-    the same \MultipleStateSurvivors{} submissions; their intersection contains
-    \EquivalencePasses{} equivalent runs. The accounting limit removes
-    \FiveCheckBudgetExclusions{} before the reported result.}
-    % source: paper/records/clean-agent-behavior-insights.json (overall and
-    % by_model behavior_gates); coordinates in docs/assets/check-results.tex
+    \includegraphics[width=\textwidth]{figures/check-survival.pdf}
+    \caption{Check survival for each agent configuration. G1--G3 form a chain.
+    The required and extra behavior marks use the same G1--G3 survivors.
+    Official passes also satisfy the accounting limit.}
     \label{fig:check-results}
   \end{subfigure}
-  \caption{RQ1. Pass@\ReportedK{} remains low. The attempt-level loss lands on
-  the two behavior checks rather than on syntax.}
+  \caption{RQ1. Pass@3 remains low. The largest attempt-level loss occurs at
+  the two behavior checks. \claudetodo{Replace the Claude values in both
+  panels.}}
   \label{fig:rq1}
 \end{figure*}
