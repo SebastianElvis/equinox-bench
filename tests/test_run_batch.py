@@ -54,6 +54,17 @@ def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentR
     )
 
 
+def test_report_k_defaults_to_three_and_accepts_twenty() -> None:
+    parser = _parser()
+    default = parser.parse_args(["summarize-evaluation", "results"])
+    follow_up = parser.parse_args(
+        ["summarize-evaluation", "results", "--k", "20"]
+    )
+
+    assert default.k == 3
+    assert follow_up.k == 20
+
+
 def _write_terminal(result_root: Path, result: TaskAgentRunResult) -> Path:
     destination = result_root / result.run_id
     destination.mkdir(parents=True)

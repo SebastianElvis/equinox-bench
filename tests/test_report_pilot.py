@@ -159,6 +159,34 @@ def test_pass_at_three_separates_two_configurations_of_one_task(
     assert summary["by_agent"]["agent-b"]["pass_at_k"]["pass_at_k"] == 0.0
 
 
+def test_pass_at_twenty_uses_a_separate_complete_attempt_group(
+    tmp_path: Path,
+) -> None:
+    records = []
+    for task, passing_seed in (("alpha", 20), ("beta", None)):
+        for seed in range(1, 21):
+            record = _record(task, seed, "rq3")
+            if seed != passing_seed:
+                record["passed"] = False
+                record["checks"] = {
+                    check: check != "extra_behavior" for check in CHECKS
+                }
+            records.append(record)
+
+    summary = summarize_pilot(
+        _saved_records(tmp_path, records),
+        k=20,
+        bootstrap_replicates=200,
+    )
+
+    measure = summary["overall"]["pass_at_k"]
+    assert measure["k"] == 20
+    assert measure["complete_groups"] == 2
+    assert measure["incomplete_groups"] == 0
+    assert measure["solved_groups"] == 1
+    assert measure["pass_at_k"] == 0.5
+
+
 def test_the_saved_record_and_directory_paths_agree(tmp_path: Path) -> None:
     """One eligibility rule serves both record shapes."""
 

@@ -29,9 +29,8 @@ CHECK_ORDER: tuple[str, ...] = tuple(check.value for check in Check)
 #: The bootstrap seed is fixed, so two runs of this module agree.
 BOOTSTRAP_SEED = 20260717
 
-#: The campaign runs this many attempts of each task, and the report states
-#: pass@3 over them. A task with a different attempt count reaches no pass@3
-#: value, and the record counts it apart instead of dropping it in silence.
+#: The main campaign runs this many attempts of each task. Follow-up campaigns
+#: can supply a different value without changing the main campaign result.
 REPORTED_K = 3
 
 
@@ -251,15 +250,18 @@ def _pass_at_k_record(
 
 
 def summarize_pilot(
-    source: Path, *, bootstrap_replicates: int = 10_000
+    source: Path, *, k: int = REPORTED_K, bootstrap_replicates: int = 10_000
 ) -> dict[str, Any]:
     """Aggregate one evaluation from a result root or a saved record file."""
+
+    if k < 1:
+        raise ValueError("k must be positive")
 
     runs = load_records(source)
     eligible = [run for run in runs if run.get("eligible_for_official_score")]
     scored = [run for run in eligible if _checks(run)]
 
-    task_pass_at_k = _pass_at_k_by_task(eligible)
+    task_pass_at_k = _pass_at_k_by_task(eligible, k=k)
     by_task = {
         task: {
             **_rate(task_runs),
@@ -277,7 +279,7 @@ def summarize_pilot(
     for cohort, cohort_runs in _group(eligible, "cohort").items():
         by_cohort[cohort] = {
             **_rate(cohort_runs),
-            "pass_at_k": _pass_at_k_record(cohort_runs, bootstrap_replicates),
+            "pass_at_k": _pass_at_k_record(cohort_runs, bootstrap_replicates, k=k),
             "tasks": sorted({str(run.get("task_id")) for run in cohort_runs}),
             "check_progress": check_progress(cohort_runs),
         }
@@ -286,7 +288,7 @@ def summarize_pilot(
     for agent, agent_runs in _group(eligible, "model").items():
         by_agent[agent] = {
             **_rate(agent_runs),
-            "pass_at_k": _pass_at_k_record(agent_runs, bootstrap_replicates),
+            "pass_at_k": _pass_at_k_record(agent_runs, bootstrap_replicates, k=k),
             "resources": resource_metrics(agent_runs),
             "check_rejections": check_rejections(agent_runs),
             "failure_signatures": failure_signatures(agent_runs),
@@ -307,7 +309,7 @@ def summarize_pilot(
         "runs_that_reached_a_score": len(scored),
         "overall": {
             **_rate(eligible),
-            "pass_at_k": _pass_at_k_record(eligible, bootstrap_replicates),
+            "pass_at_k": _pass_at_k_record(eligible, bootstrap_replicates, k=k),
             "resources": resource_metrics(eligible),
         },
         "by_cohort": by_cohort,

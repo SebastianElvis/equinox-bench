@@ -66,7 +66,7 @@ from ..task_package import (
     SOURCE_ADAPTER,
     package_root_from_manifest,
 )
-from ..report.pilot import summarize_pilot
+from ..report.pilot import REPORTED_K, summarize_pilot
 from .scheduler import map_ordered
 from ..report.runs import RESOURCE_TERMINATIONS, read_json
 from .records import submission_dir
@@ -735,12 +735,15 @@ def run_score_stage(
 
 
 def run_report_stage(
-    *, result_root: Path, bootstrap_replicates: int = 10_000
+    *,
+    result_root: Path,
+    k: int = REPORTED_K,
+    bootstrap_replicates: int = 10_000,
 ) -> StageOutcome:
     """Aggregate every run record under the result root."""
 
     summary = summarize_pilot(
-        result_root, bootstrap_replicates=bootstrap_replicates
+        result_root, k=k, bootstrap_replicates=bootstrap_replicates
     )
     return StageOutcome(
         stage=Stage.REPORT, ran=1, detail=summary
@@ -772,6 +775,7 @@ def run_evaluation(
     write_plan: bool = True,
     preserve_existing_plan: bool = False,
     require_behavior_suitability: bool = False,
+    reported_k: int = REPORTED_K,
 ) -> dict[str, Any]:
     """Run a contiguous range of stages over one result root.
 
@@ -888,6 +892,7 @@ def run_evaluation(
         outcomes.append(
             run_report_stage(
                 result_root=result_root,
+                k=reported_k,
                 bootstrap_replicates=bootstrap_replicates,
             )
         )

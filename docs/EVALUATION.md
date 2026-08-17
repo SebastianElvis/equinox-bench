@@ -227,6 +227,11 @@ group counts as solved when any of its three attempts passes. A group that
 holds fewer than three distinct seeds reaches no pass@k value, and the record
 counts it apart instead of dropping it in silence.
 
+The report command uses k=3 by default. Use `--k 20` only for a separate
+follow-up campaign whose plan contains 20 attempt identities for each selected
+task. Keep that campaign in separate result roots. Do not change the frozen
+pass@3 plans.
+
 Do not report an attempt-level rate as a second result. The runs of one task
 are correlated, so a rate over attempts answers a different question and two
 reported rates invite the reader to pick one.

@@ -22,7 +22,7 @@ from .executor import (
 from .report.agents import summarize_agent_runs
 from .report.commands import add_commands as add_report_commands
 from .report.findings import analyze_findings
-from .report.pilot import format_pilot_summary, summarize_pilot
+from .report.pilot import REPORTED_K, format_pilot_summary, summarize_pilot
 from .report.runs import export_saved_records
 from .run import campaign, finalize, reconcile
 from .run.stages import Stage, run_evaluation
@@ -452,6 +452,9 @@ def _parser() -> argparse.ArgumentParser:
     summarize_pilot_runs.add_argument(
         "--bootstrap-replicates", type=int, default=10_000
     )
+    summarize_pilot_runs.add_argument(
+        "--k", type=int, default=REPORTED_K, help="attempts required for pass@k"
+    )
 
     analyze_evaluation = sub.add_parser("analyze-evaluation")
     analyze_evaluation.add_argument(
@@ -486,6 +489,12 @@ def _parser() -> argparse.ArgumentParser:
     run_eval.add_argument("--effort")
     run_eval.add_argument("--seed", type=int, action="append", default=[])
     run_eval.add_argument("--task-id", action="append", default=[])
+    run_eval.add_argument(
+        "--k",
+        type=int,
+        default=REPORTED_K,
+        help="attempts required for the report",
+    )
     run_eval.add_argument(
         "--from",
         dest="start",
@@ -743,7 +752,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "summarize-evaluation":
             summary = summarize_pilot(
-                args.results, bootstrap_replicates=args.bootstrap_replicates
+                args.results,
+                k=args.k,
+                bootstrap_replicates=args.bootstrap_replicates,
             )
             if args.json:
                 print(json.dumps(summary, indent=2, sort_keys=True))
@@ -795,6 +806,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.require_behavior_suitability
                 ),
                 write_plan=not args.no_write_plan,
+                reported_k=args.k,
             )
             print(json.dumps(summary, indent=2, sort_keys=True))
             return 0

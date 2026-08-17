@@ -316,7 +316,11 @@ def finalize_campaign(
         ),
     )
 
-    summary = summarize_pilot(path["runs"], bootstrap_replicates=bootstrap_replicates)
+    summary = summarize_pilot(
+        path["runs"],
+        k=shape.expected_attempts,
+        bootstrap_replicates=bootstrap_replicates,
+    )
     dump_json(summary, path["summary"])
     path["summary_text"].write_text(
         format_pilot_summary(summary) + "\n", encoding="utf-8"
