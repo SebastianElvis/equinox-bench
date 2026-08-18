@@ -13,18 +13,36 @@ architecture. Its upper panel shows how published sources become task input
 and hidden evaluation data. Its lower panel shows how an agent executor and a
 private evaluator use those two parts.
 
-The benchmark has two main components. The evaluation pipeline turns raw agent
-output into check results and capability measures. Dataset construction creates
-task input for generation and hidden evaluation data for equivalence. We
-describe the pipeline first because its
-requirements determine the task design. Section~\ref{sec:design-evaluation}
-defines the evaluator. Section~\ref{sec:design-curation} explains how a
-published specification becomes a task.
+The benchmark has three components: instructions to AI agents, an agent
+executor, and an evaluator. The instructions define the task, the agent
+executor runs one attempt, and the evaluator scores the saved submission after
+the attempt ends. Section~\ref{sec:design-evaluation} defines these components.
+Section~\ref{sec:design-curation} explains how a published specification
+becomes the instructions and hidden evaluation data.
 
-\subsection{Evaluation pipeline}
+\subsection{Benchmark components}
 \label{sec:design-evaluation}
 
-\paragraph{Criterion and checks.}
+\paragraph{Instructions to AI agents.}
+Each task gives the agent a protocol description, an observable interface,
+finite configurations, and submission requirements. Curators derive the
+description from project documentation and record how each requirement maps to
+that documentation. Scripts derive the interface from the parsed source graph
+and replace source names with generated aliases. The instructions contain no
+TLA+ fragment, citation, protocol name, or distinctive source identifier.
+
+\paragraph{Agent executor.}
+The agent executor creates an anonymous writable workspace outside the
+repository. It stages copies of the public task, a TLA+ quick reference, and
+the pinned TLA+ tools. A request service runs SANY and TLC in a separate
+network-disabled container. The executor invokes one agent configuration,
+supervises its wall-clock, token, and tool-event budgets, and records its
+events. The agent cannot read the repository or the hidden evaluation data.
+After the agent exits, the runner saves the workspace and identifies the
+submission for evaluation. The execution record describes the attempt but
+makes no correctness claim.
+
+\paragraph{Evaluator.}
 \label{sec:design-gates}
 Two-way equivalence is an established criterion for generated formal
 statements \citep{liu2025beq,poiroux2025autoformalization,
@@ -49,20 +67,16 @@ finite state graphs. An incomplete comparison cannot pass. Equality also
 entails agreement on every stutter-insensitive property over the observed
 variables at this scope; selected properties do not entail equality.
 
-\paragraph{Isolation.}
-The agent receives only the task input and sandboxed SANY and TLC tools. After
-generation ends, a private evaluator mounts the hidden source and scores the
-saved output in an isolated container. Public records remove private paths,
-hidden names, and TLC traces. Appendix~\ref{sec:appendix-isolation} gives the
-isolation and record details.
-
-\paragraph{Measures.}
+After the agent session ends, the private evaluator mounts the hidden source
+and scores the saved submission in an isolated container. Public records
+remove private paths, hidden names, and TLC traces.
+Appendix~\ref{sec:appendix-isolation} gives the isolation and record details.
+The evaluator reports official-pass rate and official passes per million
+recorded tokens. The first measures capability; the second measures token
+efficiency. Check survival is a diagnostic, not a correctness metric.
+Section~\ref{sec:experiment} defines the attempt count, pass@k rule,
+denominator, and token accounting for this study.
 \label{sec:design-report}
-EQUINOX reports official-pass rate and official passes per million recorded
-tokens. The first measures capability; the second measures token efficiency.
-Check survival is a diagnostic, not a correctness metric. Section~\ref{sec:experiment}
-defines the attempt count, pass@k rule, denominator, and token accounting for
-this study.
 
 \begin{figure}[t]
 \centering
@@ -131,10 +145,10 @@ hide source names.}
 \end{minipage}
 \end{figure}
 
-Having defined the evaluation method, we now describe how we construct tasks
-that satisfy its requirements.
+Having defined the three components, we now describe how we construct their
+task-specific inputs.
 
-\subsection{From a published specification to a task}
+\subsection{Constructing benchmark tasks}
 \label{sec:design-curation}
 
 Task construction follows the artifact-derived method used by executable
@@ -162,13 +176,11 @@ legal release, executable behavior, task scope, and source integrity.
 Appendix~\ref{sec:appendix-admission} lists the checks and gives the admission
 results.
 
-\paragraph{Task transformation and responsibilities.}
-The AI agent receives a prompt, an observable interface, and finite
-configurations. Curators write the prompt from project documentation and record
-how each requirement maps to that documentation. A scored prompt contains no
-TLA+ fragment, citation, protocol name, or distinctive source identifier. This
-rule makes the task a formalization problem rather than a transcription
-problem.
+\paragraph{Instructions and evaluator data.}
+Task construction produces the public instructions and the private evaluator
+data from separate source records. A scored prompt contains no TLA+ fragment,
+citation, protocol name, or distinctive source identifier. This rule makes the
+task a formalization problem rather than a transcription problem.
 
 The source project supplies the transition system. Scripts generate
 namespaces, aliases, interfaces, hashes, and metadata. Curators derive the
