@@ -1,0 +1,1441 @@
+{
+  "by_agent": {
+    "claude-opus-5": {
+      "by_cohort": {
+        "None": {
+          "eligible": 341,
+          "passed": 100,
+          "rate": 0.2932551319648094
+        }
+      },
+      "check_progress": {
+        "None": [
+          {
+            "check": "package_build",
+            "eligible": 341,
+            "rate": 0.7917888563049853,
+            "survivors": 270
+          },
+          {
+            "check": "execution",
+            "eligible": 341,
+            "rate": 0.782991202346041,
+            "survivors": 267
+          },
+          {
+            "check": "multiple_state",
+            "eligible": 341,
+            "rate": 0.782991202346041,
+            "survivors": 267
+          },
+          {
+            "check": "required_behavior",
+            "eligible": 341,
+            "rate": 0.3519061583577713,
+            "survivors": 120
+          },
+          {
+            "check": "extra_behavior",
+            "eligible": 341,
+            "rate": 0.2932551319648094,
+            "survivors": 100
+          }
+        ]
+      },
+      "check_rejections": {
+        "execution": 61,
+        "extra_behavior": 222,
+        "multiple_state": 61,
+        "package_build": 58,
+        "required_behavior": 208
+      },
+      "eligible": 341,
+      "failure_signatures": {
+        "execution, multiple_state, required_behavior, extra_behavior": 3,
+        "extra_behavior": 20,
+        "no check reached": 13,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 58,
+        "passed every check": 100,
+        "required_behavior": 6,
+        "required_behavior, extra_behavior": 141
+      },
+      "pass_at_k": {
+        "complete_groups": 113,
+        "incomplete_groups": 1,
+        "k": 3,
+        "pass_at_k": 0.34513274336283184,
+        "solved_groups": 39,
+        "task_cluster_95_ci": [
+          0.25663716814159293,
+          0.4336283185840708
+        ]
+      },
+      "passed": 100,
+      "rate": 0.2932551319648094,
+      "resources": {
+        "budget_noncompliant_runs": 13,
+        "duration_seconds": {
+          "count": 341,
+          "median": 636.511,
+          "q1": 381.586,
+          "q3": 1176.761
+        },
+        "failed_run_tokens": {
+          "count": 241,
+          "median": 99751.0,
+          "q1": 70981.0,
+          "q3": 145556.0
+        },
+        "recorded_duration_runs": 341,
+        "recorded_token_runs": 341,
+        "successful_run_tokens": {
+          "count": 100,
+          "median": 52114.0,
+          "q1": 34539.5,
+          "q3": 79483.25
+        },
+        "successful_runs_per_million_tokens": 2.9208725405705547,
+        "total_duration_seconds": 334884.422,
+        "total_tokens": 34236345.0
+      }
+    },
+    "claude-sonnet-5": {
+      "by_cohort": {
+        "None": {
+          "eligible": 340,
+          "passed": 60,
+          "rate": 0.17647058823529413
+        }
+      },
+      "check_progress": {
+        "None": [
+          {
+            "check": "package_build",
+            "eligible": 340,
+            "rate": 0.7058823529411765,
+            "survivors": 240
+          },
+          {
+            "check": "execution",
+            "eligible": 340,
+            "rate": 0.6558823529411765,
+            "survivors": 223
+          },
+          {
+            "check": "multiple_state",
+            "eligible": 340,
+            "rate": 0.6558823529411765,
+            "survivors": 223
+          },
+          {
+            "check": "required_behavior",
+            "eligible": 340,
+            "rate": 0.19411764705882353,
+            "survivors": 66
+          },
+          {
+            "check": "extra_behavior",
+            "eligible": 340,
+            "rate": 0.18235294117647058,
+            "survivors": 62
+          }
+        ]
+      },
+      "check_rejections": {
+        "execution": 82,
+        "extra_behavior": 236,
+        "multiple_state": 82,
+        "package_build": 65,
+        "required_behavior": 236
+      },
+      "eligible": 340,
+      "failure_signatures": {
+        "execution, multiple_state, extra_behavior": 3,
+        "execution, multiple_state, required_behavior, extra_behavior": 14,
+        "extra_behavior": 4,
+        "no check reached": 35,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 65,
+        "passed every check": 62,
+        "required_behavior": 7,
+        "required_behavior, extra_behavior": 150
+      },
+      "pass_at_k": {
+        "complete_groups": 111,
+        "incomplete_groups": 4,
+        "k": 3,
+        "pass_at_k": 0.21621621621621623,
+        "solved_groups": 24,
+        "task_cluster_95_ci": [
+          0.14414414414414414,
+          0.2972972972972973
+        ]
+      },
+      "passed": 60,
+      "rate": 0.17647058823529413,
+      "resources": {
+        "budget_noncompliant_runs": 64,
+        "duration_seconds": {
+          "count": 340,
+          "median": 605.7570000000001,
+          "q1": 290.95,
+          "q3": 1444.39
+        },
+        "failed_run_tokens": {
+          "count": 280,
+          "median": 121753.0,
+          "q1": 72470.0,
+          "q3": 219106.5
+        },
+        "recorded_duration_runs": 340,
+        "recorded_token_runs": 340,
+        "successful_run_tokens": {
+          "count": 60,
+          "median": 38531.0,
+          "q1": 20547.5,
+          "q3": 64886.75
+        },
+        "successful_runs_per_million_tokens": 1.2187490649909516,
+        "total_duration_seconds": 400137.688,
+        "total_tokens": 49230807.0
+      }
+    },
+    "gpt-5.6-sol": {
+      "by_cohort": {
+        "None": {
+          "eligible": 345,
+          "passed": 78,
+          "rate": 0.22608695652173913
+        }
+      },
+      "check_progress": {
+        "None": [
+          {
+            "check": "package_build",
+            "eligible": 345,
+            "rate": 0.7884057971014493,
+            "survivors": 272
+          },
+          {
+            "check": "execution",
+            "eligible": 345,
+            "rate": 0.7797101449275362,
+            "survivors": 269
+          },
+          {
+            "check": "multiple_state",
+            "eligible": 345,
+            "rate": 0.7797101449275362,
+            "survivors": 269
+          },
+          {
+            "check": "required_behavior",
+            "eligible": 345,
+            "rate": 0.28695652173913044,
+            "survivors": 99
+          },
+          {
+            "check": "extra_behavior",
+            "eligible": 345,
+            "rate": 0.22608695652173913,
+            "survivors": 78
+          }
+        ]
+      },
+      "check_rejections": {
+        "execution": 67,
+        "extra_behavior": 251,
+        "multiple_state": 67,
+        "package_build": 64,
+        "required_behavior": 236
+      },
+      "eligible": 345,
+      "failure_signatures": {
+        "execution, multiple_state, extra_behavior": 1,
+        "execution, multiple_state, required_behavior, extra_behavior": 2,
+        "extra_behavior": 21,
+        "no check reached": 9,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 64,
+        "passed every check": 78,
+        "required_behavior": 7,
+        "required_behavior, extra_behavior": 163
+      },
+      "pass_at_k": {
+        "complete_groups": 115,
+        "incomplete_groups": 0,
+        "k": 3,
+        "pass_at_k": 0.26956521739130435,
+        "solved_groups": 31,
+        "task_cluster_95_ci": [
+          0.19130434782608696,
+          0.3565217391304348
+        ]
+      },
+      "passed": 78,
+      "rate": 0.22608695652173913,
+      "resources": {
+        "budget_noncompliant_runs": 27,
+        "duration_seconds": {
+          "count": 345,
+          "median": 572.657,
+          "q1": 391.182,
+          "q3": 935.215
+        },
+        "failed_run_tokens": {
+          "count": 267,
+          "median": 109355.0,
+          "q1": 83771.5,
+          "q3": 160039.5
+        },
+        "recorded_duration_runs": 345,
+        "recorded_token_runs": 345,
+        "successful_run_tokens": {
+          "count": 78,
+          "median": 64882.5,
+          "q1": 36627.75,
+          "q3": 93673.5
+        },
+        "successful_runs_per_million_tokens": 1.8471059035564912,
+        "total_duration_seconds": 286534.716,
+        "total_tokens": 42228223.0
+      }
+    },
+    "gpt-5.6-terra": {
+      "by_cohort": {
+        "None": {
+          "eligible": 343,
+          "passed": 65,
+          "rate": 0.18950437317784258
+        }
+      },
+      "check_progress": {
+        "None": [
+          {
+            "check": "package_build",
+            "eligible": 343,
+            "rate": 0.7667638483965015,
+            "survivors": 263
+          },
+          {
+            "check": "execution",
+            "eligible": 343,
+            "rate": 0.7288629737609329,
+            "survivors": 250
+          },
+          {
+            "check": "multiple_state",
+            "eligible": 343,
+            "rate": 0.7288629737609329,
+            "survivors": 250
+          },
+          {
+            "check": "required_behavior",
+            "eligible": 343,
+            "rate": 0.24198250728862974,
+            "survivors": 83
+          },
+          {
+            "check": "extra_behavior",
+            "eligible": 343,
+            "rate": 0.1924198250728863,
+            "survivors": 66
+          }
+        ]
+      },
+      "check_rejections": {
+        "execution": 87,
+        "extra_behavior": 260,
+        "multiple_state": 87,
+        "package_build": 74,
+        "required_behavior": 254
+      },
+      "eligible": 343,
+      "failure_signatures": {
+        "execution, multiple_state, required_behavior": 2,
+        "execution, multiple_state, required_behavior, extra_behavior": 11,
+        "extra_behavior": 17,
+        "no check reached": 6,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 74,
+        "passed every check": 66,
+        "required_behavior": 9,
+        "required_behavior, extra_behavior": 158
+      },
+      "pass_at_k": {
+        "complete_groups": 113,
+        "incomplete_groups": 2,
+        "k": 3,
+        "pass_at_k": 0.23008849557522124,
+        "solved_groups": 26,
+        "task_cluster_95_ci": [
+          0.1592920353982301,
+          0.30973451327433627
+        ]
+      },
+      "passed": 65,
+      "rate": 0.18950437317784258,
+      "resources": {
+        "budget_noncompliant_runs": 45,
+        "duration_seconds": {
+          "count": 343,
+          "median": 737.395,
+          "q1": 458.8755,
+          "q3": 1017.813
+        },
+        "failed_run_tokens": {
+          "count": 278,
+          "median": 150466.5,
+          "q1": 104027.5,
+          "q3": 198456.25
+        },
+        "recorded_duration_runs": 343,
+        "recorded_token_runs": 343,
+        "successful_run_tokens": {
+          "count": 65,
+          "median": 72244.0,
+          "q1": 43089.0,
+          "q3": 105859.0
+        },
+        "successful_runs_per_million_tokens": 1.2326870058252615,
+        "total_duration_seconds": 313873.287,
+        "total_tokens": 52730336.0
+      }
+    }
+  },
+  "by_cohort": {
+    "None": {
+      "check_progress": [
+        {
+          "check": "package_build",
+          "eligible": 1369,
+          "rate": 0.7633308984660336,
+          "survivors": 1045
+        },
+        {
+          "check": "execution",
+          "eligible": 1369,
+          "rate": 0.7370343316289262,
+          "survivors": 1009
+        },
+        {
+          "check": "multiple_state",
+          "eligible": 1369,
+          "rate": 0.7370343316289262,
+          "survivors": 1009
+        },
+        {
+          "check": "required_behavior",
+          "eligible": 1369,
+          "rate": 0.268809349890431,
+          "survivors": 368
+        },
+        {
+          "check": "extra_behavior",
+          "eligible": 1369,
+          "rate": 0.22352081811541272,
+          "survivors": 306
+        }
+      ],
+      "eligible": 1369,
+      "pass_at_k": {
+        "complete_groups": 452,
+        "incomplete_groups": 7,
+        "k": 3,
+        "pass_at_k": 0.26548672566371684,
+        "solved_groups": 120,
+        "task_cluster_95_ci": [
+          0.19383259911894274,
+          0.3392461197339246
+        ]
+      },
+      "passed": 303,
+      "rate": 0.22132943754565376,
+      "tasks": [
+        "abstract-thread-barrier",
+        "alexander-dual-writes-vector-clock",
+        "armonik-object-processing-1",
+        "armonik-object-processing-2",
+        "armonik-object-processing-3",
+        "armonik-session-processing-1",
+        "armonik-task-processing-1",
+        "asynchronous-termination-abstraction",
+        "asyncio-lock-cancel-holder-bug",
+        "asyncio-lock-canceled-waiter-bug",
+        "asyncio-lock-canceled-waiter-fix",
+        "authenticated-byzantine-broadcast",
+        "auxiliary-variable-lock",
+        "azure-cow-btree-crash-consistency",
+        "azure-engine-reclamation-recovery",
+        "azure-fabric-completion-recovery",
+        "bookkeeper-ledger-recovery",
+        "boulangerie-model-checker",
+        "bounded-blocking-queue",
+        "bounded-btree-operations",
+        "btree-key-value-store-core",
+        "byzantine-paxos-consensus",
+        "byzantine-paxos-vote-proof",
+        "cactus-double-buffer",
+        "ccf-abstract-consensus",
+        "ccf-multi-node-consistency",
+        "ccf-single-node-consistency",
+        "cf1s-one-step-crash-consensus",
+        "chameneos-concurrency-game",
+        "chang-roberts-apalache-instance",
+        "chang-roberts-ring-election-checker",
+        "cigarette-smokers-synchronization",
+        "client-centric-two-phase-locking",
+        "cosmos-anomalies",
+        "crash-fault-folklore-broadcast",
+        "dfinity-sns-swap",
+        "dijkstra-mutual-exclusion",
+        "dining-philosophers",
+        "disruptor-mpmc",
+        "disruptor-spmc",
+        "distributed-spanning-tree",
+        "echo-wave-checker",
+        "ewd840-apalache-instance",
+        "ewd840-ring-termination",
+        "fortress-rollback-input-queue",
+        "hazmat-secret-store-recovery",
+        "julia-scheduler-wakeup",
+        "kame-chunk-allocation",
+        "kame-chunk-recycle-microscopic",
+        "kame-orphan-chain-adoption",
+        "kame-separate-counts-orphan-chain",
+        "kame-thread-epoch-seqlock-reclamation",
+        "kayadb-wal-crash-recovery",
+        "lamport-bakery-model-checker",
+        "lamport-fast-mutual-exclusion",
+        "lock-history-prophecy-refinement",
+        "minimalstdlib-lockfree-skiplist-reclamation",
+        "mongodb-range-deletion-secondary-safety",
+        "mpmc-condition-variable-queue",
+        "multiple-consumer-single-producer-queue",
+        "mvcc-transaction-termination",
+        "nbacg-failure-sensitive-atomic-commit",
+        "nonblocking-atomic-commit",
+        "nonblocking-atomic-commit-state-model",
+        "parallel-misra-reachability",
+        "paxos-commit-protocol",
+        "paxos-model-checker",
+        "pduarte-refined-gossip",
+        "pduarte-vector-clocks",
+        "peter-zeller-reliable-broadcast",
+        "peterson-lock-refinement",
+        "phantom-read-copy-update-memory-safety",
+        "pingcap-collapse-rollbacks",
+        "pingcap-percolator",
+        "pingcap-resolved-ts",
+        "readers-writers-lock",
+        "resource-allocator-implementation",
+        "resource-allocator-refinement",
+        "reusable-thread-barrier-core",
+        "ringmaster-checkpoint-coordination",
+        "safeatomic-atomic-visibility",
+        "safeatomic-checksum-sidecar",
+        "saswap-succinct-atomic-swap",
+        "scalecube-self-electing-quorum",
+        "scalecube-static-lease-election",
+        "scalene-lock-queue-topology",
+        "scheduling-resource-allocator",
+        "serverbox-mcsp-queue",
+        "serverbox-task-scheduler",
+        "simple-resource-allocator",
+        "simplified-fast-paxos",
+        "single-lane-bridge-coordination",
+        "spanning-algorithm-checker",
+        "spanning-privilege-multivalue-safety",
+        "spanning-tree-all-topologies",
+        "spanning-tree-topology",
+        "spire-single-value-safety",
+        "split-waitset-blocking-queue",
+        "synchronous-termination-abstraction",
+        "synchronous-termination-apalache-instance",
+        "tcp-connection-establishment",
+        "teaching-concurrency-simple-regular",
+        "tlaplus-nano-blockchain-small",
+        "turso-sqlite-wal-transactions",
+        "two-phase-commit-protocol",
+        "ubisoft-task-scheduler",
+        "unodb-olc-upsert-erase",
+        "venice-leapfrog-divergence-detection",
+        "voucher-transaction-lifecycle",
+        "vsr-view-change-incremental-resend",
+        "wasp-bracha-reliable-broadcast",
+        "wasp-consensus-journal-recovery",
+        "yoyo-election-all-graphs",
+        "yoyo-election-with-pruning",
+        "yoyo-election-without-pruning"
+      ]
+    }
+  },
+  "by_task": {
+    "abstract-thread-barrier": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "alexander-dual-writes-vector-clock": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "armonik-object-processing-1": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "armonik-object-processing-2": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "armonik-object-processing-3": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "armonik-session-processing-1": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "armonik-task-processing-1": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "asynchronous-termination-abstraction": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
+    },
+    "asyncio-lock-cancel-holder-bug": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "asyncio-lock-canceled-waiter-bug": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "asyncio-lock-canceled-waiter-fix": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "authenticated-byzantine-broadcast": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
+    },
+    "auxiliary-variable-lock": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "azure-cow-btree-crash-consistency": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 1,
+      "rate": 0.08333333333333333
+    },
+    "azure-engine-reclamation-recovery": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "azure-fabric-completion-recovery": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 6,
+      "rate": 0.5
+    },
+    "bookkeeper-ledger-recovery": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "boulangerie-model-checker": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "bounded-blocking-queue": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "bounded-btree-operations": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "btree-key-value-store-core": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "byzantine-paxos-consensus": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "byzantine-paxos-vote-proof": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "cactus-double-buffer": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "ccf-abstract-consensus": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 6,
+      "rate": 0.5
+    },
+    "ccf-multi-node-consistency": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "ccf-single-node-consistency": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "cf1s-one-step-crash-consensus": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 4,
+      "rate": 0.3333333333333333
+    },
+    "chameneos-concurrency-game": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "chang-roberts-apalache-instance": {
+      "cohort": "unrecorded",
+      "eligible": 10,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "chang-roberts-ring-election-checker": {
+      "cohort": "unrecorded",
+      "eligible": 11,
+      "pass_at_k": 0.3333333333333333,
+      "passed": 1,
+      "rate": 0.09090909090909091
+    },
+    "cigarette-smokers-synchronization": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "client-centric-two-phase-locking": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "cosmos-anomalies": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "crash-fault-folklore-broadcast": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
+    },
+    "dfinity-sns-swap": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "dijkstra-mutual-exclusion": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "dining-philosophers": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 6,
+      "rate": 0.5
+    },
+    "disruptor-mpmc": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "disruptor-spmc": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "distributed-spanning-tree": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 9,
+      "rate": 0.75
+    },
+    "echo-wave-checker": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "ewd840-apalache-instance": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 8,
+      "rate": 0.6666666666666666
+    },
+    "ewd840-ring-termination": {
+      "cohort": "unrecorded",
+      "eligible": 9,
+      "pass_at_k": 1.0,
+      "passed": 7,
+      "rate": 0.7777777777777778
+    },
+    "fortress-rollback-input-queue": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "hazmat-secret-store-recovery": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "julia-scheduler-wakeup": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 6,
+      "rate": 0.5
+    },
+    "kame-chunk-allocation": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "kame-chunk-recycle-microscopic": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "kame-orphan-chain-adoption": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "kame-separate-counts-orphan-chain": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "kame-thread-epoch-seqlock-reclamation": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "kayadb-wal-crash-recovery": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 9,
+      "rate": 0.75
+    },
+    "lamport-bakery-model-checker": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
+    },
+    "lamport-fast-mutual-exclusion": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "lock-history-prophecy-refinement": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "minimalstdlib-lockfree-skiplist-reclamation": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "mongodb-range-deletion-secondary-safety": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "mpmc-condition-variable-queue": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
+    },
+    "multiple-consumer-single-producer-queue": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "mvcc-transaction-termination": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "nbacg-failure-sensitive-atomic-commit": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 2,
+      "rate": 0.16666666666666666
+    },
+    "nonblocking-atomic-commit": {
+      "cohort": "unrecorded",
+      "eligible": 11,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "nonblocking-atomic-commit-state-model": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "parallel-misra-reachability": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "paxos-commit-protocol": {
+      "cohort": "unrecorded",
+      "eligible": 11,
+      "pass_at_k": 0.0,
+      "passed": 1,
+      "rate": 0.09090909090909091
+    },
+    "paxos-model-checker": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "pduarte-refined-gossip": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 8,
+      "rate": 0.6666666666666666
+    },
+    "pduarte-vector-clocks": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "peter-zeller-reliable-broadcast": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "peterson-lock-refinement": {
+      "cohort": "unrecorded",
+      "eligible": 11,
+      "pass_at_k": 1.0,
+      "passed": 9,
+      "rate": 0.8181818181818182
+    },
+    "phantom-read-copy-update-memory-safety": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "pingcap-collapse-rollbacks": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "pingcap-percolator": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "pingcap-resolved-ts": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "readers-writers-lock": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "resource-allocator-implementation": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 3,
+      "rate": 0.25
+    },
+    "resource-allocator-refinement": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
+    },
+    "reusable-thread-barrier-core": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "ringmaster-checkpoint-coordination": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "safeatomic-atomic-visibility": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "safeatomic-checksum-sidecar": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 6,
+      "rate": 0.5
+    },
+    "saswap-succinct-atomic-swap": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "scalecube-self-electing-quorum": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "scalecube-static-lease-election": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 4,
+      "rate": 0.3333333333333333
+    },
+    "scalene-lock-queue-topology": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 7,
+      "rate": 0.5833333333333334
+    },
+    "scheduling-resource-allocator": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
+    },
+    "serverbox-mcsp-queue": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "serverbox-task-scheduler": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "simple-resource-allocator": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "simplified-fast-paxos": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 1,
+      "rate": 0.08333333333333333
+    },
+    "single-lane-bridge-coordination": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "spanning-algorithm-checker": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "spanning-privilege-multivalue-safety": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "spanning-tree-all-topologies": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "spanning-tree-topology": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
+    },
+    "spire-single-value-safety": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "split-waitset-blocking-queue": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
+    },
+    "synchronous-termination-abstraction": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "synchronous-termination-apalache-instance": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
+    },
+    "tcp-connection-establishment": {
+      "cohort": "unrecorded",
+      "eligible": 10,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "teaching-concurrency-simple-regular": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 5,
+      "rate": 0.4166666666666667
+    },
+    "tlaplus-nano-blockchain-small": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "turso-sqlite-wal-transactions": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "two-phase-commit-protocol": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
+    },
+    "ubisoft-task-scheduler": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "unodb-olc-upsert-erase": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "venice-leapfrog-divergence-detection": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "voucher-transaction-lifecycle": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "vsr-view-change-incremental-resend": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "wasp-bracha-reliable-broadcast": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "wasp-consensus-journal-recovery": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "yoyo-election-all-graphs": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "yoyo-election-with-pruning": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "yoyo-election-without-pruning": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    }
+  },
+  "check_rejections": {
+    "execution": 297,
+    "extra_behavior": 969,
+    "multiple_state": 297,
+    "package_build": 261,
+    "required_behavior": 934
+  },
+  "eligible_runs": 1369,
+  "failure_signatures": {
+    "execution, multiple_state, extra_behavior": 4,
+    "execution, multiple_state, required_behavior": 2,
+    "execution, multiple_state, required_behavior, extra_behavior": 30,
+    "extra_behavior": 62,
+    "no check reached": 63,
+    "package_build, execution, multiple_state, required_behavior, extra_behavior": 261,
+    "passed every check": 306,
+    "required_behavior": 29,
+    "required_behavior, extra_behavior": 612
+  },
+  "generated_runs": 1380,
+  "overall": {
+    "eligible": 1369,
+    "pass_at_k": {
+      "complete_groups": 452,
+      "incomplete_groups": 7,
+      "k": 3,
+      "pass_at_k": 0.26548672566371684,
+      "solved_groups": 120,
+      "task_cluster_95_ci": [
+        0.19383259911894274,
+        0.3392461197339246
+      ]
+    },
+    "passed": 303,
+    "rate": 0.22132943754565376,
+    "resources": {
+      "budget_noncompliant_runs": 149,
+      "duration_seconds": {
+        "count": 1369,
+        "median": 636.511,
+        "q1": 379.631,
+        "q3": 1085.73
+      },
+      "failed_run_tokens": {
+        "count": 1066,
+        "median": 119292.0,
+        "q1": 79356.25,
+        "q3": 178254.25
+      },
+      "recorded_duration_runs": 1369,
+      "recorded_token_runs": 1369,
+      "successful_run_tokens": {
+        "count": 303,
+        "median": 56121.0,
+        "q1": 34964.5,
+        "q3": 89763.0
+      },
+      "successful_runs_per_million_tokens": 1.6981857508192864,
+      "total_duration_seconds": 1335430.113,
+      "total_tokens": 178425711.0
+    }
+  },
+  "runs_that_reached_a_score": 1306,
+  "source": "paper/records/clean-evaluation-runs.json"
+}

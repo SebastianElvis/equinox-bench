@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "status": "complete",
+  "task_set": "paper/records/eval-task-set.json",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "configurations": [
+    {
+      "agent": "claude",
+      "model": "claude-opus-5",
+      "effort": "high"
+    },
+    {
+      "agent": "claude",
+      "model": "claude-sonnet-5",
+      "effort": "high"
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-5.6-sol",
+      "effort": "max"
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-5.6-terra",
+      "effort": "max"
+    }
+  ],
+  "run_count": 1380,
+  "required_controls": [
+    "source-derived positive candidate",
+    "one omitted-behavior mutant per task",
+    "one extra-behavior mutant per task"
+  ],
+  "expected_artifacts": [
+    "paper/records/clean-generation-checkpoint.json",
+    "paper/records/clean-evaluation-runs.json",
+    "paper/records/clean-agent-submissions.json",
+    "paper/records/clean-generation-retries.json",
+    "paper/records/clean-evaluation-summary.json",
+    "paper/records/clean-evaluation-summary.txt",
+    "paper/records/clean-task-mix-findings.json",
+    "paper/records/clean-agent-process.json",
+    "paper/records/clean-agent-behavior-insights.json",
+    "paper/records/reference-calibration.json",
+    "paper/records/behavior-control-calibration.json",
+    "paper/records/clean-evaluation-audit.json",
+    "paper/records/eval-task-set.json",
+    "paper/records/clean-candidate-structure.json",
+    "paper/records/results-macros.tex"
+  ],
+  "checkpoint_command": "tlabench snapshot-generation",
+  "finalization_command": "tlabench finalize-campaign",
+  "reconciliation_command": "tlabench reconcile-evaluation",
+  "completion_command": "tlabench complete-evaluation-plan",
+  "primary_aggregate": "task_macro_pass_rate_on_all_tasks",
+  "secondary_aggregates": [
+    "task_macro_pass_rate_by_configuration",
+    "pass_rate_by_source_exposure",
+    "token_efficiency",
+    "required_behavior_rejection_rate",
+    "extra_behavior_rejection_rate"
+  ],
+  "validated_evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
+  "evaluator_source_commit": "b6ad7e8c2731311600ab82ebcadc5a61ddb36dfb",
+  "docker_scoring_smoke": {
+    "agent": "claude",
+    "task": "abstract-thread-barrier",
+    "model": "claude-opus-5",
+    "seed": 1,
+    "all_five_checks": "pass",
+    "evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
+    "evaluator_version": "0.1.0",
+    "task_digest": "sha256:7a5770262439055343a2681714490befe004b653b4418d0b5ad778178b410f8e",
+    "submission_digest": "sha256:2a2e6fbb6dd6f17f1fc00793bb69786bfc7b2cfb5e82fb4e81fa15c9af89f9a7"
+  },
+  "completion_audit": "paper/records/clean-evaluation-audit.json"
+}
