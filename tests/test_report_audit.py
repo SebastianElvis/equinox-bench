@@ -38,6 +38,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             "Solution.cfg": "SPECIFICATION Spec\n",
             "Solution.tla": (
                 "---- MODULE Solution ----\n"
+                "\\* condition:\n"
                 f"RunSeed == {seed}\n"
                 "====\n"
             ),

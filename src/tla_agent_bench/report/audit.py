@@ -979,7 +979,16 @@ def _audit_submissions(
             raise ValueError(
                 "valid submission archive digest does not match"
             )
-        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+        metadata = {
+            name: value
+            for name, value in record.items()
+            if name not in {"files", "binary_files"}
+        }
+        if (
+            PRIVATE_TEXT.search(json.dumps(metadata, sort_keys=True))
+            or any(PRIVATE_TEXT.search(name) for name in files | binary_files)
+            or any(PRIVATE_TEXT.search(value) for value in files.values())
+        ):
             raise ValueError(
                 "submission evidence contains private-looking text"
             )
