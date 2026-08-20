@@ -5,12 +5,12 @@
 Natural-language-to-TLA+ formalization needs semantic evaluation because an
 executable module can describe the wrong protocol. EQUINOX checks whether the
 generated and source transition systems admit the same observable behavior at
-a finite scope. Nontrivial execution accepts \AllAgentMultipleStateRate\% of
-attempts, but equivalence accepts only \AllAgentEquivalenceRate\%. The combined
-pass@3 is \AllAgentRate\% across the four configurations.
+a finite scope. Nontrivial execution accepts \MultipleStateRate\% of
+attempts, but equivalence accepts only \EquivalenceRate\%. The combined
+pass@3 is \OverallPassAtK\% across the four configurations.
 
 Repeated attempts improve coverage, but most failures remain. Only
-\AllAgentUnionSolvedTasks{} of \PassThreeTaskCount{} tasks receive a pass from
+\UnionPassTasks{} of \TaskCount{} tasks receive a pass from
 any configuration. Most zero-pass groups also reach the same first rejection
 in all three attempts. More sampling alone therefore does not remove the main
 measured semantic gap.

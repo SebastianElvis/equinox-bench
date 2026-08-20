@@ -135,6 +135,32 @@ def test_parse_runs_counts_a_task_solved_on_any_attempt() -> None:
     assert points[0].task_count == 2
 
 
+def test_parse_runs_excludes_an_incomplete_eligible_group() -> None:
+    rows = []
+    for model in figures.AGENT_STYLES:
+        for task in ("alpha", "beta"):
+            for seed in (1, 2, 3):
+                rows.append(
+                    {
+                        "model": model,
+                        "task": task,
+                        "seed": seed,
+                        "eligible_for_official_score": not (
+                            model == "claude-opus-5"
+                            and task == "alpha"
+                            and seed == 1
+                        ),
+                        "official_pass": seed == 3,
+                        "tokens_used": 100_000,
+                    }
+                )
+
+    points = figures.parse_effectiveness_runs({"runs": rows})
+
+    assert points[0].task_count == 1
+    assert points[1].task_count == 2
+
+
 def test_parse_runs_accepts_a_codex_only_checkpoint() -> None:
     rows = [
         {

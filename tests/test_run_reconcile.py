@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -180,6 +182,71 @@ def test_generation_reconciliation_stops_after_a_success(
     )
 
     assert attempts == ["task-a-seed1"]
+
+
+def test_generation_reconciliation_runs_retries_concurrently_when_jobs_allow(
+    tmp_path: Path, monkeypatch
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    planned_runs_list = [
+        {
+            "run_seed": 1,
+            "task_id": f"task-{index}",
+            "run_id": f"task-{index}-seed1",
+            "agent": "codex",
+            "model": "model-a",
+            "reasoning_effort": "high",
+        }
+        for index in range(6)
+    ]
+    monkeypatch.setattr(reconcile, "planned_runs", lambda *args: planned_runs_list)
+    monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
+
+    lock = threading.Lock()
+    state = {"held": 0, "peak": 0}
+
+    def succeed(configuration: Any, planned: dict[str, Any], **kwargs: Any) -> None:
+        with lock:
+            state["held"] += 1
+            state["peak"] = max(state["peak"], state["held"])
+        time.sleep(0.02)
+        with lock:
+            state["held"] -= 1
+        run_root = configuration.root / str(planned["run_id"])
+        run_root.mkdir(parents=True)
+        (run_root / "run.json").write_text(
+            json.dumps(
+                {
+                    "task_id": planned["task_id"],
+                    "run_id": planned["run_id"],
+                    "run_seed": 1,
+                    "agent": "codex",
+                    "model": "model-a",
+                    "reasoning_effort": "high",
+                    "termination_reason": "completed",
+                    "exit_code": 0,
+                    "agent_completed": True,
+                    "usage_verified": True,
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    monkeypatch.setattr(reconcile, "_settle", succeed)
+
+    reconcile.reconcile_generation(
+        [configuration],
+        seeds=[1],
+        quarantine=tmp_path / "quarantine",
+        evaluator_image="image",
+        retry_limit=2,
+        jobs=3,
+    )
+
+    assert state["peak"] >= 2
+    assert state["peak"] <= 3
 
 
 def test_generation_retry_limit_must_be_positive() -> None:
@@ -456,9 +523,9 @@ def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
 
     runs = reconcile.planned_runs(configuration, [1])
 
-    assert len(runs) == 117  # 117 scored tasks x 1 run label
+    assert len(runs) == 115  # 115 scored tasks x 1 run label
     restored = json.loads((configuration.root / "plan.json").read_text())
-    assert len(restored["runs"]) == 117
+    assert len(restored["runs"]) == 115
     assert restored["reasoning_effort"] == "high"
     assert {run["reasoning_effort"] for run in restored["runs"]} == {"high"}
 

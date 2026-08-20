@@ -73,7 +73,11 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     scored = {row.task_id for row in packages if row.scored}
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
     assert scored == set(plan.task_ids)
-    assert bounded - scored == {"practical-smr-multipaxos"}
+    assert bounded - scored == {
+        "bosco-one-step-core",
+        "linux-qspinlock",
+        "practical-smr-multipaxos",
+    }
 
 
 def test_package_inventory_does_not_score_a_negative_task_definition(

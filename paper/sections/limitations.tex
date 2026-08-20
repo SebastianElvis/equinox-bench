@@ -24,5 +24,14 @@ one component or rank model families.
 \paragraph{Evaluator coverage.}
 Bounded equivalence is complete only for the declared finite state space and
 limits. A timeout or evaluator error is not evidence of protocol mismatch. The
-binary analysis keeps such an attempt in the denominator and records the error
-separately. Positive and negative controls test both behavior directions.
+analysis keeps a resource timeout in the official denominator. It excludes an
+evaluator infrastructure error. This exclusion leaves
+\IncompleteAttemptGroups{} of \PlannedAttemptGroups{} model--task groups
+without three eligible attempts. Positive and negative controls test both
+behavior directions.
+Of \PositiveControlsBuilt{} positive controls, \PositiveControlsAssessed{}
+reach both behavior comparisons, and all \PositiveControlsPassed{} pass. The
+source rewriter gives no verdict for the other
+\PositiveControlsNoVerdict{} positive controls. The same limit gives no
+verdict for \NegativeControlsNoVerdict{} of \NegativeControls{} negative
+controls. It detects all other \NegativeControlsDetected{} negative controls.

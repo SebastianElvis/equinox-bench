@@ -54,14 +54,15 @@ property. \texttt{unknown} means that the available record cannot settle it.
 Table~\ref{tab:suitability} gives the complete property matrix. A total of
 118 packages satisfy bounded execution. One lacks a complete private
 source-state alias map. The campaign excludes two more because their bounded
-behavior comparison is \texttt{not\_satisfied}. It therefore selects 115 tasks.
+behavior comparison is \texttt{not\_satisfied}. It therefore selects
+\TaskCount{} tasks.
 % source: dataset/metadata.yaml (summary block);
 % src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
 
 \begin{table}[h]
 \centering
 \caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. The migrated pass@3 campaign contains 115 tasks.}
+sums to 207. The migrated pass@3 campaign contains \TaskCount{} tasks.}
 \label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -187,9 +188,9 @@ paths, hidden expressions, TLC traces, and counterexample states.
 \subsection{Source projects and task packages}
 \label{sec:appendix-sources}
 
-The 207 committed packages import 52 projects. The 115 scored tasks come from
-36 of those projects. Each manifest records the project URL, the immutable
-revision, every imported path and SHA-256 hash, and the license record.
+The 207 committed packages import 52 projects. The \TaskCount{} scored tasks
+come from 36 of those projects. Each manifest records the project URL, the
+immutable revision, every imported path and SHA-256 hash, and the license record.
 Validation recomputes the hashes.
 
 The canonical TLA+ example repository supplies 83 packages. All three official
@@ -198,7 +199,7 @@ repositories supply 102 packages, while 36 of the 52 repositories supply at
 most two. A total of 37 packages import a separately licensed external source,
 and each dependency has its own revision, file list, hashes, and license
 record. Section~\ref{sec:appendix-rq2} reports the narrower source split over
-the 115 scored tasks.
+the \TaskCount{} scored tasks.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 Table~\ref{tab:dataset-scale} reports the scale of the imported specifications

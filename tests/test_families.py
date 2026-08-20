@@ -73,6 +73,29 @@ def test_protocol_families_reports_pass_at_three_instead_of_attempt_rate() -> No
     assert family.rate_percent == 25.0
 
 
+def test_protocol_families_excludes_an_incomplete_group() -> None:
+    rows = [
+        {
+            "category": "consensus_smr",
+            "task": "task-a",
+            "model": model,
+            "seed": seed,
+            "eligible_for_official_score": not (
+                model == "claude-opus-5" and seed == 1
+            ),
+            "official_pass": seed == 3,
+        }
+        for model in MODELS
+        for seed in (1, 2, 3)
+    ]
+
+    family = protocol_families(rows, MODELS)[0]
+
+    assert family.groups == 3
+    assert family.attempts == 9
+    assert family.solved_groups == 3
+
+
 def test_protocol_families_rejects_an_unknown_family() -> None:
     rows = _rows()
     rows[0]["category"] = "not-a-family"

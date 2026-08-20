@@ -123,14 +123,15 @@ The campaign task-set migration also requires `task_definition: satisfied`.
 A current negative task-definition review therefore excludes the task before
 the migration freezes the new identities. A stale review gives `unknown` and
 also stays outside the migrated task set. A frozen legacy plan keeps its
-fail-closed identity check. The current default public scored set has 117
-tasks after this task-definition filter and the private-reference check.
+fail-closed identity check. The task-definition filter, the private-reference
+check, and the negative-evidence check produce the current 115-task set.
 
-The legacy scored planner does not apply the
-`bounded_behavior_comparison` property. This rule preserves its frozen task
-identities. A new experiment must use
-`--require-behavior-suitability`. This option selects only tasks whose
-property is `satisfied`. The plan records this requirement.
+The default planner excludes explicit
+`not_satisfied` evidence and admits `unknown` evidence. This rule produces the
+current 115-task set. An explicit task list can preserve an older frozen plan.
+A new strict experiment must use `--require-behavior-suitability`. This option
+selects only tasks whose property is `satisfied`. The plan records this
+requirement.
 The schema 4.0 field is optional in old plans. A missing field means `false`.
 A legacy plan file omits the field, so an old strict reader can still read it.
 A preserved plan must use the same policy as the command.
@@ -293,6 +294,10 @@ uv run tlabench run-agent dataset/tasks/anonymous-001 \
 
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent claude --model claude-fable-5 --effort high --run-seed 1
+
+uv run tlabench run-agent dataset/tasks/anonymous-001 \
+  --agent opencode --model zai-coding-plan/glm-5.3 \
+  --effort high --run-seed 1
 ```
 
 `run-task-agent` and `run-task-batch` are the diagnostic mode. They take an
@@ -374,11 +379,14 @@ uv run tlabench reconcile-evaluation \
 Run scoring serially when wall-clock checks apply. Do not score one agent
 configuration at the same time as generation for another configuration.
 
-The two providers report cache usage differently, so the evaluation system cannot apply
-one subtraction to both. Claude reports fresh input, cache creation, and cache
-reads as disjoint fields. Codex reports `input_tokens` as the whole prompt and
-`cached_input_tokens` as the cached part of it, so the evaluation system subtracts the
-cached part to reach fresh input. Measured on the same seven runs, the
+The three harnesses report cache usage differently, so the evaluation system
+does not apply one rule to all event streams. Claude reports fresh input,
+cache creation, and cache reads as disjoint fields. OpenCode reports fresh
+input, cache writes, cache reads, output, and reasoning as disjoint fields in
+each finished step. The evaluation system adds all fields except cache reads.
+Codex reports `input_tokens` as the whole prompt and `cached_input_tokens` as
+the cached part of it, so the evaluation system subtracts the cached part to
+reach fresh input. Measured on the same seven runs, the
 uncorrected rule reports 452,653 to 816,809 tokens and the corrected rule
 reports 62,253 to 91,842. A benchmark that skips this correction makes one
 provider look an order of magnitude more expensive than another.
@@ -623,6 +631,30 @@ tlabench run-evaluation results/k3-sol \
 tlabench run-evaluation results/k3-terra \
   --agent codex --model gpt-5.6-terra --effort max \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
+```
+
+Run the OpenCode and GLM-5.3 experiment in a separate result root. Freeze the
+current default 115-task set before generation:
+
+```sh
+tlabench run-evaluation results/k3-glm53 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
+  --through plan
+
+tlabench run-evaluation results/k3-glm53 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
+  --preserve-existing-plan --from generate --through generate
+```
+
+After generation finishes, score the saved candidates:
+
+```sh
+tlabench run-evaluation results/k3-glm53 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
+  --preserve-existing-plan --from score
 ```
 
 Each frozen plan contains 345 runs, one for each task and attempt identity.

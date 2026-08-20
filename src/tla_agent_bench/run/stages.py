@@ -301,6 +301,15 @@ def plan_scored_evaluation(
             ]["state"]
             == DatasetPropertyState.SATISFIED.value
         ]
+    elif not task_ids:
+        selected = [
+            item
+            for item in selected
+            if item["properties"][
+                PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
+            ]["state"]
+            != DatasetPropertyState.NOT_SATISFIED.value
+        ]
     implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
     for item in selected:
         unmet = sorted(

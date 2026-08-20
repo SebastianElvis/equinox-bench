@@ -41,14 +41,15 @@ an official pass.
 A provider or command-line failure before the final generation record permits
 a retry with the same run identity. The retry does not create another sample.
 A generation timeout, tool limit, invalid submission, or completed over-budget
-run remains the final attempt. It stays in the planned denominator.
+run remains the final attempt. It stays in the official denominator. An
+evaluator infrastructure error leaves that denominator.
 % source: docs/EVALUATION.md section 1; paper/records/
 
 \subsection{Metrics and sampling ranges}
 \label{sec:metric-details}
 
 For AI agent \(a\), let \(S_a\) be its official passes and \(T_a\) be the
-recorded tokens from all of its planned attempts. Token efficiency is
+recorded tokens from all of its eligible attempts. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
@@ -58,19 +59,20 @@ reads. Failed and invalid attempts remain in \(T_a\).
 The 95\% ranges use 10{,}000 task-clustered bootstrap samples. Each sample
 draws tasks with replacement. It keeps all AI agents and attempts for a
 selected task together. These samples are recomputed task sets. They are not
-new agent runs. The task is the independent unit. The 115 tasks are not a
-probability sample. A range measures sensitivity to task selection inside this
-benchmark. It is not a confidence interval for all concurrent and distributed
-protocols.
+new agent runs. The task is the independent unit. The \TaskCount{} tasks are
+not a probability sample. A range measures sensitivity to task selection
+inside this benchmark. It is not a confidence interval for all concurrent and
+distributed protocols.
 % source: paper/records/; src/data_analysis; docs/EVALUATION.md
 
 \subsection{Released records and evidence coverage}
 
-The public record stores all 1{,}380 run records and a hash for each scored
-input. It also stores the sanitized score process, control, analysis, and audit
-records. These records pin the task and submission digests, tool versions,
-container image, limits, usage, and public verdicts. They omit private TLC
+The public record stores all \CampaignRuns{} run records and a hash for each
+scored input. It also stores the sanitized score process, control, analysis,
+and audit records. These records pin the task and submission digests, tool
+versions, container image, limits, usage, and public verdicts. They omit private TLC
 traces, hidden module names, private evaluator paths, and credentials. A reader
-can score a saved agent output again without a new generation run. Every
-outcome analysis uses all planned attempts from all four configurations.
+can score a saved agent output again without a new generation run. The audit
+uses all planned attempts. The official analysis uses eligible attempts and
+complete pass@3 groups from all four configurations.
 % source: docs/EVALUATION.md sections 1 and 2; paper/records/

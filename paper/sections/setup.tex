@@ -35,12 +35,14 @@ Claude Code runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at
 \texttt{gpt-5.6-terra} at \texttt{max} effort. Each configuration combines a
 model, effort setting, and harness.
 
-Each configuration makes \PassThreeAttemptsPerTask{} attempts on each of the
-\PassThreeTaskCount{} tasks. This gives \AllAgentRuns{} planned attempts and
-\AllAgentGroups{} model--task groups. The executors set no temperature and
-expose no controlled sampling seed. The run identifier records the attempt
-identity. Each record pins the task, submission, tools, evaluator image, and
-limits.
+Each configuration makes \AttemptsPerTask{} attempts on each of the
+\TaskCount{} tasks. This gives \CampaignRuns{} planned attempts and
+\PlannedAttemptGroups{} planned model--task groups. Of these groups,
+\AttemptGroups{} contain three eligible attempts and enter pass@3.
+\IncompleteAttemptGroups{} groups do not enter pass@3. The executors set no
+temperature and expose no controlled sampling seed. The run identifier records
+the attempt identity. Each record pins the task, submission, tools, evaluator
+image, and limits.
 
 \paragraph{Task-set migration.}
 The repository contains 207 packages. A current bounded-execution record
@@ -48,7 +50,7 @@ supports 118 packages. The campaign excludes three old score-plan tasks. The
 bounded behavior comparison refutes \texttt{bosco-one-step-core} and
 \texttt{linux-qspinlock}. A prompt review refutes the task definition of
 \texttt{sdp-zero-trust-access-protocol}. The fixed campaign therefore contains
-115 tasks. It retains unknown behavior-comparison states and excludes each
+\TaskCount{} tasks. It retains unknown behavior-comparison states and excludes each
 known \texttt{not\_satisfied} state. This migration policy differs from the
 strict new-plan policy, which requires a satisfied behavior comparison.
 
@@ -59,14 +61,15 @@ stops abnormal generation. Each TLA+ tool and scoring container receives 8 CPUs
 and 16\,GB of memory. A provider or command-line failure before the final
 generation record permits a same-identity retry. It does not create another
 sample. A timeout, tool limit, invalid submission, or over-budget result stays
-in the planned denominator.
+in the official denominator. An evaluator infrastructure error leaves the
+official denominator.
 
 \paragraph{Measures.}
 An official pass satisfies all five checks and the accounting limit. A
 configuration-task group passes at three when any attempt passes. We count an
-evaluator error as a failed planned attempt in the binary analysis. This rule
-preserves the fixed denominator. It does not prove that the candidate protocol
-is wrong.
+evaluator error as an excluded attempt. A group with fewer than three eligible
+attempts has no pass@3 value. The public record keeps each excluded attempt and
+its error.
 
 We form 95\% percentile intervals by resampling tasks 10,000 times. Each sample
 keeps all four configurations and all three attempts for a selected task

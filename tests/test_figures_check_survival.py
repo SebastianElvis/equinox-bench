@@ -45,6 +45,17 @@ def test_parse_check_survival_reports_each_configuration() -> None:
     assert all(record.rates == (100.0,) * 6 for record in series)
 
 
+def test_check_survival_excludes_an_evaluator_error() -> None:
+    payload = _record()
+    payload["runs"][0]["eligible_for_official_score"] = False
+    payload["runs"][0]["official_pass"] = False
+    payload["runs"][0]["checks"] = {}
+
+    series = parse_check_survival(payload)
+
+    assert series[0].rates == (100.0,) * 6
+
+
 def test_check_survival_requires_three_attempts_per_task() -> None:
     payload = _record()
     payload["runs"].pop()
@@ -78,6 +89,15 @@ def test_parse_repeat_robustness_counts_attempt_groups() -> None:
     series = parse_repeat_robustness({"runs": rows})
 
     assert all(record.multiplicity == (0, 1, 0, 0) for record in series)
+
+
+def test_repeat_robustness_excludes_an_incomplete_eligible_group() -> None:
+    payload = _record()
+    payload["runs"][0]["eligible_for_official_score"] = False
+
+    series = parse_repeat_robustness(payload)
+
+    assert "claude-opus-5" not in {record.name for record in series}
 
 
 def test_render_repeat_robustness_writes_a_pdf(tmp_path: Path) -> None:

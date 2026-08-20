@@ -4,13 +4,13 @@ only if an evaluator can decide whether their output describes the intended
 protocol. Current natural-language-to-TLA+ benchmarks check syntax, execution,
 or selected properties. These checks can accept a module with the wrong
 transition relation. We present EQUINOX, a benchmark of
-\PassThreeTaskCount{} protocol-formalization tasks scored by bounded
+\TaskCount{} protocol-formalization tasks scored by bounded
 equivalence with a hidden published reference. A private evaluator checks
 validity and uses TLC to compare required and extra behavior at a finite scope.
 We run three attempts for each task with four agent configurations. Sol reaches
-\PassThreeSolRate\% pass@3, Terra reaches \PassThreeTerraRate\%, Opus reaches
-\ClaudeOpusRate\%, and Sonnet reaches \ClaudeSonnetRate\%. The combined rate is
-\AllAgentRate\%. A criterion that stops after nontrivial execution accepts
-\AllAgentMultipleStateRate\% of attempts, while equivalence accepts
-\AllAgentEquivalenceRate\%. These results show that executable output is not
+\SolPassAtK\% pass@3, Terra reaches \TerraPassAtK\%, Opus reaches
+\OpusPassAtK\%, and Sonnet reaches \SonnetPassAtK\%. The combined rate is
+\OverallPassAtK\%. A criterion that stops after nontrivial execution accepts
+\MultipleStateRate\% of attempts, while equivalence accepts
+\EquivalenceRate\%. These results show that executable output is not
 sufficient evidence of semantic capability.

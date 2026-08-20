@@ -69,17 +69,29 @@ def protocol_families(rows: list[dict[str, Any]], models: tuple[str, ...]) -> li
     families = []
     for family, counts in grouped.items():
         tasks = counts["tasks"]
-        groups = counts["groups"]
-        for (model, task), attempt_rows in groups.items():
+        planned_groups = counts["groups"]
+        for (model, task), attempt_rows in planned_groups.items():
             seeds = {int(row.get("seed") or 0) for row in attempt_rows}
             if len(seeds) != len(attempt_rows):
                 raise ValueError(f"{model} repeats a run seed on {task}")
-        group_sizes = {len(attempt_rows) for attempt_rows in groups.values()}
+        group_sizes = {len(attempt_rows) for attempt_rows in planned_groups.values()}
         if len(group_sizes) != 1:
             raise ValueError(
                 f"protocol family {family} has unequal attempt counts"
             )
         attempts_per_group = group_sizes.pop()
+        groups = {
+            identity: eligible
+            for identity, attempt_rows in planned_groups.items()
+            if len(
+                eligible := [
+                    row
+                    for row in attempt_rows
+                    if row.get("eligible_for_official_score") is not False
+                ]
+            )
+            == attempts_per_group
+        }
         solved_by_model = {
             model: sum(
                 any(row.get("official_pass") is True for row in attempt_rows)
@@ -92,10 +104,6 @@ def protocol_families(rows: list[dict[str, Any]], models: tuple[str, ...]) -> li
             model: sum(group_model == model for group_model, _ in groups)
             for model in models
         }
-        if set(groups_by_model.values()) != {len(tasks)}:
-            raise ValueError(
-                f"protocol family {family} does not contain every model and task"
-            )
         families.append(
             Family(
                 label=FAMILY_LABELS[family],

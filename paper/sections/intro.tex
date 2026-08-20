@@ -49,7 +49,7 @@ hold. Section~\ref{sec:design-evaluation} explains the three benchmark
 components and their isolation boundary.
 
 The benchmark contribution is the integration of this criterion with a
-source-grounded task set. EQUINOX contains \PassThreeTaskCount{} scored tasks built from
+source-grounded task set. EQUINOX contains \TaskCount{} scored tasks built from
 published executable modules. Each task gives the agent a protocol
 description, an observable interface, and finite configurations. The published
 module and all source-name mappings remain hidden. The construction also
@@ -65,9 +65,9 @@ privacy-safe records so that other work can reproduce and extend the study.
 
 \paragraph{What we learn (Section~\ref{sec:results}).}
 Semantic performance remains weak with repeated attempts. The combined pass@3
-is \AllAgentRate\%, while a criterion that stops after nontrivial execution
-accepts \AllAgentMultipleStateRate\% of attempts. Failures also repeat. Of
-\AllAgentGroups{} model--task groups, \AllAgentZeroPassGroups{} have no
+is \OverallPassAtK\%, while a criterion that stops after nontrivial execution
+accepts \MultipleStateRate\% of attempts. Failures also repeat. Of
+\AttemptGroups{} complete model--task groups, \ZeroPassGroups{} have no
 successful attempt. The four configurations solve
-\AllAgentUnionSolvedTasks{} of \PassThreeTaskCount{} tasks in union. These are
+\UnionPassTasks{} of \TaskCount{} tasks in union. These are
 descriptive results for the fixed benchmark and agent configurations.

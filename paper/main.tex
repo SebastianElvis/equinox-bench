@@ -59,79 +59,6 @@
   {\end{minipage}\end{lrbox}%
    \noindent\fbox{\usebox{\framedbox}}\par\medskip}
 
-% Red callouts mark values that the final Claude record must supply.
-\newsavebox{\todoframebox}
-\newenvironment{todoframedblock}
-  {\par\medskip\noindent
-   \begin{lrbox}{\todoframebox}%
-   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}%
-   \color{red!75!black}}
-  {\end{minipage}\end{lrbox}%
-   \noindent\fcolorbox{red!75!black}{red!3}{\usebox{\todoframebox}}%
-   \par\medskip}
-
-% Keep each Claude value placeholder visible at the point where it belongs.
-\newcommand{\claudetodo}[1]{\textcolor{red!75!black}{\textbf{TODO (Claude):} #1}}
-\newcommand{\ClaudeOpusRate}{\claudetodo{27.0}}
-\newcommand{\ClaudeSonnetRate}{\claudetodo{22.6}}
-\newcommand{\ClaudeOpusRateRange}{\claudetodo{19.1--35.7}}
-\newcommand{\ClaudeSonnetRateRange}{\claudetodo{14.8--30.4}}
-\newcommand{\ClaudeOpusEfficiency}{\claudetodo{2.17}}
-\newcommand{\ClaudeSonnetEfficiency}{\claudetodo{1.36}}
-\newcommand{\ClaudeOpusInvalid}{\claudetodo{9}}
-\newcommand{\ClaudeSonnetInvalid}{\claudetodo{6}}
-\newcommand{\ClaudeOpusEvaluatorErrors}{\claudetodo{0}}
-\newcommand{\ClaudeSonnetEvaluatorErrors}{\claudetodo{2}}
-\newcommand{\ClaudeOpusFiveGatePasses}{\claudetodo{78}}
-\newcommand{\ClaudeSonnetFiveGatePasses}{\claudetodo{66}}
-\newcommand{\ClaudeOpusPasses}{\claudetodo{78}}
-\newcommand{\ClaudeSonnetPasses}{\claudetodo{65}}
-\newcommand{\ClaudeOpusBuildSurvivors}{\claudetodo{272}}
-\newcommand{\ClaudeSonnetBuildSurvivors}{\claudetodo{265}}
-\newcommand{\ClaudeOpusMultipleStateSurvivors}{\claudetodo{269}}
-\newcommand{\ClaudeSonnetMultipleStateSurvivors}{\claudetodo{252}}
-\newcommand{\ClaudeOpusEquivalenceSurvivors}{\claudetodo{78}}
-\newcommand{\ClaudeSonnetEquivalenceSurvivors}{\claudetodo{66}}
-\newcommand{\ClaudeOpusZeroPassGroups}{\claudetodo{84}}
-\newcommand{\ClaudeSonnetZeroPassGroups}{\claudetodo{89}}
-\newcommand{\ClaudeOpusOnePassGroups}{\claudetodo{5}}
-\newcommand{\ClaudeSonnetOnePassGroups}{\claudetodo{3}}
-\newcommand{\ClaudeOpusTwoPassGroups}{\claudetodo{5}}
-\newcommand{\ClaudeSonnetTwoPassGroups}{\claudetodo{7}}
-\newcommand{\ClaudeOpusThreePassGroups}{\claudetodo{21}}
-\newcommand{\ClaudeSonnetThreePassGroups}{\claudetodo{16}}
-\newcommand{\ClaudeOpusStableZeroPassGroups}{\claudetodo{69}}
-\newcommand{\ClaudeSonnetStableZeroPassGroups}{\claudetodo{67}}
-\newcommand{\AllAgentRate}{\claudetodo{24.8}}
-\newcommand{\AllAgentRateRange}{\claudetodo{17.4--32.6}}
-\newcommand{\AllAgentSolved}{\claudetodo{114}}
-\newcommand{\AllAgentAttemptPasses}{\claudetodo{286}}
-\newcommand{\AllAgentInvalid}{\claudetodo{30}}
-\newcommand{\AllAgentEvaluatorErrors}{\claudetodo{4}}
-\newcommand{\AllAgentFiveGatePasses}{\claudetodo{288}}
-\newcommand{\AllAgentBuildSurvivors}{\claudetodo{1,074}}
-\newcommand{\AllAgentMultipleStateSurvivors}{\claudetodo{1,042}}
-\newcommand{\AllAgentEquivalenceSurvivors}{\claudetodo{288}}
-\newcommand{\AllAgentMultipleStateRate}{\claudetodo{75.5}}
-\newcommand{\AllAgentEquivalenceRate}{\claudetodo{20.9}}
-\newcommand{\AllAgentBehaviorBoth}{\claudetodo{646}}
-\newcommand{\AllAgentBehaviorExtraOnly}{\claudetodo{76}}
-\newcommand{\AllAgentBehaviorOmittedOnly}{\claudetodo{32}}
-\newcommand{\AllAgentTotalTokens}{\claudetodo{179,025,740}}
-\newcommand{\AllAgentEfficiency}{\claudetodo{1.60}}
-\newcommand{\AllAgentZeroPassGroups}{\claudetodo{346}}
-\newcommand{\AllAgentOnePassGroups}{\claudetodo{16}}
-\newcommand{\AllAgentTwoPassGroups}{\claudetodo{24}}
-\newcommand{\AllAgentThreePassGroups}{\claudetodo{74}}
-\newcommand{\AllAgentStableZeroPassGroups}{\claudetodo{272}}
-\newcommand{\AllAgentUnionSolvedTasks}{\claudetodo{32}}
-\newcommand{\AllAgentNeverSolvedTasks}{\claudetodo{83}}
-\newcommand{\AllAgentBestFamily}{\claudetodo{Concurrent transactions}}
-\newcommand{\AllAgentBestFamilyRate}{\claudetodo{60.0}}
-\newcommand{\AllAgentZeroPassFamilies}{\claudetodo{1}}
-\newcommand{\AllAgentRuns}{1380}
-\newcommand{\AllAgentGroups}{460}
-
 % Comparison-table marks. Table~\ref{tab:benchmark-comparison} uses one glyph
 % for each verdict, so a reader compares columns instead of reading sentences.
 \newcommand{\cmark}{\ensuremath{\checkmark}}
@@ -144,7 +71,7 @@
 \newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
-\input{records/pass3-codex/results-macros}
+\input{records/results-macros}
 \ifResultPreview
   \PackageError{equinox}{The result macros are a preview}{Generate the
   audited pass@3 result macros before this build.}

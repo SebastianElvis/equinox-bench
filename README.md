@@ -63,6 +63,9 @@ uv run tlabench run-task-batch \
   --require task_definition=satisfied \
   --agent codex \
   --dry-run
+uv run tlabench run-evaluation results/glm53-smoke \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --task-id abstract-thread-barrier --through plan
 uv run pytest
 ```
 

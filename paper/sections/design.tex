@@ -159,7 +159,7 @@ does not write a new transition system from a prose description.
 
 \paragraph{Published source and validation.}
 The repository contains 207 task packages from 52 public repositories. The
-scored set contains \PassThreeTaskCount{} tasks from executable TLA+ or PlusCal modules.
+scored set contains \TaskCount{} tasks from executable TLA+ or PlusCal modules.
 The importer pins one revision, copies each source and its dependencies without
 changes, and records a hash for every file. The evaluator reads those same
 bytes as the reference. EQUINOX therefore measures agreement with a published
@@ -207,8 +207,8 @@ training. We report the canonical TLA+ example repository and other sources
 separately, but this split is only a contamination proxy.
 
 Every package also declares one protocol family from a closed taxonomy, and the
-family fixes the domain. The 207 committed packages cover 12 families; the 115
-scored tasks cover 11, because the 6 weak-memory packages all fail bounded
-execution. The largest scored family holds 19 tasks and the smallest 5, so one
-family rate carries a wide sampling range. Table~\ref{tab:task-families} gives
+family fixes the domain. The 207 committed packages cover 12 families. The
+\TaskCount{} scored tasks cover 11 because the 6 weak-memory packages all fail
+bounded execution. The largest scored family holds 19 tasks and the smallest
+5, so one family rate carries a wide sampling range. Table~\ref{tab:task-families} gives
 the full composition.

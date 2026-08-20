@@ -27,6 +27,7 @@ from ..scored_profile import (
     evaluator_code_sha256,
     scored_profile_sha256,
 )
+from .scheduler import map_ordered
 from .stages import (
     ScoredPlan,
     Stage,
@@ -259,8 +260,15 @@ def reconcile_generation(
     evaluator_image: str,
     retry_limit: int = DEFAULT_GENERATION_RETRY_LIMIT,
     preserve_existing_plans: bool = False,
+    jobs: int = 1,
 ) -> None:
-    """Retry each failed generation a bounded number of times."""
+    """Retry each failed generation a bounded number of times.
+
+    `jobs` runs several retries at once, the same way `run-evaluation
+    --generate-jobs` parallelizes first-time generation. Each retry settles a
+    distinct run directory and never writes the shared plan file
+    (`_settle` passes `write_plan=False`), so concurrent retries do not race.
+    """
 
     delay = FIRST_DELAY
     retry_counts: dict[tuple[Path, str], int] = {}
@@ -314,6 +322,9 @@ def reconcile_generation(
         for configuration, planned in work:
             identity = (configuration.root, str(planned["run_id"]))
             retry_counts[identity] = retry_counts.get(identity, 0) + 1
+
+        def _retry_one(item: tuple[Configuration, dict[str, Any]]) -> None:
+            configuration, planned = item
             _settle(
                 configuration,
                 planned,
@@ -321,6 +332,8 @@ def reconcile_generation(
                 evaluator_image=evaluator_image,
                 workers=1,
             )
+
+        map_ordered(work, _retry_one, jobs=jobs)
         delay = _sleep(delay)
 
 
@@ -556,6 +569,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         ),
     )
     parser.add_argument(
+        "--generation-jobs",
+        type=_positive_int,
+        default=1,
+        help="number of generation retries to run at once (default: 1)",
+    )
+    parser.add_argument(
         "--scoring-retry-limit",
         type=_positive_int,
         default=DEFAULT_SCORING_RETRY_LIMIT,
@@ -597,6 +616,7 @@ def run(args: argparse.Namespace) -> int:
             preserve_existing_plans=getattr(
                 args, "preserve_existing_plans", False
             ),
+            jobs=getattr(args, "generation_jobs", 1),
         )
     if args.through == Stage.GENERATE.value:
         return 0

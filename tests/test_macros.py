@@ -7,12 +7,14 @@ import pytest
 from data_analysis.macros import (
     MODELS,
     _attempt_groups,
+    _complete_attempt_groups,
     _feature_group,
     _format_median,
     _leading_model,
     _signed_percentage_gap,
     _task_outcome_counts,
 )
+from data_analysis.repeat import parse_repeat_robustness
 
 
 def test_rq2_feature_rates_use_pass_at_three() -> None:
@@ -20,6 +22,7 @@ def test_rq2_feature_rates_use_pass_at_three() -> None:
         {
             "model": model,
             "task": "task-a",
+            "seed": seed,
             "official_pass": model == "claude-opus-5" and seed == 3,
         }
         for model in MODELS
@@ -36,6 +39,20 @@ def test_rq2_feature_rates_use_pass_at_three() -> None:
     assert record["groups"] == 4
     assert record["solved"] == 1
     assert record["rate"] == 0.25
+
+
+def test_pass_at_three_excludes_an_incomplete_eligible_group() -> None:
+    rows = [
+        {
+            "model": "claude-opus-5",
+            "task": "task-a",
+            "seed": seed,
+            "eligible_for_official_score": seed != 2,
+        }
+        for seed in (1, 2, 3)
+    ]
+
+    assert _complete_attempt_groups(rows, 3) == {}
 
 
 def test_rq2_gaps_preserve_direction() -> None:
@@ -96,3 +113,33 @@ def test_the_final_paper_build_rejects_preview_macros() -> None:
 
 def test_an_empty_result_group_has_no_median() -> None:
     assert _format_median([], "tool_timeout_events") == "not applicable"
+
+
+def test_repeat_metrics_use_the_same_public_run_rows() -> None:
+    rows = []
+    for model in MODELS:
+        for task in ("stable", "mixed"):
+            for seed in (1, 2, 3):
+                rows.append(
+                    {
+                        "model": model,
+                        "task": task,
+                        "seed": seed,
+                        "official_pass": task == "mixed" and seed == 3,
+                        "submission_valid": True,
+                        "evaluator_error": None,
+                        "checks": {
+                            "package_build": "pass",
+                            "execution": "pass",
+                            "multiple_state": "pass",
+                            "required_behavior": "fail",
+                            "extra_behavior": "fail",
+                        },
+                        "budget_compliant": True,
+                    }
+                )
+
+    series = parse_repeat_robustness({"runs": rows}, tuple(MODELS))
+
+    assert all(record.multiplicity == (1, 1, 0, 0) for record in series)
+    assert all(record.stable_zero_pass == 1 for record in series)

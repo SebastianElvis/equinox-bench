@@ -1,27 +1,26 @@
 % RQ1 keeps the two-panel result structure. The Python analysis builds both
-% panels from the pass@3 run record and deterministic Claude placeholders.
+% panels from the audited pass@3 run record.
 \begin{figure*}[t]
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figures/effectiveness-efficiency.pdf}
-    \caption{Pass@3 over \PassThreeTaskCount{} tasks and token efficiency.
-    Efficiency is official passes per million recorded tokens. Failed attempts
-    remain in the denominator. Provider efficiencies are not directly
-    comparable because accounting limits differ.}
+    \caption{Pass@3 over \TaskCount{} tasks and token efficiency.
+    Efficiency is official passes per million recorded tokens from eligible
+    attempts. Eligible failed attempts remain in the denominator. Provider
+    efficiencies are not directly comparable because accounting limits differ.}
     \label{fig:effectiveness-efficiency}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figures/check-survival.pdf}
-    \caption{Check survival for each agent configuration. G1--G3 form a chain.
+    \caption{Check survival over eligible attempts. G1--G3 form a chain.
     The required and extra behavior marks use the same G1--G3 survivors.
     Official passes also satisfy the accounting limit.}
     \label{fig:check-results}
   \end{subfigure}
   \caption{RQ1. Pass@3 remains low. The largest attempt-level loss occurs at
-  the two behavior checks. \claudetodo{Replace the Claude values in both
-  panels.}}
+  the two behavior checks.}
   \label{fig:rq1}
 \end{figure*}

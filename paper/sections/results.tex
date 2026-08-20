@@ -1,10 +1,12 @@
 \subsection{Results and analysis}
 \label{sec:results}
 
-The analysis includes all \AllAgentRuns{} planned attempts from four agent
-configurations. \AllAgentInvalid{} submissions fail package validation.
-\AllAgentFiveGatePasses{} attempts pass all five checks. The accounting rule
-leaves \AllAgentAttemptPasses{} official passes.
+The public record includes all \CampaignRuns{} planned attempts from four
+agent configurations. The official attempt analysis includes
+\EligibleRuns{} eligible attempts. \InvalidSubmissions{} submissions fail
+package validation.
+\EquivalencePasses{} attempts pass all five checks. The accounting rule
+leaves \OfficialPasses{} official passes.
 
 \subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
@@ -15,33 +17,34 @@ configurations.
 
 \input{figures/rq1-results}
 
-Sol solves \PassThreeSolSolved{} of \PassThreeTaskCount{} tasks, for
-\PassThreeSolRate\% pass@3 (95\% task-cluster interval
-\PassThreeSolRateRange\%). Terra solves \PassThreeTerraSolved{} tasks, for
-\PassThreeTerraRate\% (\PassThreeTerraRateRange\%). Opus reaches
-\ClaudeOpusRate\% (\ClaudeOpusRateRange\%), and Sonnet reaches
-\ClaudeSonnetRate\% (\ClaudeSonnetRateRange\%). Across all
-\AllAgentGroups{} model--task groups, \AllAgentSolved{} pass. The combined rate
-is \AllAgentRate\% (\AllAgentRateRange\%). This aggregate describes the four
+Sol solves \SolSolved{} of \TaskCount{} tasks, for
+\SolPassAtK\% pass@3 (95\% task-cluster interval
+\SolPassAtKRange\%). Terra solves \TerraSolved{} of \TerraTasks{} complete
+groups, for \TerraPassAtK\% (\TerraPassAtKRange\%). Opus solves
+\OpusSolved{} of \OpusTasks{}, for \OpusPassAtK\%
+(\OpusPassAtKRange\%). Sonnet solves \SonnetSolved{} of \SonnetTasks{}, for
+\SonnetPassAtK\% (\SonnetPassAtKRange\%). Across the \AttemptGroups{}
+complete model--task groups, \SolvedAttemptGroups{} pass. The combined rate is
+\OverallPassAtK\% (\OverallPassAtKRange\%). This aggregate describes the four
 tested configurations. It does not estimate one model family.
 
-The attempts use \AllAgentTotalTokens{} recorded tokens and produce
-\AllAgentEfficiency{} official passes per million tokens. This measure describes
+The attempts use \TotalTokens{} recorded tokens and produce
+\OverallEfficiency{} official passes per million tokens. This measure describes
 cost inside the tested configuration. Provider accounting rules can differ.
 
 \paragraph{The behavior checks cause the largest measured loss.}
-G1 accepts \AllAgentBuildSurvivors{} attempts. G2 and G3 leave
-\AllAgentMultipleStateSurvivors{} executable, nontrivial outputs. The two
-behavior directions accept \AllAgentEquivalenceSurvivors{}. Among the G1--G3
-survivors, \AllAgentBehaviorBoth{} attempts both omit required behavior and
-admit extra behavior. Another \AllAgentBehaviorExtraOnly{} admit extra behavior
-only, and \AllAgentBehaviorOmittedOnly{} omit behavior only. Thus, nontrivial
-execution accepts \AllAgentMultipleStateRate\% of planned attempts, while
-equivalence accepts \AllAgentEquivalenceRate\%.
+G1 accepts \BuildSurvivors{} attempts. G2 and G3 leave
+\MultipleStateSurvivors{} executable, nontrivial outputs. The two
+behavior directions accept \EquivalencePasses{}. Among the G1--G3
+survivors, \BidirectionalMismatch{} attempts both omit required behavior and
+admit extra behavior. Another \ExtraBehaviorOnly{} admit extra behavior
+only, and \RequiredBehaviorOnly{} omit behavior only. Thus, nontrivial
+execution accepts \MultipleStateRate\% of eligible attempts, while
+equivalence accepts \EquivalenceRate\%.
 
-\textbf{RQ1 answer.} Sol reaches \PassThreeSolRate\% pass@3, Terra reaches
-\PassThreeTerraRate\%, Opus reaches \ClaudeOpusRate\%, and Sonnet reaches
-\ClaudeSonnetRate\%. Most outputs that reach semantic evaluation do not match
+\textbf{RQ1 answer.} Sol reaches \SolPassAtK\% pass@3, Terra reaches
+\TerraPassAtK\%, Opus reaches \OpusPassAtK\%, and Sonnet reaches
+\SonnetPassAtK\%. Most outputs that reach semantic evaluation do not match
 the hidden reference. A criterion that stops after nontrivial execution
 substantially overstates semantic success.
 
@@ -54,11 +57,11 @@ tasks.
 
 \input{figures/rq2-results}
 
-The \PassThreeTaskCount{} tasks cover \PassThreeProtocolFamilies{} protocol
-families. The highest combined rate is \AllAgentBestFamilyRate\% for
-\AllAgentBestFamily{}. The four configurations solve
-\AllAgentUnionSolvedTasks{} tasks in union. None solves the remaining
-\AllAgentNeverSolvedTasks{}. These family rates describe the fixed collection.
+The \TaskCount{} tasks cover \ProtocolFamilies{} protocol
+families. The highest combined rate is \BestFamilyRate\% for
+\BestFamily{}. The four configurations solve
+\UnionPassTasks{} tasks in union. None solves the remaining
+\NeverPassTasks{}. These family rates describe the fixed collection.
 Small family counts and correlated task properties do not support a causal
 claim.
 
@@ -72,15 +75,15 @@ identifies tasks for follow-up studies. It does not explain a model failure.
 
 \input{figures/rq3-results}
 
-Failures usually repeat. Of \AllAgentGroups{} model--task groups,
-\AllAgentZeroPassGroups{} have zero successful attempts,
-\AllAgentOnePassGroups{} have one, \AllAgentTwoPassGroups{} have two, and
-\AllAgentThreePassGroups{} pass all three attempts. Among the zero-pass groups,
-\AllAgentStableZeroPassGroups{} first fail at the same check or evaluator
+Failures usually repeat. Of \AttemptGroups{} complete model--task groups,
+\ZeroPassGroups{} have zero successful attempts,
+\OnePassGroups{} have one, \TwoPassGroups{} have two, and
+\ThreePassGroups{} pass all three attempts. Among the zero-pass groups,
+\StableZeroPassGroups{} first fail at the same check or evaluator
 outcome in all three attempts. This stability shows that most measured failures
 are not removed by three attempts under the fixed setup.
 
-\textbf{RQ3 answer.} \AllAgentZeroPassGroups{} of \AllAgentGroups{} groups
+\textbf{RQ3 answer.} \ZeroPassGroups{} of \AttemptGroups{} groups
 never pass. The first rejection is also stable for most zero-pass groups. This
 result measures repeated failure in this setup. It does not establish a general
 capability limit.

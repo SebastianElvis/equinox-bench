@@ -18,6 +18,7 @@ from ..models import StrictModel
 class AgentKind(StrEnum):
     CODEX = "codex"
     CLAUDE = "claude"
+    OPENCODE = "opencode"
 
 
 class TokenEnforcement(StrEnum):
@@ -167,6 +168,12 @@ class Executor(ABC):
     @abstractmethod
     def new_tracker(self) -> UsageTracker:
         """Return a fresh reader for this CLI's event stream."""
+
+    def environment(self, workspace: Path) -> dict[str, str]:
+        """Return environment values that isolate one agent CLI run."""
+
+        del workspace
+        return {}
 
     def cli_version(self) -> str:
         process = subprocess.run(

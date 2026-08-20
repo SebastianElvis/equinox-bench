@@ -26,6 +26,11 @@ from matplotlib import pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from .families import Family, protocol_families  # noqa: E402
+from .repeat import (  # noqa: E402
+    RepeatRobustnessSeries,
+    parse_repeat_robustness,
+    validate_pass3_groups,
+)
 
 
 #: One color and one marker for each agent. Every generated figure reads this
@@ -313,7 +318,7 @@ def parse_summary(payload: object) -> list[PlotPoint]:
 
 
 def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
-    """Calculate plot coordinates from every planned run."""
+    """Calculate pass@k from complete groups and cost from eligible runs."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")
@@ -361,24 +366,41 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
             expected_attempts = attempt_count
         elif attempt_count != expected_attempts:
             raise ValueError("each model must use the same attempt count")
+        complete = {
+            task: eligible
+            for task, group in groups.items()
+            if len(
+                eligible := [
+                    row
+                    for row in group
+                    if row.get("eligible_for_official_score") is not False
+                ]
+            )
+            == attempt_count
+        }
         solved = sum(
             any(row.get("official_pass") is True for row in group)
-            for group in groups.values()
+            for group in complete.values()
         )
-        passed = sum(row.get("official_pass") is True for row in rows)
+        eligible_rows = [
+            row
+            for row in rows
+            if row.get("eligible_for_official_score") is not False
+        ]
+        passed = sum(row.get("official_pass") is True for row in eligible_rows)
         tokens = sum(
             _number(row.get("tokens_used"), f"runs.{model}.tokens_used")
-            for row in rows
+            for row in eligible_rows
         )
         if tokens <= 0:
             raise ValueError(f"expected a positive token total for {model}")
         points.append(
             PlotPoint(
                 name=model,
-                solve_rate_percent=100 * solved / len(groups),
+                solve_rate_percent=100 * solved / len(complete),
                 successful_runs_per_million_tokens=1_000_000 * passed / tokens,
                 reported_k=attempt_count,
-                task_count=len(groups),
+                task_count=len(complete),
             )
         )
     return points
@@ -433,9 +455,7 @@ def render_effectiveness(
     axis.yaxis.set_major_locator(MaxNLocator(nbins=6))
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
-    axis.set_xlabel(
-        f"Pass@{points[0].reported_k} over {points[0].task_count} tasks"
-    )
+    axis.set_xlabel(f"Pass@{points[0].reported_k} over complete groups")
     axis.set_ylabel("Successful runs per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner
@@ -743,11 +763,20 @@ def parse_check_survival(payload: object) -> list[CheckSurvivalSeries]:
         if model not in AGENT_STYLES:
             raise ValueError(f"unexpected model in run record: {model}")
         grouped.setdefault(model, []).append(row)
-    _validate_pass3_groups(grouped)
+    validate_pass3_groups(grouped, tuple(AGENT_STYLES))
 
     series = []
     for model in AGENT_STYLES:
-        rows = grouped.get(model)
+        planned_rows = grouped.get(model)
+        rows = (
+            [
+                row
+                for row in planned_rows
+                if row.get("eligible_for_official_score") is not False
+            ]
+            if planned_rows
+            else None
+        )
         if not rows:
             continue
 
@@ -815,117 +844,6 @@ def render_check_survival(
     )
     _mark_draft(figure, draft_claude)
     _save(figure, output, "Check survival by agent configuration")
-
-
-@dataclass(frozen=True)
-class RepeatRobustnessSeries:
-    """Hold pass multiplicity and stable rejection for one configuration."""
-
-    name: str
-    multiplicity: tuple[int, int, int, int]
-    stable_zero_pass: int
-
-    @property
-    def zero_pass(self) -> int:
-        """Return the number of groups with no successful attempt."""
-
-        return self.multiplicity[0]
-
-
-def _validate_pass3_groups(
-    grouped: dict[str, list[dict[str, Any]]],
-) -> None:
-    """Require one complete pass@3 matrix for each present configuration."""
-
-    expected_tasks: set[str] | None = None
-    for model in AGENT_STYLES:
-        rows = grouped.get(model)
-        if not rows:
-            continue
-        by_task: dict[str, list[dict[str, Any]]] = {}
-        for row in rows:
-            task = row.get("task")
-            if not isinstance(task, str) or not task:
-                raise ValueError(f"expected a task name for {model}")
-            by_task.setdefault(task, []).append(row)
-        tasks = set(by_task)
-        if expected_tasks is None:
-            expected_tasks = tasks
-        elif tasks != expected_tasks:
-            raise ValueError("each model must use the same task set")
-        if {len(attempts) for attempts in by_task.values()} != {3}:
-            raise ValueError(f"{model} must have three attempts for each task")
-
-
-def _first_rejection(row: dict[str, Any]) -> str:
-    if row.get("submission_valid") is not True:
-        return "invalid submission"
-    if row.get("evaluator_error") is not None:
-        return "evaluator error"
-    checks = _mapping(row.get("checks"), "run.checks")
-    for check in (
-        "package_build",
-        "execution",
-        "multiple_state",
-        "required_behavior",
-        "extra_behavior",
-    ):
-        if checks.get(check) != "pass":
-            return check
-    if row.get("budget_compliant") is not True:
-        return "accounting limit"
-    return "pass"
-
-
-def parse_repeat_robustness(payload: object) -> list[RepeatRobustnessSeries]:
-    """Calculate pass multiplicity and stable rejection by configuration."""
-
-    root = _mapping(payload, "runs")
-    raw_rows = root.get("runs")
-    if not isinstance(raw_rows, list) or not raw_rows:
-        raise ValueError("expected a nonempty list at runs.runs")
-    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
-    for raw_row in raw_rows:
-        row = _mapping(raw_row, "runs.runs item")
-        model = str(row.get("model"))
-        if model not in AGENT_STYLES:
-            raise ValueError(f"unexpected model in run record: {model}")
-        grouped.setdefault((model, str(row.get("task"))), []).append(row)
-
-    by_model: dict[str, list[dict[str, Any]]] = {}
-    for (model, _), rows in grouped.items():
-        by_model.setdefault(model, []).extend(rows)
-    _validate_pass3_groups(by_model)
-
-    output = []
-    for model in AGENT_STYLES:
-        groups = [rows for (name, _), rows in grouped.items() if name == model]
-        if not groups:
-            continue
-        multiplicity = tuple(
-            sum(
-                sum(row.get("official_pass") is True for row in rows) == passes
-                for rows in groups
-            )
-            for passes in range(4)
-        )
-        zero_groups = [
-            rows
-            for rows in groups
-            if not any(row.get("official_pass") is True for row in rows)
-        ]
-        stable = sum(
-            len({_first_rejection(row) for row in rows}) == 1
-            for rows in zero_groups
-        )
-        output.append(
-            RepeatRobustnessSeries(
-                name=model,
-                multiplicity=multiplicity,
-                stable_zero_pass=stable,
-            )
-        )
-    return output
 
 
 def render_repeat_robustness(
@@ -1032,7 +950,13 @@ def parse_rq3(payload: object) -> RQ3FigureData:
     raw_rows = root.get("runs")
     if not isinstance(raw_rows, list) or not raw_rows:
         raise ValueError("expected a nonempty list at runs.runs")
-    rows = [_mapping(row, "runs.runs item") for row in raw_rows]
+    rows = [
+        row
+        for raw_row in raw_rows
+        if (
+            row := _mapping(raw_row, "runs.runs item")
+        ).get("eligible_for_official_score") is not False
+    ]
     passed = [row for row in rows if row.get("official_pass") is True]
     failed = [row for row in rows if row.get("official_pass") is not True]
     if not passed or not failed:

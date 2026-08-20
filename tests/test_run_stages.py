@@ -122,7 +122,7 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
 # The scored planner takes a task whose properties hold and whose package
 # carries a private behavior reference. The dataset decides the count, so
 # this states the count the current dataset yields.
-SCORED_TASK_COUNT = 117
+SCORED_TASK_COUNT = 115
 
 
 def test_default_scored_plan_requires_private_reference_inputs() -> None:
@@ -140,6 +140,13 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
         assert (
             task_root / "hidden-eval-data/behavior.cfg"
         ).is_file()
+
+
+def test_default_scored_plan_excludes_known_behavior_defects() -> None:
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+
+    assert "bosco-one-step-core" not in plan.task_ids
+    assert "linux-qspinlock" not in plan.task_ids
 
 
 def test_prospective_plan_requires_behavior_suitability(

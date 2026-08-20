@@ -62,6 +62,19 @@ def test_parse_rq3_reads_token_use_and_behavior_failures() -> None:
     )
 
 
+def test_parse_rq3_excludes_an_evaluator_error() -> None:
+    record = _record()
+    record["runs"].append(
+        {
+            **_row(tokens=10_000, passed=False),
+            "eligible_for_official_score": False,
+            "evaluator_error": "evaluator infrastructure error",
+        }
+    )
+
+    assert parse_rq3(record).failed_median_tokens == 60
+
+
 def test_parse_rq3_requires_both_outcomes() -> None:
     record = _record()
     record["runs"] = [

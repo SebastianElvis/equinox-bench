@@ -3,19 +3,16 @@
 This directory stores the public pass@3 evidence for the paper. The tracked
 files support independent analysis without access to a local result workspace.
 
-`pass3-codex/` stores the public records for the two Codex configurations. It
-fixes 115 tasks and stores 690 privacy-safe attempts. Its summary and LaTeX
-macros are generated from those rows. The paper keeps inline placeholders for
-the Claude values.
+`pass3-codex/` stores the earlier checkpoint for the two Codex configurations.
+The files in this directory store the final four-configuration campaign. The
+paper reads only the final records and macros.
 
-Run this command to regenerate the Codex summary and macros:
+Run these commands to regenerate the final macros, tables, and figures:
 
 ```sh
-uv run tlaanalysis pass3-checkpoint \
-  --runs paper/records/pass3-codex/evaluation-runs.json \
-  --task-set paper/records/pass3-codex/eval-task-set.json \
-  --output-summary paper/records/pass3-codex/summary.json \
-  --output-macros paper/records/pass3-codex/results-macros.tex
+make -C paper tables
+make -C paper figures
+make -C paper pdf
 ```
 
 Do not commit raw prompts, event text, standard error, tool output, local paths,

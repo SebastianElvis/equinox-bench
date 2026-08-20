@@ -8,7 +8,7 @@ FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
 RQ3_FIGURE := figures/rq3-repeat-robustness.pdf
 ANALYSIS := $(wildcard ../src/data_analysis/*.py)
-EFFECTIVENESS_DATA := records/pass3-codex/evaluation-runs.json
+RUN_RECORD := records/clean-evaluation-runs.json
 INVENTORY_TABLE := tables/source-inventory.tex
 FAMILY_TABLE := tables/task-families.tex
 MANIFESTS := $(wildcard ../dataset/tasks/*/hidden-eval-data/manifest.yaml)
@@ -16,9 +16,17 @@ DATASET_METADATA := ../dataset/metadata.yaml
 PANEL_STYLE := ../docs/assets/figure-style.tex
 DATASET_FIGURE := ../docs/assets/dataset-pipeline.pdf
 EVALUATION_FIGURE := ../docs/assets/evaluation-flow.pdf
-RESULT_MACROS := records/pass3-codex/results-macros.tex
-RESULT_SUMMARY := records/pass3-codex/summary.json
-TASK_SET := records/pass3-codex/eval-task-set.json
+RESULT_MACROS := records/results-macros.tex
+TASK_SET := records/eval-task-set.json
+MACRO_INPUTS := records/clean-evaluation-audit.json \
+	records/clean-evaluation-summary.json \
+	records/clean-task-mix-findings.json \
+	records/clean-agent-behavior-insights.json \
+	$(RUN_RECORD) \
+	records/clean-agent-process.json \
+	records/clean-candidate-structure.json \
+	records/reference-calibration.json \
+	records/behavior-control-calibration.json
 
 .PHONY: pdf watch figures tables clean
 
@@ -50,34 +58,29 @@ $(EVALUATION_FIGURE): ../docs/assets/evaluation-flow.tex $(PANEL_STYLE)
 		evaluation-flow.tex
 	rm -f ../docs/assets/evaluation-flow.aux ../docs/assets/evaluation-flow.log
 
-$(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+$(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-effectiveness \
-		--runs $(EFFECTIVENESS_DATA) \
-		--draft-claude-placeholders \
+		--runs $(RUN_RECORD) \
 		--output $(EFFECTIVENESS_FIGURE)
 
-$(CHECK_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+$(CHECK_FIGURE): $(ANALYSIS) $(RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-check-survival \
-		--runs $(EFFECTIVENESS_DATA) \
-		--draft-claude-placeholders \
+		--runs $(RUN_RECORD) \
 		--output $(CHECK_FIGURE)
 
-$(FAMILY_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+$(FAMILY_FIGURE): $(ANALYSIS) $(RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-families \
-		--runs $(EFFECTIVENESS_DATA) \
-		--draft-claude-placeholders \
+		--runs $(RUN_RECORD) \
 		--output $(FAMILY_FIGURE)
 
-$(OVERLAP_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+$(OVERLAP_FIGURE): $(ANALYSIS) $(RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-overlap \
-		--runs $(EFFECTIVENESS_DATA) \
-		--draft-claude-placeholders \
+		--runs $(RUN_RECORD) \
 		--output $(OVERLAP_FIGURE)
 
-$(RQ3_FIGURE): $(ANALYSIS) $(EFFECTIVENESS_DATA)
+$(RQ3_FIGURE): $(ANALYSIS) $(RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-repeat-robustness \
-		--runs $(EFFECTIVENESS_DATA) \
-		--draft-claude-placeholders \
+		--runs $(RUN_RECORD) \
 		--output $(RQ3_FIGURE)
 
 # One command writes both source tables. Make 3.81 has no grouped target, so
@@ -88,14 +91,8 @@ $(INVENTORY_TABLE): $(ANALYSIS) $(MANIFESTS) $(DATASET_METADATA) $(TASK_SET)
 
 $(FAMILY_TABLE): $(INVENTORY_TABLE)
 
-$(RESULT_MACROS): $(ANALYSIS) $(EFFECTIVENESS_DATA) $(TASK_SET)
-	cd .. && uv run tlaanalysis pass3-checkpoint \
-		--runs paper/$(EFFECTIVENESS_DATA) \
-		--task-set paper/$(TASK_SET) \
-		--output-summary paper/$(RESULT_SUMMARY) \
-		--output-macros paper/$(RESULT_MACROS)
-
-$(RESULT_SUMMARY): $(RESULT_MACROS)
+$(RESULT_MACROS): $(ANALYSIS) $(MACRO_INPUTS)
+	cd .. && uv run tlaanalysis macros
 
 clean:
 	latexmk -C
