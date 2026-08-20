@@ -32,6 +32,9 @@ MODELS = {
     "gpt-5.6-terra": "Terra",
 }
 
+# The public summary uses this fixed seed for every task-cluster interval.
+BOOTSTRAP_SEED = 20260717
+
 CHECK_ORDER = (
     ("package_build", "Build"),
     ("execution", "Execution"),
@@ -393,7 +396,7 @@ def generate(
     if not all(solved_by_task):
         raise ValueError("each task must have one complete pass@k group")
     overall_interval = task_cluster_bootstrap_ci(
-        solved_by_task, replicates=10_000, seed=0
+        solved_by_task, replicates=10_000, seed=BOOTSTRAP_SEED
     )
     repeat = {
         record.name: record
@@ -428,6 +431,15 @@ def generate(
         != solved_groups
     ):
         raise ValueError("the calculated pass@k counts do not match the summary")
+    reported_interval = [
+        _number(value, "summary overall pass@k interval")
+        for value in _list(
+            reported_pass_at_k.get("task_cluster_95_ci"),
+            "summary overall pass@k interval",
+        )
+    ]
+    if list(overall_interval) != reported_interval:
+        raise ValueError("the calculated pass@k interval does not match the summary")
     for model in MODELS:
         model_rows = [row for row in run_rows if row.get("model") == model]
         if len(model_rows) != task_count * attempts:
@@ -1164,8 +1176,24 @@ def generate(
         ]
         model_solved = int(sum(model_task_rates))
         interval = task_cluster_bootstrap_ci(
-            [[rate] for rate in model_task_rates], replicates=10_000, seed=0
+            [[rate] for rate in model_task_rates],
+            replicates=10_000,
+            seed=BOOTSTRAP_SEED,
         )
+        reported_model = _mapping(by_agent.get(model), f"summary.by_agent.{model}")
+        reported_model_pass_at_k = _mapping(
+            reported_model.get("pass_at_k"),
+            f"summary.by_agent.{model}.pass_at_k",
+        )
+        reported_model_interval = [
+            _number(value, f"summary.by_agent.{model} pass@k interval")
+            for value in _list(
+                reported_model_pass_at_k.get("task_cluster_95_ci"),
+                f"summary.by_agent.{model} pass@k interval",
+            )
+        ]
+        if list(interval) != reported_model_interval:
+            raise ValueError(f"the pass@k interval for {model} does not match")
         model_stages = {
             check: sum(_passes_through(row, index) for row in eligible_model_rows)
             for index, (check, _) in enumerate(CHECK_ORDER, start=1)

@@ -227,6 +227,32 @@ def test_overlap_omits_models_that_are_not_in_the_record(tmp_path: Path) -> None
     assert output.read_bytes().startswith(b"%PDF")
 
 
+def test_overlap_excludes_a_pass_from_an_incomplete_group() -> None:
+    payload = {
+        "runs": [
+            {
+                "model": model,
+                "task": task,
+                "seed": seed,
+                "eligible_for_official_score": not (
+                    model == "claude-opus-5"
+                    and task == "incomplete"
+                    and seed == 3
+                ),
+                "official_pass": task == "complete" or seed == 1,
+            }
+            for model in figures.AGENT_STYLES
+            for task in ("complete", "incomplete")
+            for seed in (1, 2, 3)
+        ]
+    }
+
+    columns = figures.parse_overlap_runs(payload)
+
+    incomplete = next(column for column in columns if column.task == "incomplete")
+    assert "claude-opus-5" not in incomplete.passers
+
+
 def test_parse_runs_requires_the_same_task_set_for_each_model() -> None:
     rows = [
         {

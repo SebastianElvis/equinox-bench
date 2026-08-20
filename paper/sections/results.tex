@@ -17,7 +17,7 @@ configurations.
 
 \input{figures/rq1-results}
 
-Sol solves \SolSolved{} of \TaskCount{} tasks, for
+Sol solves \SolSolved{} of \SolTasks{} complete groups, for
 \SolPassAtK\% pass@3 (95\% task-cluster interval
 \SolPassAtKRange\%). Terra solves \TerraSolved{} of \TerraTasks{} complete
 groups, for \TerraPassAtK\% (\TerraPassAtKRange\%). Opus solves
@@ -79,8 +79,8 @@ Failures usually repeat. Of \AttemptGroups{} complete model--task groups,
 \ZeroPassGroups{} have zero successful attempts,
 \OnePassGroups{} have one, \TwoPassGroups{} have two, and
 \ThreePassGroups{} pass all three attempts. Among the zero-pass groups,
-\StableZeroPassGroups{} first fail at the same check or evaluator
-outcome in all three attempts. This stability shows that most measured failures
+\StableZeroPassGroups{} have the same first rejection in all three attempts.
+This stability shows that most measured failures
 are not removed by three attempts under the fixed setup.
 
 \textbf{RQ3 answer.} \ZeroPassGroups{} of \AttemptGroups{} groups

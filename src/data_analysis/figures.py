@@ -533,10 +533,10 @@ class OverlapColumn:
 
 
 def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
-    """Collect the tasks that at least one agent passed.
+    """Collect tasks that at least one complete pass@k group solved.
 
-    A task is one column. Only an official pass counts, so a task that only
-    reaches a middle gate stays with the tasks that no agent passed.
+    A task is one column. An official pass in an incomplete group has no
+    pass@k value and does not mark the task as solved.
     """
 
     root = _mapping(payload, "runs")
@@ -544,24 +544,40 @@ def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
     if not isinstance(raw_rows, list):
         raise ValueError("expected a list at runs.runs")
 
-    passers: dict[str, set[str]] = {}
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    models: set[str] = set()
     for raw_row in raw_rows:
         row = _mapping(raw_row, "runs.runs item")
         model = str(row.get("model"))
         if model not in AGENT_STYLES:
             raise ValueError(f"unexpected model in run record: {model}")
         task = str(row.get("task"))
-        group = passers.setdefault(task, set())
-        if row.get("official_pass") is True:
-            group.add(model)
+        groups.setdefault((model, task), []).append(row)
+        models.add(model)
 
-    models = frozenset(
-        str(_mapping(row, "runs.runs item").get("model")) for row in raw_rows
-    )
+    attempts = {len(group) for group in groups.values()}
+    if len(attempts) != 1:
+        raise ValueError("each model-task group must use one attempt count")
+    attempt_count = attempts.pop()
+    passers: dict[str, set[str]] = {}
+    for (model, task), group in groups.items():
+        eligible = [
+            row
+            for row in group
+            if row.get("eligible_for_official_score") is not False
+        ]
+        seeds = {int(row.get("seed") or 0) for row in eligible}
+        if (
+            len(eligible) == attempt_count
+            and len(seeds) == attempt_count
+            and any(row.get("official_pass") is True for row in eligible)
+        ):
+            passers.setdefault(task, set()).add(model)
+
+    model_set = frozenset(models)
     columns = [
-        OverlapColumn(task=task, passers=frozenset(group), models=models)
+        OverlapColumn(task=task, passers=frozenset(group), models=model_set)
         for task, group in passers.items()
-        if group
     ]
     columns.sort(key=lambda column: column.order)
     return columns
