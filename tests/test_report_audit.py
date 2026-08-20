@@ -479,8 +479,11 @@ def test_clean_artifact_audit_excludes_an_evaluator_error(
             "eligible_for_official_score": False,
             "official_pass": None,
             "evaluator_error": "evaluator infrastructure error",
+            "checks": {},
         }
     )
+    for name in ("task_digest", "submission_digest", "evaluator_version"):
+        runs_payload["runs"][1].pop(name)
     _write(paths["runs_path"], runs_payload)
 
     summary = json.loads(paths["summary_path"].read_text(encoding="utf-8"))

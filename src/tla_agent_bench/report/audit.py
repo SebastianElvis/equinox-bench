@@ -330,7 +330,7 @@ def _audit_runs(
         if submission_error:
             if checks:
                 raise ValueError("submission-invalid run has check results")
-        else:
+        elif checks or eligible:
             if set(checks) != CHECKS:
                 raise ValueError("scored run does not contain all public checks")
             if set(checks.values()) - {"pass", "fail"}:
@@ -972,6 +972,7 @@ def _audit_submissions(
             raise ValueError("submission evidence does not match public runs")
         if (
             public_by_identity.get(identity, {}).get("submission_valid") is True
+            and public_digest is not None
             and archive_digest != public_digest
             and not omitted_files
         ):
