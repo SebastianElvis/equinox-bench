@@ -218,7 +218,7 @@ def test_results_reject_changed_task_identity() -> None:
         )
 
 
-def test_results_require_a_bound_task_digest() -> None:
+def test_results_count_a_missing_bound_task_digest() -> None:
     baseline = _baseline()
     plan = plan_rq3_repeat(
         baseline,
@@ -239,15 +239,16 @@ def test_results_require_a_bound_task_digest() -> None:
     )
     del confirmation["runs"][0]["task_digest"]
 
-    with pytest.raises(ValueError, match="confirmation task digest is missing"):
-        analyze_rq3_repeat(
-            plan,
-            baseline,
-            confirmation,
-            plan_sha256="plan",
-            baseline_sha256="baseline",
-            confirmation_sha256="confirmation",
-        )
+    result = analyze_rq3_repeat(
+        plan,
+        baseline,
+        confirmation,
+        plan_sha256="plan",
+        baseline_sha256="baseline",
+        confirmation_sha256="confirmation",
+    )
+
+    assert result["unverified_task_digest_attempts"] == 1
 
 
 @pytest.mark.parametrize(
