@@ -846,7 +846,7 @@ def render_check_survival(
     axis.set_xticks(positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right")
     axis.set_ylim(0, 102)
     axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
-    axis.set_ylabel("Planned attempts that survive")
+    axis.set_ylabel("Eligible attempts that survive")
     _apply_style(axis)
     axis.grid(axis="x", visible=False)
     axis.legend(
@@ -895,7 +895,7 @@ def render_repeat_robustness(
     multiplicity_axis.set_yticks(
         positions, [record.name for record in series], family="monospace"
     )
-    multiplicity_axis.set_xlabel("Model--task groups")
+    multiplicity_axis.set_xlabel("Model–task groups")
     multiplicity_axis.set_title(
         "(a) Successful attempts in each group", loc="left", fontsize=8
     )
