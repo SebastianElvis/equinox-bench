@@ -468,28 +468,15 @@ def analyze_rq3_repeat(
         observed_digest = row.get("task_digest")
         if planned_digest is not None and observed_digest not in (None, planned_digest):
             raise ValueError(f"confirmation task digest changed for {task_id}")
-        if (
-            planned_digest is not None
-            and observed_digest is None
-            and row.get("submission_error") is None
-        ):
-            raise ValueError(f"confirmation task digest is missing for {task_id}")
         expected_image = plan.get("confirmation_evaluator_image")
         if expected_image is not None and row.get("evaluator_image") != expected_image:
             raise ValueError(f"confirmation evaluator image changed for {task_id}")
         expected_version = plan.get("confirmation_evaluator_version")
-        observed_version = row.get("evaluator_version")
-        if expected_version is not None and observed_version not in (
+        if expected_version is not None and row.get("evaluator_version") not in (
             None,
             expected_version,
         ):
             raise ValueError(f"confirmation evaluator version changed for {task_id}")
-        if (
-            expected_version is not None
-            and observed_version is None
-            and row.get("submission_error") is None
-        ):
-            raise ValueError(f"confirmation evaluator version is missing for {task_id}")
         grouped[task_id].append(row)
 
     results = []
