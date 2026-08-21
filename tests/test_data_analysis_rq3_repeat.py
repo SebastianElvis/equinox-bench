@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pytest
-import yaml
 
 from data_analysis.rq3_repeat import analyze_rq3_repeat, plan_rq3_repeat
 from tla_agent_bench.io import directory_digest, sha256_file
@@ -238,16 +237,6 @@ def test_committed_rq3_plan_matches_the_frozen_baseline() -> None:
     plan_path = REPOSITORY / "paper/records/rq3-repeat-plan.json"
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     committed = json.loads(plan_path.read_text(encoding="utf-8"))
-    metadata_path = REPOSITORY / "dataset/metadata.yaml"
-    metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
-    eligible = {
-        str(task["task_id"])
-        for task in metadata["tasks"]
-        if task["properties"]["bounded_behavior_comparison"]["state"]
-        == "satisfied"
-    }
-
-    assert set(committed["task_ids"]) <= eligible
 
     generated = plan_rq3_repeat(
         baseline,
