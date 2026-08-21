@@ -15,9 +15,9 @@ summary:
     not_satisfied: 81
     unknown: 8
   bounded_behavior_comparison:
-    satisfied: 11
-    not_satisfied: 0
-    unknown: 196
+    satisfied: 15
+    not_satisfied: 2
+    unknown: 190
   task_definition:
     satisfied: 205
     not_satisfied: 1
@@ -669,7 +669,7 @@ tasks:
         sha256: 73990134e5a65ba3acd6d4981e5bdb1cb28d0a15a3a10704665a24dba5d31e5f
 - task_id: asynchronous-termination-abstraction
   manifest_path: dataset/tasks/asynchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-  manifest_sha256: 48e1dfff8bd2bae8616046b43927722d6f56464ac93bd89ce10c8706d6a5da67
+  manifest_sha256: c85c0c399656d55fc941d4b598f4847465976510aac57e830a075f1756aa72cd
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -680,7 +680,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-        sha256: 48e1dfff8bd2bae8616046b43927722d6f56464ac93bd89ce10c8706d6a5da67
+        sha256: c85c0c399656d55fc941d4b598f4847465976510aac57e830a075f1756aa72cd
       - path: dataset/tasks/asynchronous-termination-abstraction/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.cfg
@@ -702,17 +702,17 @@ tasks:
       - path: dataset/tasks/asynchronous-termination-abstraction/analysis/bounded-execution.yaml
         sha256: afe80b2439552e0d9d51394d34414ec4f0008041b5504b749b0d625ab571b60b
     bounded_behavior_comparison:
-      state: unknown
-      reason: the bounded behavior comparison record is stale
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/analysis/bounded-behavior-comparison.yaml
-        sha256: cbb35929b75335deb5a7a49ecd26d109e88972f2970f1edf4930ab16c390a71e
+        sha256: b90d8d158b255fd3c20203b95ed3ef523b0fbbd64651fdb0389de9c0469374db
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-        sha256: 48e1dfff8bd2bae8616046b43927722d6f56464ac93bd89ce10c8706d6a5da67
+        sha256: c85c0c399656d55fc941d4b598f4847465976510aac57e830a075f1756aa72cd
       - path: dataset/tasks/asynchronous-termination-abstraction/task-input/prompt.md
         sha256: e75c9e4b4da17b6a5b3182a2ccab9e6db6e34aef179fc40fa4f454c3038f6e9c
       - path: dataset/tasks/asynchronous-termination-abstraction/task-input/interface.yaml
@@ -1336,7 +1336,7 @@ tasks:
         sha256: 6341539d709e2ad3f1d2166db05d60301f4b07ddeb6b3f904a25335894005770
 - task_id: bosco-one-step-core
   manifest_path: dataset/tasks/bosco-one-step-core/hidden-eval-data/manifest.yaml
-  manifest_sha256: 4b4f9fd3c1cc9d2970bed856fef1f5114671ec45bc45ffae56cf10d042476743
+  manifest_sha256: 8cf40da0c9c2c5412ec3a28e9eaa632401bd7c4c5f7e4c81213cec5008cf0788
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -1347,7 +1347,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/bosco-one-step-core/hidden-eval-data/manifest.yaml
-        sha256: 4b4f9fd3c1cc9d2970bed856fef1f5114671ec45bc45ffae56cf10d042476743
+        sha256: 8cf40da0c9c2c5412ec3a28e9eaa632401bd7c4c5f7e4c81213cec5008cf0788
       - path: dataset/tasks/bosco-one-step-core/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/bosco-one-step-core/upstream/specifications/bosco/README.md
@@ -1363,17 +1363,17 @@ tasks:
       - path: dataset/tasks/bosco-one-step-core/analysis/bounded-execution.yaml
         sha256: a1851b3a416d1df8cef2936bee840edcc89cc9659694e2faaa34a66ecda9b53b
     bounded_behavior_comparison:
-      state: unknown
-      reason: the bounded behavior comparison record is stale
+      state: not_satisfied
+      reason: the source-derived control reached a scored resource limit
       records:
       - path: dataset/tasks/bosco-one-step-core/analysis/bounded-behavior-comparison.yaml
-        sha256: 224167ca8fee61568acf4a31f603a22e7e1bfb838b0b27aa649a7f9d18aa38f7
+        sha256: c4c1bfe57bb5b8f3c813e209fe3a43215ff5897a275c0b96c2acc7dd66f02f67
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/bosco-one-step-core/hidden-eval-data/manifest.yaml
-        sha256: 4b4f9fd3c1cc9d2970bed856fef1f5114671ec45bc45ffae56cf10d042476743
+        sha256: 8cf40da0c9c2c5412ec3a28e9eaa632401bd7c4c5f7e4c81213cec5008cf0788
       - path: dataset/tasks/bosco-one-step-core/task-input/prompt.md
         sha256: c313a41e78ac46f141f6f7cddbf27496ba26fa9d8d4e7a9d4290d8062a38924c
       - path: dataset/tasks/bosco-one-step-core/task-input/interface.yaml
@@ -3662,7 +3662,7 @@ tasks:
         sha256: 3ac4eceba5d5c6177b88a825bb7b51e67c5d01adc02c1df9a1fdd11e047d57d5
 - task_id: disruptor-mpmc
   manifest_path: dataset/tasks/disruptor-mpmc/hidden-eval-data/manifest.yaml
-  manifest_sha256: d951023100acd2d90f96fed5691374af49d9a5342f166349cafa8866cbc086d9
+  manifest_sha256: 047271d4a1dd058d607069b8ef18869b1f183027e2eaef7b184b1ae7cc2d0ab6
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -3673,7 +3673,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/disruptor-mpmc/hidden-eval-data/manifest.yaml
-        sha256: d951023100acd2d90f96fed5691374af49d9a5342f166349cafa8866cbc086d9
+        sha256: 047271d4a1dd058d607069b8ef18869b1f183027e2eaef7b184b1ae7cc2d0ab6
       - path: dataset/tasks/disruptor-mpmc/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.cfg
@@ -3695,17 +3695,17 @@ tasks:
       - path: dataset/tasks/disruptor-mpmc/analysis/bounded-execution.yaml
         sha256: 5a6f7fa46c9bd773672ef17a45b6cef92ed94f12eec60fa9d1d4ff29590dd612
     bounded_behavior_comparison:
-      state: unknown
-      reason: the bounded behavior comparison record is stale
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/disruptor-mpmc/analysis/bounded-behavior-comparison.yaml
-        sha256: 8e251ec16092b9c95f351e5e00d5ed50bb4244e44d048fd8bcea3e1e26762c64
+        sha256: aab0874d8a953bc8a5edfcd72e40a5947d79f566718c847ead320b8f71f3a3d3
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/disruptor-mpmc/hidden-eval-data/manifest.yaml
-        sha256: d951023100acd2d90f96fed5691374af49d9a5342f166349cafa8866cbc086d9
+        sha256: 047271d4a1dd058d607069b8ef18869b1f183027e2eaef7b184b1ae7cc2d0ab6
       - path: dataset/tasks/disruptor-mpmc/task-input/prompt.md
         sha256: e30e699b209cc8f59114525dcbe79d04836de67f2f05dd6483179927a7e3e5ee
       - path: dataset/tasks/disruptor-mpmc/task-input/interface.yaml
@@ -3758,7 +3758,7 @@ tasks:
         sha256: 5bc0e29e32cd4d5a4a66148f36491a360de583212ce2dbfc8f8bb424cf27d270
 - task_id: disruptor-spmc
   manifest_path: dataset/tasks/disruptor-spmc/hidden-eval-data/manifest.yaml
-  manifest_sha256: 2556ced066c47d07cc581022eaf43ef688d2104e252a7a84653e3de601fd8756
+  manifest_sha256: b74292cb1a287f398ad8906b5a501d0898ba95a4f354cd31ad4bd62ec085eae3
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -3769,7 +3769,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/disruptor-spmc/hidden-eval-data/manifest.yaml
-        sha256: 2556ced066c47d07cc581022eaf43ef688d2104e252a7a84653e3de601fd8756
+        sha256: b74292cb1a287f398ad8906b5a501d0898ba95a4f354cd31ad4bd62ec085eae3
       - path: dataset/tasks/disruptor-spmc/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.cfg
@@ -3789,17 +3789,17 @@ tasks:
       - path: dataset/tasks/disruptor-spmc/analysis/bounded-execution.yaml
         sha256: 9cdf05661ced2c1065d75462b2e418fce6b1d387902be7acc288d8e0f150d9e1
     bounded_behavior_comparison:
-      state: unknown
-      reason: the bounded behavior comparison record is stale
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/disruptor-spmc/analysis/bounded-behavior-comparison.yaml
-        sha256: e811e5e3e0372d1628bc7d204198a26ce66ecb76639585b01a5afb3c8d68428c
+        sha256: e2246a0ba82a8e19a44a51e3b783d210fb5e754fafbdfdc74e0c73fdc9bbcb62
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/disruptor-spmc/hidden-eval-data/manifest.yaml
-        sha256: 2556ced066c47d07cc581022eaf43ef688d2104e252a7a84653e3de601fd8756
+        sha256: b74292cb1a287f398ad8906b5a501d0898ba95a4f354cd31ad4bd62ec085eae3
       - path: dataset/tasks/disruptor-spmc/task-input/prompt.md
         sha256: 286535e1db2c990bb2a1499225a70abee3d3c4f4b38f92ab20c2e38e0d665937
       - path: dataset/tasks/disruptor-spmc/task-input/interface.yaml
@@ -5358,7 +5358,7 @@ tasks:
         sha256: 39b610c67f9b2f2ec9cbbb20c7cce5183e8b6e5def3d9586549c49f30b72ef2f
 - task_id: linux-qspinlock
   manifest_path: dataset/tasks/linux-qspinlock/hidden-eval-data/manifest.yaml
-  manifest_sha256: 67843c94c73d1ed31cbeb8e631f0a4b397ab7ca851e6568193972656a18dcdbd
+  manifest_sha256: 7015ad29c5f29833d6d06f2f3d91b3657ca678334bdd315363319f501a0d62b1
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -5369,7 +5369,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/linux-qspinlock/hidden-eval-data/manifest.yaml
-        sha256: 67843c94c73d1ed31cbeb8e631f0a4b397ab7ca851e6568193972656a18dcdbd
+        sha256: 7015ad29c5f29833d6d06f2f3d91b3657ca678334bdd315363319f501a0d62b1
       - path: dataset/tasks/linux-qspinlock/upstream/COPYING
         sha256: e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4
       - path: dataset/tasks/linux-qspinlock/upstream/README
@@ -5385,17 +5385,17 @@ tasks:
       - path: dataset/tasks/linux-qspinlock/analysis/bounded-execution.yaml
         sha256: bddcac901605506250744b135191caa407fe47a971f6884d6f11e590ea92607e
     bounded_behavior_comparison:
-      state: unknown
-      reason: the bounded behavior comparison record is stale
+      state: not_satisfied
+      reason: the source-derived control reached a scored resource limit
       records:
       - path: dataset/tasks/linux-qspinlock/analysis/bounded-behavior-comparison.yaml
-        sha256: fa8ac1ec4ece57866790bdf2268324030017a713a382694abc818c489c2cc487
+        sha256: 93f510ab454b10b58ad75e4a81c0f3782e64e19826937c869b5a1429b771dc0b
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/linux-qspinlock/hidden-eval-data/manifest.yaml
-        sha256: 67843c94c73d1ed31cbeb8e631f0a4b397ab7ca851e6568193972656a18dcdbd
+        sha256: 7015ad29c5f29833d6d06f2f3d91b3657ca678334bdd315363319f501a0d62b1
       - path: dataset/tasks/linux-qspinlock/task-input/prompt.md
         sha256: 65e8bc4e412abe292f4a54bbb741d7e9944884f7e98b92d818c10e51e6e9f440
       - path: dataset/tasks/linux-qspinlock/task-input/interface.yaml
@@ -8955,7 +8955,7 @@ tasks:
         sha256: 12e4365b6ce0f0262ef9dea9c25af60955b5a65c49628b8d29d8159eeeec014a
 - task_id: unodb-olc-upsert-erase
   manifest_path: dataset/tasks/unodb-olc-upsert-erase/hidden-eval-data/manifest.yaml
-  manifest_sha256: bba1f6d530ee63db236eca8ed0a1853fb913b53734538902fe5fd68001d20ab9
+  manifest_sha256: 7cb6db660d4a2fac0a6992aca56d16979605b26e20b0323eeecfd4c097cefb1f
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -8966,7 +8966,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/hidden-eval-data/manifest.yaml
-        sha256: bba1f6d530ee63db236eca8ed0a1853fb913b53734538902fe5fd68001d20ab9
+        sha256: 7cb6db660d4a2fac0a6992aca56d16979605b26e20b0323eeecfd4c097cefb1f
       - path: dataset/tasks/unodb-olc-upsert-erase/upstream/LICENSE
         sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
       - path: dataset/tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.cfg
@@ -8982,17 +8982,17 @@ tasks:
       - path: dataset/tasks/unodb-olc-upsert-erase/analysis/bounded-execution.yaml
         sha256: 669f81cf2be7264fa0aab08311fbe1ac1224eb6492eb55b6fb9cb0d2a1fe91f1
     bounded_behavior_comparison:
-      state: unknown
-      reason: the bounded behavior comparison record is stale
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/analysis/bounded-behavior-comparison.yaml
-        sha256: 3b3a999c64c45b26a53285ad1fc310b69a0ebea66e3782ec948019b58ed0d751
+        sha256: 13c2d4edd82db05935211cef87227d38a1e383ec38455a2bfc8b8b855e3deb10
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/hidden-eval-data/manifest.yaml
-        sha256: bba1f6d530ee63db236eca8ed0a1853fb913b53734538902fe5fd68001d20ab9
+        sha256: 7cb6db660d4a2fac0a6992aca56d16979605b26e20b0323eeecfd4c097cefb1f
       - path: dataset/tasks/unodb-olc-upsert-erase/task-input/prompt.md
         sha256: 0f75b17b1a0b0c3102f75652ab3f71649226cb3f6cec89473bbf3234a7888c1a
       - path: dataset/tasks/unodb-olc-upsert-erase/task-input/interface.yaml
