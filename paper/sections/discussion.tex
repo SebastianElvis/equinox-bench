@@ -2,27 +2,47 @@
 \label{sec:discussion}
 \label{sec:conclusion}
 
-Natural-language-to-TLA+ formalization needs semantic evaluation because an
-executable module can describe the wrong protocol. EQUINOX checks whether the
-generated and source transition systems admit the same observable behavior at
-a finite scope. Nontrivial execution accepts \MultipleStateRate\% of
-attempts, but equivalence accepts only \EquivalenceRate\%. The combined
-pass@3 is \OverallPassAtK\% across the four configurations.
+This paper presents EQUINOX, a benchmark of \TaskCount{}
+natural-language-to-TLA+ tasks that come from published executable modules.
+Its private evaluator checks both directions of behavioral inclusion between
+the agent output and a hidden reference module, over a declared observable
+interface, at one finite scope. We study four model-and-harness configurations
+with three attempts on each task. The results show that nontrivial execution
+accepts \MultipleStateRate\% of eligible attempts while bounded equivalence
+accepts only \EquivalenceRate\%. Pass@3 stays between \SonnetPassAtK\% and
+\OpusPassAtK\%, and success concentrates: the four configurations solve
+\UnionPassTasks{} tasks in union, and none of the other \NeverPassTasks{}.
 
-In the focused Sol experiment, none of \RQThreeTasks{} selected baseline
-failures passes across \RQThreeConfirmationRuns{} new executions. All
+\paragraph{An executable module is weak evidence of a correct formalization.}
+Most outputs that reach semantic evaluation describe a different transition
+system: \BidirectionalMismatch{} of the \MultipleStateSurvivors{} executable,
+nontrivial outputs both omit required behavior and admit forbidden behavior.
+The gap between \MultipleStateRate\% and \EquivalenceRate\% measures how much
+an execution-only criterion overstates success, so a benchmark or a training
+loop that rewards execution rewards the wrong target. Future work can extend
+the criterion with a larger finite scope, refinement mappings for hidden
+state, or fairness and termination properties.
+
+\paragraph{The configurations solve heavily overlapping task sets.}
+The four configurations differ in pass@3, but their successes fall on the same
+tasks. Almost half of the solved tasks pass in all four configurations, and
+\NeverPassTasks{} tasks pass in none. The never-solved tasks also carry more
+observable structure: median variables move from \EverSolvedMedianVariables{}
+to \NeverSolvedMedianVariables{} and median actions from
+\EverSolvedMedianActions{} to \NeverSolvedMedianActions{}. These features vary
+together, so they show an association. Controlled task variants that change
+one feature at a time can test a cause.
+
+\paragraph{Repeated attempts do not remove the failures.}
+Of \AttemptGroups{} configuration--task groups, \ZeroPassGroups{} have no
+successful attempt, and \StableZeroPassGroups{} of these fail the same check
+first in all three attempts. The focused Sol experiment repeats this result
+with new executions: none of \RQThreeTasks{} selected baseline failures passes
+across \RQThreeConfirmationRuns{} new executions, and all
 \RQThreeEquivalenceRuns{} executions that reach behavior evaluation fail the
-extra-behavior check. Retry therefore does not close the measured capability
-gap for this cohort. The result does not establish a general sampling effect or
-a model-family limit.
-
-The results define a research agenda. An agent needs independent behavior
-feedback that tests both required and forbidden behavior. The harness must
-validate the required submission before generation ends. Benchmark coverage
-should grow through new source projects and controlled task variants.
-Controlled interventions must test the effect of a larger token budget and
-more agent feedback.
-
-These conclusions remain bounded. An EQUINOX pass means agreement with one
-published module, over one observable interface, at one finite scope. It does
-not establish unbounded correctness or a unique interpretation of the prose.
+extra-behavior check. Independent samples from one configuration repeat
+one error, so an agent needs a different signal. The two inclusion directions
+supply one: a system can report whether a candidate omits required behavior,
+admits forbidden behavior, or does both. Future work can give this directional
+feedback between attempts and measure the effect, which this study does not
+test.

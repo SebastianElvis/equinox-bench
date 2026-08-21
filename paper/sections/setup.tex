@@ -15,9 +15,9 @@ the evidence for correctness decreases.
 
 \paragraph{RQ2 (Task characteristics).}
 \emph{Which observable benchmark characteristics are associated with agent
-success or failure?} We stratify results by protocol family and compare the
-task sets that each configuration solves. This analysis measures association.
-It does not identify a cause.
+success or failure?} We analyze success multiplicity, pairwise solved-set
+overlap, differences between ever-solved and never-solved tasks, and protocol
+family. This analysis measures association. It does not identify a cause.
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new executions, and which behavior
@@ -41,12 +41,16 @@ model, effort setting, and harness.
 
 Each configuration makes \AttemptsPerTask{} attempts on each of the
 \TaskCount{} tasks. This gives \CampaignRuns{} planned attempts and
-\PlannedAttemptGroups{} planned model--task groups. Of these groups,
-\AttemptGroups{} contain three eligible attempts and enter pass@3.
-\IncompleteAttemptGroups{} groups do not enter pass@3. The executors set no
-temperature and expose no controlled sampling seed. The run identifier records
-the attempt identity. Each record pins the task, submission, tools, evaluator
-image, and limits.
+\PlannedAttemptGroups{} planned configuration--task groups. Pass@3 uses all
+\TaskCount{} planned groups for each configuration. A group is solved when at
+least one attempt passes all five checks. \EvaluatorErrors{} attempts report an
+evaluator infrastructure error. The attempt-level analysis excludes these
+attempts because they give no verdict. The task-group analysis retains their
+\GroupsWithEvaluatorErrors{} planned groups and records no success for an
+errored attempt. Thus, an infrastructure error is not a protocol failure and
+does not silently remove a task. The executors set no temperature and expose no
+controlled sampling seed. The run identifier records the attempt identity.
+Each record pins the task, submission, tools, evaluator image, and limits.
 
 \paragraph{Focused RQ3 configuration.}
 The RQ3 confirmation experiment uses \texttt{gpt-5.6-sol} at \texttt{max}
@@ -55,34 +59,29 @@ identifies an execution. It does not control model sampling. The plan binds the
 task set, task packages, dataset metadata, evaluator image, and execution
 limits.
 
-\paragraph{Task-set migration.}
-The repository contains 207 packages. A current bounded-execution record
-supports 118 packages. The campaign excludes three old score-plan tasks. The
-bounded behavior comparison refutes \texttt{bosco-one-step-core} and
-\texttt{linux-qspinlock}. A prompt review refutes the task definition of
-\texttt{sdp-zero-trust-access-protocol}. The fixed campaign therefore contains
-\TaskCount{} tasks. It retains unknown behavior-comparison states and excludes each
-known \texttt{not\_satisfied} state. This migration policy differs from the
-strict new-plan policy, which requires a satisfied behavior comparison.
+\paragraph{Dataset construction.}
+Section~\ref{sec:design-curation} constructs 207 task packages from 52 public
+repositories. The curation pipeline admits 118 packages after bounded
+execution. The evaluator construction then excludes one package without a
+complete private source-state alias map and two packages whose bounded behavior
+comparison is refuted. This process yields the \TaskCount{} tasks in the
+evaluation set. Every selection decision occurs before an agent run. The
+selection does not depend on agent performance.
 
 \paragraph{Limits and attempt policy.}
-Each generation receives 5,400 seconds, 300 agent tool calls, and a
-250,000-token accounting limit. A separate 20,000,000-token safety ceiling
-stops abnormal generation. Each TLA+ tool and scoring container receives 8 CPUs
-and 16\,GB of memory. A provider or command-line failure before the final
-generation record permits a same-identity retry. It does not create another
-sample. A timeout, tool limit, invalid submission, or over-budget result stays
-in the official denominator. An evaluator infrastructure error leaves the
-official denominator.
+Each generation receives 5,400 seconds and 300 agent tool calls. A
+20,000,000-token safety ceiling stops an abnormal generation. It is not an
+evaluation threshold. Each TLA+ tool and scoring container receives 8 CPUs and
+16\,GB of memory. A provider or command-line failure before the final generation
+record permits a same-identity retry. It does not create another sample. A
+generation timeout, tool limit, or invalid submission remains a failed attempt.
+The analysis handles evaluator infrastructure errors as described above.
 
 \paragraph{Measures.}
-An official pass satisfies all five checks and the accounting limit. A
-configuration-task group passes at three when any attempt passes. We count an
-evaluator error as an excluded attempt. A group with fewer than three eligible
-attempts has no pass@3 value. The public record keeps each excluded attempt and
-its error.
-
-We form 95\% percentile intervals by resampling tasks 10,000 times. Each sample
-keeps all four configurations and all three attempts for a selected task
-together. These intervals measure sensitivity to task selection inside
-EQUINOX. The tasks are not a probability sample of all protocols.
+An official pass satisfies all five benchmark checks. A configuration--task
+group passes at three when any of its three planned attempts passes. We report
+each configuration separately. We do not pool them into one capability rate.
+Attempt-level check survival uses eligible attempts, while pass@3 uses the \TaskCount{}
+planned task groups for each configuration. All point estimates are descriptive
+statistics for this fixed benchmark. We report no confidence interval or
+significance test.

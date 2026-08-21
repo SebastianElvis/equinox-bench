@@ -1,20 +1,19 @@
-TLA+ helps engineers find protocol defects before deployment, but writing a
-useful specification needs scarce expertise. AI agents can reduce this cost
-only if an evaluator can decide whether their output describes the intended
-protocol. Current natural-language-to-TLA+ benchmarks check syntax, execution,
-or selected properties. These checks can accept a module with the wrong
-transition relation. We present EQUINOX, a benchmark of
-\TaskCount{} protocol-formalization tasks scored by bounded
-equivalence with a hidden published reference. A private evaluator checks
-validity and uses TLC to compare required and extra behavior at a finite scope.
-We run three attempts for each task with four agent configurations. Sol reaches
-\SolPassAtK\% pass@3, Terra reaches \TerraPassAtK\%, Opus reaches
-\OpusPassAtK\%, and Sonnet reaches \SonnetPassAtK\%. The combined rate is
-\OverallPassAtK\%. A criterion that stops after nontrivial execution accepts
-\MultipleStateRate\% of attempts, while equivalence accepts
-\EquivalenceRate\%. In a focused Sol experiment,
-none of \RQThreeTasks{} selected baseline failures passes across
-\RQThreeConfirmationRuns{} new executions. All \RQThreeEquivalenceRuns{}
-executions that reach behavior evaluation fail the extra-behavior check. These
-results show a persistent capability gap under the tested setup. They also show
-that executable output is not sufficient evidence of semantic capability.
+Syntax, execution, and selected-property checks do not determine whether a
+generated TLA+ module captures the intended transition relation. They can
+accept an executable module that omits required behavior or adds forbidden
+behavior. We present EQUINOX, a benchmark of \TaskCount{} source-grounded
+protocol-formalization tasks. A private evaluator checks both directions of
+bounded behavioral inclusion against a published reference that stays hidden
+during generation. We evaluate four model-and-harness configurations with three
+attempts on each task. A criterion that stops after nontrivial execution accepts
+\MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% pass both
+behavior directions. Pass@3 remains low: Sol reaches \SolPassAtK\%, Terra
+\TerraPassAtK\%, Opus \OpusPassAtK\%, and Sonnet \SonnetPassAtK\%. Success is
+also concentrated. At least one configuration solves \UnionPassTasks{} tasks,
+while no configuration solves the other \NeverPassTasks{}. Repeated execution
+does not close this gap: in a focused Sol experiment, none of \RQThreeTasks{}
+selected baseline failures passes across \RQThreeConfirmationRuns{} new
+executions, and all \RQThreeEquivalenceRuns{} executions that reach behavior
+evaluation fail the extra-behavior check. Thus, executability
+substantially overstates semantic correctness, and the tested configurations
+share much of the same task difficulty.

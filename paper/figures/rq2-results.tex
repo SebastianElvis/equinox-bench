@@ -1,4 +1,4 @@
-% RQ2 keeps the family and task-overlap panels from the complete analysis.
+% RQ2 keeps the original family and task-overlap panels.
 \begin{figure}[t]
   \centering
   \begin{subfigure}[t]{0.49\columnwidth}
@@ -6,17 +6,17 @@
     \includegraphics[width=\linewidth]{figures/protocol-families.pdf}
     \caption{Pass@3 for each protocol family. One mark is one configuration.
     The gray line spans the four configurations. The number after each family
-    is its task count. Each rate uses that configuration's complete groups,
-    which can be fewer than the task count.}
+    is its task count. Each rate uses all planned tasks for that family and
+    configuration.}
     \label{fig:protocol-families}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/task-overlap.pdf}
-    \caption{One column for each task that at least one configuration passes
-    at three. A filled mark means that the configuration has a complete group
-    with a passing attempt. A gray dot means that it does not.}
+    \caption{One column for each of the \UnionPassTasks{} tasks that at least
+    one configuration solves at pass@3. A filled mark denotes success. A gray
+    dot denotes failure.}
     \label{fig:task-overlap}
   \end{subfigure}
   \caption{RQ2. The configurations differ in level, but they fail on strongly

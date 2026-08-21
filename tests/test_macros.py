@@ -42,7 +42,7 @@ def test_rq2_feature_rates_use_pass_at_three() -> None:
     assert record["rate"] == 0.25
 
 
-def test_pass_at_three_excludes_an_incomplete_eligible_group() -> None:
+def test_pass_at_three_keeps_a_planned_group_with_an_evaluator_error() -> None:
     rows = [
         {
             "model": "claude-opus-5",
@@ -53,7 +53,9 @@ def test_pass_at_three_excludes_an_incomplete_eligible_group() -> None:
         for seed in (1, 2, 3)
     ]
 
-    assert _complete_attempt_groups(rows, 3) == {}
+    groups = _complete_attempt_groups(rows, 3)
+
+    assert len(groups["claude-opus-5", "task-a"]) == 3
 
 
 def test_rq2_gaps_preserve_direction() -> None:
@@ -133,8 +135,12 @@ def test_repeat_metrics_use_the_same_public_run_rows() -> None:
                             "package_build": "pass",
                             "execution": "pass",
                             "multiple_state": "pass",
-                            "required_behavior": "fail",
-                            "extra_behavior": "fail",
+                            "required_behavior": (
+                                "pass" if task == "mixed" and seed == 3 else "fail"
+                            ),
+                            "extra_behavior": (
+                                "pass" if task == "mixed" and seed == 3 else "fail"
+                            ),
                         },
                         "budget_compliant": True,
                     }

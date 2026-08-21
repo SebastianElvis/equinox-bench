@@ -58,18 +58,26 @@ that public sources are unseen. Section~\ref{sec:design-curation} gives the
 construction and quality controls.
 
 \paragraph{Evaluation (Section~\ref{sec:experiment}).}
-We run a controlled study of four AI-agent configurations with three attempts
-per task. The study includes two Codex configurations and two Claude Code
-configurations. We release the tasks, submissions, evaluator controls, and
-privacy-safe records so that other work can reproduce and extend the study.
+We run a controlled study of four model-and-harness configurations with three
+attempts on each of \TaskCount{} tasks. Each configuration includes the model,
+effort setting, command-line interface, tool environment, and harness. The
+study therefore measures complete configurations, not isolated models. We
+release the tasks, submissions, evaluator controls, and privacy-safe records so
+that other work can reproduce and extend the study.
 
 \paragraph{What we learn (Section~\ref{sec:results}).}
-Semantic performance remains weak with repeated attempts. The combined pass@3
-is \OverallPassAtK\%, while a criterion that stops after nontrivial execution
-accepts \MultipleStateRate\% of attempts. Failures also repeat. Of
-the \RQThreeTasks{} selected baseline failures, none passes across
-\RQThreeConfirmationRuns{} new Sol executions. All
+Four findings define the empirical result. First, semantic success remains
+low after three attempts. Pass@3 ranges from \SonnetPassAtK\% to
+\OpusPassAtK\% across the four configurations. Second, nontrivial execution
+accepts \MultipleStateRate\% of eligible attempts, while bounded equivalence
+accepts only \EquivalenceRate\%. Execution therefore substantially
+overestimates correctness. Third, successes concentrate on a shared task set.
+At least one configuration solves \UnionPassTasks{} tasks, all four solve
+\TasksSolvedByFourConfigurations{}, and no configuration solves
+\NeverPassTasks{}. Fourth, repeated execution does not close the gap. None of
+\RQThreeTasks{} selected Sol failures passes across
+\RQThreeConfirmationRuns{} new executions, and all
 \RQThreeEquivalenceRuns{} executions that reach behavior evaluation fail the
-extra-behavior check. The four configurations pass at three on
-\UnionPassTasks{} of \TaskCount{} tasks in union. These are
-descriptive results for the fixed benchmark and agent configurations.
+extra-behavior check. These values describe the fixed benchmark and tested
+configurations. They do not rank model families or estimate performance over
+all protocols.

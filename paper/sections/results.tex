@@ -2,11 +2,9 @@
 \label{sec:results}
 
 The public record includes all \CampaignRuns{} planned attempts from four
-agent configurations. The official attempt analysis includes
+model-and-harness configurations. The attempt-level analysis includes
 \EligibleRuns{} eligible attempts. \InvalidSubmissions{} submissions fail
-package validation.
-\EquivalencePasses{} attempts pass all five checks. The accounting rule
-leaves \OfficialPasses{} official passes.
+package validation. \OfficialPasses{} attempts pass all five checks.
 
 \subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
@@ -17,20 +15,17 @@ configurations.
 
 \input{figures/rq1-results}
 
-Sol solves \SolSolved{} of \SolTasks{} complete groups, for
-\SolPassAtK\% pass@3 (95\% task-cluster interval
-\SolPassAtKRange\%). Terra solves \TerraSolved{} of \TerraTasks{} complete
-groups, for \TerraPassAtK\% (\TerraPassAtKRange\%). Opus solves
-\OpusSolved{} of \OpusTasks{}, for \OpusPassAtK\%
-(\OpusPassAtKRange\%). Sonnet solves \SonnetSolved{} of \SonnetTasks{}, for
-\SonnetPassAtK\% (\SonnetPassAtKRange\%). Across the \AttemptGroups{}
-complete model--task groups, \SolvedAttemptGroups{} pass. The combined rate is
-\OverallPassAtK\% (\OverallPassAtKRange\%). This aggregate describes the four
-tested configurations. It does not estimate one model family.
+Sol solves \SolSolved{} of \TaskCount{} task groups, for \SolPassAtK\% pass@3.
+Terra solves \TerraSolved{} of \TaskCount{}, for \TerraPassAtK\%. Opus solves
+\OpusSolved{} of \TaskCount{}, for \OpusPassAtK\%. Sonnet solves
+\SonnetSolved{} of \TaskCount{}, for \SonnetPassAtK\%. Every rate uses the
+same \TaskCount{}-task denominator. We do not combine the four configuration
+rates.
 
-The attempts use \TotalTokens{} recorded tokens and produce
-\OverallEfficiency{} official passes per million tokens. This measure describes
-cost inside the tested configuration. Provider accounting rules can differ.
+The attempts use \TotalTokens{} recorded tokens. Figure~\ref{fig:effectiveness-efficiency}
+reports five-check passes per million recorded tokens separately for each
+configuration. This measure describes cost inside a tested configuration.
+Provider token accounting rules can differ.
 
 \paragraph{The behavior checks cause the largest measured loss.}
 G1 accepts \BuildSurvivors{} attempts. G2 and G3 leave
@@ -51,23 +46,39 @@ substantially overstates semantic success.
 \subsubsection{RQ2 (Task characteristics)}
 \label{sec:results-protocols}
 
-\textbf{The configurations solve strongly overlapping task sets.}
-Figure~\ref{fig:rq2} shows pass@3 by protocol family and the union of solved
-tasks.
+\textbf{Success concentrates on a shared subset of tasks.}
+Figure~\ref{fig:rq2} shows protocol-family rates and task-level success
+overlap. Appendix~\ref{sec:appendix-rq2} reports success multiplicity,
+pairwise solved-set overlap, and observable task properties.
 
 \input{figures/rq2-results}
 
-The \TaskCount{} tasks cover \ProtocolFamilies{} protocol
-families. The highest combined rate is \BestFamilyRate\% for
-\BestFamily{}. The four configurations pass at three on
-\UnionPassTasks{} tasks in union. No configuration passes at three on the
-remaining \NeverPassTasks{}. These family rates describe the fixed collection.
-Small family counts and correlated task properties do not support a causal
-claim.
+No configuration solves \TasksSolvedByZeroConfigurations{} tasks. Exactly
+\TasksSolvedByOneConfiguration{} tasks are unique to one configuration,
+\TasksSolvedByTwoConfigurations{} are solved by two,
+\TasksSolvedByThreeConfigurations{} by three, and
+\TasksSolvedByFourConfigurations{} by all four. Thus, the configurations solve
+\UnionPassTasks{} tasks in union, with a mean of
+\MeanConfigurationsPerSolvedTask{} successful configurations for each solved
+task. Pairwise Jaccard similarity ranges from \LowestOverlapJaccard\% for
+\LowestOverlapPair{} to \HighestOverlapJaccard\% for \HighestOverlapPair{}.
 
-\textbf{RQ2 answer.} Protocol family is associated with pass@3 in this task
-set. The four configurations also fail on overlapping task sets. The result
-identifies tasks for follow-up studies. It does not explain a model failure.
+The ever-solved and never-solved tasks also differ on observable features. The
+median ever-solved task has \EverSolvedMedianVariables{} observable variables,
+\EverSolvedMedianActions{} observable actions, and
+\EverSolvedMedianOperators{} required operators. The corresponding medians for
+the never-solved tasks are \NeverSolvedMedianVariables{},
+\NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
+Canonical examples form \EverSolvedCanonicalRate\% of the ever-solved tasks and
+\NeverSolvedCanonicalRate\% of the never-solved tasks. Appendix~\ref{sec:appendix-rq2}
+reports these comparisons and the secondary protocol-family view. The features
+vary together, so these differences do not establish a cause.
+
+\textbf{RQ2 answer.} The configurations differ in pass@3, but they succeed and
+fail on substantially overlapping task sets. Most tasks are never solved, and
+almost half of the solved tasks are solved by all four configurations. The
+observable feature differences identify associations for follow-up study. They
+do not explain a configuration failure.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}

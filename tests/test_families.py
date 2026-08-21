@@ -73,7 +73,7 @@ def test_protocol_families_reports_pass_at_three_instead_of_attempt_rate() -> No
     assert family.rate_percent == 25.0
 
 
-def test_protocol_families_excludes_an_incomplete_group() -> None:
+def test_protocol_families_keeps_every_planned_group() -> None:
     rows = [
         {
             "category": "consensus_smr",
@@ -91,9 +91,9 @@ def test_protocol_families_excludes_an_incomplete_group() -> None:
 
     family = protocol_families(rows, MODELS)[0]
 
-    assert family.groups == 3
-    assert family.attempts == 9
-    assert family.solved_groups == 3
+    assert family.groups == 4
+    assert family.attempts == 12
+    assert family.solved_groups == 4
 
 
 def test_protocol_families_rejects_an_unknown_family() -> None:

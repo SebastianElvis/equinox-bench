@@ -13,16 +13,16 @@ focused repeated-execution result record.
 from __future__ import annotations
 
 import json
+from collections import Counter
+from itertools import combinations
 from pathlib import Path
 from statistics import median
 from typing import Any, Callable
 
-from tla_agent_bench.report.statistics import (
-    phi_coefficient,
-    task_cluster_bootstrap_ci,
-)
+from tla_agent_bench.report.statistics import phi_coefficient
 
 from .families import protocol_families
+from .outcomes import five_check_pass
 from .repeat import parse_repeat_robustness
 
 MODELS = {
@@ -31,9 +31,6 @@ MODELS = {
     "gpt-5.6-sol": "Sol",
     "gpt-5.6-terra": "Terra",
 }
-
-# The public summary uses this fixed seed for every task-cluster interval.
-BOOTSTRAP_SEED = 20260717
 
 CHECK_ORDER = (
     ("package_build", "Build"),
@@ -61,7 +58,6 @@ GENERATION_LIMIT_TERMINATIONS = frozenset(
 #: evidence release publishes. The entry point derives one option from each.
 RECORD_INPUTS = {
     "audit": "clean-evaluation-audit.json",
-    "summary": "clean-evaluation-summary.json",
     "findings": "clean-task-mix-findings.json",
     "insights": "clean-agent-behavior-insights.json",
     "runs": "clean-evaluation-runs.json",
@@ -256,7 +252,9 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
 
 
 def _official_pass(record: dict[str, Any]) -> bool:
-    return record.get("official_pass") is True
+    """Return the five-check outcome that the revised paper reports."""
+
+    return five_check_pass(record)
 
 
 def _attempt_groups(
@@ -274,18 +272,13 @@ def _attempt_groups(
 def _complete_attempt_groups(
     rows: list[dict[str, Any]], attempts: int,
 ) -> dict[tuple[str, str], list[dict[str, Any]]]:
-    """Return groups with the required number of eligible distinct seeds."""
+    """Return planned groups with the required number of distinct seeds."""
 
     complete = {}
     for key, planned in _attempt_groups(rows).items():
-        eligible = [
-            row
-            for row in planned
-            if row.get("eligible_for_official_score") is not False
-        ]
-        seeds = {_integer(row.get("seed"), f"{key[0]} seed") for row in eligible}
-        if len(eligible) == attempts and len(seeds) == attempts:
-            complete[key] = eligible
+        seeds = {_integer(row.get("seed"), f"{key[0]} seed") for row in planned}
+        if len(planned) == attempts and len(seeds) == attempts:
+            complete[key] = planned
     return complete
 
 
@@ -455,7 +448,6 @@ def _task_outcome_counts(
 def generate(
     *,
     audit: dict[str, Any],
-    summary: dict[str, Any],
     findings: dict[str, Any],
     insights: dict[str, Any],
     runs: dict[str, Any],
@@ -468,8 +460,8 @@ def generate(
 ) -> str:
     """Return a validated LaTe macro file.
 
-    The paper retains the full planned matrix for audit counts. Official
-    measures use eligible attempts. Pass@k uses complete eligible groups.
+    The paper retains the full planned matrix for audit counts. Attempt-level
+    measures use eligible attempts. Pass@k uses all planned task groups.
     """
 
     if audit.get("valid") is not True:
@@ -483,15 +475,6 @@ def generate(
     if len(run_rows) != run_count:
         raise ValueError("the public run count does not match the audit")
 
-    overall = _mapping(summary.get("overall"), "summary.overall")
-    by_agent = _mapping(summary.get("by_agent"), "summary.by_agent")
-    if set(by_agent) != set(MODELS):
-        raise ValueError("the summary does not contain the declared models")
-
-    passes = sum(_official_pass(row) for row in run_rows)
-    if passes != _integer(overall.get("passed"), "summary.overall.passed"):
-        raise ValueError("the pass count does not match the audited summary")
-
     evaluator_errors = sum(row.get("evaluator_error") is not None for row in run_rows)
     if evaluator_errors != _integer(
         audit.get("evaluator_infrastructure_errors"),
@@ -503,9 +486,8 @@ def generate(
         for row in run_rows
         if row.get("eligible_for_official_score") is not False
     ]
-    eligible_count = _integer(summary.get("eligible_runs"), "summary.eligible_runs")
-    if len(eligible_rows) != eligible_count:
-        raise ValueError("the eligible run count does not match the summary")
+    eligible_count = len(eligible_rows)
+    passes = sum(_official_pass(row) for row in eligible_rows)
 
     task_count = _integer(findings.get("task_count"), "findings.task_count")
     raw_features = _list(findings.get("task_features"), "findings.task_features")
@@ -526,61 +508,12 @@ def generate(
         any(_official_pass(row) for row in group)
         for group in campaign_groups.values()
     )
-    solved_by_task = [
-        [
-            float(any(_official_pass(row) for row in group))
-            for (model, group_task), group in campaign_groups.items()
-            if group_task == task and model in MODELS
-        ]
-        for task in sorted(features)
-    ]
-    if not all(solved_by_task):
-        raise ValueError("each task must have one complete pass@k group")
-    overall_interval = task_cluster_bootstrap_ci(
-        solved_by_task, replicates=10_000, seed=BOOTSTRAP_SEED
-    )
+    if len(campaign_groups) != len(planned_groups):
+        raise ValueError("each planned group must contain every attempt identity")
     repeat = {
         record.name: record
         for record in parse_repeat_robustness(runs, tuple(MODELS))
     }
-    stability = _mapping(
-        findings.get("repeated_run_stability"),
-        "findings.repeated_run_stability",
-    )
-    if len(campaign_groups) != _integer(
-        stability.get("complete_model_task_pairs"),
-        "findings complete model-task pairs",
-    ):
-        raise ValueError("the complete pass@k group count does not match")
-    if len(planned_groups) - len(campaign_groups) != _integer(
-        stability.get("incomplete_model_task_pairs"),
-        "findings incomplete model-task pairs",
-    ):
-        raise ValueError("the incomplete pass@k group count does not match")
-    if solved_groups != _integer(
-        stability.get("at_least_one_pass"),
-        "findings solved model-task pairs",
-    ):
-        raise ValueError("the solved pass@k group count does not match")
-    reported_pass_at_k = _mapping(
-        overall.get("pass_at_k"), "summary.overall.pass_at_k"
-    )
-    if (
-        _integer(reported_pass_at_k.get("complete_groups"), "summary complete groups")
-        != len(campaign_groups)
-        or _integer(reported_pass_at_k.get("solved_groups"), "summary solved groups")
-        != solved_groups
-    ):
-        raise ValueError("the calculated pass@k counts do not match the summary")
-    reported_interval = [
-        _number(value, "summary overall pass@k interval")
-        for value in _list(
-            reported_pass_at_k.get("task_cluster_95_ci"),
-            "summary overall pass@k interval",
-        )
-    ]
-    if list(overall_interval) != reported_interval:
-        raise ValueError("the calculated pass@k interval does not match the summary")
     for model in MODELS:
         model_rows = [row for row in run_rows if row.get("model") == model]
         if len(model_rows) != task_count * attempts:
@@ -590,24 +523,13 @@ def generate(
         model_tasks = {str(row.get("task")) for row in model_rows}
         if model_tasks != set(features):
             raise ValueError(f"{model} does not use the complete task set")
-        reported = _mapping(by_agent.get(model), f"summary.by_agent.{model}")
-        if sum(_official_pass(row) for row in model_rows) != _integer(
-            reported.get("passed"), f"summary.by_agent.{model}.passed"
-        ):
-            raise ValueError(f"the pass count for {model} does not match")
-        reported_model_pass_at_k = _mapping(
-            reported.get("pass_at_k"), f"summary.by_agent.{model}.pass_at_k"
-        )
         model_groups = [
             group
             for (group_model, _), group in campaign_groups.items()
             if group_model == model
         ]
-        if _integer(
-            reported_model_pass_at_k.get("complete_groups"),
-            f"summary.by_agent.{model}.complete_groups",
-        ) != len(model_groups):
-            raise ValueError(f"the complete group count for {model} does not match")
+        if len(model_groups) != task_count:
+            raise ValueError(f"the task-group count for {model} does not match")
 
     process_rows = [
         _mapping(row, "process run")
@@ -615,11 +537,6 @@ def generate(
     ]
     if len(process_rows) != run_count:
         raise ValueError("the process record does not cover the planned matrix")
-    process_passes = sum(row.get("outcome") == "passed" for row in process_rows)
-    if process_passes != passes:
-        raise ValueError("the process pass count does not match the run records")
-
-
     positive = _list(positive_controls.get("records"), "positive controls")
     negative = _list(negative_controls.get("records"), "negative controls")
     positive_built = sum(
@@ -646,6 +563,9 @@ def generate(
         is True
         and _mapping(record, "positive control").get("behavior_pass") is not True
     }
+    positive_failed_runs = sum(
+        str(row.get("task")) in positive_failed_tasks for row in run_rows
+    )
     negative_records = [
         _mapping(record, "negative control") for record in negative
     ]
@@ -776,21 +696,13 @@ def generate(
         raise ValueError("the two behavior gates have an empty margin")
 
     complete_process = sum(row.get("trace_complete") is True for row in process_rows)
-    process_failed = [
-        row
-        for row in process_rows
-        if row.get("outcome") not in ("passed", "ineligible")
-    ]
-    process_passed = [row for row in process_rows if row.get("outcome") == "passed"]
     # Group the process rows by how far the run gets, rather than by outcome.
     # The outcome split puts a run that never executed its module in the same
     # group as a run that checked it and still disagreed.
     # A signature names every check the run does not pass, so its first name is
     # the check that rejects the run. These groups carry the process counters
     # only. They leave an evaluator error in its own class, because an
-    # infrastructure failure does not describe what the agent did. The run table
-    # instead folds an evaluator error into the check it does not pass, which is
-    # the accounting that every reported rate uses.
+    # infrastructure failure does not describe what the configuration did.
     signatures = [str(row.get("failure_signature")) for row in process_rows]
     depth_groups: dict[str, list[dict[str, Any]]] = {
         name: []
@@ -810,6 +722,12 @@ def generate(
         else:
             raise ValueError(f"unknown process failure signature {signature}")
     prerequisite_rows = depth_groups["prerequisite"]
+    process_passed = depth_groups["all_check"]
+    process_failed = (
+        depth_groups["invalid"]
+        + depth_groups["prerequisite"]
+        + depth_groups["behavior"]
+    )
     scored_process_rows = [
         row
         for row, signature in zip(process_rows, signatures)
@@ -927,6 +845,58 @@ def generate(
     always_pass, mixed, never_pass = _task_outcome_counts(
         campaign_groups, set(features)
     )
+    solved_sets = {
+        model: {
+            task
+            for (group_model, task), group in campaign_groups.items()
+            if group_model == model and any(_official_pass(row) for row in group)
+        }
+        for model in MODELS
+    }
+    task_multiplicity = Counter(
+        sum(task in solved_sets[model] for model in MODELS)
+        for task in features
+    )
+    ever_solved = {
+        task for task in features if any(task in solved_sets[model] for model in MODELS)
+    }
+    never_solved = set(features) - ever_solved
+
+    pairwise_overlap: dict[tuple[str, str], tuple[int, float]] = {}
+    for left, right in combinations(MODELS, 2):
+        intersection = len(solved_sets[left] & solved_sets[right])
+        union = len(solved_sets[left] | solved_sets[right])
+        if union == 0:
+            raise ValueError(f"the solved sets are empty for {left} and {right}")
+        pairwise_overlap[left, right] = (intersection, intersection / union)
+    highest_pair = max(pairwise_overlap, key=lambda pair: pairwise_overlap[pair][1])
+    lowest_pair = min(pairwise_overlap, key=lambda pair: pairwise_overlap[pair][1])
+
+    def _feature_median(tasks: set[str], name: str) -> float:
+        return float(
+            median(
+                _integer(features[task].get(name), f"task feature {name}")
+                for task in tasks
+            )
+        )
+
+    def _feature_count(
+        tasks: set[str], predicate: Callable[[dict[str, Any]], bool]
+    ) -> int:
+        return sum(predicate(features[task]) for task in tasks)
+
+    ever_canonical = _feature_count(
+        ever_solved, lambda feature: feature.get("canonical_example") is True
+    )
+    never_canonical = _feature_count(
+        never_solved, lambda feature: feature.get("canonical_example") is True
+    )
+    ever_concurrent = _feature_count(
+        ever_solved, lambda feature: feature.get("domain") == "concurrent"
+    )
+    never_concurrent = _feature_count(
+        never_solved, lambda feature: feature.get("domain") == "concurrent"
+    )
 
     source_gap = _signed_percentage_gap(
         float(canonical["rate"]), float(other["rate"])
@@ -934,8 +904,17 @@ def generate(
     interface_gap = _signed_percentage_gap(
         float(small["rate"]), float(large["rate"])
     )
-    overall_efficiency = 1_000_000 * passes / total_tokens
-
+    small_exposure_gap = _signed_percentage_gap(
+        float(small_canonical["rate"]), float(small_other["rate"])
+    )
+    large_exposure_gap = _signed_percentage_gap(
+        float(large_canonical["rate"]), float(large_other["rate"])
+    )
+    build_behavior_gap = (
+        100
+        * (multiple_state_survivors - extra_behavior_survivors)
+        / eligible_count
+    )
     families = protocol_families(run_rows, tuple(MODELS))
     if sum(family.tasks for family in families) != task_count:
         raise ValueError("the protocol families do not cover the task set")
@@ -1001,16 +980,14 @@ def generate(
         _macro("ReportedK", attempts),
         _macro("PlannedAttemptGroups", len(planned_groups)),
         _macro("AttemptGroups", len(campaign_groups)),
-        _macro("IncompleteAttemptGroups", len(planned_groups) - len(campaign_groups)),
+        _macro(
+            "GroupsWithEvaluatorErrors",
+            sum(
+                any(row.get("evaluator_error") is not None for row in group)
+                for group in campaign_groups.values()
+            ),
+        ),
         _macro("SolvedAttemptGroups", solved_groups),
-        _macro(
-            "OverallPassAtK",
-            f"{100 * solved_groups / len(campaign_groups):.1f}",
-        ),
-        _macro(
-            "OverallPassAtKRange",
-            f"{100 * overall_interval[0]:.1f}--{100 * overall_interval[1]:.1f}",
-        ),
         _macro("TaskCount", task_count),
         _macro("TotalTokens", _format_number(total_tokens)),
         _macro("PassedMedianTokens", _format_number(pass_tokens)),
@@ -1033,7 +1010,7 @@ def generate(
             _format_median(prerequisite_rows, "tlc_calls"),
         ),
         # The first check that rejects the run, over the planned matrix. These
-        # come from the check ladder, so they use the same accounting as every
+        # come from the check ladder, so they use the same success rule as every
         # reported rate.
         _macro("BuildFailures", first_rejections["package_build"]),
         _macro("ExecutionFailures", first_rejections["execution"]),
@@ -1110,20 +1087,13 @@ def generate(
             "EquivalenceRate",
             f"{100 * gates['equivalence'] / eligible_count:.1f}",
         ),
-        _macro("FiveCheckBudgetExclusions", extra_behavior_survivors - passes),
         _macro("PositiveControlsBuilt", positive_built),
         _macro("PositiveControlsAssessed", positive_assessed),
         _macro("PositiveControlsNoVerdict", positive_built - positive_assessed),
         _macro("PositiveControlsPassed", positive_passed),
         _macro("PositiveControlsUnavailable", task_count - positive_built),
         _macro("PositiveControlsFailed", len(positive_failed_tasks)),
-        _macro(
-            "PositiveControlsFailedRuns",
-            sum(
-                str(row.get("task")) in positive_failed_tasks
-                for row in run_rows
-            ),
-        ),
+        _macro("PositiveControlsFailedRuns", positive_failed_runs),
         _macro(
             "PositiveControlsFailedPasses",
             sum(
@@ -1134,7 +1104,7 @@ def generate(
         ),
         _macro(
             "PositiveControlsFailedShare",
-            f"{100 * sum(str(row.get('task')) in positive_failed_tasks for row in run_rows) / run_count:.1f}",
+            f"{100 * positive_failed_runs / run_count:.1f}",
         ),
         _macro(
             "NegativeControlsDetectedRate",
@@ -1145,12 +1115,96 @@ def generate(
         _macro("NegativeControlsDecided", len(negative_decided)),
         _macro("NegativeControlsNoVerdict", len(negative) - len(negative_decided)),
         _macro("NegativeControlsAccepted", negative_accepted),
-        _macro("BudgetNoncompliantRuns", sum(row.get("budget_compliant") is not True for row in eligible_rows)),
-        _macro("OverallEfficiency", f"{overall_efficiency:.2f}"),
         _macro("AlwaysPassTasks", always_pass),
         _macro("MixedOutcomeTasks", mixed),
         _macro("NeverPassTasks", never_pass),
         _macro("UnionPassTasks", task_count - never_pass),
+        _macro("TasksSolvedByZeroConfigurations", task_multiplicity[0]),
+        _macro("TasksSolvedByOneConfiguration", task_multiplicity[1]),
+        _macro("TasksSolvedByTwoConfigurations", task_multiplicity[2]),
+        _macro("TasksSolvedByThreeConfigurations", task_multiplicity[3]),
+        _macro("TasksSolvedByFourConfigurations", task_multiplicity[4]),
+        _macro(
+            "MeanConfigurationsPerSolvedTask",
+            f"{sum(len(tasks) for tasks in solved_sets.values()) / len(ever_solved):.2f}",
+        ),
+        _macro(
+            "HighestOverlapPair",
+            f"{MODELS[highest_pair[0]]}--{MODELS[highest_pair[1]]}",
+        ),
+        _macro(
+            "HighestOverlapIntersection",
+            pairwise_overlap[highest_pair][0],
+        ),
+        _macro(
+            "HighestOverlapJaccard",
+            f"{100 * pairwise_overlap[highest_pair][1]:.1f}",
+        ),
+        _macro(
+            "LowestOverlapPair",
+            f"{MODELS[lowest_pair[0]]}--{MODELS[lowest_pair[1]]}",
+        ),
+        _macro("LowestOverlapIntersection", pairwise_overlap[lowest_pair][0]),
+        _macro(
+            "LowestOverlapJaccard",
+            f"{100 * pairwise_overlap[lowest_pair][1]:.1f}",
+        ),
+        _macro(
+            "EverSolvedMedianVariables",
+            _format_number(_feature_median(ever_solved, "observable_variables")),
+        ),
+        _macro(
+            "NeverSolvedMedianVariables",
+            _format_number(_feature_median(never_solved, "observable_variables")),
+        ),
+        _macro(
+            "EverSolvedMedianActions",
+            _format_number(_feature_median(ever_solved, "observable_actions")),
+        ),
+        _macro(
+            "NeverSolvedMedianActions",
+            _format_number(_feature_median(never_solved, "observable_actions")),
+        ),
+        _macro(
+            "EverSolvedMedianOperators",
+            _format_number(_feature_median(ever_solved, "required_operators")),
+        ),
+        _macro(
+            "NeverSolvedMedianOperators",
+            _format_number(_feature_median(never_solved, "required_operators")),
+        ),
+        _macro(
+            "EverSolvedCanonicalTasks",
+            ever_canonical,
+        ),
+        _macro(
+            "NeverSolvedCanonicalTasks",
+            never_canonical,
+        ),
+        _macro(
+            "EverSolvedCanonicalRate",
+            f"{100 * ever_canonical / len(ever_solved):.1f}",
+        ),
+        _macro(
+            "NeverSolvedCanonicalRate",
+            f"{100 * never_canonical / len(never_solved):.1f}",
+        ),
+        _macro(
+            "EverSolvedConcurrentTasks",
+            ever_concurrent,
+        ),
+        _macro(
+            "NeverSolvedConcurrentTasks",
+            never_concurrent,
+        ),
+        _macro(
+            "EverSolvedConcurrentRate",
+            f"{100 * ever_concurrent / len(ever_solved):.1f}",
+        ),
+        _macro(
+            "NeverSolvedConcurrentRate",
+            f"{100 * never_concurrent / len(never_solved):.1f}",
+        ),
         # The protocol families of the task set.
         _macro("ProtocolFamilies", len(families)),
         _macro("BestFamily", best_family.label),
@@ -1215,6 +1269,15 @@ def generate(
         ),
     ]
 
+    for (left, right), (intersection, jaccard) in pairwise_overlap.items():
+        prefix = f"{MODELS[left]}{MODELS[right]}"
+        lines.extend(
+            [
+                _macro(f"{prefix}Intersection", intersection),
+                _macro(f"{prefix}Jaccard", f"{100 * jaccard:.1f}"),
+            ]
+        )
+
     for measure, prefix in (
         ("definitions", "PairedDefinitions"),
         ("action_definitions", "PairedActions"),
@@ -1269,25 +1332,9 @@ def generate(
         [
             _macro("SourceExposureGap", f"{source_gap:.1f}"),
             _macro("InterfaceSizeGap", f"{interface_gap:.1f}"),
-            _macro(
-                "SmallExposureGap",
-                f"{_signed_percentage_gap(float(small_canonical['rate']), float(small_other['rate'])):.1f}",
-            ),
-            _macro(
-                "LargeExposureGap",
-                f"{_signed_percentage_gap(float(large_canonical['rate']), float(large_other['rate'])):.1f}",
-            ),
-            _macro(
-                "BuildBehaviorGap",
-                f"{100 * (multiple_state_survivors - extra_behavior_survivors) / eligible_count:.1f}",
-            ),
-            # The share of the build-to-official distance that the accounting
-            # limit contributes. It is a budget policy and not an acceptance
-            # test, so the paper reports it apart from the metric effect.
-            _macro(
-                "BudgetPolicyGap",
-                f"{100 * (extra_behavior_survivors - passes) / eligible_count:.1f}",
-            ),
+            _macro("SmallExposureGap", f"{small_exposure_gap:.1f}"),
+            _macro("LargeExposureGap", f"{large_exposure_gap:.1f}"),
+            _macro("BuildBehaviorGap", f"{build_behavior_gap:.1f}"),
         ]
     )
 
@@ -1303,9 +1350,8 @@ def generate(
             _number(row.get("tokens_used"), f"{model} tokens")
             for row in eligible_model_rows
         )
-        # The reported result is pass@k over this configuration's attempt
-        # groups. Each group holds one task's k attempts, so the interval
-        # resamples tasks and holds each task's outcome fixed.
+        # The reported result is pass@k over this configuration's planned
+        # task groups. Each group holds one task's k attempt identities.
         model_groups = {
             key: group
             for key, group in campaign_groups.items()
@@ -1316,30 +1362,19 @@ def generate(
             for group in model_groups.values()
         ]
         model_solved = int(sum(model_task_rates))
-        interval = task_cluster_bootstrap_ci(
-            [[rate] for rate in model_task_rates],
-            replicates=10_000,
-            seed=BOOTSTRAP_SEED,
-        )
-        reported_model = _mapping(by_agent.get(model), f"summary.by_agent.{model}")
-        reported_model_pass_at_k = _mapping(
-            reported_model.get("pass_at_k"),
-            f"summary.by_agent.{model}.pass_at_k",
-        )
-        reported_model_interval = [
-            _number(value, f"summary.by_agent.{model} pass@k interval")
-            for value in _list(
-                reported_model_pass_at_k.get("task_cluster_95_ci"),
-                f"summary.by_agent.{model} pass@k interval",
-            )
-        ]
-        if list(interval) != reported_model_interval:
-            raise ValueError(f"the pass@k interval for {model} does not match")
         model_stages = {
             check: sum(_passes_through(row, index) for row in eligible_model_rows)
             for index, (check, _) in enumerate(CHECK_ORDER, start=1)
         }
         repeated = repeat[model]
+        model_invalid = sum(
+            row.get("submission_valid") is not True for row in eligible_model_rows
+        )
+        model_evaluator_errors = sum(
+            row.get("evaluator_error") is not None for row in model_rows
+        )
+        model_efficiency = 1_000_000 * model_passes / model_tokens
+        model_median_tokens = round(_median(eligible_model_rows, "tokens_used"))
         lines.extend(
             [
                 _macro(f"{prefix}Runs", len(model_rows)),
@@ -1350,25 +1385,15 @@ def generate(
                     f"{prefix}PassAtK",
                     f"{100 * model_solved / len(model_task_rates):.1f}",
                 ),
-                _macro(
-                    f"{prefix}PassAtKRange",
-                    f"{100 * interval[0]:.1f}--{100 * interval[1]:.1f}",
-                ),
-                _macro(f"{prefix}Efficiency", f"{1_000_000 * model_passes / model_tokens:.2f}"),
-                _macro(f"{prefix}Invalid", sum(row.get("submission_valid") is not True for row in eligible_model_rows)),
-                _macro(f"{prefix}EvaluatorErrors", sum(row.get("evaluator_error") is not None for row in model_rows)),
+                _macro(f"{prefix}Efficiency", f"{model_efficiency:.2f}"),
+                _macro(f"{prefix}Invalid", model_invalid),
+                _macro(f"{prefix}EvaluatorErrors", model_evaluator_errors),
                 _macro(f"{prefix}ZeroPassGroups", repeated.multiplicity[0]),
                 _macro(f"{prefix}OnePassGroups", repeated.multiplicity[1]),
                 _macro(f"{prefix}TwoPassGroups", repeated.multiplicity[2]),
                 _macro(f"{prefix}ThreePassGroups", repeated.multiplicity[3]),
                 _macro(f"{prefix}StableZeroPassGroups", repeated.stable_zero_pass),
-                # The two executors apply the accounting limit at different
-                # times, so this count reports how far each one ran past it.
-                _macro(f"{prefix}MedianTokens", f"{round(_median(eligible_model_rows, 'tokens_used')):,}"),
-                _macro(
-                    f"{prefix}OverLimitRuns",
-                    sum(row.get("budget_compliant") is not True for row in eligible_model_rows),
-                ),
+                _macro(f"{prefix}MedianTokens", f"{model_median_tokens:,}"),
             ]
         )
         for check, check_prefix in CHECK_ORDER[:PREREQUISITE_STAGE]:
@@ -1386,11 +1411,9 @@ def generate(
                 ),
             ]
         )
-        # The accounting limit can only remove a five-check pass, so this
-        # inequality must hold for every agent.
-        if model_passes > model_stages["extra_behavior"]:
+        if model_passes != model_stages["extra_behavior"]:
             raise ValueError(
-                f"official passes exceed five-check passes for {model}"
+                f"the semantic pass count and five-check survival disagree for {model}"
             )
 
     for passes in range(4):

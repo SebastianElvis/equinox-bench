@@ -1,51 +1,57 @@
-\section{Additional results and discussion}
+\section{Supporting results}
 \label{sec:appendix-results}
 
-This section gives the supporting counts for the four-configuration pass@3
-study. The public record stores one row for each planned attempt. It gives the
-task, model, seed, public check verdict, token count, and official-pass
-decision.
+This section follows the three research questions in Section~\ref{sec:setup}.
+It first reports configuration outcomes, then task characteristics, and then
+repeated-attempt outcomes. Every pass@3 rate uses \TaskCount{} planned tasks.
 
-\subsection{RQ1: Capability and rejection points}
+\subsection{RQ1: End-to-end capability}
 \label{sec:appendix-rq1}
 
-\begin{table}[h]
+\paragraph{Configuration outcomes.}
+Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each
+configuration. Each configuration makes three attempts on each task. The
+``Solved'' column therefore has the fixed denominator \TaskCount{}.
+
+\begin{table}[H]
 \centering
-\caption{Pass@3 and attempt outcomes. Each configuration has three attempts
-on each of \TaskCount{} tasks.}
+\caption{Pass@3 and attempt outcomes for the four configurations.}
 \label{tab:pass3}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
-Model & Runs & Invalid & Eval. errors & Five gates & Official & Pass@3 \\
+Configuration & Runs & Invalid & Eval. errors & Five checks & Solved/\TaskCount & Pass@3 \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
-  \SolPasses & \SolPassAtK\% \\
+  \SolSolved/\TaskCount & \SolPassAtK\% \\
 \texttt{gpt-5.6-terra} & \TerraRuns & \TerraInvalid &
   \TerraEvaluatorErrors & \TerraEquivalencePasses &
-  \TerraPasses & \TerraPassAtK\% \\
+  \TerraSolved/\TaskCount & \TerraPassAtK\% \\
 \texttt{claude-opus-5} & \OpusRuns & \OpusInvalid &
   \OpusEvaluatorErrors & \OpusEquivalencePasses &
-  \OpusPasses & \OpusPassAtK\% \\
+  \OpusSolved/\TaskCount & \OpusPassAtK\% \\
 \texttt{claude-sonnet-5} & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
-  \SonnetPasses & \SonnetPassAtK\% \\
+  \SonnetSolved/\TaskCount & \SonnetPassAtK\% \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-The four configurations record \OfficialPasses{}
-official passes from \CampaignRuns{} attempts. Sol produces \SolEfficiency{}
-official passes per million tokens. Terra produces
-\TerraEfficiency{}. Opus produces
-\OpusEfficiency{}. Sonnet produces \SonnetEfficiency{}. Provider token
-accounting and budget enforcement are not identical. These values describe
-cost inside each configuration.
+The four configurations record \OfficialPasses{} five-check passes from
+\CampaignRuns{} attempts. Sol produces \SolEfficiency{} such passes per
+million eligible-attempt tokens. Terra produces \TerraEfficiency{}. Opus
+produces \OpusEfficiency{}. Sonnet produces \SonnetEfficiency{}. Provider
+token records can differ. These values describe cost inside each
+configuration. We do not combine them.
 
-\begin{table}[h]
+\paragraph{Check survival.}
+Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main
+evaluation stages. The behavior comparison causes the largest measured loss.
+
+\begin{table}[H]
 \centering
 \caption{Attempt-level check survival for the four configurations.}
 \label{tab:pass3-survival}
@@ -62,30 +68,142 @@ Executes and reaches multiple states & \SolMultipleStateSurvivors &
 Passes both behavior directions & \SolEquivalencePasses &
 \TerraEquivalencePasses &
 \OpusEquivalencePasses & \SonnetEquivalencePasses \\
-Passes accounting policy & \SolPasses & \TerraPasses &
-\OpusPasses & \SonnetPasses \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{RQ2: Observable task properties}
+\subsection{RQ2: Task characteristics}
 \label{sec:appendix-rq2}
 
+The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families. It
+contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{}
+distributed tasks. The following tables move from shared difficulty to
+observable task properties. Figure~\ref{fig:protocol-families} gives the
+secondary protocol-family view.
+
+\paragraph{Success concentration.}
+Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the
+number of configurations that solve it.
+
+\begin{table}[H]
+\centering
+\caption{Task count by the number of configurations that solve the task.}
+\label{tab:rq2-success-multiplicity}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Successful configurations & 0 & 1 & 2 & 3 & 4 \\
+\midrule
+Tasks & \TasksSolvedByZeroConfigurations & \TasksSolvedByOneConfiguration &
+  \TasksSolvedByTwoConfigurations & \TasksSolvedByThreeConfigurations &
+  \TasksSolvedByFourConfigurations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pairwise overlap.}
+Table~\ref{tab:rq2-pairwise-overlap} gives the intersection and Jaccard
+similarity for every pair of solved task sets.
+
+\begin{table}[H]
+\centering
+\caption{Pairwise overlap of solved task sets. Each cell gives the
+intersection count and Jaccard similarity.}
+\label{tab:rq2-pairwise-overlap}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+ & Opus & Sonnet & Sol & Terra \\
+\midrule
+Opus & \OpusSolved{} (100\%) & \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) &
+  \OpusSolIntersection{} (\OpusSolJaccard\%) &
+  \OpusTerraIntersection{} (\OpusTerraJaccard\%) \\
+Sonnet & & \SonnetSolved{} (100\%) &
+  \SonnetSolIntersection{} (\SonnetSolJaccard\%) &
+  \SonnetTerraIntersection{} (\SonnetTerraJaccard\%) \\
+Sol & & & \SolSolved{} (100\%) &
+  \SolTerraIntersection{} (\SolTerraJaccard\%) \\
+Terra & & & & \TerraSolved{} (100\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Observable properties.}
+Table~\ref{tab:rq2-observable-properties} compares tasks that at least one
+configuration solves with tasks that no configuration solves. These
+associations do not establish a cause.
+
+\begin{table}[H]
+\centering
+\caption{Observable properties of ever-solved and never-solved tasks. Values
+are medians unless a count and rate are shown.}
+\label{tab:rq2-observable-properties}
+\scriptsize
+\begin{tabular}{lrr}
+\toprule
+Property & Ever solved (\UnionPassTasks{}) & Never solved (\NeverPassTasks{}) \\
+\midrule
+Observable variables & \EverSolvedMedianVariables & \NeverSolvedMedianVariables \\
+Observable actions & \EverSolvedMedianActions & \NeverSolvedMedianActions \\
+Required operators & \EverSolvedMedianOperators & \NeverSolvedMedianOperators \\
+Canonical example & \EverSolvedCanonicalTasks{} (\EverSolvedCanonicalRate\%) &
+  \NeverSolvedCanonicalTasks{} (\NeverSolvedCanonicalRate\%) \\
+Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
+  \NeverSolvedConcurrentTasks{} (\NeverSolvedConcurrentRate\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Protocol-family context.}
+The complete collection has 207 packages in 12 protocol families. The
+evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families. The
+family inventory keeps collection counts, bounded-execution counts, and the
+evaluation set distinct. Each family rate in Figure~\ref{fig:protocol-families}
+uses all planned tasks in that family for one configuration.
+
 \input{tables/task-families}
-
-The study set has \TaskCount{} tasks in
-\ProtocolFamilies{} families. It contains \ConcurrentTasks{} concurrent tasks
-and \DistributedTasks{} distributed tasks. The collection has 207 packages.
-The family table keeps the collection and bounded-execution counts separate
-from the study task set.
-The four-configuration analysis reports the interface-size, source-exposure,
-domain, and family splits. Figure~\ref{fig:protocol-families} reports every
-protocol-family rate.
-
 \subsection{RQ3: Repeated-attempt outcomes}
 \label{sec:appendix-rq3}
 
-\begin{table}[h]
+Table~\ref{tab:pass3-multiplicity} counts configuration--task groups by the
+number of successful attempts. Each row sums to \TaskCount{}.
+
+\begin{table}[H]
+\centering
+\caption{Successful attempts in each configuration--task group.}
+\label{tab:pass3-multiplicity}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & 0 & 1 & 2 & 3 \\
+\midrule
+\texttt{gpt-5.6-sol} & \SolZeroPassGroups & \SolOnePassGroups &
+\SolTwoPassGroups & \SolThreePassGroups \\
+\texttt{gpt-5.6-terra} & \TerraZeroPassGroups &
+\TerraOnePassGroups & \TerraTwoPassGroups & \TerraThreePassGroups \\
+\texttt{claude-opus-5} & \OpusZeroPassGroups & \OpusOnePassGroups &
+  \OpusTwoPassGroups & \OpusThreePassGroups \\
+\texttt{claude-sonnet-5} & \SonnetZeroPassGroups &
+  \SonnetOnePassGroups & \SonnetTwoPassGroups &
+  \SonnetThreePassGroups \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first rejection is stable in \SolStableZeroPassGroups{} of the
+\SolZeroPassGroups{} zero-pass Sol groups. It is stable in
+\TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra
+groups. The corresponding counts are \OpusStableZeroPassGroups{} of
+\OpusZeroPassGroups{} for Opus and \SonnetStableZeroPassGroups{} of
+\SonnetZeroPassGroups{} for Sonnet. These counts use all \TaskCount{} planned
+task groups for each configuration. The record reports evaluator errors
+separately.
+
+\paragraph{Focused confirmation experiment.}
+Table~\ref{tab:rq3-repeat} reports the two baseline strata of the focused Sol
+experiment.
+
+\begin{table}[H]
 \centering
 \caption{Outcomes for the focused RQ3 strata.}
 \label{tab:rq3-repeat}
