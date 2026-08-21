@@ -7,7 +7,7 @@ rather than writing a macro that two records disagree on.
 
 The macros group by research question. RQ1 reads the run table and the process
 record. RQ2 reads the task features and the protocol families. RQ3 reads the
-token totals, the termination records, and the two behavior checks.
+focused repeated-execution result record.
 """
 
 from __future__ import annotations
