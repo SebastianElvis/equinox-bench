@@ -20,7 +20,7 @@ uv run tlabench run-evaluation results/rq3-repeat \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --through plan
+  --k 10 --require-behavior-suitability --through plan
 ```
 
 Run the frozen plan. The score stage runs one candidate at a time.
@@ -30,7 +30,8 @@ uv run tlabench run-evaluation results/rq3-repeat \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --preserve-existing-plan --from generate
+  --k 10 --require-behavior-suitability \
+  --preserve-existing-plan --from generate
 ```
 
 Export the safe run record. Then generate the RQ3 result record:

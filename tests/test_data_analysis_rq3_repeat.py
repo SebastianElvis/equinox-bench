@@ -106,12 +106,72 @@ def test_results_measure_failure_and_gate_repetition() -> None:
     assert result["overall"]["repeated_failure_tasks"] == 2
     assert result["overall"]["recovered_tasks"] == 1
     assert result["overall"]["recovery_curve"] == [
-        {"attempt": 4, "recovered_tasks": 0},
-        {"attempt": 5, "recovered_tasks": 1},
-        {"attempt": 6, "recovered_tasks": 1},
+        {"attempt": 1, "seed": 4, "recovered_tasks": 0},
+        {"attempt": 2, "seed": 5, "recovered_tasks": 1},
+        {"attempt": 3, "seed": 6, "recovered_tasks": 1},
     ]
-    assert result["by_stratum"]["stable_gate"]["repeated_original_gate_tasks"] == 1
+    assert result["by_stratum"]["stable_gate"]["repeated_original_gate_tasks"] == 2
     assert result["by_stratum"]["mixed_gate"]["converged_gate_tasks"] == 1
+
+
+def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
+    baseline = _baseline()
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256="baseline",
+        stable_tasks=2,
+        mixed_tasks=1,
+        confirmation_attempts=3,
+    )
+    confirmation = {
+        "runs": [
+            _run(task, seed, "pass" if seed == 5 else "execution")
+            for task in plan["task_ids"]
+            for seed in (4, 5, 6)
+        ]
+    }
+
+    result = analyze_rq3_repeat(
+        plan,
+        baseline,
+        confirmation,
+        plan_sha256="plan",
+        baseline_sha256="baseline",
+        confirmation_sha256="confirmation",
+    )
+
+    mixed = next(task for task in result["tasks"] if task["task"] == "mixed")
+    assert mixed["converged_gate"]
+    assert result["overall"]["unanimous_confirmation_gate_tasks"] == 3
+
+
+def test_results_reject_changed_task_identity() -> None:
+    baseline = _baseline()
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256="baseline",
+        stable_tasks=2,
+        mixed_tasks=1,
+        confirmation_attempts=3,
+    )
+    confirmation = {
+        "runs": [
+            _run(task, seed, "execution")
+            for task in plan["task_ids"]
+            for seed in (4, 5, 6)
+        ]
+    }
+    confirmation["runs"][0]["task_digest"] = "sha256:changed"
+
+    with pytest.raises(ValueError, match="confirmation task digest changed"):
+        analyze_rq3_repeat(
+            plan,
+            baseline,
+            confirmation,
+            plan_sha256="plan",
+            baseline_sha256="baseline",
+            confirmation_sha256="confirmation",
+        )
 
 
 def test_results_reject_an_incomplete_confirmation() -> None:

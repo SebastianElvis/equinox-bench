@@ -44,6 +44,8 @@ def first_rejection(row: dict[str, Any]) -> str:
         return "accounting limit"
     if row.get("official_pass") is True:
         return "pass"
+    if row.get("termination") != "completed":
+        return "generation termination"
     raise ValueError("a failed run has no rejecting outcome")
 
 
@@ -260,11 +262,9 @@ def _task_result(
         "modal_confirmation_gates": modal,
         "modal_gate_share": maximum / len(rejections) if rejections else None,
         "repeated_original_gate": bool(
-            repeated_failure and original and set(rejections) == {original}
+            original and rejections and set(rejections) == {original}
         ),
-        "converged_gate": bool(
-            repeated_failure and rejections and len(set(rejections)) == 1
-        ),
+        "converged_gate": bool(rejections and len(set(rejections)) == 1),
     }
 
 
@@ -274,16 +274,18 @@ def _summary(tasks: list[dict[str, Any]], seeds: list[int]) -> dict[str, Any]:
         distribution[str(task["confirmation_passes"])] += 1
     recovered: set[str] = set()
     curve = []
-    for seed in seeds:
+    for attempt, seed in enumerate(seeds, start=1):
         recovered.update(task["task"] for task in tasks if seed in task["passed_seeds"])
-        curve.append({"attempt": seed, "recovered_tasks": len(recovered)})
+        curve.append(
+            {"attempt": attempt, "seed": seed, "recovered_tasks": len(recovered)}
+        )
     return {
         "tasks": len(tasks),
         "repeated_failure_tasks": sum(task["repeated_failure"] for task in tasks),
         "recovered_tasks": sum(not task["repeated_failure"] for task in tasks),
         "pass_count_distribution": distribution,
         "unanimous_confirmation_gate_tasks": sum(
-            task["repeated_failure"] and task["distinct_confirmation_gates"] == 1
+            task["distinct_confirmation_gates"] == 1
             for task in tasks
         ),
         "recovery_curve": curve,
@@ -342,6 +344,17 @@ def analyze_rq3_repeat(
             raise ValueError(f"confirmation attempt is not eligible for {task_id}")
         if not isinstance(row.get("official_pass"), bool):
             raise TypeError(f"confirmation attempt has no verdict for {task_id}")
+        planned = selected[task_id][1]
+        if row.get("category") != planned.get("category"):
+            raise ValueError(f"confirmation category changed for {task_id}")
+        planned_digest = planned.get("task_digest")
+        observed_digest = row.get("task_digest")
+        if (
+            planned_digest is not None
+            and observed_digest is not None
+            and observed_digest != planned_digest
+        ):
+            raise ValueError(f"confirmation task digest changed for {task_id}")
         grouped[task_id].append(row)
 
     results = []
@@ -376,6 +389,9 @@ def analyze_rq3_repeat(
         "configuration": configuration,
         "baseline_attempts": baseline_attempts,
         "confirmation_attempts": len(seeds),
+        "unverified_task_digest_attempts": sum(
+            row.get("task_digest") is None for rows in grouped.values() for row in rows
+        ),
         "overall": _summary(results, seeds),
         "by_stratum": by_stratum,
         "tasks": results,
