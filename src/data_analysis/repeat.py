@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from .outcomes import first_rejection, five_check_pass
+
 
 DEFAULT_MODELS = (
     "claude-opus-5",
@@ -33,26 +35,6 @@ def _mapping(value: object, location: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise ValueError(f"expected an object at {location}")
     return value
-
-
-def _first_rejection(row: dict[str, Any]) -> str:
-    if row.get("submission_valid") is not True:
-        return "invalid submission"
-    if row.get("evaluator_error") is not None:
-        return "evaluator error"
-    checks = _mapping(row.get("checks"), "run.checks")
-    for check in (
-        "package_build",
-        "execution",
-        "multiple_state",
-        "required_behavior",
-        "extra_behavior",
-    ):
-        if checks.get(check) != "pass":
-            return check
-    if row.get("budget_compliant") is not True:
-        return "accounting limit"
-    return "pass"
 
 
 def validate_pass3_groups(
@@ -106,24 +88,17 @@ def parse_repeat_robustness(
     output = []
     for model in models:
         groups = [
-            eligible
+            rows
             for (name, _), rows in grouped.items()
             if name == model
-            and len(
-                eligible := [
-                    row
-                    for row in rows
-                    if row.get("eligible_for_official_score") is not False
-                ]
-            )
-            == 3
-            and len({int(row.get("seed") or 0) for row in eligible}) == 3
+            and len(rows) == 3
+            and len({int(row.get("seed") or 0) for row in rows}) == 3
         ]
         if not groups:
             continue
         multiplicity = tuple(
             sum(
-                sum(row.get("official_pass") is True for row in rows) == passes
+                sum(five_check_pass(row) for row in rows) == passes
                 for rows in groups
             )
             for passes in range(4)
@@ -131,10 +106,10 @@ def parse_repeat_robustness(
         zero_groups = [
             rows
             for rows in groups
-            if not any(row.get("official_pass") is True for row in rows)
+            if not any(five_check_pass(row) for row in rows)
         ]
         stable = sum(
-            len({_first_rejection(row) for row in rows}) == 1
+            len({first_rejection(row) for row in rows}) == 1
             for rows in zero_groups
         )
         output.append(

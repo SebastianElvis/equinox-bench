@@ -11,6 +11,8 @@ from typing import Any
 
 from tla_agent_bench.models import CATEGORY_LABELS
 
+from .outcomes import five_check_pass
+
 #: The reader-facing name of each protocol family, under the identifier that a
 #: run record carries. The package owns the names, so the appendix tables and
 #: the figure name one family the same way.
@@ -80,21 +82,10 @@ def protocol_families(rows: list[dict[str, Any]], models: tuple[str, ...]) -> li
                 f"protocol family {family} has unequal attempt counts"
             )
         attempts_per_group = group_sizes.pop()
-        groups = {
-            identity: eligible
-            for identity, attempt_rows in planned_groups.items()
-            if len(
-                eligible := [
-                    row
-                    for row in attempt_rows
-                    if row.get("eligible_for_official_score") is not False
-                ]
-            )
-            == attempts_per_group
-        }
+        groups = planned_groups
         solved_by_model = {
             model: sum(
-                any(row.get("official_pass") is True for row in attempt_rows)
+                any(five_check_pass(row) for row in attempt_rows)
                 for (group_model, _), attempt_rows in groups.items()
                 if group_model == model
             )

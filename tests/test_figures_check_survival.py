@@ -84,6 +84,11 @@ def test_parse_repeat_robustness_counts_attempt_groups() -> None:
             row["task"] = "task-a"
             row["seed"] = seed
             row["official_pass"] = seed == 3
+            if seed != 3:
+                row["checks"] = {
+                    **row["checks"],
+                    "required_behavior": "behavior_mismatch",
+                }
             rows.append(row)
 
     series = parse_repeat_robustness({"runs": rows})
@@ -91,13 +96,13 @@ def test_parse_repeat_robustness_counts_attempt_groups() -> None:
     assert all(record.multiplicity == (0, 1, 0, 0) for record in series)
 
 
-def test_repeat_robustness_excludes_an_incomplete_eligible_group() -> None:
+def test_repeat_robustness_keeps_every_planned_group() -> None:
     payload = _record()
     payload["runs"][0]["eligible_for_official_score"] = False
 
     series = parse_repeat_robustness(payload)
 
-    assert "claude-opus-5" not in {record.name for record in series}
+    assert "claude-opus-5" in {record.name for record in series}
 
 
 def test_render_repeat_robustness_writes_a_pdf(tmp_path: Path) -> None:
