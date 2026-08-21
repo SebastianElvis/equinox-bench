@@ -10,6 +10,7 @@ the macro generator reads that grouping and must not need matplotlib.
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
 import json
 import math
@@ -25,10 +26,15 @@ from matplotlib import pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from .families import Family, protocol_families  # noqa: E402
+from .repeat import (  # noqa: E402
+    RepeatRobustnessSeries,
+    parse_repeat_robustness,
+    validate_pass3_groups,
+)
 
 
-#: One color and one marker for each agent. Every figure reads this map,
-#: and `docs/assets/check-results.tex` repeats the four colors.
+#: One color and one marker for each agent. Every generated figure reads this
+#: map.
 #:
 #: The hue names the executor: blue for Claude Code, orange for Codex. The
 #: lightness names the tier inside that executor: the dark color is the larger
@@ -38,6 +44,13 @@ AGENT_STYLES = {
     "claude-sonnet-5": ("#6BAED6", "s"),
     "gpt-5.6-sol": ("#A63603", "^"),
     "gpt-5.6-terra": ("#FD8D3C", "D"),
+}
+
+# Draft figures need all four configurations before the Claude records arrive.
+# These mappings keep every placeholder deterministic and visibly marked.
+DRAFT_CLAUDE_SOURCES = {
+    "claude-opus-5": ("gpt-5.6-sol", 0.85),
+    "claude-sonnet-5": ("gpt-5.6-terra", 0.90),
 }
 
 #: The label of each effectiveness point sits at this offset and alignment.
@@ -106,6 +119,57 @@ def _save(figure: Any, output: Path, title: str) -> None:
     plt.close(figure)
 
 
+def _mark_draft(figure: Any, enabled: bool) -> None:
+    """Mark a figure that contains synthetic Claude values."""
+
+    if enabled:
+        figure.text(
+            0.5,
+            0.01,
+            "TODO: synthetic Claude data",
+            color="#B22222",
+            fontsize=6.2,
+            weight="bold",
+            ha="center",
+            va="bottom",
+        )
+
+
+def add_draft_claude_placeholders(payload: object) -> dict[str, Any]:
+    """Add deterministic Claude placeholder rows to a Codex run record."""
+
+    root = deepcopy(_mapping(payload, "runs"))
+    raw_rows = root.get("runs")
+    if not isinstance(raw_rows, list):
+        raise ValueError("expected a list at runs.runs")
+    rows = [_mapping(row, "runs.runs item") for row in raw_rows]
+    models = {str(row.get("model")) for row in rows}
+    if models & set(DRAFT_CLAUDE_SOURCES):
+        raise ValueError("the run record already contains Claude rows")
+    if models != {source for source, _ in DRAFT_CLAUDE_SOURCES.values()}:
+        raise ValueError("draft Claude placeholders require the two Codex models")
+
+    placeholders: list[dict[str, Any]] = []
+    for target, (source, token_scale) in DRAFT_CLAUDE_SOURCES.items():
+        for row in rows:
+            if row.get("model") != source:
+                continue
+            copy = deepcopy(row)
+            copy["model"] = target
+            copy["tokens_used"] = max(
+                1,
+                round(
+                    token_scale
+                    * _number(row.get("tokens_used"), f"runs.{source}.tokens_used")
+                ),
+            )
+            copy["draft_claude_placeholder"] = True
+            placeholders.append(copy)
+    root["runs"] = rows + placeholders
+    root["draft_claude_placeholders"] = True
+    return root
+
+
 @dataclass(frozen=True)
 class PlotPoint:
     """One agent in the effectiveness and efficiency plane."""
@@ -113,6 +177,10 @@ class PlotPoint:
     name: str
     solve_rate_percent: float
     successful_runs_per_million_tokens: float
+    #: The attempt count of one group, and the number of groups the rate
+    #: covers. The axis label states both, so a reader knows the unit.
+    reported_k: int = 1
+    task_count: int = 0
 
 
 def _mapping(value: object, location: str) -> dict[str, Any]:
@@ -250,42 +318,89 @@ def parse_summary(payload: object) -> list[PlotPoint]:
 
 
 def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
-    """Calculate plot coordinates from every planned run."""
+    """Calculate pass@k from complete groups and cost from eligible runs."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")
     if not isinstance(raw_rows, list):
         raise ValueError("expected a list at runs.runs")
 
-    grouped: dict[str, list[dict[str, Any]]] = {
-        model: [] for model in AGENT_STYLES
-    }
+    grouped: dict[str, list[dict[str, Any]]] = {}
     for raw_row in raw_rows:
         row = _mapping(raw_row, "runs.runs item")
         model = str(row.get("model"))
-        if model not in grouped:
+        if model not in AGENT_STYLES:
             raise ValueError(f"unexpected model in run record: {model}")
-        grouped[model].append(row)
+        grouped.setdefault(model, []).append(row)
 
     counts = {len(rows) for rows in grouped.values()}
     if len(counts) != 1 or not counts or next(iter(counts)) == 0:
         raise ValueError("each model must have the same positive run count")
 
     points: list[PlotPoint] = []
+    expected_tasks: set[str] | None = None
+    expected_attempts: int | None = None
     for model in AGENT_STYLES:
+        if model not in grouped:
+            continue
         rows = grouped[model]
-        passed = sum(row.get("official_pass") is True for row in rows)
+        # One model and one task make one attempt group, and the group counts
+        # as solved when any attempt passes. That is the reported result.
+        # Token efficiency still counts attempts, because tokens are spent per
+        # attempt.
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for row in rows:
+            groups.setdefault(str(row.get("task")), []).append(row)
+        tasks = set(groups)
+        if expected_tasks is None:
+            expected_tasks = tasks
+        elif tasks != expected_tasks:
+            raise ValueError("each model must use the same task set")
+        attempts = {len(group) for group in groups.values()}
+        if len(attempts) != 1:
+            raise ValueError(
+                f"{model} does not run the same attempt count on every task"
+            )
+        attempt_count = attempts.pop()
+        if expected_attempts is None:
+            expected_attempts = attempt_count
+        elif attempt_count != expected_attempts:
+            raise ValueError("each model must use the same attempt count")
+        complete = {
+            task: eligible
+            for task, group in groups.items()
+            if len(
+                eligible := [
+                    row
+                    for row in group
+                    if row.get("eligible_for_official_score") is not False
+                ]
+            )
+            == attempt_count
+        }
+        solved = sum(
+            any(row.get("official_pass") is True for row in group)
+            for group in complete.values()
+        )
+        eligible_rows = [
+            row
+            for row in rows
+            if row.get("eligible_for_official_score") is not False
+        ]
+        passed = sum(row.get("official_pass") is True for row in eligible_rows)
         tokens = sum(
             _number(row.get("tokens_used"), f"runs.{model}.tokens_used")
-            for row in rows
+            for row in eligible_rows
         )
         if tokens <= 0:
             raise ValueError(f"expected a positive token total for {model}")
         points.append(
             PlotPoint(
                 name=model,
-                solve_rate_percent=100 * passed / len(rows),
+                solve_rate_percent=100 * solved / len(complete),
                 successful_runs_per_million_tokens=1_000_000 * passed / tokens,
+                reported_k=attempt_count,
+                task_count=len(complete),
             )
         )
     return points
@@ -316,7 +431,9 @@ def read_findings(
     return parse_summary(read_json(legacy_summary, "evaluation summary"))
 
 
-def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
+def render_effectiveness(
+    points: list[PlotPoint], output: Path, *, draft_claude: bool = False
+) -> None:
     """Write the one-column effectiveness and efficiency figure."""
 
     plt.rcParams.update(FIGURE_STYLE)
@@ -338,7 +455,7 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
     axis.yaxis.set_major_locator(MaxNLocator(nbins=6))
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
-    axis.set_xlabel("Pass rate over 118 planned attempts")
+    axis.set_xlabel(f"Pass@{points[0].reported_k} over complete groups")
     axis.set_ylabel("Successful runs per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner
@@ -395,6 +512,7 @@ def render_effectiveness(points: list[PlotPoint], output: Path) -> None:
             va=vertical,
         )
 
+    _mark_draft(figure, draft_claude)
     _save(figure, output, "Effectiveness and token efficiency on all planned tasks")
 
 
@@ -404,6 +522,7 @@ class OverlapColumn:
 
     task: str
     passers: frozenset[str]
+    models: frozenset[str] = frozenset(AGENT_STYLES)
 
     @property
     def order(self) -> tuple[Any, ...]:
@@ -414,10 +533,10 @@ class OverlapColumn:
 
 
 def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
-    """Collect the tasks that at least one agent passed.
+    """Collect tasks that at least one complete pass@k group solved.
 
-    A task is one column. Only an official pass counts, so a task that only
-    reaches a middle gate stays with the tasks that no agent passed.
+    A task is one column. An official pass in an incomplete group has no
+    pass@k value and does not mark the task as solved.
     """
 
     root = _mapping(payload, "runs")
@@ -425,27 +544,48 @@ def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
     if not isinstance(raw_rows, list):
         raise ValueError("expected a list at runs.runs")
 
-    passers: dict[str, set[str]] = {}
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    models: set[str] = set()
     for raw_row in raw_rows:
         row = _mapping(raw_row, "runs.runs item")
         model = str(row.get("model"))
         if model not in AGENT_STYLES:
             raise ValueError(f"unexpected model in run record: {model}")
         task = str(row.get("task"))
-        group = passers.setdefault(task, set())
-        if row.get("official_pass") is True:
-            group.add(model)
+        groups.setdefault((model, task), []).append(row)
+        models.add(model)
 
+    attempts = {len(group) for group in groups.values()}
+    if len(attempts) != 1:
+        raise ValueError("each model-task group must use one attempt count")
+    attempt_count = attempts.pop()
+    passers: dict[str, set[str]] = {}
+    for (model, task), group in groups.items():
+        eligible = [
+            row
+            for row in group
+            if row.get("eligible_for_official_score") is not False
+        ]
+        seeds = {int(row.get("seed") or 0) for row in eligible}
+        if (
+            len(eligible) == attempt_count
+            and len(seeds) == attempt_count
+            and any(row.get("official_pass") is True for row in eligible)
+        ):
+            passers.setdefault(task, set()).add(model)
+
+    model_set = frozenset(models)
     columns = [
-        OverlapColumn(task=task, passers=frozenset(group))
+        OverlapColumn(task=task, passers=frozenset(group), models=model_set)
         for task, group in passers.items()
-        if group
     ]
     columns.sort(key=lambda column: column.order)
     return columns
 
 
-def render_overlap(columns: list[OverlapColumn], output: Path) -> None:
+def render_overlap(
+    columns: list[OverlapColumn], output: Path, *, draft_claude: bool = False
+) -> None:
     """Write the one-column figure of which tasks each agent passes."""
 
     if not columns:
@@ -455,7 +595,13 @@ def render_overlap(columns: list[OverlapColumn], output: Path) -> None:
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 1.22))
     figure.subplots_adjust(left=0.435, right=0.985, bottom=0.34, top=0.94)
 
-    rows = list(AGENT_STYLES)
+    model_sets = {column.models for column in columns}
+    if len(model_sets) != 1:
+        raise ValueError("overlap columns do not use one model set")
+    models = model_sets.pop()
+    rows = [name for name in AGENT_STYLES if name in models]
+    if not rows:
+        raise ValueError("expected at least one supported model")
     for index, name in enumerate(rows):
         color, marker = AGENT_STYLES[name]
         position = len(rows) - 1 - index
@@ -520,10 +666,13 @@ def render_overlap(columns: list[OverlapColumn], output: Path) -> None:
     axis.grid(visible=False)
     axis.set_xlabel("AI agents that pass this task")
 
+    _mark_draft(figure, draft_claude)
     _save(figure, output, "Which tasks each agent passes")
 
 
-def render_families(rows: list[Family], output: Path) -> None:
+def render_families(
+    rows: list[Family], output: Path, *, draft_claude: bool = False
+) -> None:
     """Write the one-column protocol-family figure."""
 
     plt.rcParams.update(FIGURE_STYLE)
@@ -531,12 +680,13 @@ def render_families(rows: list[Family], output: Path) -> None:
     figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.88)
 
     positions = list(range(len(rows)))
+    models = [name for name in AGENT_STYLES if name in rows[0].groups_by_model]
     offsets = {
-        name: (index - (len(AGENT_STYLES) - 1) / 2) * ROW_DODGE
-        for index, name in enumerate(AGENT_STYLES)
+        name: (index - (len(models) - 1) / 2) * ROW_DODGE
+        for index, name in enumerate(models)
     }
     for position, row in zip(positions, rows):
-        rates = [row.model_rate_percent(name) for name in AGENT_STYLES]
+        rates = [row.model_rate_percent(name) for name in models]
         axis.plot(
             [min(rates), max(rates)],
             [position, position],
@@ -545,7 +695,8 @@ def render_families(rows: list[Family], output: Path) -> None:
             solid_capstyle="round",
             zorder=1,
         )
-    for name, (color, marker) in AGENT_STYLES.items():
+    for name in models:
+        color, marker = AGENT_STYLES[name]
         axis.scatter(
             [row.model_rate_percent(name) for row in rows],
             [position + offsets[name] for position in positions],
@@ -571,13 +722,16 @@ def render_families(rows: list[Family], output: Path) -> None:
         * max(
             row.model_rate_percent(name)
             for row in rows
-            for name in AGENT_STYLES
+            for name in models
         ),
     )
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
     axis.grid(axis="y", visible=False)
-    axis.set_xlabel("Pass rate inside the family")
+    attempts = {row.attempts_per_group for row in rows}
+    if len(attempts) != 1:
+        raise ValueError("protocol families do not use one attempt count")
+    axis.set_xlabel(f"Pass@{attempts.pop()} inside the family")
     axis.legend(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.0),
@@ -589,7 +743,203 @@ def render_families(rows: list[Family], output: Path) -> None:
         borderaxespad=0.0,
     )
 
-    _save(figure, output, "Pass rate by protocol family")
+    _mark_draft(figure, draft_claude)
+    _save(figure, output, "Pass@k by protocol family")
+
+
+@dataclass(frozen=True)
+class CheckSurvivalSeries:
+    """Hold one configuration's cumulative check-survival rates."""
+
+    name: str
+    rates: tuple[float, ...]
+
+
+CHECK_SURVIVAL_LABELS = (
+    "Build",
+    "Execute",
+    "Nontrivial",
+    "Required",
+    "Extra",
+    "Official",
+)
+
+
+def parse_check_survival(payload: object) -> list[CheckSurvivalSeries]:
+    """Calculate cumulative check survival for each configuration."""
+
+    root = _mapping(payload, "runs")
+    raw_rows = root.get("runs")
+    if not isinstance(raw_rows, list) or not raw_rows:
+        raise ValueError("expected a nonempty list at runs.runs")
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for raw_row in raw_rows:
+        row = _mapping(raw_row, "runs.runs item")
+        model = str(row.get("model"))
+        if model not in AGENT_STYLES:
+            raise ValueError(f"unexpected model in run record: {model}")
+        grouped.setdefault(model, []).append(row)
+    validate_pass3_groups(grouped, tuple(AGENT_STYLES))
+
+    series = []
+    for model in AGENT_STYLES:
+        planned_rows = grouped.get(model)
+        rows = (
+            [
+                row
+                for row in planned_rows
+                if row.get("eligible_for_official_score") is not False
+            ]
+            if planned_rows
+            else None
+        )
+        if not rows:
+            continue
+
+        def passed(row: dict[str, Any], *checks: str) -> bool:
+            verdicts = _mapping(row.get("checks"), "run.checks")
+            return all(verdicts.get(check) == "pass" for check in checks)
+
+        prerequisites = ("package_build", "execution", "multiple_state")
+        counts = (
+            sum(passed(row, "package_build") for row in rows),
+            sum(passed(row, "package_build", "execution") for row in rows),
+            sum(passed(row, *prerequisites) for row in rows),
+            sum(passed(row, *prerequisites, "required_behavior") for row in rows),
+            sum(passed(row, *prerequisites, "extra_behavior") for row in rows),
+            sum(row.get("official_pass") is True for row in rows),
+        )
+        series.append(
+            CheckSurvivalSeries(
+                name=model,
+                rates=tuple(100 * count / len(rows) for count in counts),
+            )
+        )
+    return series
+
+
+def render_check_survival(
+    series: list[CheckSurvivalSeries],
+    output: Path,
+    *,
+    draft_claude: bool = False,
+) -> None:
+    """Write the per-configuration check-survival figure."""
+
+    if not series:
+        raise ValueError("expected at least one check-survival series")
+    plt.rcParams.update(FIGURE_STYLE)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
+    figure.subplots_adjust(left=0.15, right=0.98, bottom=0.25, top=0.78)
+    positions = list(range(len(CHECK_SURVIVAL_LABELS)))
+    for record in series:
+        color, marker = AGENT_STYLES[record.name]
+        axis.plot(
+            positions,
+            record.rates,
+            color=color,
+            marker=marker,
+            markersize=4,
+            linewidth=1.0,
+            label=record.name,
+        )
+    axis.set_xticks(positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right")
+    axis.set_ylim(0, 102)
+    axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
+    axis.set_ylabel("Eligible attempts that survive")
+    _apply_style(axis)
+    axis.grid(axis="x", visible=False)
+    axis.legend(
+        loc="lower left",
+        bbox_to_anchor=(0.0, 1.0),
+        ncol=2,
+        frameon=False,
+        handlelength=1.2,
+        columnspacing=0.8,
+        borderaxespad=0.0,
+    )
+    _mark_draft(figure, draft_claude)
+    _save(figure, output, "Check survival by agent configuration")
+
+
+def render_repeat_robustness(
+    series: list[RepeatRobustnessSeries],
+    output: Path,
+    *,
+    draft_claude: bool = False,
+) -> None:
+    """Write the repeated-attempt robustness figure."""
+
+    if not series:
+        raise ValueError("expected at least one robustness series")
+    plt.rcParams.update(FIGURE_STYLE)
+    figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.95))
+    figure.subplots_adjust(
+        left=0.22, right=0.985, bottom=0.27, top=0.72, wspace=0.55
+    )
+    multiplicity_axis, stable_axis = axes
+    positions = list(reversed(range(len(series))))
+    left = [0] * len(series)
+    segment_colors = ("#D9D9D6", "#9ECAE1", "#4292C6", "#08519C")
+    for passes in range(4):
+        values = [record.multiplicity[passes] for record in series]
+        multiplicity_axis.barh(
+            positions,
+            values,
+            left=left,
+            height=0.58,
+            color=segment_colors[passes],
+            label=str(passes),
+        )
+        left = [start + value for start, value in zip(left, values)]
+    multiplicity_axis.set_yticks(
+        positions, [record.name for record in series], family="monospace"
+    )
+    multiplicity_axis.set_xlabel("Model–task groups")
+    multiplicity_axis.set_title(
+        "(a) Successful attempts in each group", loc="left", fontsize=8
+    )
+    multiplicity_axis.legend(
+        title="Passes",
+        ncol=4,
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.39, 0.98),
+        bbox_transform=figure.transFigure,
+        handlelength=1.0,
+        columnspacing=0.7,
+        fontsize=6.2,
+        title_fontsize=6.2,
+    )
+    _plain_bar_axis(multiplicity_axis)
+
+    stable_rates = [
+        100 * record.stable_zero_pass / record.zero_pass
+        if record.zero_pass
+        else 0
+        for record in series
+    ]
+    stable_axis.barh(
+        positions,
+        stable_rates,
+        height=0.58,
+        color=[AGENT_STYLES[record.name][0] for record in series],
+    )
+    stable_axis.set_yticks(positions, ["" for _ in series])
+    stable_axis.set_xlim(0, 100)
+    stable_axis.xaxis.set_major_formatter(
+        FuncFormatter(lambda value, _: f"{value:.0f}%")
+    )
+    stable_axis.set_xlabel("Zero-pass groups")
+    stable_axis.set_title(
+        "(b) Same first rejection in all attempts", loc="left", fontsize=8
+    )
+    for position, record in zip(positions, series):
+        if record.zero_pass == 0:
+            stable_axis.text(2, position, "N/A", va="center", fontsize=6.2)
+    _plain_bar_axis(stable_axis)
+    _mark_draft(figure, draft_claude)
+    _save(figure, output, "Repeated-attempt robustness")
 
 
 @dataclass(frozen=True)
@@ -616,7 +966,13 @@ def parse_rq3(payload: object) -> RQ3FigureData:
     raw_rows = root.get("runs")
     if not isinstance(raw_rows, list) or not raw_rows:
         raise ValueError("expected a nonempty list at runs.runs")
-    rows = [_mapping(row, "runs.runs item") for row in raw_rows]
+    rows = [
+        row
+        for raw_row in raw_rows
+        if (
+            row := _mapping(raw_row, "runs.runs item")
+        ).get("eligible_for_official_score") is not False
+    ]
     passed = [row for row in rows if row.get("official_pass") is True]
     failed = [row for row in rows if row.get("official_pass") is not True]
     if not passed or not failed:
@@ -676,7 +1032,16 @@ def _plain_bar_axis(axis: Any) -> None:
     axis.grid(axis="y", visible=False)
 
 
-def render_rq3(data: RQ3FigureData, output: Path) -> None:
+def _labelled_bar_limit(values: tuple[float, ...], label_offset: float) -> float:
+    """Return an upper limit that leaves space for the largest bar label."""
+
+    maximum = max(values, default=0.0)
+    return max(1.0, maximum + label_offset + max(label_offset, maximum * 0.08))
+
+
+def render_rq3(
+    data: RQ3FigureData, output: Path, *, draft_claude: bool = False
+) -> None:
     """Show why more tokens do not identify the missing capability."""
 
     plt.rcParams.update(FIGURE_STYLE)
@@ -709,7 +1074,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
             va="center",
         )
     token_axis.set_yticks(token_positions, labels=token_labels)
-    token_axis.set_xlim(0, 175)
+    token_axis.set_xlim(0, _labelled_bar_limit(token_values, 3))
     token_axis.set_xlabel("Recorded tokens (thousands)")
     token_axis.set_title("(a) Median token use", loc="left", fontsize=8)
     _plain_bar_axis(token_axis)
@@ -738,9 +1103,10 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
             va="center",
         )
     behavior_axis.set_yticks(behavior_positions, labels=behavior_labels)
-    behavior_axis.set_xlim(0, 105)
+    behavior_axis.set_xlim(0, _labelled_bar_limit(behavior_values, 1.5))
     behavior_axis.set_xlabel(f"Solutions ({data.behavior_failures} failures)")
     behavior_axis.set_title("(b) Which behavior errors occur", loc="left", fontsize=8)
     _plain_bar_axis(behavior_axis)
 
+    _mark_draft(figure, draft_claude)
     _save(figure, output, "Do failed agents need more budget or better checks?")

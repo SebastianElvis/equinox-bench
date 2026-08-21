@@ -46,12 +46,12 @@ all data.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Proc`, `Data`
+- Constants: `Data`, `Proc`
 - Variables: `V1`, `V2`
-- Actions: `A2(p, t)`, `A1(p, t)`
-- Operators: `vars`, `Init`, `Next`, `Spec`, `A3`, `O1`
+- Actions: `A1(p, t)`, `A2(p, t)`, `A3`
+- Operators: `Init`, `Next`, `O1`, `Spec`
 
 ## Deliverables
 

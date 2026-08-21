@@ -1,171 +1,89 @@
-% Every result macro comes from records/results-macros.tex. The generator reads
-% the audited run, summary, process, task-mix, behavior, structure, and control
-% records in paper/records/. No count below comes from a private trace.
-%
-% One subsection per research question, in the order of Section~\ref{sec:setup},
-% and one figure for each of the first two. The instrument result sits inside
-% RQ1, because it reads the same gate-survival panel.
-\section{Results and discussion}
+\subsection{Results and analysis}
 \label{sec:results}
 
-The plan contains \CampaignRuns{} attempts. \InvalidSubmissions{} submissions
-fail package validation, and \EvaluatorErrors{} runs record evaluator errors.
-The analysis keeps both groups in the denominator. \EquivalencePasses{} runs
-pass all five gates; the accounting limit removes
-\FiveCheckBudgetExclusions{} and leaves \OfficialPasses{} official passes.
-Invalid submissions and evaluator errors are uneven across AI agents, so every
-per-agent rate includes a different nonbehavioral failure term.
+The public record includes all \CampaignRuns{} planned attempts from four
+agent configurations. The official attempt analysis includes
+\EligibleRuns{} eligible attempts. \InvalidSubmissions{} submissions fail
+package validation.
+\EquivalencePasses{} attempts pass all five checks. The accounting rule
+leaves \OfficialPasses{} official passes.
 
-\subsection{RQ1: Pass rate, and where the attempts fail}
+\subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
+
+\textbf{End-to-end semantic success remains low at pass@3.}
+Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all four
+configurations.
 
 \input{figures/rq1-results}
 
-The evaluation records one attempt for every task and AI agent.
-Together, the AI agents pass \OfficialPassRate\% of
-planned attempts. They use \TotalTokens{} recorded tokens and produce
-\OverallEfficiency{} passes per million tokens. The highest AI agent rate
-is \OpusRate\%, but all task-clustered intervals overlap. These records order
-no pair of AI agents.
+Sol solves \SolSolved{} of \SolTasks{} complete groups, for
+\SolPassAtK\% pass@3 (95\% task-cluster interval
+\SolPassAtKRange\%). Terra solves \TerraSolved{} of \TerraTasks{} complete
+groups, for \TerraPassAtK\% (\TerraPassAtKRange\%). Opus solves
+\OpusSolved{} of \OpusTasks{}, for \OpusPassAtK\%
+(\OpusPassAtKRange\%). Sonnet solves \SonnetSolved{} of \SonnetTasks{}, for
+\SonnetPassAtK\% (\SonnetPassAtKRange\%). Across the \AttemptGroups{}
+complete model--task groups, \SolvedAttemptGroups{} pass. The combined rate is
+\OverallPassAtK\% (\OverallPassAtKRange\%). This aggregate describes the four
+tested configurations. It does not estimate one model family.
 
-Successful runs use a median of \PassedMedianTokens{} tokens and
-\PassedMedianSeconds{} seconds. Failed runs use \FailedMedianTokens{} tokens
-and \FailedMedianSeconds{} seconds. The failed-run token median is therefore
-\FailedPassedTokenRatio{} times the successful-run median. This association
-does not show that greater token use causes failure: a difficult task can cause
-both more work and a failed result.
+The attempts use \TotalTokens{} recorded tokens and produce
+\OverallEfficiency{} official passes per million tokens. This measure describes
+cost inside the tested configuration. Provider accounting rules can differ.
 
-\paragraph{Where the attempts fail.}
-Table~\ref{tab:failure-distribution} places every attempt at the first gate
-that rejects it. Two channels carry almost all of the loss, and they are
-different problems.
-Behavior is the larger loss. \BehaviorDisagreements{} of the
-\CompletedBehaviorComparisons{} runs that reach both behavior gates fail a
-direction, and G3 rejects none. The AI agents clear syntax and fail at meaning.
+\paragraph{The behavior checks cause the largest measured loss.}
+G1 accepts \BuildSurvivors{} attempts. G2 and G3 leave
+\MultipleStateSurvivors{} executable, nontrivial outputs. The two
+behavior directions accept \EquivalencePasses{}. Among the G1--G3
+survivors, \BidirectionalMismatch{} attempts both omit required behavior and
+admit extra behavior. Another \ExtraBehaviorOnly{} admit extra behavior
+only, and \RequiredBehaviorOnly{} omit behavior only. Thus, nontrivial
+execution accepts \MultipleStateRate\% of eligible attempts, while
+equivalence accepts \EquivalenceRate\%.
 
-Delivery is the second. \InvalidSubmissions{} attempts reach no gate, including
-\MissingRequiredFileRuns{} that omit a required file, and each first makes a
-median of \InvalidMedianTlcCalls{} TLC calls of its own. The channel runs from
-\MinConfigurationInvalid{} to \MaxConfigurationInvalid{} runs across the four
-AI agents, so it belongs to the AI agent and the harness, not to the task.
-One attempt in five therefore ends with no verdict on the formalization:
-\ValidSubmissionPassRate\% of the \ValidSubmissionRuns{} attempts that receive
-a verdict pass, against \OfficialPassRate\% of all of them.
+\textbf{RQ1 answer.} Sol reaches \SolPassAtK\% pass@3, Terra reaches
+\TerraPassAtK\%, Opus reaches \OpusPassAtK\%, and Sonnet reaches
+\SonnetPassAtK\%. Most outputs that reach semantic evaluation do not match
+the hidden reference. A criterion that stops after nontrivial execution
+substantially overstates semantic success.
 
-Among attempts with a valid submission, the median count of TLC calls rises
-from \PrerequisiteMedianTlcCalls{} for prerequisite failures to
-\BehaviorFailureMedianTlcCalls{} for behavior failures and
-\AllCheckMedianTlcCalls{} for runs that pass all gates. This pattern does not
-establish causation, but it supports earlier model checking rather than more
-unverified generation.
-
-\paragraph{What a weaker acceptance criterion would report.}
-\label{sec:results-instrument}
-This last result reports the evaluator rather than the AI agents.
-Figure~\ref{fig:check-results} follows every planned attempt through the gates.
-G1 accepts \BuildSurvivors{} runs, G2 accepts \ExecutionSurvivors{}, and G3
-leaves \MultipleStateSurvivors{} executable, nontrivial submissions; no scored
-submission fails only G3. Build-and-run acceptance therefore reports
-\MultipleStateRate\% of all attempts where the equivalence check reports
-\EquivalenceRate\%, an overstatement of \BuildBehaviorGap{} percentage points.
-The accounting rule removes a further \BudgetPolicyGap{} points, but it is a
-budget policy, not an acceptance criterion.
-
-Both directions carry the result, and neither is redundant. G4 and G5 read the
-same \MultipleStateSurvivors{} submissions: G4 accepts \RequiredGateRate\% of
-them and G5 \ExtraGateRate\%, rejecting \AnyOmittedBehavior{} and
-\AnyExtraBehavior{} runs, and \OneDirectionOnly{} pass exactly one. A
-cumulative pipeline would hide this symmetry by applying the second direction
-only to the \RequiredGatePasses{} submissions that passed the first. Nor does
-equivalence imply the prerequisites: \EquivalentBlockedRuns{} attempts pass
-both directions and still fail execution of the agent output, because the two
-stages use different finite configurations. Executability is an intermediate
-milestone, and syntax repair and behavior repair are separate tasks.
-
-\textbf{RQ1 answer.} Pass@1 is low, greater recorded expenditure does not
-recover the difficult attempts, and the loss lands on meaning and on delivery
-rather than on syntax. A harness should validate the required output before the
-budget ends, because \InvalidSubmissions{} attempts do the work and still
-return nothing that can be scored.
-
-\subsection{RQ2: Which protocols the AI agents fail}
+\subsubsection{RQ2 (Task characteristics)}
 \label{sec:results-protocols}
+
+\textbf{The configurations solve strongly overlapping task sets.}
+Figure~\ref{fig:rq2} shows pass@3 by protocol family and the union of solved
+tasks.
 
 \input{figures/rq2-results}
 
-The scored tasks divide over \ProtocolFamilies{} protocol families, and
-Figure~\ref{fig:protocol-families} gives the rate of each AI agent inside
-each of them. The spread across families is wide. The best family passes
-\BestFamilyRate\% of its planned attempts over \BestFamilyTasks{} tasks, and
-\ZeroPassFamilies{} family passes no attempt from any AI agent.
+The \TaskCount{} tasks cover \ProtocolFamilies{} protocol
+families. The highest combined rate is \BestFamilyRate\% for
+\BestFamily{}. The four configurations pass at three on
+\UnionPassTasks{} tasks in union. No configuration passes at three on the
+remaining \NeverPassTasks{}. These family rates describe the fixed collection.
+Small family counts and correlated task properties do not support a causal
+claim.
 
-The AI agents differ in level and agree on which families are hard. No AI agent
-reverses the order of the top and the bottom family, and the
-strongest one does not remove the pattern: \texttt{claude-opus-5} passes
-nothing in \LeaderZeroFamilies{} families, holding \LeaderZeroFamilyTasks{}
-tasks and \LeaderZeroFamilyRuns{} attempts. Those three are memory
-reclamation, consensus and replicated state, and election and termination, and
-each must expose several interacting components.
+\textbf{RQ2 answer.} Protocol family is associated with pass@3 in this task
+set. The four configurations also fail on overlapping task sets. The result
+identifies tasks for follow-up studies. It does not explain a model failure.
 
-\paragraph{Interface size, not source contamination.}
-The \SmallInterfaceTasks{} tasks with at most four observable variables pass
-\SmallInterfaceRate\%; the \LargeInterfaceTasks{} larger-interface tasks pass
-\LargeInterfaceRate\%. That \InterfaceSizeGap{}-point gap is the largest split
-we observe. The canonical TLA+ example repository passes \CanonicalRate\%,
-against \OtherSourceRate\% for other public sources, but it also supplies most
-small-interface tasks: inside one interface band its \SourceExposureGap{}-point
-advantage falls to \SmallExposureGap{} and \LargeExposureGap{} points.
-Concurrent tasks pass \ConcurrentRate\%, against \DistributedRate\% for
-distributed tasks. Protocol family, interface size, and domain vary together,
-so no split here identifies a cause. Appendix~\ref{sec:appendix-rq2} gives the
-source and interface task counts.
-
-\paragraph{The AI agents pass the same tasks.}
-Figure~\ref{fig:task-overlap} gives one column to every task that a
-AI agent passes. \NeverPassTasks{} of the \TaskCount{} tasks pass for no AI
-agent, so the four rates come from \UnionPassTasks{} tasks, and
-\texttt{claude-opus-5} alone passes \OpusPasses{} of them. Three more
-AI agents, two of them from a second executor, add the rest. The passes also
-stack rather than spread: a weaker AI agent passes inside the
-leader's task set far more often than beside it.
-
-\textbf{RQ2 answer.} The AI agents fail the protocols that must expose several
-interacting components, and they fail them together. Interface size separates
-the task set; source exposure does not, once one interface band holds it fixed.
-The AI agents differ in level and not in coverage, so a benchmark of this
-kind must report the union of the passes beside the best rate, and a follow-up
-evaluation should repeat each task at a fixed interface size.
-
-\subsection{RQ3: Do failed agents need more budget or better checks?}
+\subsubsection{RQ3 (Repeated-attempt robustness)}
+\label{sec:results-rq3}
 \label{sec:results-failure}
-
-Failed attempts use a median of \FailedMedianTokens{} tokens. Successful
-attempts use \PassedMedianTokens{}. The failed median is
-\FailedPassedTokenRatio{} times the successful median. Successful attempts run
-TLC \PassedMedianTlcCalls{} times at the median. Failed attempts run TLC
-\FailedMedianTlcCalls{} times at the median. More tokens and more TLC calls do
-not separate success from failure in this evaluation.
-
-Most runs do not stop at a hard limit. Only \HardLimitRuns{} of the
-\CampaignRuns{} attempts stop at the tool-call or wall-time limit. The other
-\CompletedGenerationRuns{} attempts complete generation. The accounting limit
-reduces the pass rate by \BudgetPolicyGap{} points. Thus, the measured budget
-does not explain most failures. The experiment does not vary the context
-window. These results do not show whether more context would help.
 
 \input{figures/rq3-results}
 
-The completed behavior checks give a direct target for improvement. The
-evaluator reports \BehaviorVerdictFailures{} solutions that do not match the
-source. Of these solutions, \BehaviorBothMismatch{} both add forbidden
-behavior and omit required behavior. Only \BehaviorExtraOnly{} add behavior
-without omitting it. Only \BehaviorMissingOnly{} omit behavior without adding
-it. Most wrong solutions therefore need checks in both directions.
+Failures usually repeat. Of \AttemptGroups{} complete model--task groups,
+\ZeroPassGroups{} have zero successful attempts,
+\OnePassGroups{} have one, \TwoPassGroups{} have two, and
+\ThreePassGroups{} pass all three attempts. Among the zero-pass groups,
+\StableZeroPassGroups{} have the same first rejection in all three attempts.
+This stability shows that most measured failures
+are not removed by three attempts under the fixed setup.
 
-\textbf{RQ3 answer.} Failed agents need better checks, not only more budget. A
-future agent should create positive examples from the task description. These
-examples should state behavior that the model must allow. The agent should
-also create negative examples. These examples should state behavior that the
-model must reject. The agent should run both sets after each change. This
-evaluation does not test that repair process. A follow-up evaluation must
-compare it with an equal increase in the token budget.
+\textbf{RQ3 answer.} \ZeroPassGroups{} of \AttemptGroups{} groups
+never pass. The first rejection is also stable for most zero-pass groups. This
+result measures repeated failure in this setup. It does not establish a general
+capability limit.

@@ -16,9 +16,9 @@ Checks 4 and 5 read the two comparison directions from
 module with ``Solution``. It uses the behavior contract and finite
 configuration in the task package.
 
-A check the evaluator could not complete gets the verdict
-``infrastructure_error``, and the result names it. An infrastructure failure is
-not a protocol failure, so such a result never counts against the candidate.
+A behavior comparison that uses its declared resource budget gets the verdict
+``resource_limit``. This verdict fails the behavior gate. A broken evaluator
+operation gets ``infrastructure_error``. It never counts against the candidate.
 """
 
 from __future__ import annotations
@@ -30,16 +30,18 @@ from typing import Any
 
 from .. import __version__
 from ..interface import declared_interface, signature
-from ..io import directory_digest
+from ..io import directory_digest, load_model
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
-from ..tla.probe import DEFAULT_TIMEOUT_SECONDS
-from ..tla.behavior import evaluate_task_behavior
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
+from ..tla.behavior import ObservableBehaviorContract, evaluate_task_behavior
 from ..task_package import (
     BEHAVIOR_CONFIG as BEHAVIOR_CONFIG_PATH,
     SOURCE_ADAPTER as SOURCE_ADAPTER_PATH,
+    TASK_FILES,
     TASK_MANIFEST,
 )
 from tla.signatures import parse_signature_parameters
+from tla.semantics import Module, read_module
 from tla.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
@@ -58,21 +60,28 @@ BEHAVIOR_DIRECTIONS: dict[Check, str] = {
     Check.EXTRA_BEHAVIOR: "candidate_behavior_in_source",
 }
 
-#: The behavior verdicts that report a protocol difference. Every other
-#: verdict says the evaluator could not complete the comparison.
+#: The behavior verdicts that give a scored gate result. A resource limit is a
+#: scored failure after the task passed its suitability controls. The legacy
+#: `timeout` value stays readable as the same result.
 _BEHAVIOR_VERDICTS: dict[str | None, CheckVerdict] = {
     "pass": "pass",
     "behavior_mismatch": "fail",
+    "resource_limit": "resource_limit",
+    "timeout": "resource_limit",
 }
 
 _BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
     "pass": "The source comparison agreed in this direction.",
     "fail": "The source comparison found a behavior difference.",
+    "resource_limit": "The comparison used its declared resource limit.",
     "infrastructure_error": "The evaluator could not complete this comparison.",
 }
 
 
-def _candidate_interface_module(interface: DeclaredInterface) -> str:
+def _candidate_interface_module(
+    interface: DeclaredInterface,
+    parameterized_constant_arities: dict[str, int] | None = None,
+) -> str:
     """Force SANY to resolve every required public name at its exact arity.
 
     An action and an operator carry a declared signature, so this module
@@ -90,8 +99,26 @@ def _candidate_interface_module(interface: DeclaredInterface) -> str:
         ("Operator", interface.operators),
     ):
         for value in values:
-            rendered = signature(*parse_signature_parameters(value))
-            lines.append(f"TlaAgentBenchReserved{label}_{rendered} == {rendered}")
+            name, declared_parameters = parse_signature_parameters(value)
+            parameters = [
+                f"TlaAgentBenchReservedParameter{index}"
+                for index in range(1, len(declared_parameters) + 1)
+            ]
+            probe = signature(
+                f"TlaAgentBenchReserved{label}_{name}", parameters
+            )
+            reference = signature(name, parameters)
+            lines.append(f"{probe} == {reference}")
+    for name, arity in sorted((parameterized_constant_arities or {}).items()):
+        parameters = [
+            f"TlaAgentBenchReservedParameter{index}"
+            for index in range(1, arity + 1)
+        ]
+        constant_signature = f"{name}({', '.join(parameters)})"
+        lines.append(
+            f"TlaAgentBenchReservedConstant_{constant_signature} == "
+            f"{constant_signature}"
+        )
     if interface.variables:
         lines.append(
             "TlaAgentBenchReservedObservableVariables == <<"
@@ -100,6 +127,46 @@ def _candidate_interface_module(interface: DeclaredInterface) -> str:
         )
     lines.extend(["", "=" * 64, ""])
     return "\n".join(lines)
+
+
+def _candidate_contract_errors(
+    interface: DeclaredInterface,
+    module: Module,
+    *,
+    required_constants: list[str] | None = None,
+) -> list[str]:
+    """Return candidate declaration-kind errors from the SANY module.
+
+    A candidate can add helper definitions and auxiliary state variables. It
+    cannot add a configuration constant or change a required operator into a
+    constant. Such a module can pass a use-site SANY check but cannot share the
+    finite behavior configuration with the source module.
+    """
+
+    expected_constants = set(
+        interface.constants if required_constants is None else required_constants
+    )
+    candidate_constants = set(module.constants)
+    required_operators = {
+        parse_signature_parameters(value)[0]
+        for value in [*interface.actions, *interface.operators]
+    }
+    missing_constants = sorted(expected_constants - candidate_constants)
+    extra_constants = sorted(candidate_constants - expected_constants)
+    operator_constants = sorted(required_operators & candidate_constants)
+    errors: list[str] = []
+    if missing_constants:
+        errors.append(
+            "missing required constants: " + ", ".join(missing_constants)
+        )
+    if extra_constants:
+        errors.append("extra candidate constants: " + ", ".join(extra_constants))
+    if operator_constants:
+        errors.append(
+            "required operators declared as constants: "
+            + ", ".join(operator_constants)
+        )
+    return errors
 
 
 def _copy_tree_without_overwrite(
@@ -171,8 +238,8 @@ def _behavior_check(
 
     A candidate that SANY rejects reaches no comparison. That failure belongs
     to the candidate. An absent or unknown direction record instead means the
-    evaluator could not complete the comparison, which is an infrastructure
-    error and never a protocol failure.
+    evaluator could not produce a record, which is an infrastructure error.
+    An explicit resource-limit record is a scored gate failure.
     """
 
     if behavior is None:
@@ -202,8 +269,10 @@ def score_task(
     submission_root: Path,
     toolchain: TlaToolchain,
     *,
-    workers: int = 1,
-    behavior_timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = SCORED_EVALUATOR_PROFILE.workers,
+    behavior_timeout_seconds: int = (
+        SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ),
 ) -> TaskResult:
     """Apply the five mandatory checks to one saved candidate."""
 
@@ -213,6 +282,7 @@ def score_task(
     if interface is None:
         raise ValidationFailure("the task package declares no observable interface")
     contract_path, config_path = behavior_reference(task_root)
+    contract = load_model(contract_path, ObservableBehaviorContract)
     bound = execution_configuration(task)
 
     checks: list[CheckResult] = []
@@ -224,7 +294,7 @@ def score_task(
         work = Path(raw)
         shutil.copytree(submission_root, work, dirs_exist_ok=True)
         _copy_tree_without_overwrite(
-            task_root / "public", work, allow_identical=True
+            task_root / TASK_FILES, work, allow_identical=True
         )
         if (work / INTERFACE_MODULE).exists():
             raise ValidationFailure(
@@ -232,12 +302,34 @@ def score_task(
                 f"{INTERFACE_MODULE}"
             )
         (work / INTERFACE_MODULE).write_text(
-            _candidate_interface_module(interface), encoding="utf-8"
+            _candidate_interface_module(
+                interface,
+                contract.parameterized_constant_arities,
+            ),
+            encoding="utf-8",
         )
 
         solution = toolchain.sany("Solution.tla", work)
-        interface = toolchain.sany(INTERFACE_MODULE, work)
-        build_passed = sany_succeeded(solution) and sany_succeeded(interface)
+        interface_result = toolchain.sany(INTERFACE_MODULE, work)
+        contract_errors: list[str] = []
+        if sany_succeeded(solution) and sany_succeeded(interface_result):
+            search_paths = tuple(
+                dict.fromkeys(path.parent for path in sorted(work.rglob("*.tla")))
+            )
+            candidate_module = read_module(
+                work / "Solution.tla",
+                search_paths=search_paths,
+            ).root_module()
+            contract_errors = _candidate_contract_errors(
+                interface,
+                candidate_module,
+                required_constants=contract.constants,
+            )
+        build_passed = (
+            sany_succeeded(solution)
+            and sany_succeeded(interface_result)
+            and not contract_errors
+        )
         checks.append(
             CheckResult(
                 check=Check.PACKAGE_BUILD,
@@ -255,19 +347,17 @@ def score_task(
                         "timed_out": solution.timed_out,
                     },
                     "interface_sany": {
-                        "exit_code": interface.exit_code,
-                        "timed_out": interface.timed_out,
+                        "exit_code": interface_result.exit_code,
+                        "timed_out": interface_result.timed_out,
                     },
+                    "contract_errors": contract_errors,
                 },
             )
         )
 
-        # The candidate names its own finite configuration. A candidate that
-        # declares none has nothing to execute, so the check fails.
-        configuration = (
-            manifest.configurations[0] if manifest.configurations else None
-        )
-        if build_passed and configuration is not None:
+        # The submission contract requires exactly one finite configuration.
+        configuration = manifest.configurations[0]
+        if build_passed:
             result = toolchain.tlc(
                 "Solution.tla",
                 work,
@@ -322,6 +412,7 @@ def score_task(
             toolchain,
             package_root=task_root,
             timeout_seconds=behavior_timeout_seconds,
+            workers=workers,
         )
     for check, direction in BEHAVIOR_DIRECTIONS.items():
         checks.append(_behavior_check(check, direction, behavior))
@@ -332,7 +423,10 @@ def score_task(
     return TaskResult(
         task_id=task.task_id,
         task_digest=directory_digest(task_root),
-        submission_digest=directory_digest(submission_root),
+        submission_digest=directory_digest(
+            submission_root,
+            include_runtime_artifacts=True,
+        ),
         passed=all(item.verdict == "pass" for item in checks),
         infrastructure_error=", ".join(blocked) or None,
         checks=checks,

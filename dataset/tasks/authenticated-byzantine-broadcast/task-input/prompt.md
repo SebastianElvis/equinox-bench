@@ -67,13 +67,12 @@ value, no correct process ever accepts.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `T`, `F`
+- Constants: `F`, `N`, `T`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
-- Required operators: `Init`, `O6`, `Next`, `Spec`,
-  `O13`, `O14`, `O3`, `O2`, `O12`,
-  `O16`, `O15`
+- Actions: `A1(self)`
+- Operators: `Init`, `Next`, `O1`, `O10(self)`, `O11(self)`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17(self)`, `O18(self)`, `O19(self)`, `O2`, `O20(self)`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9(self, includeByz)`, `Spec`
 
 ## Deliverables
 

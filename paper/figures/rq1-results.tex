@@ -1,38 +1,27 @@
-% The RQ1 figure. One figure answers one research question, so both panels sit
-% in one float. Include this file from sections/results.tex with:
-%   \input{figures/rq1-results}
-% It needs the graphicx and subcaption packages, which main.tex loads.
-% Panel (a) comes from src/data_analysis/figures.py and panel (b) from
-% docs/assets/check-results.tex. Rebuild both with:
-%   make figures
+% RQ1 keeps the two-panel result structure. The Python analysis builds both
+% panels from the audited pass@3 run record.
 \begin{figure*}[t]
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figures/effectiveness-efficiency.pdf}
-    \caption{Pass rate and token efficiency over \TaskCount{} attempts per
-    AI agent. Efficiency is official passes per million recorded tokens;
-    failures remain in the denominator. Provider efficiencies are not directly
-    comparable because accounting limits differ
-    (Appendix~\ref{sec:limitations}).}
-    % source: paper/records/clean-task-mix-findings.json; exact values:
-    % paper/records/rq-metrics.md
+    \caption{Pass@3 over complete model--task groups and token efficiency.
+    Efficiency is official passes per million recorded tokens from eligible
+    attempts. Eligible failed attempts remain in the denominator. Provider
+    efficiencies are not directly comparable because accounting limits differ.}
     \label{fig:effectiveness-efficiency}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../docs/assets/check-results}
-    \caption{Gate survival over \TaskCount{} attempts per AI agent.
-    G1--G3 form a chain. The hollow G4 and G5 marks decide opposite inclusions on
-    the same \MultipleStateSurvivors{} submissions; their intersection contains
-    \EquivalencePasses{} equivalent runs. The accounting limit removes
-    \FiveCheckBudgetExclusions{} before pass@1.}
-    % source: paper/records/clean-agent-behavior-insights.json (overall and
-    % by_model behavior_gates); coordinates in docs/assets/check-results.tex
+    \includegraphics[width=\textwidth]{figures/check-survival.pdf}
+    \caption{Check survival over eligible attempts. G1--G3 form a chain. The
+    required and extra behavior marks are separate measures over the same
+    G1--G3 survivors, so the extra mark can exceed the required mark. An
+    official pass satisfies both behavior directions and the accounting limit.}
     \label{fig:check-results}
   \end{subfigure}
-  \caption{RQ1. Every AI agent passes few attempts, and the loss lands on
-  the two behavior gates rather than on syntax.}
+  \caption{RQ1. Pass@3 remains low. The largest attempt-level loss occurs at
+  the two behavior checks.}
   \label{fig:rq1}
 \end{figure*}

@@ -31,12 +31,12 @@ Later status replies report that ID committed or invalid.
 - A committed-status reply is allowed only if the highest-view branch contains
   the same view-tagged transaction at that sequence number and no incompatible
   invalidation has already been recorded.
-- `TruncateLedgerAction` models leader election: choose a branch containing
-  every committed entry, retain a prefix no shorter than the commit sequence,
-  and append it as a new view. Existing branches remain immutable.
-- `StatusInvalidResponseAction` may invalidate a response whose transaction
-  has been overwritten at its sequence, bypassed by a higher committed view,
-  or belongs to a future position already ruled out.
+- A truncation action models leader election. It chooses a branch containing
+  every committed entry. It retains a prefix no shorter than the commit
+  sequence and appends it as a new view. Existing branches remain immutable.
+- An invalid-status response action may invalidate a response whose
+  transaction has been overwritten at its sequence, bypassed by a higher
+  committed view, or belongs to a future position already ruled out.
 - The bounded checker actions additionally enforce history and view limits.
 
 The candidate `Init` must admit the same initial states as the source `Init`.
@@ -62,19 +62,12 @@ form compatible prefixes, and view changes retain every committed entry.
 
 ## Observable Interface
 
-- Constants: `RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
-  TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch, HistoryLimit,
-  ViewLimit`
-- Variables: `V1, V2`
-- Candidate behavior entry points: `Init`, `Next`
-- Required source-compatible operators: `TypeOK, LedgerTypeOK, LedgersMonoProp,
-  MCNextMultiNodeAction, MCSpecMultiNode`
-- Required actions: `RwTxRequestAction, RwTxExecuteAction,
-  RwTxResponseAction, StatusCommittedResponseAction, AppendOtherTxnAction,
-  TruncateLedgerAction, StatusInvalidResponseAction, MCTruncateLedgerAction,
-  MCStatusInvalidResponseAction`
+Expose exactly these required names and signatures.
 
-Names are exact.
+- Constants: `CommittedStatus`, `FirstBranch`, `HistoryLimit`, `InvalidStatus`, `RoTxRequest`, `RoTxResponse`, `RwTxRequest`, `RwTxResponse`, `TxStatusReceived`, `ViewLimit`
+- Variables: `V1`, `V2`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
 
 ## Deliverables
 

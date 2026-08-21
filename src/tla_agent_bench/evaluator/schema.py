@@ -24,11 +24,12 @@ class Check(StrEnum):
     REQUIRED_BEHAVIOR = "required_behavior"
     EXTRA_BEHAVIOR = "extra_behavior"
 
-#: How one check ended. `fail` names a protocol failure that belongs to the
-#: candidate. `infrastructure_error` names a check the evaluator could not
-#: complete. The two must stay distinct, because an infrastructure failure is
-#: not a protocol failure.
-CheckVerdict = Literal["pass", "fail", "infrastructure_error"]
+#: How one check ended. `fail` names a protocol difference that belongs to the
+#: candidate. `resource_limit` names an incomplete behavior comparison that
+#: used its declared resource budget. Both verdicts fail the gate.
+#: `infrastructure_error` names a broken evaluator operation. It stays
+#: distinct because an infrastructure failure is not a candidate failure.
+CheckVerdict = Literal["pass", "fail", "resource_limit", "infrastructure_error"]
 
 
 class CheckResult(StrictModel):
@@ -41,7 +42,7 @@ class CheckResult(StrictModel):
 
 
 class TaskResult(StrictModel):
-    schema_version: str = "3.0"
+    schema_version: str = "4.0"
     task_id: str
     task_digest: Digest
     submission_digest: Digest

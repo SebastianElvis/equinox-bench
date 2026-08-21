@@ -59,9 +59,9 @@ System actions implement the endpoint state machine:
   `FIN-WAIT-1` to consume consecutive `FIN` and `ACKofFIN` messages, emit the
   peer acknowledgement, and move directly to `TIME-WAIT`.
 
-`User` groups user commands, `System` groups ordinary protocol reactions,
-and `Reset` groups the RFC note-three reset behavior. `Next` is their
-disjunction.
+One aggregate action groups user commands. A second aggregate action groups
+ordinary protocol reactions. A third aggregate action groups the note-three
+reset behavior. `Next` is their disjunction.
 
 The finite wrapper's `O3` action constraint forbids further
 active opens, passive opens, or sends; the one active open is represented by
@@ -77,42 +77,31 @@ numbers and the concrete two-MSL timer.
 
 ## Fairness
 
-`Spec` starts in `Init`, allows stuttering over the full state tuple, and
-requires weak fairness of the aggregate `System` action. It also requires weak
-fairness of the aggregate close command from `SYN-SENT`, preventing an
-endpoint from remaining there forever solely because no user close occurs.
+The behavior starts in `Init` and allows stuttering over the full state tuple.
+It requires weak fairness of the aggregate protocol-reaction action. It also
+requires weak fairness of the aggregate close command from `SYN-SENT`. This
+condition prevents an endpoint from remaining there forever solely because no
+user close occurs.
 
 ## Properties
 
-`TypeOK` constrains the three state variables to the domains described above.
-`Inv` states that when the relevant peer queues are empty, two peers agree on
-whether they are established. `Prop` requires every peer that reaches
-`SYN-SENT` eventually to reach `ESTABLISHED`, `LISTEN`, or `CLOSED`.
+The type invariant constrains the three state variables to the domains
+described above. The safety invariant states that two peers agree on whether
+they are established when the relevant peer queues are empty. The liveness
+property requires every peer that reaches `SYN-SENT` eventually to reach
+`ESTABLISHED`, `LISTEN`, or `CLOSED`.
 
-The committed configuration checks `TypeOK`, `Inv`, and `Prop` from `O1`,
-under `O2` and `O3`.
+The committed configuration checks the type invariant, the safety invariant,
+and the liveness property from `O1`, under `O2` and `O3`.
 
 ## Observable Interface
 
-Expose the following names and signatures exactly:
+Expose exactly these required names and signatures.
 
 - Constants: `A`, `B`, `Peers`
-- Variables: `V3`, `V1`, `V2`
-- Required actions and signatures: `PASSIVE_OPEN(local, remote)`,
-  `ACTIVE_OPEN(local, remote)`, `CLOSE_SYN_SENT(local, remote)`,
-  `CLOSE_SYN_RECEIVED(local, remote)`, `SEND(local, remote)`,
-  `CLOSE_LISTEN(local, remote)`, `CLOSE_ESTABLISHED(local, remote)`,
-  `CLOSE_CLOSE_WAIT(local, remote)`, `SynSent(local, remote)`,
-  `SynReceived(local, remote)`, `Listen(local, remote)`,
-  `Established(local, remote)`, `FinWait1(local, remote)`,
-  `FinWait2(local, remote)`, `Closing(local, remote)`,
-  `LastAck(local, remote)`, `TimeWait(local, remote)`,
-  `Note2(local, remote)`, `Note3(local, remote)`
-- Required operators: `O5`, `O4`, `O1`, `O2`,
-  `O3`, `States`, `User`, `System`, `Reset`, `Init`, `Next`,
-  `Spec`, `TypeOK`, `Inv`, `Prop`
-
-Names are exact. Helper operators may be added.
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`
 
 ## Deliverables
 

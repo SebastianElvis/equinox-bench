@@ -1,0 +1,27 @@
+\section{Discussion and conclusion}
+\label{sec:discussion}
+\label{sec:conclusion}
+
+Natural-language-to-TLA+ formalization needs semantic evaluation because an
+executable module can describe the wrong protocol. EQUINOX checks whether the
+generated and source transition systems admit the same observable behavior at
+a finite scope. Nontrivial execution accepts \MultipleStateRate\% of
+attempts, but equivalence accepts only \EquivalenceRate\%. The combined
+pass@3 is \OverallPassAtK\% across the four configurations.
+
+Repeated attempts improve coverage, but most failures remain. Only
+\UnionPassTasks{} of \TaskCount{} tasks pass at three for
+any configuration. Most zero-pass groups also reach the same first rejection
+in all three attempts. More sampling alone therefore does not remove the main
+measured semantic gap.
+
+The results define a research agenda. An agent needs independent behavior
+feedback that tests both required and forbidden behavior. The harness must
+validate the required submission before generation ends. Benchmark coverage
+should grow through new source projects and controlled task variants.
+Controlled interventions must test the effect of a larger token budget and
+more agent feedback.
+
+These conclusions remain bounded. An EQUINOX pass means agreement with one
+published module, over one observable interface, at one finite scope. It does
+not establish unbounded correctness or a unique interpretation of the prose.

@@ -1,0 +1,57 @@
+#!/bin/sh
+# Build an evaluator image from one committed repository revision.
+set -eu
+
+revision="${1:-HEAD}"
+image="${2:-tla-agent-bench:local}"
+platform="linux/arm64"
+
+source_commit="$(git rev-parse --verify "${revision}^{commit}")"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+context="$work/context"
+wheels="$work/wheels"
+mkdir -p "$context" "$wheels"
+
+# The archive excludes each uncommitted file. The archived script derives the
+# wheelhouse from the archived lock file.
+git archive "$source_commit" | tar -x -C "$context"
+evaluator_code_sha256="$(
+  { find \
+      "$context/src/tla" \
+      "$context/src/tla_agent_bench" \
+      -type f -name '*.py' -print; \
+    printf '%s\n' \
+      "$context/docker/Dockerfile" \
+      "$context/docker/compose.yaml" \
+      "$context/java/SanySemantics.java" \
+      "$context/pyproject.toml" \
+      "$context/scripts/build-evaluator-image" \
+      "$context/uv.lock"; } \
+    | LC_ALL=C sort \
+    | while IFS= read -r file; do
+        relative="${file#"$context/"}"
+        printf '%s\0' "$relative"
+        cat "$file"
+        printf '\0'
+      done \
+    | shasum -a 256 \
+    | awk '{print $1}'
+)"
+(
+  cd "$context"
+  ./scripts/fetch-wheels "$wheels"
+)
+
+docker build \
+  --platform "$platform" \
+  --build-context "wheels=$wheels" \
+  --label "org.opencontainers.image.revision=$source_commit" \
+  --label "org.tla-agent-bench.evaluator-code-sha256=$evaluator_code_sha256" \
+  --file "$context/docker/Dockerfile" \
+  --tag "$image" \
+  "$context"
+
+docker image inspect "$image" \
+  --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}}'

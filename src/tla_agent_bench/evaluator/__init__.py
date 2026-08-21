@@ -11,6 +11,7 @@ from .contracts import lint_task_contract
 from .sandbox import (
     SandboxFailure,
     resolve_evaluator_image,
+    resolve_control_image,
     total_evaluator_timeout_seconds,
     redact_result,
     score_in_docker,
@@ -32,6 +33,7 @@ __all__ = [
     "SandboxFailure",
     "ValidationFailure",
     "resolve_evaluator_image",
+    "resolve_control_image",
     "total_evaluator_timeout_seconds",
     "lint_task_contract",
     "redact_result",

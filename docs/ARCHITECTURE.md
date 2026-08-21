@@ -8,11 +8,14 @@ process evaluates an agent on that dataset.
 ![Evaluation](assets/evaluation-flow.svg)
 
 Read the first panel from the external repository to the versioned dataset.
-Read the second panel from left to right through the three numbered stages of
-one evaluation. The evaluation system creates one independent run for each
-selected task and seed. The green area is visible to the agent. The red area stays
-hidden until the agent exits. The red area contains one evaluator. The
-evaluator compares the candidate with the pinned source module of the task.
+The analysis row contains the records that support the dataset properties.
+Read the second panel as two flows. The dataset contains the task input and the
+hidden evaluation data. In the upper flow, the agent executor runs the agent.
+The agent reads the task input and writes the raw results. In the lower flow,
+the evaluator reads the raw results and the hidden evaluation data. It writes
+the pass rate and the token efficiency. The evaluation system creates one
+independent run for each selected task and seed. The green area is visible to
+the agent. The red area stays hidden until the agent exits.
 
 ## Contents
 
@@ -49,7 +52,8 @@ Use these terms in code, data, and documents:
 - The **evaluator** is the authoritative scoring procedure. It uses TLC to
   compare the behavior of the candidate and the scoring reference in both
   directions.
-- A **planned run** is one selected task and seed.
+- A **planned run** is one selected task, seed, agent, model, and reasoning
+  effort.
 - A **run log** is the ordered record of events from one agent run.
 
 Use one term for one meaning. Do not use `evaluator` for the scoring reference,
@@ -77,7 +81,8 @@ The curator builds four directories for each task package:
 
 - `upstream/` contains the immutable imported source files.
 - `analysis/` contains curator records and optional source-run model files. It
-  does not contain task inputs or scoring inputs.
+  does not contain task inputs or scoring inputs. A task-definition review in
+  this directory records a confirmed public prompt defect.
 - `task-input/` contains the prompt, the public interface, and optional files
   and configurations for the agent.
 - `hidden-eval-data/` contains the manifest and private scoring inputs.
@@ -89,10 +94,18 @@ package that omits one file is not eligible for behavior scoring. The
 refactor does not create a missing input for an unqualified task.
 
 The curator imports the pinned source, runs one bounded execution, and writes
-the prompt and the observable interface. These records determine three
-property states in `hidden-eval-data/manifest.yaml`. The metadata builder collects
-the task manifests into the hash-linked index in `dataset/metadata.yaml`. It
-does not compute one general readiness state.
+the prompt and the observable interface. A source-derived control also records
+whether behavior comparison fits the declared budget. A hash-bound negative
+review can record that a prompt is not self-contained. These records determine
+four property states in `hidden-eval-data/manifest.yaml`. The metadata builder
+collects the task manifests into the hash-linked index in
+`dataset/metadata.yaml`. It does not compute one general readiness state.
+
+Before the source-derived control enters the evaluator, the curator stages one
+canonical task copy. It removes the control output record from this copy. It
+sets the derived comparison property and the generated rationale blocks to the
+no-record state. The evaluator and the curator digest this exact copy. A later
+property sync therefore does not make the control record stale.
 
 ```sh
 uv run tlacurator validate-source inventory.yaml \
@@ -135,29 +148,34 @@ and the required prompt sections.
 
 The `tla_agent_bench` package and the `tlabench` command run the benchmark.
 
-The evaluation plan records the dataset metadata hash, property filters,
-agent, language-model configuration, seeds, and agent budgets. The batch
-planner uses the property filters to select task packages. It creates one
-planned run for each selected task and seed.
+The evaluation plan records the dataset metadata hash and property filters.
+It also records the agent, language-model configuration, reasoning effort,
+seeds, and agent budgets. The batch planner uses the property filters to
+select task packages. It creates one planned run for each selected task and
+seed under the fixed agent, model, and reasoning effort.
 
 For each run, the runner creates a random workspace outside the repository. The
 agent sees only the prompt, public files, quick reference, and requested TLA+
 tools. A request service runs the tools in a separate network-disabled
 container. The service handles one request at a time for each run. An agent can
-start concurrent wrapper commands, so their 900-second deadlines can include
-time in the service queue. The public process evidence records the fixed timeout
-event count. It does not record the command or tool output.
+start concurrent wrapper commands. Each tool container gets a 900-second
+execution deadline after it starts. Each wrapper gets a 1080-second response
+deadline after it creates its request. Thus, time in the service queue uses
+part of the wrapper deadline. The request service uses the state of the named
+container as the lifecycle record. It does not use the state of an attached
+Docker client as that record. The public process evidence records the fixed
+timeout event count. It does not record the command or tool output.
 
 The runner can open more than one run at a time. Each run keeps its own
 workspace, so concurrent runs stay independent. A thread pool bounds how many
 run at once. The batch record follows plan order whatever the completion order
 was, so a concurrent batch and a serial batch produce the same record.
 
-An **executor** invokes the agent. One executor contains one agent CLI, one
-language-model configuration, and one reasoning effort. It builds the command
-line and reads the event stream of that CLI. It reports the token and tool
-counts. The supervision loop is the
-same for every executor. It writes the run log, stops the agent at the first
+An **agent executor** invokes an agent. The agent combines one language-model
+configuration, one reasoning effort, and one harness. The harness builds the
+command line and reads the event stream of the agent CLI. The agent executor
+reports the token and tool counts. The supervision loop is the same for every
+agent executor. It writes the run log, stops the agent at the first
 exceeded budget, and returns an execution record. The execution record states
 what the agent did. It makes no benchmark claim.
 
@@ -185,10 +203,11 @@ scorer applies to every submission that reaches them. It writes
 digests, usage, eligibility, a redacted check summary, and the verdict to
 `results/<run>/run.json`.
 
-A check ends with one of three verdicts: `pass`, `fail`, or
-`infrastructure_error`. An infrastructure failure is not a protocol failure, so
-the two stay distinct. A run that names an infrastructure error leaves the
-official denominator. Only a `fail` verdict counts against the candidate. Read
+A check ends with one of four verdicts: `pass`, `fail`, `resource_limit`, or
+`infrastructure_error`. A resource limit is a scored gate failure. An
+infrastructure failure is not a protocol failure, so the two stay distinct. A
+run that names an infrastructure error leaves the official denominator. A
+`fail` or `resource_limit` verdict counts against the candidate. Read
 `docs/EVALUATION.md` for the check list and the exact rule.
 
 An evaluator can also run as a separate stage. `tlabench evaluate` reads a
@@ -211,10 +230,10 @@ incomplete event trace. The derived process contrasts exclude that row. The
 official score and all non-process analyses retain the run.
 
 The aggregator waits for three distinct eligible seeds for each task. It then
-reports mean pass@1, pass@3, and a confidence interval. It also splits the
+reports pass@3 and a task-clustered confidence interval. It also splits the
 same tasks by domain, by difficulty, by safety or liveness, and by weak-memory
-status, and reports pass@1 and pass@3 for each group. The scored run record
-states these four facets, so the report needs no join against the dataset.
+status. It reports pass@3 for each group. The scored run record states these
+four facets, so the report needs no join against the dataset.
 
 ```sh
 uv run tlabench run-task-batch \

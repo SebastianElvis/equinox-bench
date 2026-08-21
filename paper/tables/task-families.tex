@@ -3,19 +3,19 @@
 % (category, domain, dataset_properties.bounded_execution).
 \begin{table}[t]
 \centering
-\caption{The 12 protocol families of the collection. \texttt{Domain} is \texttt{dist.} for distributed and \texttt{conc.} for concurrent; the family fixes it. \texttt{Committed} counts every imported task package and \texttt{Scored} the packages that satisfy bounded execution and enter the score plan. Table~\ref{tab:task-inventory} names the family of every package.}
+\caption{The 12 protocol families of the collection. \texttt{Domain} is \texttt{dist.} for distributed and \texttt{conc.} for concurrent; the family fixes it. \texttt{Committed} counts every imported task package and \texttt{Bounded} the packages that satisfy bounded execution. The current campaign also excludes each known unsuitable task and requires a complete private source-state alias map. It contains 115 packages. Table~\ref{tab:task-inventory} names the family of every package.}
 \label{tab:task-families}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrr@{}}
 \toprule
-Protocol family & Domain & Committed & Scored \\
+Protocol family & Domain & Committed & Bounded \\
 \midrule
-Consensus and SMR & dist. & 23 & 7 \\
+Consensus and SMR & dist. & 23 & 8 \\
 Byzantine agreement & dist. & 17 & 7 \\
 Election and termination & dist. & 27 & 16 \\
 Storage and replication & dist. & 34 & 19 \\
-Reconfiguration & dist. & 25 & 13 \\
+Reconfiguration & dist. & 25 & 12 \\
 Mutual exclusion & conc. & 17 & 13 \\
 Data structures & conc. & 21 & 12 \\
 Scheduling and barriers & conc. & 14 & 13 \\

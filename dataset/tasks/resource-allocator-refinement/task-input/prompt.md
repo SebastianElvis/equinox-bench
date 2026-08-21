@@ -17,17 +17,17 @@ empty.
 
 ## Shared-memory interaction
 
-The concrete protocol admits `Request`, `Allocate`, `Return`, and `Schedule`
-as in the scheduling allocator: unscheduled requesters are appended in an
-arbitrary permutation, and a later scheduled client cannot receive resources
-still requested by an earlier client. The abstract simple allocator observes
-only request and allocation state and permits every corresponding concrete
-state change.
+The concrete protocol lets a client submit a request, receive resources,
+return resources, or extend the schedule. Unscheduled requesters are appended
+in an arbitrary permutation. A later scheduled client cannot receive
+resources that an earlier client still requests. The abstract simple
+allocator observes only request and allocation state. It permits every
+corresponding concrete state change.
 
 ## Transitions
 
-`Allocator` is the concrete scheduling behavior, including its progress
-assumptions. `O1` is the instantiated abstract behavior over the
+The concrete temporal behavior includes the scheduling steps and their
+progress assumptions. `O1` is the instantiated abstract behavior over the
 same constants and shared variables. The refinement obligation requires every
 concrete behavior, with `V2` hidden, to be an abstract behavior.
 
@@ -45,24 +45,20 @@ the refinement must imply.
 
 ## Properties
 
-Preserve the scheduling allocator's complete type, safety, scheduling, and
-progress interface. The checker-facing property is `O1`, the
-abstract temporal behavior that `Allocator` must refine.
+Preserve the complete type, safety, scheduling, and progress requirements.
+The checker-facing property is `O1`. The concrete temporal behavior must
+refine this abstract temporal behavior.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
 - Constants: `Clients`, `Resources`
-- Variables: `V3`, `V1`, `V2`
-- Actions: `Request(c, S)`, `Allocate(c, S)`, `Return(c, S)`, `Schedule`
-- Operators: `SchedulingAllocatorAssumptions`, `TypeInvariant`, `PermSeqs(S)`,
-  `Drop(seq, i)`, `available`, `Range(f)`, `toSchedule`, `Init`, `Next`,
-  `Liveness`, `Allocator`, `ResourceMutex`, `UnscheduledClients`,
-  `PrevResources(i)`, `AllocatorInvariant`, `ClientsWillReturn`,
-  `ClientsWillObtain`, `InfOftenSatisfied`, `Symmetry`, `O1`
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. The
-supplied `O1` module may be instantiated.
+Write an executable module named `Solution` in direct TLA+. Use `O1` as the
+checker-facing refinement property.

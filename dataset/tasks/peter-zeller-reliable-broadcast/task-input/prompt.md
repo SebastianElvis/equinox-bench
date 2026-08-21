@@ -73,20 +73,12 @@ two messages.
 
 ## Observable Interface
 
-Expose exactly these source names:
+Expose exactly these required names and signatures.
 
-- Constants: `Process`, `Message`
-- Variables: `V4`, `V6`, `V7`, `V1`,
-  `V11`, `V10`, `V2`, `V3`,
-  `V5`, `V9`, `V8`
-- State and actions: `Init`, `A1`, `A5`, `A6`,
-  `A3`, `A4`, `A2`, `A7`, `Next`,
-  `Spec`
-- Types and properties: `O5`, `O3`, `O6`, `O8`,
-  `O1`, `O7`, `O2`
-
-Keep parameter lists for the actions that take `self`. Do not rename or omit a
-listed variable, action, or operator. You may add helpers and auxiliary state.
+- Constants: `Message`, `Process`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(self)`, `A2`, `A3(self)`, `A4(self)`, `A5(self)`, `A6(self)`, `A7`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `Spec`
 
 ## Deliverables
 

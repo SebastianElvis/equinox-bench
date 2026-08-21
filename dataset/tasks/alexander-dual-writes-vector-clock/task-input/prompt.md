@@ -95,18 +95,16 @@ counterexample to this property.
 
 ## Observable Interface
 
-Expose constants `Clients`, `Database`, `Cache`, `Null`, and `Ack`; variables
-`V3`, `V4`, `V2`, `V1`, `V7`, `V10`,
-`V6`, `V11`, `V8`, `V9`, and
-`V5`; and operators `O4`, `O7(a,b)`, `merge(clockA,
-clockB)`, `inc(clock,host)`, `vars`, `ProcSet`, `Init`, `SendDatabase(self)`,
-`A2(self)`, `A5(self)`, `A1(self)`, `A8(self)`,
-`A3(self)`, `A4(self)`, `A9(self)`, `A7`, `Next`,
-`Spec`, `O5`, `O1`, and `O2`.
+Expose exactly these required names and signatures.
+
+- Constants: `Ack`, `Cache`, `Clients`, `Database`, `Null`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(self)`, `A2(self)`, `A3(self)`, `A4(self)`, `A5(self)`, `A6(self)`, `A7`, `A8(self)`, `A9(self)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6(clock, host)`, `O7(a, b)`, `O8(clockA, clockB)`, `Spec`
 
 ## Deliverables
 
 Write executable `Solution.tla` in direct TLA+. Preserve the exact
 observable names and action parameters above. If using PlusCal, preserve the
-same client and storage control flow after translation. The local `Json`
-module is available for the trace representation.
+same client and storage control flow after translation. The local module named
+"Json" is available for the trace representation.

@@ -1,9 +1,15 @@
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
+
+import pytest
+import yaml
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
+from tla_agent_bench.executor import AgentKind
+from tla_agent_bench.run.stages import plan_scored_evaluation
 from tla_agent_bench.dataset import (
     DatasetMetadata,
     PropertyName,
@@ -11,6 +17,7 @@ from tla_agent_bench.dataset import (
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
+from tla_dataset_curator.build_metadata import _bounded_behavior_comparison
 from tla_dataset_curator.rationales import synchronized_text
 from tla_dataset_curator.source_inventory import collect_packages, collect_sources
 
@@ -46,7 +53,7 @@ def test_source_inventory_covers_every_task_package() -> None:
             )
 
 
-def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
+def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     """The appendix must enumerate every package and agree with the property."""
 
     packages = collect_packages()
@@ -54,14 +61,48 @@ def test_package_inventory_names_every_task_and_marks_the_scored_set() -> None:
     assert len(packages) == len(manifests)
     assert len({row.task_id for row in packages}) == len(manifests)
 
-    scored = {row.task_id for row in packages if row.scored}
+    bounded = {row.task_id for row in packages if row.bounded}
     expected = {
         task.task_id
         for task in (load_model(manifest, TaskSpec) for manifest in manifests)
         if task.dataset_properties.bounded_execution
         is DatasetPropertyState.SATISFIED
     }
-    assert scored == expected
+    assert bounded == expected
+
+    scored = {row.task_id for row in packages if row.scored}
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+    assert scored == set(plan.task_ids)
+    assert bounded - scored == {
+        "bosco-one-step-core",
+        "linux-qspinlock",
+        "practical-smr-multipaxos",
+    }
+
+
+def test_package_inventory_does_not_score_a_negative_task_definition(
+    tmp_path: Path,
+) -> None:
+    source = ROOT / "dataset/tasks/abstract-thread-barrier"
+    package = tmp_path / "dataset/tasks/abstract-thread-barrier"
+    manifest_source = source / "hidden-eval-data/manifest.yaml"
+    task = load_model(manifest_source, TaskSpec)
+    task.dataset_properties.bounded_execution = DatasetPropertyState.SATISFIED
+    task.dataset_properties.task_definition = DatasetPropertyState.NOT_SATISFIED
+    manifest = package / "hidden-eval-data/manifest.yaml"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(
+        yaml.safe_dump(task.model_dump(mode="json"), sort_keys=False),
+        encoding="utf-8",
+    )
+    for name in ("source-adapter.yaml", "behavior.cfg"):
+        shutil.copy2(source / "hidden-eval-data" / name, manifest.parent / name)
+
+    rows = collect_packages(tmp_path)
+
+    assert len(rows) == 1
+    assert rows[0].bounded
+    assert not rows[0].scored
 
 
 def test_task_rationales_are_deterministic_builder_output() -> None:
@@ -115,15 +156,59 @@ def test_profiles_select_reproducible_subsets() -> None:
     )
 
 
-def test_the_property_set_holds_only_the_three_derived_records() -> None:
+def test_the_property_set_holds_only_the_four_derived_records() -> None:
     """Dropping a property must remove it from every generated record."""
 
     assert {name.value for name in PropertyName} == {
         "source_record",
         "bounded_execution",
+        "bounded_behavior_comparison",
         "task_definition",
     }
     metadata = load_model(METADATA, DatasetMetadata)
     assert all(
         set(record.properties) == set(PropertyName) for record in metadata.tasks
     )
+
+
+def test_behavior_comparison_records_have_the_expected_task_set() -> None:
+    metadata = load_model(METADATA, DatasetMetadata)
+    legacy = {
+        task.task_id
+        for task in metadata.tasks
+        if (
+            ROOT
+            / "dataset/tasks"
+            / task.task_id
+            / "analysis/bounded-behavior-comparison.yaml"
+        ).is_file()
+    }
+    assert legacy == {
+        "asynchronous-termination-abstraction",
+        "bosco-one-step-core",
+        "disruptor-mpmc",
+        "disruptor-spmc",
+        "linux-qspinlock",
+        "unodb-olc-upsert-erase",
+    }
+
+
+def test_resource_limited_behavior_comparison_is_not_satisfied() -> None:
+    package = ROOT / "dataset/tasks/linux-qspinlock"
+    manifest = package / "hidden-eval-data/manifest.yaml"
+    task = load_model(manifest, TaskSpec)
+
+    assert (
+        build_metadata._bounded_behavior_comparison(package, task).state
+        is DatasetPropertyState.NOT_SATISFIED
+    )
+
+
+def test_legacy_scored_planner_preserves_a_frozen_task_identity() -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        task_ids=["linux-qspinlock"],
+    )
+
+    assert plan.task_ids == ["linux-qspinlock"]

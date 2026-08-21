@@ -83,7 +83,7 @@ def submission_digest(submission: Path) -> str:
 
     if not submission.is_dir():
         return "sha256:absent"
-    return directory_digest(submission)
+    return directory_digest(submission, include_runtime_artifacts=True)
 
 
 def submission_dir(run_dir: Path, record: Mapping[str, Any]) -> Path:

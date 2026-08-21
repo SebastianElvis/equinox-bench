@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 495dc37ff62201ff69f18122016989ea34a2515993212011c738d6c77e486598
+  interface_sha256: 3326d63bbd31c1f3038c15ebc6b24e3ab123df9df264b45f8af5bd2ed38ae93f
   source_record_sha256: 3ea5661e2be39d7cb9803015218c46c3ce04db9be8beef7594ec157d5026702d
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/acp/ACP_NB_TLC.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 8
-    operators: 2
+    operators: 4
     variables: 2
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.4491247918922454
+  duration_seconds: 0.14513683400582522
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.4491247918922454
+  duration_seconds: 0.14513683400582522
   entry_module: ACP_NB_TLC.tla
   exhaustive: true
   exit_code: 0
@@ -156,25 +156,25 @@ task_id: nonblocking-atomic-commit
 tlc:
 - action_counts:
     InitNB: 4
-    abortOnTimeout: 1104
-    abortOnTimeoutRequest: 192
+    abortOnTimeout: 1114
+    abortOnTimeoutRequest: 202
     abortOnVote: 1704
     coordBroadcast: 936
-    coordDie: 1813
+    coordDie: 1818
     decideNB: 1920
     detectFault: 64
     forward: 536
     getVote: 192
     makeDecision: 52
-    parDie: 7394
+    parDie: 7414
     preDecide: 880
     preDecideOnForward: 192
-    request: 114
+    request: 124
     sendVote: 6896
   attempted: true
   config: specifications/acp/ACP_NB_TLC.cfg
   distinct_states: 4284
-  duration_seconds: 2.165655584074557
+  duration_seconds: 0.8696197919780388
   entry_module: specifications/acp/ACP_NB_TLC.tla
   exhaustive: true
   exit_code: 0
@@ -182,31 +182,31 @@ tlc:
   states_found: 23988
   stderr_tail: ''
   stdout_tail: "96\n  line 216, col 19 to line 216, col 42 of module ACP_SB: 6896\n\
-    <abortOnVote line 228, col 1 to line 228, col 14 of module ACP_SB>: 29:1704\n\
-    \  line 228, col 22 to line 228, col 41 of module ACP_SB: 18844\n  |line 228,\
-    \ col 22 to line 228, col 35 of module ACP_SB: 17140\n  line 229, col 22 to line\
-    \ 229, col 56 of module ACP_SB: 9098\n  |line 229, col 22 to line 229, col 44\
-    \ of module ACP_SB: 7394\n  |line 229, col 48 to line 229, col 56 of module ACP_SB:\
-    \ 7394\n  line 230, col 22 to line 230, col 44 of module ACP_SB: 6090\n  |line\
-    \ 230, col 22 to line 230, col 35 of module ACP_SB: 4386\n  line 231, col 22 to\
+    <abortOnVote line 228, col 1 to line 228, col 14 of module ACP_SB>: 90:1704\n\
+    \  line 228, col 22 to line 228, col 41 of module ACP_SB: 18884\n  |line 228,\
+    \ col 22 to line 228, col 35 of module ACP_SB: 17180\n  line 229, col 22 to line\
+    \ 229, col 56 of module ACP_SB: 9118\n  |line 229, col 22 to line 229, col 44\
+    \ of module ACP_SB: 7414\n  |line 229, col 48 to line 229, col 56 of module ACP_SB:\
+    \ 7414\n  line 230, col 22 to line 230, col 44 of module ACP_SB: 6110\n  |line\
+    \ 230, col 22 to line 230, col 35 of module ACP_SB: 4406\n  line 231, col 22 to\
     \ line 231, col 45 of module ACP_SB: 5112\n  |line 231, col 22 to line 231, col\
     \ 40 of module ACP_SB: 3408\n  |line 231, col 44 to line 231, col 45 of module\
     \ ACP_SB: 3408\n  line 232, col 22 to line 234, col 22 of module ACP_SB: 1704\n\
     \  line 235, col 22 to line 235, col 45 of module ACP_SB: 1704\n<abortOnTimeoutRequest\
-    \ line 246, col 1 to line 246, col 24 of module ACP_SB>: 73:192\n  line 246, col\
-    \ 32 to line 246, col 51 of module ACP_SB: 17332\n  |line 246, col 32 to line\
-    \ 246, col 45 of module ACP_SB: 17140\n  line 247, col 32 to line 247, col 66\
-    \ of module ACP_SB: 7586\n  |line 247, col 32 to line 247, col 54 of module ACP_SB:\
-    \ 7394\n  |line 247, col 58 to line 247, col 66 of module ACP_SB: 7394\n  line\
-    \ 248, col 32 to line 248, col 49 of module ACP_SB: 4578\n  |line 248, col 33\
-    \ to line 248, col 49 of module ACP_SB: 4386\n  line 249, col 32 to line 249,\
-    \ col 54 of module ACP_SB: 2560\n  |line 249, col 33 to line 249, col 54 of module\
-    \ ACP_SB: 2368\n  line 250, col 32 to line 252, col 32 of module ACP_SB: 192\n\
-    \  line 253, col 32 to line 253, col 55 of module ACP_SB: 192\n<parDie line 280,\
-    \ col 1 to line 280, col 9 of module ACP_SB>: 813:7394\n  line 280, col 17 to\
-    \ line 280, col 36 of module ACP_SB: 24534\n  |line 280, col 17 to line 280, col\
-    \ 30 of module ACP_SB: 17140\n  line 281, col 17 to line 283, col 17 of module\
-    \ ACP_SB: 7394\n  line 284, col 17 to line 284, col 40 of module ACP_SB: 7394\n\
+    \ line 246, col 1 to line 246, col 24 of module ACP_SB>: 76:202\n  line 246, col\
+    \ 32 to line 246, col 51 of module ACP_SB: 17382\n  |line 246, col 32 to line\
+    \ 246, col 45 of module ACP_SB: 17180\n  line 247, col 32 to line 247, col 66\
+    \ of module ACP_SB: 7616\n  |line 247, col 32 to line 247, col 54 of module ACP_SB:\
+    \ 7414\n  |line 247, col 58 to line 247, col 66 of module ACP_SB: 7414\n  line\
+    \ 248, col 32 to line 248, col 49 of module ACP_SB: 4608\n  |line 248, col 33\
+    \ to line 248, col 49 of module ACP_SB: 4406\n  line 249, col 32 to line 249,\
+    \ col 54 of module ACP_SB: 2580\n  |line 249, col 33 to line 249, col 54 of module\
+    \ ACP_SB: 2378\n  line 250, col 32 to line 252, col 32 of module ACP_SB: 202\n\
+    \  line 253, col 32 to line 253, col 55 of module ACP_SB: 202\n<parDie line 280,\
+    \ col 1 to line 280, col 9 of module ACP_SB>: 964:7414\n  line 280, col 17 to\
+    \ line 280, col 36 of module ACP_SB: 24594\n  |line 280, col 17 to line 280, col\
+    \ 30 of module ACP_SB: 17180\n  line 281, col 17 to line 283, col 17 of module\
+    \ ACP_SB: 7414\n  line 284, col 17 to line 284, col 40 of module ACP_SB: 7414\n\
     <Action line 329, col 11 to line 331, col 44 of module ACP_SB>\n  line 329, col\
     \ 11 to line 331, col 44 of module ACP_SB: 4284\n  |line 330, col 11 to line 331,\
     \ col 44 of module ACP_SB: 17136\n  ||line 330, col 14 to line 330, col 45 of\
@@ -232,7 +232,7 @@ tlc:
     \ 45\nEnd of statistics.\n23988 states generated, 4284 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 19.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 5 and the 95th percentile is 3).\nFinished in 01s at (2026-08-02 09:16:56)\n"
+    \ 6 and the 95th percentile is 3).\nFinished in 00s at (2026-08-12 20:18:09)\n"
   timed_out: false
   violation: null
 toolchain:

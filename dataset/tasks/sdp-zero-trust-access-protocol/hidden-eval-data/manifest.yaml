@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: sdp-zero-trust-access-protocol
-prompt_version: '1.2'
+prompt_version: '1.4'
 split: unassigned
 domain: distributed
 category: reconfiguration_topology_coordination
@@ -14,6 +14,7 @@ source_record:
   - specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
   documents:
   - specifications/SDP_Verification/README.md
+  - specifications/SDP_Verification/Specifying and Verifying SDP Protocol Based Zero Trust Architecture Using TLA+.pptx
   module_search_paths: []
   external_sources:
   - source_id: community-modules
@@ -63,6 +64,11 @@ local_files:
   local_path: upstream/specifications/SDP_Verification/README.md
   sha256: 0a906e4c069f13bdf2ad4d2ac2c5a85415f07ddef072d9ae8cd1df3c253a7bbc
 - source_id: primary
+  role: document
+  source_path: specifications/SDP_Verification/Specifying and Verifying SDP Protocol Based Zero Trust Architecture Using TLA+.pptx
+  local_path: upstream/specifications/SDP_Verification/Specifying and Verifying SDP Protocol Based Zero Trust Architecture Using TLA+.pptx
+  sha256: 4e01625ba05c9933e56f9ddadec94158b5c4474d6194f623a948e33534e2df53
+- source_id: primary
   role: config
   source_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
   local_path: upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
@@ -87,5 +93,6 @@ notes: Byte-preserving import of the improved SDP model and its configured safet
   The reconstruction prompt paraphrases the source specification and paper description.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: satisfied
-  task_definition: satisfied
+  bounded_execution: unknown
+  bounded_behavior_comparison: unknown
+  task_definition: not_satisfied

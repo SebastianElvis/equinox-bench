@@ -70,11 +70,12 @@ managers must not reach inconsistent final outcomes.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `RM`, `Acceptor`, `Majority`, `Ballot`
-- Variables: `V3`, `V1`, `V2`
-- Required operators: `O4`, `O5`, `O6`, `O7`
+- Constants: `Acceptor`, `Ballot`, `Majority`, `RM`
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O10(bal, rm)`, `O11(acc)`, `O12(rm)`, `O13(rm)`, `O14(rm)`, `O15(rm)`, `O16(m)`, `O2(S)`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8(bal, rm)`, `O9(acc)`
 
 ## Deliverables
 

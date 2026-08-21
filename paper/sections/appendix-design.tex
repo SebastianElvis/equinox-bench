@@ -51,17 +51,18 @@ behavior roots.
 The three property states also keep different results separate.
 \texttt{not\_satisfied} means that a current hash-linked analysis refutes a
 property. \texttt{unknown} means that the available record cannot settle it.
-Table~\ref{tab:suitability} gives the complete property matrix. The planner
-selects the 118 packages that satisfy bounded execution and then verifies that
-they also satisfy the other two properties.
+Table~\ref{tab:suitability} gives the complete property matrix. A total of
+118 packages satisfy bounded execution. One lacks a complete private
+source-state alias map. The campaign excludes two more because their bounded
+behavior comparison is \texttt{not\_satisfied}. It therefore selects
+\TaskCount{} tasks.
 % source: dataset/metadata.yaml (summary block);
 % src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
 
 \begin{table}[h]
 \centering
 \caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. The 118 packages that satisfy bounded execution enter the score
-plan.}
+sums to 207. The migrated pass@3 campaign contains \TaskCount{} tasks.}
 \label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -70,25 +71,27 @@ plan.}
 Property & Satisfied & Not sat. & Unknown \\
 \midrule
 \texttt{source\_record}        & 201 &   0 &   6 \\
-\texttt{bounded\_execution}    & 118 &  82 &   7 \\
-\texttt{task\_definition}      & 206 &   0 &   1 \\
+\texttt{bounded\_execution}    & 118 &  81 &   8 \\
+\texttt{bounded\_behavior\_comparison} & 4 & 2 & 201 \\
+\texttt{task\_definition}      & 205 &   1 &   1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The diagnostic uses the pinned TLA+ Tools 1.7.4, a 60-second SANY timeout,
 eight TLC workers, 16\,GB of memory, and 600 seconds of TLC per configuration.
-Of the 89 packages that do not satisfy bounded execution, 82 have a measured
-refutation and seven remain unknown. Six unknown packages declare no observable
-interface, and one reaches its TLC timeout before that check.
+Of the 89 packages that do not satisfy bounded execution, 81 have a measured
+refutation and eight remain unknown. Six unknown packages declare no observable
+interface. One reaches its TLC timeout before that check. One has a stale
+bounded record after its source import changed.
 
 Table~\ref{tab:bounded} applies the diagnostic causes in order and counts each
-package once. The 33 timeouts depend on the declared budget and machine. The
-remaining 56 failures do not change with a larger timeout. Seventeen packages
+package once. The 32 timeouts depend on the declared budget and machine. The
+remaining 57 outcomes do not change with a larger timeout. Seventeen packages
 attempt no TLC configuration: 14 declare no finite configuration, and three
 fail at SANY first.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml; recomputed over all
-% 207 packages on 2026-08-05
+% 207 packages on 2026-08-12
 
 \begin{table}[h]
 \centering
@@ -101,13 +104,14 @@ deadlocks and one safety violation.}
 \toprule
 First blocking cause & Packages \\
 \midrule
-TLC timeout at 600\,s               &  33 \\
+TLC timeout at 600\,s               &  32 \\
 Required action not reached         &  16 \\
 No observable interface declared    &   6 \\
 No finite configuration to run      &  14 \\
 Entry-module or configuration error &  12 \\
 Deadlock or property violation      &   4 \\
 SANY failure                        &   4 \\
+Stale bounded-execution record      &   1 \\
 \midrule
 Total                               &  89 \\
 \bottomrule
@@ -145,7 +149,7 @@ training data.
 
 Prompt sufficiency is a separate release question. If no submission passes a
 task, the curators examine the prompt and its documentation mapping before they
-call the task hard. Reporting public-source exposure as a limitation does not
+call the task hard. Reporting public-source contamination as a limitation does not
 replace these prompt controls.
 % source: docs/DATASET.md sections 1, 4, and 5
 
@@ -158,7 +162,7 @@ Generation ends before the evaluator mounts the hidden source. The language
 model process cannot read or write the repository.
 % source: docs/ARCHITECTURE.md; docs/EVALUATION.md sections 1 and 2
 
-The build gate generates an interface module for the agent output. It asks SANY
+The build check generates an interface module for the agent output. It asks SANY
 to resolve every required action and operator at its declared arity. The same
 interface defines the observable projection for both behavior directions. An
 agent output can therefore use a different internal representation without
@@ -166,15 +170,15 @@ changing the comparison contract.
 % source: src/tla_agent_bench/evaluator/scoring.py;
 % src/tla_agent_bench/interface.py
 
-Every TLC invocation uses its declared timeout. The execution gate uses the
+Every TLC invocation uses its declared timeout. The execution check uses the
 host worker setting. Each two-model behavior comparison uses one TLC worker to
 avoid contention for local TLC resources. The container launcher derives an
 outer deadline from the three declared TLC limits and a cleanup margin. The
 outer deadline cannot preempt a healthy inner stage.
 
 A package validator rejects symbolic links, path traversal, undeclared files,
-unexpected file types, an incorrect entry module, and filename collisions with
-the evaluator. The scoring container has no network access, drops Linux
+an incorrect entry module, and filename collisions with the evaluator. The
+scoring container has no network access, drops Linux
 capabilities, and bounds its processes, CPUs, and memory. Its image fixes
 Python 3.12.11 and Java 21 by image hash. Public results retain tool versions,
 image hashes, limits, and verdicts. They remove source module names, private
@@ -184,9 +188,9 @@ paths, hidden expressions, TLC traces, and counterexample states.
 \subsection{Source projects and task packages}
 \label{sec:appendix-sources}
 
-The 207 committed packages import 52 projects. The 118 scored tasks come from
-37 of those projects. Each manifest records the project URL, the immutable
-revision, every imported path and SHA-256 hash, and the license record.
+The 207 committed packages import 52 projects. The \TaskCount{} scored tasks
+come from 36 of those projects. Each manifest records the project URL, the
+immutable revision, every imported path and SHA-256 hash, and the license record.
 Validation recomputes the hashes.
 
 The canonical TLA+ example repository supplies 83 packages. All three official
@@ -195,7 +199,7 @@ repositories supply 102 packages, while 36 of the 52 repositories supply at
 most two. A total of 37 packages import a separately licensed external source,
 and each dependency has its own revision, file list, hashes, and license
 record. Section~\ref{sec:appendix-rq2} reports the narrower source split over
-the 118 scored tasks.
+the \TaskCount{} scored tasks.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 Table~\ref{tab:dataset-scale} reports the scale of the imported specifications
@@ -204,7 +208,7 @@ reports both root-module lines and all primary-source lines.
 
 \begin{table}[h]
 \centering
-\caption{Task-package scale. Prompt statistics use the 206 packages with a
+\caption{Task-package scale. Prompt statistics use the 205 packages with a
 satisfied task definition. Source statistics exclude separately licensed
 external modules.}
 \label{tab:dataset-scale}
@@ -234,9 +238,7 @@ their archive SHA-256 so that the private source record remains reproducible.
 Table~\ref{tab:source-inventory} lists each source project and pinned revision.
 Table~\ref{tab:source-modules} lists the shared TLA+ module libraries.
 Table~\ref{tab:task-inventory} lists every committed task package, its root
-module, its protocol family, and whether it enters the score plan. A reader can
-therefore map a public task record to its source project and exact revision.
+module, its protocol family, and whether it satisfies bounded execution. A
+reader can therefore map a public task record to its source project and exact
+revision.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
-
-\input{tables/source-inventory}
-\clearpage

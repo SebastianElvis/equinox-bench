@@ -6,20 +6,22 @@ terms and the two-process overview.
 
 ![Benchmark evaluation system run](assets/evaluation-flow.svg)
 
-Read the figure from left to right through the three numbered stages of one
-evaluation. The dataset on the left supplies one task package per task. Each
-package has a task input and hidden evaluation data. The hidden evaluation data
-is the pinned source module, the source adapter, and the finite configuration
-that the evaluator reads. Stage 1 runs the agent in the agent harness. Stage 2
-applies the evaluator to the saved submission. Stage 3 reports the result. The
-green area is visible to the agent. The red area stays hidden until the agent
-exits.
+Read the figure as two flows. The dataset contains the task input and the hidden
+evaluation data. In the upper flow, the agent executor runs the agent. The agent
+reads the task input and writes the raw results. The raw results contain the
+TLA+ module and the token-use record. In the lower flow, the evaluator reads
+the raw results and the hidden evaluation data. The hidden evaluation data
+contains the pinned source module, the source adapter, and the finite
+configuration. The evaluator writes the pass rate and the token efficiency.
+The green area is visible to the agent. The red area stays hidden until the
+agent exits.
 
-The evaluation system opens one planned run per task and seed. In each run, it
-gives the agent the task input, observes the returned submission, sends the
-saved submission to the evaluator, and records the verdict. It then opens more
-runs until every task and seed has run. The evaluation system gives the hidden
-evaluation data to the evaluator only, and only after it saves the candidate.
+The evaluation system opens one planned run per task and seed under a fixed
+agent, model, and reasoning effort. In each run, it gives the agent the task
+input, observes the returned submission, sends the saved submission to the
+evaluator, and records the verdict. It then opens more runs until every task
+and seed has run. The evaluation system gives the hidden evaluation data to
+the evaluator only, and only after it saves the candidate.
 
 The evaluation system can open more than one run at a time. `--jobs` sets the
 maximum number. Each
@@ -42,10 +44,9 @@ Section 4 describes when to use each shape.
 
 ## 1. Scoring contract
 
-Report the task-macro pass rate as the primary aggregate. Also report the
-pooled eligible-run pass rate for comparison with saved pilot records. A check
-that produced no result fails the task unless the evaluator reports an
-infrastructure error.
+Report pass@k as the only aggregate; [Repeated runs](#repeated-runs) states the
+rule. A check that produced no result fails the task unless the evaluator
+reports an infrastructure error.
 
 The scoring reference is the pinned source module that the task package
 imported byte for byte. The evaluator compares the candidate with that module. No
@@ -89,25 +90,88 @@ module. It uses the private source adapter in
 A task package without both files has no scoring reference, and the evaluator
 reports an error.
 
+#### Binding a name that the configuration overrides
+
+The finite configuration binds names that the two compared modules do not
+declare the same way, so one reader decides for both. `ModuleNames.of` asks
+SANY what each instantiated module declares as a constant and what it defines,
+and the wrapper binds each name accordingly:
+
+- a module that declares the name as a constant takes an INSTANCE
+  substitution, because TLA+ needs every declared constant of an instantiated
+  module substituted;
+- a module that defines the name takes a module-scoped TLC override, because
+  TLC refuses an override for a name that its module does not define;
+- a module that does neither is not named in the configuration at all.
+
+The source adapter states the binding. `config_scope_substitutions` binds a
+declared constant. An operator override needs `exported_operator_substitutions`
+with a target that the wrapper owns, either a `config_scope_operators` entry or
+a name from `config_scope_extends` listed in `config_scope_exported_operators`.
+
+A source root reaches a name through EXTENDS as readily as it declares one, and
+a bare `INSTANCE` of a module that declares its own variables needs those
+variables substituted at every level. The wrapper generator follows both. A
+source that does neither renders exactly as before.
+
 An official scored task must also map the complete source state to generated
 public variable aliases. The default scored planner excludes a task without
 `source_variables`. A task with inherited or auxiliary state stays outside the
 official tier until the alias-aware projection supports that state.
+
+The campaign task-set migration also requires `task_definition: satisfied`.
+A current negative task-definition review therefore excludes the task before
+the migration freezes the new identities. A stale review gives `unknown` and
+also stays outside the migrated task set. A frozen legacy plan keeps its
+fail-closed identity check. The task-definition filter, the private-reference
+check, and the negative-evidence check produce the current 115-task set.
+
+The default planner excludes explicit
+`not_satisfied` evidence and admits `unknown` evidence. This rule produces the
+current 115-task set. An explicit task list can preserve an older frozen plan.
+A new strict experiment must use `--require-behavior-suitability`. This option
+selects only tasks whose property is `satisfied`. The plan records this
+requirement.
+The schema 4.0 field is optional in old plans. A missing field means `false`.
+A legacy plan file omits the field, so an old strict reader can still read it.
+A preserved plan must use the same policy as the command.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
 required operator, so a wrong arity fails the package.
 
-### Infrastructure errors
+An auxiliary module can have the name of an imported private task module only
+when its bytes equal the one pinned module with that declared name. Validation
+rejects changed bytes and an ambiguous source module name. This rule lets a
+source-derived control carry its exact dependency closure. It does not publish
+the private dependency in `task-input`.
 
-A check ends with one of three verdicts: `pass`, `fail`, or
-`infrastructure_error`. An infrastructure failure is not a protocol failure, so
-the two must stay distinct. A TLC crash, a TLC timeout, an absent direction
-record, or an evaluator container failure gives `infrastructure_error`. The
-result then names the blocked checks in `infrastructure_error`, the run record
-carries the same text in `evaluator_error`, and the run leaves the denominator.
-Only a `fail` verdict counts against the candidate.
+A behavior gate reports `not_run` when a failed prerequisite blocks the
+comparison. This verdict is not a behavior mismatch. The positive-control
+aggregate marks behavior equivalence as not assessed.
+
+### Resource limits and infrastructure errors
+
+A check ends with one of four verdicts: `pass`, `fail`, `resource_limit`, or
+`infrastructure_error`. A `resource_limit` verdict means that a behavior
+comparison used its declared timeout, graph-size limit, or product-state
+limit. This verdict fails the applicable behavior gate. The run stays in the
+denominator. Task suitability controls must show that the source-derived
+positive control finishes under the same limits before the campaign starts.
+This rule prevents candidate-specific state growth from changing eligibility.
+
+An `infrastructure_error` means that an evaluator operation failed. A TLC
+crash, a parse failure, an absent direction record, or an evaluator container
+failure gives this verdict. The result names the blocked checks in
+`infrastructure_error`. The run record carries the same text in
+`evaluator_error`. The run leaves the denominator because an infrastructure
+failure is not a candidate failure.
+
+A confirmed Docker memory kill is a resource limit. The wrapper inspects the
+container OOM state before it removes the container. It gives all five checks
+`resource_limit` when Docker reports an OOM kill. A generic exit 137 does not
+prove an OOM kill. It stays an infrastructure error.
 
 A candidate whose package does not build reaches no comparison. That is a
 `fail`, because nothing about the evaluator went wrong.
@@ -120,20 +184,63 @@ check bound and the two source comparisons, with cleanup margin. This outer
 deadline is not a second fixed per-task scoring budget and must never be
 shorter than the declared inner work.
 
-The host `--workers` setting is forwarded into the container and applied to the
-execution check. Allocating CPUs to the container without forwarding this
-setting would silently leave TLC single-threaded and make declared stage
-timeouts depend on the invocation path. Each source comparison runs one TLC
-worker, because a two-model composition contends for local TLC resources.
+The behavior timeout is also a scored comparison limit. A direct comparison
+that reaches this timeout gives `resource_limit`. A full-graph comparison gives
+the same verdict when graph extraction reaches this timeout, the graph exceeds
+the declared file-size limit, or trace inclusion reaches the product-state
+limit. Do not increase a finite bound or a resource limit after you inspect a
+candidate result. A timeout outside the evaluator process, such as a container
+failure, stays an `infrastructure_error`.
+
+The scored profile uses 8 TLC workers and 600 seconds for each behavior
+direction. The evaluator container has 8 CPUs and 16 GB of memory. Java uses
+a 12 GB maximum heap. This leaves 4 GB for Python, graph parsing, and container
+overhead. The profile also limits one graph to 512 MiB and trace inclusion to
+1,000,000 product states. The source-derived suitability control uses the same
+evaluator code and profile. Its record stores the immutable image that ran.
+A score-bound plan stores the scored-profile digest and two image digests.
+The profile digest binds all scored resource values. One image digest binds
+the ordered root filesystem layers. The runtime-image digest binds these
+layers, the normalized image configuration, the operating system, and the
+architecture. The normalization excludes only the source-revision label.
+Thus, an evidence-only image can have a different image ID after its revision
+label changes. Its runtime-image digest stays equal. Scoring requires the
+current evaluator-code label and all three plan digests. Reconciliation applies
+the same checks. It also rejects a worker count or timeout outside the scored
+profile.
+
+The score binding is independent of behavior-suitability selection. A migrated
+legacy subset can bind exact scoring without claiming that unknown tasks passed
+the controls. A behavior-suitability plan must carry the score binding.
+
+The host `--workers` setting is forwarded into the container. The execution
+check and each behavior-comparison TLC process use this setting. The behavior
+comparison runs its TLC processes in series. It never runs the source graph,
+the candidate graph, or the two direct comparison directions at the same time.
+Allocating CPUs to the container without forwarding this setting would leave
+TLC single-threaded and make a declared timeout depend on the invocation path.
 
 ### Repeated runs
 
-Report pass@1 as the primary result. A campaign with three fixed seeds can also
-report pass@3. Confidence intervals use the implementation in `statistics.py`.
-It resamples tasks and available run seeds hierarchically. The task is the
-independent unit. Do not report a run-level interval over correlated runs as
-inferential. `clopper_pearson_interval` gives an exact per-task interval. It is
-descriptive because the runs of one task are not a sample from a population.
+Report pass@k as the only result. The campaign runs three fixed seeds on each
+task, so k is 3. One configuration and one task make one attempt group, and the
+group counts as solved when any of its three attempts passes. A group that
+holds fewer than three distinct seeds reaches no pass@k value, and the record
+counts it apart instead of dropping it in silence.
+
+The report command uses k=3 by default. Use `--k 20` only for a separate
+follow-up campaign whose plan contains 20 attempt identities for each selected
+task. Keep that campaign in separate result roots. Do not change the frozen
+pass@3 plans.
+
+Do not report an attempt-level rate as a second result. The runs of one task
+are correlated, so a rate over attempts answers a different question and two
+reported rates invite the reader to pick one.
+
+Confidence intervals use `task_cluster_bootstrap_ci` in `statistics.py`. It
+resamples tasks and holds each task's outcome fixed, because the seeds of one
+task already produced that outcome. The task is the independent unit. The
+interval measures sensitivity to task selection within this benchmark.
 
 The archived two-seed pilot predates this rule. Its repeated-run agreement is a
 historical diagnostic. Do not report it as pass@3 or as reliability.
@@ -154,9 +261,8 @@ domain groups, and the domain groups after canonical examples are removed.
 Treat these groups as descriptive. They are not controlled causal effects.
 
 Breakdowns must include domain, difficulty, safety or liveness, and
-weak-memory status. Each breakdown reports pass@1 over the same eligible
-tasks. A repeated-run campaign can also report pass@3 over complete seed
-groups. Every facet comes from the scored run record: `domain`,
+weak-memory status. Each breakdown reports pass@k over the same complete
+attempt groups. Every facet comes from the scored run record: `domain`,
 `difficulty`, `has_liveness`, and `category`. A task is a weak-memory task
 when its category is `weak_memory`.
 
@@ -188,6 +294,10 @@ uv run tlabench run-agent dataset/tasks/anonymous-001 \
 
 uv run tlabench run-agent dataset/tasks/anonymous-001 \
   --agent claude --model claude-fable-5 --effort high --run-seed 1
+
+uv run tlabench run-agent dataset/tasks/anonymous-001 \
+  --agent opencode --model zai-coding-plan/glm-5.3 \
+  --effort high --run-seed 1
 ```
 
 `run-task-agent` and `run-task-batch` are the diagnostic mode. They take an
@@ -197,10 +307,10 @@ may run a separate behavior evaluator process; that evaluator process result is 
 official score. `README.md` and `ARCHITECTURE.md` show the batch command
 because it drives the current dataset work, not because it scores a run.
 
-An executor contains one agent CLI, one language-model configuration, and one
-reasoning effort. The
-`--agent` option selects the executor. The `--model` and `--effort` options
-override the defaults of that executor. The runner records all three values in
+An agent combines one language-model configuration, one reasoning effort, and
+one harness. The agent executor invokes and supervises that agent. The
+`--agent` option selects the agent configuration. The `--model` and `--effort`
+options override its defaults. The runner records all three values in
 `run.json`. Omit `--effort` to use the default for the agent: `max` for Codex
 and `high` for Claude.
 
@@ -214,10 +324,25 @@ container uses `--network none`, 8 CPUs, 16 GB RAM, and no capabilities.
 
 The request service handles one SANY or TLC request at a time for each run.
 An agent can start more than one wrapper command at the same time. Each wrapper
-starts its 900-second deadline when it creates the request. Time in the service
-queue therefore uses part of that deadline. A wrapper timeout is process
-evidence. It is not an official evaluator verdict. The public process artifact
-stores only the count of these fixed timeout events.
+starts its 1080-second response deadline when it creates the request. Time in
+the service queue and bounded Docker control operations use part of that
+deadline. The service gives the tool container a separate 900-second execution
+deadline after the container starts. The additional wrapper time does not
+increase the tool execution budget.
+
+The service creates a named container and keeps it until it reads the exit
+status and logs. The Docker daemon can finish an operation while its client
+stays open. Therefore, the service uses the state of the named container as
+the lifecycle record. It starts the container, inspects its state, waits for a
+terminal state, reads standard output and standard error, and then removes the
+container. The service stops and reaps a Docker client that stays open after
+the container reaches a terminal state. A stop request force-removes the named
+container and waits for the request-service thread.
+
+A wrapper timeout or a container timeout is process evidence. It is not an
+official evaluator verdict. The public process artifact stores only the count
+of these fixed timeout events. It does not store the tool output or the Docker
+client state.
 
 The benchmark does not check a run on host capacity. The container CPU and
 memory settings are a declared runtime profile, not a scored limit and not an
@@ -235,11 +360,33 @@ for. A pilot run measured 255,960 tokens with cache reads and 61,014
 without, so the accounting rule decides eligibility more than the agent
 does. Report the rule with any token number.
 
-The two providers report cache usage differently, so the evaluation system cannot apply
-one subtraction to both. Claude reports fresh input, cache creation, and cache
-reads as disjoint fields. Codex reports `input_tokens` as the whole prompt and
-`cached_input_tokens` as the cached part of it, so the evaluation system subtracts the
-cached part to reach fresh input. Measured on the same seven runs, the
+To score only selected agent configurations, pass only their result roots to
+`reconcile-evaluation` and start at the score stage. This command does not
+start an agent and does not read another result root:
+
+```sh
+uv run tlabench reconcile-evaluation \
+  results/k3-sol=codex,gpt-5.6-sol,max \
+  results/k3-terra=codex,gpt-5.6-terra,max \
+  --seed 1 --seed 2 --seed 3 \
+  --from score --through score \
+  --preserve-existing-plans \
+  --workers 8 \
+  --behavior-timeout-seconds 600 \
+  --evaluator-image IMAGE_ID
+```
+
+Run scoring serially when wall-clock checks apply. Do not score one agent
+configuration at the same time as generation for another configuration.
+
+The three harnesses report cache usage differently, so the evaluation system
+does not apply one rule to all event streams. Claude reports fresh input,
+cache creation, and cache reads as disjoint fields. OpenCode reports fresh
+input, cache writes, cache reads, output, and reasoning as disjoint fields in
+each finished step. The evaluation system adds all fields except cache reads.
+Codex reports `input_tokens` as the whole prompt and `cached_input_tokens` as
+the cached part of it, so the evaluation system subtracts the cached part to
+reach fresh input. Measured on the same seven runs, the
 uncorrected rule reports 452,653 to 816,809 tokens and the corrected rule
 reports 62,253 to 91,842. A benchmark that skips this correction makes one
 provider look an order of magnitude more expensive than another.
@@ -264,8 +411,8 @@ An official run must have all of the following:
 - separate evaluator result.
 
 Provider capacity failures and missing provider responses are ineligible and
-must be rerun with the same language-model configuration and run seed. Budget
-terminations,
+must be rerun with the same agent, model, reasoning effort, and run seed.
+Budget terminations,
 malformed packages, and behavior failures are eligible failed attempts and
 remain in the denominator. No failure is silently replaced by a fallback
 model.
@@ -317,11 +464,13 @@ forwarded through the Docker boundary. The container CPU quota and TLC worker
 count are separate controls and both are recorded by the scoring invocation.
 
 The Python validator rejects symbolic links, path traversal, undeclared files,
-unexpected file types, incorrect entry modules, and evaluator/submission
-filename collisions. A submission may include a byte-identical copy of a
+oversize packages, incorrect entry modules, and evaluator/submission filename
+collisions. A submission may include a byte-identical copy of a
 task-supplied public module so that local module resolution works; altered
 copies and all private-file collisions are rejected. These checks are defense
 in depth and do not replace the container boundary.
+The validator also rejects standard-module shadow files and reserved runtime
+artifact paths. It requires exactly one declared `.cfg` file.
 
 The private service must redact the pinned source module names, the behavior
 contract, the counterexample states of the two source comparisons, the
@@ -356,13 +505,19 @@ plan records that scoring smoke after finalization.
 
 - Python 3.12.11 slim Bookworm base, digest-pinned in `docker/Dockerfile`;
 - Eclipse Temurin Java 21 JRE, digest-pinned in `docker/Dockerfile`;
+- Eclipse Temurin Java 21 JDK build stage, digest-pinned in
+  `docker/Dockerfile`;
 - TLA+ Tools 1.7.4 with SHA-256
   `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`;
 - `tla-agent-bench` evaluator installed from the committed `pyproject.toml`
-  and `src/` tree.
+  and `src/` tree;
+- Python runtime and build dependencies from the committed `uv.lock`, with
+  the selected wheel hashes checked before installation.
 
-The build requires network access to fetch the pinned TLA+ Tools JAR. Scoring
-uses `docker run --network none`, a read-only root filesystem, dropped
+The build script requires network access to fetch the hash-checked Python
+wheels. Docker also fetches the digest-pinned base images and the pinned TLA+
+Tools JAR. Python package installation reads only the named wheelhouse context.
+Scoring uses `docker run --network none`, a read-only root filesystem, dropped
 capabilities, a PID limit, and explicit CPU and memory limits.
 
 ### Reproduction and inspection
@@ -382,6 +537,20 @@ The expected inspection result is:
 ```text
 sha256:0ca6fc015dd57862d97133e83e832ff23fdfd276d51e5a38f57e47a671c5ed58
 ```
+
+Build each new evaluator image with the repository build script. Commit the
+source first. The script archives that commit, derives the Linux ARM64
+wheelhouse from its lock file, and supplies the wheelhouse as a named build
+context. It records the full commit in the image label.
+
+```sh
+./scripts/build-evaluator-image HEAD tla-agent-bench:local
+```
+
+The script checks each downloaded wheel against `uv.lock`. The Dockerfile
+checks the selected wheel hashes again during installation. The Dockerfile
+also checks the TLA+ Tools JAR against its fixed SHA-256 value. The image build
+does not read an uncommitted source file or resolve a Python dependency.
 
 The scoring stage resolves a mutable image tag to this image ID before it
 validates a submission. It records the immutable reference on the run. The
@@ -434,12 +603,148 @@ four resumable stages: `plan`, `generate`, `score`, `report`. Use `--from` and
 its input from the result root, so `--from score` applies the evaluator to
 archived submissions and `--from report` re-derives every rate from records
 alone. A run record that names a different run is an error and not a cache
-hit. Generation and scoring stay separate, which is what makes a re-score
-possible after an evaluator change; add `--rescore` to force it.
+hit. The plan records the effective reasoning effort. Generation and scoring
+reject a record that omits that effort or records a different effort.
+Generation and scoring stay separate, which is what makes a re-score possible
+after an evaluator change; add `--rescore` to force it.
 
 The two modes make different claims. `evaluate` applies diagnostic evaluators,
 so every record it writes pins `official_pass` to `None`. The `score` stage
 applies the official evaluator, so its record can claim `official_pass`.
+
+### 4.1.1 The reported campaign
+
+The reported pass@3 campaign uses frozen plans with the same 115 tasks and
+three attempt identities. Its migration removed three known unsuitable tasks
+from the old 118-task plan. One result root holds one configuration:
+
+```sh
+tlabench run-evaluation results/k3-opus \
+  --agent claude --model claude-opus-5 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
+tlabench run-evaluation results/k3-sonnet \
+  --agent claude --model claude-sonnet-5 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
+tlabench run-evaluation results/k3-sol \
+  --agent codex --model gpt-5.6-sol --effort max \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
+tlabench run-evaluation results/k3-terra \
+  --agent codex --model gpt-5.6-terra --effort max \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
+```
+
+Run the OpenCode and GLM-5.3 experiment in a separate result root. Freeze the
+current default 115-task set before generation:
+
+```sh
+tlabench run-evaluation results/k3-glm53 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
+  --through plan
+
+tlabench run-evaluation results/k3-glm53 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
+  --preserve-existing-plan --from generate --through generate
+```
+
+After generation finishes, score the saved candidates:
+
+```sh
+tlabench run-evaluation results/k3-glm53 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
+  --preserve-existing-plan --from score
+```
+
+Each frozen plan contains 345 runs, one for each task and attempt identity.
+Every run takes the
+official limits: 5,400 seconds, 300 agent tool calls, a 20,000,000-token
+ceiling, and a 250,000-token accounting limit.
+
+Add `--behavior-timeout-seconds 600` to every command. The source state graph of
+a large task needs more than the 120-second default, and a source that runs out
+of budget produces an evaluator infrastructure error rather than a verdict. The
+budget is a ceiling, so a small task still finishes in seconds.
+
+Do not score while generation runs. Generation holds the processors, every
+check timeout is a wall-clock value, and a starved container reports an
+infrastructure error for a candidate that nothing is wrong with. The effect is
+plain in the timing: `abstract-thread-barrier` scores in about two seconds on
+an idle host and took three to five minutes beside eight generating agents. Run
+`--through generate` for the whole campaign first, and score afterwards.
+
+A score that a contended host produced is not a measurement. Re-score it with
+`--rescore` rather than keeping it.
+
+Add `--preserve-existing-plan` when you run one of the four commands again.
+The option validates the saved plan against the current task packages. It does
+not replace the frozen task set. The command reuses each run that already has a
+terminal record. It does not generate or score that identity again.
+
+Add `--through generate` to stop before scoring. Generation reads no behavior
+contract, so it can finish while an evaluator repair is still in progress.
+`--from score` then applies the evaluator to the archived submissions without
+paying for generation again.
+
+Reconcile provider failures and evaluator failures with the same comparison
+budget as the campaign:
+
+```sh
+tlabench reconcile-evaluation \
+  results/k3-opus=claude,claude-opus-5,high \
+  results/k3-sonnet=claude,claude-sonnet-5,high \
+  results/k3-sol=codex,gpt-5.6-sol,max \
+  results/k3-terra=codex,gpt-5.6-terra,max \
+  --seed 1 --seed 2 --seed 3 \
+  --generation-retry-limit 3 \
+  --scoring-retry-limit 3 \
+  --preserve-existing-plans \
+  --behavior-timeout-seconds 600
+```
+
+The `--preserve-existing-plans` option validates each saved plan against the
+current task packages. It does not replace the frozen task set. The
+reconciliation command keeps a declared limit outcome. It moves a
+provider or CLI failure to its quarantine directory and runs that identity
+again. It also retries an evaluator infrastructure error. It must use the
+campaign comparison budget. A smaller budget changes the measurement.
+
+The generation retry limit applies to each run identity during one command.
+The default value is three. The command preserves the last failed attempt in
+the quarantine and stops with an error when an identity reaches the limit.
+Inspect and correct a deterministic provider, CLI, or harness failure before
+you start a new reconciliation command. This limit prevents an unattended
+command from making an unlimited number of paid generation requests.
+
+The scoring retry limit also applies to each run identity during one command.
+The default value is three. The command keeps the last evaluator record and
+stops with an error when an identity reaches the limit. Inspect and correct a
+deterministic evaluator, container, or host failure before you start a new
+reconciliation command. This limit prevents an unattended command from
+repeating the same scoring failure without a limit.
+
+The command resolves the requested evaluator image to one immutable image ID
+before scoring starts. It treats a record from a different evaluator image as
+unsettled. It scores that submission again with the requested image. Thus, the
+final matrix cannot silently reuse a score from an earlier evaluator build.
+
+Add `--through generate` to settle only the generation matrix. Take the
+generation snapshot after that command exits. Then run the command again
+without this option to settle the evaluator records.
+
+Finalize the four roots together:
+
+```sh
+tlabench snapshot-generation results/k3-opus results/k3-sonnet \
+  results/k3-sol results/k3-terra
+tlabench finalize-campaign results/k3-opus results/k3-sonnet \
+  results/k3-sol results/k3-terra
+```
+
+`finalize-campaign` reads the task set, the run count, and the attempt count
+from the four plans. It refuses a campaign whose roots do not share one task
+set and one seed set, so a partial rerun cannot reach the reported numbers.
 
 ### 4.2 Concurrency
 
@@ -506,8 +811,8 @@ Create a public checkpoint while generation or scoring is in progress:
 uv run tlabench snapshot-generation results/<campaign>/*
 ```
 
-This command writes the current generation records, exact declared submission
-files, and count-only process evidence to `paper/records/`. The generation checkpoint
+This command writes the current generation records, public-safe declared
+submission files, and count-only process evidence to `paper/records/`. The generation checkpoint
 keeps the terminal status, resource counts, budget status, submission status,
 agent version, limits, task features, and run times. It removes raw paths,
 prompts, event logs, stderr, tool output, submission text, and evaluator
@@ -516,7 +821,7 @@ retry artifact preserves an attempt that the reconciliation stage replaces.
 The checkpoint records generation eligibility before scoring. A later
 evaluator infrastructure error does not change that field.
 
-Preserve the exact declared agent submission files in a separate public record:
+Preserve public-safe declared agent submission files in a separate public record:
 
 ```sh
 uv run tlabench export-agent-submissions \
@@ -524,13 +829,13 @@ uv run tlabench export-agent-submissions \
   --output paper/records/clean-agent-submissions.json
 ```
 
-This record stores UTF-8 files as text and other declared files as base64. It
-does not store prompts, event logs, tool requests, evaluator records, or
-workspace paths. It rejects symbolic links and unsafe paths. An invalid
-submission directory can exceed the evaluator limits because of undeclared
-scratch files. In that case, the record archives only the declared files. It
-keeps the full scorer digest and adds a digest for the archived files. The
-public artifact audit verifies both digests and every run identity.
+This record stores public-safe UTF-8 files as text and public-safe binary files
+as base64. It omits an arbitrary auxiliary file or private-looking text. It
+stores a SHA-256 for each omitted declared file. The private raw repository
+stores all bytes. The public record does not store prompts, event logs, tool
+requests, evaluator records, or workspace paths. It rejects symbolic links and
+unsafe paths. It keeps the full scorer digest and adds a digest for the public
+files. The public artifact audit verifies the digests and every run identity.
 
 The process evidence stores one count-only row for each run. It retains the
 public identity, outcome, failure signature, submission status, and declared

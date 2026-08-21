@@ -46,12 +46,12 @@ or a reachable node whose parent is a neighbor exactly one level closer.
 
 ## Observable Interface
 
-- Constants: `Nodes, Root, MaxCardinality`
-- Variables: `V3, V2, V1`
-- Required operators: `Nbrs(n), TypeOK, Init, Next, Spec, PostCondition,
-  Safety, Liveness`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact. Auxiliary helper operators are allowed.
+- Constants: `MaxCardinality`, `Nodes`, `Root`
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2(n)`, `O3`, `O4`, `O5`, `Spec`
 
 ## Deliverables
 

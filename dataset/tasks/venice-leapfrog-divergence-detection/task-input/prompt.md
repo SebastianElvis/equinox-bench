@@ -31,7 +31,7 @@ data keys and control key. `V3` counts submitted data writes.
 Initially there are no submitted data writes or divergence flags. Each
 source-replica counter starts at one. Both logs contain one zero-vector control
 record. Scan indexes start at one, high-water marks start at zero, and all key
-records start with the value `null` and zero counters.
+records start with the value `"null"` and zero counters.
 
 ## Communication
 
@@ -57,34 +57,35 @@ every source replica.
 
 Preserve the two exact top-level source action boundaries.
 
-- `DeliverWrite` increments `V3`, chooses a source, key, and value, then
-  nondeterministically performs `SymmetricWrite`, `AsymmetricWrite`, or
-  `EventuallyConsistentWrite`.
-- `LeapFrogCompare` performs `DeliverControlWrite`, computes the new
-  `V6` result from the previously saved per-key scan state,
-  and performs `UpdateLeapFrogStates`.
+- The write-delivery action increments `V3` and chooses a source, key, and
+  value. It then nondeterministically performs a symmetric write, an
+  asymmetric write, or an eventually consistent write.
+- The comparison action delivers a control write. It computes the new `V6`
+  result from the previously saved per-key scan state. It then updates the
+  comparison scan state.
 
-`Next` chooses either action. Preserve the source helper operators and their
-parameters, including the source spelling `SelectCompeteingColo(colo)`.
+`Next` chooses either action. Preserve each described helper operation and its
+parameters. The helper that selects a competing replica takes one replica
+parameter.
 
 ## Faults
 
-`AsymmetricWrite` is the modeled permanent replication fault. An eventually
-consistent write is not a fault: it creates an asymmetric log history but
-converged replica data and must not be reported as divergence. Do not model
-crashes, Byzantine behavior, log corruption, conflict-resolution internals,
-or more than the two compared replicas.
+The asymmetric write is the modeled permanent replication fault. An
+eventually consistent write is not a fault. It creates an asymmetric log
+history but converged replica data. The checker must not report it as
+divergence. Do not model crashes, Byzantine behavior, log corruption,
+conflict-resolution internals, or more than the two compared replicas.
 
 ## Fairness
 
-The behavior permits stuttering and applies weak fairness only to
-`LeapFrogCompare`. There is no fairness requirement for `DeliverWrite`.
+The behavior permits stuttering. It applies weak fairness only to the
+comparison action. The write-delivery action has no fairness requirement.
 
 ## Properties
 
-`Safe` requires the checker never to report divergence while
-`V5` is false. `Live` requires permanent detection eventually, and
-from then on always, after `V5` becomes true.
+The safety property requires the checker never to report divergence while
+`V5` is false. The liveness property requires permanent detection eventually,
+and from then on always, after `V5` becomes true.
 
 The exact model-checking wrapper also supplies two state constraints:
 `O3` keeps `V3` no greater than `MAX_WRITES`, and
@@ -95,27 +96,12 @@ with a new finite scope.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `COLOS`, `KEYS`, `VALUES`, `MAX_WRITES`
-- Variables: `V2`, `V4`, `V5`, `V6`,
-  `V7`, `V9`, `V8`,
-  `V10`, `V1`, `V3`
-- Actions: `DeliverWrite`, `LeapFrogCompare`
-- Core operators: `Init`, `Next`, `Spec`, `Safe`, `Live`, `vars`,
-  `leapfrogVars`, `comparingReplicas`, `controlKey`, `controlValue`,
-  `temporaryValue`, `null`
-- Write and comparison helpers: `MergeRowReplicaCounters(r1, r2)`,
-  `MergeKVRecords(r1, r2)`,
-  `BuildWALRecord(newKey, newValue, newreplicaCounters)`,
-  `SymmetricWrite(sourceColo, newKey, newValue)`,
-  `AsymmetricWrite(sourceColo, newKey, newValue)`,
-  `EventuallyConsistentWrite(sourceColo, conflictingColo, newKey, newValue)`,
-  `SymmetricWriteWithFullVector(newKey, newValue)`,
-  `UpdateLeapFrogStates`, `DeliverControlWrite`, and
-  `SelectCompeteingColo(colo)`
-- Wrapper operators: `O3`, `O2`,
-  `O1`
+- Constants: `COLOS`, `KEYS`, `MAX_WRITES`, `VALUES`
+- Variables: `V1`, `V10`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`
 
 ## Deliverables
 

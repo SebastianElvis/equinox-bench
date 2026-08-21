@@ -1,99 +1,145 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
 
-from data_analysis.macros import generate
+from data_analysis.macros import (
+    MODELS,
+    _attempt_groups,
+    _complete_attempt_groups,
+    _feature_group,
+    _format_median,
+    _leading_model,
+    _signed_percentage_gap,
+    _task_outcome_counts,
+)
+from data_analysis.repeat import parse_repeat_robustness
 
 
-def _record(name: str) -> dict[str, object]:
-    return json.loads((Path("paper/records") / name).read_text(encoding="utf-8"))
-
-
-def _inputs() -> dict[str, dict[str, object]]:
-    summary = _record("clean-evaluation-summary.json")
-    findings = _record("clean-task-mix-findings.json")
-    if "all_task_effectiveness_efficiency" not in findings:
-        findings["all_task_effectiveness_efficiency"] = {
-            "overall": {},
-            "by_model": {
-                model: {
-                    "total_tokens": record["resources"]["total_tokens"],
-                    "successful_runs_per_million_tokens": record["resources"][
-                        "successful_runs_per_million_tokens"
-                    ],
-                }
-                for model, record in summary["by_agent"].items()
-            },
+def test_rq2_feature_rates_use_pass_at_three() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": "task-a",
+            "seed": seed,
+            "official_pass": model == "claude-opus-5" and seed == 3,
         }
-    return {
-        "audit": _record("clean-evaluation-audit.json"),
-        "summary": summary,
-        "findings": findings,
-        "insights": _record("clean-agent-behavior-insights.json"),
-        "runs": _record("clean-evaluation-runs.json"),
-        "process": _record("clean-agent-process.json"),
-        "structure": _record("clean-candidate-structure.json"),
-        "positive_controls": _record("reference-calibration.json"),
-        "negative_controls": _record("behavior-control-calibration.json"),
-    }
+        for model in MODELS
+        for seed in (1, 2, 3)
+    ]
+    record = _feature_group(
+        rows=rows,
+        features={"task-a": {"selected": True}},
+        predicate=lambda feature: feature["selected"] is True,
+    )
+
+    assert record["runs"] == 12
+    assert record["passes"] == 1
+    assert record["groups"] == 4
+    assert record["solved"] == 1
+    assert record["rate"] == 0.25
 
 
-def test_generate_creates_the_required_result_macros() -> None:
-    text = generate(**_inputs())
+def test_pass_at_three_excludes_an_incomplete_eligible_group() -> None:
+    rows = [
+        {
+            "model": "claude-opus-5",
+            "task": "task-a",
+            "seed": seed,
+            "eligible_for_official_score": seed != 2,
+        }
+        for seed in (1, 2, 3)
+    ]
 
-    assert "\\newcommand{\\CampaignRuns}" in text
-    assert "\\newcommand{\\OfficialPassRate}" in text
-    assert "\\newcommand{\\CanonicalRate}" in text
-    assert "\\newcommand{\\SolEfficiency}" in text
-    assert "\\newcommand{\\BehaviorCheckFailures}" in text
-    assert "\\newcommand{\\PositiveControlsBuilt}" in text
-    assert "\\newcommand{\\CompleteProcessTraces}" in text
-    assert "\\newcommand{\\OpusEquivalencePasses}{24}" in text
-    assert "\\newcommand{\\OpusRuns}{118}" in text
-    assert "\\newcommand{\\SonnetRuns}{118}" in text
-    assert "\\newcommand{\\SolRuns}{118}" in text
-    assert "\\newcommand{\\TerraRuns}{118}" in text
-    assert "\\newcommand{\\OfficialPassRate}{12.1}" in text
-    assert "\\newcommand{\\BuildSurvivors}{302}" in text
-    assert "\\newcommand{\\CompletedGenerationRuns}{456}" in text
-    assert "\\newcommand{\\HardLimitRuns}{16}" in text
-    assert "\\newcommand{\\BehaviorVerdictFailures}{109}" in text
-    assert "\\newcommand{\\BehaviorBothMismatch}{92}" in text
-    assert "\\newcommand{\\BehaviorExtraOnly}{11}" in text
-    assert "\\newcommand{\\BehaviorMissingOnly}{6}" in text
-    assert "\\newcommand{\\TotalTokens}{82,423,160}" in text
-    assert "\\newcommand{\\OpusEvaluatorErrors}{20}" in text
-    assert "\\newcommand{\\SolEvaluatorErrors}{26}" in text
-    assert "\\newcommand{\\ProtocolFamilies}{11}" in text
-    assert "\\newcommand{\\LeaderZeroFamilies}{3}" in text
-    assert "\\newcommand{\\PairedStructureTasks}{24}" in text
-    assert "\\newcommand{\\PairedDefinitionsFailLarger}{5}" in text
-    assert "\\ResultPreviewfalse" in text
+    assert _complete_attempt_groups(rows, 3) == {}
 
 
-def test_generate_supports_a_draft_preview() -> None:
-    inputs = _inputs()
-    inputs["findings"].pop("all_task_effectiveness_efficiency")
-
-    text = generate(**inputs, preview=True)
-
-    assert "\\ResultPreviewtrue" in text
-    assert "\\newcommand{\\OpusEfficiency}" in text
+def test_rq2_gaps_preserve_direction() -> None:
+    assert _signed_percentage_gap(0.15, 0.35) == pytest.approx(-20.0)
+    assert _signed_percentage_gap(0.60, 0.20) == pytest.approx(40.0)
 
 
-def test_generate_reports_evaluator_errors_as_failed_attempts() -> None:
-    text = generate(**_inputs())
+def test_rq2_leader_comes_from_pass_at_three() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": task,
+            "official_pass": model == "gpt-5.6-terra" and seed == 3,
+        }
+        for model in MODELS
+        for task in ("task-a", "task-b")
+        for seed in (1, 2, 3)
+    ]
 
-    assert "\\newcommand{\\EvaluatorErrors}{73}" in text
-    assert "\\newcommand{\\OfficialPasses}{57}" in text
+    assert _leading_model(_attempt_groups(rows)) == ("gpt-5.6-terra", 1)
 
 
-def test_generate_rejects_an_invalid_audit() -> None:
-    inputs = _inputs()
-    inputs["audit"]["valid"] = False
+def test_rq2_task_counts_use_configuration_outcomes() -> None:
+    rows = [
+        {
+            "model": model,
+            "task": task,
+            "official_pass": (
+                task == "all" and seed == 1
+            )
+            or (
+                task == "some"
+                and model == "claude-opus-5"
+                and seed == 1
+            ),
+        }
+        for task in ("all", "some", "none")
+        for model in MODELS
+        for seed in (1, 2, 3)
+    ]
 
-    with pytest.raises(ValueError, match="audit is not valid"):
-        generate(**inputs)
+    assert _task_outcome_counts(
+        _attempt_groups(rows), {"all", "some", "none"}
+    ) == (1, 1, 1)
+
+
+def test_the_final_paper_build_rejects_preview_macros() -> None:
+    makefile = Path("paper/Makefile").read_text(encoding="utf-8")
+    main = Path("paper/main.tex").read_text(encoding="utf-8")
+
+    macro_rule = makefile.split("$(RESULT_MACROS):", 1)[1].split("\n\n", 1)[0]
+    assert "--preview" not in macro_rule
+    assert "||" not in macro_rule
+    assert "-halt-on-error" in makefile
+    assert r"\ifResultPreview" in main
+    assert r"\PackageError{equinox}" in main
+
+
+def test_an_empty_result_group_has_no_median() -> None:
+    assert _format_median([], "tool_timeout_events") == "not applicable"
+
+
+def test_repeat_metrics_use_the_same_public_run_rows() -> None:
+    rows = []
+    for model in MODELS:
+        for task in ("stable", "mixed"):
+            for seed in (1, 2, 3):
+                rows.append(
+                    {
+                        "model": model,
+                        "task": task,
+                        "seed": seed,
+                        "official_pass": task == "mixed" and seed == 3,
+                        "submission_valid": True,
+                        "evaluator_error": None,
+                        "checks": {
+                            "package_build": "pass",
+                            "execution": "pass",
+                            "multiple_state": "pass",
+                            "required_behavior": "fail",
+                            "extra_behavior": "fail",
+                        },
+                        "budget_compliant": True,
+                    }
+                )
+
+    series = parse_repeat_robustness({"runs": rows}, tuple(MODELS))
+
+    assert all(record.multiplicity == (1, 1, 0, 0) for record in series)
+    assert all(record.stable_zero_pass == 1 for record in series)

@@ -171,7 +171,7 @@ def discover_runs(
     wanted = set(run_ids)
     discovered: list[DiscoveredRun] = []
     failures: list[EvaluationOutcome] = []
-    for path in sorted(results_root.rglob("run.json")):
+    for path in sorted(results_root.glob("*/run.json")):
         run_dir = path.parent
         run_id = run_dir.name
         task_id = "unknown-task"

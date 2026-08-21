@@ -68,16 +68,12 @@ separates failed reservations from committed and pending state.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Key`, `LBA`, `Reader`, `MaxTxn`, `MaxSnapshots`, `NONE`
-- Variables: `V7`, `V1`, `V8`, `V6`, `V5`,
-  `V3`, `V2`, `V9`, `V4`
-- Actions: `A7(k)`, `A2`, `A8`, `A9`,
-  `A4(k)`, `A1`, `A5`, `A3`, `A6`
-- Operators: `Init`, `Next`, `Spec`, `O7`, `O4`,
-  `O3`, `O10`, `O1`,
-  `O14`, `O11`
+- Constants: `Key`, `LBA`, `MaxSnapshots`, `MaxTxn`, `NONE`, `Reader`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A2`, `A3`, `A4(k)`, `A5`, `A6`, `A7(k)`, `A8`, `A9`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8(lba)`, `O9(r)`, `Spec`
 
 ## Deliverables
 

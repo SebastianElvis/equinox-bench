@@ -25,16 +25,61 @@ records. A package that then satisfies bounded execution enters the score plan.
 
 ## The evaluator reports 73 infrastructure errors
 
-The final matrix counts 73 attempts as failures because the evaluator did not
-reach a verdict. These errors affect 38 tasks. Four tasks report an error for
-all four configurations: `chameneos-concurrency-game`,
-`lamport-fast-mutual-exclusion`, `simplified-fast-paxos`, and
-`unodb-olc-upsert-erase`. The binary rule keeps the denominator fixed, but an
-evaluator error does not prove that the candidate protocol is wrong.
+Closed for the reported campaign. The 73 errors had four causes, and each one
+was a defect in the evaluation system rather than a candidate failure.
 
-To close: find the root cause of the infrastructure error, repair it, and score
-the 73 saved candidates again. The saved submissions make this a scoring-stage
-re-run, not a generation re-run.
+A TLC evaluation error that a candidate causes, such as a state encoded as a
+record where the source uses a tuple, was read as an infrastructure error. It
+is a behavior mismatch.
+
+Ten task adapters did not declare a binding that their `behavior.cfg` states,
+so TLC rejected the generated wrapper config for every candidate on those
+tasks.
+
+The wrapper generator assumed that the source root declares every name it uses,
+and that the source and the candidate declare a name the same way. Neither
+holds. A name reached through EXTENDS, a name inside a nested unnamed INSTANCE,
+and a name the source defines while the candidate declares it all failed.
+
+The source comparison had one fixed budget of 120 seconds for each direction.
+A large source state graph needs more, and the timeout became an infrastructure
+error rather than a verdict.
+
+To watch: nothing statically checks that every name in a task's `behavior.cfg`
+resolves in the generated wrapper. A curator lint over the rendered wrapper and
+config would catch this whole defect family without running TLC.
+
+## Six tasks exceed the behavior comparison budget
+
+Open until strict controls replace the six legacy records. The dataset now
+records the `bounded_behavior_comparison` property. A new scored plan uses
+`--require-behavior-suitability`. The first frozen plan keeps its historical
+task identities. It does not change after scoring.
+
+The behavior comparison enumerates the whole state graph of the source and of
+the candidate, then compares the observable traces. Six tasks declare a finite
+scope that bounded execution satisfies but that this comparison does not.
+
+`linux-qspinlock` shows the shape. SANY accepts both modules. Both TLC runs
+then reach the 600-second budget and stop, the source graph at 30,764 distinct
+states with 4,893 states still on the queue and the queue still growing. A
+larger budget does not close that gap, and the candidate graph behaves the
+same way, so caching the source graph would not help either. The other five are
+`asynchronous-termination-abstraction`, `bosco-one-step-core`,
+`disruptor-mpmc`, `disruptor-spmc`, and `unodb-olc-upsert-erase`, which time
+out on their positive controls.
+
+This is a dataset-suitability defect, not an evaluator defect, and it predates
+the repairs: three of the four `linux-qspinlock` runs of the reported campaign
+recorded the same infrastructure error. Every attempt on these tasks stays in
+the denominator as a failed attempt, so the reported rate never counts them as
+passes.
+
+For each new experiment, require this property to be `satisfied`. The 113
+bounded tasks without negative evidence remain `unknown`. Complete their
+records before a new plan admits them. Do not shrink a declared finite bound to
+make a task fit. A bound invented to satisfy a check is not a bound the source
+states.
 
 ## The evaluator cannot score 60 of the 200 negative controls
 
@@ -51,18 +96,17 @@ formalization checks the private behavior witnesses, and no blinded review
 checks them either. A failure direction identifies extra or omitted behavior;
 it does not identify a root cause.
 
-## Each configuration makes one attempt on each task
+## Public sources and task properties that vary together
 
-The evaluation reports pass@1. Neither executor sets a temperature, and neither
-provider exposes a sampling seed, so a repeat run is not reproducible and the
-four configurations carry no reliability order.
+Every imported source is public, so prompt isolation cannot remove
+training-data exposure. Source, interface size, and protocol structure vary
+together, so their outcome splits identify no cause.
 
-To close: run k attempts on each task and report pass@k. Note the cost: one
-configuration over 118 tasks is one full generation campaign.
+To close: vary interface size inside one protocol family, and report verdict
+coverage beside the rate.
 
-Two parts of this item do not close. Every imported source is public, so prompt
-isolation cannot remove training-data exposure. Source, interface size, and
-protocol structure vary together, so their outcome splits identify no cause.
+The former item on this heading, that each configuration made one attempt, is
+closed. The campaign now runs three attempts on each task and reports pass@3.
 
 ## The process evidence is post-hoc
 

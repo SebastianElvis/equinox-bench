@@ -39,9 +39,12 @@ Expose `O13`, `O11`, `O6`, `O5`, and refinement
 
 ## Observable Interface
 
-Expose constant `N`; variables `V1`, `V2`, `V4`, `V3`; `Init`,
-`Next`, `Spec`, and every Properties operator. The wrapper must retain the
-Apalache type annotations and instance relationship.
+Expose exactly these required names and signatures.
+
+- Constants: `N`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1(i)`, `A2`, `A3`, `A4(i)`, `A5(i)`, `A6`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

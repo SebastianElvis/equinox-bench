@@ -14,7 +14,10 @@ from tla_agent_bench.report.process import (
     FEATURE_NAMES,
     aggregate_process_records,
 )
-from tla_agent_bench.report.submissions import submission_files_digest
+from tla_agent_bench.report.submissions import (
+    submission_evidence_digest,
+    submission_files_digest,
+)
 
 
 CHECKS = {check.value: "pass" for check in Check}
@@ -35,6 +38,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
             "Solution.cfg": "SPECIFICATION Spec\n",
             "Solution.tla": (
                 "---- MODULE Solution ----\n"
+                "\\* condition:\n"
                 f"RunSeed == {seed}\n"
                 "====\n"
             ),
@@ -215,7 +219,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                 "by_agent": {
                     "model-a": {
                         "eligible": 3,
-                        "task_clustered_95_ci": [0.0, 1.0],
+                        "pass_at_k": {"task_cluster_95_ci": [0.0, 1.0]},
                     }
                 },
                 "by_task": {"task-a": {"eligible": 3}},
@@ -237,8 +241,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "tasks": 1,
                         "passed": 2,
                         "eligible": 3,
-                        "rate": 2 / 3,
-                        "task_macro_rate": 2 / 3,
+                        "pass_at_k": 1.0,
                         "recorded_token_runs": 3,
                         "total_tokens": 300.0,
                         "successful_runs_per_million_tokens": (
@@ -250,8 +253,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                             "tasks": 1,
                             "passed": 2,
                             "eligible": 3,
-                            "rate": 2 / 3,
-                            "task_macro_rate": 2 / 3,
+                                "pass_at_k": 1.0,
                             "recorded_token_runs": 3,
                             "total_tokens": 300.0,
                             "successful_runs_per_million_tokens": (
@@ -265,8 +267,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                         "tasks": 1,
                         "passed": 2,
                         "eligible": 3,
-                        "rate": 2 / 3,
-                        "task_macro_rate": 2 / 3,
+                        "pass_at_k": 1.0,
                         "recorded_token_runs": 3,
                         "total_tokens": 300.0,
                         "successful_runs_per_million_tokens": (
@@ -278,8 +279,7 @@ def _artifacts(tmp_path: Path) -> dict[str, Path]:
                             "tasks": 1,
                             "passed": 2,
                             "eligible": 3,
-                            "rate": 2 / 3,
-                            "task_macro_rate": 2 / 3,
+                                "pass_at_k": 1.0,
                             "recorded_token_runs": 3,
                             "total_tokens": 300.0,
                             "successful_runs_per_million_tokens": (
@@ -480,8 +480,11 @@ def test_clean_artifact_audit_excludes_an_evaluator_error(
             "eligible_for_official_score": False,
             "official_pass": None,
             "evaluator_error": "evaluator infrastructure error",
+            "checks": {},
         }
     )
+    for name in ("task_digest", "submission_digest", "evaluator_version"):
+        runs_payload["runs"][1].pop(name)
     _write(paths["runs_path"], runs_payload)
 
     summary = json.loads(paths["summary_path"].read_text(encoding="utf-8"))
@@ -503,8 +506,7 @@ def test_clean_artifact_audit_excludes_an_evaluator_error(
         "tasks": 1,
         "passed": 1,
         "eligible": 2,
-        "rate": 0.5,
-        "task_macro_rate": 0.5,
+        "pass_at_k": 1.0,
         "recorded_token_runs": 2,
         "total_tokens": 200.0,
         "successful_runs_per_million_tokens": 5000.0,
@@ -665,6 +667,77 @@ def test_clean_artifact_audit_rejects_private_text_in_a_binary_file(
     record["archive_digest"] = submission_files_digest(
         record["files"], record["binary_files"]
     )
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="private-looking text"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_a_changed_omitted_file_digest(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    record = payload["records"][0]
+    archive_digest = submission_files_digest(record["files"])
+    record["omitted_file_digests"] = {"probe.py": "a" * 64}
+    record["evidence_digest"] = submission_evidence_digest(
+        archive_digest,
+        record["omitted_file_digests"],
+    )
+    record["omitted_file_digests"]["probe.py"] = "b" * 64
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="binding digest"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_requires_a_v12_binding_digest(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    payload["schema_version"] = "1.2"
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="binding digest is missing"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_an_unknown_submission_schema(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    payload["schema_version"] = "1.3"
+    _write(paths["submissions_path"], payload)
+
+    with pytest.raises(ValueError, match="unsupported schema"):
+        audit_clean_evaluation(**paths)
+
+
+def test_clean_artifact_audit_rejects_private_token_text(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    payload = json.loads(
+        paths["submissions_path"].read_text(encoding="utf-8")
+    )
+    payload["records"][0]["files"]["Solution.tla"] += (
+        "\\* token: sk-secret at /tmp/tlabench-agent-123\n"
+    )
+    digest = submission_files_digest(payload["records"][0]["files"])
+    payload["records"][0]["submission_digest"] = digest
+    payload["records"][0]["archive_digest"] = digest
+    run_payload = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    run_payload["runs"][0]["submission_digest"] = digest
+    _write(paths["runs_path"], run_payload)
     _write(paths["submissions_path"], payload)
 
     with pytest.raises(ValueError, match="private-looking text"):

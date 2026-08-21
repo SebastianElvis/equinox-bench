@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 02d60b7efef2a6c01bd608557b70b47513331c78347c036cf6dcc663c8c45491
+  interface_sha256: 190f40cbe56bc4fcc99961c1f05d7180869591fdc1912420f4f96399fac0b03c
   source_record_sha256: 7d8b5f40af3c10e9531fccaa1489e774b00fa8e87d5d43915e6566e31a88c07c
 kind: source_module_build_probe
 limitations:
@@ -22,15 +22,15 @@ limits:
   check_deadlocks: true
   configs:
   - asyncio-lock/step3.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
   observed_counts:
-    Acquire: 56
+    Acquire: 98
   passed: true
   reason: null
   required_actions: &id001
@@ -51,14 +51,14 @@ required_api:
   required_counts:
     actions: 1
     constants: 9
-    operators: 7
+    operators: 8
     variables: 3
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.6271444170270115
+  duration_seconds: 0.13769462500931695
   exhaustive: true
   exit_code: 0
   passed: true
@@ -103,7 +103,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.6271444170270115
+  duration_seconds: 0.13769462500931695
   entry_module: step3.tla
   exhaustive: true
   exit_code: 0
@@ -157,46 +157,46 @@ source_validation:
 task_id: asyncio-lock-canceled-waiter-fix
 tlc:
 - action_counts:
-    Acquire: 56
-    s1: 72
-    s2: 42
+    Acquire: 98
+    s1: 99
+    s2: 47
   attempted: true
   config: asyncio-lock/step3.cfg
   distinct_states: 110
-  duration_seconds: 1.3684819999616593
+  duration_seconds: 0.6445282500062604
   entry_module: asyncio-lock/step3.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 202
   stderr_tail: ''
-  stdout_tail: "module step1: 42\n  line 53, col 10 to line 56, col 13 of module step1:\
-    \ 30\n  line 57, col 6 to line 57, col 22 of module step1: 72\n<s2!Cancel line\
-    \ 20, col 1 to line 20, col 2 of module step3>: 27:42\n  line 20, col 1 to line\
-    \ 20, col 20 of module step3: 378\n  line 20, col 1 to line 20, col 20 of module\
-    \ step3: 420\n  line 20, col 1 to line 20, col 20 of module step3: 42\n  line\
-    \ 25, col 6 to line 25, col 31 of module step2: 420\n  |line 25, col 6 to line\
-    \ 25, col 21 of module step2: 378\n  |line 25, col 25 to line 25, col 31 of module\
-    \ step2: 378\n  line 26, col 6 to line 26, col 57 of module step2: 42\n  line\
-    \ 27, col 6 to line 27, col 37 of module step2: 42\n<Acquire line 27, col 1 to\
-    \ line 27, col 13 of module step3>: 36:56\n  line 30, col 22 to line 30, col 44\
-    \ of module step3: 1221\n  |line 30, col 22 to line 30, col 34 of module step3:\
-    \ 1053\n  |line 30, col 39 to line 30, col 44 of module step3: 1053\n  line 30,\
-    \ col 15 to line 30, col 19 of module step3: 378\n  line 31, col 6 to line 31,\
-    \ col 31 of module step3: 347\n  |line 31, col 6 to line 31, col 21 of module\
-    \ step3: 291\n  |line 31, col 25 to line 31, col 31 of module step3: 291\n  line\
-    \ 32, col 9 to line 32, col 81 of module step3: 56\n  |line 32, col 9 to line\
-    \ 32, col 28 of module step3: 56\n  |line 32, col 33 to line 32, col 81 of module\
-    \ step3: 20\n  ||line 32, col 58 to line 32, col 81 of module step3: 8\n  ||line\
-    \ 32, col 42 to line 32, col 55 of module step3: 20\n  |||line 24, col 13 to line\
-    \ 24, col 34 of module step3: 20:28\n  ||||line 24, col 14 to line 24, col 17\
+  stdout_tail: "module step1: 64\n  line 53, col 10 to line 56, col 13 of module step1:\
+    \ 35\n  line 57, col 6 to line 57, col 22 of module step1: 99\n<s2!Cancel line\
+    \ 20, col 1 to line 20, col 2 of module step3>: 28:47\n  line 20, col 1 to line\
+    \ 20, col 20 of module step3: 465\n  line 20, col 1 to line 20, col 20 of module\
+    \ step3: 512\n  line 20, col 1 to line 20, col 20 of module step3: 47\n  line\
+    \ 25, col 6 to line 25, col 31 of module step2: 512\n  |line 25, col 6 to line\
+    \ 25, col 21 of module step2: 465\n  |line 25, col 25 to line 25, col 31 of module\
+    \ step2: 465\n  line 26, col 6 to line 26, col 57 of module step2: 47\n  line\
+    \ 27, col 6 to line 27, col 37 of module step2: 47\n<Acquire line 27, col 1 to\
+    \ line 27, col 13 of module step3>: 36:98\n  line 30, col 22 to line 30, col 44\
+    \ of module step3: 1608\n  |line 30, col 22 to line 30, col 34 of module step3:\
+    \ 1314\n  |line 30, col 39 to line 30, col 44 of module step3: 1314\n  line 30,\
+    \ col 15 to line 30, col 19 of module step3: 465\n  line 31, col 6 to line 31,\
+    \ col 31 of module step3: 482\n  |line 31, col 6 to line 31, col 21 of module\
+    \ step3: 384\n  |line 31, col 25 to line 31, col 31 of module step3: 384\n  line\
+    \ 32, col 9 to line 32, col 81 of module step3: 98\n  |line 32, col 9 to line\
+    \ 32, col 28 of module step3: 98\n  |line 32, col 33 to line 32, col 81 of module\
+    \ step3: 28\n  ||line 32, col 58 to line 32, col 81 of module step3: 8\n  ||line\
+    \ 32, col 42 to line 32, col 55 of module step3: 28\n  |||line 24, col 13 to line\
+    \ 24, col 34 of module step3: 28:36\n  ||||line 24, col 14 to line 24, col 17\
     \ of module step3: 8\n  ||||line 24, col 26 to line 24, col 33 of module step3:\
-    \ 20\n  |||line 32, col 48 to line 32, col 54 of module step3: 20\n  line 33,\
-    \ col 10 to line 33, col 61 of module step3: 20\n  line 34, col 10 to line 34,\
-    \ col 28 of module step3: 20\n  line 35, col 10 to line 35, col 26 of module step3:\
-    \ 20\n  line 37, col 10 to line 37, col 60 of module step3: 36\n  line 38, col\
-    \ 10 to line 38, col 41 of module step3: 36\n  line 39, col 10 to line 39, col\
-    \ 28 of module step3: 36\n<TypeInvariant line 57, col 1 to line 57, col 13 of\
+    \ 28\n  |||line 32, col 48 to line 32, col 54 of module step3: 28\n  line 33,\
+    \ col 10 to line 33, col 61 of module step3: 28\n  line 34, col 10 to line 34,\
+    \ col 28 of module step3: 28\n  line 35, col 10 to line 35, col 26 of module step3:\
+    \ 28\n  line 37, col 10 to line 37, col 60 of module step3: 70\n  line 38, col\
+    \ 10 to line 38, col 41 of module step3: 70\n  line 39, col 10 to line 39, col\
+    \ 28 of module step3: 70\n<TypeInvariant line 57, col 1 to line 57, col 13 of\
     \ module step3>\n  line 57, col 18 to line 57, col 33 of module step3: 110\n \
     \ |line 96, col 3 to line 98, col 37 of module step1: 110\n  ||line 96, col 6\
     \ to line 97, col 76 of module step1: 110\n  |||line 97, col 7 to line 97, col\
@@ -204,15 +204,15 @@ tlc:
     \ 110\n  ||line 98, col 6 to line 98, col 37 of module step1: 110\n<NotMoreThanOneAcquired\
     \ line 58, col 1 to line 58, col 22 of module step3>\n  line 58, col 27 to line\
     \ 58, col 51 of module step3: 110\n  |line 19, col 1 to line 19, col 20 of module\
-    \ step3: 599\n  |line 19, col 1 to line 19, col 20 of module step3: 1051\n  |line\
-    \ 19, col 1 to line 19, col 20 of module step3: 1064\n  |line 19, col 1 to line\
-    \ 19, col 20 of module step3: 2668\n  |line 19, col 1 to line 19, col 20 of module\
-    \ step3: 7907\n  |line 19, col 1 to line 19, col 20 of module step3: 113\n  |line\
-    \ 19, col 1 to line 19, col 20 of module step3: 2901\n  |line 19, col 1 to line\
-    \ 19, col 20 of module step3: 1383\n  |line 19, col 1 to line 19, col 20 of module\
-    \ step3: 110\n  |line 19, col 1 to line 19, col 20 of module step3: 1343\n  |line\
-    \ 19, col 1 to line 19, col 20 of module step3: 1715\n  |line 19, col 1 to line\
-    \ 19, col 20 of module step3: 1627\n  |line 102, col 3 to line 103, col 59 of\
+    \ step3: 686\n  |line 19, col 1 to line 19, col 20 of module step3: 1229\n  |line\
+    \ 19, col 1 to line 19, col 20 of module step3: 1242\n  |line 19, col 1 to line\
+    \ 19, col 20 of module step3: 3086\n  |line 19, col 1 to line 19, col 20 of module\
+    \ step3: 9224\n  |line 19, col 1 to line 19, col 20 of module step3: 113\n  |line\
+    \ 19, col 1 to line 19, col 20 of module step3: 3349\n  |line 19, col 1 to line\
+    \ 19, col 20 of module step3: 1625\n  |line 19, col 1 to line 19, col 20 of module\
+    \ step3: 110\n  |line 19, col 1 to line 19, col 20 of module step3: 1613\n  |line\
+    \ 19, col 1 to line 19, col 20 of module step3: 1941\n  |line 19, col 1 to line\
+    \ 19, col 20 of module step3: 1909\n  |line 102, col 3 to line 103, col 59 of\
     \ module step1: 110\n  ||line 102, col 20 to line 103, col 59 of module step1:\
     \ 330\n  |||line 103, col 5 to line 103, col 59 of module step1: 660\n  ||||line\
     \ 103, col 5 to line 103, col 29 of module step1: 660\n  ||||line 103, col 34\
@@ -221,7 +221,7 @@ tlc:
     \ step1: 110\nEnd of statistics.\n202 states generated, 110 distinct states found,\
     \ 0 states left on queue.\nThe depth of the complete state graph search is 7.\n\
     The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 3 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02 08:56:43)\n"
+    \ 3 and the 95th percentile is 3).\nFinished in 00s at (2026-08-12 20:16:39)\n"
   timed_out: false
   violation: null
 toolchain:

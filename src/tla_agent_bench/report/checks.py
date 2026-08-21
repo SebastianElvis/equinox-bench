@@ -432,7 +432,7 @@ def summarize_checks(
         if not results.is_dir():
             raise ValueError(f"results directory does not exist: {results}")
         runs = [
-            _classify(path) for path in sorted(results.rglob("run.json"))
+            _classify(path) for path in sorted(results.glob("*/run.json"))
         ]
     run_ids = [run.run_id for run in runs]
     if len(run_ids) != len(set(run_ids)):

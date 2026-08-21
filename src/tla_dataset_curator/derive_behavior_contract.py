@@ -92,10 +92,16 @@ def propose(package_root: Path, operators: dict[str, dict]) -> dict:
         "source_init_operator_path": [record["init"]],
         "source_next_operator_path": [record["next"]],
     }
+    # Read every nullary definition that the root module resolves, not only
+    # the ones it writes itself. A module that EXTENDS another inherits its
+    # definitions, and the finite configuration overrides such an inherited
+    # definition through the same self-assignment syntax. A reader that skips
+    # the inherited definitions records the name as a config-only model value,
+    # and the evaluator then leaves the definition in place.
     nullary_definitions = {
         definition.name
         for definition in module.definitions
-        if definition.module == module.name and definition.arity == 0
+        if definition.arity == 0
     }
     nullary_operator_overrides = extract_nullary_operator_overrides(
         config_text,

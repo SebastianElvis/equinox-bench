@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+from collections.abc import Iterable
 from typing import TypeVar
 
 import yaml
@@ -46,6 +47,18 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def named_content_digest(files: Iterable[tuple[str, bytes]]) -> str:
+    """Digest one deterministic set of named file contents."""
+
+    digest = hashlib.sha256()
+    for name, content in sorted(files):
+        digest.update(name.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(content)
+        digest.update(b"\0")
+    return f"sha256:{digest.hexdigest()}"
+
+
 def load_model(path: Path, model: type[ModelT]) -> ModelT:
     with path.open("r", encoding="utf-8") as stream:
         if path.suffix.lower() == ".json":
@@ -64,16 +77,21 @@ def dump_json(value: BaseModel | dict | list, path: Path | None = None) -> str:
     return text
 
 
-def directory_digest(root: Path) -> str:
-    digest = hashlib.sha256()
-    for path in sorted(
+def directory_digest(
+    root: Path,
+    *,
+    include_runtime_artifacts: bool = False,
+    excluded_relative_paths: frozenset[str] = frozenset(),
+) -> str:
+    """Digest one directory, with optional runtime artifact inclusion."""
+
+    paths = sorted(
         p
         for p in root.rglob("*")
-        if p.is_file() and not _is_digest_artifact(p, root)
-    ):
-        relative = path.relative_to(root).as_posix()
-        digest.update(relative.encode())
-        digest.update(b"\0")
-        digest.update(path.read_bytes())
-        digest.update(b"\0")
-    return f"sha256:{digest.hexdigest()}"
+        if p.is_file()
+        and (include_runtime_artifacts or not _is_digest_artifact(p, root))
+        and p.relative_to(root).as_posix() not in excluded_relative_paths
+    )
+    return named_content_digest(
+        (path.relative_to(root).as_posix(), path.read_bytes()) for path in paths
+    )

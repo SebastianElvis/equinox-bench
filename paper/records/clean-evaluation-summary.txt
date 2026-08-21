@@ -1,146 +1,146 @@
-eligible runs: 399   reached a score: 304
-overall solve rate:  14.3% (57 of 399)   task-clustered 95% CI [9.0, 20.1]
-task-macro solve rate: 12.8%
+eligible runs: 1369   reached a score: 1306
+overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9]   incomplete groups: 7
 
 == By evaluation group ==
-  None              14.3% (57 of 399)   95% CI [9.0, 20.1]
+  None             pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9]   incomplete groups: 7
 
 == By agent ==
-  claude-opus-5    all= 23.5% (23 of 98)  task-CI=[15.3, 32.7]  success/Mtoken=2.02  None= 23.5% (23 of 98)
-  claude-sonnet-5  all=  9.3% (10 of 107)  task-CI=[3.7, 15.0]  success/Mtoken=0.75  None=  9.3% (10 of 107)
-  gpt-5.6-sol      all= 15.2% (14 of 92)  task-CI=[8.7, 22.8]  success/Mtoken=0.54  None= 15.2% (14 of 92)
-  gpt-5.6-terra    all=  9.8% (10 of 102)  task-CI=[3.9, 15.7]  success/Mtoken=0.59  None=  9.8% (10 of 102)
+  claude-opus-5    pass@3  34.5% (39 of 113 groups)   task-clustered 95% CI [25.7, 43.4]   incomplete groups: 1  success/Mtoken=2.92
+  claude-sonnet-5  pass@3  21.6% (24 of 111 groups)   task-clustered 95% CI [14.4, 29.7]   incomplete groups: 4  success/Mtoken=1.22
+  gpt-5.6-sol      pass@3  27.0% (31 of 115 groups)   task-clustered 95% CI [19.1, 35.7]  success/Mtoken=1.85
+  gpt-5.6-terra    pass@3  23.0% (26 of 113 groups)   task-clustered 95% CI [15.9, 31.0]   incomplete groups: 2  success/Mtoken=1.23
 
 == By task ==
-  abstract-thread-barrier          unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  alexander-dual-writes-vector-clock unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  armonik-object-processing-1      unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  armonik-object-processing-2      unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  armonik-object-processing-3      unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  armonik-session-processing-1     unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  armonik-task-processing-1        unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  asynchronous-termination-abstraction unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  asyncio-lock-cancel-holder-bug   unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  asyncio-lock-canceled-waiter-bug unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  asyncio-lock-canceled-waiter-fix unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  authenticated-byzantine-broadcast unrecorded       33.3% (1 of 3)   exact 95% CI [ 0.8,  90.6]
-  auxiliary-variable-lock          unrecorded      100.0% (4 of 4)   exact 95% CI [39.8, 100.0]
-  azure-cow-btree-crash-consistency unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  azure-engine-reclamation-recovery unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  azure-fabric-completion-recovery unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  bookkeeper-ledger-recovery       unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  bosco-one-step-core              unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  boulangerie-model-checker        unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  bounded-blocking-queue           unrecorded       50.0% (2 of 4)   exact 95% CI [ 6.8,  93.2]
-  bounded-btree-operations         unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  btree-key-value-store-core       unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  byzantine-paxos-consensus        unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  byzantine-paxos-vote-proof       unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  cactus-double-buffer             unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  ccf-abstract-consensus           unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  ccf-multi-node-consistency       unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  ccf-single-node-consistency      unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  cf1s-one-step-crash-consensus    unrecorded       66.7% (2 of 3)   exact 95% CI [ 9.4,  99.2]
-  chang-roberts-apalache-instance  unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  chang-roberts-ring-election-checker unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  cigarette-smokers-synchronization unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  client-centric-two-phase-locking unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  cosmos-anomalies                 unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  crash-fault-folklore-broadcast   unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  dfinity-sns-swap                 unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  dijkstra-mutual-exclusion        unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  dining-philosophers              unrecorded       50.0% (2 of 4)   exact 95% CI [ 6.8,  93.2]
-  disruptor-mpmc                   unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  disruptor-spmc                   unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  distributed-spanning-tree        unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  echo-wave-checker                unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  ewd840-apalache-instance         unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  ewd840-ring-termination          unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  fortress-rollback-input-queue    unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  hazmat-secret-store-recovery     unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  julia-scheduler-wakeup           unrecorded       50.0% (2 of 4)   exact 95% CI [ 6.8,  93.2]
-  kame-chunk-allocation            unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  kame-chunk-recycle-microscopic   unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  kame-orphan-chain-adoption       unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  kame-separate-counts-orphan-chain unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  kame-thread-epoch-seqlock-reclamation unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  kayadb-wal-crash-recovery        unrecorded       50.0% (2 of 4)   exact 95% CI [ 6.8,  93.2]
-  lamport-bakery-model-checker     unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  linux-qspinlock                  unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  lock-history-prophecy-refinement unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  minimalstdlib-lockfree-skiplist-reclamation unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  mongodb-range-deletion-secondary-safety unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  mpmc-condition-variable-queue    unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  multiple-consumer-single-producer-queue unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  mvcc-transaction-termination     unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  nbacg-failure-sensitive-atomic-commit unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  nonblocking-atomic-commit        unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  nonblocking-atomic-commit-state-model unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  parallel-misra-reachability      unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  paxos-commit-protocol            unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  paxos-model-checker              unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  pduarte-refined-gossip           unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  pduarte-vector-clocks            unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  peter-zeller-reliable-broadcast  unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  peterson-lock-refinement         unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  phantom-read-copy-update-memory-safety unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  pingcap-collapse-rollbacks       unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  pingcap-percolator               unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  pingcap-resolved-ts              unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  readers-writers-lock             unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  resource-allocator-implementation unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  resource-allocator-refinement    unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  reusable-thread-barrier-core     unrecorded       50.0% (2 of 4)   exact 95% CI [ 6.8,  93.2]
-  ringmaster-checkpoint-coordination unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  safeatomic-atomic-visibility     unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  safeatomic-checksum-sidecar      unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  saswap-succinct-atomic-swap      unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  scalecube-self-electing-quorum   unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  scalecube-static-lease-election  unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  scalene-lock-queue-topology      unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  scheduling-resource-allocator    unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  sdp-zero-trust-access-protocol   unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
-  serverbox-mcsp-queue             unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  serverbox-task-scheduler         unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  simple-resource-allocator        unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  single-lane-bridge-coordination  unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  spanning-algorithm-checker       unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  spanning-privilege-multivalue-safety unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  spanning-tree-all-topologies     unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  spanning-tree-topology           unrecorded       33.3% (1 of 3)   exact 95% CI [ 0.8,  90.6]
-  spire-single-value-safety        unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  split-waitset-blocking-queue     unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  synchronous-termination-abstraction unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  synchronous-termination-apalache-instance unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  tcp-connection-establishment     unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  teaching-concurrency-simple-regular unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  tlaplus-nano-blockchain-small    unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  turso-sqlite-wal-transactions    unrecorded      100.0% (4 of 4)   exact 95% CI [39.8, 100.0]
-  two-phase-commit-protocol        unrecorded       75.0% (3 of 4)   exact 95% CI [19.4,  99.4]
-  ubisoft-task-scheduler           unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  venice-leapfrog-divergence-detection unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  voucher-transaction-lifecycle    unrecorded       25.0% (1 of 4)   exact 95% CI [ 0.6,  80.6]
-  vsr-view-change-incremental-resend unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  wasp-bracha-reliable-broadcast   unrecorded        0.0% (0 of 1)   exact 95% CI [ 0.0,  97.5]
-  wasp-consensus-journal-recovery  unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  yoyo-election-all-graphs         unrecorded        0.0% (0 of 4)   exact 95% CI [ 0.0,  60.2]
-  yoyo-election-with-pruning       unrecorded        0.0% (0 of 2)   exact 95% CI [ 0.0,  84.2]
-  yoyo-election-without-pruning    unrecorded        0.0% (0 of 3)   exact 95% CI [ 0.0,  70.8]
+  abstract-thread-barrier          unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  alexander-dual-writes-vector-clock unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  armonik-object-processing-1      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  armonik-object-processing-2      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  armonik-object-processing-3      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  armonik-session-processing-1     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  armonik-task-processing-1        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  asynchronous-termination-abstraction unrecorded      pass@k  25.0%   (3 of 12 attempts passed)
+  asyncio-lock-cancel-holder-bug   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  asyncio-lock-canceled-waiter-bug unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  asyncio-lock-canceled-waiter-fix unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  authenticated-byzantine-broadcast unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
+  auxiliary-variable-lock          unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  azure-cow-btree-crash-consistency unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
+  azure-engine-reclamation-recovery unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  azure-fabric-completion-recovery unrecorded      pass@k  75.0%   (6 of 12 attempts passed)
+  bookkeeper-ledger-recovery       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  boulangerie-model-checker        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  bounded-blocking-queue           unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  bounded-btree-operations         unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  btree-key-value-store-core       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  byzantine-paxos-consensus        unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  byzantine-paxos-vote-proof       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  cactus-double-buffer             unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  ccf-abstract-consensus           unrecorded      pass@k  50.0%   (6 of 12 attempts passed)
+  ccf-multi-node-consistency       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  ccf-single-node-consistency      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  cf1s-one-step-crash-consensus    unrecorded      pass@k  50.0%   (4 of 12 attempts passed)
+  chameneos-concurrency-game       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  chang-roberts-apalache-instance  unrecorded      pass@k   0.0%   (0 of 10 attempts passed)
+  chang-roberts-ring-election-checker unrecorded      pass@k  33.3%   (1 of 11 attempts passed)
+  cigarette-smokers-synchronization unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  client-centric-two-phase-locking unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  cosmos-anomalies                 unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  crash-fault-folklore-broadcast   unrecorded      pass@k  25.0%   (3 of 12 attempts passed)
+  dfinity-sns-swap                 unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  dijkstra-mutual-exclusion        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  dining-philosophers              unrecorded      pass@k  75.0%   (6 of 12 attempts passed)
+  disruptor-mpmc                   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  disruptor-spmc                   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  distributed-spanning-tree        unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
+  echo-wave-checker                unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  ewd840-apalache-instance         unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
+  ewd840-ring-termination          unrecorded      pass@k 100.0%   (7 of 9 attempts passed)
+  fortress-rollback-input-queue    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  hazmat-secret-store-recovery     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  julia-scheduler-wakeup           unrecorded      pass@k  75.0%   (6 of 12 attempts passed)
+  kame-chunk-allocation            unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  kame-chunk-recycle-microscopic   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  kame-orphan-chain-adoption       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  kame-separate-counts-orphan-chain unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  kame-thread-epoch-seqlock-reclamation unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  kayadb-wal-crash-recovery        unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
+  lamport-bakery-model-checker     unrecorded      pass@k  25.0%   (3 of 12 attempts passed)
+  lamport-fast-mutual-exclusion    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  lock-history-prophecy-refinement unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  minimalstdlib-lockfree-skiplist-reclamation unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  mongodb-range-deletion-secondary-safety unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  mpmc-condition-variable-queue    unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  multiple-consumer-single-producer-queue unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  mvcc-transaction-termination     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  nbacg-failure-sensitive-atomic-commit unrecorded      pass@k  50.0%   (2 of 12 attempts passed)
+  nonblocking-atomic-commit        unrecorded      pass@k   0.0%   (0 of 11 attempts passed)
+  nonblocking-atomic-commit-state-model unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  parallel-misra-reachability      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  paxos-commit-protocol            unrecorded      pass@k   0.0%   (1 of 11 attempts passed)
+  paxos-model-checker              unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  pduarte-refined-gossip           unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
+  pduarte-vector-clocks            unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  peter-zeller-reliable-broadcast  unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  peterson-lock-refinement         unrecorded      pass@k 100.0%   (9 of 11 attempts passed)
+  phantom-read-copy-update-memory-safety unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  pingcap-collapse-rollbacks       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  pingcap-percolator               unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  pingcap-resolved-ts              unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  readers-writers-lock             unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  resource-allocator-implementation unrecorded      pass@k  50.0%   (3 of 12 attempts passed)
+  resource-allocator-refinement    unrecorded      pass@k  25.0%   (3 of 12 attempts passed)
+  reusable-thread-barrier-core     unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  ringmaster-checkpoint-coordination unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  safeatomic-atomic-visibility     unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  safeatomic-checksum-sidecar      unrecorded      pass@k  50.0%   (6 of 12 attempts passed)
+  saswap-succinct-atomic-swap      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  scalecube-self-electing-quorum   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  scalecube-static-lease-election  unrecorded      pass@k  50.0%   (4 of 12 attempts passed)
+  scalene-lock-queue-topology      unrecorded      pass@k 100.0%   (7 of 12 attempts passed)
+  scheduling-resource-allocator    unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  serverbox-mcsp-queue             unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  serverbox-task-scheduler         unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  simple-resource-allocator        unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  simplified-fast-paxos            unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
+  single-lane-bridge-coordination  unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  spanning-algorithm-checker       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  spanning-privilege-multivalue-safety unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  spanning-tree-all-topologies     unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  spanning-tree-topology           unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  spire-single-value-safety        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  split-waitset-blocking-queue     unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  synchronous-termination-abstraction unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  synchronous-termination-apalache-instance unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
+  tcp-connection-establishment     unrecorded      pass@k   0.0%   (0 of 10 attempts passed)
+  teaching-concurrency-simple-regular unrecorded      pass@k  75.0%   (5 of 12 attempts passed)
+  tlaplus-nano-blockchain-small    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  turso-sqlite-wal-transactions    unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  two-phase-commit-protocol        unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
+  ubisoft-task-scheduler           unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  unodb-olc-upsert-erase           unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  venice-leapfrog-divergence-detection unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  voucher-transaction-lifecycle    unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  vsr-view-change-incremental-resend unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  wasp-bracha-reliable-broadcast   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  wasp-consensus-journal-recovery  unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  yoyo-election-all-graphs         unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  yoyo-election-with-pruning       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  yoyo-election-without-pruning    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
 
 == Check rejections, including consequential failures ==
-  package_build          75
-  execution              129
-  multiple_state         129
-  required_behavior      209
-  extra_behavior         216
+  package_build          261
+  execution              297
+  multiple_state         297
+  required_behavior      934
+  extra_behavior         969
 
 == Failure signatures ==
-  no check reached                                         95
-  required_behavior, extra_behavior                        92
-  package_build, execution, multiple_state, required_behavior, extra_behavior 75
-  passed every check                                       66
-  execution, multiple_state, required_behavior, extra_behavior 36
-  execution, multiple_state                                16
-  extra_behavior                                           11
-  required_behavior                                        6
-  execution, multiple_state, extra_behavior                2
+  required_behavior, extra_behavior                        612
+  passed every check                                       306
+  package_build, execution, multiple_state, required_behavior, extra_behavior 261
+  no check reached                                         63
+  extra_behavior                                           62
+  execution, multiple_state, required_behavior, extra_behavior 30
+  required_behavior                                        29
+  execution, multiple_state, extra_behavior                4
+  execution, multiple_state, required_behavior             2

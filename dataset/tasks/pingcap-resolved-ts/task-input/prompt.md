@@ -21,9 +21,9 @@ minimums are zero, the timestamp service has a positive seed, and all queues are
 ## Communication
 
 Prewrite, commit, and rollback events are appended to each key's local log.
-`Apply` forwards them to the global channel in arbitrary interleaving while
-preserving each key's order. Fetch-timestamp requests share that channel, and
-the resolver handles only its next message.
+An application action forwards them to the global channel in arbitrary
+interleaving while it preserves each key's order. Fetch-timestamp requests
+share that channel, and the resolver handles only its next message.
 
 ## Transitions
 
@@ -49,30 +49,25 @@ event order is reliable.
 
 ## Fairness
 
-Expose `ResolveLiveness`: when no active minimum remains and a fetch has been
-handled, a resolved timestamp must eventually be published. The base specs do
-not silently add unrelated fairness.
+When no active minimum remains and a fetch was handled, a resolved timestamp
+must eventually be published. The base behavior specifications do not add
+unrelated fairness.
 
 ## Properties
 
-`RTTypeOK` constrains state. A committed key has either zero timestamps or a
-prewrite timestamp strictly before its commit timestamp. Every published
-resolved timestamp is less than all relevant later commit outputs at and
-after its recorded index.
+The type invariant constrains state. A committed key has either zero
+timestamps or a prewrite timestamp strictly before its commit timestamp.
+Every published resolved timestamp is less than all relevant later commit
+outputs at and after its recorded index.
 
 ## Observable Interface
 
-- Constants: `RM`
-- Variables: `rmState, reState, nextTS, resolvedQueue, outputTSQueue, chan,
-  chanOffset`
-- Required operators: `RTInit, RTNext, RTNextWithPessimistic, RTSpec,
-  RTSpecWithPessimistic, RTTypeOK, ResolveLiveness, CommitConsistency,
-  ResolvedConsistency`
-- Required actions: `PessimisticPrewrite(r), Prewrite(r), Commit(r),
-  Rollback(r), Apply, FetchTS, TryResolve(cTS), HandleMsgFetchTS,
-  HandleMsgPrewrite, HandleMsgCommit, HandleMsgRollback, HandleMsg`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `RM`, `k1`, `k2`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`
 
 ## Deliverables
 

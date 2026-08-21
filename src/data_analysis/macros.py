@@ -18,12 +18,12 @@ from statistics import median
 from typing import Any, Callable
 
 from tla_agent_bench.report.statistics import (
-    Observation,
-    hierarchical_bootstrap_ci,
     phi_coefficient,
+    task_cluster_bootstrap_ci,
 )
 
 from .families import protocol_families
+from .repeat import parse_repeat_robustness
 
 MODELS = {
     "claude-opus-5": "Opus",
@@ -32,10 +32,8 @@ MODELS = {
     "gpt-5.6-terra": "Terra",
 }
 
-#: The agent with the highest pass rate. The protocol-family macros
-#: report it apart from the pooled rate, because a family that the best
-#: agent never passes is a stronger statement than a low pooled rate.
-LEADING_MODEL = "claude-opus-5"
+# The public summary uses this fixed seed for every task-cluster interval.
+BOOTSTRAP_SEED = 20260717
 
 CHECK_ORDER = (
     ("package_build", "Build"),
@@ -51,6 +49,12 @@ CHECK_ORDER = (
 #: The gate macros below instead apply each direction to the runs that pass
 #: these three, so the two direction counts share one input set.
 PREREQUISITE_STAGE = 3
+
+#: The executor uses the first three names. The public record reader also
+#: accepts ``wall_time`` as the old spelling of ``wall_time_limit``.
+GENERATION_LIMIT_TERMINATIONS = frozenset(
+    {"token_limit", "tool_call_limit", "wall_time", "wall_time_limit"}
+)
 
 
 #: The record that each `generate` input reads, under the file name that the
@@ -113,6 +117,84 @@ def _macro(name: str, value: object) -> str:
 
 def _official_pass(record: dict[str, Any]) -> bool:
     return record.get("official_pass") is True
+
+
+def _attempt_groups(
+    rows: list[dict[str, Any]],
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Group the runs by configuration and task. One group is one pass@k unit."""
+
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for row in rows:
+        key = (str(row.get("model")), str(row.get("task")))
+        groups.setdefault(key, []).append(row)
+    return groups
+
+
+def _complete_attempt_groups(
+    rows: list[dict[str, Any]], attempts: int,
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Return groups with the required number of eligible distinct seeds."""
+
+    complete = {}
+    for key, planned in _attempt_groups(rows).items():
+        eligible = [
+            row
+            for row in planned
+            if row.get("eligible_for_official_score") is not False
+        ]
+        seeds = {_integer(row.get("seed"), f"{key[0]} seed") for row in eligible}
+        if len(eligible) == attempts and len(seeds) == attempts:
+            complete[key] = eligible
+    return complete
+
+
+def _campaign_attempts(rows: list[dict[str, Any]]) -> int:
+    """Return the attempt count that every configuration and task shares.
+
+    The paper states one pass@k, so the campaign must run the same number of
+    attempts everywhere. A ragged matrix raises here instead of reaching a
+    macro that hides it.
+    """
+
+    groups = _attempt_groups(rows)
+    if not groups:
+        raise ValueError("the run record contains no runs")
+    sizes = {len(group) for group in groups.values()}
+    if len(sizes) != 1:
+        raise ValueError(
+            "the campaign does not run the same attempt count on every task"
+        )
+    attempts = sizes.pop()
+    for key, group in groups.items():
+        seeds = {_integer(row.get("seed"), f"{key[0]} seed") for row in group}
+        if len(seeds) != attempts:
+            raise ValueError(f"{key[0]} repeats a run seed on {key[1]}")
+    return attempts
+
+
+def _leading_model(
+    groups: dict[tuple[str, str], list[dict[str, Any]]],
+) -> tuple[str, int]:
+    """Return the first actual leader and the number of tied leaders."""
+
+    solved = {
+        model: sum(
+            any(_official_pass(row) for row in group)
+            for (group_model, _task), group in groups.items()
+            if group_model == model
+        )
+        for model in MODELS
+    }
+    maximum = max(solved.values())
+    leaders = [model for model in MODELS if solved[model] == maximum]
+    return leaders[0], len(leaders)
+
+
+def _signed_percentage_gap(left: float, right: float) -> float:
+    """Return left minus right in percentage points."""
+
+    return 100 * (left - right)
 
 
 def _passes_through(record: dict[str, Any], stage: int) -> bool:
@@ -180,21 +262,54 @@ def _median(rows: list[dict[str, Any]], key: str) -> float:
     return float(median(values))
 
 
+def _format_median(rows: list[dict[str, Any]], key: str) -> str:
+    """Format a median, or state that an empty group has no value."""
+
+    if not rows:
+        return "not applicable"
+    return _format_number(_median(rows, key))
+
+
 def _feature_group(
     *,
     rows: list[dict[str, Any]],
     features: dict[str, dict[str, Any]],
     predicate: Callable[[dict[str, Any]], bool],
+    attempts: int = 3,
 ) -> dict[str, float | int]:
     tasks = {task for task, feature in features.items() if predicate(feature)}
     group_rows = [row for row in rows if str(row.get("task")) in tasks]
-    passes = sum(_official_pass(row) for row in group_rows)
+    groups = _complete_attempt_groups(group_rows, attempts)
+    complete_rows = [row for group in groups.values() for row in group]
+    passes = sum(_official_pass(row) for row in complete_rows)
+    solved = sum(any(_official_pass(row) for row in group) for group in groups.values())
     return {
         "tasks": len(tasks),
-        "runs": len(group_rows),
+        "runs": len(complete_rows),
         "passes": passes,
-        "rate": passes / len(group_rows),
+        "groups": len(groups),
+        "solved": solved,
+        "rate": solved / len(groups),
     }
+
+
+def _task_outcome_counts(
+    groups: dict[tuple[str, str], list[dict[str, Any]]],
+    tasks: set[str],
+) -> tuple[int, int, int]:
+    """Count tasks that all, some, or no configurations solve."""
+
+    passers = {
+        task: sum(
+            any(_official_pass(row) for row in group)
+            for (model, group_task), group in groups.items()
+            if group_task == task and model in MODELS
+        )
+        for task in tasks
+    }
+    always = sum(value == len(MODELS) for value in passers.values())
+    never = sum(value == 0 for value in passers.values())
+    return always, len(tasks) - always - never, never
 
 
 def generate(
@@ -212,8 +327,8 @@ def generate(
 ) -> str:
     """Return a validated LaTe macro file.
 
-    The paper uses the full planned matrix. Each planned attempt is a pass or
-    a fail. An evaluator error is a failed attempt in the paper analysis.
+    The paper retains the full planned matrix for audit counts. Official
+    measures use eligible attempts. Pass@k uses complete eligible groups.
     """
 
     if audit.get("valid") is not True:
@@ -242,6 +357,14 @@ def generate(
         "audit.evaluator_infrastructure_errors",
     ):
         raise ValueError("the evaluator error count does not match the audit")
+    eligible_rows = [
+        row
+        for row in run_rows
+        if row.get("eligible_for_official_score") is not False
+    ]
+    eligible_count = _integer(summary.get("eligible_runs"), "summary.eligible_runs")
+    if len(eligible_rows) != eligible_count:
+        raise ValueError("the eligible run count does not match the summary")
 
     task_count = _integer(findings.get("task_count"), "findings.task_count")
     raw_features = _list(findings.get("task_features"), "findings.task_features")
@@ -255,10 +378,74 @@ def generate(
     if len(features) != task_count:
         raise ValueError("the task feature count does not match the task count")
 
+    attempts = _campaign_attempts(run_rows)
+    planned_groups = _attempt_groups(run_rows)
+    campaign_groups = _complete_attempt_groups(run_rows, attempts)
+    solved_groups = sum(
+        any(_official_pass(row) for row in group)
+        for group in campaign_groups.values()
+    )
+    solved_by_task = [
+        [
+            float(any(_official_pass(row) for row in group))
+            for (model, group_task), group in campaign_groups.items()
+            if group_task == task and model in MODELS
+        ]
+        for task in sorted(features)
+    ]
+    if not all(solved_by_task):
+        raise ValueError("each task must have one complete pass@k group")
+    overall_interval = task_cluster_bootstrap_ci(
+        solved_by_task, replicates=10_000, seed=BOOTSTRAP_SEED
+    )
+    repeat = {
+        record.name: record
+        for record in parse_repeat_robustness(runs, tuple(MODELS))
+    }
+    stability = _mapping(
+        findings.get("repeated_run_stability"),
+        "findings.repeated_run_stability",
+    )
+    if len(campaign_groups) != _integer(
+        stability.get("complete_model_task_pairs"),
+        "findings complete model-task pairs",
+    ):
+        raise ValueError("the complete pass@k group count does not match")
+    if len(planned_groups) - len(campaign_groups) != _integer(
+        stability.get("incomplete_model_task_pairs"),
+        "findings incomplete model-task pairs",
+    ):
+        raise ValueError("the incomplete pass@k group count does not match")
+    if solved_groups != _integer(
+        stability.get("at_least_one_pass"),
+        "findings solved model-task pairs",
+    ):
+        raise ValueError("the solved pass@k group count does not match")
+    reported_pass_at_k = _mapping(
+        overall.get("pass_at_k"), "summary.overall.pass_at_k"
+    )
+    if (
+        _integer(reported_pass_at_k.get("complete_groups"), "summary complete groups")
+        != len(campaign_groups)
+        or _integer(reported_pass_at_k.get("solved_groups"), "summary solved groups")
+        != solved_groups
+    ):
+        raise ValueError("the calculated pass@k counts do not match the summary")
+    reported_interval = [
+        _number(value, "summary overall pass@k interval")
+        for value in _list(
+            reported_pass_at_k.get("task_cluster_95_ci"),
+            "summary overall pass@k interval",
+        )
+    ]
+    if list(overall_interval) != reported_interval:
+        raise ValueError("the calculated pass@k interval does not match the summary")
     for model in MODELS:
         model_rows = [row for row in run_rows if row.get("model") == model]
-        if len(model_rows) != task_count:
-            raise ValueError(f"{model} does not have one run for each task")
+        if len(model_rows) != task_count * attempts:
+            raise ValueError(
+                f"{model} does not have {attempts} runs for each task"
+            )
         model_tasks = {str(row.get("task")) for row in model_rows}
         if model_tasks != set(features):
             raise ValueError(f"{model} does not use the complete task set")
@@ -267,6 +454,19 @@ def generate(
             reported.get("passed"), f"summary.by_agent.{model}.passed"
         ):
             raise ValueError(f"the pass count for {model} does not match")
+        reported_model_pass_at_k = _mapping(
+            reported.get("pass_at_k"), f"summary.by_agent.{model}.pass_at_k"
+        )
+        model_groups = [
+            group
+            for (group_model, _), group in campaign_groups.items()
+            if group_model == model
+        ]
+        if _integer(
+            reported_model_pass_at_k.get("complete_groups"),
+            f"summary.by_agent.{model}.complete_groups",
+        ) != len(model_groups):
+            raise ValueError(f"the complete group count for {model} does not match")
 
     process_rows = [
         _mapping(row, "process run")
@@ -329,17 +529,20 @@ def generate(
         for record in negative_decided
     )
 
-    invalid = sum(row.get("submission_valid") is not True for row in run_rows)
-    passed_rows = [row for row in run_rows if _official_pass(row)]
-    failed_rows = [row for row in run_rows if not _official_pass(row)]
-    total_tokens = sum(_number(row.get("tokens_used"), "run.tokens_used") for row in run_rows)
+    invalid = sum(row.get("submission_valid") is not True for row in eligible_rows)
+    passed_rows = [row for row in eligible_rows if _official_pass(row)]
+    failed_rows = [row for row in eligible_rows if not _official_pass(row)]
+    total_tokens = sum(
+        _number(row.get("tokens_used"), "run.tokens_used")
+        for row in eligible_rows
+    )
     pass_tokens = _median(passed_rows, "tokens_used")
     fail_tokens = _median(failed_rows, "tokens_used")
     completed_generations = sum(
         row.get("termination") == "completed" for row in run_rows
     )
     hard_limit_runs = sum(
-        row.get("termination") in {"tool_call_limit", "wall_time_limit"}
+        row.get("termination") in GENERATION_LIMIT_TERMINATIONS
         for row in run_rows
     )
     if completed_generations + hard_limit_runs != run_count:
@@ -347,7 +550,7 @@ def generate(
 
     completed_behavior_rows = [
         row
-        for row in run_rows
+        for row in eligible_rows
         if row.get("submission_valid") is True
         and row.get("evaluator_error") is None
         and all(
@@ -374,22 +577,12 @@ def generate(
         behavior_both_mismatch + behavior_extra_only + behavior_missing_only
     )
     stage_survivors = {
-        check: sum(_passes_through(row, index) for row in run_rows)
+        check: sum(_passes_through(row, index) for row in eligible_rows)
         for index, (check, _) in enumerate(CHECK_ORDER, start=1)
     }
     multiple_state_survivors = stage_survivors["multiple_state"]
     extra_behavior_survivors = stage_survivors["extra_behavior"]
-    # Every macro divides by all planned attempts, so the direction classes come
-    # from the run table rather than from the insight record, which counts
-    # eligible runs only. The two must still agree on the eligible subset.
-    gates = _behavior_gates(run_rows)
-    eligible_gates = _behavior_gates(
-        [
-            row
-            for row in run_rows
-            if row.get("eligible_for_official_score") is not False
-        ]
-    )
+    gates = _behavior_gates(eligible_rows)
     recorded_gates = _mapping(
         _mapping(insights.get("overall"), "insights.overall").get(
             "behavior_gates"
@@ -405,7 +598,7 @@ def generate(
         ("omitted_source", "omitted_source_behavior"),
         ("bidirectional", "bidirectional_behavior_disagreement"),
     ):
-        if eligible_gates[key] != _integer(
+        if gates[key] != _integer(
             recorded_gates.get(recorded), f"insights {recorded}"
         ):
             raise ValueError(
@@ -423,7 +616,7 @@ def generate(
         sum(
             _gate_passes(row, "required_behavior")
             and _gate_passes(row, "extra_behavior")
-            for row in run_rows
+            for row in eligible_rows
         )
         - gates["equivalence"]
     )
@@ -442,7 +635,11 @@ def generate(
         raise ValueError("the two behavior gates have an empty margin")
 
     complete_process = sum(row.get("trace_complete") is True for row in process_rows)
-    process_failed = [row for row in process_rows if row.get("outcome") != "passed"]
+    process_failed = [
+        row
+        for row in process_rows
+        if row.get("outcome") not in ("passed", "ineligible")
+    ]
     process_passed = [row for row in process_rows if row.get("outcome") == "passed"]
     # Group the process rows by how far the run gets, rather than by outcome.
     # The outcome split puts a run that never executed its module in the same
@@ -496,18 +693,17 @@ def generate(
         )
         for model in MODELS
     ]
-    valid_verdict_runs = run_count - invalid - evaluator_errors
-    # The first check that rejects each planned attempt. `stage_survivors` is
+    valid_verdict_runs = eligible_count - invalid
+    # The first check that rejects each eligible attempt. `stage_survivors` is
     # cumulative, so a difference gives the runs that the next check rejects.
     first_rejections = {
-        "package_build": run_count - invalid - stage_survivors["package_build"],
+        "package_build": eligible_count - invalid - stage_survivors["package_build"],
         "execution": stage_survivors["package_build"] - stage_survivors["execution"],
         "multiple_state": (
             stage_survivors["execution"] - stage_survivors["multiple_state"]
         ),
     }
-    # The failure table claims that every attempt appears once, so these classes
-    # must cover the planned matrix exactly.
+    # The failure table claims that every eligible attempt appears once.
     partition = (
         invalid
         + sum(first_rejections.values())
@@ -516,17 +712,19 @@ def generate(
         + gates["bidirectional"]
         + gates["equivalence"]
     )
-    if partition != run_count:
-        raise ValueError("the first-rejection classes do not cover the planned matrix")
+    if partition != eligible_count:
+        raise ValueError("the first-rejection classes do not cover the eligible runs")
     canonical = _feature_group(
         rows=run_rows,
         features=features,
         predicate=lambda feature: feature.get("canonical_example") is True,
+        attempts=attempts,
     )
     other = _feature_group(
         rows=run_rows,
         features=features,
         predicate=lambda feature: feature.get("canonical_example") is not True,
+        attempts=attempts,
     )
     small = _feature_group(
         rows=run_rows,
@@ -535,6 +733,7 @@ def generate(
             feature.get("observable_variables"), "observable variables"
         )
         <= 4,
+        attempts=attempts,
     )
     large = _feature_group(
         rows=run_rows,
@@ -543,6 +742,7 @@ def generate(
             feature.get("observable_variables"), "observable variables"
         )
         >= 5,
+        attempts=attempts,
     )
     # Source exposure and interface size vary together, so the plain exposure
     # split cannot separate them. These four groups hold interface size fixed
@@ -562,6 +762,7 @@ def generate(
                 )
                 == small_interface
             ),
+            attempts=attempts,
         )
 
     small_canonical = _matched(canonical_source=True, small_interface=True)
@@ -573,36 +774,35 @@ def generate(
         rows=run_rows,
         features=features,
         predicate=lambda feature: feature.get("domain") == "concurrent",
+        attempts=attempts,
     )
     distributed = _feature_group(
         rows=run_rows,
         features=features,
         predicate=lambda feature: feature.get("domain") == "distributed",
+        attempts=attempts,
     )
 
-    task_passes = {
-        task: sum(
-            _official_pass(row)
-            for row in run_rows
-            if str(row.get("task")) == task
-        )
-        for task in features
-    }
-    always_pass = sum(value == len(MODELS) for value in task_passes.values())
-    never_pass = sum(value == 0 for value in task_passes.values())
-    mixed = task_count - always_pass - never_pass
+    always_pass, mixed, never_pass = _task_outcome_counts(
+        campaign_groups, set(features)
+    )
 
-    source_gap = abs(float(canonical["rate"]) - float(other["rate"]))
-    interface_gap = abs(float(small["rate"]) - float(large["rate"]))
+    source_gap = _signed_percentage_gap(
+        float(canonical["rate"]), float(other["rate"])
+    )
+    interface_gap = _signed_percentage_gap(
+        float(small["rate"]), float(large["rate"])
+    )
     overall_efficiency = 1_000_000 * passes / total_tokens
 
     families = protocol_families(run_rows, tuple(MODELS))
     if sum(family.tasks for family in families) != task_count:
         raise ValueError("the protocol families do not cover the task set")
+    leading_model, leading_model_ties = _leading_model(campaign_groups)
     leader_zero = [
         family
         for family in families
-        if family.passes_by_model[LEADING_MODEL] == 0
+        if family.solved_by_model[leading_model] == 0
     ]
     # `protocol_families` sorts by rising rate, so the last one is the best.
     best_family = families[-1]
@@ -638,7 +838,8 @@ def generate(
         "\\newif\\ifResultPreview",
         "\\ResultPreviewtrue" if preview else "\\ResultPreviewfalse",
         _macro("CampaignRuns", run_count),
-        _macro("ScoredSubmissions", run_count - invalid),
+        _macro("EligibleRuns", eligible_count),
+        _macro("ScoredSubmissions", eligible_count - invalid),
         _macro("InvalidSubmissions", invalid),
         _macro("EvaluatorErrors", evaluator_errors),
         _macro(
@@ -650,7 +851,25 @@ def generate(
             _integer(audit.get("submissions_archived"), "archived submissions"),
         ),
         _macro("OfficialPasses", passes),
-        _macro("OfficialPassRate", f"{100 * passes / run_count:.1f}"),
+        # The reported result. One attempt group is one configuration's k
+        # attempts at one task, and it counts as solved when any attempt
+        # passes.
+        _macro("AttemptsPerTask", attempts),
+        # The paper writes pass@\ReportedK, so the printed name follows the
+        # campaign instead of stating a k the records may not carry.
+        _macro("ReportedK", attempts),
+        _macro("PlannedAttemptGroups", len(planned_groups)),
+        _macro("AttemptGroups", len(campaign_groups)),
+        _macro("IncompleteAttemptGroups", len(planned_groups) - len(campaign_groups)),
+        _macro("SolvedAttemptGroups", solved_groups),
+        _macro(
+            "OverallPassAtK",
+            f"{100 * solved_groups / len(campaign_groups):.1f}",
+        ),
+        _macro(
+            "OverallPassAtKRange",
+            f"{100 * overall_interval[0]:.1f}--{100 * overall_interval[1]:.1f}",
+        ),
         _macro("TaskCount", task_count),
         _macro("TotalTokens", _format_number(total_tokens)),
         _macro("PassedMedianTokens", _format_number(pass_tokens)),
@@ -670,7 +889,7 @@ def generate(
         _macro("PrerequisiteFailureRuns", len(prerequisite_rows)),
         _macro(
             "PrerequisiteMedianTlcCalls",
-            _format_number(_median(prerequisite_rows, "tlc_calls")),
+            _format_median(prerequisite_rows, "tlc_calls"),
         ),
         # The first check that rejects the run, over the planned matrix. These
         # come from the check ladder, so they use the same accounting as every
@@ -681,17 +900,17 @@ def generate(
         _macro("BehaviorFailureRuns", len(depth_groups["behavior"])),
         _macro(
             "BehaviorFailureMedianTlcCalls",
-            _format_number(_median(depth_groups["behavior"], "tlc_calls")),
+            _format_median(depth_groups["behavior"], "tlc_calls"),
         ),
         _macro(
             "AllCheckMedianTlcCalls",
-            _format_number(_median(depth_groups["all_check"], "tlc_calls")),
+            _format_median(depth_groups["all_check"], "tlc_calls"),
         ),
         # The submission-validity channel: work that never reaches a check.
         _macro("MissingRequiredFileRuns", missing_required_file),
         _macro(
             "InvalidMedianTlcCalls",
-            _format_number(_median(depth_groups["invalid"], "tlc_calls")),
+            _format_median(depth_groups["invalid"], "tlc_calls"),
         ),
         _macro("MinConfigurationInvalid", min(invalid_by_model)),
         _macro("MaxConfigurationInvalid", max(invalid_by_model)),
@@ -702,8 +921,8 @@ def generate(
         ),
         _macro(
             "EvaluatorErrorMedianTimeouts",
-            _format_number(
-                _median(depth_groups["evaluator_error"], "tool_timeout_events")
+            _format_median(
+                depth_groups["evaluator_error"], "tool_timeout_events"
             ),
         ),
         _macro(
@@ -748,11 +967,12 @@ def generate(
         ),
         _macro(
             "EquivalenceRate",
-            f"{100 * gates['equivalence'] / run_count:.1f}",
+            f"{100 * gates['equivalence'] / eligible_count:.1f}",
         ),
         _macro("FiveCheckBudgetExclusions", extra_behavior_survivors - passes),
         _macro("PositiveControlsBuilt", positive_built),
         _macro("PositiveControlsAssessed", positive_assessed),
+        _macro("PositiveControlsNoVerdict", positive_built - positive_assessed),
         _macro("PositiveControlsPassed", positive_passed),
         _macro("PositiveControlsUnavailable", task_count - positive_built),
         _macro("PositiveControlsFailed", len(positive_failed_tasks)),
@@ -784,7 +1004,7 @@ def generate(
         _macro("NegativeControlsDecided", len(negative_decided)),
         _macro("NegativeControlsNoVerdict", len(negative) - len(negative_decided)),
         _macro("NegativeControlsAccepted", negative_accepted),
-        _macro("BudgetNoncompliantRuns", sum(row.get("budget_compliant") is not True for row in run_rows)),
+        _macro("BudgetNoncompliantRuns", sum(row.get("budget_compliant") is not True for row in eligible_rows)),
         _macro("OverallEfficiency", f"{overall_efficiency:.2f}"),
         _macro("AlwaysPassTasks", always_pass),
         _macro("MixedOutcomeTasks", mixed),
@@ -792,15 +1012,18 @@ def generate(
         _macro("UnionPassTasks", task_count - never_pass),
         # The protocol families of the task set.
         _macro("ProtocolFamilies", len(families)),
+        _macro("BestFamily", best_family.label),
         _macro("BestFamilyTasks", best_family.tasks),
         _macro("BestFamilyRate", f"{best_family.rate_percent:.1f}"),
         _macro(
             "ZeroPassFamilies",
-            sum(family.passes == 0 for family in families),
+            sum(family.solved_groups == 0 for family in families),
         ),
         _macro("LeaderZeroFamilies", len(leader_zero)),
         _macro("LeaderZeroFamilyTasks", sum(f.tasks for f in leader_zero)),
-        _macro("LeaderZeroFamilyRuns", sum(f.runs for f in leader_zero)),
+        _macro("LeaderZeroFamilyRuns", sum(f.attempts for f in leader_zero)),
+        _macro("LeadingModel", leading_model),
+        _macro("LeadingModelTies", leading_model_ties),
         # The surface structure of the submitted modules.
         _macro(
             "StructureMeasuredRuns",
@@ -878,7 +1101,7 @@ def generate(
     lines.append(
         _macro(
             "MultipleStateRate",
-            f"{100 * multiple_state_survivors / run_count:.1f}",
+            f"{100 * multiple_state_survivors / eligible_count:.1f}",
         )
     )
 
@@ -903,67 +1126,107 @@ def generate(
 
     lines.extend(
         [
-            _macro("SourceExposureGap", f"{100 * source_gap:.1f}"),
-            _macro("InterfaceSizeGap", f"{100 * interface_gap:.1f}"),
+            _macro("SourceExposureGap", f"{source_gap:.1f}"),
+            _macro("InterfaceSizeGap", f"{interface_gap:.1f}"),
             _macro(
                 "SmallExposureGap",
-                f"{100 * abs(float(small_canonical['rate']) - float(small_other['rate'])):.1f}",
+                f"{_signed_percentage_gap(float(small_canonical['rate']), float(small_other['rate'])):.1f}",
             ),
             _macro(
                 "LargeExposureGap",
-                f"{100 * abs(float(large_canonical['rate']) - float(large_other['rate'])):.1f}",
+                f"{_signed_percentage_gap(float(large_canonical['rate']), float(large_other['rate'])):.1f}",
             ),
             _macro(
                 "BuildBehaviorGap",
-                f"{100 * (multiple_state_survivors - extra_behavior_survivors) / run_count:.1f}",
+                f"{100 * (multiple_state_survivors - extra_behavior_survivors) / eligible_count:.1f}",
             ),
             # The share of the build-to-official distance that the accounting
             # limit contributes. It is a budget policy and not an acceptance
             # test, so the paper reports it apart from the metric effect.
             _macro(
                 "BudgetPolicyGap",
-                f"{100 * (extra_behavior_survivors - passes) / run_count:.1f}",
+                f"{100 * (extra_behavior_survivors - passes) / eligible_count:.1f}",
             ),
         ]
     )
 
     for model, prefix in MODELS.items():
         model_rows = [row for row in run_rows if row.get("model") == model]
+        eligible_model_rows = [
+            row
+            for row in model_rows
+            if row.get("eligible_for_official_score") is not False
+        ]
         model_passes = sum(_official_pass(row) for row in model_rows)
         model_tokens = sum(
             _number(row.get("tokens_used"), f"{model} tokens")
-            for row in model_rows
+            for row in eligible_model_rows
         )
-        observations = [
-            Observation(
-                lineage=str(row.get("task")),
-                run_seed=_integer(row.get("seed"), f"{model} seed"),
-                passed=_official_pass(row),
-            )
-            for row in model_rows
+        # The reported result is pass@k over this configuration's attempt
+        # groups. Each group holds one task's k attempts, so the interval
+        # resamples tasks and holds each task's outcome fixed.
+        model_groups = {
+            key: group
+            for key, group in campaign_groups.items()
+            if key[0] == model
+        }
+        model_task_rates = [
+            1.0 if any(_official_pass(row) for row in group) else 0.0
+            for group in model_groups.values()
         ]
-        interval = hierarchical_bootstrap_ci(
-            observations, replicates=10_000, seed=0
+        model_solved = int(sum(model_task_rates))
+        interval = task_cluster_bootstrap_ci(
+            [[rate] for rate in model_task_rates],
+            replicates=10_000,
+            seed=BOOTSTRAP_SEED,
         )
+        reported_model = _mapping(by_agent.get(model), f"summary.by_agent.{model}")
+        reported_model_pass_at_k = _mapping(
+            reported_model.get("pass_at_k"),
+            f"summary.by_agent.{model}.pass_at_k",
+        )
+        reported_model_interval = [
+            _number(value, f"summary.by_agent.{model} pass@k interval")
+            for value in _list(
+                reported_model_pass_at_k.get("task_cluster_95_ci"),
+                f"summary.by_agent.{model} pass@k interval",
+            )
+        ]
+        if list(interval) != reported_model_interval:
+            raise ValueError(f"the pass@k interval for {model} does not match")
         model_stages = {
-            check: sum(_passes_through(row, index) for row in model_rows)
+            check: sum(_passes_through(row, index) for row in eligible_model_rows)
             for index, (check, _) in enumerate(CHECK_ORDER, start=1)
         }
+        repeated = repeat[model]
         lines.extend(
             [
                 _macro(f"{prefix}Runs", len(model_rows)),
                 _macro(f"{prefix}Passes", model_passes),
-                _macro(f"{prefix}Rate", f"{100 * model_passes / len(model_rows):.1f}"),
-                _macro(f"{prefix}Range", f"{100 * interval[0]:.1f}--{100 * interval[1]:.1f}"),
+                _macro(f"{prefix}Solved", model_solved),
+                _macro(f"{prefix}Tasks", len(model_task_rates)),
+                _macro(
+                    f"{prefix}PassAtK",
+                    f"{100 * model_solved / len(model_task_rates):.1f}",
+                ),
+                _macro(
+                    f"{prefix}PassAtKRange",
+                    f"{100 * interval[0]:.1f}--{100 * interval[1]:.1f}",
+                ),
                 _macro(f"{prefix}Efficiency", f"{1_000_000 * model_passes / model_tokens:.2f}"),
-                _macro(f"{prefix}Invalid", sum(row.get("submission_valid") is not True for row in model_rows)),
+                _macro(f"{prefix}Invalid", sum(row.get("submission_valid") is not True for row in eligible_model_rows)),
                 _macro(f"{prefix}EvaluatorErrors", sum(row.get("evaluator_error") is not None for row in model_rows)),
+                _macro(f"{prefix}ZeroPassGroups", repeated.multiplicity[0]),
+                _macro(f"{prefix}OnePassGroups", repeated.multiplicity[1]),
+                _macro(f"{prefix}TwoPassGroups", repeated.multiplicity[2]),
+                _macro(f"{prefix}ThreePassGroups", repeated.multiplicity[3]),
+                _macro(f"{prefix}StableZeroPassGroups", repeated.stable_zero_pass),
                 # The two executors apply the accounting limit at different
                 # times, so this count reports how far each one ran past it.
-                _macro(f"{prefix}MedianTokens", f"{round(_median(model_rows, 'tokens_used')):,}"),
+                _macro(f"{prefix}MedianTokens", f"{round(_median(eligible_model_rows, 'tokens_used')):,}"),
                 _macro(
                     f"{prefix}OverLimitRuns",
-                    sum(row.get("budget_compliant") is not True for row in model_rows),
+                    sum(row.get("budget_compliant") is not True for row in eligible_model_rows),
                 ),
             ]
         )
@@ -972,7 +1235,7 @@ def generate(
                 _macro(f"{prefix}{check_prefix}Survivors", model_stages[check])
             )
 
-        model_gates = _behavior_gates(model_rows)
+        model_gates = _behavior_gates(eligible_model_rows)
         lines.extend(
             [
                 _macro(f"{prefix}RequiredGatePasses", model_gates["required"]),
@@ -988,5 +1251,19 @@ def generate(
             raise ValueError(
                 f"official passes exceed five-check passes for {model}"
             )
+
+    for passes in range(4):
+        lines.append(
+            _macro(
+                ("Zero", "One", "Two", "Three")[passes] + "PassGroups",
+                sum(record.multiplicity[passes] for record in repeat.values()),
+            )
+        )
+    lines.append(
+        _macro(
+            "StableZeroPassGroups",
+            sum(record.stable_zero_pass for record in repeat.values()),
+        )
+    )
 
     return "\n".join(lines) + "\n"

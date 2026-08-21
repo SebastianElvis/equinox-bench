@@ -392,6 +392,61 @@ TypeOK == TRUE
     assert result["required_actions"] == ["Step"]
 
 
+def test_source_api_check_resolves_public_next_and_its_alias(tmp_path: Path) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    package = manifest.parent.parent
+    source = package / "upstream/spec/Protocol.tla"
+    source.write_text(
+        """---- MODULE Protocol ----
+VARIABLE state
+SourceNext == state' = state
+====
+""",
+        encoding="utf-8",
+    )
+    payload = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    for item in payload["local_files"]:
+        if item["source_path"] == "spec/Protocol.tla":
+            item["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    (package / "task-input/interface.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "sample",
+                "interface": {
+                    "constants": [],
+                    "variables": ["V1"],
+                    "actions": [],
+                    "operators": ["Next", "O1"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    contract = package / "hidden-eval-data/source-adapter.yaml"
+    contract.parent.mkdir(parents=True, exist_ok=True)
+    contract.write_text(
+        yaml.safe_dump(
+            {
+                "next_operator": "Next",
+                "source_next_operator_path": ["SourceNext"],
+                "source_variables": {"state": "V1"},
+                "source_operators": {"SourceNext": "O1"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    task = load_model(manifest, TaskSpec)
+
+    result = _required_api_diagnostic(
+        task, package, [(source, "spec/Protocol.tla")]
+    )
+
+    assert result["passed"] is True
+    assert result["missing"]["operators"] == []
+
+
 def test_smoke_runs_same_stem_config_wrapper(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

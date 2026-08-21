@@ -20,11 +20,14 @@ parent.
 
 ## Transitions
 
-`CanSend(i,j)` tests adjacency and whether `i` is root or has a parent.
-`Send(i)` chooses an eligible unused link. `Update(i,j)` assigns `j` as
-`i`'s parent. `Parent(i)` raises `V3[i]` after parent acquisition. For
-selected `i,j`, `Next` prioritizes `Update(i,j)` when non-root parentless `i`
-has `j`'s message; otherwise it permits `Send(i)`, `Parent(i)`, or stuttering.
+A send-permission helper takes two processes. It tests their adjacency and
+whether the first process is the root or has a parent. A send action takes one
+process and chooses an eligible unused link. A parent-update action takes two
+processes and assigns the second process as the first process's parent. A
+parent-report action takes one process and raises `V3` for it after parent
+acquisition. For two selected processes, `Next` prioritizes the parent-update
+action when a non-root parentless process has the other process's message.
+Otherwise, it permits the send action, the parent-report action, or stuttering.
 
 ## Faults
 
@@ -38,19 +41,19 @@ next-step action.
 
 ## Properties
 
-`TypeOK` checks parent adjacency, reports, and messages. `Termination`
-requires eventual parents for all non-root processes. `OneParent` forbids
-parent changes. `SntMsg` prevents parentless non-root senders.
+The type invariant checks parent adjacency, reports, and messages. The
+termination property requires eventual parents for all non-root processes.
+The stable-parent property forbids parent changes. The sender property
+prevents parentless non-root senders.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Proc`, `NoPrnt`, `root`, `nbrs`
-- Variables: `V2`, `V3`, `V1`
-- Actions: `Update(i, j)`, `Send(i)`, `Parent(i)`
-- Operators: `CanSend(i, j)`, `Init`, `Next`, `Spec`, `TypeOK`,
-  `Termination`, `OneParent`, `SntMsg`
+- Constants: `NoPrnt`, `Proc`, `nbrs`, `root`
+- Variables: `V1`, `V2`, `V3`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,47 @@ from tla_agent_bench.evaluator.validation import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _alexander_submission(root: Path) -> Path:
+    """Write a minimal package for the public dependency checks."""
+
+    task = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    interface = yaml.safe_load(
+        (task / "task-input/interface.yaml").read_text(encoding="utf-8")
+    )["interface"]
+    names = [
+        *interface["constants"],
+        *interface["variables"],
+        *interface["actions"],
+        *interface["operators"],
+    ]
+    root.mkdir()
+    (root / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "EXTENDS Json\n"
+        + "\n".join(f"\\* {name}" for name in names)
+        + "\n====\n",
+        encoding="utf-8",
+    )
+    (root / "Solution.cfg").write_text("", encoding="utf-8")
+    (root / "Json.tla").write_bytes(
+        (task / "task-input/files/Json.tla").read_bytes()
+    )
+    (root / "submission.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "entry_module": "Solution",
+                "configurations": ["Solution.cfg"],
+                "auxiliary_files": ["Json.tla"],
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return root
 
 
 def test_task_manifest_loads() -> None:
@@ -68,6 +110,31 @@ def test_submission_manifest_rejects_traversal() -> None:
         )
 
 
+def test_submission_manifest_rejects_a_different_schema_version() -> None:
+    with pytest.raises(ValueError):
+        SubmissionManifest.model_validate({"schema_version": "2.0"})
+
+
+@pytest.mark.parametrize(
+    "configurations",
+    [[], ["Solution.cfg", "Second.cfg"], ["Solution.tla"]],
+)
+def test_submission_manifest_requires_one_cfg_configuration(
+    configurations: list[str],
+) -> None:
+    with pytest.raises(ValueError):
+        SubmissionManifest.model_validate(
+            {"configurations": configurations}
+        )
+
+
+def test_submission_manifest_rejects_a_core_path_as_an_auxiliary() -> None:
+    with pytest.raises(ValueError, match="reserved core path"):
+        SubmissionManifest.model_validate(
+            {"auxiliary_files": ["Solution.tla"]}
+        )
+
+
 def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
     source = ROOT / "examples/submissions/chang-roberts-election/direct"
     for path in source.iterdir():
@@ -77,6 +144,69 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
     validate_task_package(task_root)
     with pytest.raises(ValidationFailure, match="undeclared"):
         validate_submission(task_root, tmp_path)
+
+
+def test_submission_accepts_a_declared_non_tla_auxiliary_file(
+    tmp_path: Path,
+) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    script = tmp_path / "probe.py"
+    script.write_text("print('not executed by the scorer')\n", encoding="utf-8")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [script.name]
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    validate_submission(
+        ROOT / "dataset/tasks/chang-roberts-election",
+        tmp_path,
+    )
+
+
+@pytest.mark.parametrize("relative", ["probe.pyc", "__pycache__/probe.bin"])
+def test_submission_rejects_a_reserved_runtime_artifact(
+    tmp_path: Path,
+    relative: str,
+) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    artifact = tmp_path / relative
+    artifact.parent.mkdir(parents=True, exist_ok=True)
+    artifact.write_bytes(b"runtime artifact")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [relative]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(ValidationFailure, match="runtime artifact"):
+        validate_submission(
+            ROOT / "dataset/tasks/chang-roberts-election",
+            tmp_path,
+        )
+
+
+def test_submission_rejects_a_standard_module_shadow(tmp_path: Path) -> None:
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    helper = tmp_path / "Naturals.tla"
+    helper.write_text("---- MODULE Naturals ----\n====\n", encoding="utf-8")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [helper.name]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(ValidationFailure, match="reserved module"):
+        validate_submission(
+            ROOT / "dataset/tasks/chang-roberts-election",
+            tmp_path,
+        )
 
 
 def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
@@ -132,6 +262,107 @@ def test_submission_rejects_a_private_module_name_collision(
             ROOT / "dataset/tasks/chang-roberts-election",
             tmp_path,
         )
+
+
+def test_submission_accepts_one_exact_private_module(
+    tmp_path: Path,
+) -> None:
+    task = ROOT / "dataset/tasks/chang-roberts-election"
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    helper = tmp_path / "ChangRoberts.tla"
+    helper.write_bytes(
+        (
+            task
+            / "upstream/specifications/chang_roberts/ChangRoberts.tla"
+        ).read_bytes()
+    )
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [helper.name]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    validate_submission(task, tmp_path)
+
+    helper.write_bytes(helper.read_bytes() + b"\n")
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(task, tmp_path)
+
+
+def test_submission_rejects_an_ambiguous_exact_private_module(
+    tmp_path: Path,
+) -> None:
+    source_task = ROOT / "dataset/tasks/chang-roberts-election"
+    task = tmp_path / "task"
+    shutil.copytree(source_task, task)
+    original = task / "upstream/specifications/chang_roberts/ChangRoberts.tla"
+    duplicate = task / "upstream/specifications/chang_roberts/duplicate.tla"
+    duplicate.write_bytes(original.read_bytes())
+    manifest_path = task / "hidden-eval-data/manifest.yaml"
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest["local_files"].append(
+        {
+            "role": "dependency",
+            "source_path": "specifications/chang_roberts/duplicate.tla",
+            "local_path": "upstream/specifications/chang_roberts/duplicate.tla",
+            "sha256": hashlib.sha256(duplicate.read_bytes()).hexdigest(),
+        }
+    )
+    manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    submission = tmp_path / "submission"
+    source_submission = (
+        ROOT / "examples/submissions/chang-roberts-election/direct"
+    )
+    for path in source_submission.iterdir():
+        submission.mkdir(exist_ok=True)
+        (submission / path.name).write_bytes(path.read_bytes())
+    helper = submission / "ChangRoberts.tla"
+    helper.write_bytes(original.read_bytes())
+    submission_manifest = submission / "submission.json"
+    payload = json.loads(submission_manifest.read_text(encoding="utf-8"))
+    payload["auxiliary_files"] = [helper.name]
+    submission_manifest.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(task, submission)
+
+
+def test_submission_accepts_only_the_public_copy_of_an_imported_module(
+    tmp_path: Path,
+) -> None:
+    task = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    submission = _alexander_submission(tmp_path / "submission")
+
+    validate_submission(task, submission)
+
+    helper = submission / "Json.tla"
+    helper.write_bytes(helper.read_bytes() + b"\\* changed\n")
+    with pytest.raises(
+        ValidationFailure,
+        match="collides with a private task module",
+    ):
+        validate_submission(task, submission)
+
+
+def test_public_imported_module_must_keep_the_pinned_bytes(tmp_path: Path) -> None:
+    source = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    task = tmp_path / "alexander-dual-writes-vector-clock"
+    shutil.copytree(source, task)
+    public_module = task / "task-input/files/Json.tla"
+    public_module.write_bytes(public_module.read_bytes() + b"\\* changed\n")
+
+    with pytest.raises(
+        ValidationFailure,
+        match="public task module differs from the imported module",
+    ):
+        validate_task_package(task)
 
 
 def test_every_dataset_task_has_a_valid_package() -> None:

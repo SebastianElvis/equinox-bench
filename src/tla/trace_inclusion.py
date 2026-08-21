@@ -92,7 +92,49 @@ def observable_trace_inclusion(
         return frozenset(closed)
 
     queue: deque[tuple[str, frozenset[str], int]] = deque()
-    seen: set[tuple[str, frozenset[str]]] = set()
+    # For one source state, a smaller target set is the harder inclusion
+    # obligation. If it succeeds, every target superset succeeds. If a target
+    # superset fails, the subset fails too. Keep only the subset-minimal
+    # obligations. This antichain preserves exact trace inclusion and avoids
+    # an unnecessary powerset expansion.
+    antichain: dict[str, set[frozenset[str]]] = {}
+    active_product_states = 0
+    added_product_states = 0
+    explored_product_states = 0
+    pruned_product_states = 0
+
+    def add_product_state(
+        source_state: str, target_states: frozenset[str], depth: int
+    ) -> bool | None:
+        """Add one non-dominated obligation.
+
+        Return ``True`` when the state enters the queue, ``False`` when an
+        existing subset dominates it, and ``None`` at the resource limit.
+        """
+
+        nonlocal active_product_states, added_product_states
+        nonlocal pruned_product_states
+        current = antichain.setdefault(source_state, set())
+        if any(existing <= target_states for existing in current):
+            pruned_product_states += 1
+            return False
+        dominated = {
+            existing for existing in current if target_states < existing
+        }
+        next_active = active_product_states - len(dominated) + 1
+        if (
+            next_active > max_product_states
+            or added_product_states >= max_product_states
+        ):
+            return None
+        current.difference_update(dominated)
+        current.add(target_states)
+        active_product_states = next_active
+        added_product_states += 1
+        pruned_product_states += len(dominated)
+        queue.append((source_state, target_states, depth))
+        return True
+
     for source_initial in source.initial:
         observable = source_projection[source_initial]
         targets = epsilon_closure(
@@ -108,17 +150,32 @@ def observable_trace_inclusion(
                 "complete": True,
                 "mismatch_kind": "initial_state",
                 "witness_depth": 0,
-                "explored_product_states": len(seen),
+                "explored_product_states": added_product_states,
+                "processed_product_states": explored_product_states,
+                "active_product_states": active_product_states,
+                "pruned_product_states": pruned_product_states,
             }
-        pair = (source_initial, targets)
-        if pair not in seen:
-            seen.add(pair)
-            queue.append((source_initial, targets, 0))
+        added = add_product_state(source_initial, targets, 0)
+        if added is None:
+            return {
+                "included": None,
+                "complete": False,
+                "resource_limit": "max_product_states",
+                "max_product_states": max_product_states,
+                "explored_product_states": added_product_states,
+                "processed_product_states": explored_product_states,
+                "active_product_states": active_product_states,
+                "pruned_product_states": pruned_product_states,
+                "explored_source_transitions": 0,
+            }
 
     explored_transitions = 0
     maximum_depth = 0
     while queue:
         source_state, target_states, depth = queue.popleft()
+        if target_states not in antichain[source_state]:
+            continue
+        explored_product_states += 1
         maximum_depth = max(maximum_depth, depth)
         for source_edge in source_outgoing[source_state]:
             explored_transitions += 1
@@ -143,29 +200,39 @@ def observable_trace_inclusion(
                     "mismatch_kind": "transition",
                     "witness_depth": depth + 1,
                     "source_action": source_edge.action,
-                    "explored_product_states": len(seen),
+                    "explored_product_states": added_product_states,
+                    "processed_product_states": explored_product_states,
+                    "active_product_states": active_product_states,
+                    "pruned_product_states": pruned_product_states,
                     "explored_source_transitions": explored_transitions,
                 }
-            pair = (source_edge.target, frozenset(next_targets))
-            if pair not in seen:
-                if len(seen) >= max_product_states:
-                    return {
-                        "included": None,
-                        "complete": False,
-                        "resource_limit": "max_product_states",
-                        "max_product_states": max_product_states,
-                        "explored_product_states": len(seen),
-                        "explored_source_transitions": explored_transitions,
-                    }
-                seen.add(pair)
-                queue.append((pair[0], pair[1], depth + 1))
+            added = add_product_state(
+                source_edge.target,
+                frozenset(next_targets),
+                depth + 1,
+            )
+            if added is None:
+                return {
+                    "included": None,
+                    "complete": False,
+                    "resource_limit": "max_product_states",
+                    "max_product_states": max_product_states,
+                    "explored_product_states": added_product_states,
+                    "processed_product_states": explored_product_states,
+                    "active_product_states": active_product_states,
+                    "pruned_product_states": pruned_product_states,
+                    "explored_source_transitions": explored_transitions,
+                }
 
     return {
         "included": True,
         "complete": True,
         "mismatch_kind": None,
         "witness_depth": None,
-        "explored_product_states": len(seen),
+        "explored_product_states": added_product_states,
+        "processed_product_states": explored_product_states,
+        "active_product_states": active_product_states,
+        "pruned_product_states": pruned_product_states,
         "explored_source_transitions": explored_transitions,
         "maximum_product_depth": maximum_depth,
     }

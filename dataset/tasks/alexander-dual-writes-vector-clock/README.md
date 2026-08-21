@@ -43,19 +43,22 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
+| `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- The current dataset-property records have no recorded gap.
+- `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
 <!-- tlacurator:gaps:end -->
 
 ## Source record
 
 The source importer copied the PlusCal/TLA+ root, original finite TLC configuration,
 source documentation, both licenses, and the exact JSON module byte-for-byte.
+`task-input/files/Json.tla` is a byte-identical public copy of this pinned
+dependency. The runner gives this copy to the agent with the task input.
 `hidden-eval-data/manifest.yaml` records every immutable path and hash. `task-input/prompt.md` keeps
 the original race, FIFO communication, vector-clock updates, control flow,
 fairness, and temporal property.

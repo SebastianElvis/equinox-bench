@@ -41,12 +41,14 @@ def _run(
     checks: dict[str, str] | None = None,
     submission_valid: bool = True,
     official_pass: bool = False,
+    seed: int = 1,
 ) -> dict[str, Any]:
     return {
         "model": model,
         "task": task,
         "submission_valid": submission_valid,
         "official_pass": official_pass,
+        "seed": seed,
         "checks": checks
         or {
             "package_build": "pass",
@@ -58,8 +60,19 @@ def _run(
     }
 
 
-def _submission(model: str, task: str = "task-a") -> dict[str, Any]:
-    return {"model": model, "task": task, "files": {"Solution.tla": MODULE}}
+def _submission(
+    model: str,
+    task: str = "task-a",
+    *,
+    seed: int = 1,
+    module: str = MODULE,
+) -> dict[str, Any]:
+    return {
+        "model": model,
+        "task": task,
+        "seed": seed,
+        "files": {"Solution.tla": module},
+    }
 
 
 def _task_package(root: Path, task: str = "task-a") -> Path:
@@ -152,7 +165,7 @@ def test_analyze_pairs_the_two_outcomes_inside_one_task(tmp_path: Path) -> None:
 def test_analyze_skips_a_run_without_a_candidate_module(tmp_path: Path) -> None:
     payload = analyze_candidate_structure(
         submissions=[
-            {"model": "a", "task": "task-a", "files": {}},
+            {"model": "a", "task": "task-a", "seed": 1, "files": {}},
             _submission("b"),
         ],
         runs=[_run(model="a"), _run(model="b")],
@@ -161,3 +174,24 @@ def test_analyze_skips_a_run_without_a_candidate_module(tmp_path: Path) -> None:
 
     assert payload["measured_runs"] == 1
     assert payload["runs_without_a_candidate_module"] == 1
+
+
+def test_analyze_uses_the_candidate_from_each_seed(tmp_path: Path) -> None:
+    larger_module = MODULE.replace(
+        "Next == \\/ Send",
+        "Stay == UNCHANGED << queue, pending, seen >>\n\nNext == \\/ Send",
+    )
+    payload = analyze_candidate_structure(
+        submissions=[
+            _submission("a", seed=1),
+            _submission("a", seed=2, module=larger_module),
+        ],
+        runs=[
+            _run(model="a", seed=1, official_pass=True),
+            _run(model="a", seed=2, official_pass=False),
+        ],
+        task_root=_task_package(tmp_path),
+    )
+
+    assert [row["definitions"] for row in payload["run_records"]] == [5, 6]
+    assert [row["seed"] for row in payload["run_records"]] == [1, 2]

@@ -76,7 +76,11 @@ _TASK_ROOT_ALLOWED_DIRS = {
     "task-input",
     "upstream",
 }
-_ANALYSIS_ROOT_ALLOWED_FILES = {"bounded-execution.yaml"}
+_ANALYSIS_ROOT_ALLOWED_FILES = {
+    "bounded-behavior-comparison.yaml",
+    "bounded-execution.yaml",
+    "task-definition.yaml",
+}
 _TASK_INPUT_ALLOWED_ENTRIES = {
     "configurations",
     "files",

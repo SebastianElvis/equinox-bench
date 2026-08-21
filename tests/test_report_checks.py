@@ -87,6 +87,17 @@ def test_score_requires_submission_and_every_simple_check(tmp_path: Path) -> Non
     }
 
 
+def test_summary_ignores_an_auxiliary_run_json(tmp_path: Path) -> None:
+    record = write_run(tmp_path, "pass-seed1")
+    auxiliary = record.parent / "workspace/submission/run.json"
+    auxiliary.parent.mkdir(parents=True, exist_ok=True)
+    auxiliary.write_text('{"candidate": true}\n', encoding="utf-8")
+
+    report = summarize_checks(tmp_path)
+
+    assert report.total_runs == 1
+
+
 def test_missing_observable_interface_makes_conditional_checks_not_applicable(
     tmp_path: Path,
 ) -> None:
@@ -404,5 +415,4 @@ def test_batch_orchestration_error_is_an_excluded_run(tmp_path: Path) -> None:
     assert report.excluded_runs == ["x-seed1"]
     assert report.runs[0].reason_code == "orchestration_infrastructure_error"
     assert report.denominator == 0
-
 

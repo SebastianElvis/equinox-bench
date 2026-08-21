@@ -11,7 +11,7 @@ diagnostic_passed: false
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: f6918da9307cdcfad42b5237cd7d3a1aeeee401175b4466bda50a6ebf41531c2
+  interface_sha256: 945161d21a297ff66b0640f4d59eacecf639a97bfaf9b8ec5920b9b5f4cb36ea
   source_record_sha256: cc310af92605554d52e6eb014dfc9e0690d666dd7bc69eefdd5e6b89e9854eb0
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - tla/consensus/MCccfraft.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 31
-    operators: 23
+    operators: 25
     variables: 15
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.8227796670980752
+  duration_seconds: 0.25276620901422575
   exhaustive: true
   exit_code: 0
   passed: true
@@ -145,7 +145,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.8227796670980752
+  duration_seconds: 0.25276620901422575
   entry_module: MCccfraft.tla
   exhaustive: true
   exit_code: 0
@@ -246,7 +246,7 @@ tlc:
   attempted: true
   config: tla/consensus/MCccfraft.cfg
   distinct_states: null
-  duration_seconds: 0.38555758306756616
+  duration_seconds: 0.11528716600150801
   entry_module: tla/consensus/MCccfraft.tla
   exhaustive: false
   exit_code: 255
@@ -260,8 +260,8 @@ tlc:
 
     (Use the -nowarning option to disable this warning.)
 
-    Running breadth-first search Model-Checking with fp 112 and seed 3535766223821505479
-    with 3 workers on 16 cores with 8192MB heap and 64MB offheap memory [pid: 59769]
+    Running breadth-first search Model-Checking with fp 77 and seed 1978634283806356215
+    with 16 workers on 16 cores with 49152MB heap and 64MB offheap memory [pid: 89633]
     (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).
 
     Error: TLC threw an unexpected exception.
@@ -276,7 +276,7 @@ tlc:
 
     It was expecting a keyword, but did not find it.
 
-    Finished in 00s at (2026-08-02 08:57:18)
+    Finished in 00s at (2026-08-12 20:29:48)
 
     '
   timed_out: false

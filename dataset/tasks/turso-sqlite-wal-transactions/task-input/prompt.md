@@ -88,18 +88,12 @@ The supplied finite configuration checks all five properties as invariants.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
 - Constants: `Connections`, `MaxVersion`, `NoWriter`
 - Variables: `V1`, `V2`, `V3`, `V4`
-- Actions: `A1(c)`, `A2(c)`, `A3(c)`,
-  `A4(c)`, `A5(c)`, `A6(c)`, `A7(c)`
-- Operators: `O1`, `O2`, `O3`, `O4`,
-  `O5`, `O6`, `Init`, `Next`, `Spec`
-
-Names and action parameter order are exact. You may add helper operators and
-auxiliary state, but the required observable state and behavior must remain
-available under these names.
+- Actions: `A1(c)`, `A2(c)`, `A3(c)`, `A4(c)`, `A5(c)`, `A6(c)`, `A7(c)`
+- Operators: `Init`, `Next`, `O2`, `O3`, `O4`, `O5`, `O6`, `Spec`
 
 ## Deliverables
 

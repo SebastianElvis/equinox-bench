@@ -95,7 +95,7 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Scored} marks the 118 packages that satisfy bounded execution and therefore enter the score plan; a dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
+\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Bounded} marks the 118 packages that satisfy bounded execution. The current campaign also excludes each known unsuitable task and requires a complete private source-state alias map. It contains 115 packages. A dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
 \label{tab:task-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -103,7 +103,7 @@ Project & Pinned revision & Packages & License \\
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \multicolumn{4}{@{}l@{}}{\texttt{aio-libs/aiorwlock}\hfill\textit{1 package}} \\
 \quad \texttt{aiorwlock-current-production} & \texttt{aiorwlock.tla} & Mutual exclusion & --- \\
@@ -184,7 +184,7 @@ Task package & Root module & Protocol family & Scored \\
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \quad \texttt{serverbox-task-scheduler} & \texttt{TaskScheduler.tla} & Scheduling and barriers & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{iotaledger/wasp-legacy}\hfill\textit{3 packages}} \\
@@ -265,7 +265,7 @@ Task package & Root module & Protocol family & Scored \\
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \quad \texttt{scalene-lock-queue-topology} & \texttt{Deadlock.tla} & Mutual exclusion & yes \\
 \quad \texttt{scalene-signal-snapshot-safety} & \texttt{SignalSafety.tla} & Data structures & --- \\
@@ -329,7 +329,7 @@ Task package & Root module & Protocol family & Scored \\
 \quad \texttt{paxos-commit-protocol} & \texttt{PaxosCommit.tla} & Storage and replication & yes \\
 \quad \texttt{paxos-model-checker} & \texttt{MCPaxos.tla} & Consensus and SMR & yes \\
 \quad \texttt{peterson-lock-refinement} & \texttt{Peterson.tla} & Mutual exclusion & yes \\
-\quad \texttt{practical-smr-multipaxos} & \texttt{MultiPaxos\_MC.tla} & Consensus and SMR & --- \\
+\quad \texttt{practical-smr-multipaxos} & \texttt{MultiPaxos\_MC.tla} & Consensus and SMR & yes \\
 \quad \texttt{priority-message-resource-pool} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & --- \\
 \quad \texttt{readers-writers-fifo} & \texttt{MC.tla} & Mutual exclusion & --- \\
 \bottomrule
@@ -346,7 +346,7 @@ Task package & Root module & Protocol family & Scored \\
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Task package & Root module & Protocol family & Scored \\
+Task package & Root module & Protocol family & Bounded \\
 \midrule
 \quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & yes \\
 \quad \texttt{resource-allocator-implementation} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & yes \\
@@ -357,7 +357,7 @@ Task package & Root module & Protocol family & Scored \\
 \quad \texttt{safra-asynchronous-termination} & \texttt{EWD998.tla} & Election and termination & --- \\
 \quad \texttt{sailfish-dag-consensus-checker} & \texttt{TLCSailfish2.tla} & Consensus and SMR & --- \\
 \quad \texttt{scheduling-resource-allocator} & \texttt{SchedulingAllocator.tla} & Scheduling and barriers & yes \\
-\quad \texttt{sdp-zero-trust-access-protocol} & \texttt{MC.tla} & Reconfiguration & yes \\
+\quad \texttt{sdp-zero-trust-access-protocol} & \texttt{MC.tla} & Reconfiguration & --- \\
 \quad \texttt{sequence-ring-multicast} & \texttt{Disruptor\_MPMC.tla} & Data structures & --- \\
 \quad \texttt{simple-resource-allocator} & \texttt{SimpleAllocator.tla} & Scheduling and barriers & yes \\
 \quad \texttt{simplified-fast-paxos} & \texttt{FastPaxos.tla} & Consensus and SMR & yes \\

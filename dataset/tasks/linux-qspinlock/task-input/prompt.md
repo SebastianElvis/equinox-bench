@@ -110,19 +110,12 @@ progress diagnostics are not enabled by that config.
 
 ## Observable Interface
 
-Expose exactly these required symbols:
+Expose exactly these required names and signatures.
 
 - Constants: `CPUS`, `MAX_NODES`, `PENDING_LOOPS`, `defaultInitValue`
-- Variables: `V15`, `V7`, `V13`, `V16`, `V11`
-- Actions: `A21(self)`, `A24(self)`, `A23(self)`,
-  `A22(self)`, `A27(self)`
-- Operators: `Init`, `Next`, `Spec`, `O19`, `O1`, `O5`,
-  `O4`, `O15(self)`, `O6(l, p, i, c)`, `O20`,
-  `O2`, `O12`, `O10`, `O18`, `O3(self)`,
-  `O8(p, i)`, `O14`, and `O13`
-
-Auxiliary control, stack, and local-procedure variables are allowed. They may
-not change the projected behavior of the required variables and actions.
+- Variables: `V11`, `V13`, `V15`, `V16`, `V7`
+- Actions: `A1(self)`, `A10(self)`, `A11(self)`, `A12(self)`, `A13(self)`, `A14(self)`, `A15(self)`, `A16(self)`, `A17(self)`, `A18(self)`, `A19(self)`, `A2(self)`, `A20(self)`, `A21(self)`, `A22(self)`, `A23(self)`, `A24(self)`, `A25(self)`, `A26(self)`, `A27(self)`, `A3(self)`, `A4(self)`, `A5(self)`, `A6(self)`, `A7(self)`, `A8(self)`, `A9(self)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15(self)`, `O16`, `O17(val)`, `O18`, `O19`, `O2`, `O20`, `O21(self)`, `O22(self)`, `O3(self)`, `O4`, `O5`, `O6(l, p, i, c)`, `O7`, `O8(p, i)`, `O9(val)`, `Spec`
 
 ## Deliverables
 

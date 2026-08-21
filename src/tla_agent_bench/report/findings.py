@@ -31,9 +31,11 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
     per_task: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for run in runs:
         per_task[str(run["task_id"])].append(run)
-    task_macro_rate = (
+    # One task counts as solved when any of its attempts passes. That is the
+    # reported measure, so every split here states it and nothing else.
+    pass_at_k_rate = (
         sum(
-            sum(_passed(run) for run in task_runs) / len(task_runs)
+            any(_passed(run) for run in task_runs)
             for task_runs in per_task.values()
         )
         / len(per_task)
@@ -44,8 +46,7 @@ def _rate(runs: list[dict[str, Any]]) -> dict[str, Any]:
         "tasks": len({str(run["task_id"]) for run in runs}),
         "passed": passed,
         "eligible": len(runs),
-        "rate": passed / len(runs) if runs else None,
-        "task_macro_rate": task_macro_rate,
+        "pass_at_k": pass_at_k_rate,
     }
 
 
@@ -272,17 +273,19 @@ def analyze_findings(
         "evaluator_infrastructure_errors": len(records) - len(runs),
         "task_count": len(task_ids),
         "eligible_task_count": len(per_task),
-        "task_macro_rate": (
-            sum(task_rates.values()) / len(task_rates) if task_rates else None
+        "pass_at_k": (
+            sum(rate > 0.0 for rate in task_rates.values()) / len(task_rates)
+            if task_rates
+            else None
         ),
         "outcome_concentration": {
             "always_pass": sum(rate == 1.0 for rate in task_rates.values()),
             "never_pass": sum(rate == 0.0 for rate in task_rates.values()),
             "mixed": sum(0.0 < rate < 1.0 for rate in task_rates.values()),
         },
-        "primary_noncanonical_task_macro_rate": source_exposure[
+        "primary_noncanonical_pass_at_k": source_exposure[
             "other_public_source"
-        ]["task_macro_rate"],
+        ]["pass_at_k"],
         "primary_noncanonical_effectiveness_efficiency": {
             "overall": _effectiveness_efficiency(noncanonical_runs),
             "by_model": {

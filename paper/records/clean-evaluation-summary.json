@@ -3,380 +3,401 @@
     "claude-opus-5": {
       "by_cohort": {
         "None": {
-          "eligible": 98,
-          "passed": 23,
-          "rate": 0.23469387755102042
+          "eligible": 341,
+          "passed": 100,
+          "rate": 0.2932551319648094
         }
       },
       "check_progress": {
         "None": [
           {
             "check": "package_build",
-            "eligible": 98,
-            "rate": 0.6224489795918368,
-            "survivors": 61
+            "eligible": 341,
+            "rate": 0.7917888563049853,
+            "survivors": 270
           },
           {
             "check": "execution",
-            "eligible": 98,
-            "rate": 0.5816326530612245,
-            "survivors": 57
+            "eligible": 341,
+            "rate": 0.782991202346041,
+            "survivors": 267
           },
           {
             "check": "multiple_state",
-            "eligible": 98,
-            "rate": 0.5816326530612245,
-            "survivors": 57
+            "eligible": 341,
+            "rate": 0.782991202346041,
+            "survivors": 267
           },
           {
             "check": "required_behavior",
-            "eligible": 98,
-            "rate": 0.2857142857142857,
-            "survivors": 28
+            "eligible": 341,
+            "rate": 0.3519061583577713,
+            "survivors": 120
           },
           {
             "check": "extra_behavior",
-            "eligible": 98,
-            "rate": 0.24489795918367346,
-            "survivors": 24
+            "eligible": 341,
+            "rate": 0.2932551319648094,
+            "survivors": 100
           }
         ]
       },
       "check_rejections": {
-        "execution": 8,
-        "extra_behavior": 37,
-        "multiple_state": 8,
-        "package_build": 4,
-        "required_behavior": 35
+        "execution": 61,
+        "extra_behavior": 222,
+        "multiple_state": 61,
+        "package_build": 58,
+        "required_behavior": 208
       },
-      "eligible": 98,
+      "eligible": 341,
       "failure_signatures": {
-        "execution, multiple_state": 2,
-        "execution, multiple_state, required_behavior, extra_behavior": 2,
-        "extra_behavior": 4,
-        "no check reached": 33,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 4,
-        "passed every check": 24,
-        "required_behavior": 2,
-        "required_behavior, extra_behavior": 27
+        "execution, multiple_state, required_behavior, extra_behavior": 3,
+        "extra_behavior": 20,
+        "no check reached": 13,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 58,
+        "passed every check": 100,
+        "required_behavior": 6,
+        "required_behavior, extra_behavior": 141
       },
-      "passed": 23,
-      "rate": 0.23469387755102042,
+      "pass_at_k": {
+        "complete_groups": 113,
+        "incomplete_groups": 1,
+        "k": 3,
+        "pass_at_k": 0.34513274336283184,
+        "solved_groups": 39,
+        "task_cluster_95_ci": [
+          0.25663716814159293,
+          0.4336283185840708
+        ]
+      },
+      "passed": 100,
+      "rate": 0.2932551319648094,
       "resources": {
-        "budget_noncompliant_runs": 8,
+        "budget_noncompliant_runs": 13,
         "duration_seconds": {
-          "count": 98,
-          "median": 1899.121,
-          "q1": 1243.47375,
-          "q3": 3485.4880000000003
+          "count": 341,
+          "median": 636.511,
+          "q1": 381.586,
+          "q3": 1176.761
         },
         "failed_run_tokens": {
-          "count": 75,
-          "median": 125346.0,
-          "q1": 82771.0,
-          "q3": 170890.5
+          "count": 241,
+          "median": 99751.0,
+          "q1": 70981.0,
+          "q3": 145556.0
         },
-        "recorded_duration_runs": 98,
-        "recorded_token_runs": 98,
+        "recorded_duration_runs": 341,
+        "recorded_token_runs": 341,
         "successful_run_tokens": {
-          "count": 23,
-          "median": 53393.0,
-          "q1": 45148.5,
-          "q3": 79790.5
+          "count": 100,
+          "median": 52114.0,
+          "q1": 34539.5,
+          "q3": 79483.25
         },
-        "successful_runs_per_million_tokens": 2.018450568891517,
-        "total_duration_seconds": 236566.87,
-        "total_tokens": 11394879.0
-      },
-      "task_clustered_95_ci": [
-        0.15306122448979592,
-        0.32653061224489793
-      ],
-      "task_macro_rate": 0.23469387755102042
+        "successful_runs_per_million_tokens": 2.9208725405705547,
+        "total_duration_seconds": 334884.422,
+        "total_tokens": 34236345.0
+      }
     },
     "claude-sonnet-5": {
       "by_cohort": {
         "None": {
-          "eligible": 107,
-          "passed": 10,
-          "rate": 0.09345794392523364
+          "eligible": 340,
+          "passed": 60,
+          "rate": 0.17647058823529413
         }
       },
       "check_progress": {
         "None": [
           {
             "check": "package_build",
-            "eligible": 107,
-            "rate": 0.4953271028037383,
-            "survivors": 53
+            "eligible": 340,
+            "rate": 0.7058823529411765,
+            "survivors": 240
           },
           {
             "check": "execution",
-            "eligible": 107,
-            "rate": 0.2616822429906542,
-            "survivors": 28
+            "eligible": 340,
+            "rate": 0.6558823529411765,
+            "survivors": 223
           },
           {
             "check": "multiple_state",
-            "eligible": 107,
-            "rate": 0.2616822429906542,
-            "survivors": 28
+            "eligible": 340,
+            "rate": 0.6558823529411765,
+            "survivors": 223
           },
           {
             "check": "required_behavior",
-            "eligible": 107,
-            "rate": 0.102803738317757,
-            "survivors": 11
+            "eligible": 340,
+            "rate": 0.19411764705882353,
+            "survivors": 66
           },
           {
             "check": "extra_behavior",
-            "eligible": 107,
-            "rate": 0.09345794392523364,
-            "survivors": 10
+            "eligible": 340,
+            "rate": 0.18235294117647058,
+            "survivors": 62
           }
         ]
       },
       "check_rejections": {
-        "execution": 31,
-        "extra_behavior": 42,
-        "multiple_state": 31,
-        "package_build": 6,
-        "required_behavior": 41
+        "execution": 82,
+        "extra_behavior": 236,
+        "multiple_state": 82,
+        "package_build": 65,
+        "required_behavior": 236
       },
-      "eligible": 107,
+      "eligible": 340,
       "failure_signatures": {
-        "execution, multiple_state": 6,
-        "execution, multiple_state, extra_behavior": 1,
-        "execution, multiple_state, required_behavior, extra_behavior": 18,
-        "extra_behavior": 1,
-        "no check reached": 48,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 6,
-        "passed every check": 10,
-        "required_behavior": 1,
-        "required_behavior, extra_behavior": 16
+        "execution, multiple_state, extra_behavior": 3,
+        "execution, multiple_state, required_behavior, extra_behavior": 14,
+        "extra_behavior": 4,
+        "no check reached": 35,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 65,
+        "passed every check": 62,
+        "required_behavior": 7,
+        "required_behavior, extra_behavior": 150
       },
-      "passed": 10,
-      "rate": 0.09345794392523364,
+      "pass_at_k": {
+        "complete_groups": 111,
+        "incomplete_groups": 4,
+        "k": 3,
+        "pass_at_k": 0.21621621621621623,
+        "solved_groups": 24,
+        "task_cluster_95_ci": [
+          0.14414414414414414,
+          0.2972972972972973
+        ]
+      },
+      "passed": 60,
+      "rate": 0.17647058823529413,
       "resources": {
-        "budget_noncompliant_runs": 17,
+        "budget_noncompliant_runs": 64,
         "duration_seconds": {
-          "count": 107,
-          "median": 964.049,
-          "q1": 617.4639999999999,
-          "q3": 2037.0915
+          "count": 340,
+          "median": 605.7570000000001,
+          "q1": 290.95,
+          "q3": 1444.39
         },
         "failed_run_tokens": {
-          "count": 97,
-          "median": 100019.0,
-          "q1": 63390.0,
-          "q3": 161865.0
+          "count": 280,
+          "median": 121753.0,
+          "q1": 72470.0,
+          "q3": 219106.5
         },
-        "recorded_duration_runs": 107,
-        "recorded_token_runs": 107,
+        "recorded_duration_runs": 340,
+        "recorded_token_runs": 340,
         "successful_run_tokens": {
-          "count": 10,
-          "median": 51633.5,
-          "q1": 34755.5,
-          "q3": 70332.0
+          "count": 60,
+          "median": 38531.0,
+          "q1": 20547.5,
+          "q3": 64886.75
         },
-        "successful_runs_per_million_tokens": 0.7520074274269593,
-        "total_duration_seconds": 170804.18,
-        "total_tokens": 13297741.0
-      },
-      "task_clustered_95_ci": [
-        0.037383177570093455,
-        0.14953271028037382
-      ],
-      "task_macro_rate": 0.09345794392523364
+        "successful_runs_per_million_tokens": 1.2187490649909516,
+        "total_duration_seconds": 400137.688,
+        "total_tokens": 49230807.0
+      }
     },
     "gpt-5.6-sol": {
       "by_cohort": {
         "None": {
-          "eligible": 92,
-          "passed": 14,
-          "rate": 0.15217391304347827
+          "eligible": 345,
+          "passed": 78,
+          "rate": 0.22608695652173913
         }
       },
       "check_progress": {
         "None": [
           {
             "check": "package_build",
-            "eligible": 92,
-            "rate": 0.8043478260869565,
-            "survivors": 74
+            "eligible": 345,
+            "rate": 0.7884057971014493,
+            "survivors": 272
           },
           {
             "check": "execution",
-            "eligible": 92,
-            "rate": 0.6739130434782609,
-            "survivors": 62
+            "eligible": 345,
+            "rate": 0.7797101449275362,
+            "survivors": 269
           },
           {
             "check": "multiple_state",
-            "eligible": 92,
-            "rate": 0.6739130434782609,
-            "survivors": 62
+            "eligible": 345,
+            "rate": 0.7797101449275362,
+            "survivors": 269
           },
           {
             "check": "required_behavior",
-            "eligible": 92,
-            "rate": 0.2826086956521739,
-            "survivors": 26
+            "eligible": 345,
+            "rate": 0.28695652173913044,
+            "survivors": 99
           },
           {
             "check": "extra_behavior",
-            "eligible": 92,
-            "rate": 0.2391304347826087,
-            "survivors": 22
+            "eligible": 345,
+            "rate": 0.22608695652173913,
+            "survivors": 78
           }
         ]
       },
       "check_rejections": {
-        "execution": 27,
-        "extra_behavior": 61,
-        "multiple_state": 27,
-        "package_build": 15,
-        "required_behavior": 58
+        "execution": 67,
+        "extra_behavior": 251,
+        "multiple_state": 67,
+        "package_build": 64,
+        "required_behavior": 236
       },
-      "eligible": 92,
+      "eligible": 345,
       "failure_signatures": {
-        "execution, multiple_state": 4,
         "execution, multiple_state, extra_behavior": 1,
-        "execution, multiple_state, required_behavior, extra_behavior": 7,
-        "extra_behavior": 4,
-        "no check reached": 3,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 15,
-        "passed every check": 22,
-        "required_behavior": 2,
-        "required_behavior, extra_behavior": 34
+        "execution, multiple_state, required_behavior, extra_behavior": 2,
+        "extra_behavior": 21,
+        "no check reached": 9,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 64,
+        "passed every check": 78,
+        "required_behavior": 7,
+        "required_behavior, extra_behavior": 163
       },
-      "passed": 14,
-      "rate": 0.15217391304347827,
+      "pass_at_k": {
+        "complete_groups": 115,
+        "incomplete_groups": 0,
+        "k": 3,
+        "pass_at_k": 0.26956521739130435,
+        "solved_groups": 31,
+        "task_cluster_95_ci": [
+          0.19130434782608696,
+          0.3565217391304348
+        ]
+      },
+      "passed": 78,
+      "rate": 0.22608695652173913,
       "resources": {
-        "budget_noncompliant_runs": 54,
+        "budget_noncompliant_runs": 27,
         "duration_seconds": {
-          "count": 92,
-          "median": 2984.514,
-          "q1": 2156.2295,
-          "q3": 4193.4095
+          "count": 345,
+          "median": 572.657,
+          "q1": 391.182,
+          "q3": 935.215
         },
         "failed_run_tokens": {
-          "count": 78,
-          "median": 293104.5,
-          "q1": 226762.25,
-          "q3": 369053.0
+          "count": 267,
+          "median": 109355.0,
+          "q1": 83771.5,
+          "q3": 160039.5
         },
-        "recorded_duration_runs": 92,
-        "recorded_token_runs": 92,
+        "recorded_duration_runs": 345,
+        "recorded_token_runs": 345,
         "successful_run_tokens": {
-          "count": 14,
-          "median": 206185.5,
-          "q1": 158667.75,
-          "q3": 226414.0
+          "count": 78,
+          "median": 64882.5,
+          "q1": 36627.75,
+          "q3": 93673.5
         },
-        "successful_runs_per_million_tokens": 0.5419940472019519,
-        "total_duration_seconds": 289655.255,
-        "total_tokens": 25830542.0
-      },
-      "task_clustered_95_ci": [
-        0.08695652173913043,
-        0.22826086956521738
-      ],
-      "task_macro_rate": 0.15217391304347827
+        "successful_runs_per_million_tokens": 1.8471059035564912,
+        "total_duration_seconds": 286534.716,
+        "total_tokens": 42228223.0
+      }
     },
     "gpt-5.6-terra": {
       "by_cohort": {
         "None": {
-          "eligible": 102,
-          "passed": 10,
-          "rate": 0.09803921568627451
+          "eligible": 343,
+          "passed": 65,
+          "rate": 0.18950437317784258
         }
       },
       "check_progress": {
         "None": [
           {
             "check": "package_build",
-            "eligible": 102,
-            "rate": 0.4019607843137255,
-            "survivors": 41
+            "eligible": 343,
+            "rate": 0.7667638483965015,
+            "survivors": 263
           },
           {
             "check": "execution",
-            "eligible": 102,
-            "rate": 0.27450980392156865,
-            "survivors": 28
+            "eligible": 343,
+            "rate": 0.7288629737609329,
+            "survivors": 250
           },
           {
             "check": "multiple_state",
-            "eligible": 102,
-            "rate": 0.27450980392156865,
-            "survivors": 28
+            "eligible": 343,
+            "rate": 0.7288629737609329,
+            "survivors": 250
           },
           {
             "check": "required_behavior",
-            "eligible": 102,
-            "rate": 0.11764705882352941,
-            "survivors": 12
+            "eligible": 343,
+            "rate": 0.24198250728862974,
+            "survivors": 83
           },
           {
             "check": "extra_behavior",
-            "eligible": 102,
-            "rate": 0.09803921568627451,
-            "survivors": 10
+            "eligible": 343,
+            "rate": 0.1924198250728863,
+            "survivors": 66
           }
         ]
       },
       "check_rejections": {
-        "execution": 63,
-        "extra_behavior": 76,
-        "multiple_state": 63,
-        "package_build": 50,
-        "required_behavior": 75
+        "execution": 87,
+        "extra_behavior": 260,
+        "multiple_state": 87,
+        "package_build": 74,
+        "required_behavior": 254
       },
-      "eligible": 102,
+      "eligible": 343,
       "failure_signatures": {
-        "execution, multiple_state": 4,
-        "execution, multiple_state, required_behavior, extra_behavior": 9,
-        "extra_behavior": 2,
-        "no check reached": 11,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 50,
-        "passed every check": 10,
-        "required_behavior": 1,
-        "required_behavior, extra_behavior": 15
+        "execution, multiple_state, required_behavior": 2,
+        "execution, multiple_state, required_behavior, extra_behavior": 11,
+        "extra_behavior": 17,
+        "no check reached": 6,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 74,
+        "passed every check": 66,
+        "required_behavior": 9,
+        "required_behavior, extra_behavior": 158
       },
-      "passed": 10,
-      "rate": 0.09803921568627451,
+      "pass_at_k": {
+        "complete_groups": 113,
+        "incomplete_groups": 2,
+        "k": 3,
+        "pass_at_k": 0.23008849557522124,
+        "solved_groups": 26,
+        "task_cluster_95_ci": [
+          0.1592920353982301,
+          0.30973451327433627
+        ]
+      },
+      "passed": 65,
+      "rate": 0.18950437317784258,
       "resources": {
-        "budget_noncompliant_runs": 19,
+        "budget_noncompliant_runs": 45,
         "duration_seconds": {
-          "count": 102,
-          "median": 1125.641,
-          "q1": 658.2632500000001,
-          "q3": 1660.394
+          "count": 343,
+          "median": 737.395,
+          "q1": 458.8755,
+          "q3": 1017.813
         },
         "failed_run_tokens": {
-          "count": 92,
-          "median": 147067.5,
-          "q1": 113267.25,
-          "q3": 225730.5
+          "count": 278,
+          "median": 150466.5,
+          "q1": 104027.5,
+          "q3": 198456.25
         },
-        "recorded_duration_runs": 102,
-        "recorded_token_runs": 102,
+        "recorded_duration_runs": 343,
+        "recorded_token_runs": 343,
         "successful_run_tokens": {
-          "count": 10,
-          "median": 74061.5,
-          "q1": 36006.5,
-          "q3": 135197.5
+          "count": 65,
+          "median": 72244.0,
+          "q1": 43089.0,
+          "q3": 105859.0
         },
-        "successful_runs_per_million_tokens": 0.5903820273541704,
-        "total_duration_seconds": 122548.773,
-        "total_tokens": 16938185.0
-      },
-      "task_clustered_95_ci": [
-        0.0392156862745098,
-        0.1568627450980392
-      ],
-      "task_macro_rate": 0.09803921568627451
+        "successful_runs_per_million_tokens": 1.2326870058252615,
+        "total_duration_seconds": 313873.287,
+        "total_tokens": 52730336.0
+      }
     }
   },
   "by_cohort": {
@@ -384,43 +405,49 @@
       "check_progress": [
         {
           "check": "package_build",
-          "eligible": 399,
-          "rate": 0.5739348370927319,
-          "survivors": 229
+          "eligible": 1369,
+          "rate": 0.7633308984660336,
+          "survivors": 1045
         },
         {
           "check": "execution",
-          "eligible": 399,
-          "rate": 0.43859649122807015,
-          "survivors": 175
+          "eligible": 1369,
+          "rate": 0.7370343316289262,
+          "survivors": 1009
         },
         {
           "check": "multiple_state",
-          "eligible": 399,
-          "rate": 0.43859649122807015,
-          "survivors": 175
+          "eligible": 1369,
+          "rate": 0.7370343316289262,
+          "survivors": 1009
         },
         {
           "check": "required_behavior",
-          "eligible": 399,
-          "rate": 0.19298245614035087,
-          "survivors": 77
+          "eligible": 1369,
+          "rate": 0.268809349890431,
+          "survivors": 368
         },
         {
           "check": "extra_behavior",
-          "eligible": 399,
-          "rate": 0.16541353383458646,
-          "survivors": 66
+          "eligible": 1369,
+          "rate": 0.22352081811541272,
+          "survivors": 306
         }
       ],
-      "eligible": 399,
-      "passed": 57,
-      "rate": 0.14285714285714285,
-      "task_clustered_95_ci": [
-        0.09,
-        0.20050761421319796
-      ],
-      "task_macro_rate": 0.12792397660818713,
+      "eligible": 1369,
+      "pass_at_k": {
+        "complete_groups": 452,
+        "incomplete_groups": 7,
+        "k": 3,
+        "pass_at_k": 0.26548672566371684,
+        "solved_groups": 120,
+        "task_cluster_95_ci": [
+          0.19383259911894274,
+          0.3392461197339246
+        ]
+      },
+      "passed": 303,
+      "rate": 0.22132943754565376,
       "tasks": [
         "abstract-thread-barrier",
         "alexander-dual-writes-vector-clock",
@@ -439,7 +466,6 @@
         "azure-engine-reclamation-recovery",
         "azure-fabric-completion-recovery",
         "bookkeeper-ledger-recovery",
-        "bosco-one-step-core",
         "boulangerie-model-checker",
         "bounded-blocking-queue",
         "bounded-btree-operations",
@@ -451,6 +477,7 @@
         "ccf-multi-node-consistency",
         "ccf-single-node-consistency",
         "cf1s-one-step-crash-consensus",
+        "chameneos-concurrency-game",
         "chang-roberts-apalache-instance",
         "chang-roberts-ring-election-checker",
         "cigarette-smokers-synchronization",
@@ -476,7 +503,7 @@
         "kame-thread-epoch-seqlock-reclamation",
         "kayadb-wal-crash-recovery",
         "lamport-bakery-model-checker",
-        "linux-qspinlock",
+        "lamport-fast-mutual-exclusion",
         "lock-history-prophecy-refinement",
         "minimalstdlib-lockfree-skiplist-reclamation",
         "mongodb-range-deletion-secondary-safety",
@@ -509,10 +536,10 @@
         "scalecube-static-lease-election",
         "scalene-lock-queue-topology",
         "scheduling-resource-allocator",
-        "sdp-zero-trust-access-protocol",
         "serverbox-mcsp-queue",
         "serverbox-task-scheduler",
         "simple-resource-allocator",
+        "simplified-fast-paxos",
         "single-lane-bridge-coordination",
         "spanning-algorithm-checker",
         "spanning-privilege-multivalue-safety",
@@ -528,6 +555,7 @@
         "turso-sqlite-wal-transactions",
         "two-phase-commit-protocol",
         "ubisoft-task-scheduler",
+        "unodb-olc-upsert-erase",
         "venice-leapfrog-divergence-detection",
         "voucher-transaction-lifecycle",
         "vsr-view-change-incremental-resend",
@@ -542,1201 +570,872 @@
   "by_task": {
     "abstract-thread-barrier": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "alexander-dual-writes-vector-clock": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "armonik-object-processing-1": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "armonik-object-processing-2": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "armonik-object-processing-3": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "armonik-session-processing-1": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "armonik-task-processing-1": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "asynchronous-termination-abstraction": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
     },
     "asyncio-lock-cancel-holder-bug": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "asyncio-lock-canceled-waiter-bug": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "asyncio-lock-canceled-waiter-fix": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "authenticated-byzantine-broadcast": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.008403758659612641,
-        0.9057006759497538
-      ],
-      "passed": 1,
-      "rate": 0.3333333333333333
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
     },
     "auxiliary-variable-lock": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.39763536438352537,
-        1.0
-      ],
-      "passed": 4,
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
       "rate": 1.0
     },
     "azure-cow-btree-crash-consistency": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 1,
+      "rate": 0.08333333333333333
     },
     "azure-engine-reclamation-recovery": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "azure-fabric-completion-recovery": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 6,
+      "rate": 0.5
     },
     "bookkeeper-ledger-recovery": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
-    },
-    "bosco-one-step-core": {
-      "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "boulangerie-model-checker": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "bounded-blocking-queue": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.06758598648854298,
-        0.9324140135114569
-      ],
-      "passed": 2,
-      "rate": 0.5
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "bounded-btree-operations": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "btree-key-value-store-core": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "byzantine-paxos-consensus": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "byzantine-paxos-vote-proof": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "cactus-double-buffer": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "ccf-abstract-consensus": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 6,
+      "rate": 0.5
     },
     "ccf-multi-node-consistency": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "ccf-single-node-consistency": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "cf1s-one-step-crash-consensus": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0942993240502461,
-        0.9915962413403873
-      ],
-      "passed": 2,
-      "rate": 0.6666666666666666
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 4,
+      "rate": 0.3333333333333333
+    },
+    "chameneos-concurrency-game": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
     },
     "chang-roberts-apalache-instance": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 10,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "chang-roberts-ring-election-checker": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 11,
+      "pass_at_k": 0.3333333333333333,
+      "passed": 1,
+      "rate": 0.09090909090909091
     },
     "cigarette-smokers-synchronization": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "client-centric-two-phase-locking": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "cosmos-anomalies": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "crash-fault-folklore-broadcast": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
     },
     "dfinity-sns-swap": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "dijkstra-mutual-exclusion": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "dining-philosophers": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.06758598648854298,
-        0.9324140135114569
-      ],
-      "passed": 2,
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 6,
       "rate": 0.5
     },
     "disruptor-mpmc": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "disruptor-spmc": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "distributed-spanning-tree": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 9,
+      "rate": 0.75
     },
     "echo-wave-checker": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "ewd840-apalache-instance": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 8,
+      "rate": 0.6666666666666666
     },
     "ewd840-ring-termination": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 9,
+      "pass_at_k": 1.0,
+      "passed": 7,
+      "rate": 0.7777777777777778
     },
     "fortress-rollback-input-queue": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "hazmat-secret-store-recovery": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "julia-scheduler-wakeup": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.06758598648854298,
-        0.9324140135114569
-      ],
-      "passed": 2,
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 6,
       "rate": 0.5
     },
     "kame-chunk-allocation": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "kame-chunk-recycle-microscopic": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "kame-orphan-chain-adoption": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "kame-separate-counts-orphan-chain": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "kame-thread-epoch-seqlock-reclamation": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "kayadb-wal-crash-recovery": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.06758598648854298,
-        0.9324140135114569
-      ],
-      "passed": 2,
-      "rate": 0.5
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 9,
+      "rate": 0.75
     },
     "lamport-bakery-model-checker": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
     },
-    "linux-qspinlock": {
+    "lamport-fast-mutual-exclusion": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "lock-history-prophecy-refinement": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "minimalstdlib-lockfree-skiplist-reclamation": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "mongodb-range-deletion-secondary-safety": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "mpmc-condition-variable-queue": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
     },
     "multiple-consumer-single-producer-queue": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "mvcc-transaction-termination": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "nbacg-failure-sensitive-atomic-commit": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 2,
+      "rate": 0.16666666666666666
     },
     "nonblocking-atomic-commit": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 11,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "nonblocking-atomic-commit-state-model": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "parallel-misra-reachability": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "paxos-commit-protocol": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 11,
+      "pass_at_k": 0.0,
+      "passed": 1,
+      "rate": 0.09090909090909091
     },
     "paxos-model-checker": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "pduarte-refined-gossip": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 8,
+      "rate": 0.6666666666666666
     },
     "pduarte-vector-clocks": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "peter-zeller-reliable-broadcast": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "peterson-lock-refinement": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 11,
+      "pass_at_k": 1.0,
+      "passed": 9,
+      "rate": 0.8181818181818182
     },
     "phantom-read-copy-update-memory-safety": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "pingcap-collapse-rollbacks": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "pingcap-percolator": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "pingcap-resolved-ts": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "readers-writers-lock": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
     },
     "resource-allocator-implementation": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 3,
       "rate": 0.25
     },
     "resource-allocator-refinement": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 3,
+      "rate": 0.25
     },
     "reusable-thread-barrier-core": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.06758598648854298,
-        0.9324140135114569
-      ],
-      "passed": 2,
-      "rate": 0.5
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "ringmaster-checkpoint-coordination": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "safeatomic-atomic-visibility": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "safeatomic-checksum-sidecar": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 6,
+      "rate": 0.5
     },
     "saswap-succinct-atomic-swap": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "scalecube-self-electing-quorum": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "scalecube-static-lease-election": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.5,
+      "passed": 4,
+      "rate": 0.3333333333333333
     },
     "scalene-lock-queue-topology": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 7,
+      "rate": 0.5833333333333334
     },
     "scheduling-resource-allocator": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
-    },
-    "sdp-zero-trust-access-protocol": {
-      "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
     },
     "serverbox-mcsp-queue": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "serverbox-task-scheduler": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "simple-resource-allocator": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "simplified-fast-paxos": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.25,
       "passed": 1,
-      "rate": 0.25
+      "rate": 0.08333333333333333
     },
     "single-lane-bridge-coordination": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
     },
     "spanning-algorithm-checker": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "spanning-privilege-multivalue-safety": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "spanning-tree-all-topologies": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "spanning-tree-topology": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.008403758659612641,
-        0.9057006759497538
-      ],
-      "passed": 1,
-      "rate": 0.3333333333333333
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
     },
     "spire-single-value-safety": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "split-waitset-blocking-queue": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 11,
+      "rate": 0.9166666666666666
     },
     "synchronous-termination-abstraction": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "synchronous-termination-apalache-instance": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
-      "passed": 0,
-      "rate": 0.0
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
     },
     "tcp-connection-establishment": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 10,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "teaching-concurrency-simple-regular": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 0.75,
+      "passed": 5,
+      "rate": 0.4166666666666667
     },
     "tlaplus-nano-blockchain-small": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "turso-sqlite-wal-transactions": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.39763536438352537,
-        1.0
-      ],
-      "passed": 4,
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
       "rate": 1.0
     },
     "two-phase-commit-protocol": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.1941204496832434,
-        0.9936905367902901
-      ],
-      "passed": 3,
-      "rate": 0.75
+      "eligible": 12,
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
     },
     "ubisoft-task-scheduler": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "unodb-olc-upsert-erase": {
+      "cohort": "unrecorded",
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "venice-leapfrog-divergence-detection": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "voucher-transaction-lifecycle": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.00630946320970987,
-        0.8058795503167565
-      ],
-      "passed": 1,
-      "rate": 0.25
+      "eligible": 12,
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "vsr-view-change-incremental-resend": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "wasp-bracha-reliable-broadcast": {
       "cohort": "unrecorded",
-      "eligible": 1,
-      "exact_95_ci": [
-        0.0,
-        0.9749999999999999
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "wasp-consensus-journal-recovery": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "yoyo-election-all-graphs": {
       "cohort": "unrecorded",
-      "eligible": 4,
-      "exact_95_ci": [
-        0.0,
-        0.6023646356164745
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "yoyo-election-with-pruning": {
       "cohort": "unrecorded",
-      "eligible": 2,
-      "exact_95_ci": [
-        0.0,
-        0.8418861169915809
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     },
     "yoyo-election-without-pruning": {
       "cohort": "unrecorded",
-      "eligible": 3,
-      "exact_95_ci": [
-        0.0,
-        0.7075982261787133
-      ],
+      "eligible": 12,
+      "pass_at_k": 0.0,
       "passed": 0,
       "rate": 0.0
     }
   },
   "check_rejections": {
-    "execution": 129,
-    "extra_behavior": 216,
-    "multiple_state": 129,
-    "package_build": 75,
-    "required_behavior": 209
+    "execution": 297,
+    "extra_behavior": 969,
+    "multiple_state": 297,
+    "package_build": 261,
+    "required_behavior": 934
   },
-  "eligible_runs": 399,
+  "eligible_runs": 1369,
   "failure_signatures": {
-    "execution, multiple_state": 16,
-    "execution, multiple_state, extra_behavior": 2,
-    "execution, multiple_state, required_behavior, extra_behavior": 36,
-    "extra_behavior": 11,
-    "no check reached": 95,
-    "package_build, execution, multiple_state, required_behavior, extra_behavior": 75,
-    "passed every check": 66,
-    "required_behavior": 6,
-    "required_behavior, extra_behavior": 92
+    "execution, multiple_state, extra_behavior": 4,
+    "execution, multiple_state, required_behavior": 2,
+    "execution, multiple_state, required_behavior, extra_behavior": 30,
+    "extra_behavior": 62,
+    "no check reached": 63,
+    "package_build, execution, multiple_state, required_behavior, extra_behavior": 261,
+    "passed every check": 306,
+    "required_behavior": 29,
+    "required_behavior, extra_behavior": 612
   },
-  "generated_runs": 472,
+  "generated_runs": 1380,
   "overall": {
-    "eligible": 399,
-    "passed": 57,
-    "rate": 0.14285714285714285,
+    "eligible": 1369,
+    "pass_at_k": {
+      "complete_groups": 452,
+      "incomplete_groups": 7,
+      "k": 3,
+      "pass_at_k": 0.26548672566371684,
+      "solved_groups": 120,
+      "task_cluster_95_ci": [
+        0.19383259911894274,
+        0.3392461197339246
+      ]
+    },
+    "passed": 303,
+    "rate": 0.22132943754565376,
     "resources": {
-      "budget_noncompliant_runs": 98,
+      "budget_noncompliant_runs": 149,
       "duration_seconds": {
-        "count": 399,
-        "median": 1645.353,
-        "q1": 881.6165,
-        "q3": 2942.309
+        "count": 1369,
+        "median": 636.511,
+        "q1": 379.631,
+        "q3": 1085.73
       },
       "failed_run_tokens": {
-        "count": 342,
-        "median": 149067.5,
-        "q1": 95463.25,
-        "q3": 253443.75
+        "count": 1066,
+        "median": 119292.0,
+        "q1": 79356.25,
+        "q3": 178254.25
       },
-      "recorded_duration_runs": 399,
-      "recorded_token_runs": 399,
+      "recorded_duration_runs": 1369,
+      "recorded_token_runs": 1369,
       "successful_run_tokens": {
-        "count": 57,
-        "median": 73746.0,
-        "q1": 44090.0,
-        "q3": 147248.0
+        "count": 303,
+        "median": 56121.0,
+        "q1": 34964.5,
+        "q3": 89763.0
       },
-      "successful_runs_per_million_tokens": 0.84492828167217,
-      "total_duration_seconds": 819575.078,
-      "total_tokens": 67461347.0
-    },
-    "task_clustered_95_ci": [
-      0.09,
-      0.20050761421319796
-    ],
-    "task_macro_rate": 0.12792397660818713
+      "successful_runs_per_million_tokens": 1.6981857508192864,
+      "total_duration_seconds": 1335430.113,
+      "total_tokens": 178425711.0
+    }
   },
-  "runs_that_reached_a_score": 304,
+  "runs_that_reached_a_score": 1306,
   "source": "paper/records/clean-evaluation-runs.json"
 }

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 4567a5f28336505a2c4c431190977a275159a0875da7807909fa401c8281a89b
+  interface_sha256: 04fa4420a61ca4999a3d002ce5aca139b8cdf2bcf7ec0db9cb78544dcd67e1c9
   source_record_sha256: 3509c64166921bbb9286fbf541b33061b0bfd4f693a6e9883c709a07909c037e
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/acp/ACP_SB_TLC.cfg
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 8
-    operators: 2
+    operators: 4
     variables: 2
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.42119533312506974
+  duration_seconds: 0.13651383298565634
   exhaustive: true
   exit_code: 0
   passed: true
@@ -97,7 +97,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.42119533312506974
+  duration_seconds: 0.13651383298565634
   entry_module: ACP_SB_TLC.tla
   exhaustive: true
   exit_code: 0
@@ -162,65 +162,65 @@ tlc:
   attempted: true
   config: specifications/acp/ACP_SB_TLC.cfg
   distinct_states: 54944
-  duration_seconds: 1.9553032910916954
+  duration_seconds: 0.982107082993025
   entry_module: specifications/acp/ACP_SB_TLC.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 218352
   stderr_tail: ''
-  stdout_tail: ", col 52 to line 182, col 58 of module ACP_SB: 60264\n  line 183,\
-    \ col 25 to line 185, col 25 of module ACP_SB: 25896\n  line 186, col 25 to line\
-    \ 186, col 48 of module ACP_SB: 25896\n<coordDie line 196, col 1 to line 196,\
-    \ col 8 of module ACP_SB>: 25108:25928\n  line 196, col 16 to line 196, col 32\
-    \ of module ACP_SB: 80872\n  |line 196, col 16 to line 196, col 26 of module ACP_SB:\
-    \ 54944\n  line 197, col 16 to line 197, col 83 of module ACP_SB: 25928\n  line\
-    \ 198, col 16 to line 198, col 39 of module ACP_SB: 25928\n<sendVote line 211,\
-    \ col 1 to line 211, col 11 of module ACP_SB>: 683:61800\n  line 211, col 19 to\
-    \ line 211, col 38 of module ACP_SB: 226632\n  |line 211, col 19 to line 211,\
-    \ col 32 of module ACP_SB: 164832\n  line 212, col 19 to line 212, col 40 of module\
-    \ ACP_SB: 61800\n  |line 212, col 19 to line 212, col 37 of module ACP_SB: 66864\n\
-    \  |line 212, col 39 to line 212, col 39 of module ACP_SB: 66864\n  line 213,\
-    \ col 19 to line 215, col 19 of module ACP_SB: 61800\n  line 216, col 19 to line\
-    \ 216, col 42 of module ACP_SB: 61800\n<abortOnVote line 228, col 1 to line 228,\
-    \ col 14 of module ACP_SB>: 352:13680\n  line 228, col 22 to line 228, col 41\
-    \ of module ACP_SB: 178512\n  |line 228, col 22 to line 228, col 35 of module\
-    \ ACP_SB: 164832\n  line 229, col 22 to line 229, col 56 of module ACP_SB: 80544\n\
-    \  |line 229, col 22 to line 229, col 44 of module ACP_SB: 66864\n  |line 229,\
-    \ col 48 to line 229, col 56 of module ACP_SB: 66864\n  line 230, col 22 to line\
-    \ 230, col 44 of module ACP_SB: 56448\n  |line 230, col 22 to line 230, col 35\
-    \ of module ACP_SB: 42768\n  line 231, col 22 to line 231, col 45 of module ACP_SB:\
-    \ 41040\n  |line 231, col 22 to line 231, col 40 of module ACP_SB: 27360\n  |line\
-    \ 231, col 44 to line 231, col 45 of module ACP_SB: 27360\n  line 232, col 22\
-    \ to line 234, col 22 of module ACP_SB: 13680\n  line 235, col 22 to line 235,\
-    \ col 45 of module ACP_SB: 13680\n<abortOnTimeoutRequest line 246, col 1 to line\
-    \ 246, col 24 of module ACP_SB>: 1446:1944\n  line 246, col 32 to line 246, col\
-    \ 51 of module ACP_SB: 166776\n  |line 246, col 32 to line 246, col 45 of module\
-    \ ACP_SB: 164832\n  line 247, col 32 to line 247, col 66 of module ACP_SB: 68808\n\
-    \  |line 247, col 32 to line 247, col 54 of module ACP_SB: 66864\n  |line 247,\
-    \ col 58 to line 247, col 66 of module ACP_SB: 66864\n  line 248, col 32 to line\
-    \ 248, col 49 of module ACP_SB: 44712\n  |line 248, col 33 to line 248, col 49\
-    \ of module ACP_SB: 42768\n  line 249, col 32 to line 249, col 54 of module ACP_SB:\
-    \ 24480\n  |line 249, col 33 to line 249, col 54 of module ACP_SB: 22536\n  line\
-    \ 250, col 32 to line 252, col 32 of module ACP_SB: 1944\n  line 253, col 32 to\
-    \ line 253, col 55 of module ACP_SB: 1944\n<decide line 265, col 1 to line 265,\
-    \ col 9 of module ACP_SB>: 2426:13296\n  line 265, col 17 to line 265, col 36\
-    \ of module ACP_SB: 178128\n  |line 265, col 17 to line 265, col 30 of module\
-    \ ACP_SB: 164832\n  line 266, col 17 to line 266, col 51 of module ACP_SB: 80160\n\
-    \  |line 266, col 17 to line 266, col 39 of module ACP_SB: 66864\n  |line 266,\
-    \ col 43 to line 266, col 51 of module ACP_SB: 66864\n  line 267, col 17 to line\
-    \ 267, col 50 of module ACP_SB: 56064\n  |line 267, col 17 to line 267, col 40\
-    \ of module ACP_SB: 42768\n  |line 267, col 44 to line 267, col 50 of module ACP_SB:\
-    \ 42768\n  line 268, col 17 to line 270, col 17 of module ACP_SB: 13296\n  line\
-    \ 271, col 17 to line 271, col 40 of module ACP_SB: 13296\n<parDie line 280, col\
-    \ 1 to line 280, col 9 of module ACP_SB>: 4977:66864\n  line 280, col 17 to line\
-    \ 280, col 36 of module ACP_SB: 231696\n  |line 280, col 17 to line 280, col 30\
-    \ of module ACP_SB: 164832\n  line 281, col 17 to line 283, col 17 of module ACP_SB:\
-    \ 66864\n  line 284, col 17 to line 284, col 40 of module ACP_SB: 66864\nEnd of\
-    \ statistics.\n218352 states generated, 54944 distinct states found, 0 states\
-    \ left on queue.\nThe depth of the complete state graph search is 21.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and\
-    \ the 95th percentile is 4).\nFinished in 01s at (2026-08-02 09:47:29)\n"
+  stdout_tail: " col 52 to line 182, col 58 of module ACP_SB: 60264\n  line 183, col\
+    \ 25 to line 185, col 25 of module ACP_SB: 25896\n  line 186, col 25 to line 186,\
+    \ col 48 of module ACP_SB: 25896\n<coordDie line 196, col 1 to line 196, col 8\
+    \ of module ACP_SB>: 23592:25928\n  line 196, col 16 to line 196, col 32 of module\
+    \ ACP_SB: 80872\n  |line 196, col 16 to line 196, col 26 of module ACP_SB: 54944\n\
+    \  line 197, col 16 to line 197, col 83 of module ACP_SB: 25928\n  line 198, col\
+    \ 16 to line 198, col 39 of module ACP_SB: 25928\n<sendVote line 211, col 1 to\
+    \ line 211, col 11 of module ACP_SB>: 1302:61800\n  line 211, col 19 to line 211,\
+    \ col 38 of module ACP_SB: 226632\n  |line 211, col 19 to line 211, col 32 of\
+    \ module ACP_SB: 164832\n  line 212, col 19 to line 212, col 40 of module ACP_SB:\
+    \ 61800\n  |line 212, col 19 to line 212, col 37 of module ACP_SB: 66864\n  |line\
+    \ 212, col 39 to line 212, col 39 of module ACP_SB: 66864\n  line 213, col 19\
+    \ to line 215, col 19 of module ACP_SB: 61800\n  line 216, col 19 to line 216,\
+    \ col 42 of module ACP_SB: 61800\n<abortOnVote line 228, col 1 to line 228, col\
+    \ 14 of module ACP_SB>: 857:13680\n  line 228, col 22 to line 228, col 41 of module\
+    \ ACP_SB: 178512\n  |line 228, col 22 to line 228, col 35 of module ACP_SB: 164832\n\
+    \  line 229, col 22 to line 229, col 56 of module ACP_SB: 80544\n  |line 229,\
+    \ col 22 to line 229, col 44 of module ACP_SB: 66864\n  |line 229, col 48 to line\
+    \ 229, col 56 of module ACP_SB: 66864\n  line 230, col 22 to line 230, col 44\
+    \ of module ACP_SB: 56448\n  |line 230, col 22 to line 230, col 35 of module ACP_SB:\
+    \ 42768\n  line 231, col 22 to line 231, col 45 of module ACP_SB: 41040\n  |line\
+    \ 231, col 22 to line 231, col 40 of module ACP_SB: 27360\n  |line 231, col 44\
+    \ to line 231, col 45 of module ACP_SB: 27360\n  line 232, col 22 to line 234,\
+    \ col 22 of module ACP_SB: 13680\n  line 235, col 22 to line 235, col 45 of module\
+    \ ACP_SB: 13680\n<abortOnTimeoutRequest line 246, col 1 to line 246, col 24 of\
+    \ module ACP_SB>: 1344:1944\n  line 246, col 32 to line 246, col 51 of module\
+    \ ACP_SB: 166776\n  |line 246, col 32 to line 246, col 45 of module ACP_SB: 164832\n\
+    \  line 247, col 32 to line 247, col 66 of module ACP_SB: 68808\n  |line 247,\
+    \ col 32 to line 247, col 54 of module ACP_SB: 66864\n  |line 247, col 58 to line\
+    \ 247, col 66 of module ACP_SB: 66864\n  line 248, col 32 to line 248, col 49\
+    \ of module ACP_SB: 44712\n  |line 248, col 33 to line 248, col 49 of module ACP_SB:\
+    \ 42768\n  line 249, col 32 to line 249, col 54 of module ACP_SB: 24480\n  |line\
+    \ 249, col 33 to line 249, col 54 of module ACP_SB: 22536\n  line 250, col 32\
+    \ to line 252, col 32 of module ACP_SB: 1944\n  line 253, col 32 to line 253,\
+    \ col 55 of module ACP_SB: 1944\n<decide line 265, col 1 to line 265, col 9 of\
+    \ module ACP_SB>: 2787:13296\n  line 265, col 17 to line 265, col 36 of module\
+    \ ACP_SB: 178128\n  |line 265, col 17 to line 265, col 30 of module ACP_SB: 164832\n\
+    \  line 266, col 17 to line 266, col 51 of module ACP_SB: 80160\n  |line 266,\
+    \ col 17 to line 266, col 39 of module ACP_SB: 66864\n  |line 266, col 43 to line\
+    \ 266, col 51 of module ACP_SB: 66864\n  line 267, col 17 to line 267, col 50\
+    \ of module ACP_SB: 56064\n  |line 267, col 17 to line 267, col 40 of module ACP_SB:\
+    \ 42768\n  |line 267, col 44 to line 267, col 50 of module ACP_SB: 42768\n  line\
+    \ 268, col 17 to line 270, col 17 of module ACP_SB: 13296\n  line 271, col 17\
+    \ to line 271, col 40 of module ACP_SB: 13296\n<parDie line 280, col 1 to line\
+    \ 280, col 9 of module ACP_SB>: 5676:66864\n  line 280, col 17 to line 280, col\
+    \ 36 of module ACP_SB: 231696\n  |line 280, col 17 to line 280, col 30 of module\
+    \ ACP_SB: 164832\n  line 281, col 17 to line 283, col 17 of module ACP_SB: 66864\n\
+    \  line 284, col 17 to line 284, col 40 of module ACP_SB: 66864\nEnd of statistics.\n\
+    218352 states generated, 54944 distinct states found, 0 states left on queue.\n\
+    The depth of the complete state graph search is 21.\nThe average outdegree of\
+    \ the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
+    \ is 4).\nFinished in 00s at (2026-08-12 20:18:08)\n"
   timed_out: false
   violation: null
 toolchain:

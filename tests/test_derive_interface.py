@@ -33,6 +33,27 @@ def test_the_pluscal_variable_tuple_is_not_an_operator() -> None:
     assert "vars" in derive._NOT_AN_OPERATOR
 
 
+def test_candidate_behavior_operators_come_from_the_adapter() -> None:
+    operators = derive._candidate_behavior_operators(
+        ROOT / "dataset/tasks/ccf-multi-node-consistency"
+    )
+
+    assert operators == {"Init", "Next"}
+
+
+def test_source_declarations_include_statements_and_named_instances() -> None:
+    names = derive.source_declaration_names(
+        ROOT / "dataset/tasks/scheduling-resource-allocator"
+    )
+
+    assert "SchedulingAllocatorAssumptions" in names
+
+    instance_names = derive.source_declaration_names(
+        ROOT / "dataset/tasks/split-waitset-blocking-queue"
+    )
+    assert "A" in instance_names
+
+
 @pytest.mark.parametrize(
     "task_id",
     ["dining-philosophers", "abstract-thread-barrier", "bounded-blocking-queue"],
@@ -87,3 +108,12 @@ def test_a_derived_record_validates_against_the_public_schema() -> None:
     parsed = InterfaceRecord.model_validate(record)
     assert parsed.task_id == "dining-philosophers"
     assert parsed.interface.actions
+
+
+def test_a_derived_record_includes_the_candidate_behavior_api() -> None:
+    record, _ = derive.derive_interface(
+        ROOT / "dataset/tasks/ccf-multi-node-consistency"
+    )
+
+    assert "Init" in record["interface"]["operators"]
+    assert "Next" in record["interface"]["operators"]

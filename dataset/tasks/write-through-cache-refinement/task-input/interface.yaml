@@ -18,6 +18,7 @@ interface:
   - wmem
   actions: []
   operators:
+  - Init
   - LM_Inner_Do(p)
   - LM_Inner_IInit
   - LM_Inner_INext
@@ -28,6 +29,7 @@ interface:
   - MCInitMemInt
   - MCReply(p, d, oldMemInt, newMemInt)
   - MCSend(p, d, oldMemInt, newMemInt)
+  - Next
   - obuf
   - octl
   - omem

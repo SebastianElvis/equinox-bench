@@ -7,10 +7,14 @@ import pytest
 import yaml
 
 from tla_agent_bench.tla.behavior import (
+    ModuleNames,
     ModuleScopedOperatorOverride,
     ObservableBehaviorContract,
     _classify_tlc,
+    _copy_behavior_modules,
+    _extract_full_graph,
     _module_state_variables,
+    _trace_inclusion_verdict,
     evaluate_task_behavior,
     extract_config_model_values,
     extract_config_self_assignments,
@@ -35,6 +39,40 @@ def _contract() -> ObservableBehaviorContract:
         variables=["messages", "state"],
         source_state_constraint="Bounded",
     )
+
+
+def test_behavior_modules_allow_only_an_identical_public_dependency(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "source"
+    wrapper = tmp_path / "wrapper"
+    work = tmp_path / "work"
+    changed_work = tmp_path / "changed-work"
+    source.mkdir()
+    wrapper.mkdir()
+    work.mkdir()
+    changed_work.mkdir()
+    (source / "Protocol.tla").write_text("source", encoding="utf-8")
+    (source / "Json.tla").write_text("dependency", encoding="utf-8")
+    (wrapper / "Solution.tla").write_text("candidate", encoding="utf-8")
+    (wrapper / "Json.tla").write_text("dependency", encoding="utf-8")
+    source_modules = [
+        (source / "Protocol.tla", "Protocol.tla"),
+        (source / "Json.tla", "external/Json.tla"),
+    ]
+    wrapper_modules = [
+        (wrapper / "Solution.tla", "Solution.tla"),
+        (wrapper / "Json.tla", "Json.tla"),
+    ]
+
+    copied = _copy_behavior_modules(source_modules, wrapper_modules, work)
+
+    assert set(copied) == {"Json.tla", "Protocol.tla", "Solution.tla"}
+    assert (work / "Json.tla").read_text(encoding="utf-8") == "dependency"
+
+    (wrapper / "Json.tla").write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="ambiguous module filename"):
+        _copy_behavior_modules(source_modules, wrapper_modules, changed_work)
 
 
 def test_contract_accepts_numeric_prefix_tla_module_name() -> None:
@@ -95,6 +133,37 @@ def test_source_candidate_uses_private_paths_and_public_state_aliases() -> None:
     assert "state <- V1" in candidate
     assert "Init == Source!Machine!Start /\\ Source!Bounded" in candidate
     assert "Next == Source!Machine!Step /\\ (Source!Bounded)'" in candidate
+
+
+def test_source_rewrite_keeps_record_labels_and_field_access() -> None:
+    """A record label is not a variable.
+
+    `[value |-> value]` names a field on the left and reads a variable on the
+    right, and `record.value` reads a field. Renaming either one changes the
+    shape of the record, so the source-derived control stopped agreeing with
+    the source it came from.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        variables=["V1"],
+        source_variables={"value": "V1"},
+    )
+
+    candidate = rewrite_source_as_candidate(
+        """---- MODULE Protocol ----
+VARIABLE value
+Init == value = [tag |-> "a", value |-> 0]
+Next == value' = [value EXCEPT !.value = value.value + 1]
+====
+""",
+        contract,
+    )
+
+    assert "VARIABLE V1" in candidate
+    assert 'Init == V1 = [tag |-> "a", value |-> 0]' in candidate
+    assert "V1' = [V1 EXCEPT !.value = V1.value + 1]" in candidate
+    assert "V1 |->" not in candidate
 
 
 def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
@@ -222,11 +291,29 @@ def test_state_variable_closure_rejects_ambiguous_reachable_module(
     first.mkdir()
     second.mkdir()
     dep1 = _write_module(first / "Dep.tla", "Dep", "VARIABLE state")
-    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE state")
+    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE other")
     root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Dep")
 
     with pytest.raises(ValueError, match="ambiguous reachable module Dep"):
         _module_state_variables(root, ["state"], available_modules=[dep1, dep2])
+
+
+def test_state_variable_closure_accepts_identical_reachable_module(
+    tmp_path: Path,
+) -> None:
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    dep1 = _write_module(first / "Dep.tla", "Dep", "VARIABLE state")
+    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE state")
+    root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Dep")
+
+    assert _module_state_variables(
+        root,
+        ["state"],
+        available_modules=[dep1, dep2],
+    ) == ["state"]
 
 
 def test_state_variable_closure_ignores_unreachable_declarations(
@@ -334,6 +421,180 @@ def test_graph_wrapper_maps_source_state_to_public_aliases() -> None:
     assert "VARIABLES V1" in wrapper
     assert "state <- V1" in wrapper
     assert "graphVars == <<V1>>" in wrapper
+
+
+def test_full_graph_extraction_forwards_the_declared_workers(
+    tmp_path: Path,
+) -> None:
+    class GraphToolchain:
+        def __init__(self) -> None:
+            self.workers: list[int] = []
+
+        def sany(
+            self, module: str, cwd: Path, timeout: int = 60
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["sany", module], exit_code=0, duration_seconds=0.01
+            )
+
+        def tlc(
+            self,
+            module: str,
+            cwd: Path,
+            config: str | None,
+            timeout: int,
+            workers: int = 1,
+            **options: object,
+        ) -> ProcessResult:
+            self.workers.append(workers)
+            graph_name = options["dump_graph"]
+            assert isinstance(graph_name, str)
+            (cwd / graph_name).write_text(
+                'digraph {\n0 [label="state = 0", style=filled];\n}\n',
+                encoding="utf-8",
+            )
+            return ProcessResult(
+                command=["tlc", module],
+                exit_code=0,
+                duration_seconds=0.01,
+                distinct_states=1,
+            )
+
+    toolchain = GraphToolchain()
+    graph, result = _extract_full_graph(
+        toolchain=toolchain,
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=20,
+        workers=7,
+    )
+
+    assert graph is not None
+    assert result["verdict"] == "pass"
+    assert toolchain.workers == [7]
+
+
+def test_full_graph_timeout_is_a_resource_limit(tmp_path: Path) -> None:
+    class TimeoutToolchain:
+        def sany(
+            self, module: str, cwd: Path, timeout: int = 60
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["sany", module], exit_code=0, duration_seconds=0.01
+            )
+
+        def tlc(
+            self,
+            module: str,
+            cwd: Path,
+            config: str | None,
+            timeout: int,
+            workers: int = 1,
+            **options: object,
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["tlc", module],
+                exit_code=None,
+                duration_seconds=float(timeout),
+                timed_out=True,
+            )
+
+    graph, result = _extract_full_graph(
+        toolchain=TimeoutToolchain(),
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=20,
+        workers=1,
+    )
+
+    assert graph is None
+    assert result["verdict"] == "resource_limit"
+    assert result["resource_limit"] == "timeout_seconds"
+
+
+def test_full_graph_size_limit_is_a_resource_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class LargeGraphToolchain:
+        def sany(
+            self, module: str, cwd: Path, timeout: int = 60
+        ) -> ProcessResult:
+            return ProcessResult(
+                command=["sany", module], exit_code=0, duration_seconds=0.01
+            )
+
+        def tlc(
+            self,
+            module: str,
+            cwd: Path,
+            config: str | None,
+            timeout: int,
+            workers: int = 1,
+            **options: object,
+        ) -> ProcessResult:
+            graph_name = options["dump_graph"]
+            assert isinstance(graph_name, str)
+            (cwd / graph_name).write_text("large", encoding="utf-8")
+            return ProcessResult(
+                command=["tlc", module],
+                exit_code=0,
+                duration_seconds=0.01,
+                distinct_states=1,
+            )
+
+    monkeypatch.setattr("tla_agent_bench.tla.behavior._MAX_GRAPH_BYTES", 4)
+    graph, result = _extract_full_graph(
+        toolchain=LargeGraphToolchain(),
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=20,
+        workers=1,
+    )
+
+    assert graph is None
+    assert result["verdict"] == "resource_limit"
+    assert result["resource_limit"] == "max_graph_bytes"
+
+
+def test_trace_inclusion_resource_limit_has_a_scored_verdict() -> None:
+    assert (
+        _trace_inclusion_verdict(
+            {
+                "complete": False,
+                "included": None,
+                "resource_limit": "max_product_states",
+            }
+        )
+        == "resource_limit"
+    )
+    assert (
+        _trace_inclusion_verdict({"complete": False, "included": None})
+        == "infrastructure_error"
+    )
 
 
 def test_wrapper_preserves_parameterized_constant_signatures() -> None:
@@ -501,6 +762,69 @@ def test_contract_rejects_unsafe_nullary_operator_override_value(
             variables=["state"],
             nullary_operator_overrides={"None": value},
         )
+
+
+def test_nullary_override_binds_a_declared_constant_by_substitution() -> None:
+    """One model value reaches a definition and a constant declaration.
+
+    The source defines the name, so TLC overrides the definition in that
+    module. The candidate declares the same name as a CONSTANT, so the wrapper
+    substitutes the binding in the INSTANCE. TLC refuses an override for a name
+    that a module does not define, so the configuration must not name that
+    module.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["state"],
+        nullary_operator_overrides={"NoNode": "NoNode"},
+    )
+    module_names = {
+        "Protocol": ModuleNames(
+            constants=frozenset({"Node"}),
+            nullary_definitions=frozenset({"NoNode"}),
+        ),
+        "Solution": ModuleNames(constants=frozenset({"Node", "NoNode"})),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    rendered = render_behavior_config(
+        "CONSTANTS\n  Node = {n1}\n  NoNode = NoNode\n",
+        nullary_operator_overrides={"NoNode": "NoNode"},
+        declared_constants=["Node"],
+        instantiated_modules=("Protocol", "Solution"),
+        module_names=module_names,
+    )
+
+    assert "CONSTANTS Node, BehaviorOverride_NoNode" in wrapper
+    assert (
+        "Target == INSTANCE Solution\n"
+        "    WITH Node <- Node,\n"
+        "        state <- state,\n"
+        "        NoNode <- BehaviorOverride_NoNode" in wrapper
+    )
+    assert "INSTANCE Protocol\n    WITH Node <- Node,\n        state <- state\n" in wrapper
+    assert "BehaviorOverride_NoNode = NoNode" in rendered
+    assert "NoNode <- [Protocol] BehaviorOverride_NoNode" in rendered
+    assert "[Solution]" not in rendered
+
+
+def test_nullary_override_still_reaches_every_module_without_semantics() -> None:
+    rendered = render_behavior_config(
+        "CONSTANTS\n  Node = {n1}\n  NoNode = NoNode\n",
+        nullary_operator_overrides={"NoNode": "NoNode"},
+        declared_constants=["Node"],
+        instantiated_modules=("Protocol", "Solution"),
+    )
+
+    assert "NoNode <- [Protocol] BehaviorOverride_NoNode" in rendered
+    assert "NoNode <- [Solution] BehaviorOverride_NoNode" in rendered
 
 
 def test_module_scoped_operator_override_is_kept_exact() -> None:
@@ -687,6 +1011,299 @@ def test_behavior_config_qualifies_exported_operator_substitutions() -> None:
     assert "Nat <- [Solution] MCNat" in rendered
     assert "\n  LogIndex <- MCLogIndex" not in rendered
     assert "\n  Nat <- MCNat" not in rendered
+
+
+STATE_MODULE = """---- MODULE States ----
+CONSTANT Node
+VARIABLE state
+
+Ready == {n \\in Node : state[n] = "ready"}
+====
+"""
+
+NESTED_INSTANCE_SOURCE = """---- MODULE Protocol ----
+CONSTANT Node
+VARIABLE state
+
+INSTANCE States
+
+Init == state = [n \\in Node |-> "ready"]
+
+Next == state' = [n \\in Node |-> "done"]
+====
+"""
+
+
+def _nested_instance_contract() -> ObservableBehaviorContract:
+    return ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["V1"],
+        source_variables={"state": "V1"},
+        source_operators={"Ready": "O1"},
+    )
+
+
+def test_source_rewrite_substitutes_a_nested_variable_declaring_instance() -> None:
+    """A renamed variable must reach the module the source instantiates.
+
+    The source writes a bare `INSTANCE States`, so TLA+ substitutes every
+    declaration by its own name. Renaming `state` to `V1` takes that name away
+    and leaves the instantiated `state` with no substitution, which SANY
+    rejects. The rewrite must state the substitution the source left implicit.
+    """
+
+    candidate = rewrite_source_as_candidate(
+        NESTED_INSTANCE_SOURCE,
+        _nested_instance_contract(),
+        inherited_modules=[STATE_MODULE],
+    )
+
+    assert "INSTANCE States WITH state <- V1" in candidate
+    assert "VARIABLE V1" in candidate
+    # `Ready` comes from the instantiated module, so the arity reader must
+    # reach it to publish the contract alias.
+    assert "O1 == Ready" in candidate
+
+
+def test_source_rewrite_leaves_an_unrelated_instance_alone() -> None:
+    """A module that declares no renamed name keeps the source instance."""
+
+    helpers = """---- MODULE Helpers ----
+CONSTANT Node
+
+Peers(n) == Node \\ {n}
+====
+"""
+    source = NESTED_INSTANCE_SOURCE.replace(
+        "INSTANCE States", "INSTANCE Helpers"
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source,
+        _nested_instance_contract().model_copy(
+            update={"source_operators": {"Peers": "O1"}}
+        ),
+        inherited_modules=[helpers],
+    )
+
+    assert "INSTANCE Helpers\n" in candidate
+    assert "WITH" not in candidate
+    assert "O1(p1) == Peers(p1)" in candidate
+
+
+def test_source_rewrite_keeps_the_left_side_of_a_stated_substitution() -> None:
+    """The left side of a WITH item names the instantiated module.
+
+    The rename must not reach it, because the instantiated module still
+    declares `state`. The right side is an expression of the enclosing module,
+    so the rename must reach that.
+    """
+
+    source = NESTED_INSTANCE_SOURCE.replace(
+        "INSTANCE States", "INSTANCE States WITH state <- state"
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source,
+        _nested_instance_contract(),
+        inherited_modules=[STATE_MODULE],
+    )
+
+    assert "INSTANCE States WITH state <- V1" in candidate
+    assert candidate.count("INSTANCE States") == 1
+
+
+def test_source_rewrite_completes_a_partial_substitution_through_extends() -> None:
+    """An instance must substitute what the module inherits through EXTENDS.
+
+    The source states one substitution and leaves the second implicit. The
+    instantiated module inherits both declarations, so the rewrite must add the
+    one the source left out and keep the one the source stated.
+    """
+
+    base = """---- MODULE Base ----
+CONSTANT Node
+VARIABLES state, pending
+====
+"""
+    theorems = """---- MODULE Theorems ----
+EXTENDS Base
+
+Safe == pending = {}
+====
+"""
+    source = """---- MODULE Protocol ----
+CONSTANT Node
+VARIABLES state, pending
+
+Mirror == state
+
+Model == INSTANCE Theorems WITH state <- Mirror
+
+Init == state = "ready" /\\ pending = {}
+
+Next == UNCHANGED <<state, pending>>
+====
+"""
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["V1", "V2"],
+        source_variables={"state": "V1", "pending": "V2"},
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source, contract, inherited_modules=[base, theorems]
+    )
+
+    assert (
+        "Model == INSTANCE Theorems WITH pending <- V2, state <- Mirror"
+        in candidate
+    )
+
+
+def test_source_rewrite_ignores_an_instance_inside_a_comment() -> None:
+    source = NESTED_INSTANCE_SOURCE.replace(
+        "INSTANCE States", "\\* INSTANCE States\nINSTANCE States"
+    )
+
+    candidate = rewrite_source_as_candidate(
+        source,
+        _nested_instance_contract(),
+        inherited_modules=[STATE_MODULE],
+    )
+
+    assert "\\* INSTANCE States\n" in candidate
+    assert candidate.count("INSTANCE States WITH state <- V1") == 1
+
+
+def _exported_operator_contract() -> ObservableBehaviorContract:
+    return ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["V1"],
+        config_scope_extends=["FiniteSets"],
+        config_scope_exported_operators=["IsFiniteSet"],
+        exported_operator_substitutions={"IsDenumerableSet": "IsFiniteSet"},
+    )
+
+
+EXPORTED_OPERATOR_CONFIG = """CONSTANTS
+  Node = {n1, n2}
+  IsDenumerableSet <- IsFiniteSet
+"""
+
+
+def test_exported_operator_binds_a_declared_constant_by_substitution() -> None:
+    """An exported operator substitution reaches a constant declaration too.
+
+    The source defines `IsDenumerableSet` with one parameter, so TLC overrides
+    that definition in the source module. The candidate declares the same name
+    as a CONSTANT, so the wrapper substitutes the binding in the INSTANCE. TLC
+    refuses an override for a name that a module does not define, so the
+    configuration must not name the candidate module.
+    """
+
+    contract = _exported_operator_contract()
+    module_names = {
+        "Protocol": ModuleNames(
+            constants=frozenset({"Node"}),
+            definitions=frozenset({"IsDenumerableSet"}),
+        ),
+        "Solution": ModuleNames(
+            constants=frozenset({"Node", "IsDenumerableSet"})
+        ),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        module_names=module_names,
+    )
+
+    assert "Target == INSTANCE Solution" in wrapper
+    assert "IsDenumerableSet <- IsFiniteSet" in wrapper
+    assert "Source == INSTANCE Protocol" in wrapper
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in rendered
+    assert "[Solution]" not in rendered
+
+
+def test_exported_operator_keeps_every_override_a_module_defines() -> None:
+    """A candidate that defines the name still needs the config override."""
+
+    contract = _exported_operator_contract()
+    module_names = {
+        "Protocol": ModuleNames(
+            constants=frozenset({"Node"}),
+            definitions=frozenset({"IsDenumerableSet"}),
+        ),
+        "Solution": ModuleNames(
+            constants=frozenset({"Node"}),
+            definitions=frozenset({"IsDenumerableSet"}),
+        ),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        module_names=module_names,
+    )
+
+    assert "IsDenumerableSet <-" not in wrapper
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in rendered
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
+
+
+def test_exported_operator_override_goes_away_when_no_module_defines_it() -> None:
+    """The graph path instantiates one module. It may bind the whole name."""
+
+    contract = _exported_operator_contract()
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        module_names={
+            "Solution": ModuleNames(
+                constants=frozenset({"Node", "IsDenumerableSet"})
+            )
+        },
+    )
+
+    assert "IsDenumerableSet" not in rendered
+    assert "Node = {n1, n2}" in rendered
+
+
+def test_exported_operator_reaches_every_module_without_semantics() -> None:
+    """Without a semantic reading the config keeps its earlier shape."""
+
+    contract = _exported_operator_contract()
+    rendered = render_behavior_config(
+        EXPORTED_OPERATOR_CONFIG,
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+    )
+
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in rendered
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
 
 
 def test_behavior_config_preserves_separate_named_instance_assignment() -> None:
@@ -992,6 +1609,15 @@ def test_tlc_result_classification_is_honest() -> None:
             "Error: Attempted to compare an integer with non-integer: k1."
         ),
     )
+    equality_shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            'Error: Attempted to check equality of the string "white" with '
+            "the integer 0."
+        ),
+    )
     membership_mismatch = ProcessResult(
         command=[],
         exit_code=75,
@@ -1001,20 +1627,80 @@ def test_tlc_result_classification_is_honest() -> None:
             "(n1 :> TRUE) is element of {{}, {n1}}"
         ),
     )
+    # A candidate that models an observable state as a record where the source
+    # uses a tuple makes TLC stop on the first comparison. The candidate
+    # disagrees with the source, so this is a behavior mismatch. Reading it as
+    # an evaluator failure would take the run out of the denominator.
+    shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if non-record <<\"blue\", 0>> is in "
+            "the set of records: { [color |-> \"blue\", meetings |-> 0] }"
+        ),
+    )
+    tuple_shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if non-tuple "
+            "[color |-> \"blue\", meetings |-> 0] is in the set of tuples: "
+            "{<<\"blue\", 0>>}"
+        ),
+    )
+    function_shape_mismatch = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: Attempted to check if\n"
+            "FALSE\n"
+            "which is not a TLC function value, is in the set of functions "
+            "from 0..3 to BOOLEAN.\n"
+            "TLC was unable to fingerprint."
+        ),
+    )
+    unrelated_fingerprint_error = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout="Error: TLC was unable to fingerprint.",
+    )
     timeout = ProcessResult(
         command=[],
         exit_code=None,
         duration_seconds=1.0,
         timed_out=True,
     )
+    heap_exhaustion = ProcessResult(
+        command=[],
+        exit_code=1,
+        duration_seconds=0.1,
+        stderr="java.lang.OutOfMemoryError: Java heap space",
+    )
+    graph_storage_exhaustion = ProcessResult(
+        command=[],
+        exit_code=1,
+        duration_seconds=0.1,
+        stderr="Cannot write BehaviorGraph.dot: No space left on device",
+    )
 
     assert _classify_tlc(ok) == "pass"
     assert _classify_tlc(mismatch) == "behavior_mismatch"
     assert _classify_tlc(value_mismatch) == "behavior_mismatch"
     assert _classify_tlc(ordering_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(equality_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(membership_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(unrelated_fingerprint_error) == "infrastructure_error"
     assert _classify_tlc(parse_error) == "infrastructure_error"
-    assert _classify_tlc(timeout) == "timeout"
+    assert _classify_tlc(timeout) == "resource_limit"
+    assert _classify_tlc(heap_exhaustion) == "resource_limit"
+    assert _classify_tlc(graph_storage_exhaustion) == "resource_limit"
 
 
 def test_contract_rejects_duplicate_or_overlapping_state_names() -> None:
@@ -1036,6 +1722,31 @@ def test_contract_requires_both_shared_scope_fields() -> None:
             source_module="Protocol",
             variables=["state"],
             shared_scope_module="FiniteScope",
+        )
+
+
+def test_contract_requires_one_explicit_symmetry_alias_pair() -> None:
+    with pytest.raises(ValueError, match="must be declared together"):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            source_symmetry_operator="Perms",
+        )
+    with pytest.raises(ValueError, match="must match one source operator alias"):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            source_operators={"Perms": "PublicPerms"},
+            source_symmetry_operator="Perms",
+            wrapper_symmetry_operator="WrongPerms",
+        )
+
+
+def test_behavior_config_rejects_an_unsafe_symmetry_name() -> None:
+    with pytest.raises(ValueError, match="simple identifier"):
+        render_behavior_config(
+            "CONSTANT Node = n1",
+            symmetry_operator="Perms\\nINVARIANT Unsafe",
         )
 
 

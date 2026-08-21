@@ -19,25 +19,26 @@ Initially the abstract lock is initialized, `V1` is 1, and `V4` is `O20`.
 
 Ordinary noncritical, critical, and unlock actions take one abstract-lock step
 without changing history and without post-stuttering. Acquisition uses the
-abstract `l1` step followed by two explicit stuttering steps. During the first
-of those, history records that Peterson's turn is the other process.
+abstract acquire step followed by two explicit stuttering steps. During the
+first of those, history records that Peterson's turn is the other process.
 
 ## Transitions
 
 - `O7(A)` performs action `A` without changing `V1`.
-- `O17(self)` wraps inherited acquire action `l1(self)` with two post-stutter
-  steps. When the stutter record moves to remaining value 1, set `V1` to
-  `O9(self)`; otherwise preserve it.
-- `O19(self)` combines nonstuttering inherited `l0`, the augmented acquire,
-  and nonstuttering inherited `cs` and `l2`.
+- `O17(self)` wraps the inherited acquire action with two post-stutter steps.
+  When the stutter record moves to remaining value 1, set `V1` to `O9(self)`;
+  otherwise preserve it.
+- `O19(self)` combines the inherited noncritical step, the augmented acquire,
+  the inherited critical step, and the inherited unlock step. The three
+  inherited steps do not add stuttering.
 - `O6` chooses one of the two processes. `O13` initializes and permits
   stuttering over inherited state, history, and stutter state.
 
 The translation maps abstract controls to Peterson controls. During acquire
-stuttering, remaining values 2 and 1 correspond to Peterson controls `a2` and
-`a3`; otherwise abstract `l0`, `l1`, `cs`, and `l2` map to `a0`, `a1`, `cs`,
-and `a4`. Peterson intent flags are derived from the translated controls and
-turn is `V1`.
+stuttering, remaining values 2 and 1 correspond to Peterson controls "a2" and
+"a3". Otherwise, abstract controls "l0", "l1", "cs", and "l2" map to
+"a0", "a1", "cs", and "a4". Peterson intent flags are derived from the
+translated controls. The turn value is `V1`.
 
 ## Faults
 
@@ -57,14 +58,14 @@ stutter states. `O10` is the translated Peterson behavior.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Variables: inherited `V3`, inherited `V2`, `V1`, `V4`
-- Actions: `O7(A)`, `O17(self)`, `O19(self)`
-- Operators: `O9(p)`, `O2`, `O6`, `O13`, `O15`, `O3`,
-  `O18(self, label, stutter)`, `O16(alt_label)`, `O10`
+- Constants: none
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: none
+- Operators: `Init`, `Next`, `O1(Sigma, bot, decr)`, `O10`, `O11(A, actionId, context, bot, initVal, decr)`, `O12(A, enabled, actionId, context, bot, initVal, decr)`, `O13`, `O14(Sigma, bot, decr)`, `O15`, `O16(alt_label)`, `O17(self)`, `O18(self, label, stutter)`, `O19(self)`, `O2`, `O20`, `O3`, `O4(A, actionId, context, bot, initVal, decr)`, `O5(A, enabled, actionId, context, bot, initVal, decr)`, `O6`, `O7(A)`, `O8(A)`, `O9(p)`
 
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+. The
-supplied `Lock` and `Stuttering` modules may be used locally.
+supplied modules named "Lock" and "Stuttering" may be used locally.

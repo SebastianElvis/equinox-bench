@@ -15,36 +15,38 @@ same bridge position.
 car to a position. `V2` is a first-in-first-out sequence of
 cars queued at bridge entrances. Initially right-moving cars are at the
 maximum position and left-moving cars are at the minimum position. The
-initial queue is a deterministic sequence of `CarsBeforeBridge`: all
-right-moving cars are in that set when the gap from `EndBridge` to `EndPos`
-is one, and all left-moving cars are in it when the gap from `StartPos` to
-`StartBridge` is one.
+initial queue is a deterministic sequence of the cars immediately before a
+bridge entrance. This set contains all right-moving cars when the gap from the
+end of the bridge to the maximum position is one. It contains all left-moving
+cars when the gap from the minimum position to the start of the bridge is one.
 
 ## Shared-memory interaction
 
-`StartPos`, `EndPos`, `StartBridge`, and `EndBridge` select the extrema of the
-position and bridge sets. `RMove(pos)` decreases a non-minimum position and
-wraps the minimum to the maximum; `LMove(pos)` does the reverse.
-`NextLocation(car)` chooses the direction-specific result.
+Four helpers select the minimum and maximum positions and the two bridge
+endpoints. A right-moving position helper decreases a non-minimum position and
+wraps the minimum position to the maximum position. A left-moving position
+helper does the reverse. A next-location helper takes a car and chooses the
+direction-specific result.
 
-`Cars`, `CarsInBridge`, and `CarsBeforeBridge` identify all cars, cars
-currently on the bridge, and initially queued cars. `SeqFromSet(S)` turns a
-finite set into a deterministic sequence. `HaveSameDirection(car)` requires
-the candidate's direction to match every car already on the bridge.
+Three set helpers identify all cars, cars currently on the bridge, and cars
+that are initially in the queue. A sequence helper turns a finite set into a
+deterministic sequence. A direction helper takes a candidate car and requires
+its direction to match every car already on the bridge.
 
 ## Transitions
 
-`ChangeLocation(car)` moves one car to `NextLocation(car)` and appends it to
-the waiting queue when it reaches an entrance immediately outside the bridge.
-`MoveOutsideBridge(car)` applies that move when the destination is not on the
-bridge. `MoveInsideBridge(car)` moves a car already on the bridge when its
-destination is unoccupied.
+A location-change action takes a car. It moves the car to its next location
+and appends it to the waiting queue when it reaches an entrance immediately
+outside the bridge. An outside-bridge move applies that change when the
+destination is not on the bridge. An inside-bridge move applies it to a car
+that is already on the bridge when its destination is unoccupied.
 
-`EnterBridge` admits the queue head when the bridge is empty, or when it is
-not already on the bridge, has the same direction as all bridge traffic, and
-its destination is unoccupied. Admission moves the car one position and
-removes the queue head. `Next` existentially chooses a car and then an
-admission, outside move, or inside move.
+The bridge-admission action admits the queue head when the bridge is empty. It
+also admits the queue head when the car is not already on the bridge, has the
+same direction as all bridge traffic, and has an unoccupied destination.
+Admission moves the car one position and removes the queue head. `Next`
+existentially chooses a car and then an admission, outside move, or inside
+move.
 
 ## Faults
 
@@ -53,32 +55,27 @@ bridge failures, direction changes, or weak-memory effects.
 
 ## Fairness
 
-`Fairness` requires weak fairness, for every car, of `MoveOutsideBridge(car)`,
-`MoveInsideBridge(car)`, and `EnterBridge`. `Spec` includes these assumptions
-and permits stuttering.
+The fairness condition requires weak fairness for each car's outside-bridge
+move, inside-bridge move, and bridge-admission action. The behavior
+specification includes these assumptions and permits stuttering.
 
 ## Properties
 
-`TypeOK` checks locations and bounds the waiting-sequence length.
-`Invariants` prohibits bridge-position collisions, respects bridge capacity,
-and prevents opposite-direction cars from sharing the bridge.
-`CarsInBridgeExitBridge` requires every car on the bridge eventually to leave
-it. `CarsEnterBridge` requires every car outside the bridge eventually to
+The type invariant checks locations and bounds the waiting-sequence length.
+The safety invariants prohibit bridge-position collisions, respect bridge
+capacity, and prevent opposite-direction cars from sharing the bridge. One
+liveness property requires every car on the bridge eventually to leave it. A
+second liveness property requires every car outside the bridge eventually to
 enter it.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `CarsRight`, `CarsLeft`, `Bridge`, `Positions`
+- Constants: `Bridge`, `CarsLeft`, `CarsRight`, `Positions`
 - Variables: `V1`, `V2`
-- Actions: `ChangeLocation(car)`, `MoveOutsideBridge(car)`,
-  `MoveInsideBridge(car)`, `EnterBridge`
-- Operators: `StartPos`, `EndPos`, `StartBridge`, `EndBridge`,
-  `SeqFromSet(S)`, `Cars`, `CarsInBridge`, `CarsBeforeBridge`, `RMove(pos)`,
-  `LMove(pos)`, `NextLocation(car)`, `HaveSameDirection(car)`, `Init`, `Next`,
-  `Fairness`, `Spec`, `Invariants`, `TypeOK`, `CarsInBridgeExitBridge`,
-  `CarsEnterBridge`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
 
 ## Deliverables
 

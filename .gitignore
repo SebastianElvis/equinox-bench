@@ -2,8 +2,13 @@
 .pytest_cache/
 __pycache__/
 *.pyc
-results/
+# `results/` is a symlink to the equinox-experimental-results repository, which
+# stores the raw campaign evidence with Git LFS. The evidence stays out of this
+# repository, and every command that reads `results/` keeps working.
+results
 tools/tla2tools.jar
+# Fetched for the evaluator image build, and pinned by uv.lock.
+tools/wheelhouse/
 # Compiled against one exact JAR, so it is rebuilt, not committed.
 tools/sany-shim/
 curation/sources/tlaplus-examples/

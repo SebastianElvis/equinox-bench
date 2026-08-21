@@ -59,14 +59,12 @@ variant because holder cancellation can violate it.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
-  `done`, `locked`, `unlocked`
-- Variables: `V3`, `V1`, `V2`
-- Actions: `A1(task)`, `A4(task)`, `A5(task)`, `A2(task)`,
-  and nullary `A3`
-- Operators: `Init`, `Next`, `Spec`
+- Constants: `Tasks`, `acquired`, `canceled`, `done`, `locked`, `running`, `unlocked`, `waiting`, `wakeup`
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1(task)`, `A2(task)`, `A3`, `A4(task)`, `A5(task)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `Spec`
 
 ## Deliverables
 

@@ -5,6 +5,7 @@ bidirectional comparison finishes in a few seconds. The unit tests below need
 no TLC at all.
 """
 
+import json
 import os
 import shutil
 from pathlib import Path
@@ -14,6 +15,7 @@ import pytest
 from tla_agent_bench.evaluator.sandbox import redact_result
 from tla_agent_bench.evaluator.schema import Check, CheckResult
 from tla_agent_bench.evaluator.scoring import (
+    _candidate_contract_errors,
     _candidate_interface_module,
     _copy_tree_without_overwrite,
     _behavior_check,
@@ -22,7 +24,9 @@ from tla_agent_bench.evaluator.scoring import (
     behavior_reference,
 )
 from tla_agent_bench.interface import declared_interface
+from tla_agent_bench.models import DeclaredInterface
 from tla.toolchain import TlaToolchain
+from tla.semantics import Module
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     rewrite_source_as_candidate,
@@ -103,6 +107,80 @@ def test_candidate_interface_sany_rejects_wrong_action_arity(
     assert "Semantic errors:" in (
         _toolchain().sany("CandidateInterface.tla", tmp_path).stdout
     )
+
+
+def test_candidate_interface_sany_rejects_wrong_constant_arity(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "CONSTANT Lookup(_)\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "CandidateInterface.tla").write_text(
+        _candidate_interface_module(
+            DeclaredInterface(constants=["Lookup"]),
+            {"Lookup": 3},
+        ),
+        encoding="utf-8",
+    )
+
+    output = _toolchain().sany("CandidateInterface.tla", tmp_path)
+
+    assert "Semantic errors:" in output.stdout + output.stderr
+
+
+def test_candidate_interface_uses_reserved_probe_parameters(
+    tmp_path: Path,
+) -> None:
+    """An imported variable cannot also name an interface probe parameter."""
+
+    (tmp_path / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "VARIABLE val\n"
+        "O9(argument) == argument\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    probe = _candidate_interface_module(
+        DeclaredInterface(variables=["val"], operators=["O9(val)"])
+    )
+    (tmp_path / "CandidateInterface.tla").write_text(probe, encoding="utf-8")
+
+    output = _toolchain().sany("CandidateInterface.tla", tmp_path)
+
+    assert output.exit_code == 0
+    assert "Semantic errors:" not in output.stdout + output.stderr
+    assert "TlaAgentBenchReservedOperator_O9(" in probe
+    assert "O9(TlaAgentBenchReservedParameter1)" in probe
+
+
+def test_candidate_contract_rejects_extra_and_wrong_kind_constants() -> None:
+    interface = DeclaredInterface(
+        constants=["Node"],
+        operators=["Init", "Next"],
+    )
+    module = Module(
+        name="Solution",
+        constants=("Node", "Init", "HelperScope"),
+    )
+
+    errors = _candidate_contract_errors(interface, module)
+
+    assert errors == [
+        "extra candidate constants: HelperScope, Init",
+        "required operators declared as constants: Init",
+    ]
+
+
+def test_candidate_contract_rejects_a_missing_required_constant() -> None:
+    errors = _candidate_contract_errors(
+        DeclaredInterface(constants=["Node"]),
+        Module(name="Solution"),
+    )
+
+    assert errors == ["missing required constants: Node"]
 
 
 def test_task_public_copy_allows_only_identical_submission_copy(
@@ -298,6 +376,53 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     assert result.passed
 
 
+def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> None:
+    """The evaluator uses the same public dependency that generation used."""
+
+    task_root = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
+    source_text = (
+        task_root
+        / "upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla"
+    ).read_text(encoding="utf-8")
+    contract = load_model(
+        task_root / "hidden-eval-data/source-adapter.yaml",
+        ObservableBehaviorContract,
+    )
+    submission = tmp_path / "reference-with-public-json"
+    submission.mkdir()
+    (submission / "Solution.tla").write_text(
+        rewrite_source_as_candidate(source_text, contract),
+        encoding="utf-8",
+    )
+    (submission / "Solution.cfg").write_text(
+        "INIT Init\nNEXT Next\n\n"
+        + (task_root / "task-input/configurations/small.cfg").read_text(
+            encoding="utf-8"
+        ),
+        encoding="utf-8",
+    )
+    (submission / "Json.tla").write_bytes(
+        (task_root / "task-input/files/Json.tla").read_bytes()
+    )
+    (submission / "submission.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "entry_module": "Solution",
+                "configurations": ["Solution.cfg"],
+                "auxiliary_files": ["Json.tla"],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    result = score_task(task_root, submission, _toolchain())
+
+    assert _verdicts(result) == {check.value: "pass" for check in Check}
+    assert result.passed
+
+
 # --- Infrastructure errors stay distinct from protocol failures -------------
 
 
@@ -306,7 +431,8 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     [
         ({"verdict": "pass"}, "pass"),
         ({"verdict": "behavior_mismatch"}, "fail"),
-        ({"verdict": "timeout"}, "infrastructure_error"),
+        ({"verdict": "resource_limit"}, "resource_limit"),
+        ({"verdict": "timeout"}, "resource_limit"),
         ({"verdict": "infrastructure_error"}, "infrastructure_error"),
         ({}, "infrastructure_error"),
         (None, "infrastructure_error"),
@@ -329,6 +455,33 @@ def test_absent_direction_record_is_an_infrastructure_error() -> None:
 
     assert check.verdict == "infrastructure_error"
     assert not check.passed
+
+
+def test_resource_limit_is_a_public_gate_failure() -> None:
+    check = _behavior_check(
+        Check.EXTRA_BEHAVIOR,
+        "candidate_behavior_in_source",
+        {
+            "checks": {
+                "candidate_behavior_in_source": {
+                    "verdict": "resource_limit",
+                    "resource_limit": "max_product_states",
+                }
+            }
+        },
+    )
+
+    public = redact_result(
+        {
+            "schema_version": "4.0",
+            "checks": [check.model_dump(mode="json")],
+        }
+    )
+
+    assert check.verdict == "resource_limit"
+    assert not check.passed
+    assert public["checks"][0]["verdict"] == "resource_limit"
+    assert public["checks"][0]["passed"] is False
 
 
 def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:

@@ -1,64 +1,77 @@
-% Run configuration, budget, retry, and token fields come from the audited
-% records in paper/records/ and the rules in docs/EVALUATION.md.
-\section{Research questions and experimental setup}
+\section{Experimental evaluation}
+\label{sec:experiment}
 \label{sec:setup}
 
-We ask three questions on the fixed set of 118 tasks:
+This section evaluates capability, task characteristics, and repeated-attempt
+robustness across four agent configurations.
 
-\begin{description}
-\item[RQ1.] What pass rate and token efficiency does each AI agent
-achieve, and which gate rejects each failed attempt?
-\item[RQ2.] Which protocols do the AI agents fail? We read the protocol family,
-the size of the observable interface, and source contamination.
-\item[RQ3.] Do failed agents need more budget or better checks? We compare
-token use, run termination, and the two behavior checks.
-\end{description}
+\subsection{Research questions}
 
-Section~\ref{sec:results-instrument} answers a fourth question about the
-instrument rather than the AI agents: how far a weaker acceptance criterion would
-overstate these rates.
+\paragraph{RQ1 (Capability).}
+\emph{How capable are current AI agents at natural-language-to-TLA+
+formalization under semantic evaluation?} Pass@3 measures whether one of three
+attempts produces an official pass. Attempt-level check survival shows where
+the evidence for correctness decreases.
 
-\paragraph{AI agents.}
-We evaluate two AI-agent command-line interfaces with two models each. Claude
-Code runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at its
-\texttt{high} reasoning setting. Codex runs \texttt{gpt-5.6-sol} and
-\texttt{gpt-5.6-terra} at its \texttt{max} setting. These labels are specific
-to each executor. Each AI agent makes one attempt per task, for
-\CampaignRuns{} planned runs. The executors set no temperature and expose no
-sampling seed. Thus, the experiment measures pass@1 and does not establish a
-reliability order.
+\paragraph{RQ2 (Task characteristics).}
+\emph{Which observable benchmark characteristics are associated with agent
+success or failure?} We stratify results by protocol family and compare the
+task sets that each configuration solves. This analysis measures association.
+It does not identify a cause.
 
-Each saved score pins the task and submission digests. This lets the evaluator
-score the same agent output again and keeps task selection separate from model
-outcomes.
+\paragraph{RQ3 (Repeated-attempt robustness).}
+\emph{Do failures repeat across three attempts, and do repeated failures occur
+at the same evaluation check?} We count groups with zero, one, two, or three
+successful attempts. For zero-pass groups, we also compare the first rejecting
+outcome across attempts.
 
-\paragraph{Budgets and eligibility.}
-Each generation receives 5,400 seconds and 300 AI agent tool calls. A requested
-TLA+ tool and a scoring container each receive 8 CPUs and 16\,GB of memory. The
-system has a 20,000,000-token safety ceiling and a separate 250,000-token
-accounting limit. The first stops an abnormal run; the second defines the
-reported result.
+\subsection{Shared experimental setup}
+\label{sec:experiment-shared}
 
-A provider or CLI failure before the final generation record permits a
-same-identity retry. A generation timeout, tool limit, invalid submission, or
-evaluator error remains in the planned denominator. An official pass satisfies
-all five gates and the accounting limit.
+\paragraph{AI-agent configurations.}
+The study contains two command-line interfaces with two models each.
+Claude Code runs \texttt{claude-opus-5} and \texttt{claude-sonnet-5} at
+\texttt{high} effort. Codex runs \texttt{gpt-5.6-sol} and
+\texttt{gpt-5.6-terra} at \texttt{max} effort. Each configuration combines a
+model, effort setting, and harness.
 
-Every task receives the same limits. Only the enforcement point differs: Claude
-reads usage between model calls and can stop at the accounting limit, while
-Codex receives authoritative usage only after generation and applies the limit
-as a later disqualification. Appendix~\ref{sec:appendix-setup} gives the retry,
-enforcement, and accounting details.
+Each configuration makes \AttemptsPerTask{} attempts on each of the
+\TaskCount{} tasks. This gives \CampaignRuns{} planned attempts and
+\PlannedAttemptGroups{} planned model--task groups. Of these groups,
+\AttemptGroups{} contain three eligible attempts and enter pass@3.
+\IncompleteAttemptGroups{} groups do not enter pass@3. The executors set no
+temperature and expose no controlled sampling seed. The run identifier records
+the attempt identity. Each record pins the task, submission, tools, evaluator
+image, and limits.
+
+\paragraph{Task-set migration.}
+The repository contains 207 packages. A current bounded-execution record
+supports 118 packages. The campaign excludes three old score-plan tasks. The
+bounded behavior comparison refutes \texttt{bosco-one-step-core} and
+\texttt{linux-qspinlock}. A prompt review refutes the task definition of
+\texttt{sdp-zero-trust-access-protocol}. The fixed campaign therefore contains
+\TaskCount{} tasks. It retains unknown behavior-comparison states and excludes each
+known \texttt{not\_satisfied} state. This migration policy differs from the
+strict new-plan policy, which requires a satisfied behavior comparison.
+
+\paragraph{Limits and attempt policy.}
+Each generation receives 5,400 seconds, 300 agent tool calls, and a
+250,000-token accounting limit. A separate 20,000,000-token safety ceiling
+stops abnormal generation. Each TLA+ tool and scoring container receives 8 CPUs
+and 16\,GB of memory. A provider or command-line failure before the final
+generation record permits a same-identity retry. It does not create another
+sample. A timeout, tool limit, invalid submission, or over-budget result stays
+in the official denominator. An evaluator infrastructure error leaves the
+official denominator.
 
 \paragraph{Measures.}
-Pass rate uses all 118 planned attempts for an AI agent. RQ2 reads the task
-properties that the packages record. RQ3 reads the recorded token use, run
-termination, and behavior verdicts. Token efficiency is official passes per
-million recorded tokens. The token total includes fresh input, cache creation,
-and output. It excludes cache reads. Failed and invalid attempts remain in the
-denominator.
+An official pass satisfies all five checks and the accounting limit. A
+configuration-task group passes at three when any attempt passes. We count an
+evaluator error as an excluded attempt. A group with fewer than three eligible
+attempts has no pass@3 value. The public record keeps each excluded attempt and
+its error.
 
-We report 95\% percentile intervals from 10,000 hierarchical bootstrap samples
-over tasks. The task is the independent unit. These intervals measure
-sensitivity to task selection within this benchmark; the tasks are not a
-probability sample of all protocols.
+We form 95\% percentile intervals by resampling tasks 10,000 times. Each sample
+keeps all four configurations and all three attempts for a selected task
+together. These intervals measure sensitivity to task selection inside
+EQUINOX. The tasks are not a probability sample of all protocols.

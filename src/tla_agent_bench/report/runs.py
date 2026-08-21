@@ -181,10 +181,10 @@ def generation_eligible(payload: dict[str, Any]) -> bool:
 
 
 def load_run_records(root: Path) -> list[dict[str, Any]]:
-    """Read every `run.json` below `root` and settle its eligibility."""
+    """Read each direct run record below `root` and settle eligibility."""
 
     runs: list[dict[str, Any]] = []
-    for path in sorted(root.rglob("run.json")):
+    for path in sorted(root.glob("*/run.json")):
         payload = _settle_eligibility(attach_evaluations(path.parent, read_json(path)))
         payload["_path"] = str(path)
         runs.append(payload)

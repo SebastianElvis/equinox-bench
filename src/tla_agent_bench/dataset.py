@@ -22,6 +22,7 @@ from .models import (
 class PropertyName(StrEnum):
     SOURCE_RECORD = "source_record"
     BOUNDED_EXECUTION = "bounded_execution"
+    BOUNDED_BEHAVIOR_COMPARISON = "bounded_behavior_comparison"
     TASK_DEFINITION = "task_definition"
 
 

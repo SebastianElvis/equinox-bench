@@ -1,0 +1,201 @@
+{
+  "attempts_per_task": 3,
+  "behavior_outcomes": {
+    "both_directions": 323,
+    "equivalent": 144,
+    "extra_only": 38,
+    "omitted_only": 16
+  },
+  "by_model": {
+    "gpt-5.6-sol": {
+      "budget_noncompliant_runs": 27,
+      "evaluator_errors": 0,
+      "five_gate_passes": 78,
+      "invalid_submissions": 9,
+      "median_tokens": 100566.0,
+      "model": "gpt-5.6-sol",
+      "official_passes": 78,
+      "official_passes_per_million_tokens": 1.8471059035564912,
+      "pass_at_3": 0.26956521739130435,
+      "pass_multiplicity": {
+        "0": 84,
+        "1": 5,
+        "2": 5,
+        "3": 21
+      },
+      "runs": 345,
+      "solved_groups": 31,
+      "task_cluster_95_ci": [
+        0.19130434782608696,
+        0.3565217391304348
+      ],
+      "tasks": 115,
+      "total_tokens": 42228223
+    },
+    "gpt-5.6-terra": {
+      "budget_noncompliant_runs": 46,
+      "evaluator_errors": 2,
+      "five_gate_passes": 66,
+      "invalid_submissions": 6,
+      "median_tokens": 134842.0,
+      "model": "gpt-5.6-terra",
+      "official_passes": 65,
+      "official_passes_per_million_tokens": 1.2239415546441605,
+      "pass_at_3": 0.22608695652173913,
+      "pass_multiplicity": {
+        "0": 89,
+        "1": 3,
+        "2": 7,
+        "3": 16
+      },
+      "runs": 345,
+      "solved_groups": 26,
+      "task_cluster_95_ci": [
+        0.14782608695652175,
+        0.30434782608695654
+      ],
+      "tasks": 115,
+      "total_tokens": 53107111
+    }
+  },
+  "check_survival": {
+    "execution": 521,
+    "extra_behavior": 144,
+    "multiple_state": 521,
+    "package_build": 537,
+    "required_behavior": 182
+  },
+  "domains": {
+    "concurrent": 55,
+    "distributed": 60
+  },
+  "evaluator_errors": 2,
+  "families": [
+    {
+      "category": "memory_reclamation",
+      "groups": 14,
+      "label": "Memory reclamation",
+      "pass_at_3": 0.0,
+      "solved_groups": 0,
+      "tasks": 7
+    },
+    {
+      "category": "transactions_storage_replication_consistency",
+      "groups": 38,
+      "label": "Storage and replication",
+      "pass_at_3": 0.02631578947368421,
+      "solved_groups": 1,
+      "tasks": 19
+    },
+    {
+      "category": "byzantine_agreement_broadcast",
+      "groups": 12,
+      "label": "Byzantine agreement",
+      "pass_at_3": 0.16666666666666666,
+      "solved_groups": 2,
+      "tasks": 6
+    },
+    {
+      "category": "consensus_smr",
+      "groups": 14,
+      "label": "Consensus and SMR",
+      "pass_at_3": 0.21428571428571427,
+      "solved_groups": 3,
+      "tasks": 7
+    },
+    {
+      "category": "election_membership_clocks_snapshots_termination",
+      "groups": 32,
+      "label": "Election and termination",
+      "pass_at_3": 0.21875,
+      "solved_groups": 7,
+      "tasks": 16
+    },
+    {
+      "category": "concurrent_data_structures",
+      "groups": 24,
+      "label": "Data structures",
+      "pass_at_3": 0.25,
+      "solved_groups": 6,
+      "tasks": 12
+    },
+    {
+      "category": "mutual_exclusion_locks",
+      "groups": 24,
+      "label": "Mutual exclusion",
+      "pass_at_3": 0.3333333333333333,
+      "solved_groups": 8,
+      "tasks": 12
+    },
+    {
+      "category": "reconfiguration_topology_coordination",
+      "groups": 24,
+      "label": "Reconfiguration",
+      "pass_at_3": 0.3333333333333333,
+      "solved_groups": 8,
+      "tasks": 12
+    },
+    {
+      "category": "scheduling_work_stealing_barriers",
+      "groups": 26,
+      "label": "Scheduling and barriers",
+      "pass_at_3": 0.38461538461538464,
+      "solved_groups": 10,
+      "tasks": 13
+    },
+    {
+      "category": "persistent_recoverable_concurrency",
+      "groups": 12,
+      "label": "Recoverable concurrency",
+      "pass_at_3": 0.5,
+      "solved_groups": 6,
+      "tasks": 6
+    },
+    {
+      "category": "concurrent_transactions_misc",
+      "groups": 10,
+      "label": "Concurrent transactions",
+      "pass_at_3": 0.6,
+      "solved_groups": 6,
+      "tasks": 5
+    }
+  ],
+  "five_gate_passes": 144,
+  "group_count": 230,
+  "inputs": {
+    "evaluation_runs_sha256": "a01bb0a920b4fcada53fe273a82b6af243e53e4026c525235f5ed4050813c198",
+    "task_set_sha256": "ad3a642c1b46d17a38b712226d623c626074871ae46e4c8d10bf91b8b1d7b37e"
+  },
+  "invalid_submissions": 15,
+  "kind": "codex_pass_at_3_results",
+  "models": [
+    "gpt-5.6-sol",
+    "gpt-5.6-terra"
+  ],
+  "official_passes": 143,
+  "official_passes_per_million_tokens": 1.4999685216396264,
+  "pass_at_3": 0.24782608695652175,
+  "pass_multiplicity": {
+    "0": 173,
+    "1": 8,
+    "2": 12,
+    "3": 37
+  },
+  "run_count": 690,
+  "schema_version": "1.0",
+  "solved_groups": 57,
+  "stable_zero_pass_groups": 136,
+  "status": "complete",
+  "task_cluster_95_ci": [
+    0.17391304347826086,
+    0.32608695652173914
+  ],
+  "task_count": 115,
+  "task_overlap": {
+    "both": 25,
+    "neither": 83,
+    "sol_only": 6,
+    "terra_only": 1
+  },
+  "total_tokens": 95335334
+}

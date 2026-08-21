@@ -4,12 +4,15 @@
 %   cd docs/assets && pdflatex dataset-pipeline.tex
 %
 % Color meaning is fixed across both panels:
-%   amber  = imported source        teal = public, agent-visible
-%   rose   = private, evaluator     slate = benchmark machinery
-% Each panel is 16.0 cm wide. The ACL \textwidth is 15.98 cm, so a
-% \textwidth include scales a panel by 1.00. The smallest text is 7.2 pt.
+%   amber  = imported source        teal = task input, agent-visible
+%   rose   = hidden evaluation data slate = benchmark machinery
+% Each panel is about 16.0 cm wide. The NeurIPS workshop text width is
+% 13.97 cm, so the paper scales Figure 1 by about 0.87. Figure 1 uses 8.1 pt
+% source labels. They print at about 7.0 pt after this scale.
 \usepackage{times}
+\usepackage[scaled=0.95]{helvet}
 \usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 
@@ -36,6 +39,10 @@
 \newcommand{\hd}[1]{{\fontsize{7.6}{8.6}\selectfont\bfseries #1\par}}
 \newcommand{\hdi}[1]{{\fontsize{7.4}{8.0}\selectfont\bfseries #1}}
 \newcommand{\note}[1]{{\fontsize{7.2}{8.2}\selectfont\itshape #1}}
+\newcommand{\badge}[2][slate]{{%
+  \setlength{\fboxsep}{1.5pt}%
+  \colorbox{#1}{\textcolor{white}{%
+    \fontsize{7.9}{8.1}\selectfont\bfseries #2}}}}
 \newcommand{\stage}[2]{%
   \node[anchor=north west, text=slate, inner sep=0pt] at (#1,0.00)
     {\fontsize{8}{9}\selectfont\bfseries #2};}
@@ -56,4 +63,33 @@
   ar2/.style={
     draw=slate, line width=0.6pt,
     {Stealth[length=3.6pt,width=3.0pt]}-{Stealth[length=3.6pt,width=3.0pt]}},
+}
+
+% Figure 1 uses a larger sans-serif style. Keep the base style above stable.
+\newcommand{\figureonestyle}{%
+  \definecolor{amberbg}{HTML}{FFF9ED}%
+  \definecolor{tealbg}{HTML}{F6FCFB}%
+  \definecolor{tealbg2}{HTML}{DDF7F3}%
+  \definecolor{rosebg}{HTML}{FFF7F8}%
+  \definecolor{rosebg2}{HTML}{FCE8EC}%
+  \renewcommand{\hd}[1]{{\fontsize{8.8}{10.0}\selectfont\bfseries ##1\par}}%
+  \renewcommand{\hdi}[1]{{\fontsize{8.4}{9.3}\selectfont\bfseries ##1}}%
+  \renewcommand{\note}[1]{{\fontsize{8.1}{9.2}\selectfont ##1}}%
+  \renewcommand{\stage}[2]{%
+    \node[anchor=north west, text=slate, inner sep=0pt] at (##1,0.00)
+      {\fontsize{9.2}{10.2}\selectfont\bfseries ##2};}%
+  \tikzset{
+    bx/.style={
+      draw=slate, line width=0.50pt, rounded corners=2pt, fill=white,
+      anchor=north west, align=left, inner xsep=4pt, inner ysep=3.5pt,
+      font=\fontsize{8.1}{9.3}\selectfont},
+    lbl/.style={
+      align=center, inner sep=1.5pt,
+      font=\fontsize{8.1}{9.3}\selectfont},
+    ar/.style={
+      draw=slate, line width=0.65pt,
+      -{Stealth[length=4.0pt,width=3.2pt]}},
+    ar2/.style={
+      draw=slate, line width=0.65pt,
+      {Stealth[length=4.0pt,width=3.2pt]}-{Stealth[length=4.0pt,width=3.2pt]}}}%
 }

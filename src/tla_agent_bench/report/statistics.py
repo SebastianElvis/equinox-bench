@@ -1,55 +1,70 @@
+"""The estimators that the reported result needs.
+
+The evaluation reports one measure: pass@k over the attempts of one task. The
+attempt-level estimators are gone. A second reported rate would tell a second
+story about the same runs.
+"""
+
 from __future__ import annotations
 
 import random
-from collections import defaultdict
-from dataclasses import dataclass
 from math import comb, sqrt
 
 
-@dataclass(frozen=True)
-class Observation:
-    lineage: str
-    run_seed: int
-    passed: bool
+def pass_at_k(successes: int, attempts: int, k: int) -> float:
+    """Report the chance that k drawn attempts of one task contain a pass.
+
+    This is the unbiased estimator: one minus the share of k-subsets that hold
+    no passing attempt. A campaign that runs exactly k attempts leaves one
+    subset, so the value is 1 when the task passed at least once and 0
+    otherwise. A campaign that runs more attempts than k keeps the estimator
+    informative, which is why the general form lives here.
+    """
+
+    if attempts <= 0:
+        raise ValueError("attempts must be positive")
+    if not 0 <= successes <= attempts:
+        raise ValueError("successes must lie between 0 and attempts")
+    if not 1 <= k <= attempts:
+        raise ValueError("k must lie between 1 and the attempt count")
+    failures = attempts - successes
+    if failures < k:
+        return 1.0
+    return 1.0 - comb(failures, k) / comb(attempts, k)
 
 
-def mean_pass_at_1(observations: list[Observation]) -> float:
-    if not observations:
-        raise ValueError("at least one observation is required")
-    return sum(item.passed for item in observations) / len(observations)
-
-
-def hierarchical_bootstrap_ci(
-    observations: list[Observation],
+def task_cluster_bootstrap_ci(
+    clusters: list[list[float]],
     *,
     replicates: int = 10_000,
     confidence: float = 0.95,
     seed: int = 0,
 ) -> tuple[float, float]:
-    if not observations:
-        raise ValueError("at least one observation is required")
+    """Report the interval of a task-level rate by resampling tasks alone.
+
+    One cluster holds every pass@k value of one task, so a task that four
+    configurations attempted contributes four values and enters or leaves a
+    resample whole. An attempt-level rate would instead resample tasks and
+    then seeds. That is wrong for pass@k: the seeds of one task already
+    produced that task's outcome, so resampling them would change the
+    measurement rather than measure its uncertainty.
+    """
+
+    if not clusters or not any(clusters):
+        raise ValueError("at least one task rate is required")
     if replicates < 100:
         raise ValueError("replicates must be at least 100")
-    grouped: dict[str, dict[int, list[bool]]] = defaultdict(lambda: defaultdict(list))
-    for item in observations:
-        grouped[item.lineage][item.run_seed].append(item.passed)
-    lineages = sorted(grouped)
     rng = random.Random(seed)
-    samples: list[float] = []
+    samples = []
     for _ in range(replicates):
-        values: list[bool] = []
-        for _ in lineages:
-            lineage = rng.choice(lineages)
-            seeds = sorted(grouped[lineage])
-            sampled_seed = rng.choice(seeds)
-            task_values = grouped[lineage][sampled_seed]
-            values.extend(rng.choice(task_values) for _ in task_values)
-        samples.append(sum(values) / len(values))
+        drawn = [rate for _ in clusters for rate in rng.choice(clusters)]
+        samples.append(sum(drawn) / len(drawn))
     samples.sort()
     alpha = (1.0 - confidence) / 2.0
-    low = samples[int(alpha * (replicates - 1))]
-    high = samples[int((1.0 - alpha) * (replicates - 1))]
-    return low, high
+    return (
+        samples[int(alpha * (replicates - 1))],
+        samples[int((1.0 - alpha) * (replicates - 1))],
+    )
 
 
 def phi_coefficient(
@@ -79,61 +94,3 @@ def phi_coefficient(
     for margin in margins:
         denominator *= margin
     return numerator / sqrt(denominator)
-
-
-def clopper_pearson_interval(
-    successes: int, trials: int, *, confidence: float = 0.95
-) -> tuple[float, float]:
-    """Report the exact binomial interval for one task.
-
-    A scored task can hold several runs, and some rates sit at a boundary.
-    Thus, a normal approximation is not safe. This interval treats the runs of
-    one task as independent. Use `hierarchical_bootstrap_ci` for a rate that
-    pools more than one task.
-    """
-
-    if trials <= 0:
-        raise ValueError("trials must be positive")
-    if not 0 <= successes <= trials:
-        raise ValueError("successes must lie between 0 and trials")
-    alpha = 1.0 - confidence
-
-    def at_least(probability: float) -> float:
-        return sum(
-            comb(trials, index)
-            * probability**index
-            * (1.0 - probability) ** (trials - index)
-            for index in range(successes, trials + 1)
-        )
-
-    def at_most(probability: float) -> float:
-        return sum(
-            comb(trials, index)
-            * probability**index
-            * (1.0 - probability) ** (trials - index)
-            for index in range(0, successes + 1)
-        )
-
-    low = 0.0
-    if successes > 0:
-        bound_low, bound_high = 0.0, 1.0
-        for _ in range(200):
-            middle = (bound_low + bound_high) / 2.0
-            if at_least(middle) < alpha / 2.0:
-                bound_low = middle
-            else:
-                bound_high = middle
-        low = bound_low
-
-    high = 1.0
-    if successes < trials:
-        bound_low, bound_high = 0.0, 1.0
-        for _ in range(200):
-            middle = (bound_low + bound_high) / 2.0
-            if at_most(middle) > alpha / 2.0:
-                bound_low = middle
-            else:
-                bound_high = middle
-        high = bound_low
-
-    return low, high

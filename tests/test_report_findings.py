@@ -148,17 +148,17 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
 
     result = analyze_findings(record_path, tasks)
 
-    assert result["task_macro_rate"] == 0.5
-    assert result["by_source_exposure"]["canonical_example"]["rate"] == 1.0
-    assert result["by_source_exposure"]["other_public_source"]["rate"] == 0.0
-    assert result["primary_noncanonical_task_macro_rate"] == 0.0
+    assert result["pass_at_k"] == 0.5
+    assert result["by_source_exposure"]["canonical_example"]["pass_at_k"] == 1.0
+    assert result["by_source_exposure"]["other_public_source"]["pass_at_k"] == 0.0
+    assert result["primary_noncanonical_pass_at_k"] == 0.0
     assert result["primary_noncanonical_effectiveness_efficiency"] == {
         "overall": {
             "tasks": 1,
             "passed": 0,
             "eligible": 1,
-            "rate": 0.0,
-            "task_macro_rate": 0.0,
+            
+            "pass_at_k": 0.0,
             "recorded_token_runs": 1,
             "total_tokens": 300.0,
             "successful_runs_per_million_tokens": 0.0,
@@ -168,8 +168,8 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "tasks": 1,
                 "passed": 0,
                 "eligible": 1,
-                "rate": 0.0,
-                "task_macro_rate": 0.0,
+                
+                "pass_at_k": 0.0,
                 "recorded_token_runs": 1,
                 "total_tokens": 300.0,
                 "successful_runs_per_million_tokens": 0.0,
@@ -181,8 +181,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
             "tasks": 2,
             "passed": 2,
             "eligible": 3,
-            "rate": 2 / 3,
-            "task_macro_rate": 0.5,
+            "pass_at_k": 0.5,
             "recorded_token_runs": 3,
             "total_tokens": 600.0,
             "successful_runs_per_million_tokens": 1_000_000 * 2 / 600,
@@ -192,8 +191,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
                 "tasks": 2,
                 "passed": 2,
                 "eligible": 3,
-                "rate": 2 / 3,
-                "task_macro_rate": 0.5,
+                "pass_at_k": 0.5,
                 "recorded_token_runs": 3,
                 "total_tokens": 600.0,
                 "successful_runs_per_million_tokens": 1_000_000 * 2 / 600,
@@ -202,7 +200,7 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
     }
     assert result["by_model_source_exposure"]["agent"][
         "other_public_source"
-    ]["task_macro_rate"] == 0.0
+    ]["pass_at_k"] == 0.0
     assert result["by_observable_variables"]["at_most_four"]["passed"] == 2
     assert result["by_observable_variables"]["at_least_five"]["passed"] == 0
     assert result["failure_signatures"] == {
@@ -220,8 +218,8 @@ def test_findings_separate_task_mix_from_the_pooled_rate(tmp_path: Path) -> None
         "tasks": 1,
         "passed": 2,
         "eligible": 2,
-        "rate": 1.0,
-        "task_macro_rate": 1.0,
+        
+        "pass_at_k": 1.0,
         "failure_signatures": {"passed_every_check": 2},
     }
 

@@ -58,18 +58,12 @@ strong-consistency writes without enforcing the read bounds.
 
 ## Observable Interface
 
-- Constants: `Keys, Values, NoValue, StrongConsistency, BoundedStaleness,
-  SessionConsistency, ConsistentPrefix, EventualConsistency, VersionBound,
-  StalenessBound, k1, k2, v1, v2, v3`
-- Variables: `log, commitIndex, readIndex, epoch, read, readKey,
-  readConsistency, writeHistory, WriteConsistencyLevel, AnomalyTrace,
-  traceIdx`
-- Required operators: `Init, Next, Spec, Live, CosmosSpec,
-  StrongConsistencyDirtyReads, BoundedStalenessAllowsDirtyReads,
-  ReadNonEquivalencies, DurableDirtyRead,
-  BoundedStalenessAtStrongConsistencyDoesNotEnforceBounds`
+Expose exactly these required names and signatures.
 
-Names are exact.
+- Constants: `BoundedStaleness`, `ConsistentPrefix`, `EventualConsistency`, `Keys`, `NoValue`, `SessionConsistency`, `StalenessBound`, `StrongConsistency`, `Values`, `VersionBound`, `k1`, `k2`, `v1`, `v2`, `v3`
+- Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(trace)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O2`, `O3`, `O4`, `O5`, `O6(trace)`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

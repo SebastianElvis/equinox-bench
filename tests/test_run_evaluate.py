@@ -120,6 +120,19 @@ def test_discovery_reads_every_run_in_deterministic_order(tmp_path: Path) -> Non
     assert all(run.manifest_path == MANIFEST for run in found)
 
 
+def test_discovery_ignores_an_auxiliary_run_json(tmp_path: Path) -> None:
+    run_dir = _stage_run(tmp_path, "run-a")
+    auxiliary = run_dir / "workspace/submission/run.json"
+    auxiliary.parent.mkdir(parents=True, exist_ok=True)
+    auxiliary.write_text('{"candidate": true}\n', encoding="utf-8")
+
+    found, failures = discover_runs(tmp_path)
+
+    assert failures == []
+    assert [run.run_id for run in found] == ["run-a"]
+    assert len(load_run_records(tmp_path)) == 1
+
+
 def test_discovery_resolves_a_manifest_from_the_dataset_index(
     tmp_path: Path,
 ) -> None:

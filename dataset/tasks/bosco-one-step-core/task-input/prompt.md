@@ -51,15 +51,12 @@ invoke underlying consensus.
 
 ## Observable Interface
 
-- Constants: `N, T, F`
-- Variables: `V1, V2, V3`
-- Required operators: `Init, Next, Spec, TypeOK, Lemma3_0, Lemma3_1,
-  Lemma4_0, Lemma4_1, OneStep0, OneStep1`
-- Required actions: `Receive(self), UponV0(self), UponV1(self),
-  UponOneStep0(self), UponOneStep1(self), UponUnderlying0(self),
-  UponUnderlying1(self), UponUnderlyingUndecided(self), Step(self)`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `F`, `N`, `T`
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1(self)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11(self)`, `O12`, `O13(self)`, `O14(self)`, `O15(self)`, `O16(self)`, `O17(self)`, `O18(self)`, `O19(self)`, `O2`, `O20`, `O21`, `O22(self)`, `O23(self)`, `O24(self)`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

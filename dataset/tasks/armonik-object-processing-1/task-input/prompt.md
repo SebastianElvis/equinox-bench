@@ -13,8 +13,8 @@ The allowed states are `O12`, `O11`, and
 
 Use exact variables `V1` and `V2`. `V1` maps every
 object to one allowed lifecycle state. `V2` is a subset of `Object`.
-Initially every object is unknown and the target set is empty. Expose `vars`
-and the derived sets `O21`, `O18`, and
+Initially every object is unknown and the target set is empty. Expose the
+derived sets `O21`, `O18`, and
 `O6`.
 
 ## Communication
@@ -56,12 +56,12 @@ eventually finalizes or leaves the target set.
 
 ## Observable Interface
 
-Expose constant `Object`; variables `V1` and `V2`;
-operators `vars`, `OP1Assumptions`, `O20`, `Init`, `A2(O)`,
-`A3(O)`, `A5(O)`, `A1(O)`, `A4`,
-`Next`, `O5`, `Spec`, `O19`, `O16`,
-`O3`, and `O4`; and the state and
-derived-set names described above.
+Expose exactly these required names and signatures.
+
+- Constants: `Object`
+- Variables: `V1`, `V2`
+- Actions: `A1(O)`, `A2(O)`, `A3(O)`, `A4`, `A5(O)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19`, `O2`, `O20`, `O21`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

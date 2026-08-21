@@ -1,37 +1,25 @@
-% The RQ2 figure. One figure answers one research question, so both panels sit
-% in one float. Include this file from sections/results.tex with:
-%   \input{figures/rq2-results}
-% It needs the graphicx and subcaption packages, which main.tex loads.
-%
-% Place the panels side by side to keep the result with its discussion.
-%
-% src/data_analysis/figures.py draws both panels. Rebuild them with:
-%   make figures
+% RQ2 keeps the family and task-overlap panels from the complete analysis.
 \begin{figure}[t]
   \centering
   \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/protocol-families.pdf}
-    \caption{Pass rate for each protocol family. One mark is one AI agent,
-    over the planned attempts that the family holds for it. The gray line spans
-    the four AI agents, so its length is the disagreement inside one family.
-    The number after each name is how many tasks the family holds.}
-    % source: paper/records/clean-evaluation-runs.json (category, model,
-    % official_pass); coordinates in src/data_analysis/figures.py
+    \caption{Pass@3 for each protocol family. One mark is one configuration.
+    The gray line spans the four configurations. The number after each family
+    is its task count. Each rate uses that configuration's complete groups,
+    which can be fewer than the task count.}
     \label{fig:protocol-families}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/task-overlap.pdf}
-    \caption{One column for each task that an AI agent passes, in groups by
-    the number of AI agents that pass it. A filled mark is an official pass and
-    a gray dot is a failed attempt. The \NeverPassTasks{} tasks that pass for
-    no AI agent hold no column.}
-    % source: paper/records/clean-evaluation-runs.json (official_pass per task)
+    \caption{One column for each task that at least one configuration passes
+    at three. A filled mark means that the configuration has a complete group
+    with a passing attempt. A gray dot means that it does not.}
     \label{fig:task-overlap}
   \end{subfigure}
-  \caption{RQ2. The AI agents differ in level, and they agree on which
-  protocols and which tasks they fail.}
+  \caption{RQ2. The configurations differ in level, but they fail on strongly
+  overlapping task sets.}
   \label{fig:rq2}
 \end{figure}

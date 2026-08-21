@@ -104,26 +104,12 @@ done control state. The source configuration checks `Spec`; it does not add
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `kTotalIterationsCount`, `kObjectSize`, `defaultInitValue`
-- Variables: `V1`, `V2`, `V3`, `V4`, `V5`,
-  `V6`, `V7`, `V8`, `V9`,
-  `V10`, `V11`, `V12`, `V13`,
-  `V14`, `V15`
-- Required reader actions: `A1`, `A2`,
-  `A3`, `A4`, `A5`,
-  `A6`, `A7`
-- Required writer actions: `A8`, `A9`,
-  `A10`, `A11`
-- Required terminal action: `A12`
-- Helpers and core operators: `O1(value)`, `O2(index)`,
-  `O3(data)`, `O4`, `O5`, `O6`, `O7`, `Init`,
-  `Next`, `Spec`, `O8`
-
-The exact finite source configuration sets `kTotalIterationsCount` to three,
-sets `kObjectSize` to two, and assigns `defaultInitValue` to its own model
-value. Do not change this scope.
+- Constants: `defaultInitValue`, `kObjectSize`, `kTotalIterationsCount`
+- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V15`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1`, `A10`, `A11`, `A12`, `A2`, `A3`, `A4`, `A5`, `A6`, `A7`, `A8`, `A9`
+- Operators: `Init`, `Next`, `O1(value)`, `O2(index)`, `O3(data)`, `O5`, `O8`, `Spec`
 
 ## Deliverables
 

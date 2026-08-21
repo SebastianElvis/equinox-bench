@@ -22,10 +22,11 @@ from .executor import (
 from .report.agents import summarize_agent_runs
 from .report.commands import add_commands as add_report_commands
 from .report.findings import analyze_findings
-from .report.pilot import format_pilot_summary, summarize_pilot
+from .report.pilot import REPORTED_K, format_pilot_summary, summarize_pilot
 from .report.runs import export_saved_records
 from .run import campaign, finalize, reconcile
 from .run.stages import Stage, run_evaluation
+from .scored_profile import SCORED_EVALUATOR_PROFILE
 from .tla.probe import (
     DEFAULT_TIMEOUT_SECONDS,
     diagnose_task_candidate,
@@ -167,7 +168,14 @@ def _parser() -> argparse.ArgumentParser:
     score.add_argument("task", type=Path)
     score.add_argument("submission", type=Path)
     score.add_argument("--jar", type=Path)
-    score.add_argument("--workers", type=int, default=1)
+    score.add_argument(
+        "--workers", type=int, default=SCORED_EVALUATOR_PROFILE.workers
+    )
+    score.add_argument(
+        "--max-heap-gb",
+        type=int,
+        default=SCORED_EVALUATOR_PROFILE.java_heap_gb,
+    )
     score.add_argument("--output", type=Path)
     score.add_argument("--redacted", action="store_true")
     score.add_argument(
@@ -176,6 +184,14 @@ def _parser() -> argparse.ArgumentParser:
         help="run the evaluator in the network-disabled container",
     )
     score.add_argument("--image", default="tla-agent-bench:local")
+    # The source comparison of one task can need more than the shared default.
+    # `evaluate` and `run-task-batch` already take this budget, so `score`
+    # takes it under the same name and the same default.
+    score.add_argument(
+        "--behavior-timeout-seconds",
+        type=int,
+        default=SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds,
+    )
 
     diagnose_candidate = sub.add_parser("diagnose-task-candidate")
     diagnose_candidate.add_argument("manifest", type=Path)
@@ -436,6 +452,9 @@ def _parser() -> argparse.ArgumentParser:
     summarize_pilot_runs.add_argument(
         "--bootstrap-replicates", type=int, default=10_000
     )
+    summarize_pilot_runs.add_argument(
+        "--k", type=int, default=REPORTED_K, help="attempts required for pass@k"
+    )
 
     analyze_evaluation = sub.add_parser("analyze-evaluation")
     analyze_evaluation.add_argument(
@@ -471,6 +490,12 @@ def _parser() -> argparse.ArgumentParser:
     run_eval.add_argument("--seed", type=int, action="append", default=[])
     run_eval.add_argument("--task-id", action="append", default=[])
     run_eval.add_argument(
+        "--k",
+        type=int,
+        default=REPORTED_K,
+        help="attempts required for the report",
+    )
+    run_eval.add_argument(
         "--from",
         dest="start",
         type=Stage,
@@ -500,12 +525,38 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     run_eval.add_argument(
+        "--preserve-existing-plan",
+        action="store_true",
+        help="validate and use plan.json without replacing its task set",
+    )
+    run_eval.add_argument(
+        "--require-behavior-suitability",
+        action="store_true",
+        help="select only tasks with passing scored-profile control evidence",
+    )
+    run_eval.add_argument(
+        "--no-write-plan",
+        action="store_true",
+        help="run the selected stages without replacing plan.json",
+    )
+    run_eval.add_argument(
         "--rescore",
         action="store_true",
         help="run the evaluator again on records that already carry a score",
     )
     run_eval.add_argument("--jar", type=Path)
-    run_eval.add_argument("--workers", type=int, default=1)
+    run_eval.add_argument(
+        "--workers", type=int, default=SCORED_EVALUATOR_PROFILE.workers
+    )
+    run_eval.add_argument(
+        "--behavior-timeout-seconds",
+        type=int,
+        default=SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds,
+        help=(
+            "budget for one direction of the source comparison; the source "
+            "state graph of a large task needs more than the default"
+        ),
+    )
     run_eval.add_argument("--evaluator-image", default="tla-agent-bench:local")
 
     return parser
@@ -537,18 +588,23 @@ def main(argv: list[str] | None = None) -> int:
                     args.submission,
                     image=args.image,
                     workers=args.workers,
+                    behavior_timeout_seconds=args.behavior_timeout_seconds,
                 )
                 payload = redact_result(result) if args.redacted else result
                 text = dump_json(payload, args.output)
                 if args.output is None:
                     print(text, end="")
                 return 0 if result.get("passed") else 2
-            toolchain = TlaToolchain(args.jar)
+            toolchain = TlaToolchain(
+                args.jar,
+                max_heap_mb=args.max_heap_gb * 1024,
+            )
             result = score_task(
                 args.task,
                 args.submission,
                 toolchain,
                 workers=args.workers,
+                behavior_timeout_seconds=args.behavior_timeout_seconds,
             )
             payload = (
                 redact_result(result.model_dump(mode="json"))
@@ -696,7 +752,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "summarize-evaluation":
             summary = summarize_pilot(
-                args.results, bootstrap_replicates=args.bootstrap_replicates
+                args.results,
+                k=args.k,
+                bootstrap_replicates=args.bootstrap_replicates,
             )
             if args.json:
                 print(json.dumps(summary, indent=2, sort_keys=True))
@@ -740,8 +798,15 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 evaluator_image=args.evaluator_image,
                 rescore=args.rescore,
+                behavior_timeout_seconds=args.behavior_timeout_seconds,
                 preflight=args.preflight,
                 generate_jobs=args.generate_jobs,
+                preserve_existing_plan=args.preserve_existing_plan,
+                require_behavior_suitability=(
+                    args.require_behavior_suitability
+                ),
+                write_plan=not args.no_write_plan,
+                reported_k=args.k,
             )
             print(json.dumps(summary, indent=2, sort_keys=True))
             return 0

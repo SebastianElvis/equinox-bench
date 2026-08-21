@@ -8,9 +8,9 @@ and the one document removed by the range deletion. The query began before the
 migration that caused the deletion, so its range preserver will be invalidated
 when the deletion is executed.
 
-Use the fixed document set `DOCS` containing 1 and 2. The document
-`DOC_REMOVED_BY_RANGE_DELETER` is 2. There are exactly two oplog-applier types:
-the range-delete operation and the about-to-start signal.
+Use the fixed document set that contains 1 and 2. The range deletion removes
+document 2. There are exactly two oplog-applier types: the range-delete
+operation and the about-to-start signal.
 
 ## State
 
@@ -39,21 +39,23 @@ When both appliers have committed, batch commit removes document 2 from
 
 ## Transitions
 
-Preserve these exact source action boundaries.
+Preserve these seven atomic action boundaries.
 
-- `OP_UPDATED(opType)` advances one applier from `INIT` to `UPDATED`. It also
-  invalidates the range preserver when `opType` is the about-to-start signal.
-- `OP_COMMITTED(opType)` advances one updated applier to `COMMITTED`.
-- `BATCH_COMMITTED` requires both appliers to be committed, commits their
-  batch, and makes the range deletion visible in the last-applied snapshot.
-- `Q_ADVANCE_SNAPSHOT` advances the query from `RESTORE_START` and saves the
-  current last-applied snapshot.
-- `Q_KILLED` kills a snapshot-advanced query when its range preserver is
-  invalid.
-- `Q_PROCEED` completes a snapshot-advanced query when its range preserver is
-  still valid.
-- `TERMINATING` stutters only after the query is finished and the batch is
-  committed.
+- One parameterized action advances one applier from `INIT` to `UPDATED`. It
+  also invalidates the range preserver when the selected applier type is the
+  about-to-start signal.
+- A second parameterized action advances one updated applier to `COMMITTED`.
+- The batch-commit action requires both appliers to be committed. It commits
+  their batch and makes the range deletion visible in the last-applied
+  snapshot.
+- The snapshot-advance action advances the query from `RESTORE_START`. It
+  saves the current last-applied snapshot.
+- The killed-query action kills a snapshot-advanced query when its range
+  preserver is invalid.
+- The successful-query action completes a snapshot-advanced query when its
+  range preserver is still valid.
+- The terminal action stutters only after the query is finished and the batch
+  is committed.
 
 `Next` chooses one of those actions, including either applier type for each
 parameterized applier action.
@@ -72,33 +74,24 @@ existential committed-applier action, batch commit, and the terminating action.
 
 ## Properties
 
-`TypeOK` checks every state domain. `QueryShouldReadAllDocs` requires a query
-that finishes successfully to have saved all documents.
-`RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible` requires
-the range preserver to be invalid whenever the deleted document is absent from
-the last-applied snapshot.
+The type invariant checks every state domain. The query safety property
+requires a query that finishes successfully to have saved all documents. The
+range-preserver safety property requires the preserver to be invalid whenever
+the deleted document is absent from the last-applied snapshot.
 
-`RangeDeletionIsExecuted`, `RangePreserverIsInvalidated`, and `Termination`
-require the deletion, invalidation, query completion, both applier commits, and
-batch commit to occur eventually. The model-checking wrapper also exposes
-`O1`, which can be negated during counterexample search to show that a
-successful query execution exists.
+The liveness properties require the deletion, invalidation, query completion,
+both applier commits, and batch commit to occur eventually. The model-checking
+wrapper also exposes `O1`, which can be negated during counterexample search
+to show that a successful query execution exists.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Variables: `V3`, `V1`, `V5`, `V4`,
-  `V6`, `V2`
-- Actions: `OP_UPDATED(opType)`, `OP_COMMITTED(opType)`, `BATCH_COMMITTED`,
-  `Q_ADVANCE_SNAPSHOT`, `Q_KILLED`, `Q_PROCEED`, `TERMINATING`
-- Operators: `DOCS`, `DOC_REMOVED_BY_RANGE_DELETER`, `OpApplierType`, `vars`,
-  `Init`, `TypeOK`, `Next`, `Fairness`, `Spec`, `QueryShouldReadAllDocs`,
-  `RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible`,
-  `RangeDeletionIsExecuted`, `RangePreserverIsInvalidated`, `Termination`,
-  `O1`
-
-There are no declared constants in this source model.
+- Constants: none
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 

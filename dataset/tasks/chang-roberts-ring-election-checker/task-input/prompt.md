@@ -55,15 +55,12 @@ candidate exists, eventually some node wins.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `N`
-- Variables: `V2`, `V3`, `V1`, `V4`
-- Required operators: `Init`, `Next`, `Spec`, `O7`, `O1`,
-  `O3`
-
-The checker supplies the identity sequence as the one-to-one sequence
-from 1 through N; it need not be exposed as a constant by the solution.
+- Constants: `N`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1`, `A2(self)`, `A3(self)`, `A4(self)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8(n)`, `Spec`
 
 ## Deliverables
 

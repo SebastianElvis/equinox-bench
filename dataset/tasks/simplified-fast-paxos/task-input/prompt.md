@@ -61,19 +61,17 @@ actions.
 
 `O13` gives all inherited Paxos and coordinator-value state domains.
 `O10` requires a learned fast value to have appeared in a
-fast-ballot phase-2 response. `PaxosConsistency` requires at most one learned
-value across the behavior.
+fast-ballot phase-2 response. The consistency property requires at most one
+learned value across the behavior.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `any`, `none`, `Replicas`, `Values`, `Ballots`, `Quorums`,
-  `FastQuorums`, `FastBallots`
-- Variables: `V6`, `V2`, `V3`, `V4`, `V5`,
-  `V1`
-- Required operators: `O8`, `O9`, `O12`, `O13`,
-  `O10`, `PaxosConsistency`
+- Constants: `Ballots`, `FastBallots`, `FastQuorums`, `Quorums`, `Replicas`, `Values`, `any`, `none`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14(M, v)`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`
 
 ## Deliverables
 

@@ -34,6 +34,7 @@ from .base import (
 )
 from .claude import ClaudeExecutor
 from .codex import CodexExecutor
+from .opencode import OpenCodeExecutor
 from .supervisor import execute
 from .workspace import QUICK_REFERENCE, REPOSITORY, stage_agent_workspace
 
@@ -41,6 +42,7 @@ EXECUTORS: Mapping[AgentKind, type[Executor]] = MappingProxyType(
     {
         AgentKind.CODEX: CodexExecutor,
         AgentKind.CLAUDE: ClaudeExecutor,
+        AgentKind.OPENCODE: OpenCodeExecutor,
     }
 )
 

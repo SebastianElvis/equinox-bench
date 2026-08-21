@@ -31,3 +31,7 @@ source_actions: {}
 source_operators:
   NatOverride: O1
   StateConstraint: O2
+config_scope_operators:
+  NatOverride: 0 .. MaxNat
+exported_operator_substitutions:
+  Nat: NatOverride

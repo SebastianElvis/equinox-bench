@@ -65,12 +65,12 @@ preparation.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `RM`
-- Variables: `V2`, `V4`, `V3`, `V1`
-- Candidate behavior entry points: `Init`, `Next`
-- Required source-compatible operators: `O9`, `O10`, `O11`, `O12`
+- Constants: `RM`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O2(rm)`, `O3(rm)`, `O4(rm)`, `O5(rm)`, `O6`, `O7`, `O8(rm)`, `O9`
 
 ## Deliverables
 

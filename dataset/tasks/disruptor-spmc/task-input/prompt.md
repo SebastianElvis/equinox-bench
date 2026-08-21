@@ -58,14 +58,12 @@ every published sequence in order.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `MaxPublished`, `Writers`, `Readers`, `Size`, `NULL`
-- Variables: `V5`, `V3`, `V4`, `V2`, `V1`
-- Actions: `A2(writer)`, `A4(writer)`, `A1(reader)`,
-  `A3(reader)`
-- Operators: `Init`, `Next`, `O3`, `Spec`, `O8`, `O10`,
-  `O6`, `O4`
+- Constants: `MaxPublished`, `NULL`, `Readers`, `Size`, `Writers`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1(reader)`, `A2(writer)`, `A3(reader)`, `A4(writer)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7(f)`, `O8`, `O9(t, from, to)`, `Spec`
 
 ## Deliverables
 

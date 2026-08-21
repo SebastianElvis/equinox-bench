@@ -12,7 +12,8 @@ operation that carries the tasks to the next block. One gate admits a task, so
 the figure shows only what that gate removes. A task that fails the gate stays
 as a recorded defect. The last step draws the prompt rule: the curator writes
 the prompt from the natural-language documents, and the source module becomes
-the hidden scoring reference. No arrow runs from the module to the prompt.
+the hidden scoring reference. No arrow runs from the module to the prompt. The
+analysis row holds the records that support the dataset properties.
 
 ## Contents
 
@@ -130,8 +131,8 @@ The process has two stages.
    Read [Independent construction](#independent-construction) for the prompt
    rule.
 
-A release check closes stage 2. The check adds no file. It confirms that the
-task is already complete. Read [Release check](#release-check) for the checks.
+A release check closes stage 2. A failed prompt review adds a hash-bound
+negative record. Read [Release check](#release-check) for the checks.
 
 Record the result of each check in the applicable task property. Do not derive
 one general ready state.
@@ -191,7 +192,7 @@ configuration copies are also prohibited.
 
 ## 2. Dataset properties
 
-Every task declares three compact dataset-suitability properties in
+Every task declares four compact dataset-suitability properties in
 `hidden-eval-data/manifest.yaml`. The generated `dataset/metadata.yaml` collects these properties
 for filtering. The metadata does not classify a task as ready or not ready;
 different experiments can require different property values, and the
@@ -204,15 +205,18 @@ Each property takes one of three states:
 - `not_satisfied`: current analysis shows that the property does not hold; or
 - `unknown`: the required analysis is absent or incomplete.
 
-Missing analysis is always `unknown`. It is never an implicit pass.
+Missing required analysis is always `unknown`. It is never an implicit pass.
+The task-definition review is optional. Its absence keeps the structural
+task-definition result.
 
 | Property | Meaning | Analysis location |
 |---|---|---|
 | `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
-| `task_definition` | The prompt and the observable interface are present. | `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
+| `bounded_behavior_comparison` | A source-derived positive control completes both behavior directions in the declared budget. | `analysis/bounded-behavior-comparison.yaml`, `hidden-eval-data/source-adapter.yaml`, and `hidden-eval-data/behavior.cfg` |
+| `task_definition` | The prompt and the observable interface are present, and no current review finds a prompt defect. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
 
-`src/tla_dataset_curator/build_metadata.py` derives all three states. It is the
+`src/tla_dataset_curator/build_metadata.py` derives all four states. It is the
 definition. These rules follow it.
 
 The curator reads `source_record` from the manifest and the imported bytes.
@@ -244,21 +248,43 @@ action with a zero count is unreachable at this finite configuration, and the
 check fails. A declared action that TLC does not report is unmeasured, and the
 check stays undecided.
 
-The curator reads `task_definition` from the manifest, the prompt, and the
-observable interface. A curator status earlier than `prompt_ready` gives
-`unknown`. A task that declares no observable interface gives `unknown`. A
-ready status with an absent prompt file gives `not_satisfied`. The property is
-`satisfied` when three facts hold together: the curator status is
-`prompt_ready` or later, the prompt file exists, and the task declares an
-observable interface in either shape. A committed `task-input/interface.yaml` satisfies
-the interface rule. An `observable` block in `hidden-eval-data/manifest.yaml` satisfies it as well.
-Read [File layout](#file-layout) for the two shapes.
+The curator reads `bounded_behavior_comparison` from
+`analysis/bounded-behavior-comparison.yaml`. An absent or stale report gives
+`unknown`. A malformed current report is an explicit validation error. Only a
+source-derived positive control that passes both directions gives `satisfied`.
+An explicit `resource_limit` gives `not_satisfied`. A behavior mismatch or an
+infrastructure error gives `unknown` and requires investigation. The record
+binds the package inputs, generated control, TLA+ JAR, evaluator code, and
+scored resource profile by SHA-256. Do not reduce a source bound to make this
+property pass.
+
+The curator reads `task_definition` from the manifest, the prompt, the
+observable interface, and an optional `analysis/task-definition.yaml` review.
+A curator status earlier than `prompt_ready` gives `unknown`. A task that
+declares no observable interface gives `unknown`. A ready status with an
+absent prompt file gives `not_satisfied`. The structural result is `satisfied`
+when the status is `prompt_ready` or later, the prompt exists, and the task
+declares an observable interface in either shape. A committed
+`task-input/interface.yaml` satisfies the interface rule. An `observable`
+block in `hidden-eval-data/manifest.yaml` also satisfies it.
+
+A current negative review overrides this structural result and gives
+`not_satisfied`. The record binds the source record, prompt, interface, source
+adapter, behavior configuration, and each source document by SHA-256. A stale
+record gives `unknown`. A malformed record is an explicit validation error.
+The only review verdict is `not_satisfied`, and the only current reason is
+`prompt_not_self_contained`. Remove the defect and run a new review before you
+remove the negative record. Read [File layout](#file-layout) for the interface
+shapes.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
-records 118 tasks with `bounded_execution: satisfied`, 82 with
-`not_satisfied`, and 7 with `unknown`. It records 206 tasks with
-`task_definition: satisfied` and 1 with `unknown`.
+records 118 tasks with `bounded_execution: satisfied`, 81 with
+`not_satisfied`, and 8 with `unknown`. It records 4 tasks with
+`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 201 with
+`unknown`.
+This state does not mean that they are suitable. It records 205 tasks with
+`task_definition: satisfied`, 1 with `not_satisfied`, and 1 with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
 become more top-level properties. Every `README.md` contains a generated
@@ -266,12 +292,13 @@ table of these records and a generated list of open gaps; these sections
 summarize the current machine records but do not replace them. Synchronize
 them with `uv run tlacurator sync`.
 
-Every `hidden-eval-data/manifest.yaml` records the three properties directly:
+Every `hidden-eval-data/manifest.yaml` records the four properties directly:
 
 ```yaml
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
+  bounded_behavior_comparison: satisfied
   task_definition: satisfied
 ```
 
@@ -291,6 +318,7 @@ An experiment selects tasks with one `--require` option per required property:
 uv run tlabench run-task-batch \
   --require source_record=satisfied \
   --require bounded_execution=satisfied \
+  --require bounded_behavior_comparison=satisfied \
   --require task_definition=satisfied \
   --agent codex \
   --dry-run
@@ -298,6 +326,19 @@ uv run tlabench run-task-batch \
 
 The options form a conjunctive filter. Omit all `--require` options to select
 all tasks. The batch plan records the metadata hash and the exact filter.
+
+The plan schema keeps `behavior_suitability_required` as an optional field.
+An old plan reads a missing field as `false`. This is a backward-compatible
+schema 4.0 addition. A preserved plan must match the requested policy. Add
+`--require-behavior-suitability` when you create each new scored plan. This
+option requires `bounded_behavior_comparison=satisfied`.
+
+The policy field records task selection only. It does not activate runtime
+enforcement. A plan can independently store `evaluator_profile_sha256`,
+`evaluator_rootfs_sha256`, and `evaluator_runtime_sha256`. All three fields are
+absent or all three fields are present. A behavior-suitability plan requires
+these fields. A legacy subset can store them while the policy field stays
+`false`.
 
 ## 3. Source validation rules
 
@@ -447,7 +488,8 @@ test natural-language formalization. Missing assumptions also create unfair
 failures.
 
 **Records:** Main assumptions, state, transitions, faults, fairness,
-properties, and observable interface.
+properties, observable interface, and `analysis/task-definition.yaml` for a
+confirmed prompt defect.
 
 #### 12. No benchmark-authored protocol repair
 
@@ -531,6 +573,7 @@ dataset/tasks/<task_id>/
   upstream/                     # immutable imported source files
   analysis/                     # curator analysis records
     bounded-execution.yaml      # backs the bounded_execution property
+    task-definition.yaml        # optional negative prompt review
     model/                      # optional curator source-run model files
   task-input/                   # files that define the agent task
     prompt.md                   # scored prompt
@@ -842,13 +885,40 @@ concurrent sweep no longer corrupts a parse.
 
 Raise `--jobs` only as far as the host holds. Each process takes its own heap,
 and independent TLC processes still contend for local liveness and RMI
-resources. Keep one TLC process for a record that measures a time budget,
-because a loaded host makes a timeout report the load and not the source.
+resources. A bounded source-execution record uses one TLC worker. A behavior
+suitability record runs serially in the scored container and uses the scored
+8-worker profile.
 
 ### Release check
 
-The release check closes stage 2. It adds no file. Each check confirms that
-the task is already complete.
+The release check closes stage 2. Each check confirms that the task is
+complete. Write `analysis/task-definition.yaml` when the review confirms that
+the prompt is not self-contained. Do not use this record for an evaluator or
+candidate failure.
+
+Use this strict negative-record shape:
+
+```yaml
+schema_version: '1.0'
+kind: task_definition_review
+task_id: example-task
+verdict: not_satisfied
+reason: prompt_not_self_contained
+explanation: The prompt omits a required observable meaning.
+inputs:
+  source_record_sha256: 0123... # 64 lowercase hexadecimal characters
+  prompt_sha256: 0123...
+  interface_sha256: 0123...
+  source_adapter_sha256: 0123...
+  behavior_config_sha256: 0123...
+  source_documents:
+    - path: upstream/docs/protocol.md
+      sha256: 0123...
+```
+
+Use package-relative source-document paths. Do not use an absolute path or
+`..`. List each path once. The metadata builder recomputes every digest. A
+changed input makes the review stale.
 
 Run the pinned source module through the five checks as the reference
 submission. It must pass every check. A failed reference run is a dataset defect
@@ -864,15 +934,54 @@ Run the source-derived positive controls with:
 
 ```sh
 uv run tlacurator calibrate-references \
-  dataset/tasks/<task> --output reference-calibration.json
+  dataset/tasks/<task> \
+  --evaluator-image IMAGE_ID \
+  --write-property-records \
+  --output reference-calibration.json
 ```
 
 The command rewrites the unchanged source root under the public names. It then
-runs both behavior directions. Keep an infrastructure timeout distinct from a
-behavior mismatch.
+runs all five gates in the resolved evaluator image. The image must carry the
+evaluator-code digest for the current checkout. The task record stores the
+immutable control image ID, its evaluator-code label, and two image digests.
+One digest binds the ordered root filesystem layers. The runtime-image digest
+also binds the normalized image configuration, operating system, and
+architecture. The normalization excludes only the source-revision label. The
+image does not need to equal the later campaign image. A strict campaign image
+must have the same evaluator code and both image digests.
 
-The positive control is a diagnostic. It does not admit a task to the scored
-set. The evaluator builds the control by rewriting the pinned source, and a
+The record binds the selected small configuration and `task-input/files`. It
+binds the complete control submission. The submission contains `Solution.tla`,
+`Solution.cfg`, and `submission.json`. It also contains each exact non-root
+module in the pinned source dependency closure. The manifest declares these
+modules as auxiliary files. The evaluator must return the same
+submission digest that the curator computes.
+
+A schema 3.0 record binds two task digests. The
+`control_input_task_digest` names the exact task copy that entered the
+evaluator. The evaluator must return this same digest. New controls send the
+canonical task form, so their two task digests match. An amended legacy input
+can differ from the canonical current form. Its reconstruction and amendment
+receipt validate that difference. The
+`control_task_digest` names the same canonical form of the current task
+package. To build this form, the curator removes the output record. It then
+sets the comparison property and the generated rationale blocks to the
+no-record state. Thus, `tlacurator sync` can update the real manifest and
+README without making the control stale. The record also binds the source
+commit from the control image label, the curator writer code, the evaluator
+code, the resource profile, and the TLA+ Tools JAR. Keep an infrastructure
+failure distinct from a resource limit and a behavior mismatch.
+
+The strict `amend-behavior-records` command migrates the six audited final
+schema 2.0 records to schema 3.0. It does not run TLC. It reconstructs the
+exact task bytes from the recorded source commit and the saved README
+snapshots. It requires the reconstructed digest, the calibration checks, the
+image identity, and the prior amendment receipt to match. It writes a new
+receipt that binds each input path and digest. A mismatch stops the amendment.
+
+The legacy positive control is a diagnostic. A prospective scored plan uses
+its strict task record as an admission property. The evaluator builds the
+control by rewriting the pinned source, and a
 source module that a thin `INSTANCE` wrapper hides offers no definition to
 rewrite. That property belongs to the rewriter, not to the task, and it does
 not change whether the evaluator can score a submission for that task. Scoring
@@ -882,9 +991,10 @@ The command therefore records three outcomes. A control that passes reports
 `buildable: true` and `behavior_pass: true`. A control the rewriter cannot
 build reports `buildable: false`. A control that was built and did not pass
 reports `behavior_pass: false`, and that is a dataset defect to investigate.
-Report the counts with the run. Never remove a task from the scored set
-because its control did not pass, because that hides the defect and biases the
-scored set toward packages with a simple module structure.
+A behavior gate that a failed prerequisite blocks reports `not_run`. The
+aggregate sets `behavior_equivalence_assessed` to `false` for that result.
+Report the counts with the run. Preserve a frozen task set. Apply the property
+only before a prospective plan freezes its task identities.
 
 Run the source-derived negative controls with:
 

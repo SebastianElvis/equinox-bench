@@ -14,7 +14,7 @@ The lifecycle states are `O16`, `O13`,
 ## State
 
 Use exact variable `V1`, mapping every session to one lifecycle
-state. Initially every session is unknown. Expose `vars` and the state sets
+state. Initially every session is unknown. Expose the state sets
 `O19`, `O5`, `O6`, `O1`,
 `O2`, `O9`, and `O3`.
 
@@ -56,12 +56,12 @@ says a paused session eventually becomes opened, aborted, or closed.
 
 ## Observable Interface
 
-Expose constant `Session`; variable `V1`; operators `vars`,
-`SP1Assumptions`, `O18`, `Init`, `A4(S)`, `A5(S)`,
-`A7(S)`, `A1(S)`, `A2(S)`, `A6(S)`,
-`A3(S)`, `A8`, `Next`, `O4`, `Spec`,
-`O8`, and `O7`; and all state and
-derived-set names described above.
+Expose exactly these required names and signatures.
+
+- Constants: `Session`
+- Variables: `V1`
+- Actions: `A1(S)`, `A2(S)`, `A3(S)`, `A4(S)`, `A5(S)`, `A6(S)`, `A7(S)`, `A8`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O19`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

@@ -21,8 +21,8 @@ verification has happened, and neither write-success flag is true.
 `V3` records the latest target read. `V6` and
 `V5` record the exact pair used by the latest verification.
 
-Expose the grouped state tuple as `vars`. Expose the value-domain operators
-`O6`, `O2`, `O5`, and `O8`.
+Treat all eight variables as one state tuple. Expose the value-domain
+operators `O6`, `O2`, `O5`, and `O8`.
 
 ## Shared-memory interaction
 
@@ -79,16 +79,12 @@ values that may change after verification.
 
 ## Observable Interface
 
-Expose constants `Old`, `New`, `Corrupt`, `NoChecksum`, `OldHash`, `NewHash`,
-`WrongHash`, `NoRead`, `NotChecked`, `Match`, and `Mismatch`. Expose variables
-`V4`, `V1`, `V3`, `V7`, `V6`,
-`V5`, `V8`, and `V2`. Expose operators
-`O6`, `O2`, `O5`, `O8`,
-`vars`, `Init`, `A7`, `A6`,
-`A3`, `A2`, `A1`,
-`A4`, `A5`, `Next`, `Spec`, `O7`,
-`O1`, `O3`, and
-`O4`.
+Expose exactly these required names and signatures.
+
+- Constants: `Corrupt`, `Match`, `Mismatch`, `New`, `NewHash`, `NoChecksum`, `NoRead`, `NotChecked`, `Old`, `OldHash`, `WrongHash`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
+- Actions: `A1`, `A2`, `A3`, `A4`, `A5`, `A6`, `A7`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `Spec`
 
 ## Deliverables
 

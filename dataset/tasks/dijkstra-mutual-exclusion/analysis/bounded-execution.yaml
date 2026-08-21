@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: c2a1673796b953cb6185481f798449d2835f0a70748dfa15138fcc8b77a5dfcf
+  interface_sha256: aa9abfb1930e1d1be1d6e4bd535b9464dcc4fc46de80b4cf7d6c957d2218b8be
   source_record_sha256: c832d69780dc0dc3e7d18e53c0d295646dd0b3f11544ba337114167f3510f7e3
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 5
-    operators: 4
+    operators: 6
     variables: 5
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.5113027500919998
+  duration_seconds: 0.14929737499915063
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.5113027500919998
+  duration_seconds: 0.14929737499915063
   entry_module: MC.tla
   exhaustive: true
   exit_code: 0
@@ -156,39 +156,39 @@ task_id: dijkstra-mutual-exclusion
 tlc:
 - action_counts:
     Init: 3
-    Li0: 14508
-    Li1: 55170
-    Li2: 31878
-    Li3a: 27642
-    Li3b: 9834
-    Li3c: 6876
-    Li3d: 17622
-    Li4a: 42357
+    Li0: 14663
+    Li1: 55222
+    Li2: 31896
+    Li3a: 27651
+    Li3b: 9838
+    Li3c: 6883
+    Li3d: 17628
+    Li4a: 42360
     Li4b: 44892
-    Li5: 8004
-    Li6: 9849
+    Li5: 8024
+    Li6: 9851
     cs: 7416
-    ncs: 9783
+    ncs: 9801
   attempted: true
   config: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
   distinct_states: 90882
-  duration_seconds: 18.116651916177943
+  duration_seconds: 4.05541854200419
   entry_module: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 282810
   stderr_tail: ''
-  stdout_tail: "148, col 1 to line 148, col 10 of module DijkstraMutex>: 3368:42357\n\
-    \  line 148, col 18 to line 148, col 34 of module DijkstraMutex: 318027\n  |line\
-    \ 148, col 18 to line 148, col 25 of module DijkstraMutex: 275670\n  line 149,\
-    \ col 18 to line 149, col 48 of module DijkstraMutex: 42357\n  line 150, col 18\
-    \ to line 150, col 62 of module DijkstraMutex: 42357\n  line 151, col 18 to line\
-    \ 151, col 51 of module DijkstraMutex: 42357\n  line 152, col 18 to line 152,\
-    \ col 37 of module DijkstraMutex: 42357\n<Li4b line 154, col 1 to line 154, col\
-    \ 10 of module DijkstraMutex>: 17813:44892\n  line 154, col 18 to line 154, col\
-    \ 34 of module DijkstraMutex: 310401\n  |line 154, col 18 to line 154, col 25\
-    \ of module DijkstraMutex: 275670\n  line 155, col 21 to line 155, col 35 of module\
+  stdout_tail: "148, col 1 to line 148, col 10 of module DijkstraMutex>: 3435:42360\n\
+    \  line 148, col 18 to line 148, col 34 of module DijkstraMutex: 318324\n  |line\
+    \ 148, col 18 to line 148, col 25 of module DijkstraMutex: 275964\n  line 149,\
+    \ col 18 to line 149, col 48 of module DijkstraMutex: 42360\n  line 150, col 18\
+    \ to line 150, col 62 of module DijkstraMutex: 42360\n  line 151, col 18 to line\
+    \ 151, col 51 of module DijkstraMutex: 42360\n  line 152, col 18 to line 152,\
+    \ col 37 of module DijkstraMutex: 42360\n<Li4b line 154, col 1 to line 154, col\
+    \ 10 of module DijkstraMutex>: 17814:44892\n  line 154, col 18 to line 154, col\
+    \ 34 of module DijkstraMutex: 310695\n  |line 154, col 18 to line 154, col 25\
+    \ of module DijkstraMutex: 275964\n  line 155, col 21 to line 155, col 35 of module\
     \ DijkstraMutex: 34731\n  line 157, col 34 to line 157, col 81 of module DijkstraMutex:\
     \ 37476\n  line 158, col 37 to line 158, col 41 of module DijkstraMutex: 37476\n\
     \  line 159, col 42 to line 159, col 77 of module DijkstraMutex: 13782\n  line\
@@ -196,28 +196,28 @@ tlc:
     \ col 38 to line 156, col 47 of module DijkstraMutex: 27315\n  line 161, col 26\
     \ to line 162, col 40 of module DijkstraMutex: 7416\n  line 163, col 18 to line\
     \ 163, col 40 of module DijkstraMutex: 44892\n<cs line 165, col 1 to line 165,\
-    \ col 8 of module DijkstraMutex>: 3180:7416\n  line 165, col 16 to line 165, col\
-    \ 30 of module DijkstraMutex: 283086\n  |line 165, col 16 to line 165, col 23\
-    \ of module DijkstraMutex: 275670\n  line 166, col 16 to line 166, col 19 of module\
+    \ col 8 of module DijkstraMutex>: 3315:7416\n  line 165, col 16 to line 165, col\
+    \ 30 of module DijkstraMutex: 283380\n  |line 165, col 16 to line 165, col 23\
+    \ of module DijkstraMutex: 275964\n  line 166, col 16 to line 166, col 19 of module\
     \ DijkstraMutex: 7416\n  line 167, col 16 to line 167, col 48 of module DijkstraMutex:\
     \ 7416\n  line 168, col 16 to line 168, col 44 of module DijkstraMutex: 7416\n\
-    <Li5 line 170, col 1 to line 170, col 9 of module DijkstraMutex>: 3292:8004\n\
-    \  line 170, col 17 to line 170, col 32 of module DijkstraMutex: 283674\n  |line\
-    \ 170, col 17 to line 170, col 24 of module DijkstraMutex: 275670\n  line 171,\
-    \ col 17 to line 171, col 46 of module DijkstraMutex: 8004\n  line 172, col 17\
-    \ to line 172, col 49 of module DijkstraMutex: 8004\n  line 173, col 17 to line\
-    \ 173, col 42 of module DijkstraMutex: 8004\n<Li6 line 175, col 1 to line 175,\
-    \ col 9 of module DijkstraMutex>: 3879:9849\n  line 175, col 17 to line 175, col\
-    \ 32 of module DijkstraMutex: 285519\n  |line 175, col 17 to line 175, col 24\
-    \ of module DijkstraMutex: 275670\n  line 176, col 17 to line 176, col 46 of module\
-    \ DijkstraMutex: 9849\n  line 177, col 17 to line 177, col 49 of module DijkstraMutex:\
-    \ 9849\n  line 178, col 17 to line 178, col 42 of module DijkstraMutex: 9849\n\
-    <ncs line 180, col 1 to line 180, col 9 of module DijkstraMutex>: 4170:9783\n\
-    \  line 180, col 17 to line 180, col 32 of module DijkstraMutex: 285453\n  |line\
-    \ 180, col 17 to line 180, col 24 of module DijkstraMutex: 275670\n  line 181,\
-    \ col 17 to line 181, col 20 of module DijkstraMutex: 9783\n  line 182, col 17\
-    \ to line 182, col 49 of module DijkstraMutex: 9783\n  line 183, col 17 to line\
-    \ 183, col 45 of module DijkstraMutex: 9783\n<inv_1293897152959430000 line 19,\
+    <Li5 line 170, col 1 to line 170, col 9 of module DijkstraMutex>: 3335:8024\n\
+    \  line 170, col 17 to line 170, col 32 of module DijkstraMutex: 283988\n  |line\
+    \ 170, col 17 to line 170, col 24 of module DijkstraMutex: 275964\n  line 171,\
+    \ col 17 to line 171, col 46 of module DijkstraMutex: 8024\n  line 172, col 17\
+    \ to line 172, col 49 of module DijkstraMutex: 8024\n  line 173, col 17 to line\
+    \ 173, col 42 of module DijkstraMutex: 8024\n<Li6 line 175, col 1 to line 175,\
+    \ col 9 of module DijkstraMutex>: 3840:9851\n  line 175, col 17 to line 175, col\
+    \ 32 of module DijkstraMutex: 285815\n  |line 175, col 17 to line 175, col 24\
+    \ of module DijkstraMutex: 275964\n  line 176, col 17 to line 176, col 46 of module\
+    \ DijkstraMutex: 9851\n  line 177, col 17 to line 177, col 49 of module DijkstraMutex:\
+    \ 9851\n  line 178, col 17 to line 178, col 42 of module DijkstraMutex: 9851\n\
+    <ncs line 180, col 1 to line 180, col 9 of module DijkstraMutex>: 4171:9801\n\
+    \  line 180, col 17 to line 180, col 32 of module DijkstraMutex: 285765\n  |line\
+    \ 180, col 17 to line 180, col 24 of module DijkstraMutex: 275964\n  line 181,\
+    \ col 17 to line 181, col 20 of module DijkstraMutex: 9801\n  line 182, col 17\
+    \ to line 182, col 49 of module DijkstraMutex: 9801\n  line 183, col 17 to line\
+    \ 183, col 45 of module DijkstraMutex: 9801\n<inv_1293897152959430000 line 19,\
     \ col 1 to line 19, col 23 of module MC>\n  line 20, col 1 to line 20, col 15\
     \ of module MC: 90882\n  |line 205, col 20 to line 207, col 49 of module DijkstraMutex:\
     \ 90882\n  ||line 206, col 22 to line 207, col 49 of module DijkstraMutex: 817938\n\
@@ -229,8 +229,8 @@ tlc:
     \ col 32 to line 205, col 35 of module DijkstraMutex: 90882\nEnd of statistics.\n\
     282810 states generated, 90882 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 54.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 2).\nFinished in 17s at (2026-08-02 09:07:06)\n"
+    \ the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile\
+    \ is 2).\nFinished in 03s at (2026-08-12 20:17:48)\n"
   timed_out: false
   violation: null
 toolchain:

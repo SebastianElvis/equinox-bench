@@ -5,10 +5,10 @@ from pathlib import Path
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..interface import declared_interface
-from ..io import load_model
+from ..io import DIGEST_IGNORED_NAMES, load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
-from ..tla.modules import STANDARD_MODULES
-from ..task_package import README, TASK_INTERFACE, TASK_MANIFEST
+from ..tla.modules import STANDARD_MODULES, declared_module_name
+from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
 from tla.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
@@ -36,6 +36,77 @@ def _confined_files(root: Path) -> list[Path]:
                 raise ValidationFailure(f"path escapes package: {path}") from exc
             files.append(path)
     return files
+
+
+def _public_task_modules(task_root: Path, task: TaskSpec) -> dict[str, Path]:
+    """Return the validated public TLA+ modules that a task supplies.
+
+    A public module can duplicate an imported dependency. The two files must
+    have the same bytes. This rule lets an agent use the dependency during
+    generation without creating a second version of a private module.
+    """
+
+    public_root = task_root / TASK_FILES
+    if not public_root.is_dir():
+        return {}
+
+    imported_by_filename: dict[str, list[Path]] = {}
+    for record in task.local_files:
+        if Path(record.local_path).suffix.lower() != ".tla":
+            continue
+        imported_by_filename.setdefault(Path(record.local_path).name, []).append(
+            task_root / record.local_path
+        )
+
+    modules: dict[str, Path] = {}
+    for path in sorted(public_root.rglob("*.tla")):
+        module_name = declared_module_name(path.read_text(encoding="utf-8"))
+        if module_name != path.stem:
+            raise ValidationFailure(
+                f"public task module must declare {path.stem}: {path}"
+            )
+        if module_name in modules:
+            raise ValidationFailure(
+                f"public task module name is ambiguous: {module_name}"
+            )
+        if module_name not in task.allowed_modules:
+            raise ValidationFailure(
+                f"public task module is absent from allowed_modules: {module_name}"
+            )
+
+        imported = imported_by_filename.get(path.name, [])
+        if len(imported) > 1:
+            raise ValidationFailure(
+                f"imported task module name is ambiguous: {module_name}"
+            )
+        if imported and path.read_bytes() != imported[0].read_bytes():
+            raise ValidationFailure(
+                f"public task module differs from the imported module: {module_name}"
+            )
+        modules[module_name] = path
+    return modules
+
+
+def _imported_task_modules(
+    task_root: Path,
+    task: TaskSpec,
+) -> dict[str, list[Path]]:
+    """Group imported TLA+ files by their declared module name.
+
+    A path or file stem does not establish a TLA+ module identity. The module
+    header does. Keep all matches so that submission validation can reject an
+    ambiguous private module name.
+    """
+
+    modules: dict[str, list[Path]] = {}
+    for record in task.local_files:
+        path = task_root / record.local_path
+        if path.suffix.lower() != ".tla":
+            continue
+        module_name = declared_module_name(path.read_text(encoding="utf-8"))
+        if module_name is not None:
+            modules.setdefault(module_name, []).append(path)
+    return modules
 
 
 def validate_task_package(task_root: Path) -> TaskSpec:
@@ -69,6 +140,7 @@ def validate_task_package(task_root: Path) -> TaskSpec:
     if task.curator_status in PROMPT_READY_STATUSES:
         if not prompt_path.is_file():
             raise ValidationFailure(f"missing task prompt: {task.prompt_path}")
+    _public_task_modules(task_root, task)
     try:
         validate_intake_task(manifest_path, package_root=task_root)
     except ValueError as exc:
@@ -116,14 +188,24 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
         raise ValidationFailure(f"submission contains more than {MAX_SUBMISSION_FILES} files")
     if sum(path.stat().st_size for path in files) > MAX_SUBMISSION_BYTES:
         raise ValidationFailure("submission exceeds 2 MB")
-    allowed_suffixes = {".tla", ".cfg", ".json"}
-    bad = [path.name for path in files if path.suffix.lower() not in allowed_suffixes]
-    if bad:
-        raise ValidationFailure(f"unsupported submission files: {', '.join(sorted(bad))}")
     manifest_path = submission_root / "submission.json"
     if not manifest_path.is_file():
         raise ValidationFailure("submission.json is required")
     manifest = load_model(manifest_path, SubmissionManifest)
+    ignored_declared = sorted(
+        relative
+        for relative in [*manifest.configurations, *manifest.auxiliary_files]
+        if Path(relative).suffix.lower() == ".pyc"
+        or any(
+            part in DIGEST_IGNORED_NAMES
+            for part in Path(relative).parts
+        )
+    )
+    if ignored_declared:
+        raise ValidationFailure(
+            "submission uses reserved runtime artifact paths: "
+            + ", ".join(ignored_declared)
+        )
     if manifest.entry_module != "Solution":
         raise ValidationFailure("entry_module must be Solution")
     module_path = submission_root / "Solution.tla"
@@ -145,23 +227,42 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     for relative in declared:
         if not (submission_root / relative).is_file():
             raise ValidationFailure(f"declared file is missing: {relative}")
-    helper_modules = {
-        Path(relative).stem
-        for relative in manifest.auxiliary_files
-        if Path(relative).suffix.lower() == ".tla"
+    helper_paths: dict[str, list[Path]] = {}
+    for relative in manifest.auxiliary_files:
+        path = submission_root / relative
+        if path.suffix.lower() != ".tla":
+            continue
+        module_name = declared_module_name(path.read_text(encoding="utf-8"))
+        if module_name != path.stem:
+            raise ValidationFailure(
+                "an auxiliary TLA+ file must declare its file name"
+            )
+        helper_paths.setdefault(module_name, []).append(path)
+    if any(len(paths) != 1 for paths in helper_paths.values()):
+        raise ValidationFailure("an auxiliary module name is ambiguous")
+    helper_modules = set(helper_paths)
+    source_modules = _imported_task_modules(task_root, task)
+    private_collisions = helper_modules.intersection(source_modules)
+    standard_collisions = helper_modules.intersection(STANDARD_MODULES)
+    invalid_collisions = {
+        module
+        for module in private_collisions
+        if len(source_modules[module]) != 1
+        or helper_paths[module][0].read_bytes()
+        != source_modules[module][0].read_bytes()
     }
-    source_modules = {
-        Path(record.local_path).stem
-        for record in task.local_files
-        if Path(record.local_path).suffix.lower() == ".tla"
-    }
-    if helper_modules.intersection(source_modules):
+    if invalid_collisions:
         # The evaluator mounts the source only after generation. A candidate
-        # helper with the same module name makes SANY module resolution
-        # ambiguous. This is a candidate package failure, not an evaluator
-        # infrastructure failure. Keep the source module name private.
+        # helper with the same module name makes SANY module resolution unsafe
+        # unless it is the one exact imported module. This is a candidate
+        # package failure, not an evaluator infrastructure failure. Keep the
+        # source module name private.
         raise ValidationFailure(
             "an auxiliary module collides with a private task module"
+        )
+    if standard_collisions:
+        raise ValidationFailure(
+            "an auxiliary module collides with a reserved module"
         )
     # The TLA+ standard library is always permitted. It carries no protocol
     # content, so an import of it cannot expose the source. A

@@ -61,16 +61,12 @@ the available contiguous prefix, in sequence order.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `MaxPublished`, `Writers`, `Readers`, `Size`, `NULL`
-- Variables: `V7`, `V3`, `V1`, `V5`,
-  `V6`, `V4`, `V2`
-- Actions: `A2(writer)`, `A4(writer)`, `A1(reader)`,
-  `A3(reader)`
-- Operators: `O5(sequence)`, `O3`, `Init`,
-  `Next`, `O4`, `Spec`, `O12`, `O9`, `O14`,
-  `O6`
+- Constants: `MaxPublished`, `NULL`, `Readers`, `Size`, `Writers`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`
+- Actions: `A1(reader)`, `A2(writer)`, `A3(reader)`, `A4(writer)`
+- Operators: `Init`, `Next`, `O1`, `O10(sequence)`, `O11(f)`, `O12`, `O13(t, from, to)`, `O14`, `O15(A, B)`, `O2`, `O3`, `O4`, `O5(sequence)`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

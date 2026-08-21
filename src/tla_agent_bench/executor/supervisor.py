@@ -111,6 +111,7 @@ def execute(
             "CI": "1",
         }
     )
+    env.update(executor.environment(workspace))
     process = subprocess.Popen(
         command,
         cwd=workspace,

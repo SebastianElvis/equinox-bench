@@ -11,14 +11,23 @@ from tla_dataset_curator.source_inventory import collect_packages
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_INVENTORY = ROOT / "paper" / "tables" / "source-inventory.tex"
 TASK_FAMILIES = ROOT / "paper" / "tables" / "task-families.tex"
+TASK_SET = ROOT / "paper" / "records" / "pass3-codex" / "eval-task-set.json"
+
+
+def _task_ids() -> set[str]:
+    import json
+
+    return set(json.loads(TASK_SET.read_text(encoding="utf-8")))
 
 
 def test_source_inventory_is_deterministic_builder_output() -> None:
-    assert SOURCE_INVENTORY.read_text(encoding="utf-8") == render_inventory()
+    assert SOURCE_INVENTORY.read_text(encoding="utf-8") == render_inventory(
+        campaign_task_ids=_task_ids()
+    )
 
 
 def test_task_families_is_deterministic_builder_output() -> None:
-    expected = render_families(collect_packages())
+    expected = render_families(collect_packages(), campaign_task_ids=_task_ids())
     assert TASK_FAMILIES.read_text(encoding="utf-8") == expected
 
 

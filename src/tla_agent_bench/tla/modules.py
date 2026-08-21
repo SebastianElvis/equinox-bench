@@ -111,6 +111,34 @@ def strip_comments_and_strings(text: str) -> str:
 
 
 def module_references(text: str) -> set[str]:
+    body = _module_body(text)
+    names = set(_INSTANCE_RE.findall(body))
+    names.update(_extends_names(body))
+    # A TLA+ file may define nested modules and instantiate them from its outer
+    # module (for example, `INSTANCE Inner`).  Those names are provided by the
+    # same immutable source file, not by a separately maintained dependency.
+    locally_defined = set(_MODULE_HEADER_RE.findall(body))
+    return names.difference(STANDARD_MODULES).difference(locally_defined)
+
+
+def extends_references(text: str) -> set[str]:
+    """Return only the modules a TLA+ module extends.
+
+    An extended module hands its declarations to the extending module. An
+    instantiated module does not, because the instance substitutes them. A
+    reader that needs the declarations of a module must separate the two.
+    """
+
+    body = _module_body(text)
+    locally_defined = set(_MODULE_HEADER_RE.findall(body))
+    return (
+        _extends_names(body)
+        .difference(STANDARD_MODULES)
+        .difference(locally_defined)
+    )
+
+
+def _module_body(text: str) -> str:
     stripped = strip_comments_and_strings(text)
     header = _MODULE_HEADER_RE.search(stripped)
     if header is None:
@@ -118,8 +146,11 @@ def module_references(text: str) -> set[str]:
     end = _MODULE_END_RE.search(stripped, header.end())
     if end is None:
         raise ValueError("TLA+ module terminator not found")
-    body = stripped[header.end() : end.start()]
-    names = set(_INSTANCE_RE.findall(body))
+    return stripped[header.end() : end.start()]
+
+
+def _extends_names(body: str) -> set[str]:
+    names: set[str] = set()
     lines = body.splitlines()
     for index, line in enumerate(lines):
         match = _EXTENDS_RE.match(line)
@@ -136,11 +167,7 @@ def module_references(text: str) -> set[str]:
             declaration += " " + continuation
             index += 1
         names.update(_MODULE_NAME_RE.findall(declaration))
-    # A TLA+ file may define nested modules and instantiate them from its outer
-    # module (for example, `INSTANCE Inner`).  Those names are provided by the
-    # same immutable source file, not by a separately maintained dependency.
-    locally_defined = set(_MODULE_HEADER_RE.findall(body))
-    return names.difference(STANDARD_MODULES).difference(locally_defined)
+    return names
 
 
 def _find_module(

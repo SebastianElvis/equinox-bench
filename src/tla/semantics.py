@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -70,6 +71,8 @@ class Module:
     variables: tuple[str, ...] = ()
     definitions: tuple[Definition, ...] = ()
     instances: tuple[str, ...] = ()
+    instance_names: tuple[str, ...] = ()
+    statements: tuple[str, ...] = ()
     extends: tuple[str, ...] = ()
 
     def own_definitions(self) -> tuple[Definition, ...]:
@@ -134,21 +137,33 @@ def read_module(
 
     if not module_path.is_file():
         raise ValueError(f"module does not exist: {module_path}")
-    command = [
-        "java",
-        "-cp",
-        _classpath(),
-        SHIM_CLASS_NAME,
-        str(module_path.resolve()),
-        *(str(item.resolve()) for item in search_paths),
-    ]
-    result = subprocess.run(
-        command,
-        text=True,
-        capture_output=True,
-        timeout=timeout_seconds,
-        check=False,
-    )
+    with tempfile.TemporaryDirectory(prefix="tlabench-sany-semantics-") as raw:
+        work = Path(raw)
+        command = [
+            "java",
+            f"-Djava.io.tmpdir={work}",
+            "-cp",
+            _classpath(),
+            SHIM_CLASS_NAME,
+            str(module_path.resolve()),
+            *(str(item.resolve()) for item in search_paths),
+        ]
+        env = {
+            "PATH": os.environ.get("PATH", ""),
+            "HOME": str(work),
+            "TMPDIR": str(work),
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+        }
+        result = subprocess.run(
+            command,
+            cwd=work,
+            env=env,
+            text=True,
+            capture_output=True,
+            timeout=timeout_seconds,
+            check=False,
+        )
     if result.returncode != 0:
         raise ValueError(
             f"SANY did not resolve {module_path.name}: {result.stderr.strip()[-2000:]}"
@@ -180,6 +195,10 @@ def read_module(
             instances=tuple(
                 item["module"] for item in raw["instances"] if item.get("module")
             ),
+            instance_names=tuple(
+                item["name"] for item in raw["instances"] if item.get("name")
+            ),
+            statements=tuple(raw.get("statements", ())),
             extends=tuple(raw["extends"]),
         )
     return Semantics(root=payload["root"], modules=modules)

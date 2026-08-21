@@ -16,6 +16,7 @@ from tla_agent_bench.executor import (
 )
 from tla_agent_bench.executor.claude import ClaudeExecutor
 from tla_agent_bench.executor.codex import CodexExecutor
+from tla_agent_bench.executor.opencode import OpenCodeExecutor
 from tla_agent_bench.executor.supervisor import preflight_sandbox, sandbox_command
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,16 +93,106 @@ def test_registry_rejects_unknown_agents() -> None:
 def test_registry_returns_the_recorded_defaults() -> None:
     codex = get_executor(AgentKind.CODEX)
     claude = get_executor(AgentKind.CLAUDE)
+    opencode = get_executor(AgentKind.OPENCODE)
 
     assert codex.model == "gpt-5.6-sol"
     assert claude.model == "claude-fable-5"
+    assert opencode.model == "zai-coding-plan/glm-5.3"
+    assert opencode.effort == "high"
     assert codex.binary == "codex"
     assert claude.binary == "claude"
+    assert opencode.binary == "opencode"
 
 
 def test_token_enforcement_records_cli_observability() -> None:
     assert CodexExecutor.token_enforcement == TokenEnforcement.POST_HOC
     assert ClaudeExecutor.token_enforcement == TokenEnforcement.PER_INVOCATION
+    assert OpenCodeExecutor.token_enforcement == TokenEnforcement.PER_INVOCATION
+
+
+def test_opencode_sums_fresh_usage_and_unique_tool_events() -> None:
+    tracker = OpenCodeExecutor().new_tracker()
+    events = [
+        {
+            "type": "tool_use",
+            "part": {"type": "tool", "callID": "call-1"},
+        },
+        {
+            "type": "tool_use",
+            "part": {"type": "tool", "callID": "call-1"},
+        },
+        {
+            "type": "step_finish",
+            "part": {
+                "reason": "tool-calls",
+                "tokens": {
+                    "input": 100,
+                    "output": 20,
+                    "reasoning": 30,
+                    "cache": {"write": 40, "read": 500},
+                },
+            },
+        },
+        {
+            "type": "step_finish",
+            "part": {
+                "reason": "stop",
+                "tokens": {
+                    "input": 10,
+                    "output": 5,
+                    "reasoning": 0,
+                    "cache": {"write": 0, "read": 600},
+                },
+            },
+        },
+    ]
+    for event in events:
+        tracker.consume(json.dumps(event))
+
+    assert tracker.tool_calls == 1
+    assert tracker.tokens == 205
+    assert tracker.usage_verified
+    assert tracker.completed
+
+    tracker.consume(
+        json.dumps(
+            {
+                "type": "step_finish",
+                "part": {"reason": "length", "tokens": {}},
+            }
+        )
+    )
+    assert tracker.failed
+
+
+def test_opencode_command_carries_model_effort_and_json_stream(
+    tmp_path: Path,
+) -> None:
+    command = OpenCodeExecutor(effort="high").command(tmp_path)
+
+    assert command[command.index("--model") + 1] == "zai-coding-plan/glm-5.3"
+    assert command[command.index("--variant") + 1] == "high"
+    assert command[command.index("--format") + 1] == "json"
+    assert "--pure" in command
+
+
+def test_opencode_environment_isolates_config_and_denies_network_tools(
+    tmp_path: Path,
+) -> None:
+    environment = OpenCodeExecutor().environment(tmp_path)
+    config = json.loads(environment["OPENCODE_CONFIG_CONTENT"])
+
+    assert environment["PWD"] == str(tmp_path)
+    assert environment["XDG_CONFIG_HOME"] == str(tmp_path.parent / ".opencode-config")
+    assert environment["XDG_DATA_HOME"] == str(tmp_path.parent / ".opencode-data")
+    assert environment["XDG_STATE_HOME"] == str(tmp_path.parent / ".opencode-state")
+    assert environment["OPENCODE_DISABLE_PROJECT_CONFIG"] == "1"
+    assert environment["OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX"] == "131072"
+    assert config["share"] == "disabled"
+    assert config["permission"]["webfetch"] == "deny"
+    assert config["permission"]["websearch"] == "deny"
+    assert config["permission"]["bash"]["*"] == "deny"
+    assert config["permission"]["bash"]["tools/run-tlc *"] == "allow"
 
 
 def test_unsupported_effort_is_an_error() -> None:

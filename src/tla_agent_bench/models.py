@@ -73,6 +73,7 @@ class DatasetProperties(StrictModel):
 
     source_record: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     bounded_execution: DatasetPropertyState = DatasetPropertyState.UNKNOWN
+    bounded_behavior_comparison: DatasetPropertyState = DatasetPropertyState.UNKNOWN
     task_definition: DatasetPropertyState = DatasetPropertyState.UNKNOWN
 
 
@@ -598,15 +599,34 @@ class TaskSpec(StrictModel):
 
 
 class SubmissionManifest(StrictModel):
-    schema_version: str = "1.0"
+    schema_version: Literal["1.0"] = "1.0"
     entry_module: Identifier = "Solution"
-    configurations: list[str] = Field(default_factory=lambda: ["Solution.cfg"])
+    configurations: list[str] = Field(
+        default_factory=lambda: ["Solution.cfg"],
+        min_length=1,
+        max_length=1,
+    )
     auxiliary_files: list[str] = Field(default_factory=list)
 
     @field_validator("configurations", "auxiliary_files")
     @classmethod
     def safe_paths(cls, values: list[str]) -> list[str]:
         return [safe_relative_path(value) for value in values]
+
+    @model_validator(mode="after")
+    def unique_file_roles(self) -> "SubmissionManifest":
+        """Require one configuration and one role for each declared file."""
+
+        configuration = self.configurations[0]
+        if PurePosixPath(configuration).suffix.lower() != ".cfg":
+            raise ValueError("the submission configuration must use .cfg")
+        declared = [*self.configurations, *self.auxiliary_files]
+        if len(declared) != len(set(declared)):
+            raise ValueError("submission file paths must be unique")
+        reserved = {"Solution.tla", "submission.json"}
+        if reserved.intersection(self.auxiliary_files):
+            raise ValueError("an auxiliary file uses a reserved core path")
+        return self
 
 
 # `ProcessResult` lives in the shared TLA+ package, and is re-exported here

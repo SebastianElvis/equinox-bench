@@ -23,7 +23,7 @@ committed.
 
 - `O2` submits a request only while history is below the
   bound.
-- `RwTxExecuteAction` appends a requested transaction not already present.
+- The execution action appends a requested transaction not already present.
 - `O3` returns one response for an executed request within
   the history bound.
 - `O5` reports commit only when the latest ledger
@@ -43,32 +43,34 @@ No view change, crash, rollback, or Byzantine behavior is modeled.
 ## Properties
 
 Expose history and ledger typing and append-only branch monotonicity. The main
-finite configuration checks the exact operators
-`AllReceivedIsFirstSentInv`, `AllCommittedObservedInv`,
-`OnlyObserveSentRequestsInv`, `UniqueTxsInv`, `UniqueTxIdsInv`,
-`UniqueSeqNumsInv`, `CommittedOrInvalidStrongInv`, `RwSerializableInv`,
-`CommittedRwSerializableInv`, `InvalidNotObservedInv`,
-`InvalidNotObservedByCommittedInv`, and `AtMostOnceObservedInv`.
+finite configuration checks these properties:
 
-The second finite configuration checks `SomeCommittedTxDebugInv` to confirm
-that a committed transaction is reachable.
+- Every response follows its associated request.
+- Each committed read-write response observes every earlier committed
+  transaction.
+- Responses observe only requested transactions and observe each request at
+  most once.
+- A transaction ID identifies one read-write transaction. Each transaction
+  has one transaction ID. Each sequence number identifies one read-write
+  transaction.
+- Commit and invalid status replies remain consistent across views and
+  sequence numbers.
+- Every pair of read-write observations is prefix-comparable. This also holds
+  when the comparison includes only committed transactions.
+- An invalid transaction is not observed by another response. A committed
+  response does not observe an invalid transaction.
+
+The second finite configuration uses a reachability control. A violation of
+that control confirms that a committed transaction is reachable.
 
 ## Observable Interface
 
-- Constants: `RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
-  TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch, HistoryLimit`
-- Variables: `V1, V2`
-- Required operators: `vars, Init, TypeOK, LedgerTypeOK, LedgersMonoProp,
-  MCNextSingleNodeAction, MCSpecSingleNode, AllReceivedIsFirstSentInv,
-  AllCommittedObservedInv, OnlyObserveSentRequestsInv, UniqueTxsInv,
-  UniqueTxIdsInv, UniqueSeqNumsInv, CommittedOrInvalidStrongInv,
-  RwSerializableInv, CommittedRwSerializableInv, InvalidNotObservedInv,
-  InvalidNotObservedByCommittedInv, AtMostOnceObservedInv,
-  SomeCommittedTxDebugInv`
-- Required actions: `MCRwTxRequestAction, RwTxExecuteAction,
-  MCRwTxResponseAction, MCStatusCommittedResponseAction`
+Expose exactly these required names and signatures.
 
-Names are exact.
+- Constants: `CommittedStatus`, `FirstBranch`, `HistoryLimit`, `InvalidStatus`, `RoTxRequest`, `RoTxResponse`, `RwTxRequest`, `RwTxResponse`, `TxStatusReceived`
+- Variables: `V1`, `V2`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`
 
 ## Deliverables
 

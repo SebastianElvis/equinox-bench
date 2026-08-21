@@ -111,6 +111,40 @@ def _matching_run_id(directory_name: str, run_ids: set[str]) -> str:
     return max(matches, key=len)
 
 
+def _quarantine_configurations(
+    quarantine_root: Path,
+    configuration_names: set[str],
+) -> list[Path]:
+    """Return configuration directories from direct or grouped layouts."""
+
+    configurations: list[Path] = []
+    for path in sorted(quarantine_root.resolve().iterdir()):
+        if path.is_symlink():
+            raise ValueError("quarantine contains a symbolic link")
+        if not path.is_dir():
+            raise ValueError("quarantine root contains an unexpected file")
+        if path.name in configuration_names:
+            configurations.append(path)
+            continue
+
+        category_paths = sorted(path.iterdir())
+        if not category_paths:
+            raise ValueError("quarantine contains an unknown configuration")
+        for configuration_path in category_paths:
+            if configuration_path.is_symlink():
+                raise ValueError("quarantine contains a symbolic link")
+            if not configuration_path.is_dir():
+                raise ValueError(
+                    "quarantine category contains an unexpected file"
+                )
+            if configuration_path.name not in configuration_names:
+                raise ValueError(
+                    "quarantine contains an unknown configuration"
+                )
+            configurations.append(configuration_path)
+    return configurations
+
+
 def export_generation_retries(
     quarantine_root: Path,
     result_roots: list[Path],
@@ -122,15 +156,14 @@ def export_generation_retries(
         tuple[str, str, str, int], list[tuple[str, dict[str, Any]]]
     ] = defaultdict(list)
     if quarantine_root.exists():
-        for configuration_path in sorted(quarantine_root.resolve().iterdir()):
-            if not configuration_path.is_dir():
-                raise ValueError("quarantine root contains an unexpected file")
+        for configuration_path in _quarantine_configurations(
+            quarantine_root, set(finals)
+        ):
             final_records = finals.get(configuration_path.name)
-            if final_records is None:
-                raise ValueError(
-                    "quarantine contains an unknown configuration"
-                )
+            assert final_records is not None
             for attempt_path in sorted(configuration_path.iterdir()):
+                if attempt_path.is_symlink():
+                    raise ValueError("quarantined attempt is a symbolic link")
                 if not attempt_path.is_dir():
                     raise ValueError(
                         "quarantine configuration contains an unexpected file"

@@ -115,6 +115,57 @@ def test_export_generation_retries_records_a_missing_terminal_record(
     assert "private error" not in json.dumps(payload)
 
 
+def test_export_generation_retries_accepts_grouped_and_direct_layouts(
+    tmp_path: Path,
+) -> None:
+    results = tmp_path / "model-a"
+    _write(
+        results / "task-a-claude-seed1/run.json",
+        _record(eligible=True, finished_at="2026-01-01T00:03:00Z"),
+    )
+    quarantine = tmp_path / "quarantine"
+    _write(
+        quarantine
+        / "rate-limit"
+        / "model-a"
+        / "task-a-claude-seed1-20260101T000100Z"
+        / "run.json",
+        _record(eligible=False, finished_at="2026-01-01T00:01:00Z"),
+    )
+    _write(
+        quarantine
+        / "model-a"
+        / "task-a-claude-seed1-20260101T000200Z"
+        / "run.json",
+        _record(eligible=False, finished_at="2026-01-01T00:02:00Z"),
+    )
+
+    payload = export_generation_retries(quarantine, [results])
+
+    assert payload["retry_count"] == 2
+    assert [record["attempt"] for record in payload["records"]] == [1, 2]
+    assert [record["finished_at"] for record in payload["records"]] == [
+        "2026-01-01T00:01:00Z",
+        "2026-01-01T00:02:00Z",
+    ]
+    assert "rate-limit" not in json.dumps(payload)
+
+
+def test_export_generation_retries_rejects_unknown_grouped_configuration(
+    tmp_path: Path,
+) -> None:
+    results = tmp_path / "model-a"
+    _write(
+        results / "task-a-claude-seed1/run.json",
+        _record(eligible=True, finished_at="2026-01-01T00:02:00Z"),
+    )
+    quarantine = tmp_path / "quarantine"
+    (quarantine / "rate-limit" / "model-b").mkdir(parents=True)
+
+    with pytest.raises(ValueError, match="unknown configuration"):
+        export_generation_retries(quarantine, [results])
+
+
 def test_export_generation_retries_accepts_an_evaluator_exclusion(
     tmp_path: Path,
 ) -> None:

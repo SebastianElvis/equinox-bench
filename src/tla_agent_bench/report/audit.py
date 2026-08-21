@@ -22,6 +22,8 @@ from .retries import RETRY_RECORD_KEYS
 from .submissions import (
     MAX_ARCHIVED_SUBMISSION_BYTES,
     MAX_ARCHIVED_SUBMISSION_FILES,
+    PRIVATE_TEXT_PATTERN,
+    submission_evidence_digest,
     submission_files_digest,
 )
 
@@ -57,9 +59,7 @@ PUBLIC_RUN_KEYS = {
     "tokens_used",
     "tool_calls",
 }
-PRIVATE_TEXT = re.compile(
-    r"(?:/Users/|/private/(?:tmp|var)/|file://|event_log\.jsonl)"
-)
+PRIVATE_TEXT = re.compile(PRIVATE_TEXT_PATTERN, re.IGNORECASE)
 SUBMISSION_RECORD_KEYS = {
     "agent",
     "model",
@@ -69,6 +69,8 @@ SUBMISSION_RECORD_KEYS = {
     "archive_digest",
     "files",
     "binary_files",
+    "omitted_file_digests",
+    "evidence_digest",
 }
 GENERATION_RECORD_REQUIRED_KEYS = {
     "agent",
@@ -328,7 +330,7 @@ def _audit_runs(
         if submission_error:
             if checks:
                 raise ValueError("submission-invalid run has check results")
-        else:
+        elif checks or eligible:
             if set(checks) != CHECKS:
                 raise ValueError("scored run does not contain all public checks")
             if set(checks.values()) - {"pass", "fail"}:
@@ -440,7 +442,10 @@ def _audit_summary(
         )
         if record.get("eligible") != eligible_count:
             raise ValueError(f"summary count does not match for {model}")
-        interval = record.get("task_clustered_95_ci")
+        measure = record.get("pass_at_k")
+        if not isinstance(measure, dict):
+            raise ValueError(f"summary has no pass@k record for {model}")
+        interval = measure.get("task_cluster_95_ci")
         if not isinstance(interval, list) or len(interval) != 2:
             raise ValueError(
                 f"summary has no task-clustered interval for {model}"
@@ -518,11 +523,11 @@ def _audit_findings(
             "tasks": len(by_task),
             "passed": passed,
             "eligible": len(rows),
-            "rate": passed / len(rows) if rows else None,
-            "task_macro_rate": (
+            # One configuration and one task make one attempt group, and the
+            # group counts as solved when any attempt passes.
+            "pass_at_k": (
                 sum(
-                    sum(item.get("official_pass") is True for item in values)
-                    / len(values)
+                    any(item.get("official_pass") is True for item in values)
                     for values in by_task.values()
                 )
                 / len(by_task)
@@ -844,6 +849,10 @@ def _audit_submissions(
 ) -> int:
     if payload.get("kind") != "clean_evaluation_agent_submissions":
         raise ValueError("submission evidence has an unsupported kind")
+    schema_version = payload.get("schema_version")
+    if schema_version not in {"1.0", "1.1", "1.2"}:
+        raise ValueError("submission evidence has an unsupported schema")
+    requires_binding_digest = schema_version == "1.2"
     records = [
         _mapping(item, "submission record")
         for item in _list(payload.get("records"), "submission records")
@@ -865,7 +874,15 @@ def _audit_submissions(
     for record in records:
         if (
             set(record) - SUBMISSION_RECORD_KEYS
-            or (SUBMISSION_RECORD_KEYS - {"binary_files", "archive_digest"})
+            or (
+                SUBMISSION_RECORD_KEYS
+                - {
+                    "binary_files",
+                    "archive_digest",
+                    "omitted_file_digests",
+                    "evidence_digest",
+                }
+            )
             - set(record)
         ):
             raise ValueError("submission record has unexpected fields")
@@ -880,9 +897,31 @@ def _audit_submissions(
         binary_files = _mapping(
             record.get("binary_files", {}), "binary submission files"
         )
+        omitted_files = _mapping(
+            record.get("omitted_file_digests", {}),
+            "omitted submission files",
+        )
         if set(files) & set(binary_files):
             raise ValueError("submission file appears as text and binary")
-        if len(files) + len(binary_files) > MAX_ARCHIVED_SUBMISSION_FILES:
+        if (set(files) | set(binary_files)) & set(omitted_files):
+            raise ValueError("submission file appears as archived and omitted")
+        for name, digest_value in omitted_files.items():
+            path = PurePosixPath(name)
+            if (
+                not name
+                or "\\" in name
+                or path.is_absolute()
+                or any(part in {"", ".", ".."} for part in path.parts)
+            ):
+                raise ValueError("submission evidence has an unsafe file path")
+            if not isinstance(digest_value, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", digest_value
+            ):
+                raise ValueError("omitted submission file digest is invalid")
+        if (
+            len(files) + len(binary_files) + len(omitted_files)
+            > MAX_ARCHIVED_SUBMISSION_FILES
+        ):
             raise ValueError("submission evidence contains too many files")
         byte_count = 0
         for name, value in [*files.items(), *binary_files.items()]:
@@ -916,6 +955,14 @@ def _audit_submissions(
         archive_digest = record.get("archive_digest", digest)
         if archive_digest != digest:
             raise ValueError("submission evidence digest does not match")
+        evidence_digest = submission_evidence_digest(
+            archive_digest,
+            omitted_files,
+        )
+        if requires_binding_digest and "evidence_digest" not in record:
+            raise ValueError("submission evidence binding digest is missing")
+        if record.get("evidence_digest", evidence_digest) != evidence_digest:
+            raise ValueError("submission evidence binding digest does not match")
         public_digest = public_by_identity.get(identity, {}).get(
             "submission_digest"
         )
@@ -925,12 +972,23 @@ def _audit_submissions(
             raise ValueError("submission evidence does not match public runs")
         if (
             public_by_identity.get(identity, {}).get("submission_valid") is True
+            and public_digest is not None
             and archive_digest != public_digest
+            and not omitted_files
         ):
             raise ValueError(
                 "valid submission archive digest does not match"
             )
-        if PRIVATE_TEXT.search(json.dumps(record, sort_keys=True)):
+        metadata = {
+            name: value
+            for name, value in record.items()
+            if name not in {"files", "binary_files"}
+        }
+        if (
+            PRIVATE_TEXT.search(json.dumps(metadata, sort_keys=True))
+            or any(PRIVATE_TEXT.search(name) for name in files | binary_files)
+            or any(PRIVATE_TEXT.search(value) for value in files.values())
+        ):
             raise ValueError(
                 "submission evidence contains private-looking text"
             )

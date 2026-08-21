@@ -19,16 +19,16 @@ message buffers or intermediate states.
 
 ## Transitions
 
-`Copy(i)` chooses a server with a longer log and appends a nonempty prefix of
-that server's missing suffix to `i`. `Extend(i)` permits a server whose log is
-at least as long as every other log to append any finite term sequence.
-`ExtendAxiom(i)` is the equivalent prefix-based relation.
+A copy step chooses a server with a longer log. It appends a nonempty prefix of
+that server's missing suffix to the selected server. An extension step permits
+a server whose log is at least as long as every other log to append any finite
+term sequence. Preserve its equivalent prefix-based relation.
 
-`CopyMaxAndExtend(i)` chooses one of the globally longest logs and replaces
-`i`'s log by that log followed by any finite sequence;
-`CopyMaxAndExtendAxiom(i)` is its equivalent relational form. `Next` chooses
-one server and applies `Copy`, `ExtendAxiom`, or
-`CopyMaxAndExtendAxiom`.
+A combined copy-and-extension step chooses one of the globally longest logs.
+It replaces the selected server's log by that log followed by any finite
+sequence. Preserve its equivalent relational form. `Next` chooses one server
+and applies the copy relation, the prefix-based extension relation, or the
+relational form of the combined step.
 
 ## Faults
 
@@ -37,26 +37,23 @@ is a behavioral abstraction whose atomic global inspection is intentional.
 
 ## Fairness
 
-`AbsSpec` permits stuttering and imposes no fairness.
+The behavior permits stuttering and imposes no fairness.
 
 ## Properties
 
-`TypeOK` types the server logs. `AppendOnlyProp` requires every individual log
-to grow only by suffix extension. `NoConflicts` requires every pair of logs
-to be prefix-comparable. `EquivExtendProp` and
-`EquivCopyMaxAndExtendProp` assert equivalence of the constructive and
-relational action definitions.
+The type invariant checks the server logs. The append-only property requires
+each log to grow only by suffix extension. The conflict-freedom property
+requires every pair of logs to be prefix-comparable. Two equivalence
+properties compare each constructive action with its relational definition.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Servers`, `Terms`, `StartTerm`
-- Variable: `V1`
-- Operators/actions: `TypeOK`, `InitialLogs`, `Init`, `Copy(i)`, `Extend(i)`,
-  `ExtendAxiom(i)`, `CopyMaxAndExtend(i)`, `CopyMaxAndExtendAxiom(i)`,
-  `Next`, `AbsSpec`, `AppendOnlyProp`, `NoConflicts`, `EquivExtendProp`,
-  `EquivCopyMaxAndExtendProp`
+- Constants: `NodeOne`, `NodeThree`, `NodeTwo`, `Servers`, `StartTerm`, `Terms`
+- Variables: `V1`
+- Actions: none
+- Operators: `Init`, `Next`, `O1(S)`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`
 
 ## Deliverables
 

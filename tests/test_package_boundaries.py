@@ -50,6 +50,15 @@ def _commands(parser) -> set[str]:
     return set(subparsers.choices)
 
 
+def test_behavior_calibration_commands_accept_a_worker_count() -> None:
+    for command in ("calibrate-references", "calibrate-controls"):
+        args = curator_parser().parse_args(
+            [command, "dataset/tasks/example", "--workers", "6"]
+        )
+
+        assert args.workers == 6
+
+
 def test_evaluation_package_does_not_import_curator_package() -> None:
     for path in sorted(PACKAGE_ROOT.rglob("*.py")):
         assert not _imports_under(path, "tla_dataset_curator"), path

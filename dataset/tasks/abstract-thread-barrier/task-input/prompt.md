@@ -41,17 +41,12 @@ cannot leave while any other process remains outside.
 
 ## Observable Interface
 
+Expose exactly these required names and signatures.
+
 - Constants: `N`
 - Variables: `V1`
-- Required actions and signatures: `A1(self)` and nullary `A2`
-- Initialization/transition/specification operators present source:
-  `Init, Next, Spec`
-- Property operators present source: `O3, O1`
-- source checker entry points: `SPECIFICATION Spec`
-  and `INVARIANT O3`
-
-Preserve this legacy observable API exactly. Auxiliary state and helper
-operators are allowed.
+- Actions: `A1(self)`, `A2`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `Spec`
 
 ## Deliverables
 

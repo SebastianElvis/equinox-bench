@@ -59,18 +59,12 @@ requires that eventually some `O4-F` quorum is at a maximum element of
 
 ## Observable Interface
 
-Expose exactly these source names:
+Expose exactly these required names and signatures.
 
 - Constants: `AN`, `F`, `LogIndex`
-- Quorum and type operators: `O4`, `O5`, `O6`, `O3`, `O8`
-- Variables: `V1`, `V3`, `V2`
-- State and actions: `Init`, `A4`, `A2`,
-  `A1`, `A3`, `Next`
-- Temporal operators: `O1`, `Spec`, `O2`,
-  `O7`
-
-Do not rename or omit a listed variable, action, or operator. You may add
-helpers and auxiliary variables.
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1`, `A2`, `A3`, `A4`
+- Operators: `Init`, `Next`, `O1`, `O2(li)`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `Spec`
 
 ## Deliverables
 

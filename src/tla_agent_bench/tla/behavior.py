@@ -2,13 +2,19 @@ from __future__ import annotations
 
 import re
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Any, Literal, Sequence
+from typing import Any, Literal, Mapping, Sequence
 
 from pydantic import Field, StrictInt, model_validator
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
-from .modules import module_references
+from .modules import (
+    dependency_closure,
+    extends_references,
+    module_references,
+    strip_comments_and_strings,
+)
 from .probe import (
     DEFAULT_TIMEOUT_SECONDS,
     _Toolchain,
@@ -26,13 +32,15 @@ from ..models import (
     ProcessResult,
     StateIdentifier,
     StrictModel,
+    TaskSpec,
 )
 from ..task_package import package_root_from_manifest
+from ..scored_profile import SCORED_EVALUATOR_PROFILE
 from tla.trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from tla.semantics import read_module
+from tla.semantics import Module, read_module
 from tla.signatures import parse_module_interface, strip_comments
 from tla.toolchain import sany_succeeded
 from tla.trace_inclusion import observable_trace_inclusion
@@ -50,12 +58,31 @@ _SIMPLE_CFG_ASSIGNMENT = re.compile(
 _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
+#: TLC raises these errors when the candidate and the source give the same
+#: observable variable two different value shapes. A candidate that models a
+#: state as a record where the source uses a tuple makes TLC stop on the first
+#: comparison. That is the candidate disagreeing with the source, so it is a
+#: behavior mismatch. It is not an evaluator failure, and it must not leave the
+#: denominator. The last alternative covers the whole `non-<kind>` family, for
+#: example "Attempted to check if non-record <<"blue", 0>> is in the set of
+#: records".
 _BEHAVIOR_VALUE_MISMATCH = re.compile(
     r"Attempted\s+to\s+(?:"
     r"check\s+equality\s+of|"
     r"compare|"
-    r"check\s+if\s+the\s+non-enumerable\s+value"
+    r"check\s+if\s+the\s+non-enumerable\s+value|"
+    r"check\s+if\s+non-\w+|"
+    r"check\s+if\s+[\s\S]{1,512}?\s+which\s+is\s+not\s+a\s+TLC\s+function\s+value,"
+    r"\s+is\s+in\s+the\s+set\s+of\s+functions"
     r")\b",
+    re.IGNORECASE,
+)
+_JAVA_HEAP_EXHAUSTION = re.compile(
+    r"(?:java\.lang\.)?OutOfMemoryError|Java heap space|GC overhead limit exceeded",
+    re.IGNORECASE,
+)
+_GRAPH_STORAGE_EXHAUSTION = re.compile(
+    r"No space left on device",
     re.IGNORECASE,
 )
 _WRAPPER_RESERVED_IDENTIFIERS = {
@@ -64,15 +91,132 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "Spec",
     "BehaviorAgreement",
     "BehaviorStateConstraint",
+    "BehaviorSymmetry",
     "allVars",
     "observableVars",
     "behaviorViolation",
 }
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
+_MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
+
+
+def _resource_exhaustion(result: ProcessResult) -> str | None:
+    """Name a recognized evaluator resource failure."""
+
+    output = result.stdout + "\n" + result.stderr
+    if _JAVA_HEAP_EXHAUSTION.search(output):
+        return "java_heap"
+    if _GRAPH_STORAGE_EXHAUSTION.search(output):
+        return "graph_storage"
+    return None
+
+
+def _copy_behavior_modules(
+    source_modules: list[tuple[Path, str]],
+    wrapper_modules: list[tuple[Path, str]],
+    destination: Path,
+) -> dict[str, str]:
+    """Copy both module sets and permit only identical shared files."""
+
+    return _copy_flat([*source_modules, *wrapper_modules], destination)
 
 
 def _operator_override_binding(operator_name: str) -> str:
     return f"{_OPERATOR_OVERRIDE_BINDING_PREFIX}{operator_name}"
+
+
+@dataclass(frozen=True)
+class ModuleNames:
+    """What one instantiated module declares as a constant or defines.
+
+    The finite configuration writes one model value for a name such as
+    ``NoNode``, and it can bind a name such as ``IsDenumerableSet`` to an
+    audited operator. TLA+ binds either name in two different ways. A module
+    that declares the name as a CONSTANT takes the binding through the
+    wrapper's INSTANCE substitution. A module that defines the name takes the
+    binding through a module-scoped TLC override. The source module and the
+    candidate module may disagree, so the wrapper reads both from SANY instead
+    of assuming one shape.
+    """
+
+    constants: frozenset[str] = frozenset()
+    definitions: frozenset[str] = frozenset()
+    nullary_definitions: frozenset[str] = frozenset()
+
+    @classmethod
+    def of(cls, module: Module) -> "ModuleNames":
+        return cls(
+            constants=frozenset(module.constants),
+            definitions=frozenset(
+                definition.name for definition in module.definitions
+            ),
+            nullary_definitions=frozenset(
+                definition.name
+                for definition in module.definitions
+                if definition.arity == 0
+            ),
+        )
+
+
+def _instance_substitutions(
+    contract: "ObservableBehaviorContract",
+    module: str,
+    module_names: Mapping[str, ModuleNames] | None,
+) -> list[tuple[str, str]]:
+    """Return every audited name one module takes as a declared constant.
+
+    A model value and an audited exported operator both reach an instantiated
+    module by the same two routes, so one reader decides for both. The result
+    pairs each name with the wrapper symbol that binds it. The contract keeps
+    these names apart from the declared constants, so no pair repeats an
+    identity substitution.
+    """
+
+    if module_names is None:
+        return []
+    names = module_names.get(module)
+    if names is None:
+        return []
+    bindings = {
+        name: _operator_override_binding(name)
+        for name in contract.nullary_operator_overrides
+    }
+    bindings.update(contract.exported_operator_substitutions)
+    return [
+        (name, target)
+        for name, target in bindings.items()
+        if name in names.constants
+    ]
+
+
+def _overridden_modules(
+    operator_name: str,
+    modules: Sequence[str],
+    module_names: Mapping[str, ModuleNames] | None,
+    *,
+    any_arity: bool = False,
+) -> list[str]:
+    """Return the modules whose own definition the TLC override replaces.
+
+    A module that never defines the operator must not appear in the
+    configuration. TLC refuses an override for a name that its module does not
+    define, and that refusal reads as an infrastructure error rather than as a
+    protocol verdict. A model value replaces a nullary definition. An exported
+    operator substitution replaces a definition of any arity.
+    """
+
+    if module_names is None:
+        return list(modules)
+    return [
+        module
+        for module in modules
+        if operator_name
+        in (
+            module_names.get(module, ModuleNames()).definitions
+            if any_arity
+            else module_names.get(module, ModuleNames()).nullary_definitions
+        )
+    ]
 
 
 class ModuleScopedOperatorOverride(StrictModel):
@@ -158,6 +302,8 @@ class ObservableBehaviorContract(StrictModel):
     wrapper_action_constraints: list[Identifier] = Field(default_factory=list)
     source_state_constraint: Identifier | None = None
     wrapper_state_constraint: Identifier | None = None
+    source_symmetry_operator: Identifier | None = None
+    wrapper_symmetry_operator: Identifier | None = None
     shared_scope_module: ModuleIdentifier | None = None
     shared_scope_state_constraint: Identifier | None = None
     allow_stuttering: bool = True
@@ -647,6 +793,21 @@ class ObservableBehaviorContract(StrictModel):
                 "shared_scope_module and shared_scope_state_constraint "
                 "must be declared together"
             )
+        if (self.source_symmetry_operator is None) != (
+            self.wrapper_symmetry_operator is None
+        ):
+            raise ValueError(
+                "source_symmetry_operator and wrapper_symmetry_operator "
+                "must be declared together"
+            )
+        if (
+            self.source_symmetry_operator is not None
+            and self.source_operators.get(self.source_symmetry_operator)
+            != self.wrapper_symmetry_operator
+        ):
+            raise ValueError(
+                "the symmetry operators must match one source operator alias"
+            )
         return self
 
     def source_variable_names(self) -> list[StateIdentifier]:
@@ -679,6 +840,44 @@ def extract_constant_config(finite_config: str) -> str:
         if collecting:
             retained.append(line)
     return "\n".join(retained).strip()
+
+
+def extract_symmetry_operator(finite_config: str) -> str | None:
+    """Return one simple TLC symmetry operator, or no operator."""
+
+    operators: list[str] = []
+    for line in strip_comments(finite_config).splitlines():
+        stripped = line.strip()
+        directive = _CFG_DIRECTIVE.match(stripped)
+        if directive is None or directive.group(1).upper() != "SYMMETRY":
+            continue
+        match = re.fullmatch(
+            r"SYMMETRY\s+([A-Za-z][A-Za-z0-9_]*)",
+            stripped,
+            re.IGNORECASE,
+        )
+        if match is None:
+            raise ValueError("SYMMETRY must name one simple operator")
+        operators.append(match.group(1))
+    if len(operators) > 1:
+        raise ValueError("finite config must declare SYMMETRY at most once")
+    return operators[0] if operators else None
+
+
+def validate_symmetry_config(
+    finite_config: str,
+    contract: ObservableBehaviorContract,
+) -> None:
+    """Bind the public finite symmetry to the audited candidate operator."""
+
+    actual = extract_symmetry_operator(finite_config)
+    expected = contract.wrapper_symmetry_operator
+    if actual != expected:
+        rendered = "none" if actual is None else actual
+        required = "none" if expected is None else expected
+        raise ValueError(
+            f"finite config symmetry is {rendered}; expected {required}"
+        )
 
 
 def extract_config_self_assignments(finite_config: str) -> dict[str, str]:
@@ -758,6 +957,8 @@ def render_behavior_config(
     config_model_value_substitutions: dict[str, str] | None = None,
     config_scope_substitutions: dict[str, str] | None = None,
     configured_behavior_substitutions: dict[str, str] | None = None,
+    module_names: Mapping[str, ModuleNames] | None = None,
+    symmetry_operator: str | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
@@ -797,8 +998,11 @@ def render_behavior_config(
             f"{_operator_override_binding(operator_name)}"
             for module in modules
             for operator_name in overrides
+            if module
+            in _overridden_modules(operator_name, modules, module_names)
         ]
-        constants = "\n".join([constants, *module_overrides])
+        if module_overrides:
+            constants = "\n".join([constants, *module_overrides])
     if substitutions:
         if instantiated_modules is None:
             raise ValueError(
@@ -815,6 +1019,7 @@ def render_behavior_config(
             constants,
             substitutions,
             modules=modules,
+            module_names=module_names,
         )
     if constant_substitutions:
         constants = _remove_exported_constant_substitutions(
@@ -831,6 +1036,10 @@ def render_behavior_config(
     sections.extend(["SPECIFICATION Spec", "INVARIANT BehaviorAgreement"])
     if state_constraint is not None:
         sections.append("CONSTRAINT BehaviorStateConstraint")
+    if symmetry_operator is not None:
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", symmetry_operator) is None:
+            raise ValueError("symmetry operator must be a simple identifier")
+        sections.append(f"SYMMETRY {symmetry_operator}")
     return "\n\n".join(sections) + "\n"
 
 
@@ -871,8 +1080,14 @@ def _rewrite_exported_operator_substitutions(
     substitutions: dict[str, str],
     *,
     modules: Sequence[str],
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
-    """Qualify audited config overrides for every instantiated module."""
+    """Qualify audited config overrides for every instantiated module.
+
+    A module that declares the name as a constant takes the binding from its
+    wrapper INSTANCE substitution, so it needs no configuration override. When
+    no instantiated module defines the name, the whole root binding goes away.
+    """
 
     assignments = _simple_config_assignments(constants_config)
     rewritten = constants_config
@@ -884,13 +1099,21 @@ def _rewrite_exported_operator_substitutions(
                 "finite config must bind exported operator substitution "
                 f"{operator_name} to {target_name} exactly once with '<-'"
             )
+        overridden = _overridden_modules(
+            operator_name, modules, module_names, any_arity=True
+        )
+        if not overridden:
+            rewritten = _remove_exported_constant_substitutions(
+                rewritten, {operator_name: target_name}
+            )
+            continue
         pattern = re.compile(
             rf"^(?P<prefix>\s*(?:CONSTANTS?\s+)?)"
             rf"{re.escape(operator_name)}\s*<-\s*"
             rf"{re.escape(target_name)}\s*$",
             re.IGNORECASE | re.MULTILINE,
         )
-        first_module, *remaining_modules = modules
+        first_module, *remaining_modules = overridden
         rewritten, count = pattern.subn(
             rf"\g<prefix>{operator_name} <- [{first_module}] {target_name}",
             rewritten,
@@ -1184,6 +1407,7 @@ def _instance(
     contract: ObservableBehaviorContract,
     *,
     state_variables: Sequence[str] | None = None,
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     identity_substitutions = [*contract.constants]
     variable_substitutions: list[tuple[str, str]]
@@ -1209,6 +1433,12 @@ def _instance(
         *(
             f"{name} <- {target}"
             for name, target in contract.exported_constant_substitutions.items()
+        ),
+        *(
+            f"{name} <- {target}"
+            for name, target in _instance_substitutions(
+                contract, module, module_names
+            )
         ),
     ]
     if not substitutions:
@@ -1262,13 +1492,175 @@ def render_source_candidate(contract: ObservableBehaviorContract) -> str:
     )
 
 
-def rewrite_source_as_candidate(
-    source: str, contract: ObservableBehaviorContract
-) -> str:
-    """Rename one exact-state source root into a positive-control candidate."""
+def source_closure_module_texts(
+    task: TaskSpec, package_root: Path
+) -> list[str]:
+    """Return the text of every module the pinned source root reaches.
 
+    The rewriter reads operator arities and instantiated declarations from
+    these, because a source root reaches an operator through EXTENDS or through
+    an unnamed INSTANCE as readily as it defines one. The pinned source record
+    states the module search paths, so the walk resolves each name the way the
+    import did.
+    """
+
+    checkout = package_root / "upstream"
+    root = (checkout / task.source_record.root).resolve()
+    return [
+        path.read_text(encoding="utf-8")
+        for path in dependency_closure(
+            checkout,
+            task.source_record.root,
+            module_search_paths=task.source_record.module_search_paths,
+        )
+        if path.resolve() != root
+    ]
+
+
+_INSTANCE_REFERENCE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
+_WITH_KEYWORD = re.compile(r"\s*WITH\b")
+_SUBSTITUTION_ARROW = re.compile(r"<-")
+_TRAILING_IDENTIFIER = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\s*$")
+
+
+def _instantiable_declarations(
+    inherited_modules: Sequence[str],
+) -> dict[str, set[str]]:
+    """Return the names an instance of each module must substitute.
+
+    An instance substitutes every constant and variable the module declares,
+    and a module inherits a declaration through EXTENDS. So this reads the
+    EXTENDS closure and not the module text alone. An instantiated module does
+    not hand on its own declarations, so the closure follows EXTENDS only.
+    """
+
+    own: dict[str, set[str]] = {}
+    extended: dict[str, set[str]] = {}
+    for inherited in inherited_modules:
+        interface = parse_module_interface(inherited.encode("utf-8"))
+        name = interface["module_name"]
+        if name is None:
+            continue
+        own.setdefault(name, set()).update(
+            interface["constants"], interface["variables"]
+        )
+        extended.setdefault(name, set()).update(extends_references(inherited))
+    declarations: dict[str, set[str]] = {}
+    for name in own:
+        pending = [name]
+        visited: set[str] = set()
+        reached: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            reached.update(own.get(current, set()))
+            pending.extend(extended.get(current, set()))
+        declarations[name] = reached
+    return declarations
+
+
+def _substitute_nested_instances(
+    module_text: str,
+    aliases: dict[str, str],
+    inherited_modules: Sequence[str],
+) -> str:
+    """Carry a variable rename through a nested INSTANCE that declares it.
+
+    A source module can instantiate a second module that declares the same
+    state variable. TLA+ substitutes a declaration the WITH clause leaves out
+    by its own name, which the enclosing module has in scope. Renaming that
+    variable takes the name away, so the implicit substitution no longer
+    resolves and SANY rejects the module. This writes the substitution the
+    source left implicit.
+
+    The left side of a WITH item names a declaration of the instantiated
+    module, so the rename must not reach it. This restores every such name that
+    the rename changed. An instance whose module declares no renamed name keeps
+    the exact text the source wrote.
+    """
+
+    renamed = {name: alias for name, alias in aliases.items() if name != alias}
+    if not renamed:
+        return module_text
+    restore = {alias: name for name, alias in renamed.items()}
+    declarations = _instantiable_declarations(inherited_modules)
+    if not declarations:
+        return module_text
+    # `strip_comments_and_strings` keeps every offset, so a match in the
+    # blanked copy points at the same character in the module text. No INSTANCE
+    # inside a comment or a string is found.
+    blanked = strip_comments_and_strings(module_text)
+    instances = list(_INSTANCE_REFERENCE.finditer(blanked))
+    if not instances:
+        return module_text
+    # TLA+ writes `<-` only in an instance substitution, so every arrow belongs
+    # to the instance that precedes it.
+    arrows = [match.start() for match in _SUBSTITUTION_ARROW.finditer(blanked)]
+    edits: list[tuple[int, int, str]] = []
+    for index, instance in enumerate(instances):
+        following = (
+            instances[index + 1].start()
+            if index + 1 < len(instances)
+            else len(blanked)
+        )
+        declared = declarations.get(instance.group(1), set())
+        wanted = {name for name in renamed if name in declared}
+        if not wanted:
+            continue
+        with_clause = _WITH_KEYWORD.match(blanked, instance.end())
+        if with_clause is None:
+            rendered = ", ".join(
+                f"{name} <- {renamed[name]}" for name in sorted(wanted)
+            )
+            edits.append((instance.end(), instance.end(), f" WITH {rendered}"))
+            continue
+        stated: set[str] = set()
+        for arrow in arrows:
+            if not instance.end() <= arrow < following:
+                continue
+            left = _TRAILING_IDENTIFIER.search(blanked[:arrow])
+            if left is None:
+                continue
+            source_name = restore.get(left.group(1))
+            if source_name is not None and source_name in declared:
+                edits.append((left.start(1), left.end(1), source_name))
+                stated.add(source_name)
+            elif left.group(1) in declared:
+                stated.add(left.group(1))
+        missing = sorted(wanted.difference(stated))
+        if missing:
+            rendered = ", ".join(f"{name} <- {renamed[name]}" for name in missing)
+            edits.append((with_clause.end(), with_clause.end(), f" {rendered},"))
+    for start, end, text in sorted(edits, reverse=True):
+        module_text = module_text[:start] + text + module_text[end:]
+    return module_text
+
+
+def rewrite_source_as_candidate(
+    source: str,
+    contract: ObservableBehaviorContract,
+    *,
+    inherited_modules: Sequence[str] = (),
+) -> str:
+    """Rename one exact-state source root into a positive-control candidate.
+
+    A source root reaches an operator through EXTENDS or through an unnamed
+    INSTANCE as readily as it defines one. `inherited_modules` carries the text
+    of every module the root reaches that way, so the rewriter can read the
+    arity of an inherited operator and the declarations of an instantiated
+    module. The root wins on a name that two modules declare, because that is
+    the name TLA+ resolves.
+    """
+
+    operator_arities: dict[str, int] = {}
+    for inherited in inherited_modules:
+        operator_arities.update(
+            parse_module_interface(inherited.encode("utf-8"))["operators"]
+        )
     interface = parse_module_interface(source.encode("utf-8"))
-    operator_arities = dict(interface["operators"])
+    operator_arities.update(interface["operators"])
     header = re.compile(
         rf"(----\s+MODULE\s+){re.escape(contract.source_module)}(\s+----)"
     )
@@ -1281,10 +1673,15 @@ def rewrite_source_as_candidate(
     )
     if substitutions:
         aliases = dict(substitutions)
+        # A record label is not a variable. `[value |-> value]` names a field
+        # on the left and reads a variable on the right, and `record.value`
+        # reads a field. Renaming either one changes the shape of the record,
+        # which makes the control disagree with the source it came from.
+        # Exclude a name that a `.` precedes or a `|->` follows.
         identifier = re.compile(
-            r"\b(?:"
+            r"(?<![.\w])(?:"
             + "|".join(re.escape(name) for name, _ in substitutions)
-            + r")\b"
+            + r")\b(?!\s*\|->)"
         )
         string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
         pieces = string_literal.split(rewritten)
@@ -1297,6 +1694,9 @@ def rewrite_source_as_candidate(
             if index < len(literals):
                 rendered.append(literals[index])
         rewritten = "".join(rendered)
+        rewritten = _substitute_nested_instances(
+            rewritten, aliases, inherited_modules
+        )
     endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
     if not endings:
         raise ValueError("source candidate rewrite cannot find the module end")
@@ -1347,6 +1747,19 @@ def rewrite_source_as_candidate(
     return rewritten
 
 
+def _symmetry_operator(
+    contract: ObservableBehaviorContract,
+    module: str,
+) -> str | None:
+    """Return the audited symmetry operator for one protocol module."""
+
+    if module == contract.source_module:
+        return contract.source_symmetry_operator
+    if module == contract.wrapper_module:
+        return contract.wrapper_symmetry_operator
+    raise ValueError("symmetry module is not named by the contract")
+
+
 def render_refinement_wrapper(
     *,
     module_name: str,
@@ -1354,6 +1767,7 @@ def render_refinement_wrapper(
     target_module: str,
     contract: ObservableBehaviorContract,
     source_state_constraint: str | None = None,
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     """Generate an exhaustive source-to-target action-inclusion checker."""
 
@@ -1527,6 +1941,12 @@ def render_refinement_wrapper(
         )
     elif source_state_constraint is not None:
         constraint = f"\nBehaviorStateConstraint == Source!{source_state_constraint}\n"
+    symmetry_name = _symmetry_operator(contract, source_module)
+    symmetry = (
+        f"\nBehaviorSymmetry == Source!{symmetry_name}\n"
+        if symmetry_name is not None
+        else ""
+    )
     return (
         f"---- MODULE {module_name} ----\n"
         f"{scope_extends}"
@@ -1536,8 +1956,9 @@ def render_refinement_wrapper(
         f"{scope_separator}"
         f"observableVars == <<{observable}>>\n"
         f"allVars == <<{observable}, behaviorViolation>>\n\n"
-        f"{_instance('Source', source_module, contract)}\n\n"
-        f"{_instance('Target', target_module, contract)}\n\n"
+        f"{_instance('Source', source_module, contract, module_names=module_names)}\n\n"
+        f"{_instance('Target', target_module, contract, module_names=module_names)}\n\n"
+        f"{symmetry}"
         f"Init ==\n"
         f"    /\\ {source_init}\n"
         f"    /\\ behaviorViolation = ~{target_init}\n\n"
@@ -1552,18 +1973,15 @@ def render_refinement_wrapper(
     )
 
 
-def _module_state_variables(
+def _resolved_root_module(
     path: Path,
-    required: Sequence[str],
     *,
     available_modules: Sequence[Path] = (),
-) -> list[str]:
-    """Return the complete source-reachable state-variable declaration set.
+) -> Module:
+    """Return what SANY resolved for one module root.
 
-    SANY resolves this set, so EXTENDS, INSTANCE substitution, and definition
-    scope follow the language rather than the shape of the module text. A
-    module that declares a variable and instantiates a module declaring the
-    same name reports one variable, because the instance substitutes them.
+    SANY resolves EXTENDS, INSTANCE substitution, and definition scope, so
+    every reader follows the language rather than the shape of the module text.
 
     SANY resolves a module name through the search path and would silently
     prefer one file when two declare the same module. This reader refuses that
@@ -1576,7 +1994,9 @@ def _module_state_variables(
     for item in candidates:
         by_name.setdefault(item.stem, set()).add(item)
     ambiguous_modules = sorted(
-        name for name, owners in by_name.items() if len(owners) != 1
+        name
+        for name, owners in by_name.items()
+        if len({owner.read_bytes() for owner in owners}) != 1
     )
     if ambiguous_modules:
         for name in ambiguous_modules:
@@ -1584,8 +2004,17 @@ def _module_state_variables(
             raise ValueError(f"ambiguous reachable module {name}: {rendered}")
 
     search_paths = tuple(dict.fromkeys(item.parent for item in candidates))
-    semantics = read_module(root, search_paths=search_paths)
-    variables = sorted(semantics.root_module().variables)
+    return read_module(root, search_paths=search_paths).root_module()
+
+
+def _state_variables(module: Module, required: Sequence[str], path: Path) -> list[str]:
+    """Return the complete source-reachable state-variable declaration set.
+
+    A module that declares a variable and instantiates a module declaring the
+    same name reports one variable, because the instance substitutes them.
+    """
+
+    variables = sorted(module.variables)
     missing = sorted(set(required).difference(variables))
     if missing:
         raise ValueError(
@@ -1597,6 +2026,18 @@ def _module_state_variables(
     return variables
 
 
+def _module_state_variables(
+    path: Path,
+    required: Sequence[str],
+    *,
+    available_modules: Sequence[Path] = (),
+) -> list[str]:
+    """Return the state variables that one module root reaches."""
+
+    module = _resolved_root_module(path, available_modules=available_modules)
+    return _state_variables(module, required, path)
+
+
 def render_graph_wrapper(
     *,
     module_name: str,
@@ -1604,6 +2045,7 @@ def render_graph_wrapper(
     state_variables: Sequence[str],
     contract: ObservableBehaviorContract,
     state_constraint: str | None,
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     """Render one full-state graph wrapper for observable trace comparison."""
 
@@ -1691,6 +2133,12 @@ def render_graph_wrapper(
         )
     elif state_constraint is not None:
         constraint = f"\nBehaviorStateConstraint == Model!{state_constraint}\n"
+    symmetry_name = _symmetry_operator(contract, protocol_module)
+    symmetry = (
+        f"\nBehaviorSymmetry == Model!{symmetry_name}\n"
+        if symmetry_name is not None
+        else ""
+    )
     all_variables = ", ".join(graph_variables)
     return (
         f"---- MODULE {module_name} ----\n"
@@ -1698,7 +2146,8 @@ def render_graph_wrapper(
         f"VARIABLES {all_variables}\n\n"
         f"{scope_operators}"
         f"graphVars == <<{all_variables}>>\n\n"
-        f"{_instance('Model', protocol_module, contract, state_variables=state_variables)}\n\n"
+        f"{_instance('Model', protocol_module, contract, state_variables=state_variables, module_names=module_names)}\n\n"
+        f"{symmetry}"
         f"GraphInit == {init}\n\n"
         f"GraphNext == {next_action}\n"
         f"{constraint}"
@@ -1712,6 +2161,7 @@ def render_graph_config(
     contract: ObservableBehaviorContract,
     protocol_module: str,
     state_constraint: str | None,
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     base = render_behavior_config(
         finite_config,
@@ -1729,6 +2179,12 @@ def render_graph_config(
         config_model_value_substitutions=contract.config_model_value_substitutions,
         config_scope_substitutions=contract.config_scope_substitutions,
         configured_behavior_substitutions=contract.configured_behavior_substitutions,
+        module_names=module_names,
+        symmetry_operator=(
+            "BehaviorSymmetry"
+            if _symmetry_operator(contract, protocol_module) is not None
+            else None
+        ),
     )
     lines = base.splitlines()
     if lines.count("SPECIFICATION Spec") != 1 or lines.count(
@@ -1757,6 +2213,8 @@ def _extract_full_graph(
     finite_config: str,
     state_constraint: str | None,
     timeout_seconds: int,
+    workers: int,
+    module_names: Mapping[str, ModuleNames] | None = None,
 ) -> tuple[RawGraph | None, dict[str, Any]]:
     wrapper = work / f"{module_name}.tla"
     config = work / f"{module_name}.cfg"
@@ -1768,6 +2226,7 @@ def _extract_full_graph(
             state_variables=state_variables,
             contract=contract,
             state_constraint=state_constraint,
+            module_names=module_names,
         ),
         encoding="utf-8",
     )
@@ -1777,6 +2236,7 @@ def _extract_full_graph(
             contract=contract,
             protocol_module=protocol_module,
             state_constraint=state_constraint,
+            module_names=module_names,
         ),
         encoding="utf-8",
     )
@@ -1794,18 +2254,34 @@ def _extract_full_graph(
         work,
         config.name,
         timeout_seconds,
-        workers=1,
+        workers=workers,
         check_deadlocks=False,
         dump_graph=graph_name,
     )
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
     summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
     if not tlc_ok:
-        summary["verdict"] = "timeout" if tlc.timed_out else "infrastructure_error"
+        resource_limit = (
+            "timeout_seconds" if tlc.timed_out else _resource_exhaustion(tlc)
+        )
+        summary["verdict"] = (
+            "resource_limit"
+            if resource_limit is not None
+            else "infrastructure_error"
+        )
+        if resource_limit is not None:
+            summary["resource_limit"] = resource_limit
         return None, summary
     graph_path = work / graph_name
-    if not graph_path.is_file() or graph_path.stat().st_size > 512 * 1024 * 1024:
+    if not graph_path.is_file():
         summary["verdict"] = "infrastructure_error"
+        return None, summary
+    graph_bytes = graph_path.stat().st_size
+    if graph_bytes > _MAX_GRAPH_BYTES:
+        summary["verdict"] = "resource_limit"
+        summary["resource_limit"] = "max_graph_bytes"
+        summary["graph_bytes"] = graph_bytes
+        summary["max_graph_bytes"] = _MAX_GRAPH_BYTES
         return None, summary
     try:
         graph = parse_dot_graph(graph_path.read_text(encoding="utf-8"))
@@ -1827,9 +2303,13 @@ def _extract_full_graph(
 
 def _classify_tlc(
     result: ProcessResult,
-) -> Literal["pass", "behavior_mismatch", "timeout", "infrastructure_error"]:
+) -> Literal[
+    "pass", "behavior_mismatch", "resource_limit", "infrastructure_error"
+]:
     if result.timed_out:
-        return "timeout"
+        return "resource_limit"
+    if _resource_exhaustion(result) is not None:
+        return "resource_limit"
     if result.exit_code == 0:
         return "pass"
     output = result.stdout + "\n" + result.stderr
@@ -1842,10 +2322,30 @@ def _classify_tlc(
 
 def _check_summary(result: ProcessResult, work: Path) -> dict[str, Any]:
     verdict = _classify_tlc(result)
-    return {
+    summary = {
         "verdict": verdict,
         **_process_summary(result, passed=verdict == "pass", work=work),
     }
+    resource_limit = (
+        "timeout_seconds" if result.timed_out else _resource_exhaustion(result)
+    )
+    if resource_limit is not None:
+        summary["resource_limit"] = resource_limit
+    return summary
+
+
+def _trace_inclusion_verdict(
+    inclusion: Mapping[str, Any],
+) -> Literal[
+    "pass", "behavior_mismatch", "resource_limit", "infrastructure_error"
+]:
+    """Convert one trace-inclusion result to a behavior verdict."""
+
+    if inclusion.get("complete") is True:
+        return "pass" if inclusion.get("included") is True else "behavior_mismatch"
+    if inclusion.get("resource_limit") is not None:
+        return "resource_limit"
+    return "infrastructure_error"
 
 
 def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
@@ -1871,6 +2371,7 @@ def evaluate_task_behavior(
     *,
     package_root: Path | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = 1,
 ) -> dict[str, Any]:
     """Compare finite source and wrapper behavior in both directions.
 
@@ -1880,6 +2381,8 @@ def evaluate_task_behavior(
     """
 
     _validate_timeout(timeout_seconds)
+    if workers < 1:
+        raise ValueError("workers must be positive")
     root = (package_root or package_root_from_manifest(manifest_path)).resolve()
     task, _ = validate_intake_task(manifest_path, package_root=root)
     if task.curator_status not in PROMPT_READY_STATUSES:
@@ -1888,6 +2391,29 @@ def evaluate_task_behavior(
     contract_file = _safe_package_file(contract_path, root, label="contract")
     config_file = _safe_package_file(finite_config_path, root, label="finite config")
     contract = load_model(contract_file, ObservableBehaviorContract)
+    validate_symmetry_config(
+        config_file.read_text(encoding="utf-8"),
+        contract,
+    )
+    small_configurations = [
+        configuration
+        for configuration in task.configurations
+        if configuration.kind == "small"
+    ]
+    if len(small_configurations) > 1:
+        raise ValueError("behavior comparison requires one small configuration")
+    if small_configurations:
+        public_config_file = _safe_package_file(
+            root / small_configurations[0].config,
+            root,
+            label="public finite config",
+        )
+        validate_symmetry_config(
+            public_config_file.read_text(encoding="utf-8"),
+            contract,
+        )
+    elif contract.wrapper_symmetry_operator is not None:
+        raise ValueError("behavior symmetry requires one small configuration")
     scope_file: Path | None = None
     if contract.shared_scope_module is not None:
         scope_file = _safe_package_file(
@@ -1926,14 +2452,26 @@ def evaluate_task_behavior(
     imported_paths = [path for path, _ in module_files]
     wrapper_paths = [path for path, _ in wrapper_modules]
     source_variable_names = contract.source_variable_names()
-    source_variables = _module_state_variables(
-        source_matches[0], source_variable_names, available_modules=imported_paths
+    source_root = _resolved_root_module(
+        source_matches[0], available_modules=imported_paths
     )
-    wrapper_variables = _module_state_variables(
+    wrapper_root_module = _resolved_root_module(
         expected_solution,
-        contract.variables,
         available_modules=[*wrapper_paths, *imported_paths],
     )
+    source_variables = _state_variables(
+        source_root, source_variable_names, source_matches[0]
+    )
+    wrapper_variables = _state_variables(
+        wrapper_root_module, contract.variables, expected_solution
+    )
+    # The source and the candidate may bind one model-valued name in different
+    # ways. Read both, so a declared constant takes an INSTANCE substitution
+    # and a defined operator takes a module-scoped TLC override.
+    module_names = {
+        contract.source_module: ModuleNames.of(source_root),
+        contract.wrapper_module: ModuleNames.of(wrapper_root_module),
+    }
     auxiliary_projection = (
         set(source_variables) != set(source_variable_names)
         or set(wrapper_variables) != set(contract.variables)
@@ -1961,17 +2499,13 @@ def evaluate_task_behavior(
         prefix=f"tlabench-behavior-{task.task_id}-"
     ) as raw:
         work = Path(raw)
-        copied = _copy_flat(module_files, work)
+        # A candidate can include a task-supplied public dependency. The flat
+        # copy skips a duplicate only when its bytes match the imported file.
+        # It rejects a changed copy as an ambiguous module.
+        copied = _copy_behavior_modules(module_files, wrapper_modules, work)
         wrapper_names = {
             PurePosixPath(relative).name for _, relative in wrapper_modules
         }
-        collisions = sorted(set(copied).intersection(wrapper_names))
-        if collisions:
-            raise ValueError(
-                "wrapper module collides with imported source module: "
-                + ", ".join(collisions)
-            )
-        _copy_flat(wrapper_modules, work)
         if scope_file is not None:
             if scope_file.name in copied or scope_file.name in wrapper_names:
                 raise ValueError(
@@ -1996,6 +2530,8 @@ def evaluate_task_behavior(
                 finite_config=finite_config,
                 state_constraint=contract.source_state_constraint,
                 timeout_seconds=timeout_seconds,
+                workers=workers,
+                module_names=module_names,
             )
             wrapper_graph, wrapper_graph_result = _extract_full_graph(
                 toolchain=toolchain,
@@ -2007,6 +2543,8 @@ def evaluate_task_behavior(
                 finite_config=finite_config,
                 state_constraint=contract.wrapper_state_constraint,
                 timeout_seconds=timeout_seconds,
+                workers=workers,
+                module_names=module_names,
             )
             graph_pairs = (
                 (
@@ -2038,18 +2576,18 @@ def evaluate_task_behavior(
                         target_graph,
                         contract.variables,
                         allow_stuttering=contract.allow_stuttering,
+                        max_product_states=(
+                            SCORED_EVALUATOR_PROFILE.max_product_states
+                        ),
                     )
                     check["trace_inclusion"] = inclusion
-                    if inclusion.get("complete") is not True:
-                        check["verdict"] = "infrastructure_error"
-                        check["passed"] = False
-                    else:
-                        check["verdict"] = (
-                            "pass"
-                            if inclusion["included"]
-                            else "behavior_mismatch"
-                        )
-                        check["passed"] = inclusion["included"]
+                    check["verdict"] = _trace_inclusion_verdict(inclusion)
+                    check["passed"] = check["verdict"] == "pass"
+                elif "resource_limit" in {
+                    source_result.get("verdict"),
+                    target_result.get("verdict"),
+                }:
+                    check["verdict"] = "resource_limit"
                 checks[check_name] = check
         else:
             for check_name, wrapper_name, source, target, constraint in directions:
@@ -2061,6 +2599,7 @@ def evaluate_task_behavior(
                         target_module=target,
                         contract=contract,
                         source_state_constraint=constraint,
+                        module_names=module_names,
                     ),
                     encoding="utf-8",
                 )
@@ -2101,6 +2640,12 @@ def evaluate_task_behavior(
                         configured_behavior_substitutions=(
                             contract.configured_behavior_substitutions
                         ),
+                        module_names=module_names,
+                        symmetry_operator=(
+                            "BehaviorSymmetry"
+                            if _symmetry_operator(contract, source) is not None
+                            else None
+                        ),
                     ),
                     encoding="utf-8",
                 )
@@ -2120,7 +2665,7 @@ def evaluate_task_behavior(
                         work,
                         cfg_name,
                         timeout_seconds,
-                        workers=1,
+                        workers=workers,
                         check_deadlocks=False,
                     )
                     check["tlc"] = _check_summary(tlc, work)

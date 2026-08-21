@@ -54,16 +54,12 @@ progress. `O12` permutes resources only.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
 - Constants: `Clients`, `Resources`
-- Variables: `V3`, `V1`, `V2`
-- Actions: `A2(c, S)`, `A1(c, S)`, `A3(c, S)`, `A4`
-- Operators: `SchedulingAllocatorAssumptions`, `O13`, `O8(S)`,
-  `O5(seq, i)`, `O15`, `O10(f)`, `O16`, `Init`, `Next`,
-  `O7`, `O1`, `O11`, `O14`,
-  `O9(i)`, `O2`, `O4`,
-  `O3`, `O6`, `O12`
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1(c, S)`, `A2(c, S)`, `A3(c, S)`, `A4`
+- Operators: `Init`, `Next`, `O1`, `O10(f)`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O2`, `O3`, `O4`, `O5(seq, i)`, `O6`, `O7`, `O8(S)`, `O9(i)`
 
 ## Deliverables
 

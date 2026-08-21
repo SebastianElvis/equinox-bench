@@ -69,17 +69,12 @@ checking.
 
 ## Observable Interface
 
-Expose exactly these source names and arities:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `MaxHandler`
-- Variables: `V4`, `V5`, `V3`, `V2`, `V1`
-- Actions: `A6(w)`, `A7(w)`, `A5`,
-  `A2`, `A3`, `A4`, `A1`
-- Operators: `O3`, `vars`, `Init`, `Next`, `O1`, `Spec`, `O6`,
-  `O4`, `O2`, `O5`
-
-Auxiliary state and helper operators are allowed, but they must not change the
-projected behavior of the required state and actions.
+- Constants: `MaxHandler`, `N`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1`, `A2`, `A3`, `A4`, `A5`, `A6(w)`, `A7(w)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `Spec`
 
 ## Deliverables
 

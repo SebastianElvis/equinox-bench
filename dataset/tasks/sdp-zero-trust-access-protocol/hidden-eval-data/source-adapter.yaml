@@ -52,6 +52,26 @@ variables:
 - V38
 - V39
 - V40
+config_scope_operators:
+  const_1645172937699121000: '[IP |-> 12, Port |-> 8000]'
+  const_1645172937699122000: 'TRUE'
+  const_1645172937699123000: '1024'
+  const_1645172937699124000: '65536'
+  const_1645172937699125000: '65535'
+  const_1645172937699126000: '[SrcIp |-> 11]'
+  const_1645172937699127000: '[LoginID |-> 1, Key |-> 44, SrcIp |-> 11]'
+  const_1645172937699128000: '2024'
+  const_1645172937699129000: '[IP |-> 22, Port |-> 80]'
+config_scope_substitutions:
+  SDPSvrCfg: const_1645172937699121000
+  NAT_FLAG: const_1645172937699122000
+  USER_BASEPORT: const_1645172937699123000
+  MATCH_ANY: const_1645172937699124000
+  UNKNOWN_AUTH_ID: const_1645172937699125000
+  AttackerCfg: const_1645172937699126000
+  ClientCfg: const_1645172937699127000
+  ATTACKER_BASEPORT: const_1645172937699128000
+  SvrCfg: const_1645172937699129000
 init_operator: Init
 next_operator: Next
 allow_stuttering: true

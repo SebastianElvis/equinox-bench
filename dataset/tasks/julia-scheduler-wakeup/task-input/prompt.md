@@ -97,21 +97,12 @@ also find no deadlock in the concrete instance.
 
 ## Observable Interface
 
-Expose exactly these source names. The candidate behavior entry points are
-`Init` and `Next`:
+Expose exactly these required names and signatures.
 
-- Concrete instance operators: `O11`, `O7`, `O3`
-- Variables and tuple: `V5`, `V3`, `V2`, `V4`, `V1`, `vars`
-- Set and count operators: `O8`, `O12(p)`, `O5`, `O10(acc, S)`,
-  `O4`
-- State predicates: `O1(t)`, `O9`, `O13`, `Init`
-- Wake operators and actions: `O2(p)`, `A9(p)`, `O14(p)`
-- Main actions: `A5`, `A1`, `A6`, `A7`,
-  `A8`, `A3`, `A4`, `Next`
-- Specification and properties: `Spec`, `A2`, `O6`
-
-Do not rename or omit any listed variable, action, or operator. You may add
-helper operators and auxiliary variables.
+- Constants: none
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1`, `A2`, `A3`, `A4`, `A5`, `A6`, `A7`, `A8`, `A9(p)`
+- Operators: `Init`, `Next`, `O1(t)`, `O10(acc, S)`, `O11`, `O12(p)`, `O13`, `O14(p)`, `O2(p)`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

@@ -36,67 +36,67 @@ proposal or self-promotion behavior.
 
 ## Transitions
 
-`Consensus(s)` chooses an arbitrary pending proposal in an uncommitted slot and
-stores its value permanently in `V1[s]`.
+The consensus step for a slot chooses an arbitrary pending proposal in an
+uncommitted slot. It stores the proposal value permanently in `V1` at that
+slot.
 
-`PromoteSelf(q)` applies while `q` has no learned privileged slot. It chooses a
-bounded candidate slot no greater than the highest proposed slot, or the slot
-after the highest committed slot when no proposal exists. If the preceding
-`Gamma - 1` slots are committed and are neutral or marked with `q`'s current
-identity and epoch, it submits a command marked with `q`; otherwise it submits
-a neutral command. This proposal does not exercise an existing privilege. The
-transition advances `V3[q]`.
+A self-promotion step applies while a proposer has no learned privileged slot.
+It chooses a bounded candidate slot no greater than the highest proposed slot.
+When no proposal exists, it can instead choose the slot after the highest
+committed slot. If the preceding `Gamma - 1` slots are committed and are
+neutral or marked with that proposer's current identity and epoch, the step
+submits a command marked with that proposer. Otherwise, it submits a neutral
+command. This proposal does not exercise an existing privilege. The step
+advances `V3` for that proposer.
 
-`ProposePrivileged(p)` applies when `p` has a learned privileged slot. It
-proposes a command in the slot immediately after `V3[p]`, marks the
-value with `p` and its current epoch, records that this proposal exercised
-privilege, and requires the slot to be no more than `Gamma` past
-`V2[p]`.
+A privileged-proposal step applies when a proposer has a learned privileged
+slot. It proposes a command in the slot immediately after that proposer's
+entry in `V3`. It marks the value with the proposer and its current epoch. It
+also records that the proposal exercised privilege. The selected slot must be
+no more than `Gamma` past that proposer's entry in `V2`.
 
-`VerifyChosenProposal(p)` examines the most recent proposed slot and up to the
-preceding `Gamma - 1` slots. If it finds a committed value marked with `p` and
-the current epoch after the last learned slot, it advances `V2[p]`.
+A chosen-proposal verification step examines the most recent proposed slot and
+up to the preceding `Gamma - 1` slots. If it finds a committed value that has
+the proposer's identity and current epoch after the last learned slot, it
+advances `V2` for that proposer.
 
-`Reset(p)` models a fail-stop followed by restart, or voluntary privilege
-yielding. It removes `p` from `V3` and `V2` and increments its
-epoch when the next bounded epoch exists. Proposals and committed values stay
-unchanged. `Terminated` is a stuttering marker enabled when finite slot or
-epoch exhaustion leaves no consensus, proposer, verification, or reset action
-enabled. `Next` is the disjunction of these transitions.
+A reset step models a fail-stop followed by restart, or voluntary privilege
+yielding. It removes the proposer from `V3` and `V2`. It increments the
+proposer's epoch when the next bounded epoch exists. Proposals and committed
+values stay unchanged. A termination step is a stuttering marker. It is
+enabled when finite slot or epoch exhaustion leaves no consensus, proposal,
+verification, or reset step enabled. `Next` is the disjunction of these
+transitions.
 
 ## Faults
 
-`Reset(p)` models proposer crash/recovery and loss of transient privilege
-knowledge. The abstract single-value consensus service itself satisfies
-agreement and is not given a failure model. Message loss, Byzantine behavior,
-and explicit negative acknowledgments are outside this model.
+The reset step models proposer crash and recovery. It also models loss of
+transient privilege knowledge. The abstract single-value consensus service
+satisfies agreement and has no failure model. Message loss, Byzantine
+behavior, and explicit negative acknowledgments are outside this model.
 
 ## Fairness
 
-`Spec` permits stuttering and adds no fairness condition.
+The behavior specification permits stuttering and adds no fairness condition.
 
 ## Properties
 
-`TypeOK` checks all partial maps, proposal records, committed triples, and
-bounded epochs. `PrivilegedProposerSeparation` prevents distinct marked
+The type invariant checks all partial maps, proposal records, committed
+triples, and bounded epochs. One separation property prevents distinct marked
 proposers or epochs within the preceding `Gamma - 1` slots of a marked commit.
-`SingularityOfExercisedPrivilege` allows at most one privileged proposal in a
-slot. `LastChosenOffsetSeparation` keeps learned privileged positions for
-distinct proposers at least `Gamma` slots apart. `WidestGapInLog` prevents a
-run of `Gamma` uncommitted slots before any committed slot beyond `Gamma`.
+A singularity property allows at most one privileged proposal in a slot. A
+learned-position property keeps privileged positions for distinct proposers
+at least `Gamma` slots apart. A gap property prevents a run of `Gamma`
+uncommitted slots before any committed slot beyond `Gamma`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Proposers`, `Commands`, `Gamma`, `Null`, `MaxSlot`, `MaxTheta`
-- Variables: `V4`, `V1`, `V5`, `V3`, `V2`
-- Actions: `Consensus(s)`, `PromoteSelf(q)`, `ProposePrivileged(p)`,
-  `VerifyChosenProposal(p)`, `Reset(p)`, `Terminated`
-- Operators: `O1`, `O2`, `O3`, `Init`, `Next`, `Spec`,
-  `TypeOK`, `PrivilegedProposerSeparation`,
-  `SingularityOfExercisedPrivilege`, `LastChosenOffsetSeparation`,
-  `WidestGapInLog`
+- Constants: `Commands`, `Gamma`, `MaxSlot`, `MaxTheta`, `Null`, `Proposers`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`
 
 ## Deliverables
 

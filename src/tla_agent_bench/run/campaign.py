@@ -8,8 +8,9 @@ subprocesses, the same way it starts the evaluator container.
 
 The order is fixed. The task set comes first, because the controls calibrate
 over it. The controls come next, because the audit reads their records. The
-macros come after the audit, because the completed plan lists the macro file
-as an expected artifact.
+candidate-structure record comes after the audit, because it reads the fresh
+run and submission records. The macros come last, because they read that
+record and the completed plan lists the macro file as an expected artifact.
 """
 
 from __future__ import annotations
@@ -28,6 +29,20 @@ from . import finalize
 CONTROLS = (
     ("positive_controls", "calibrate-references", "a built positive control did not pass"),
     ("negative_controls", "calibrate-controls", "a built negative control was not detected"),
+)
+
+#: The paper records that the macro generator reads. Keep this list here so
+#: `finalize-campaign --records` does not fall back to `paper/records`.
+MACRO_INPUTS = (
+    ("audit", finalize.RECORD_NAMES["audit"]),
+    ("summary", finalize.RECORD_NAMES["summary"]),
+    ("findings", finalize.RECORD_NAMES["findings"]),
+    ("insights", finalize.RECORD_NAMES["insights"]),
+    ("runs", finalize.RECORD_NAMES["runs"]),
+    ("process", finalize.RECORD_NAMES["process"]),
+    ("structure", "clean-candidate-structure.json"),
+    ("positive-controls", finalize.RECORD_NAMES["positive_controls"]),
+    ("negative-controls", finalize.RECORD_NAMES["negative_controls"]),
 )
 
 
@@ -56,6 +71,30 @@ def calibrate_controls(
             continue
         if _command("tlacurator", command, *task_paths, "--output", str(output)):
             print(f"note: {note}; see the audit", flush=True)
+
+
+def generate_analysis_records(records: Path, task_root: Path) -> None:
+    """Generate the analysis records in dependency order."""
+
+    if _command(
+        "tlaanalysis",
+        "candidate-structure",
+        str(records / finalize.RECORD_NAMES["submissions"]),
+        str(records / finalize.RECORD_NAMES["runs"]),
+        "--task-root",
+        str(task_root),
+        "--output",
+        str(records / "clean-candidate-structure.json"),
+    ):
+        raise RuntimeError("the candidate-structure generator failed")
+    macro_arguments = ["tlaanalysis", "macros"]
+    for option, name in MACRO_INPUTS:
+        macro_arguments.extend((f"--{option}", str(records / name)))
+    macro_arguments.extend(
+        ("--output", str(records / "results-macros.tex"))
+    )
+    if _command(*macro_arguments):
+        raise RuntimeError("the paper macro generator failed")
 
 
 def run_campaign(
@@ -89,8 +128,7 @@ def run_campaign(
     )
 
     audit = finalize.finalize_campaign(roots, **settings)
-    if _command("tlaanalysis", "macros"):
-        raise RuntimeError("the paper macro generator failed")
+    generate_analysis_records(records, task_root)
     complete_plan(
         plan_path=records / finalize.RECORD_NAMES["plan"],
         audit_path=records / finalize.RECORD_NAMES["audit"],

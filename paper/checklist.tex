@@ -20,7 +20,8 @@
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
     \item[] Justification: Appendix~\ref{sec:limitations} discusses the finite
-    scope, sampling and contamination limits, and lack of behavior feedback.
+    scope, contamination and association limits, dependence on finite
+    configurations, and evaluator coverage.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper.
@@ -74,7 +75,7 @@
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerNo{}
     \item[] Justification: The repository contains the tasks, code, run records,
-    and reproduction commands, but the review version does not yet provide an
+    and reproduction commands. The review package does not provide an
     anonymous artifact link.
     \item[] Guidelines:
     \begin{itemize}
@@ -106,7 +107,7 @@
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
     \item[] Justification: Section~\ref{sec:setup} defines task-clustered 95\%
-    percentile intervals from 10,000 hierarchical bootstrap samples and states
+    percentile intervals from 10,000 task-clustered bootstrap samples and states
     that the tasks are not a probability sample of all protocols.
     \item[] Guidelines:
     \begin{itemize}
@@ -240,9 +241,8 @@
     \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
     %this research?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:setup} identifies all four AI agents,
-    their command-line interfaces and reasoning settings, and their role in
-    generating the evaluated TLA+ submissions.
+    \item[] Justification: Section~\ref{sec:setup} identifies all four evaluated AI
+    agent configurations and gives their pass@3 evaluation settings.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.

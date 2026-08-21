@@ -81,4 +81,4 @@ Expose exactly:
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+. The
-supplied `SchedulingAllocator` module may be instantiated.
+supplied scheduling-allocator module may be instantiated.

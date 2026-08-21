@@ -153,6 +153,55 @@ def _public_aliases(package_root: Path) -> dict[str, dict[str, str]]:
     return aliases
 
 
+def _candidate_behavior_operators(package_root: Path) -> set[str]:
+    """Read the candidate-side initialization and next-state operators."""
+
+    contract_path = package_root / SOURCE_ADAPTER
+    if not contract_path.is_file():
+        return set()
+    raw = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        return set()
+    operators = {
+        str(raw[field])
+        for field in ("init_operator", "next_operator")
+        if isinstance(raw.get(field), str) and raw[field]
+    }
+    if any(not _is_declarable(name) for name in operators):
+        raise ValueError("candidate behavior operators must be identifiers")
+    return operators
+
+
+def source_declaration_names(package_root: Path) -> frozenset[str]:
+    """Return every source declaration name that SANY resolves for a task."""
+
+    package_root = package_root.resolve()
+    task, _ = validate_intake_task(
+        package_root / TASK_MANIFEST, package_root=package_root
+    )
+    module_files = _imported_module_files(task, package_root)
+    root_name = PurePosixPath(task.source_record.root).name
+    root_path = next(
+        (path for path, _ in module_files if path.name == root_name), None
+    )
+    if root_path is None:
+        raise ValueError(f"root module is missing: {task.source_record.root}")
+    search_paths = tuple(dict.fromkeys(path.parent for path, _ in module_files))
+    semantics = read_module(root_path, search_paths=search_paths)
+    return frozenset(
+        name
+        for module in semantics.modules.values()
+        for name in (
+            module.name,
+            *module.constants,
+            *module.variables,
+            *module.instance_names,
+            *module.statements,
+            *(item.name for item in module.definitions),
+        )
+    )
+
+
 def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
     """Return an interface record and the notes a curator must review."""
 
@@ -239,6 +288,10 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
         and not item.local
         and public("operators", item.name) is not None
     ]
+    # The adapter names the candidate-side behavior API. The source can expose
+    # it under a different path or alias, so it is not always in the source
+    # definition list above. A candidate must still define these two names.
+    operators.extend(_candidate_behavior_operators(package_root))
     missing = [name for name in ("Init", "Next", "Spec") if name not in definitions]
     if missing:
         notes.append("the root module defines no " + ", ".join(f"`{n}`" for n in missing))
@@ -256,7 +309,7 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
                 if alias is not None
             ),
             "actions": sorted(actions),
-            "operators": sorted(operators),
+            "operators": sorted(set(operators)),
         },
     }
     InterfaceRecord.model_validate(record)

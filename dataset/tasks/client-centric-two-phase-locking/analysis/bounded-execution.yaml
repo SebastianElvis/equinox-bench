@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: cd2a9f9336067a5bf033ff21f55f6f04824067a18aee311abd5b23622a4fa160
+  interface_sha256: 24a65db2864f5c977af942f2ee3c7246a395b3e753ff7a7c0853c0b0e5d24066
   source_record_sha256: c867e9e032db2998f972b967a89819f14813703e5317250089d05ff86ccc556d
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - ClientCentric2PL_MC.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 9
-    operators: 4
+    operators: 6
     variables: 8
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.5112813750747591
+  duration_seconds: 0.16035620801267214
   exhaustive: true
   exit_code: 0
   passed: true
@@ -105,7 +105,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.5112813750747591
+  duration_seconds: 0.16035620801267214
   entry_module: ClientCentric2PL_MC.tla
   exhaustive: true
   exit_code: 0
@@ -175,64 +175,64 @@ tlc:
   attempted: true
   config: ClientCentric2PL_MC.cfg
   distinct_states: 49884
-  duration_seconds: 4.299376042094082
+  duration_seconds: 1.4485033329983708
   entry_module: ClientCentric2PL_MC.tla
   exhaustive: true
   exit_code: 0
   passed: true
   states_found: 201051
   stderr_tail: ''
-  stdout_tail: "852\n  ||||||||||||||line 14, col 21 to line 14, col 59 of module\
-    \ Util: 64852\n  |||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
-    \ 74356\n  |||||||||||||||line 14, col 34 to line 14, col 44 of module Util: 64852\n\
-    \  ||||||||||||line 65, col 48 to line 65, col 48 of module ClientCentric: 64852\n\
-    \  |||||||||||line 66, col 12 to line 71, col 36 of module ClientCentric: 57572\n\
-    \  ||||||||||||line 66, col 15 to line 66, col 48 of module ClientCentric: 57572\n\
-    \  ||||||||||||line 67, col 15 to line 69, col 68 of module ClientCentric: 31986\n\
-    \  |||||||||||||line 68, col 15 to line 69, col 68 of module ClientCentric: 116836\n\
-    \  ||||||||||||||line 68, col 18 to line 68, col 97 of module ClientCentric: 116836\n\
+  stdout_tail: "4828\n  ||||||||||||||line 14, col 21 to line 14, col 59 of module\
+    \ Util: 64828\n  |||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
+    \ 74332\n  |||||||||||||||line 14, col 34 to line 14, col 44 of module Util: 64828\n\
+    \  ||||||||||||line 65, col 48 to line 65, col 48 of module ClientCentric: 64828\n\
+    \  |||||||||||line 66, col 12 to line 71, col 36 of module ClientCentric: 57560\n\
+    \  ||||||||||||line 66, col 15 to line 66, col 48 of module ClientCentric: 57560\n\
+    \  ||||||||||||line 67, col 15 to line 69, col 68 of module ClientCentric: 31974\n\
+    \  |||||||||||||line 68, col 15 to line 69, col 68 of module ClientCentric: 116788\n\
+    \  ||||||||||||||line 68, col 18 to line 68, col 97 of module ClientCentric: 116788\n\
     \  |||||||||||||||line 68, col 18 to line 68, col 64 of module ClientCentric:\
-    \ 116836\n  ||||||||||||||||line 68, col 18 to line 68, col 35 of module ClientCentric:\
-    \ 116836\n  ||||||||||||||||line 68, col 40 to line 68, col 64 of module ClientCentric:\
-    \ 58418\n  |||||||||||||||line 68, col 69 to line 68, col 97 of module ClientCentric:\
-    \ 31986\n  ||||||||||||||line 69, col 18 to line 69, col 68 of module ClientCentric:\
-    \ 28786\n  |||||||||||||||line 53, col 48 to line 53, col 96 of module ClientCentric:\
-    \ 28786\n  ||||||||||||||||line 53, col 48 to line 53, col 70 of module ClientCentric:\
-    \ 28786\n  |||||||||||||||||line 14, col 21 to line 14, col 59 of module Util:\
-    \ 28786\n  ||||||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
-    \ 81684\n  ||||||||||||||||||line 14, col 34 to line 14, col 44 of module Util:\
-    \ 28786\n  ||||||||||||||||line 53, col 74 to line 53, col 96 of module ClientCentric:\
-    \ 28786\n  |||||||||||||||||line 14, col 21 to line 14, col 59 of module Util:\
-    \ 28786\n  ||||||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
-    \ 81684\n  ||||||||||||||||||line 14, col 34 to line 14, col 44 of module Util:\
-    \ 28786\n  |||||||||||||||line 69, col 52 to line 69, col 56 of module ClientCentric:\
-    \ 28786\n  |||||||||||||line 67, col 28 to line 67, col 48 of module ClientCentric:\
-    \ 31986\n  ||||||||||||||line 19, col 16 to line 19, col 38 of module Util: 31986:148822\n\
-    \  |||||||||||||||line 19, col 17 to line 19, col 20 of module Util: 116836\n\
-    \  |||||||||||||||line 19, col 30 to line 19, col 37 of module Util: 31986\n \
-    \ ||||||||||||line 71, col 15 to line 71, col 36 of module ClientCentric: 31986\n\
-    \  ||||||||||line 64, col 14 to line 64, col 15 of module ClientCentric: 52820\n\
-    \  |||||||||line 83, col 33 to line 83, col 41 of module ClientCentric: 52820\n\
-    \  ||||||||line 83, col 73 to line 83, col 103 of module ClientCentric: 63798\n\
-    \  |||||||||line 19, col 16 to line 19, col 38 of module Util: 63798:116618\n\
-    \  ||||||||||line 19, col 17 to line 19, col 20 of module Util: 52820\n  ||||||||||line\
-    \ 19, col 30 to line 19, col 37 of module Util: 63798\n  ||||||line 86, col 79\
-    \ to line 86, col 111 of module ClientCentric: 63798:224548\n  |||line 138, col\
-    \ 36 to line 138, col 70 of module ClientCentric: 63798\n  ||||line 48, col 14\
-    \ to line 48, col 83 of module ClientCentric: 63798\n  |||||line 48, col 46 to\
-    \ line 48, col 83 of module ClientCentric: 77080\n  |||||line 48, col 27 to line\
-    \ 48, col 43 of module ClientCentric: 63798\n  ||||line 49, col 6 to line 49,\
-    \ col 31 of module ClientCentric: 63798\n  |line 234, col 22 to line 234, col\
+    \ 116788\n  ||||||||||||||||line 68, col 18 to line 68, col 35 of module ClientCentric:\
+    \ 116788\n  ||||||||||||||||line 68, col 40 to line 68, col 64 of module ClientCentric:\
+    \ 58394\n  |||||||||||||||line 68, col 69 to line 68, col 97 of module ClientCentric:\
+    \ 31974\n  ||||||||||||||line 69, col 18 to line 69, col 68 of module ClientCentric:\
+    \ 28780\n  |||||||||||||||line 53, col 48 to line 53, col 96 of module ClientCentric:\
+    \ 28780\n  ||||||||||||||||line 53, col 48 to line 53, col 70 of module ClientCentric:\
+    \ 28780\n  |||||||||||||||||line 14, col 21 to line 14, col 59 of module Util:\
+    \ 28780\n  ||||||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
+    \ 81666\n  ||||||||||||||||||line 14, col 34 to line 14, col 44 of module Util:\
+    \ 28780\n  ||||||||||||||||line 53, col 74 to line 53, col 96 of module ClientCentric:\
+    \ 28780\n  |||||||||||||||||line 14, col 21 to line 14, col 59 of module Util:\
+    \ 28780\n  ||||||||||||||||||line 14, col 47 to line 14, col 59 of module Util:\
+    \ 81666\n  ||||||||||||||||||line 14, col 34 to line 14, col 44 of module Util:\
+    \ 28780\n  |||||||||||||||line 69, col 52 to line 69, col 56 of module ClientCentric:\
+    \ 28780\n  |||||||||||||line 67, col 28 to line 67, col 48 of module ClientCentric:\
+    \ 31974\n  ||||||||||||||line 19, col 16 to line 19, col 38 of module Util: 31974:148762\n\
+    \  |||||||||||||||line 19, col 17 to line 19, col 20 of module Util: 116788\n\
+    \  |||||||||||||||line 19, col 30 to line 19, col 37 of module Util: 31974\n \
+    \ ||||||||||||line 71, col 15 to line 71, col 36 of module ClientCentric: 31974\n\
+    \  ||||||||||line 64, col 14 to line 64, col 15 of module ClientCentric: 52808\n\
+    \  |||||||||line 83, col 33 to line 83, col 41 of module ClientCentric: 52808\n\
+    \  ||||||||line 83, col 73 to line 83, col 103 of module ClientCentric: 63795\n\
+    \  |||||||||line 19, col 16 to line 19, col 38 of module Util: 63795:116603\n\
+    \  ||||||||||line 19, col 17 to line 19, col 20 of module Util: 52808\n  ||||||||||line\
+    \ 19, col 30 to line 19, col 37 of module Util: 63795\n  ||||||line 86, col 79\
+    \ to line 86, col 111 of module ClientCentric: 63795:224542\n  |||line 138, col\
+    \ 36 to line 138, col 70 of module ClientCentric: 63795\n  ||||line 48, col 14\
+    \ to line 48, col 83 of module ClientCentric: 63795\n  |||||line 48, col 46 to\
+    \ line 48, col 83 of module ClientCentric: 77077\n  |||||line 48, col 27 to line\
+    \ 48, col 43 of module ClientCentric: 63795\n  ||||line 49, col 6 to line 49,\
+    \ col 31 of module ClientCentric: 63795\n  |line 234, col 22 to line 234, col\
     \ 33 of module ClientCentric2PL: 49884\n  |line 234, col 36 to line 234, col 49\
     \ of module ClientCentric2PL: 49884\n  ||line 227, col 19 to line 227, col 35\
     \ of module ClientCentric2PL: 49884\n  |||line 17, col 13 to line 17, col 37 of\
-    \ module Util: 49884:509836\n  ||||line 17, col 15 to line 17, col 18 of module\
+    \ module Util: 49884:509830\n  ||||line 17, col 15 to line 17, col 18 of module\
     \ Util: 99768\n  ||||line 17, col 28 to line 17, col 35 of module Util: 49884\n\
     \  |||line 227, col 25 to line 227, col 34 of module ClientCentric2PL: 49884\n\
     End of statistics.\n201051 states generated, 49884 distinct states found, 0 states\
     \ left on queue.\nThe depth of the complete state graph search is 37.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and\
-    \ the 95th percentile is 3).\nFinished in 03s at (2026-08-02 08:58:09)\n"
+    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and\
+    \ the 95th percentile is 3).\nFinished in 01s at (2026-08-12 20:17:44)\n"
   timed_out: false
   violation: null
 toolchain:

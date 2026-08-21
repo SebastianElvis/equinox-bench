@@ -72,6 +72,10 @@
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
 \input{records/results-macros}
+\ifResultPreview
+  \PackageError{equinox}{The result macros are a preview}{Generate the
+  audited pass@3 result macros before this build.}
+\fi
 
 \title{EQUINOX: Benchmarking Natural-Language-to-TLA+ Formalization\\
 by Bounded Equivalence}
@@ -103,7 +107,7 @@ by Bounded Equivalence}
 
 \input{sections/results}
 
-\input{sections/conclusion}
+\input{sections/discussion}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
@@ -115,6 +119,10 @@ by Bounded Equivalence}
 \input{sections/appendix-design}
 \input{sections/appendix-setup}
 \input{sections/appendix-results}
+
+% Put the full generated inventories after the analytical appendices. The
+% tables use dedicated float pages and remain part of Appendix C.
+\input{tables/source-inventory}
 
 \clearpage
 \input{checklist}

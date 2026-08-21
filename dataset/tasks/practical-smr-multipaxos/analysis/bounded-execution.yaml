@@ -1,17 +1,17 @@
 checks:
   action_coverage_observed: true
-  original_tlc: false
+  original_tlc: true
   package: true
   required_action_reachability: null
   required_api: true
   sany: true
-  state_reached: false
+  state_reached: true
 diagnostic_only: true
-diagnostic_passed: false
+diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 83bb0bd2652885d4ba2baecd610d2e53b98d355aa91866821e80375a9f99c9bf
+  interface_sha256: b24626887c586861e32b6a0a6bc7aa84d75720633433b3d688f2ffd1445a7234
   source_record_sha256: d6a1289fb29ebcdba232bdc65a513a374e13046c8d2fee1ba67f6f237d4eaed9
 kind: source_module_build_probe
 limitations:
@@ -23,10 +23,10 @@ limits:
   configs:
   - specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
   - specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -50,14 +50,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 4
-    operators: 12
+    operators: 14
     variables: 5
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.6438614169601351
+  duration_seconds: 0.16264583400334232
   exhaustive: true
   exit_code: 0
   passed: true
@@ -105,7 +105,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.6438614169601351
+  duration_seconds: 0.16264583400334232
   entry_module: MultiPaxos_MC.tla
   exhaustive: true
   exit_code: 0
@@ -161,70 +161,72 @@ source_validation:
   valid: true
 task_id: practical-smr-multipaxos
 tlc:
-- action_counts: {}
+- action_counts:
+    Init: 1
+    Terminating: 2851872
+    rloop: 98561308
   attempted: true
   config: specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
-  distinct_states: null
-  duration_seconds: 600.0455776250456
+  distinct_states: 37078209
+  duration_seconds: 389.2442387499905
   entry_module: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
-  exhaustive: false
-  exit_code: null
-  passed: false
-  states_found: null
+  exhaustive: true
+  exit_code: 0
+  passed: true
+  states_found: 101413181
   stderr_tail: ''
-  stdout_tail: " 32 to line 43, col 47 of module MultiPaxos_MC: 1314024\n  ||||||||line\
-    \ 60, col 25 to line 60, col 32 of module MultiPaxos_MC: 1314024\n  |||||||line\
-    \ 60, col 37 to line 60, col 61 of module MultiPaxos_MC: 1314024\n  ||||||||line\
-    \ 52, col 14 to line 54, col 64 of module MultiPaxos_MC: 1314024\n  |||||||||line\
-    \ 53, col 21 to line 54, col 64 of module MultiPaxos_MC: 2628048\n  ||||||||||line\
-    \ 53, col 25 to line 53, col 52 of module MultiPaxos_MC: 2628048\n  |||||||||||line\
-    \ 53, col 25 to line 53, col 29 of module MultiPaxos_MC: 2628048\n  |||||||||||line\
-    \ 53, col 34 to line 53, col 52 of module MultiPaxos_MC: 1314024\n  ||||||||||line\
-    \ 54, col 24 to line 54, col 64 of module MultiPaxos_MC: 2628048\n  |||||||||||line\
-    \ 54, col 47 to line 54, col 64 of module MultiPaxos_MC: 1314024\n  |||||||||||line\
-    \ 54, col 33 to line 54, col 44 of module MultiPaxos_MC: 2628048\n  |||||||||line\
-    \ 52, col 27 to line 52, col 34 of module MultiPaxos_MC: 1314024\n  ||||||||line\
-    \ 55, col 9 to line 55, col 41 of module MultiPaxos_MC: 1314024\n  |||||||||line\
-    \ 55, col 12 to line 55, col 16 of module MultiPaxos_MC: 1314024\n  |||||||||line\
-    \ 55, col 34 to line 55, col 41 of module MultiPaxos_MC: 876016\n  ||||||||line\
-    \ 60, col 60 to line 60, col 60 of module MultiPaxos_MC: 1314024\n  ||||||line\
-    \ 59, col 17 to line 59, col 29 of module MultiPaxos_MC: 438008\n  ||||line 70,\
-    \ col 30 to line 70, col 34 of module MultiPaxos_MC: 2628048\n  |||line 71, col\
-    \ 16 to line 71, col 35 of module MultiPaxos_MC: 438008\n  ||||line 63, col 5\
-    \ to line 65, col 68 of module MultiPaxos_MC: 438008\n  |||||line 64, col 9 to\
-    \ line 65, col 68 of module MultiPaxos_MC: 3942072\n  ||||||line 64, col 10 to\
-    \ line 64, col 42 of module MultiPaxos_MC: 3942072\n  |||||||line 64, col 10 to\
-    \ line 64, col 24 of module MultiPaxos_MC: 3942072\n  ||||||||line 43, col 19\
-    \ to line 45, col 46 of module MultiPaxos_MC: 3942072\n  |||||||||line 44, col\
-    \ 25 to line 45, col 46 of module MultiPaxos_MC: 17712090\n  ||||||||||line 44,\
-    \ col 28 to line 44, col 51 of module MultiPaxos_MC: 17712090\n  ||||||||||line\
-    \ 45, col 28 to line 45, col 46 of module MultiPaxos_MC: 7884144\n  |||||||||line\
-    \ 43, col 32 to line 43, col 47 of module MultiPaxos_MC: 3942072\n  ||||||||line\
-    \ 64, col 22 to line 64, col 23 of module MultiPaxos_MC: 3942072\n  |||||||line\
-    \ 64, col 28 to line 64, col 42 of module MultiPaxos_MC: 3942072\n  ||||||||line\
-    \ 39, col 19 to line 41, col 46 of module MultiPaxos_MC: 3942072\n  |||||||||line\
-    \ 40, col 25 to line 41, col 46 of module MultiPaxos_MC: 9882414\n  ||||||||||line\
-    \ 40, col 28 to line 40, col 51 of module MultiPaxos_MC: 9882414\n  ||||||||||line\
-    \ 41, col 28 to line 41, col 46 of module MultiPaxos_MC: 7884144\n  |||||||||line\
-    \ 39, col 32 to line 39, col 47 of module MultiPaxos_MC: 3942072\n  ||||||||line\
-    \ 64, col 40 to line 64, col 41 of module MultiPaxos_MC: 3942072\n  ||||||line\
-    \ 65, col 17 to line 65, col 67 of module MultiPaxos_MC: 666090\n  |||||||line\
-    \ 65, col 17 to line 65, col 40 of module MultiPaxos_MC: 666090\n  ||||||||line\
-    \ 49, col 28 to line 49, col 67 of module MultiPaxos_MC: 666090\n  |||||||||line\
-    \ 49, col 56 to line 49, col 67 of module MultiPaxos_MC: 833325\n  |||||||||line\
-    \ 49, col 41 to line 49, col 53 of module MultiPaxos_MC: 666090\n  ||||||||line\
-    \ 65, col 38 to line 65, col 39 of module MultiPaxos_MC: 666090\n  |||||||line\
-    \ 65, col 44 to line 65, col 67 of module MultiPaxos_MC: 666090\n  ||||||||line\
-    \ 49, col 28 to line 49, col 67 of module MultiPaxos_MC: 666090\n  |||||||||line\
-    \ 49, col 56 to line 49, col 67 of module MultiPaxos_MC: 1841386\n  |||||||||line\
-    \ 49, col 41 to line 49, col 53 of module MultiPaxos_MC: 666090\n  ||||||||line\
-    \ 65, col 65 to line 65, col 66 of module MultiPaxos_MC: 666090\n  |||||line 63,\
-    \ col 19 to line 63, col 26 of module MultiPaxos_MC: 438008\n  ||||line 71, col\
-    \ 30 to line 71, col 34 of module MultiPaxos_MC: 341971\n  ||line 69, col 22 to\
-    \ line 69, col 49 of module MultiPaxos_MC: 438008:22392876\nEnd of statistics\
-    \ (please note that for performance reasons large models\nare best checked with\
-    \ coverage and cost statistics disabled).\n"
-  timed_out: true
+  stdout_tail: "ne 53, col 25 to line 53, col 52 of module MultiPaxos_MC: 136889496\n\
+    \  |||||||||||line 53, col 25 to line 53, col 29 of module MultiPaxos_MC: 136889496\n\
+    \  |||||||||||line 53, col 34 to line 53, col 52 of module MultiPaxos_MC: 68444748\n\
+    \  ||||||||||line 54, col 24 to line 54, col 64 of module MultiPaxos_MC: 136889496\n\
+    \  |||||||||||line 54, col 47 to line 54, col 64 of module MultiPaxos_MC: 68444748\n\
+    \  |||||||||||line 54, col 33 to line 54, col 44 of module MultiPaxos_MC: 136889496\n\
+    \  |||||||||line 52, col 27 to line 52, col 34 of module MultiPaxos_MC: 68444748\n\
+    \  ||||||||line 55, col 9 to line 55, col 41 of module MultiPaxos_MC: 68444748\n\
+    \  |||||||||line 55, col 12 to line 55, col 16 of module MultiPaxos_MC: 68444748\n\
+    \  |||||||||line 55, col 34 to line 55, col 41 of module MultiPaxos_MC: 45629832\n\
+    \  ||||||||line 60, col 60 to line 60, col 60 of module MultiPaxos_MC: 68444748\n\
+    \  ||||||line 59, col 17 to line 59, col 29 of module MultiPaxos_MC: 22814916\n\
+    \  ||||line 70, col 30 to line 70, col 34 of module MultiPaxos_MC: 136889496\n\
+    \  |||line 71, col 16 to line 71, col 35 of module MultiPaxos_MC: 22814916\n \
+    \ ||||line 63, col 5 to line 65, col 68 of module MultiPaxos_MC: 22814916\n  |||||line\
+    \ 64, col 9 to line 65, col 68 of module MultiPaxos_MC: 205334244\n  ||||||line\
+    \ 64, col 10 to line 64, col 42 of module MultiPaxos_MC: 205334244\n  |||||||line\
+    \ 64, col 10 to line 64, col 24 of module MultiPaxos_MC: 205334244\n  ||||||||line\
+    \ 43, col 19 to line 45, col 46 of module MultiPaxos_MC: 205334244\n  |||||||||line\
+    \ 44, col 25 to line 45, col 46 of module MultiPaxos_MC: 944876052\n  ||||||||||line\
+    \ 44, col 28 to line 44, col 51 of module MultiPaxos_MC: 944876052\n  ||||||||||line\
+    \ 45, col 28 to line 45, col 46 of module MultiPaxos_MC: 410668488\n  |||||||||line\
+    \ 43, col 32 to line 43, col 47 of module MultiPaxos_MC: 205334244\n  ||||||||line\
+    \ 64, col 22 to line 64, col 23 of module MultiPaxos_MC: 205334244\n  |||||||line\
+    \ 64, col 28 to line 64, col 42 of module MultiPaxos_MC: 205334244\n  ||||||||line\
+    \ 39, col 19 to line 41, col 46 of module MultiPaxos_MC: 205334244\n  |||||||||line\
+    \ 40, col 25 to line 41, col 46 of module MultiPaxos_MC: 492463656\n  ||||||||||line\
+    \ 40, col 28 to line 40, col 51 of module MultiPaxos_MC: 492463656\n  ||||||||||line\
+    \ 41, col 28 to line 41, col 46 of module MultiPaxos_MC: 410668488\n  |||||||||line\
+    \ 39, col 32 to line 39, col 47 of module MultiPaxos_MC: 205334244\n  ||||||||line\
+    \ 64, col 40 to line 64, col 41 of module MultiPaxos_MC: 205334244\n  ||||||line\
+    \ 65, col 17 to line 65, col 67 of module MultiPaxos_MC: 27265056\n  |||||||line\
+    \ 65, col 17 to line 65, col 40 of module MultiPaxos_MC: 27265056\n  ||||||||line\
+    \ 49, col 28 to line 49, col 67 of module MultiPaxos_MC: 27265056\n  |||||||||line\
+    \ 49, col 56 to line 49, col 67 of module MultiPaxos_MC: 32523264\n  |||||||||line\
+    \ 49, col 41 to line 49, col 53 of module MultiPaxos_MC: 27265056\n  ||||||||line\
+    \ 65, col 38 to line 65, col 39 of module MultiPaxos_MC: 27265056\n  |||||||line\
+    \ 65, col 44 to line 65, col 67 of module MultiPaxos_MC: 27265056\n  ||||||||line\
+    \ 49, col 28 to line 49, col 67 of module MultiPaxos_MC: 27265056\n  |||||||||line\
+    \ 49, col 56 to line 49, col 67 of module MultiPaxos_MC: 74852400\n  |||||||||line\
+    \ 49, col 41 to line 49, col 53 of module MultiPaxos_MC: 27265056\n  ||||||||line\
+    \ 65, col 65 to line 65, col 66 of module MultiPaxos_MC: 27265056\n  |||||line\
+    \ 63, col 19 to line 63, col 26 of module MultiPaxos_MC: 22814916\n  ||||line\
+    \ 71, col 30 to line 71, col 34 of module MultiPaxos_MC: 15064080\n  ||line 69,\
+    \ col 22 to line 69, col 49 of module MultiPaxos_MC: 22814916:1121816808\nEnd\
+    \ of statistics (please note that for performance reasons large models\nare best\
+    \ checked with coverage and cost statistics disabled).\n101413181 states generated,\
+    \ 37078209 distinct states found, 0 states left on queue.\nThe depth of the complete\
+    \ state graph search is 37.\nThe average outdegree of the complete state graph\
+    \ is 1 (minimum is 0, the maximum 14 and the 95th percentile is 3).\nFinished\
+    \ in 06min 28s at (2026-08-12 20:25:07)\n"
+  timed_out: false
   violation: null
 - action_counts:
     Init: 1
@@ -233,7 +235,7 @@ tlc:
   attempted: true
   config: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
   distinct_states: 343796
-  duration_seconds: 23.167244957992807
+  duration_seconds: 3.798378707986558
   entry_module: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
   exhaustive: true
   exit_code: 0
@@ -291,7 +293,7 @@ tlc:
     736012 states generated, 343796 distinct states found, 0 states left on queue.\n\
     The depth of the complete state graph search is 28.\nThe average outdegree of\
     \ the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile\
-    \ is 3).\nFinished in 22s at (2026-08-02 09:29:06)\n"
+    \ is 3).\nFinished in 03s at (2026-08-12 20:25:11)\n"
   timed_out: false
   violation: null
 toolchain:

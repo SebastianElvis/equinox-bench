@@ -20,11 +20,21 @@ from tla_agent_bench.io import load_model, sha256_file  # noqa: E402
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec  # noqa: E402
 from tla_agent_bench.tla.modules import stage1_input_digests  # noqa: E402
 from tla_agent_bench.task_package import (  # noqa: E402
+    BOUNDED_BEHAVIOR_COMPARISON,
     BOUNDED_EXECUTION,
     TASK_INTERFACE,
     TASK_MANIFEST,
     package_root_from_manifest,
     task_manifests,
+)
+from tla_dataset_curator.behavior_suitability import (  # noqa: E402
+    BoundedBehaviorComparisonRecord,
+    record_is_current,
+)
+from tla_dataset_curator.task_definition import (  # noqa: E402
+    TASK_DEFINITION_REVIEW,
+    TaskDefinitionReview,
+    task_definition_review_is_current,
 )
 from tla_agent_bench.dataset import (  # noqa: E402
     DatasetMetadata,
@@ -156,10 +166,82 @@ def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
     )
 
 
+def _bounded_behavior_comparison(
+    package: Path,
+    task: TaskSpec,
+) -> PropertyObservation:
+    report = package / BOUNDED_BEHAVIOR_COMPARISON
+    if not report.is_file():
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "a bounded behavior comparison is not recorded",
+        )
+    try:
+        payload = yaml.safe_load(report.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise ValueError(
+            f"the bounded behavior comparison report is invalid YAML: {report}"
+        ) from exc
+    if not isinstance(payload, dict):
+        raise ValueError(
+            f"the bounded behavior comparison report is not a mapping: {report}"
+        )
+    if payload.get("schema_version") != "3.0":
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "the bounded behavior comparison uses a legacy evidence schema",
+            report,
+        )
+    record = BoundedBehaviorComparisonRecord.model_validate(payload)
+    try:
+        current = record_is_current(record, package, task, repository=ROOT)
+    except (OSError, ValueError):
+        current = False
+    if not current:
+        return _observation(
+            DatasetPropertyState.UNKNOWN,
+            "the bounded behavior comparison record is stale",
+            report,
+        )
+    setup_verdicts = (
+        record.checks.package_build,
+        record.checks.execution,
+        record.checks.multiple_state,
+    )
+    behavior_verdicts = (
+        record.checks.required_behavior,
+        record.checks.extra_behavior,
+    )
+    if setup_verdicts == ("pass", "pass", "pass") and behavior_verdicts == (
+        "pass",
+        "pass",
+    ):
+        return _observation(
+            DatasetPropertyState.SATISFIED,
+            "the source-derived control passed both behavior directions",
+            report,
+        )
+    if setup_verdicts == ("pass", "pass", "pass") and (
+        "resource_limit" in behavior_verdicts
+    ):
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the source-derived control reached a scored resource limit",
+            report,
+        )
+    return _observation(
+        DatasetPropertyState.UNKNOWN,
+        "the source-derived control did not pass all prerequisite gates or "
+        "found a mismatch or infrastructure error",
+        report,
+    )
+
+
 def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
     manifest = package / TASK_MANIFEST
     prompt = package / task.prompt_path
     interface = package / TASK_INTERFACE
+    review_path = package / TASK_DEFINITION_REVIEW
     if task.curator_status not in PROMPT_READY_STATUSES:
         return _observation(
             DatasetPropertyState.UNKNOWN,
@@ -180,6 +262,37 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
             manifest,
             prompt,
         )
+    if review_path.is_file():
+        try:
+            payload = yaml.safe_load(review_path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            raise ValueError(
+                f"the task definition review is invalid YAML: {review_path}"
+            ) from exc
+        if not isinstance(payload, dict):
+            raise ValueError(
+                f"the task definition review is not a mapping: {review_path}"
+            )
+        review = TaskDefinitionReview.model_validate(payload)
+        try:
+            current = task_definition_review_is_current(review, package, task)
+        except (OSError, ValueError):
+            current = False
+        if not current:
+            return _observation(
+                DatasetPropertyState.UNKNOWN,
+                "the task definition review is stale",
+                review_path,
+            )
+        return _observation(
+            DatasetPropertyState.NOT_SATISFIED,
+            "the current task definition review found that the prompt is "
+            "not self-contained",
+            manifest,
+            prompt,
+            interface,
+            review_path,
+        )
     return _observation(
         DatasetPropertyState.SATISFIED,
         "the prompt and observable interface are present",
@@ -197,6 +310,9 @@ def derive_properties(
     return {
         PropertyName.SOURCE_RECORD: _source_record(package, task),
         PropertyName.BOUNDED_EXECUTION: _bounded_execution(package, task),
+        PropertyName.BOUNDED_BEHAVIOR_COMPARISON: _bounded_behavior_comparison(
+            package, task
+        ),
         PropertyName.TASK_DEFINITION: _task_definition(package, task),
     }
 

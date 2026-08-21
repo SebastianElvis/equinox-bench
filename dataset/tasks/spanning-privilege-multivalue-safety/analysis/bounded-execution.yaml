@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: ba61958333bec4542a30c79fad380db50cf940da14c519623286f35198e3fe48
+  interface_sha256: 8311f09861bbd643faf7e63c6c3f25e80e1acfb21a6eed27d0c7a4a2eeb10164
   source_record_sha256: 7eaa7ab2063b5db1cd32cf792fa596d0d6c7d615b2022b678cb0dcb11d4352d9
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - SPSafe.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 required_action_reachability:
   available: true
   missing_actions: []
@@ -49,14 +49,14 @@ required_api:
   required_counts:
     actions: 0
     constants: 6
-    operators: 3
+    operators: 5
     variables: 5
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
   action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.4203608341049403
+  duration_seconds: 0.13766750000650063
   exhaustive: true
   exit_code: 0
   passed: true
@@ -101,7 +101,7 @@ sany:
 sany_entries:
 - action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.4203608341049403
+  duration_seconds: 0.13766750000650063
   entry_module: SPSafe.tla
   exhaustive: true
   exit_code: 0
@@ -165,7 +165,7 @@ tlc:
   attempted: true
   config: SPSafe.cfg
   distinct_states: 4246
-  duration_seconds: 1.6575652919709682
+  duration_seconds: 0.8367193329904694
   entry_module: SPSafe.tla
   exhaustive: true
   exit_code: 0
@@ -223,7 +223,7 @@ tlc:
     \ statistics.\n13932 states generated, 4246 distinct states found, 0 states left\
     \ on queue.\nThe depth of the complete state graph search is 19.\nThe average\
     \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and\
-    \ the 95th percentile is 3).\nFinished in 01s at (2026-08-02 09:27:24)\n"
+    \ the 95th percentile is 3).\nFinished in 00s at (2026-08-12 20:25:53)\n"
   timed_out: false
   violation: null
 toolchain:

@@ -48,7 +48,7 @@ participant.
   participant forwarded a decision to a live participant.
 - Any participant or the coordinator may die and become permanently faulty.
 
-`SpecNB` combines these actions with stuttering.
+The behavior specification combines these actions with stuttering.
 
 ## Faults
 
@@ -64,21 +64,20 @@ noncrash protocol actions.
 
 ## Properties
 
-Atomic-commit safety requires agreement (`AC1`), commit only after all yes
-votes (`AC2`), abort only after a no vote or some process fault (`AC3_1`), and
-stable final decisions (`O1`). Liveness requires eventual global
-decision or a fault (`AC3_2`) and eventual decision-or-fault for every
-participant (`AC5`). Also expose the type invariant `TypeInvNB`.
+Atomic-commit safety requires agreement. It permits commit only after all yes
+votes. It permits abort only after a no vote or a process fault. `O1` requires
+stable final decisions. Liveness requires an eventual global decision or a
+fault. It also requires an eventual decision or fault for every participant.
+Also preserve the type invariant.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `participants`, `yes`, `no`, `undecided`, `commit`, `abort`,
-  `waiting`, `notsent`
-- Variables: `V2`, `V1`
-- Required operators: `InitNB`, `progNNB`, `SpecNB`, `TypeInvNB`, `AC1`,
-  `AC2`, `AC3_1`, `AC3_2`, `O1`, `AC5`
+- Constants: `abort`, `commit`, `no`, `notsent`, `participants`, `undecided`, `waiting`, `yes`
+- Variables: `V1`, `V2`
+- Actions: none
+- Operators: `Init`, `Next`, `O1`, `O2`
 
 ## Deliverables
 
