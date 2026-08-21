@@ -247,16 +247,18 @@ def test_committed_rq3_plan_matches_the_frozen_baseline() -> None:
         == "satisfied"
     }
 
+    assert set(committed["task_ids"]) <= eligible
+
     generated = plan_rq3_repeat(
         baseline,
         baseline_sha256=sha256_file(baseline_path),
         stable_tasks=8,
         mixed_tasks=3,
-        eligible_task_ids=eligible,
-        dataset_metadata_sha256=sha256_file(metadata_path),
+        eligible_task_ids=set(committed["task_ids"]),
+        dataset_metadata_sha256=committed["eligibility"]["dataset_metadata_sha256"],
         confirmation_task_digests={
             task: directory_digest(REPOSITORY / "dataset/tasks" / task)
-            for task in eligible
+            for task in committed["task_ids"]
         },
         confirmation_evaluator_image=committed["confirmation_evaluator_image"],
         confirmation_evaluator_version="0.1.0",
