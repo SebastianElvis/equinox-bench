@@ -7,8 +7,9 @@ files support independent analysis without access to a local result workspace.
 The files in this directory store the final four-configuration campaign. The
 paper reads only the final records and macros.
 
-`rq3-repeat-plan.json` freezes the separate RQ3 experiment. It selects 20
-stable-gate failures and 10 mixed-gate failures from the frozen Sol results.
+`rq3-repeat-plan.json` freezes the separate RQ3 experiment. It selects eight
+stable-gate failures and three mixed-gate failures from the frozen Sol results.
+Each task passed the strict behavior-suitability control.
 It plans ten new attempts for each task. It does not change the RQ1 or RQ2
 campaign.
 
@@ -20,7 +21,9 @@ uv run tlabench run-evaluation results/rq3-repeat \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --require-behavior-suitability --through plan
+  --k 10 --require-behavior-suitability \
+  --evaluator-image tla-agent-bench:rq3-strict \
+  --through plan
 ```
 
 Run the frozen plan. The score stage runs one candidate at a time.
@@ -31,6 +34,7 @@ uv run tlabench run-evaluation results/rq3-repeat \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
   --k 10 --require-behavior-suitability \
+  --evaluator-image tla-agent-bench:rq3-strict \
   --preserve-existing-plan --from generate
 ```
 

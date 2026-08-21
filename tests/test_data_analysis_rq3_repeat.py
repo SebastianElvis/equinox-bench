@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from data_analysis.rq3_repeat import analyze_rq3_repeat, plan_rq3_repeat
-from tla_agent_bench.io import sha256_file
+from tla_agent_bench.io import directory_digest, sha256_file
 
 CHECKS = (
     "package_build",
@@ -145,6 +146,36 @@ def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
     assert result["overall"]["unanimous_confirmation_gate_tasks"] == 3
 
 
+def test_one_failure_is_not_gate_repetition() -> None:
+    baseline = _baseline()
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256="baseline",
+        stable_tasks=2,
+        mixed_tasks=1,
+        confirmation_attempts=3,
+    )
+    confirmation = {
+        "runs": [
+            _run(task, seed, "execution" if seed == 4 else "pass")
+            for task in plan["task_ids"]
+            for seed in (4, 5, 6)
+        ]
+    }
+
+    result = analyze_rq3_repeat(
+        plan,
+        baseline,
+        confirmation,
+        plan_sha256="plan",
+        baseline_sha256="baseline",
+        confirmation_sha256="confirmation",
+    )
+
+    assert result["overall"]["unanimous_confirmation_gate_tasks"] == 0
+    assert not any(task["converged_gate"] for task in result["tasks"])
+
+
 def test_results_reject_changed_task_identity() -> None:
     baseline = _baseline()
     plan = plan_rq3_repeat(
@@ -207,10 +238,28 @@ def test_committed_rq3_plan_matches_the_frozen_baseline() -> None:
     plan_path = REPOSITORY / "paper/records/rq3-repeat-plan.json"
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     committed = json.loads(plan_path.read_text(encoding="utf-8"))
+    metadata_path = REPOSITORY / "dataset/metadata.yaml"
+    metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
+    eligible = {
+        str(task["task_id"])
+        for task in metadata["tasks"]
+        if task["properties"]["bounded_behavior_comparison"]["state"]
+        == "satisfied"
+    }
 
     generated = plan_rq3_repeat(
         baseline,
         baseline_sha256=sha256_file(baseline_path),
+        stable_tasks=8,
+        mixed_tasks=3,
+        eligible_task_ids=eligible,
+        dataset_metadata_sha256=sha256_file(metadata_path),
+        confirmation_task_digests={
+            task: directory_digest(REPOSITORY / "dataset/tasks" / task)
+            for task in eligible
+        },
+        confirmation_evaluator_image=committed["confirmation_evaluator_image"],
+        confirmation_evaluator_version="0.1.0",
     )
 
     assert generated == committed

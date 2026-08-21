@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import json
 from random import Random
 from typing import Any
 
@@ -109,6 +110,21 @@ def _pattern(task: dict[str, Any]) -> str:
     return "|".join(sorted(set(task["baseline_rejections"])))
 
 
+def _generation_contract(payload: object, model: str) -> dict[str, Any]:
+    """Return the constant generation fields for one baseline model."""
+
+    contract: dict[str, Any] = {}
+    rows = [row for row in _rows(payload, "baseline") if row.get("model") == model]
+    for field in ("cli_version", "limits", "token_enforcement"):
+        values = {json.dumps(row.get(field), sort_keys=True) for row in rows}
+        if len(values) != 1:
+            raise ValueError(f"the baseline has multiple {field} values for {model}")
+        value = rows[0].get(field)
+        if value is not None:
+            contract[field] = value
+    return contract
+
+
 def _balanced_sample(
     tasks: list[dict[str, Any]], count: int, *, seed: int
 ) -> list[dict[str, Any]]:
@@ -150,6 +166,11 @@ def plan_rq3_repeat(
     mixed_tasks: int = 10,
     confirmation_attempts: int = 10,
     selection_seed: int = 20260821,
+    eligible_task_ids: set[str] | None = None,
+    dataset_metadata_sha256: str | None = None,
+    confirmation_task_digests: dict[str, str] | None = None,
+    confirmation_evaluator_image: str | None = None,
+    confirmation_evaluator_version: str | None = None,
 ) -> dict[str, Any]:
     """Select the frozen RQ3 cohort from the frozen baseline record."""
 
@@ -160,18 +181,23 @@ def plan_rq3_repeat(
         model=model,
         expected_attempts=baseline_attempts,
     )
+    if eligible_task_ids is not None:
+        tasks = [task for task in tasks if task["task"] in eligible_task_ids]
     stable = [task for task in tasks if task["stable_gate"]]
     mixed = [task for task in tasks if not task["stable_gate"]]
     selected_stable = _balanced_sample(stable, stable_tasks, seed=selection_seed)
     selected_mixed = _balanced_sample(mixed, mixed_tasks, seed=selection_seed + 1)
     selected = selected_stable + selected_mixed
+    last_baseline_seed = max(
+        seed for task in selected for seed in task["baseline_seeds"]
+    )
     seeds = list(
         range(
-            baseline_attempts + 1,
-            baseline_attempts + confirmation_attempts + 1,
+            last_baseline_seed + 1,
+            last_baseline_seed + confirmation_attempts + 1,
         )
     )
-    return {
+    plan = {
         "schema_version": "1.0",
         "kind": "rq3_repeat_experiment_plan",
         "status": "frozen",
@@ -184,6 +210,7 @@ def plan_rq3_repeat(
             "agent": agent,
             "model": model,
             "reasoning_effort": effort,
+            **_generation_contract(baseline, model),
         },
         "baseline_attempts": baseline_attempts,
         "confirmation_attempts": confirmation_attempts,
@@ -212,6 +239,21 @@ def plan_rq3_repeat(
             },
         },
     }
+    if eligible_task_ids is not None:
+        plan["eligibility"] = {
+            "bounded_behavior_comparison": "satisfied",
+            "dataset_metadata_sha256": dataset_metadata_sha256,
+        }
+    if confirmation_task_digests is not None:
+        plan["confirmation_task_digests"] = {
+            task["task"]: confirmation_task_digests[task["task"]]
+            for task in sorted(selected, key=lambda item: item["task"])
+        }
+    if confirmation_evaluator_image is not None:
+        plan["confirmation_evaluator_image"] = confirmation_evaluator_image
+    if confirmation_evaluator_version is not None:
+        plan["confirmation_evaluator_version"] = confirmation_evaluator_version
+    return plan
 
 
 def _selected_tasks(plan: dict[str, Any]) -> dict[str, tuple[str, dict[str, Any]]]:
@@ -256,15 +298,16 @@ def _task_result(
             int(row["seed"]) for row, passed in zip(ordered, passes) if passed
         ],
         "confirmation_passes": sum(passes),
+        "confirmation_failures": len(rejections),
         "repeated_failure": repeated_failure,
         "confirmation_rejections": rejections,
         "distinct_confirmation_gates": len(counts),
         "modal_confirmation_gates": modal,
         "modal_gate_share": maximum / len(rejections) if rejections else None,
         "repeated_original_gate": bool(
-            original and rejections and set(rejections) == {original}
+            original and len(rejections) >= 2 and set(rejections) == {original}
         ),
-        "converged_gate": bool(rejections and len(set(rejections)) == 1),
+        "converged_gate": bool(len(rejections) >= 2 and len(set(rejections)) == 1),
     }
 
 
@@ -285,7 +328,8 @@ def _summary(tasks: list[dict[str, Any]], seeds: list[int]) -> dict[str, Any]:
         "recovered_tasks": sum(not task["repeated_failure"] for task in tasks),
         "pass_count_distribution": distribution,
         "unanimous_confirmation_gate_tasks": sum(
-            task["distinct_confirmation_gates"] == 1
+            task["confirmation_failures"] >= 2
+            and task["distinct_confirmation_gates"] == 1
             for task in tasks
         ),
         "recovery_curve": curve,
@@ -310,6 +354,11 @@ def analyze_rq3_repeat(
         raise ValueError("the baseline record does not match the plan")
     selected = _selected_tasks(plan)
     configuration = _mapping(plan.get("configuration"), "plan.configuration")
+    confirmation_task_digests = plan.get("confirmation_task_digests")
+    if confirmation_task_digests is not None:
+        confirmation_task_digests = _mapping(
+            confirmation_task_digests, "plan.confirmation_task_digests"
+        )
     model = str(configuration.get("model"))
     seeds = [int(seed) for seed in plan.get("confirmation_seeds", [])]
     if not seeds or len(seeds) != len(set(seeds)):
@@ -336,10 +385,16 @@ def analyze_rq3_repeat(
         task_id = str(row.get("task"))
         if row.get("model") != model or task_id not in selected:
             raise ValueError(f"unexpected confirmation run: {task_id}")
-        if row.get("agent") != configuration.get("agent") or row.get(
-            "reasoning_effort"
-        ) != configuration.get("reasoning_effort"):
-            raise ValueError(f"confirmation configuration changed for {task_id}")
+        for field in (
+            "agent",
+            "model",
+            "reasoning_effort",
+            "cli_version",
+            "limits",
+            "token_enforcement",
+        ):
+            if field in configuration and row.get(field) != configuration[field]:
+                raise ValueError(f"confirmation configuration changed for {task_id}")
         if row.get("eligible_for_official_score") is not True:
             raise ValueError(f"confirmation attempt is not eligible for {task_id}")
         if not isinstance(row.get("official_pass"), bool):
@@ -347,7 +402,11 @@ def analyze_rq3_repeat(
         planned = selected[task_id][1]
         if row.get("category") != planned.get("category"):
             raise ValueError(f"confirmation category changed for {task_id}")
-        planned_digest = planned.get("task_digest")
+        planned_digest = (
+            confirmation_task_digests.get(task_id)
+            if confirmation_task_digests is not None
+            else planned.get("task_digest")
+        )
         observed_digest = row.get("task_digest")
         if (
             planned_digest is not None
@@ -355,6 +414,15 @@ def analyze_rq3_repeat(
             and observed_digest != planned_digest
         ):
             raise ValueError(f"confirmation task digest changed for {task_id}")
+        expected_image = plan.get("confirmation_evaluator_image")
+        if expected_image is not None and row.get("evaluator_image") != expected_image:
+            raise ValueError(f"confirmation evaluator image changed for {task_id}")
+        expected_version = plan.get("confirmation_evaluator_version")
+        if (
+            expected_version is not None
+            and row.get("evaluator_version") != expected_version
+        ):
+            raise ValueError(f"confirmation evaluator version changed for {task_id}")
         grouped[task_id].append(row)
 
     results = []

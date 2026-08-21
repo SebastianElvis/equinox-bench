@@ -13,7 +13,9 @@ import json
 import sys
 from pathlib import Path
 
-from tla_agent_bench.io import sha256_file
+import yaml
+
+from tla_agent_bench.io import directory_digest, sha256_file
 from tla_dataset_curator.source_inventory import collect_packages
 
 from .inventory import (
@@ -102,6 +104,22 @@ def _write_json(path: Path, payload: object) -> None:
 
 def _rq3_plan(args: argparse.Namespace) -> int:
     baseline = load_record(args.baseline)
+    eligible_task_ids = None
+    task_digests = None
+    metadata_sha256 = None
+    if args.dataset_metadata is not None:
+        metadata = yaml.safe_load(args.dataset_metadata.read_text(encoding="utf-8"))
+        eligible_task_ids = {
+            str(task["task_id"])
+            for task in metadata["tasks"]
+            if task["properties"]["bounded_behavior_comparison"]["state"]
+            == "satisfied"
+        }
+        metadata_sha256 = sha256_file(args.dataset_metadata)
+        task_digests = {
+            task_id: directory_digest(args.dataset_root / "tasks" / task_id)
+            for task_id in eligible_task_ids
+        }
     plan = plan_rq3_repeat(
         baseline,
         baseline_sha256=sha256_file(args.baseline),
@@ -110,6 +128,11 @@ def _rq3_plan(args: argparse.Namespace) -> int:
         mixed_tasks=args.mixed_tasks,
         confirmation_attempts=args.confirmation_attempts,
         selection_seed=args.selection_seed,
+        eligible_task_ids=eligible_task_ids,
+        dataset_metadata_sha256=metadata_sha256,
+        confirmation_task_digests=task_digests,
+        confirmation_evaluator_image=args.evaluator_image,
+        confirmation_evaluator_version=args.evaluator_version,
     )
     _write_json(args.output, plan)
     return 0
@@ -312,6 +335,10 @@ def _parser() -> argparse.ArgumentParser:
     rq3_plan.add_argument("--mixed-tasks", type=int, default=10)
     rq3_plan.add_argument("--confirmation-attempts", type=int, default=10)
     rq3_plan.add_argument("--selection-seed", type=int, default=20260821)
+    rq3_plan.add_argument("--dataset-metadata", type=Path)
+    rq3_plan.add_argument("--dataset-root", type=Path, default=Path("dataset"))
+    rq3_plan.add_argument("--evaluator-image")
+    rq3_plan.add_argument("--evaluator-version")
     rq3_plan.set_defaults(run=_rq3_plan)
 
     rq3_results = sub.add_parser(
