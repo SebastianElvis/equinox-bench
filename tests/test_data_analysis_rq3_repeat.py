@@ -52,7 +52,21 @@ def _baseline() -> dict[str, object]:
         runs.extend(
             _run(task, seed, outcome) for seed, outcome in enumerate(outcomes, start=1)
         )
-    return {"runs": runs}
+    return {
+        "schema_version": "1.1",
+        "kind": "scored_evaluation_run_records",
+        "run_count": len(runs),
+        "runs": runs,
+    }
+
+
+def _confirmation(runs: list[dict[str, object]]) -> dict[str, object]:
+    return {
+        "schema_version": "1.1",
+        "kind": "scored_evaluation_run_records",
+        "run_count": len(runs),
+        "runs": runs,
+    }
 
 
 def test_plan_selects_zero_pass_strata() -> None:
@@ -84,15 +98,15 @@ def test_results_measure_failure_and_gate_repetition() -> None:
         mixed_tasks=1,
         confirmation_attempts=3,
     )
-    confirmation = {
-        "runs": [
+    confirmation = _confirmation(
+        [
             *(_run("stable-a", seed, "required_behavior") for seed in (4, 5, 6)),
             _run("stable-b", 4, "execution"),
             _run("stable-b", 5, "pass"),
             _run("stable-b", 6, "execution"),
             *(_run("mixed", seed, "execution") for seed in (4, 5, 6)),
         ]
-    }
+    )
 
     result = analyze_rq3_repeat(
         plan,
@@ -123,13 +137,13 @@ def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
         mixed_tasks=1,
         confirmation_attempts=3,
     )
-    confirmation = {
-        "runs": [
+    confirmation = _confirmation(
+        [
             _run(task, seed, "pass" if seed == 5 else "execution")
             for task in plan["task_ids"]
             for seed in (4, 5, 6)
         ]
-    }
+    )
 
     result = analyze_rq3_repeat(
         plan,
@@ -154,13 +168,13 @@ def test_one_failure_is_not_gate_repetition() -> None:
         mixed_tasks=1,
         confirmation_attempts=3,
     )
-    confirmation = {
-        "runs": [
+    confirmation = _confirmation(
+        [
             _run(task, seed, "execution" if seed == 4 else "pass")
             for task in plan["task_ids"]
             for seed in (4, 5, 6)
         ]
-    }
+    )
 
     result = analyze_rq3_repeat(
         plan,
@@ -184,13 +198,13 @@ def test_results_reject_changed_task_identity() -> None:
         mixed_tasks=1,
         confirmation_attempts=3,
     )
-    confirmation = {
-        "runs": [
+    confirmation = _confirmation(
+        [
             _run(task, seed, "execution")
             for task in plan["task_ids"]
             for seed in (4, 5, 6)
         ]
-    }
+    )
     confirmation["runs"][0]["task_digest"] = "sha256:changed"
 
     with pytest.raises(ValueError, match="confirmation task digest changed"):
@@ -204,6 +218,128 @@ def test_results_reject_changed_task_identity() -> None:
         )
 
 
+def test_results_require_a_bound_task_digest() -> None:
+    baseline = _baseline()
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256="baseline",
+        stable_tasks=2,
+        mixed_tasks=1,
+        confirmation_attempts=3,
+        confirmation_task_digests={
+            task: f"sha256:{task}" for task in ("stable-a", "stable-b", "mixed")
+        },
+    )
+    confirmation = _confirmation(
+        [
+            _run(task, seed, "execution")
+            for task in plan["task_ids"]
+            for seed in (4, 5, 6)
+        ]
+    )
+    del confirmation["runs"][0]["task_digest"]
+
+    with pytest.raises(ValueError, match="confirmation task digest is missing"):
+        analyze_rq3_repeat(
+            plan,
+            baseline,
+            confirmation,
+            plan_sha256="plan",
+            baseline_sha256="baseline",
+            confirmation_sha256="confirmation",
+        )
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["selected_task_count", "confirmation_attempts", "expected_run_count"],
+)
+def test_results_reject_an_incorrect_plan_count(field: str) -> None:
+    baseline = _baseline()
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256="baseline",
+        stable_tasks=2,
+        mixed_tasks=1,
+        confirmation_attempts=3,
+    )
+    plan[field] += 1
+    confirmation = _confirmation(
+        [
+            _run(task, seed, "execution")
+            for task in plan["task_ids"]
+            for seed in (4, 5, 6)
+        ]
+    )
+
+    with pytest.raises(ValueError, match="plan .* count is incorrect"):
+        analyze_rq3_repeat(
+            plan,
+            baseline,
+            confirmation,
+            plan_sha256="plan",
+            baseline_sha256="baseline",
+            confirmation_sha256="confirmation",
+        )
+
+
+@pytest.mark.parametrize(
+    ("target", "field", "value", "message"),
+    [
+        ("plan", "schema_version", "2.0", "plan schema version"),
+        ("plan", "kind", "other", "experiment plan"),
+        ("plan", "status", "draft", "plan is not frozen"),
+        ("baseline", "schema_version", "1.0", "baseline schema version"),
+        ("baseline", "kind", "other", "baseline has an incorrect kind"),
+        ("confirmation", "schema_version", "1.0", "confirmation schema version"),
+        ("confirmation", "kind", "other", "confirmation has an incorrect kind"),
+    ],
+)
+def test_results_reject_unsupported_record_contracts(
+    target: str, field: str, value: str, message: str
+) -> None:
+    baseline = _baseline()
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256="baseline",
+        stable_tasks=2,
+        mixed_tasks=1,
+        confirmation_attempts=3,
+    )
+    confirmation = _confirmation(
+        [
+            _run(task, seed, "execution")
+            for task in plan["task_ids"]
+            for seed in (4, 5, 6)
+        ]
+    )
+    records = {"plan": plan, "baseline": baseline, "confirmation": confirmation}
+    records[target][field] = value
+
+    with pytest.raises(ValueError, match=message):
+        analyze_rq3_repeat(
+            plan,
+            baseline,
+            confirmation,
+            plan_sha256="plan",
+            baseline_sha256="baseline",
+            confirmation_sha256="confirmation",
+        )
+
+
+def test_plan_rejects_a_baseline_attempt_without_a_verdict() -> None:
+    baseline = _baseline()
+    baseline["runs"][0]["official_pass"] = None
+
+    with pytest.raises(TypeError, match="baseline attempt has no verdict"):
+        plan_rq3_repeat(
+            baseline,
+            baseline_sha256="baseline",
+            stable_tasks=2,
+            mixed_tasks=1,
+        )
+
+
 def test_results_reject_an_incomplete_confirmation() -> None:
     baseline = _baseline()
     plan = plan_rq3_repeat(
@@ -213,13 +349,13 @@ def test_results_reject_an_incomplete_confirmation() -> None:
         mixed_tasks=1,
         confirmation_attempts=3,
     )
-    confirmation = {
-        "runs": [
+    confirmation = _confirmation(
+        [
             _run(task, seed, "execution")
             for task in plan["task_ids"]
             for seed in (4, 5)
         ]
-    }
+    )
 
     with pytest.raises(ValueError, match="confirmation attempts are incomplete"):
         analyze_rq3_repeat(

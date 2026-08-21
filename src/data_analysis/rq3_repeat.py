@@ -15,6 +15,11 @@ CHECK_ORDER = (
     "extra_behavior",
 )
 
+RUN_RECORD_SCHEMA = "1.1"
+RUN_RECORD_KIND = "scored_evaluation_run_records"
+PLAN_SCHEMA = "1.0"
+PLAN_KIND = "rq3_repeat_experiment_plan"
+
 
 def _mapping(value: object, location: str) -> dict[str, Any]:
     if not isinstance(value, dict):
@@ -28,6 +33,26 @@ def _rows(payload: object, location: str) -> list[dict[str, Any]]:
     if not isinstance(raw_rows, list) or not raw_rows:
         raise ValueError(f"expected a nonempty runs list at {location}")
     return [_mapping(row, f"{location}.runs item") for row in raw_rows]
+
+
+def _scored_rows(payload: object, location: str) -> list[dict[str, Any]]:
+    """Return rows from one supported scored evaluation record."""
+
+    root = _mapping(payload, location)
+    if root.get("schema_version") != RUN_RECORD_SCHEMA:
+        raise ValueError(f"{location} schema version is not {RUN_RECORD_SCHEMA}")
+    if root.get("kind") != RUN_RECORD_KIND:
+        raise ValueError(f"{location} has an incorrect kind")
+    rows = _rows(root, location)
+    if _integer(root.get("run_count"), f"{location}.run_count") != len(rows):
+        raise ValueError(f"{location} run count is incorrect")
+    return rows
+
+
+def _integer(value: object, location: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise TypeError(f"expected an integer at {location}")
+    return value
 
 
 def first_rejection(row: dict[str, Any]) -> str:
@@ -57,7 +82,7 @@ def _baseline_zero_pass_tasks(
     expected_attempts: int,
 ) -> tuple[list[dict[str, Any]], str, str]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for row in _rows(payload, "baseline"):
+    for row in _scored_rows(payload, "baseline"):
         if row.get("model") == model:
             grouped[str(row.get("task"))].append(row)
     if not grouped:
@@ -74,6 +99,8 @@ def _baseline_zero_pass_tasks(
             raise ValueError(
                 f"{model} needs {expected_attempts} eligible attempts for {task}"
             )
+        if any(not isinstance(row.get("official_pass"), bool) for row in eligible):
+            raise TypeError(f"baseline attempt has no verdict for {task}")
         configurations.update(
             (str(row.get("agent")), str(row.get("reasoning_effort")))
             for row in eligible
@@ -114,7 +141,11 @@ def _generation_contract(payload: object, model: str) -> dict[str, Any]:
     """Return the constant generation fields for one baseline model."""
 
     contract: dict[str, Any] = {}
-    rows = [row for row in _rows(payload, "baseline") if row.get("model") == model]
+    rows = [
+        row
+        for row in _scored_rows(payload, "baseline")
+        if row.get("model") == model
+    ]
     for field in ("cli_version", "limits", "token_enforcement"):
         values = {json.dumps(row.get(field), sort_keys=True) for row in rows}
         if len(values) != 1:
@@ -198,8 +229,8 @@ def plan_rq3_repeat(
         )
     )
     plan = {
-        "schema_version": "1.0",
-        "kind": "rq3_repeat_experiment_plan",
+        "schema_version": PLAN_SCHEMA,
+        "kind": PLAN_KIND,
         "status": "frozen",
         "question": (
             "Do failures repeat across attempts, and do repeated failures "
@@ -348,8 +379,12 @@ def analyze_rq3_repeat(
     """Compare the frozen baseline with the RQ3 confirmation attempts."""
 
     plan = _mapping(plan_payload, "plan")
-    if plan.get("kind") != "rq3_repeat_experiment_plan":
+    if plan.get("schema_version") != PLAN_SCHEMA:
+        raise ValueError(f"the RQ3 plan schema version is not {PLAN_SCHEMA}")
+    if plan.get("kind") != PLAN_KIND:
         raise ValueError("expected an RQ3 repeat experiment plan")
+    if plan.get("status") != "frozen":
+        raise ValueError("the RQ3 repeat experiment plan is not frozen")
     if plan.get("baseline_runs_sha256") != baseline_sha256:
         raise ValueError("the baseline record does not match the plan")
     selected = _selected_tasks(plan)
@@ -360,11 +395,31 @@ def analyze_rq3_repeat(
             confirmation_task_digests, "plan.confirmation_task_digests"
         )
     model = str(configuration.get("model"))
-    seeds = [int(seed) for seed in plan.get("confirmation_seeds", [])]
+    raw_seeds = plan.get("confirmation_seeds")
+    if not isinstance(raw_seeds, list):
+        raise TypeError("expected a list at plan.confirmation_seeds")
+    seeds = [
+        _integer(seed, f"plan.confirmation_seeds[{index}]")
+        for index, seed in enumerate(raw_seeds)
+    ]
     if not seeds or len(seeds) != len(set(seeds)):
         raise ValueError("the plan needs distinct confirmation seeds")
+    if _integer(plan.get("selected_task_count"), "plan.selected_task_count") != len(
+        selected
+    ):
+        raise ValueError("the plan selected task count is incorrect")
+    if _integer(
+        plan.get("confirmation_attempts"), "plan.confirmation_attempts"
+    ) != len(seeds):
+        raise ValueError("the plan confirmation attempt count is incorrect")
+    if _integer(plan.get("expected_run_count"), "plan.expected_run_count") != (
+        len(selected) * len(seeds)
+    ):
+        raise ValueError("the plan expected run count is incorrect")
 
-    baseline_attempts = int(plan.get("baseline_attempts") or 0)
+    baseline_attempts = _integer(plan.get("baseline_attempts"), "plan.baseline_attempts")
+    if baseline_attempts < 1:
+        raise ValueError("the plan baseline attempt count must be positive")
     baseline_tasks, agent, effort = _baseline_zero_pass_tasks(
         baseline_payload,
         model=model,
@@ -381,7 +436,7 @@ def analyze_rq3_repeat(
             raise ValueError(f"the baseline task does not match the plan: {task_id}")
 
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for row in _rows(confirmation_payload, "confirmation"):
+    for row in _scored_rows(confirmation_payload, "confirmation"):
         task_id = str(row.get("task"))
         if row.get("model") != model or task_id not in selected:
             raise ValueError(f"unexpected confirmation run: {task_id}")
@@ -408,12 +463,11 @@ def analyze_rq3_repeat(
             else planned.get("task_digest")
         )
         observed_digest = row.get("task_digest")
-        if (
-            planned_digest is not None
-            and observed_digest is not None
-            and observed_digest != planned_digest
-        ):
-            raise ValueError(f"confirmation task digest changed for {task_id}")
+        if planned_digest is not None:
+            if not isinstance(observed_digest, str):
+                raise ValueError(f"confirmation task digest is missing for {task_id}")
+            if observed_digest != planned_digest:
+                raise ValueError(f"confirmation task digest changed for {task_id}")
         expected_image = plan.get("confirmation_evaluator_image")
         if expected_image is not None and row.get("evaluator_image") != expected_image:
             raise ValueError(f"confirmation evaluator image changed for {task_id}")
@@ -446,7 +500,7 @@ def analyze_rq3_repeat(
         task["converged_gate"] for task in results if task["stratum"] == "mixed_gate"
     )
     return {
-        "schema_version": "1.0",
+        "schema_version": PLAN_SCHEMA,
         "kind": "rq3_repeat_experiment_results",
         "question": plan["question"],
         "inputs": {
