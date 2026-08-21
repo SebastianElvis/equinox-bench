@@ -26,7 +26,8 @@ MACRO_INPUTS := records/clean-evaluation-audit.json \
 	records/clean-agent-process.json \
 	records/clean-candidate-structure.json \
 	records/reference-calibration.json \
-	records/behavior-control-calibration.json
+	records/behavior-control-calibration.json \
+	records/rq3-repeat-results.json
 
 .PHONY: pdf watch figures tables clean
 

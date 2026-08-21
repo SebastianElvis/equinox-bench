@@ -11,6 +11,7 @@ from data_analysis.macros import (
     _feature_group,
     _format_median,
     _leading_model,
+    _rq3_repeat_macros,
     _signed_percentage_gap,
     _task_outcome_counts,
 )
@@ -143,3 +144,66 @@ def test_repeat_metrics_use_the_same_public_run_rows() -> None:
 
     assert all(record.multiplicity == (1, 1, 0, 0) for record in series)
     assert all(record.stable_zero_pass == 1 for record in series)
+
+
+def _rq3_result() -> dict[str, object]:
+    return {
+        "schema_version": "1.0",
+        "kind": "rq3_repeat_experiment_results",
+        "confirmation_attempts": 10,
+        "unverified_task_digest_attempts": 0,
+        "overall": {
+            "tasks": 11,
+            "repeated_failure_tasks": 7,
+            "recovered_tasks": 4,
+        },
+        "by_stratum": {
+            "stable_gate": {
+                "tasks": 6,
+                "repeated_original_gate_tasks": 5,
+            },
+            "mixed_gate": {"tasks": 5, "converged_gate_tasks": 2},
+        },
+    }
+
+
+def test_rq3_repeat_macros_use_the_result_counts() -> None:
+    assert _rq3_repeat_macros(_rq3_result()) == [
+        r"\newcommand{\RQThreeTasks}{11}",
+        r"\newcommand{\RQThreeConfirmationAttempts}{10}",
+        r"\newcommand{\RQThreeRepeatedFailureTasks}{7}",
+        r"\newcommand{\RQThreeRecoveredTasks}{4}",
+        r"\newcommand{\RQThreeStableGateTasks}{6}",
+        r"\newcommand{\RQThreeRepeatedOriginalGateTasks}{5}",
+        r"\newcommand{\RQThreeMixedGateTasks}{5}",
+        r"\newcommand{\RQThreeConvergedGateTasks}{2}",
+        r"\newcommand{\RQThreeUnverifiedTaskDigests}{0}",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("path", "value"),
+    [
+        (("schema_version",), "1.1"),
+        (("overall", "recovered_tasks"), 5),
+        (("by_stratum", "stable_gate", "tasks"), 7),
+        (("by_stratum", "mixed_gate", "converged_gate_tasks"), 6),
+        (("unverified_task_digest_attempts",), 111),
+    ],
+)
+def test_rq3_repeat_macros_reject_invalid_counts(
+    path: tuple[str, ...], value: object
+) -> None:
+    record = _rq3_result()
+    target = record
+    for name in path[:-1]:
+        target = target[name]  # type: ignore[index,assignment]
+    target[path[-1]] = value  # type: ignore[index]
+
+    with pytest.raises(ValueError):
+        _rq3_repeat_macros(record)
+
+
+def test_the_macro_rule_depends_on_the_rq3_result() -> None:
+    makefile = Path("paper/Makefile").read_text(encoding="utf-8")
+    assert "records/rq3-repeat-results.json" in makefile

@@ -69,6 +69,7 @@ RECORD_INPUTS = {
     "structure": "clean-candidate-structure.json",
     "positive_controls": "reference-calibration.json",
     "negative_controls": "behavior-control-calibration.json",
+    "rq3_repeat": "rq3-repeat-results.json",
 }
 
 
@@ -113,6 +114,78 @@ def _format_number(value: float) -> str:
 
 def _macro(name: str, value: object) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}"
+
+
+def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
+    """Return macros from one complete RQ3 repeat result record."""
+
+    if record.get("schema_version") != "1.0":
+        raise ValueError("the RQ3 repeat schema version is not 1.0")
+    if record.get("kind") != "rq3_repeat_experiment_results":
+        raise ValueError("the RQ3 repeat record has an incorrect kind")
+
+    overall = _mapping(record.get("overall"), "RQ3 repeat overall")
+    strata = _mapping(record.get("by_stratum"), "RQ3 repeat by_stratum")
+    stable = _mapping(strata.get("stable_gate"), "RQ3 stable_gate")
+    mixed = _mapping(strata.get("mixed_gate"), "RQ3 mixed_gate")
+    values = {
+        "RQThreeTasks": _integer(overall.get("tasks"), "RQ3 overall.tasks"),
+        "RQThreeConfirmationAttempts": _integer(
+            record.get("confirmation_attempts"), "RQ3 confirmation_attempts"
+        ),
+        "RQThreeRepeatedFailureTasks": _integer(
+            overall.get("repeated_failure_tasks"),
+            "RQ3 overall.repeated_failure_tasks",
+        ),
+        "RQThreeRecoveredTasks": _integer(
+            overall.get("recovered_tasks"), "RQ3 overall.recovered_tasks"
+        ),
+        "RQThreeStableGateTasks": _integer(
+            stable.get("tasks"), "RQ3 stable_gate.tasks"
+        ),
+        "RQThreeRepeatedOriginalGateTasks": _integer(
+            stable.get("repeated_original_gate_tasks"),
+            "RQ3 stable_gate.repeated_original_gate_tasks",
+        ),
+        "RQThreeMixedGateTasks": _integer(
+            mixed.get("tasks"), "RQ3 mixed_gate.tasks"
+        ),
+        "RQThreeConvergedGateTasks": _integer(
+            mixed.get("converged_gate_tasks"),
+            "RQ3 mixed_gate.converged_gate_tasks",
+        ),
+        "RQThreeUnverifiedTaskDigests": _integer(
+            record.get("unverified_task_digest_attempts"),
+            "RQ3 unverified_task_digest_attempts",
+        ),
+    }
+    if any(value < 0 for value in values.values()):
+        raise ValueError("the RQ3 repeat record contains a negative count")
+    if values["RQThreeConfirmationAttempts"] < 1:
+        raise ValueError("the RQ3 repeat attempt count must be positive")
+    if (
+        values["RQThreeRepeatedFailureTasks"]
+        + values["RQThreeRecoveredTasks"]
+        != values["RQThreeTasks"]
+    ):
+        raise ValueError("the RQ3 outcome counts do not cover the tasks")
+    if (
+        values["RQThreeStableGateTasks"] + values["RQThreeMixedGateTasks"]
+        != values["RQThreeTasks"]
+    ):
+        raise ValueError("the RQ3 strata do not cover the tasks")
+    if (
+        values["RQThreeRepeatedOriginalGateTasks"]
+        > values["RQThreeStableGateTasks"]
+        or values["RQThreeConvergedGateTasks"]
+        > values["RQThreeMixedGateTasks"]
+    ):
+        raise ValueError("an RQ3 gate count exceeds its stratum")
+    if values["RQThreeUnverifiedTaskDigests"] > (
+        values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
+    ):
+        raise ValueError("the RQ3 digest count exceeds the attempt count")
+    return [_macro(name, value) for name, value in values.items()]
 
 
 def _official_pass(record: dict[str, Any]) -> bool:
@@ -323,6 +396,7 @@ def generate(
     structure: dict[str, Any],
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
+    rq3_repeat: dict[str, Any],
     preview: bool = False,
 ) -> str:
     """Return a validated LaTe macro file.
@@ -1265,5 +1339,7 @@ def generate(
             sum(record.stable_zero_pass for record in repeat.values()),
         )
     )
+
+    lines.extend(_rq3_repeat_macros(rq3_repeat))
 
     return "\n".join(lines) + "\n"
