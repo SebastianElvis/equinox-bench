@@ -25,10 +25,12 @@ def _record() -> dict[str, object]:
         "by_stratum": {
             "stable_gate": {
                 "tasks": 8,
+                "gate_evaluable_tasks": 6,
                 "repeated_original_gate_tasks": 5,
             },
             "mixed_gate": {
                 "tasks": 3,
+                "gate_evaluable_tasks": 2,
                 "converged_gate_tasks": 2,
             },
         },
@@ -41,8 +43,10 @@ def test_parse_rq3_reads_recovery_and_gate_counts() -> None:
         recovered_tasks=(1, 1, 4),
         task_count=11,
         stable_gate_tasks=8,
+        stable_gate_evaluable_tasks=6,
         repeated_original_gate_tasks=5,
         mixed_gate_tasks=3,
+        mixed_gate_evaluable_tasks=2,
         converged_gate_tasks=2,
     )
 
@@ -68,6 +72,14 @@ def test_parse_rq3_rejects_inconsistent_stratum_counts() -> None:
     record["by_stratum"]["mixed_gate"]["tasks"] = 2
 
     with pytest.raises(ValueError, match="do not cover"):
+        parse_rq3(record)
+
+
+def test_parse_rq3_rejects_a_gate_count_above_the_evaluable_count() -> None:
+    record = _record()
+    record["by_stratum"]["stable_gate"]["gate_evaluable_tasks"] = 4
+
+    with pytest.raises(ValueError, match="exceeds its denominator"):
         parse_rq3(record)
 
 

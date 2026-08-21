@@ -160,9 +160,14 @@ def _rq3_result() -> dict[str, object]:
         "by_stratum": {
             "stable_gate": {
                 "tasks": 6,
+                "gate_evaluable_tasks": 5,
                 "repeated_original_gate_tasks": 5,
             },
-            "mixed_gate": {"tasks": 5, "converged_gate_tasks": 2},
+            "mixed_gate": {
+                "tasks": 5,
+                "gate_evaluable_tasks": 4,
+                "converged_gate_tasks": 2,
+            },
         },
     }
 
@@ -174,8 +179,10 @@ def test_rq3_repeat_macros_use_the_result_counts() -> None:
         r"\newcommand{\RQThreeRepeatedFailureTasks}{7}",
         r"\newcommand{\RQThreeRecoveredTasks}{4}",
         r"\newcommand{\RQThreeStableGateTasks}{6}",
+        r"\newcommand{\RQThreeStableGateEvaluableTasks}{5}",
         r"\newcommand{\RQThreeRepeatedOriginalGateTasks}{5}",
         r"\newcommand{\RQThreeMixedGateTasks}{5}",
+        r"\newcommand{\RQThreeMixedGateEvaluableTasks}{4}",
         r"\newcommand{\RQThreeConvergedGateTasks}{2}",
         r"\newcommand{\RQThreeUnverifiedTaskDigests}{0}",
     ]
@@ -187,6 +194,8 @@ def test_rq3_repeat_macros_use_the_result_counts() -> None:
         (("schema_version",), "1.1"),
         (("overall", "recovered_tasks"), 5),
         (("by_stratum", "stable_gate", "tasks"), 7),
+        (("by_stratum", "stable_gate", "gate_evaluable_tasks"), 7),
+        (("by_stratum", "mixed_gate", "gate_evaluable_tasks"), 1),
         (("by_stratum", "mixed_gate", "converged_gate_tasks"), 6),
         (("unverified_task_digest_attempts",), 111),
     ],

@@ -949,8 +949,10 @@ class RQ3FigureData:
     recovered_tasks: tuple[int, ...]
     task_count: int
     stable_gate_tasks: int
+    stable_gate_evaluable_tasks: int
     repeated_original_gate_tasks: int
     mixed_gate_tasks: int
+    mixed_gate_evaluable_tasks: int
     converged_gate_tasks: int
 
 
@@ -1003,6 +1005,14 @@ def parse_rq3(payload: object) -> RQ3FigureData:
     task_count = _count(overall.get("tasks"), "results.overall.tasks")
     stable_count = _count(stable.get("tasks"), "results.by_stratum.stable_gate.tasks")
     mixed_count = _count(mixed.get("tasks"), "results.by_stratum.mixed_gate.tasks")
+    stable_evaluable = _count(
+        stable.get("gate_evaluable_tasks"),
+        "results.by_stratum.stable_gate.gate_evaluable_tasks",
+    )
+    mixed_evaluable = _count(
+        mixed.get("gate_evaluable_tasks"),
+        "results.by_stratum.mixed_gate.gate_evaluable_tasks",
+    )
     repeated = _count(
         stable.get("repeated_original_gate_tasks"),
         "results.by_stratum.stable_gate.repeated_original_gate_tasks",
@@ -1017,16 +1027,24 @@ def parse_rq3(payload: object) -> RQ3FigureData:
         overall.get("recovered_tasks"), "results.overall.recovered_tasks"
     ):
         raise ValueError("the RQ3 recovery curve has an inconsistent final count")
-    if recovered[-1] > task_count or repeated > stable_count or converged > mixed_count:
-        raise ValueError("an RQ3 result count exceeds its task count")
+    if (
+        recovered[-1] > task_count
+        or stable_evaluable > stable_count
+        or mixed_evaluable > mixed_count
+        or repeated > stable_evaluable
+        or converged > mixed_evaluable
+    ):
+        raise ValueError("an RQ3 result count exceeds its denominator")
 
     return RQ3FigureData(
         attempts=attempts,
         recovered_tasks=recovered,
         task_count=task_count,
         stable_gate_tasks=stable_count,
+        stable_gate_evaluable_tasks=stable_evaluable,
         repeated_original_gate_tasks=repeated,
         mixed_gate_tasks=mixed_count,
+        mixed_gate_evaluable_tasks=mixed_evaluable,
         converged_gate_tasks=converged,
     )
 
@@ -1069,9 +1087,9 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
     recovery_axis.set_ylim(0, max(1, data.task_count))
     recovery_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
     recovery_axis.yaxis.set_major_locator(MaxNLocator(integer=True))
-    recovery_axis.set_xlabel("New attempt")
+    recovery_axis.set_xlabel("Position in the frozen seed order")
     recovery_axis.set_ylabel("Cumulative recovered tasks")
-    recovery_axis.set_title("(a) Recovery across attempts", loc="left", fontsize=8)
+    recovery_axis.set_title("(a) Recovery in fixed order", loc="left", fontsize=8)
     _apply_style(recovery_axis)
 
     gate_labels = (
@@ -1090,7 +1108,10 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
         color=("#08519C", "#9ECAE1"),
         zorder=2,
     )
-    totals = (data.stable_gate_tasks, data.mixed_gate_tasks)
+    totals = (
+        data.stable_gate_evaluable_tasks,
+        data.mixed_gate_evaluable_tasks,
+    )
     for position, value, total in zip(gate_positions, gate_values, totals):
         gate_axis.text(
             value + 0.25,
@@ -1103,7 +1124,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
     gate_axis.set_yticks(gate_positions, labels=gate_labels)
     gate_axis.set_xlim(0, _labelled_bar_limit(tuple(gate_values), 1.5))
     gate_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
-    gate_axis.set_xlabel("Tasks with consistent failure gates")
+    gate_axis.set_xlabel("Consistent tasks among evaluable tasks")
     gate_axis.set_title("(b) Gate consistency", loc="left", fontsize=8)
     _plain_bar_axis(gate_axis)
 

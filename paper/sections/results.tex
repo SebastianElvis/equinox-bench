@@ -77,15 +77,16 @@ identifies tasks for follow-up studies. It does not explain a model failure.
 
 Of the \RQThreeTasks{} selected tasks, \RQThreeRepeatedFailureTasks{} do not
 pass in any confirmation execution. \RQThreeRecoveredTasks{} pass at least
-once.
+once. The figure shows cumulative recovery in the frozen seed order.
 
-For the \RQThreeStableGateTasks{} stable-gate tasks,
-\RQThreeRepeatedOriginalGateTasks{} have at least two failed confirmation
-executions and every such failure occurs at the original gate. For the
-\RQThreeMixedGateTasks{} mixed-gate tasks, \RQThreeConvergedGateTasks{} have at
-least two failed confirmation executions and every such failure occurs at one
-gate. These measures use failed confirmation executions. They do not require a
-task to fail all confirmation executions.
+Of the \RQThreeStableGateTasks{} stable-gate tasks,
+\RQThreeStableGateEvaluableTasks{} have at least two failed confirmation
+executions. Of these tasks, \RQThreeRepeatedOriginalGateTasks{} fail at the
+original gate in every failed execution. Of the \RQThreeMixedGateTasks{}
+mixed-gate tasks, \RQThreeMixedGateEvaluableTasks{} have at least two failed
+confirmation executions. Of these tasks, \RQThreeConvergedGateTasks{} fail at
+one gate in every failed execution. These measures do not require a task to
+fail all confirmation executions.
 
 \textbf{RQ3 answer.} Repeated execution recovers
 \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected baseline failures.

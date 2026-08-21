@@ -143,12 +143,20 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
         "RQThreeStableGateTasks": _integer(
             stable.get("tasks"), "RQ3 stable_gate.tasks"
         ),
+        "RQThreeStableGateEvaluableTasks": _integer(
+            stable.get("gate_evaluable_tasks"),
+            "RQ3 stable_gate.gate_evaluable_tasks",
+        ),
         "RQThreeRepeatedOriginalGateTasks": _integer(
             stable.get("repeated_original_gate_tasks"),
             "RQ3 stable_gate.repeated_original_gate_tasks",
         ),
         "RQThreeMixedGateTasks": _integer(
             mixed.get("tasks"), "RQ3 mixed_gate.tasks"
+        ),
+        "RQThreeMixedGateEvaluableTasks": _integer(
+            mixed.get("gate_evaluable_tasks"),
+            "RQ3 mixed_gate.gate_evaluable_tasks",
         ),
         "RQThreeConvergedGateTasks": _integer(
             mixed.get("converged_gate_tasks"),
@@ -175,12 +183,16 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
     ):
         raise ValueError("the RQ3 strata do not cover the tasks")
     if (
-        values["RQThreeRepeatedOriginalGateTasks"]
+        values["RQThreeStableGateEvaluableTasks"]
         > values["RQThreeStableGateTasks"]
-        or values["RQThreeConvergedGateTasks"]
+        or values["RQThreeMixedGateEvaluableTasks"]
         > values["RQThreeMixedGateTasks"]
+        or values["RQThreeRepeatedOriginalGateTasks"]
+        > values["RQThreeStableGateEvaluableTasks"]
+        or values["RQThreeConvergedGateTasks"]
+        > values["RQThreeMixedGateEvaluableTasks"]
     ):
-        raise ValueError("an RQ3 gate count exceeds its stratum")
+        raise ValueError("an RQ3 gate count exceeds its denominator")
     if values["RQThreeUnverifiedTaskDigests"] > (
         values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
     ):
