@@ -7,13 +7,7 @@ import json
 from random import Random
 from typing import Any
 
-CHECK_ORDER = (
-    "package_build",
-    "execution",
-    "multiple_state",
-    "required_behavior",
-    "extra_behavior",
-)
+from .outcomes import first_rejection, five_check_pass
 
 #: The outcomes that stop an attempt before either equivalence direction runs.
 _PRE_EQUIVALENCE_OUTCOMES = (
@@ -61,26 +55,6 @@ def _integer(value: object, location: str) -> int:
     if not isinstance(value, int) or isinstance(value, bool):
         raise TypeError(f"expected an integer at {location}")
     return value
-
-
-def first_rejection(row: dict[str, Any]) -> str:
-    """Return the first public outcome that rejects one attempt."""
-
-    if row.get("submission_valid") is not True:
-        return "invalid submission"
-    if row.get("evaluator_error") is not None:
-        return "evaluator error"
-    checks = _mapping(row.get("checks"), "run.checks")
-    for check in CHECK_ORDER:
-        if checks.get(check) != "pass":
-            return check
-    if row.get("budget_compliant") is not True:
-        return "accounting limit"
-    if row.get("official_pass") is True:
-        return "pass"
-    if row.get("termination") != "completed":
-        return "generation termination"
-    raise ValueError("a failed run has no rejecting outcome")
 
 
 def outcome_class(row: dict[str, Any]) -> str:
@@ -137,13 +111,13 @@ def _baseline_zero_pass_tasks(
             raise ValueError(
                 f"{model} needs {expected_attempts} eligible attempts for {task}"
             )
-        if any(not isinstance(row.get("official_pass"), bool) for row in eligible):
+        if any(not isinstance(row.get("checks"), dict) for row in eligible):
             raise TypeError(f"baseline attempt has no verdict for {task}")
         configurations.update(
             (str(row.get("agent")), str(row.get("reasoning_effort")))
             for row in eligible
         )
-        if any(row.get("official_pass") is True for row in eligible):
+        if any(five_check_pass(row) for row in eligible):
             continue
         categories = {str(row.get("category")) for row in eligible}
         digests = {
@@ -360,7 +334,7 @@ def _task_result(
     task: dict[str, Any], rows: list[dict[str, Any]], *, stratum: str
 ) -> dict[str, Any]:
     ordered = sorted(rows, key=lambda row: int(row["seed"]))
-    passes = [row.get("official_pass") is True for row in ordered]
+    passes = [five_check_pass(row) for row in ordered]
     rejections = [
         first_rejection(row) for row, passed in zip(ordered, passes) if not passed
     ]
@@ -531,7 +505,7 @@ def analyze_rq3_repeat(
                 raise ValueError(f"confirmation configuration changed for {task_id}")
         if row.get("eligible_for_official_score") is not True:
             raise ValueError(f"confirmation attempt is not eligible for {task_id}")
-        if not isinstance(row.get("official_pass"), bool):
+        if not isinstance(row.get("checks"), dict):
             raise TypeError(f"confirmation attempt has no verdict for {task_id}")
         planned = selected[task_id][1]
         if row.get("category") != planned.get("category"):

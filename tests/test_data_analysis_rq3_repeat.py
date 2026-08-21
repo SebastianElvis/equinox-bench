@@ -352,7 +352,7 @@ def test_results_reject_unsupported_record_contracts(
 
 def test_plan_rejects_a_baseline_attempt_without_a_verdict() -> None:
     baseline = _baseline()
-    baseline["runs"][0]["official_pass"] = None
+    baseline["runs"][0]["checks"] = None
 
     with pytest.raises(TypeError, match="baseline attempt has no verdict"):
         plan_rq3_repeat(

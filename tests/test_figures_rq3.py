@@ -32,7 +32,7 @@ def _record() -> dict[str, object]:
             },
             {
                 "task": "gamma",
-                "confirmation_outcomes": ["pass", "accounting limit", "pass"],
+                "confirmation_outcomes": ["pass", "build fails", "pass"],
             },
         ],
     }
@@ -48,7 +48,7 @@ def test_parse_rq3_reads_the_outcome_of_every_execution() -> None:
                 "required-behavior check fails",
                 "both behavior checks fail",
             ),
-            ("pass", "accounting limit", "pass"),
+            ("pass", "build fails", "pass"),
         ),
     )
 

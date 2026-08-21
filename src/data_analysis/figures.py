@@ -943,8 +943,6 @@ RQ3_OUTCOME_STYLES = (
     ("both behavior checks fail", "#9ECAE1", "Both behavior checks fail"),
     ("required-behavior check fails", "#6BAED6", "Required behavior fails"),
     ("extra-behavior check fails", "#4292C6", "Extra behavior fails"),
-    ("accounting limit", "#FDAE6B", "Accounting limit"),
-    ("generation termination", "#F16913", "Generation stops early"),
     ("pass", "#08306B", "Pass"),
 )
 
