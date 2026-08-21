@@ -13,49 +13,51 @@ def _record() -> dict[str, object]:
         "schema_version": "1.0",
         "kind": "rq3_repeat_experiment_results",
         "confirmation_attempts": 3,
-        "overall": {
-            "tasks": 11,
-            "recovered_tasks": 4,
-            "recovery_curve": [
-                {"attempt": 1, "seed": 4, "recovered_tasks": 1},
-                {"attempt": 2, "seed": 5, "recovered_tasks": 1},
-                {"attempt": 3, "seed": 6, "recovered_tasks": 4},
-            ],
-        },
-        "by_stratum": {
-            "stable_gate": {
-                "tasks": 8,
-                "gate_evaluable_tasks": 6,
-                "repeated_original_gate_tasks": 5,
+        "tasks": [
+            {
+                "task": "alpha",
+                "confirmation_outcomes": [
+                    "invalid submission",
+                    "build fails",
+                    "execution fails",
+                ],
             },
-            "mixed_gate": {
-                "tasks": 3,
-                "gate_evaluable_tasks": 2,
-                "converged_gate_tasks": 2,
+            {
+                "task": "beta",
+                "confirmation_outcomes": [
+                    "extra-behavior check fails",
+                    "required-behavior check fails",
+                    "both behavior checks fail",
+                ],
             },
-        },
+            {
+                "task": "gamma",
+                "confirmation_outcomes": ["pass", "accounting limit", "pass"],
+            },
+        ],
     }
 
 
-def test_parse_rq3_reads_recovery_and_gate_counts() -> None:
+def test_parse_rq3_reads_the_outcome_of_every_execution() -> None:
     assert parse_rq3(_record()) == RQ3FigureData(
-        attempts=(1, 2, 3),
-        recovered_tasks=(1, 1, 4),
-        task_count=11,
-        stable_gate_tasks=8,
-        stable_gate_evaluable_tasks=6,
-        repeated_original_gate_tasks=5,
-        mixed_gate_tasks=3,
-        mixed_gate_evaluable_tasks=2,
-        converged_gate_tasks=2,
+        tasks=("alpha", "beta", "gamma"),
+        outcomes=(
+            ("invalid submission", "build fails", "execution fails"),
+            (
+                "extra-behavior check fails",
+                "required-behavior check fails",
+                "both behavior checks fail",
+            ),
+            ("pass", "accounting limit", "pass"),
+        ),
     )
 
 
-def test_parse_rq3_rejects_a_decreasing_recovery_curve() -> None:
+def test_parse_rq3_rejects_outcomes_that_do_not_cover_the_attempts() -> None:
     record = _record()
-    record["overall"]["recovery_curve"][2]["recovered_tasks"] = 0
+    record["tasks"][1]["confirmation_outcomes"] = ["pass"]
 
-    with pytest.raises(ValueError, match="recovery curve decreases"):
+    with pytest.raises(ValueError, match="does not cover"):
         parse_rq3(record)
 
 
@@ -67,19 +69,11 @@ def test_parse_rq3_rejects_an_unknown_schema() -> None:
         parse_rq3(record)
 
 
-def test_parse_rq3_rejects_inconsistent_stratum_counts() -> None:
+def test_parse_rq3_rejects_an_unknown_outcome_class() -> None:
     record = _record()
-    record["by_stratum"]["mixed_gate"]["tasks"] = 2
+    record["tasks"][0]["confirmation_outcomes"][0] = "unknown gate"
 
-    with pytest.raises(ValueError, match="do not cover"):
-        parse_rq3(record)
-
-
-def test_parse_rq3_rejects_a_gate_count_above_the_evaluable_count() -> None:
-    record = _record()
-    record["by_stratum"]["stable_gate"]["gate_evaluable_tasks"] = 4
-
-    with pytest.raises(ValueError, match="exceeds its denominator"):
+    with pytest.raises(ValueError, match="unexpected RQ3 outcome class"):
         parse_rq3(record)
 
 

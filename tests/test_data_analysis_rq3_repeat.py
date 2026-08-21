@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from data_analysis.rq3_repeat import analyze_rq3_repeat, plan_rq3_repeat
+from data_analysis.rq3_repeat import (
+    analyze_rq3_repeat,
+    outcome_class,
+    plan_rq3_repeat,
+)
 from tla_agent_bench.io import directory_digest, sha256_file
 
 CHECKS = (
@@ -67,6 +71,20 @@ def _confirmation(runs: list[dict[str, object]]) -> dict[str, object]:
         "run_count": len(runs),
         "runs": runs,
     }
+
+
+def test_outcome_class_reads_both_behavior_checks() -> None:
+    row = _run("task", 1, "pass")
+    checks = row["checks"]
+
+    checks["extra_behavior"] = "fail"
+    assert outcome_class(row) == "extra-behavior check fails"
+
+    checks["required_behavior"] = "fail"
+    assert outcome_class(row) == "both behavior checks fail"
+
+    checks["extra_behavior"] = "pass"
+    assert outcome_class(row) == "required-behavior check fails"
 
 
 def test_plan_selects_zero_pass_strata() -> None:

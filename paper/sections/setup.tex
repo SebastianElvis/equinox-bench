@@ -20,14 +20,14 @@ task sets that each configuration solves. This analysis measures association.
 It does not identify a cause.
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
-\emph{Do failures repeat across new executions, and do repeated failures occur
-at the same evaluation gate?} We run a focused confirmation experiment with
-Sol. The frozen cohort contains \RQThreeTasks{} tasks that have no baseline
-pass and that pass the strict behavior-suitability control. It contains
+\emph{Do selected failures persist across new executions, and which behavior
+check rejects the outputs?} We run a focused confirmation experiment with Sol.
+The frozen cohort contains \RQThreeTasks{} tasks that have no baseline pass and
+that pass the strict behavior-suitability control. It contains
 \RQThreeStableGateTasks{} tasks with one baseline rejection gate and
 \RQThreeMixedGateTasks{} tasks with different baseline rejection gates. We run
 \RQThreeConfirmationAttempts{} new executions for each task. We measure task
-recovery and gate consistency separately.
+recovery, outcome stability, and behavior-check failures separately.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}

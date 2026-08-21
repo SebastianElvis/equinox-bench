@@ -15,6 +15,14 @@ CHECK_ORDER = (
     "extra_behavior",
 )
 
+#: The outcomes that stop an attempt before either equivalence direction runs.
+_PRE_EQUIVALENCE_OUTCOMES = (
+    "invalid submission",
+    "evaluator error",
+    "build fails",
+    "execution fails",
+)
+
 RUN_RECORD_SCHEMA = "1.1"
 RUN_RECORD_KIND = "scored_evaluation_run_records"
 PLAN_SCHEMA = "1.0"
@@ -73,6 +81,36 @@ def first_rejection(row: dict[str, Any]) -> str:
     if row.get("termination") != "completed":
         return "generation termination"
     raise ValueError("a failed run has no rejecting outcome")
+
+
+def outcome_class(row: dict[str, Any]) -> str:
+    """Return the gate outcome of one attempt.
+
+    The two equivalence directions are independent. A cumulative gate order
+    hides an extra-behavior check failure behind a required-behavior check
+    failure. This classifier reads both checks together. The public record
+    does not distinguish a behavior mismatch from a resource limit, so each
+    label names the failed check.
+    """
+
+    if row.get("submission_valid") is not True:
+        return "invalid submission"
+    if row.get("evaluator_error") is not None:
+        return "evaluator error"
+    checks = _mapping(row.get("checks"), "run.checks")
+    if checks.get("package_build") != "pass":
+        return "build fails"
+    if checks.get("execution") != "pass" or checks.get("multiple_state") != "pass":
+        return "execution fails"
+    required = checks.get("required_behavior") == "pass"
+    extra = checks.get("extra_behavior") == "pass"
+    if required and extra:
+        return first_rejection(row)
+    if required:
+        return "extra-behavior check fails"
+    if extra:
+        return "required-behavior check fails"
+    return "both behavior checks fail"
 
 
 def _baseline_zero_pass_tasks(
@@ -306,6 +344,18 @@ def _selected_tasks(plan: dict[str, Any]) -> dict[str, tuple[str, dict[str, Any]
     return selected
 
 
+def _directions(row: dict[str, Any]) -> tuple[bool, bool] | None:
+    """Return the two equivalence verdicts, or None when neither one ran."""
+
+    if outcome_class(row) in _PRE_EQUIVALENCE_OUTCOMES:
+        return None
+    checks = _mapping(row.get("checks"), "run.checks")
+    return (
+        checks.get("required_behavior") == "pass",
+        checks.get("extra_behavior") == "pass",
+    )
+
+
 def _task_result(
     task: dict[str, Any], rows: list[dict[str, Any]], *, stratum: str
 ) -> dict[str, Any]:
@@ -313,6 +363,10 @@ def _task_result(
     passes = [row.get("official_pass") is True for row in ordered]
     rejections = [
         first_rejection(row) for row, passed in zip(ordered, passes) if not passed
+    ]
+    outcomes = [outcome_class(row) for row in ordered]
+    directions = [
+        pair for pair in (_directions(row) for row in ordered) if pair is not None
     ]
     counts = Counter(rejections)
     maximum = max(counts.values(), default=0)
@@ -332,6 +386,11 @@ def _task_result(
         "confirmation_failures": len(rejections),
         "repeated_failure": repeated_failure,
         "confirmation_rejections": rejections,
+        "confirmation_outcomes": outcomes,
+        "identical_confirmation_outcome": len(set(outcomes)) == 1,
+        "equivalence_stage_runs": len(directions),
+        "extra_behavior_failures": sum(not extra for _, extra in directions),
+        "required_behavior_failures": sum(not required for required, _ in directions),
         "distinct_confirmation_gates": len(counts),
         "modal_confirmation_gates": modal,
         "modal_gate_share": maximum / len(rejections) if rejections else None,
@@ -353,9 +412,26 @@ def _summary(tasks: list[dict[str, Any]], seeds: list[int]) -> dict[str, Any]:
         curve.append(
             {"attempt": attempt, "seed": seed, "recovered_tasks": len(recovered)}
         )
+    outcomes = Counter(
+        outcome for task in tasks for outcome in task["confirmation_outcomes"]
+    )
+    equivalence_runs = sum(task["equivalence_stage_runs"] for task in tasks)
     return {
         "tasks": len(tasks),
         "repeated_failure_tasks": sum(task["repeated_failure"] for task in tasks),
+        "identical_outcome_tasks": sum(
+            task["identical_confirmation_outcome"] for task in tasks
+        ),
+        "outcome_class_counts": dict(sorted(outcomes.items())),
+        "equivalence_stage": {
+            "runs": equivalence_runs,
+            "extra_behavior_failures": sum(
+                task["extra_behavior_failures"] for task in tasks
+            ),
+            "required_behavior_failures": sum(
+                task["required_behavior_failures"] for task in tasks
+            ),
+        },
         "recovered_tasks": sum(not task["repeated_failure"] for task in tasks),
         "pass_count_distribution": distribution,
         "gate_evaluable_tasks": sum(

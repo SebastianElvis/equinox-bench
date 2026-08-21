@@ -9,12 +9,12 @@ a finite scope. Nontrivial execution accepts \MultipleStateRate\% of
 attempts, but equivalence accepts only \EquivalenceRate\%. The combined
 pass@3 is \OverallPassAtK\% across the four configurations.
 
-In the focused Sol experiment, \RQThreeRepeatedFailureTasks{} of
-\RQThreeTasks{} selected baseline failures do not pass in
-\RQThreeConfirmationAttempts{} new executions. \RQThreeRecoveredTasks{} pass
-at least once. The failed executions also show the gate consistency reported
-in Section~\ref{sec:results-rq3}. These results separate recovery from the
-location of a failure. They do not measure a general sampling effect.
+In the focused Sol experiment, none of \RQThreeTasks{} selected baseline
+failures passes across \RQThreeConfirmationRuns{} new executions. All
+\RQThreeEquivalenceRuns{} executions that reach behavior evaluation fail the
+extra-behavior check. Retry therefore does not close the measured capability
+gap for this cohort. The result does not establish a general sampling effect or
+a model-family limit.
 
 The results define a research agenda. An agent needs independent behavior
 feedback that tests both required and forbidden behavior. The harness must

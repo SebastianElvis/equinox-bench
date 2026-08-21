@@ -3,7 +3,19 @@
   "by_stratum": {
     "mixed_gate": {
       "converged_gate_tasks": 2,
+      "equivalence_stage": {
+        "extra_behavior_failures": 20,
+        "required_behavior_failures": 10,
+        "runs": 20
+      },
       "gate_evaluable_tasks": 3,
+      "identical_outcome_tasks": 2,
+      "outcome_class_counts": {
+        "both behavior checks fail": 10,
+        "execution fails": 5,
+        "extra-behavior check fails": 10,
+        "invalid submission": 5
+      },
       "pass_count_distribution": {
         "0": 3,
         "1": 0,
@@ -75,7 +87,18 @@
       "unanimous_confirmation_gate_tasks": 2
     },
     "stable_gate": {
+      "equivalence_stage": {
+        "extra_behavior_failures": 69,
+        "required_behavior_failures": 35,
+        "runs": 69
+      },
       "gate_evaluable_tasks": 8,
+      "identical_outcome_tasks": 6,
+      "outcome_class_counts": {
+        "both behavior checks fail": 35,
+        "build fails": 11,
+        "extra-behavior check fails": 34
+      },
       "pass_count_distribution": {
         "0": 8,
         "1": 0,
@@ -170,7 +193,20 @@
   },
   "kind": "rq3_repeat_experiment_results",
   "overall": {
+    "equivalence_stage": {
+      "extra_behavior_failures": 89,
+      "required_behavior_failures": 45,
+      "runs": 89
+    },
     "gate_evaluable_tasks": 11,
+    "identical_outcome_tasks": 8,
+    "outcome_class_counts": {
+      "both behavior checks fail": 45,
+      "build fails": 11,
+      "execution fails": 5,
+      "extra-behavior check fails": 44,
+      "invalid submission": 5
+    },
     "pass_count_distribution": {
       "0": 11,
       "1": 0,
@@ -252,6 +288,18 @@
       ],
       "category": "election_membership_clocks_snapshots_termination",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "invalid submission",
+        "execution fails",
+        "invalid submission",
+        "execution fails",
+        "execution fails",
+        "invalid submission",
+        "invalid submission",
+        "invalid submission",
+        "execution fails",
+        "execution fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "invalid submission",
@@ -279,6 +327,9 @@
       ],
       "converged_gate": false,
       "distinct_confirmation_gates": 2,
+      "equivalence_stage_runs": 0,
+      "extra_behavior_failures": 0,
+      "identical_confirmation_outcome": false,
       "modal_confirmation_gates": [
         "execution",
         "invalid submission"
@@ -287,6 +338,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": false,
+      "required_behavior_failures": 0,
       "stratum": "mixed_gate",
       "task": "alexander-dual-writes-vector-clock"
     },
@@ -298,6 +350,18 @@
       ],
       "category": "mutual_exclusion_locks",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "extra_behavior",
@@ -325,6 +389,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "extra_behavior"
       ],
@@ -332,6 +399,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": true,
+      "required_behavior_failures": 0,
       "stratum": "stable_gate",
       "task": "asyncio-lock-cancel-holder-bug"
     },
@@ -343,6 +411,18 @@
       ],
       "category": "mutual_exclusion_locks",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "extra_behavior",
@@ -370,6 +450,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "extra_behavior"
       ],
@@ -377,6 +460,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": false,
+      "required_behavior_failures": 0,
       "stratum": "mixed_gate",
       "task": "asyncio-lock-canceled-waiter-bug"
     },
@@ -388,6 +472,18 @@
       ],
       "category": "mutual_exclusion_locks",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "build fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "package_build",
@@ -415,6 +511,9 @@
       ],
       "converged_gate": false,
       "distinct_confirmation_gates": 2,
+      "equivalence_stage_runs": 9,
+      "extra_behavior_failures": 9,
+      "identical_confirmation_outcome": false,
       "modal_confirmation_gates": [
         "extra_behavior"
       ],
@@ -422,6 +521,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": false,
+      "required_behavior_failures": 0,
       "stratum": "stable_gate",
       "task": "asyncio-lock-canceled-waiter-fix"
     },
@@ -433,6 +533,18 @@
       ],
       "category": "byzantine_agreement_broadcast",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "required_behavior",
@@ -460,6 +572,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "required_behavior"
       ],
@@ -467,6 +582,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": false,
+      "required_behavior_failures": 10,
       "stratum": "mixed_gate",
       "task": "authenticated-byzantine-broadcast"
     },
@@ -478,6 +594,18 @@
       ],
       "category": "concurrent_data_structures",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "required_behavior",
@@ -505,6 +633,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "required_behavior"
       ],
@@ -512,6 +643,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": true,
+      "required_behavior_failures": 10,
       "stratum": "stable_gate",
       "task": "fortress-rollback-input-queue"
     },
@@ -523,6 +655,18 @@
       ],
       "category": "concurrent_transactions_misc",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "extra_behavior",
@@ -550,6 +694,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "extra_behavior"
       ],
@@ -557,6 +704,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": true,
+      "required_behavior_failures": 0,
       "stratum": "stable_gate",
       "task": "hazmat-secret-store-recovery"
     },
@@ -568,6 +716,18 @@
       ],
       "category": "transactions_storage_replication_consistency",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "required_behavior",
@@ -595,6 +755,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "required_behavior"
       ],
@@ -602,6 +765,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": true,
+      "required_behavior_failures": 10,
       "stratum": "stable_gate",
       "task": "paxos-commit-protocol"
     },
@@ -613,6 +777,18 @@
       ],
       "category": "reconfiguration_topology_coordination",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "extra-behavior check fails",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "extra-behavior check fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "extra_behavior",
@@ -640,6 +816,9 @@
       ],
       "converged_gate": false,
       "distinct_confirmation_gates": 2,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": false,
       "modal_confirmation_gates": [
         "extra_behavior",
         "required_behavior"
@@ -648,6 +827,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": false,
+      "required_behavior_failures": 5,
       "stratum": "stable_gate",
       "task": "scalecube-self-electing-quorum"
     },
@@ -659,6 +839,18 @@
       ],
       "category": "concurrent_data_structures",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail",
+        "both behavior checks fail"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "required_behavior",
@@ -686,6 +878,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 10,
+      "extra_behavior_failures": 10,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "required_behavior"
       ],
@@ -693,6 +888,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": true,
+      "required_behavior_failures": 10,
       "stratum": "stable_gate",
       "task": "serverbox-mcsp-queue"
     },
@@ -704,6 +900,18 @@
       ],
       "category": "byzantine_agreement_broadcast",
       "confirmation_failures": 10,
+      "confirmation_outcomes": [
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails",
+        "build fails"
+      ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "package_build",
@@ -731,6 +939,9 @@
       ],
       "converged_gate": true,
       "distinct_confirmation_gates": 1,
+      "equivalence_stage_runs": 0,
+      "extra_behavior_failures": 0,
+      "identical_confirmation_outcome": true,
       "modal_confirmation_gates": [
         "package_build"
       ],
@@ -738,6 +949,7 @@
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": true,
+      "required_behavior_failures": 0,
       "stratum": "stable_gate",
       "task": "wasp-bracha-reliable-broadcast"
     }

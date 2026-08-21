@@ -13,6 +13,8 @@ We run three attempts for each task with four agent configurations. Sol reaches
 \OverallPassAtK\%. A criterion that stops after nontrivial execution accepts
 \MultipleStateRate\% of attempts, while equivalence accepts
 \EquivalenceRate\%. In a focused Sol experiment,
-\RQThreeRepeatedFailureTasks{} of \RQThreeTasks{} selected baseline failures
-do not pass in \RQThreeConfirmationAttempts{} new executions. These results
-show that executable output is not sufficient evidence of semantic capability.
+none of \RQThreeTasks{} selected baseline failures passes across
+\RQThreeConfirmationRuns{} new executions. All \RQThreeEquivalenceRuns{}
+executions that reach behavior evaluation fail the extra-behavior check. These
+results show a persistent capability gap under the tested setup. They also show
+that executable output is not sufficient evidence of semantic capability.

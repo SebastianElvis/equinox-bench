@@ -75,21 +75,25 @@ identifies tasks for follow-up studies. It does not explain a model failure.
 
 \input{figures/rq3-results}
 
-Of the \RQThreeTasks{} selected tasks, \RQThreeRepeatedFailureTasks{} do not
-pass in any confirmation execution. \RQThreeRecoveredTasks{} pass at least
-once. The figure shows cumulative recovery in the frozen seed order.
+\textbf{Repeated execution does not close the measured capability gap.}
+Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation
+execution. None of the \RQThreeTasks{} selected tasks passes in
+\RQThreeConfirmationRuns{} new executions. Each task therefore fails all
+\RQThreeConfirmationAttempts{} executions.
 
-Of the \RQThreeStableGateTasks{} stable-gate tasks,
-\RQThreeStableGateEvaluableTasks{} have at least two failed confirmation
-executions. Of these tasks, \RQThreeRepeatedOriginalGateTasks{} fail at the
-original gate in every failed execution. Of the \RQThreeMixedGateTasks{}
-mixed-gate tasks, \RQThreeMixedGateEvaluableTasks{} have at least two failed
-confirmation executions. Of these tasks, \RQThreeConvergedGateTasks{} fail at
-one gate in every failed execution. These measures do not require a task to
-fail all confirmation executions.
+Of these executions, \RQThreeEquivalenceRuns{} pass the three prerequisite
+checks and reach both behavior checks. The others include
+\RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{}
+build failures, and \RQThreeExecutionFailures{} execution failures. All
+behavior-stage executions fail the extra-behavior check.
+\RQThreeRequiredBehaviorFailures{} also fail the required-behavior check,
+while \RQThreeExtraBehaviorOnlyRuns{} fail only the extra-behavior check. This
+concentration identifies control of extra behavior as the dominant measured
+weakness. It does not identify the source-level modeling error.
 
-\textbf{RQ3 answer.} Repeated execution recovers
-\RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected baseline failures.
-The failed executions show the gate consistency reported above. These results
-apply to the selected tasks and the fixed Sol setup. They do not establish a
-general capability limit.
+\textbf{RQ3 answer.} Under the fixed Sol confirmation setup, retry does not
+close the capability gap: \RQThreeRecoveredTasks{} of the \RQThreeTasks{}
+selected tasks recover across \RQThreeConfirmationRuns{} executions. Every
+execution that reaches behavior evaluation fails the extra-behavior check.
+This result applies to the selected cohort and the tested Sol configuration.
+It does not establish a general model-family limit.

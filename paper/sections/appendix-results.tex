@@ -109,6 +109,10 @@ failed confirmation executions. Across both strata,
 \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{}
 tasks pass at least once.
 
+Across both strata, \RQThreeEquivalenceRuns{} executions reach both behavior
+checks. All fail the extra-behavior check, and
+\RQThreeRequiredBehaviorFailures{} also fail the required-behavior check.
+
 The frozen plan binds each task package digest. The public confirmation rows
 lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts. The
 result record reports this count instead of assuming that each row contains a

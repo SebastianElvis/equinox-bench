@@ -22,6 +22,8 @@ import matplotlib
 matplotlib.use("pdf")
 
 from matplotlib import pyplot as plt  # noqa: E402
+from matplotlib.colors import ListedColormap  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from .families import Family, protocol_families  # noqa: E402
@@ -943,17 +945,27 @@ def render_repeat_robustness(
 
 @dataclass(frozen=True)
 class RQ3FigureData:
-    """Hold the focused repeated-execution values for the RQ3 figure."""
+    """Hold the outcome of every RQ3 confirmation execution."""
 
-    attempts: tuple[int, ...]
-    recovered_tasks: tuple[int, ...]
-    task_count: int
-    stable_gate_tasks: int
-    stable_gate_evaluable_tasks: int
-    repeated_original_gate_tasks: int
-    mixed_gate_tasks: int
-    mixed_gate_evaluable_tasks: int
-    converged_gate_tasks: int
+    tasks: tuple[str, ...]
+    outcomes: tuple[tuple[str, ...], ...]
+
+
+#: The outcome classes, from the least progress to a pass, with the color and
+#: the reader-facing label of each one. The darkest color marks a pass, so a
+#: reader sees at once that no execution passes.
+RQ3_OUTCOME_STYLES = (
+    ("invalid submission", "#BDBDBD", "Invalid package"),
+    ("evaluator error", "#969696", "Evaluator error"),
+    ("build fails", "#DEEBF7", "Build fails"),
+    ("execution fails", "#C6DBEF", "Execution fails"),
+    ("both behavior checks fail", "#9ECAE1", "Both behavior checks fail"),
+    ("required-behavior check fails", "#6BAED6", "Required behavior fails"),
+    ("extra-behavior check fails", "#4292C6", "Extra behavior fails"),
+    ("accounting limit", "#FDAE6B", "Accounting limit"),
+    ("generation termination", "#F16913", "Generation stops early"),
+    ("pass", "#08306B", "Pass"),
+)
 
 
 def parse_rq3(payload: object) -> RQ3FigureData:
@@ -964,93 +976,30 @@ def parse_rq3(payload: object) -> RQ3FigureData:
         raise ValueError("the RQ3 repeat schema version is not 1.0")
     if root.get("kind") != "rq3_repeat_experiment_results":
         raise ValueError("expected an RQ3 repeat experiment result record")
-    overall = _mapping(root.get("overall"), "results.overall")
-    stable = _mapping(
-        _mapping(root.get("by_stratum"), "results.by_stratum").get("stable_gate"),
-        "results.by_stratum.stable_gate",
-    )
-    mixed = _mapping(
-        _mapping(root.get("by_stratum"), "results.by_stratum").get("mixed_gate"),
-        "results.by_stratum.mixed_gate",
-    )
-    raw_curve = overall.get("recovery_curve")
-    if not isinstance(raw_curve, list) or not raw_curve:
-        raise ValueError("expected a nonempty results.overall.recovery_curve")
-
-    curve = [
-        _mapping(point, f"results.overall.recovery_curve[{index}]")
-        for index, point in enumerate(raw_curve)
-    ]
-    attempts = tuple(
-        _count(point.get("attempt"), f"results.overall.recovery_curve[{index}].attempt")
-        for index, point in enumerate(curve)
-    )
-    expected_attempts = tuple(range(1, len(curve) + 1))
-    if attempts != expected_attempts:
-        raise ValueError("the RQ3 recovery attempts are not sequential")
-    if len(curve) != _count(
+    attempts = _count(
         root.get("confirmation_attempts"), "results.confirmation_attempts"
-    ):
-        raise ValueError("the RQ3 recovery curve has an incorrect length")
-    recovered = tuple(
-        _count(
-            point.get("recovered_tasks"),
-            f"results.overall.recovery_curve[{index}].recovered_tasks",
-        )
-        for index, point in enumerate(curve)
     )
-    if tuple(sorted(recovered)) != recovered:
-        raise ValueError("the RQ3 recovery curve decreases")
+    raw_tasks = root.get("tasks")
+    if not isinstance(raw_tasks, list) or not raw_tasks:
+        raise ValueError("expected a nonempty results.tasks list")
 
-    task_count = _count(overall.get("tasks"), "results.overall.tasks")
-    stable_count = _count(stable.get("tasks"), "results.by_stratum.stable_gate.tasks")
-    mixed_count = _count(mixed.get("tasks"), "results.by_stratum.mixed_gate.tasks")
-    stable_evaluable = _count(
-        stable.get("gate_evaluable_tasks"),
-        "results.by_stratum.stable_gate.gate_evaluable_tasks",
-    )
-    mixed_evaluable = _count(
-        mixed.get("gate_evaluable_tasks"),
-        "results.by_stratum.mixed_gate.gate_evaluable_tasks",
-    )
-    repeated = _count(
-        stable.get("repeated_original_gate_tasks"),
-        "results.by_stratum.stable_gate.repeated_original_gate_tasks",
-    )
-    converged = _count(
-        mixed.get("converged_gate_tasks"),
-        "results.by_stratum.mixed_gate.converged_gate_tasks",
-    )
-    if stable_count + mixed_count != task_count:
-        raise ValueError("the RQ3 stratum counts do not cover the task set")
-    if recovered[-1] != _count(
-        overall.get("recovered_tasks"), "results.overall.recovered_tasks"
-    ):
-        raise ValueError("the RQ3 recovery curve has an inconsistent final count")
-    if (
-        recovered[-1] > task_count
-        or stable_evaluable > stable_count
-        or mixed_evaluable > mixed_count
-        or repeated > stable_evaluable
-        or converged > mixed_evaluable
-    ):
-        raise ValueError("an RQ3 result count exceeds its denominator")
-
-    return RQ3FigureData(
-        attempts=attempts,
-        recovered_tasks=recovered,
-        task_count=task_count,
-        stable_gate_tasks=stable_count,
-        stable_gate_evaluable_tasks=stable_evaluable,
-        repeated_original_gate_tasks=repeated,
-        mixed_gate_tasks=mixed_count,
-        mixed_gate_evaluable_tasks=mixed_evaluable,
-        converged_gate_tasks=converged,
-    )
+    known = {name for name, _, _ in RQ3_OUTCOME_STYLES}
+    names, outcomes = [], []
+    for index, raw_task in enumerate(raw_tasks):
+        task = _mapping(raw_task, f"results.tasks[{index}]")
+        row = task.get("confirmation_outcomes")
+        if not isinstance(row, list) or len(row) != attempts:
+            raise ValueError(f"results.tasks[{index}] does not cover the attempts")
+        unknown = sorted({str(outcome) for outcome in row} - known)
+        if unknown:
+            raise ValueError(f"unexpected RQ3 outcome class: {unknown[0]}")
+        names.append(str(task.get("task")))
+        outcomes.append(tuple(str(outcome) for outcome in row))
+    return RQ3FigureData(tasks=tuple(names), outcomes=tuple(outcomes))
 
 
 def _plain_bar_axis(axis: Any) -> None:
-    """Apply the common style for one RQ3 panel."""
+    """Apply the common style for one horizontal bar panel."""
 
     _apply_style(axis)
     axis.spines["left"].set_visible(False)
@@ -1058,74 +1007,57 @@ def _plain_bar_axis(axis: Any) -> None:
     axis.grid(axis="y", visible=False)
 
 
-def _labelled_bar_limit(values: tuple[float, ...], label_offset: float) -> float:
-    """Return an upper limit that leaves space for the largest bar label."""
-
-    maximum = max(values, default=0.0)
-    return max(1.0, maximum + label_offset + max(label_offset, maximum * 0.08))
-
-
 def render_rq3(data: RQ3FigureData, output: Path) -> None:
-    """Show recovery and gate consistency across repeated executions."""
+    """Show the outcome of every execution of every RQ3 task."""
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.85))
-    figure.subplots_adjust(
-        left=0.12, right=0.985, bottom=0.27, top=0.84, wspace=0.60
+    attempts = len(data.outcomes[0])
+    figure, axis = plt.subplots(figsize=(5.50, 2.55))
+    figure.subplots_adjust(left=0.30, right=0.99, bottom=0.34, top=0.99)
+    order = {name: index for index, (name, _, _) in enumerate(RQ3_OUTCOME_STYLES)}
+    colors = [color for _, color, _ in RQ3_OUTCOME_STYLES]
+    grid = [[order[outcome] for outcome in row] for row in data.outcomes]
+    axis.imshow(
+        grid,
+        cmap=ListedColormap(colors),
+        vmin=-0.5,
+        vmax=len(colors) - 0.5,
+        aspect="auto",
+        interpolation="none",
     )
+    axis.set_xticks(range(attempts), [str(number) for number in range(1, attempts + 1)])
+    axis.set_yticks(range(len(data.tasks)), data.tasks, family="monospace")
+    axis.set_xticks([value - 0.5 for value in range(attempts + 1)], minor=True)
+    axis.set_yticks(
+        [value - 0.5 for value in range(len(data.tasks) + 1)], minor=True
+    )
+    axis.grid(which="minor", color="white", linewidth=0.8)
+    axis.grid(which="major", visible=False)
+    axis.tick_params(which="both", length=0)
+    axis.tick_params(axis="y", labelsize=5.6)
+    axis.set_xlabel("Execution in the frozen seed order")
+    for spine in axis.spines.values():
+        spine.set_visible(False)
 
-    recovery_axis, gate_axis = axes
-    recovery_axis.plot(
-        data.attempts,
-        data.recovered_tasks,
-        color="#08519C",
-        marker="o",
-        markersize=3.5,
-        linewidth=1.2,
+    # A pass stays in the legend even with no cell, because its absence is
+    # the result.
+    present = [
+        (color, label)
+        for name, color, label in RQ3_OUTCOME_STYLES
+        if name == "pass" or any(name in row for row in data.outcomes)
+    ]
+    axis.legend(
+        handles=[
+            Patch(facecolor=color, label=label, edgecolor="none")
+            for color, label in present
+        ],
+        loc="upper left",
+        bbox_to_anchor=(0.0, -0.22),
+        ncol=3,
+        frameon=False,
+        handlelength=1.1,
+        handleheight=0.9,
+        columnspacing=1.0,
+        borderaxespad=0.0,
     )
-    recovery_axis.set_xlim(0.7, data.attempts[-1] + 0.3)
-    recovery_axis.set_ylim(0, max(1, data.task_count))
-    recovery_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
-    recovery_axis.yaxis.set_major_locator(MaxNLocator(integer=True))
-    recovery_axis.set_xlabel("Position in the frozen seed order")
-    recovery_axis.set_ylabel("Cumulative recovered tasks")
-    recovery_axis.set_title("(a) Recovery in fixed order", loc="left", fontsize=8)
-    _apply_style(recovery_axis)
-
-    gate_labels = (
-        "Stable baseline:\nsame original gate",
-        "Mixed baseline:\none confirmation gate",
-    )
-    gate_values = (
-        data.repeated_original_gate_tasks,
-        data.converged_gate_tasks,
-    )
-    gate_positions = (1, 0)
-    gate_axis.barh(
-        gate_positions,
-        gate_values,
-        height=0.5,
-        color=("#08519C", "#9ECAE1"),
-        zorder=2,
-    )
-    totals = (
-        data.stable_gate_evaluable_tasks,
-        data.mixed_gate_evaluable_tasks,
-    )
-    for position, value, total in zip(gate_positions, gate_values, totals):
-        gate_axis.text(
-            value + 0.25,
-            position,
-            f"{value} of {total}",
-            fontsize=6.5,
-            color="#22221F",
-            va="center",
-        )
-    gate_axis.set_yticks(gate_positions, labels=gate_labels)
-    gate_axis.set_xlim(0, _labelled_bar_limit(tuple(gate_values), 1.5))
-    gate_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
-    gate_axis.set_xlabel("Consistent tasks among evaluable tasks")
-    gate_axis.set_title("(b) Gate consistency", loc="left", fontsize=8)
-    _plain_bar_axis(gate_axis)
-
-    _save(figure, output, "Recovery and failure-gate consistency across attempts")
+    _save(figure, output, "RQ3 outcome of every confirmation execution")

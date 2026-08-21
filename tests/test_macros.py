@@ -156,6 +156,20 @@ def _rq3_result() -> dict[str, object]:
             "tasks": 11,
             "repeated_failure_tasks": 7,
             "recovered_tasks": 4,
+            "identical_outcome_tasks": 6,
+            "outcome_class_counts": {
+                "both behavior checks fail": 30,
+                "build fails": 20,
+                "execution fails": 10,
+                "extra-behavior check fails": 40,
+                "invalid submission": 6,
+                "pass": 4,
+            },
+            "equivalence_stage": {
+                "runs": 74,
+                "extra_behavior_failures": 70,
+                "required_behavior_failures": 30,
+            },
         },
         "by_stratum": {
             "stable_gate": {
@@ -184,6 +198,15 @@ def test_rq3_repeat_macros_use_the_result_counts() -> None:
         r"\newcommand{\RQThreeMixedGateTasks}{5}",
         r"\newcommand{\RQThreeMixedGateEvaluableTasks}{4}",
         r"\newcommand{\RQThreeConvergedGateTasks}{2}",
+        r"\newcommand{\RQThreeConfirmationRuns}{110}",
+        r"\newcommand{\RQThreeIdenticalOutcomeTasks}{6}",
+        r"\newcommand{\RQThreeEquivalenceRuns}{74}",
+        r"\newcommand{\RQThreeExtraBehaviorFailures}{70}",
+        r"\newcommand{\RQThreeRequiredBehaviorFailures}{30}",
+        r"\newcommand{\RQThreeExtraBehaviorOnlyRuns}{40}",
+        r"\newcommand{\RQThreeInvalidSubmissions}{6}",
+        r"\newcommand{\RQThreeBuildFailures}{20}",
+        r"\newcommand{\RQThreeExecutionFailures}{10}",
         r"\newcommand{\RQThreeUnverifiedTaskDigests}{0}",
     ]
 
@@ -197,6 +220,9 @@ def test_rq3_repeat_macros_use_the_result_counts() -> None:
         (("by_stratum", "stable_gate", "gate_evaluable_tasks"), 7),
         (("by_stratum", "mixed_gate", "gate_evaluable_tasks"), 1),
         (("by_stratum", "mixed_gate", "converged_gate_tasks"), 6),
+        (("overall", "equivalence_stage", "runs"), 111),
+        (("overall", "equivalence_stage", "extra_behavior_failures"), 75),
+        (("overall", "identical_outcome_tasks"), 12),
         (("unverified_task_digest_attempts",), 111),
     ],
 )
