@@ -1,0 +1,48 @@
+schema_version: '3.0'
+kind: source_derived_bounded_behavior_comparison
+task_id: bounded-btree-operations
+inputs:
+  source_record_sha256: 72fb404ba4e14345b3225dafda5a3488825c710a4866dc102310bd28aa3fc4b9
+  interface_sha256: 96b436e2450f92081ff0450a46fbc92434c39afb9cd4b3b5cce5e0e856366d04
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  source_adapter_sha256: 443e006efb960de20715605d72534be3a8f02516c89c258a7722068aac6e2f00
+  behavior_config_sha256: e1266a1cb70da482c9d353c3cda2ffe983f04bd5fb21ecfb650647fb3c012f69
+  small_configuration:
+    id: small
+    config: task-input/configurations/small.cfg
+    kind: small
+    timeout_seconds: 600
+    max_states: null
+  task_files_digest: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+profile:
+  schema_version: '1.0'
+  behavior_timeout_seconds: 600
+  workers: 8
+  container_cpus: 8
+  container_memory_gb: 16
+  java_heap_gb: 12
+  max_graph_bytes: 536870912
+  max_product_states: 1000000
+provenance:
+  tlaplus_jar_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  evaluator_code_sha256: 20bfbc03458c472b16021be331d7a4f405dd3bf7bc66c894770f6fd8fe59774d
+  evaluator_profile_sha256: 4292931c3c963eca12c9de16b73ceca79b750676b617b6ddeb487635261b4243
+  evaluator_image: tla-agent-bench:rq3-strict@sha256:fd9c0ff3148306c8a986ea2d287daba605e52b5d2e7aeee6e6bb6fd3081a0862
+  evaluator_image_source_commit: 954ed0ec8a7ecf862b1c8eb6e75bb68eaaa11807
+  evaluator_image_code_sha256: 20bfbc03458c472b16021be331d7a4f405dd3bf7bc66c894770f6fd8fe59774d
+  evaluator_image_rootfs_sha256: 87f1366fb23b5fe3084de8355a2991d53afcbaa8ae0f24abc48e2dd844f6447e
+  evaluator_image_runtime_sha256: 729179ab5b0b1f7767c66cbed7e4395f05d5fe5eaaabdc748cc3b21cd07e9922
+  control_writer_sha256: db8f85650cfb4a34a5b0688c33f60e352f31dbe414a18f3ced75245032433137
+  control_candidate_sha256: f437c0882aa2387c746334747680a6d35eb19768b6bb67180c03f518444d95e7
+  control_submission_digest: sha256:0c84174a98541c2bfb4e1b16e5205a2f214f69e1bfc5e98cc0461fbab56cc3d0
+  evaluator_submission_digest: sha256:0c84174a98541c2bfb4e1b16e5205a2f214f69e1bfc5e98cc0461fbab56cc3d0
+  control_task_digest: sha256:8dd28b19ec3364468ce15183653d600d05ddaa1866c9ec1c6fd967ed3a927658
+  control_input_task_digest: sha256:8dd28b19ec3364468ce15183653d600d05ddaa1866c9ec1c6fd967ed3a927658
+  evaluator_task_digest: sha256:8dd28b19ec3364468ce15183653d600d05ddaa1866c9ec1c6fd967ed3a927658
+comparison_method: shared_complete_state_monitor
+checks:
+  package_build: fail
+  execution: fail
+  multiple_state: fail
+  required_behavior: not_run
+  extra_behavior: not_run
