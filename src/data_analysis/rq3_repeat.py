@@ -358,6 +358,9 @@ def _summary(tasks: list[dict[str, Any]], seeds: list[int]) -> dict[str, Any]:
         "repeated_failure_tasks": sum(task["repeated_failure"] for task in tasks),
         "recovered_tasks": sum(not task["repeated_failure"] for task in tasks),
         "pass_count_distribution": distribution,
+        "gate_evaluable_tasks": sum(
+            task["confirmation_failures"] >= 2 for task in tasks
+        ),
         "unanimous_confirmation_gate_tasks": sum(
             task["confirmation_failures"] >= 2
             and task["distinct_confirmation_gates"] == 1
@@ -465,15 +468,28 @@ def analyze_rq3_repeat(
         observed_digest = row.get("task_digest")
         if planned_digest is not None and observed_digest not in (None, planned_digest):
             raise ValueError(f"confirmation task digest changed for {task_id}")
+        if (
+            planned_digest is not None
+            and observed_digest is None
+            and row.get("submission_error") is None
+        ):
+            raise ValueError(f"confirmation task digest is missing for {task_id}")
         expected_image = plan.get("confirmation_evaluator_image")
         if expected_image is not None and row.get("evaluator_image") != expected_image:
             raise ValueError(f"confirmation evaluator image changed for {task_id}")
         expected_version = plan.get("confirmation_evaluator_version")
-        if (
-            expected_version is not None
-            and row.get("evaluator_version") != expected_version
+        observed_version = row.get("evaluator_version")
+        if expected_version is not None and observed_version not in (
+            None,
+            expected_version,
         ):
             raise ValueError(f"confirmation evaluator version changed for {task_id}")
+        if (
+            expected_version is not None
+            and observed_version is None
+            and row.get("submission_error") is None
+        ):
+            raise ValueError(f"confirmation evaluator version is missing for {task_id}")
         grouped[task_id].append(row)
 
     results = []

@@ -126,6 +126,8 @@ def test_results_measure_failure_and_gate_repetition() -> None:
     ]
     assert result["by_stratum"]["stable_gate"]["repeated_original_gate_tasks"] == 2
     assert result["by_stratum"]["mixed_gate"]["converged_gate_tasks"] == 1
+    assert result["by_stratum"]["stable_gate"]["gate_evaluable_tasks"] == 2
+    assert result["by_stratum"]["mixed_gate"]["gate_evaluable_tasks"] == 1
 
 
 def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
@@ -186,6 +188,7 @@ def test_one_failure_is_not_gate_repetition() -> None:
     )
 
     assert result["overall"]["unanimous_confirmation_gate_tasks"] == 0
+    assert result["overall"]["gate_evaluable_tasks"] == 0
     assert not any(task["converged_gate"] for task in result["tasks"])
 
 
@@ -238,6 +241,7 @@ def test_results_count_a_missing_bound_task_digest() -> None:
         ]
     )
     del confirmation["runs"][0]["task_digest"]
+    confirmation["runs"][0]["submission_error"] = "submission validation error"
 
     result = analyze_rq3_repeat(
         plan,
