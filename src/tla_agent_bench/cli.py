@@ -76,6 +76,24 @@ def parse_seeds(value: str) -> list[int]:
     return seeds
 
 
+def read_task_set(path: Path) -> list[str]:
+    """Read a task list or an experiment plan that contains a task list."""
+
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"invalid task set {path}: {exc}") from exc
+    raw_tasks = payload.get("task_ids") if isinstance(payload, dict) else payload
+    if not isinstance(raw_tasks, list) or not raw_tasks:
+        raise ValueError(f"expected a nonempty task_ids list in {path}")
+    if any(not isinstance(task, str) or not task for task in raw_tasks):
+        raise ValueError(f"task IDs must be nonempty strings in {path}")
+    tasks = list(raw_tasks)
+    if len(tasks) != len(set(tasks)):
+        raise ValueError(f"task IDs must be nonempty and unique in {path}")
+    return tasks
+
+
 def parse_property_requirements(
     values: list[str],
 ) -> dict[PropertyName, DatasetPropertyState]:
@@ -490,6 +508,11 @@ def _parser() -> argparse.ArgumentParser:
     run_eval.add_argument("--seed", type=int, action="append", default=[])
     run_eval.add_argument("--task-id", action="append", default=[])
     run_eval.add_argument(
+        "--task-set",
+        type=Path,
+        help="read task IDs from a JSON list or an experiment plan",
+    )
+    run_eval.add_argument(
         "--k",
         type=int,
         default=REPORTED_K,
@@ -785,13 +808,19 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         if args.command == "run-evaluation":
+            if args.task_set is not None and args.task_id:
+                raise ValueError("--task-set cannot be combined with --task-id")
             summary = run_evaluation(
                 result_root=args.results,
                 agent=args.agent,
                 model=args.model,
                 effort=args.effort,
                 seeds=args.seed or None,
-                task_ids=args.task_id or None,
+                task_ids=(
+                    read_task_set(args.task_set)
+                    if args.task_set is not None
+                    else args.task_id or None
+                ),
                 start=args.start,
                 through=args.through,
                 tool_jar=args.jar,

@@ -7,6 +7,44 @@ files support independent analysis without access to a local result workspace.
 The files in this directory store the final four-configuration campaign. The
 paper reads only the final records and macros.
 
+`rq3-repeat-plan.json` freezes the separate RQ3 experiment. It selects 20
+stable-gate failures and 10 mixed-gate failures from the frozen Sol results.
+It plans ten new attempts for each task. It does not change the RQ1 or RQ2
+campaign.
+
+Create and review the scored run plan before generation:
+
+```sh
+uv run tlabench run-evaluation results/rq3-repeat \
+  --agent codex --model gpt-5.6-sol --effort max \
+  --task-set paper/records/rq3-repeat-plan.json \
+  --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
+  --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
+  --k 10 --through plan
+```
+
+Run the frozen plan. The score stage runs one candidate at a time.
+
+```sh
+uv run tlabench run-evaluation results/rq3-repeat \
+  --agent codex --model gpt-5.6-sol --effort max \
+  --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
+  --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
+  --k 10 --preserve-existing-plan --from generate
+```
+
+Export the safe run record. Then generate the RQ3 result record:
+
+```sh
+uv run tlabench export-evaluation \
+  paper/records/rq3-repeat-runs.json results/rq3-repeat
+uv run tlaanalysis rq3-results \
+  --plan paper/records/rq3-repeat-plan.json \
+  --baseline paper/records/clean-evaluation-runs.json \
+  --confirmation paper/records/rq3-repeat-runs.json \
+  --output paper/records/rq3-repeat-results.json
+```
+
 Run these commands to regenerate the final macros, tables, and figures:
 
 ```sh

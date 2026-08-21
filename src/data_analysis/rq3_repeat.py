@@ -1,0 +1,382 @@
+"""Plan and analyze the focused RQ3 repeated-execution study."""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from random import Random
+from typing import Any
+
+CHECK_ORDER = (
+    "package_build",
+    "execution",
+    "multiple_state",
+    "required_behavior",
+    "extra_behavior",
+)
+
+
+def _mapping(value: object, location: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise TypeError(f"expected an object at {location}")
+    return value
+
+
+def _rows(payload: object, location: str) -> list[dict[str, Any]]:
+    root = _mapping(payload, location)
+    raw_rows = root.get("runs")
+    if not isinstance(raw_rows, list) or not raw_rows:
+        raise ValueError(f"expected a nonempty runs list at {location}")
+    return [_mapping(row, f"{location}.runs item") for row in raw_rows]
+
+
+def first_rejection(row: dict[str, Any]) -> str:
+    """Return the first public outcome that rejects one attempt."""
+
+    if row.get("submission_valid") is not True:
+        return "invalid submission"
+    if row.get("evaluator_error") is not None:
+        return "evaluator error"
+    checks = _mapping(row.get("checks"), "run.checks")
+    for check in CHECK_ORDER:
+        if checks.get(check) != "pass":
+            return check
+    if row.get("budget_compliant") is not True:
+        return "accounting limit"
+    if row.get("official_pass") is True:
+        return "pass"
+    raise ValueError("a failed run has no rejecting outcome")
+
+
+def _baseline_zero_pass_tasks(
+    payload: object,
+    *,
+    model: str,
+    expected_attempts: int,
+) -> tuple[list[dict[str, Any]], str, str]:
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in _rows(payload, "baseline"):
+        if row.get("model") == model:
+            grouped[str(row.get("task"))].append(row)
+    if not grouped:
+        raise ValueError(f"the baseline has no runs for {model}")
+
+    tasks: list[dict[str, Any]] = []
+    configurations: set[tuple[str, str]] = set()
+    for task, values in sorted(grouped.items()):
+        eligible = [
+            row for row in values if row.get("eligible_for_official_score") is True
+        ]
+        seeds = {int(row.get("seed") or 0) for row in eligible}
+        if len(eligible) != expected_attempts or len(seeds) != expected_attempts:
+            raise ValueError(
+                f"{model} needs {expected_attempts} eligible attempts for {task}"
+            )
+        configurations.update(
+            (str(row.get("agent")), str(row.get("reasoning_effort")))
+            for row in eligible
+        )
+        if any(row.get("official_pass") is True for row in eligible):
+            continue
+        categories = {str(row.get("category")) for row in eligible}
+        digests = {
+            str(row["task_digest"])
+            for row in eligible
+            if row.get("task_digest") is not None
+        }
+        if len(categories) != 1 or len(digests) > 1:
+            raise ValueError(f"baseline task fields disagree for {task}")
+        ordered = sorted(eligible, key=lambda row: int(row["seed"]))
+        rejections = [first_rejection(row) for row in ordered]
+        tasks.append(
+            {
+                "task": task,
+                "category": categories.pop(),
+                "task_digest": digests.pop() if digests else None,
+                "baseline_rejections": rejections,
+                "baseline_seeds": [int(row["seed"]) for row in ordered],
+                "stable_gate": len(set(rejections)) == 1,
+            }
+        )
+    if len(configurations) != 1:
+        raise ValueError(f"the baseline has multiple configurations for {model}")
+    agent, effort = configurations.pop()
+    return tasks, agent, effort
+
+
+def _pattern(task: dict[str, Any]) -> str:
+    return "|".join(sorted(set(task["baseline_rejections"])))
+
+
+def _balanced_sample(
+    tasks: list[dict[str, Any]], count: int, *, seed: int
+) -> list[dict[str, Any]]:
+    if count < 1:
+        raise ValueError("a task sample must be positive")
+    if len(tasks) < count:
+        raise ValueError(f"the cohort has {len(tasks)} tasks, but {count} are required")
+
+    random = Random(seed)
+    rank = {task["task"]: random.random() for task in tasks}
+    remaining = list(tasks)
+    selected: list[dict[str, Any]] = []
+    pattern_counts: Counter[str] = Counter()
+    category_counts: Counter[str] = Counter()
+    while len(selected) < count:
+        task = min(
+            remaining,
+            key=lambda item: (
+                pattern_counts[_pattern(item)],
+                category_counts[item["category"]],
+                rank[item["task"]],
+                item["task"],
+            ),
+        )
+        remaining.remove(task)
+        selected.append(task)
+        pattern_counts[_pattern(task)] += 1
+        category_counts[task["category"]] += 1
+    return sorted(selected, key=lambda item: item["task"])
+
+
+def plan_rq3_repeat(
+    baseline: object,
+    *,
+    baseline_sha256: str,
+    model: str = "gpt-5.6-sol",
+    baseline_attempts: int = 3,
+    stable_tasks: int = 20,
+    mixed_tasks: int = 10,
+    confirmation_attempts: int = 10,
+    selection_seed: int = 20260821,
+) -> dict[str, Any]:
+    """Select the frozen RQ3 cohort from the frozen baseline record."""
+
+    if baseline_attempts < 1 or confirmation_attempts < 1:
+        raise ValueError("attempt counts must be positive")
+    tasks, agent, effort = _baseline_zero_pass_tasks(
+        baseline,
+        model=model,
+        expected_attempts=baseline_attempts,
+    )
+    stable = [task for task in tasks if task["stable_gate"]]
+    mixed = [task for task in tasks if not task["stable_gate"]]
+    selected_stable = _balanced_sample(stable, stable_tasks, seed=selection_seed)
+    selected_mixed = _balanced_sample(mixed, mixed_tasks, seed=selection_seed + 1)
+    selected = selected_stable + selected_mixed
+    seeds = list(
+        range(
+            baseline_attempts + 1,
+            baseline_attempts + confirmation_attempts + 1,
+        )
+    )
+    return {
+        "schema_version": "1.0",
+        "kind": "rq3_repeat_experiment_plan",
+        "status": "frozen",
+        "question": (
+            "Do failures repeat across attempts, and do repeated failures "
+            "occur at the same evaluation gate?"
+        ),
+        "baseline_runs_sha256": baseline_sha256,
+        "configuration": {
+            "agent": agent,
+            "model": model,
+            "reasoning_effort": effort,
+        },
+        "baseline_attempts": baseline_attempts,
+        "confirmation_attempts": confirmation_attempts,
+        "confirmation_seeds": seeds,
+        "selection_seed": selection_seed,
+        "selection_method": (
+            "Balance rejection patterns first and protocol categories second. "
+            "Use the selection seed to break ties."
+        ),
+        "population": {
+            "zero_pass_tasks": len(tasks),
+            "stable_gate_tasks": len(stable),
+            "mixed_gate_tasks": len(mixed),
+        },
+        "selected_task_count": len(selected),
+        "expected_run_count": len(selected) * confirmation_attempts,
+        "task_ids": sorted(task["task"] for task in selected),
+        "strata": {
+            "stable_gate": {
+                "population_tasks": len(stable),
+                "selected_tasks": selected_stable,
+            },
+            "mixed_gate": {
+                "population_tasks": len(mixed),
+                "selected_tasks": selected_mixed,
+            },
+        },
+    }
+
+
+def _selected_tasks(plan: dict[str, Any]) -> dict[str, tuple[str, dict[str, Any]]]:
+    strata = _mapping(plan.get("strata"), "plan.strata")
+    selected: dict[str, tuple[str, dict[str, Any]]] = {}
+    for name in ("stable_gate", "mixed_gate"):
+        stratum = _mapping(strata.get(name), f"plan.strata.{name}")
+        tasks = stratum.get("selected_tasks")
+        if not isinstance(tasks, list):
+            raise TypeError(f"expected a task list at plan.strata.{name}")
+        for raw_task in tasks:
+            task = _mapping(raw_task, f"plan.strata.{name}.selected_tasks item")
+            task_id = str(task.get("task"))
+            if task_id in selected:
+                raise ValueError(f"the plan repeats task {task_id}")
+            selected[task_id] = (name, task)
+    if sorted(selected) != sorted(str(task) for task in plan.get("task_ids", [])):
+        raise ValueError("the plan task list does not match its strata")
+    return selected
+
+
+def _task_result(
+    task: dict[str, Any], rows: list[dict[str, Any]], *, stratum: str
+) -> dict[str, Any]:
+    ordered = sorted(rows, key=lambda row: int(row["seed"]))
+    passes = [row.get("official_pass") is True for row in ordered]
+    rejections = [
+        first_rejection(row) for row, passed in zip(ordered, passes) if not passed
+    ]
+    counts = Counter(rejections)
+    maximum = max(counts.values(), default=0)
+    modal = sorted(gate for gate, count in counts.items() if count == maximum)
+    original = task["baseline_rejections"][0] if task["stable_gate"] else None
+    repeated_failure = not any(passes)
+    return {
+        "task": task["task"],
+        "stratum": stratum,
+        "category": task["category"],
+        "baseline_rejections": task["baseline_rejections"],
+        "confirmation_seeds": [int(row["seed"]) for row in ordered],
+        "passed_seeds": [
+            int(row["seed"]) for row, passed in zip(ordered, passes) if passed
+        ],
+        "confirmation_passes": sum(passes),
+        "repeated_failure": repeated_failure,
+        "confirmation_rejections": rejections,
+        "distinct_confirmation_gates": len(counts),
+        "modal_confirmation_gates": modal,
+        "modal_gate_share": maximum / len(rejections) if rejections else None,
+        "repeated_original_gate": bool(
+            repeated_failure and original and set(rejections) == {original}
+        ),
+        "converged_gate": bool(
+            repeated_failure and rejections and len(set(rejections)) == 1
+        ),
+    }
+
+
+def _summary(tasks: list[dict[str, Any]], seeds: list[int]) -> dict[str, Any]:
+    distribution = dict.fromkeys((str(value) for value in range(len(seeds) + 1)), 0)
+    for task in tasks:
+        distribution[str(task["confirmation_passes"])] += 1
+    recovered: set[str] = set()
+    curve = []
+    for seed in seeds:
+        recovered.update(task["task"] for task in tasks if seed in task["passed_seeds"])
+        curve.append({"attempt": seed, "recovered_tasks": len(recovered)})
+    return {
+        "tasks": len(tasks),
+        "repeated_failure_tasks": sum(task["repeated_failure"] for task in tasks),
+        "recovered_tasks": sum(not task["repeated_failure"] for task in tasks),
+        "pass_count_distribution": distribution,
+        "unanimous_confirmation_gate_tasks": sum(
+            task["repeated_failure"] and task["distinct_confirmation_gates"] == 1
+            for task in tasks
+        ),
+        "recovery_curve": curve,
+    }
+
+
+def analyze_rq3_repeat(
+    plan_payload: object,
+    baseline_payload: object,
+    confirmation_payload: object,
+    *,
+    plan_sha256: str,
+    baseline_sha256: str,
+    confirmation_sha256: str,
+) -> dict[str, Any]:
+    """Compare the frozen baseline with the RQ3 confirmation attempts."""
+
+    plan = _mapping(plan_payload, "plan")
+    if plan.get("kind") != "rq3_repeat_experiment_plan":
+        raise ValueError("expected an RQ3 repeat experiment plan")
+    if plan.get("baseline_runs_sha256") != baseline_sha256:
+        raise ValueError("the baseline record does not match the plan")
+    selected = _selected_tasks(plan)
+    configuration = _mapping(plan.get("configuration"), "plan.configuration")
+    model = str(configuration.get("model"))
+    seeds = [int(seed) for seed in plan.get("confirmation_seeds", [])]
+    if not seeds or len(seeds) != len(set(seeds)):
+        raise ValueError("the plan needs distinct confirmation seeds")
+
+    baseline_attempts = int(plan.get("baseline_attempts") or 0)
+    baseline_tasks, agent, effort = _baseline_zero_pass_tasks(
+        baseline_payload,
+        model=model,
+        expected_attempts=baseline_attempts,
+    )
+    if (agent, effort) != (
+        str(configuration.get("agent")),
+        str(configuration.get("reasoning_effort")),
+    ):
+        raise ValueError("the baseline configuration does not match the plan")
+    current = {task["task"]: task for task in baseline_tasks}
+    for task_id, (_, planned) in selected.items():
+        if current.get(task_id) != planned:
+            raise ValueError(f"the baseline task does not match the plan: {task_id}")
+
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in _rows(confirmation_payload, "confirmation"):
+        task_id = str(row.get("task"))
+        if row.get("model") != model or task_id not in selected:
+            raise ValueError(f"unexpected confirmation run: {task_id}")
+        if row.get("agent") != configuration.get("agent") or row.get(
+            "reasoning_effort"
+        ) != configuration.get("reasoning_effort"):
+            raise ValueError(f"confirmation configuration changed for {task_id}")
+        if row.get("eligible_for_official_score") is not True:
+            raise ValueError(f"confirmation attempt is not eligible for {task_id}")
+        if not isinstance(row.get("official_pass"), bool):
+            raise TypeError(f"confirmation attempt has no verdict for {task_id}")
+        grouped[task_id].append(row)
+
+    results = []
+    for task_id, (stratum, task) in sorted(selected.items()):
+        rows = grouped.get(task_id, [])
+        observed_seeds = sorted(int(row.get("seed") or 0) for row in rows)
+        if observed_seeds != seeds:
+            raise ValueError(f"confirmation attempts are incomplete for {task_id}")
+        results.append(_task_result(task, rows, stratum=stratum))
+
+    by_stratum = {
+        name: _summary([task for task in results if task["stratum"] == name], seeds)
+        for name in ("stable_gate", "mixed_gate")
+    }
+    by_stratum["stable_gate"]["repeated_original_gate_tasks"] = sum(
+        task["repeated_original_gate"]
+        for task in results
+        if task["stratum"] == "stable_gate"
+    )
+    by_stratum["mixed_gate"]["converged_gate_tasks"] = sum(
+        task["converged_gate"] for task in results if task["stratum"] == "mixed_gate"
+    )
+    return {
+        "schema_version": "1.0",
+        "kind": "rq3_repeat_experiment_results",
+        "question": plan["question"],
+        "inputs": {
+            "plan_sha256": plan_sha256,
+            "baseline_runs_sha256": baseline_sha256,
+            "confirmation_runs_sha256": confirmation_sha256,
+        },
+        "configuration": configuration,
+        "baseline_attempts": baseline_attempts,
+        "confirmation_attempts": len(seeds),
+        "overall": _summary(results, seeds),
+        "by_stratum": by_stratum,
+        "tasks": results,
+    }

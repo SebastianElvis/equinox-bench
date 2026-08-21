@@ -26,6 +26,7 @@ from .inventory import (
 from .macros import RECORD_INPUTS, generate, load_record
 from .pass3_checkpoint import render_macros as render_pass3_macros
 from .pass3_checkpoint import summarize as summarize_pass3
+from .rq3_repeat import analyze_rq3_repeat, plan_rq3_repeat
 from .structure import analyze_candidate_structure
 
 
@@ -88,6 +89,42 @@ def _pass3_checkpoint(args: argparse.Namespace) -> int:
     )
     args.output_macros.parent.mkdir(parents=True, exist_ok=True)
     args.output_macros.write_text(render_pass3_macros(summary), encoding="utf-8")
+    return 0
+
+
+def _write_json(path: Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _rq3_plan(args: argparse.Namespace) -> int:
+    baseline = load_record(args.baseline)
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256=sha256_file(args.baseline),
+        model=args.model,
+        stable_tasks=args.stable_tasks,
+        mixed_tasks=args.mixed_tasks,
+        confirmation_attempts=args.confirmation_attempts,
+        selection_seed=args.selection_seed,
+    )
+    _write_json(args.output, plan)
+    return 0
+
+
+def _rq3_results(args: argparse.Namespace) -> int:
+    results = analyze_rq3_repeat(
+        load_record(args.plan),
+        load_record(args.baseline),
+        load_record(args.confirmation),
+        plan_sha256=sha256_file(args.plan),
+        baseline_sha256=sha256_file(args.baseline),
+        confirmation_sha256=sha256_file(args.confirmation),
+    )
+    _write_json(args.output, results)
     return 0
 
 
@@ -263,6 +300,29 @@ def _parser() -> argparse.ArgumentParser:
     checkpoint.add_argument("--output-summary", type=Path, required=True)
     checkpoint.add_argument("--output-macros", type=Path, required=True)
     checkpoint.set_defaults(run=_pass3_checkpoint)
+
+    rq3_plan = sub.add_parser(
+        "rq3-plan",
+        help="select and freeze the focused RQ3 experiment",
+    )
+    rq3_plan.add_argument("--baseline", type=Path, required=True)
+    rq3_plan.add_argument("--output", type=Path, required=True)
+    rq3_plan.add_argument("--model", default="gpt-5.6-sol")
+    rq3_plan.add_argument("--stable-tasks", type=int, default=20)
+    rq3_plan.add_argument("--mixed-tasks", type=int, default=10)
+    rq3_plan.add_argument("--confirmation-attempts", type=int, default=10)
+    rq3_plan.add_argument("--selection-seed", type=int, default=20260821)
+    rq3_plan.set_defaults(run=_rq3_plan)
+
+    rq3_results = sub.add_parser(
+        "rq3-results",
+        help="analyze the focused RQ3 confirmation runs",
+    )
+    rq3_results.add_argument("--plan", type=Path, required=True)
+    rq3_results.add_argument("--baseline", type=Path, required=True)
+    rq3_results.add_argument("--confirmation", type=Path, required=True)
+    rq3_results.add_argument("--output", type=Path, required=True)
+    rq3_results.set_defaults(run=_rq3_results)
 
     effectiveness = sub.add_parser(
         "figure-effectiveness", help="write the effectiveness and efficiency figure"
