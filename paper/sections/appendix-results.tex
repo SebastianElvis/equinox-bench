@@ -87,38 +87,36 @@ protocol-family rate.
 
 \begin{table}[h]
 \centering
-\caption{Number of successful attempts in each model--task group.}
-\label{tab:pass3-multiplicity}
+\caption{Outcomes for the focused RQ3 strata.}
+\label{tab:rq3-repeat}
 \scriptsize
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrr}
 \toprule
-Model & 0 & 1 & 2 & 3 \\
+Baseline stratum & Tasks & Consistent failed-execution gate \\
 \midrule
-\texttt{gpt-5.6-sol} & \SolZeroPassGroups & \SolOnePassGroups &
-\SolTwoPassGroups & \SolThreePassGroups \\
-\texttt{gpt-5.6-terra} & \TerraZeroPassGroups &
-\TerraOnePassGroups & \TerraTwoPassGroups & \TerraThreePassGroups \\
-\texttt{claude-opus-5} & \OpusZeroPassGroups & \OpusOnePassGroups &
-  \OpusTwoPassGroups & \OpusThreePassGroups \\
-\texttt{claude-sonnet-5} & \SonnetZeroPassGroups &
-  \SonnetOnePassGroups & \SonnetTwoPassGroups &
-  \SonnetThreePassGroups \\
+Stable gate & \RQThreeStableGateTasks &
+  \RQThreeRepeatedOriginalGateTasks \\
+Mixed gate & \RQThreeMixedGateTasks & \RQThreeConvergedGateTasks \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The first rejection is stable in \SolStableZeroPassGroups{} of the
-\SolZeroPassGroups{} zero-pass Sol groups. It is stable in
-\TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra
-groups. The corresponding counts are
-\OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus and
-\SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for
-Sonnet. These counts use only complete groups. The record reports evaluator
-errors and incomplete groups separately.
+The stable-gate count requires every failed confirmation execution to stop at
+the original baseline gate. The mixed-gate count requires every failed
+confirmation execution to stop at one gate. Both counts require at least two
+failed confirmation executions. Across both strata,
+\RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{}
+tasks pass at least once.
+
+The frozen plan binds each task package digest. The public confirmation rows
+lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts. The
+result record reports this count instead of assuming that each row contains a
+digest.
 
 \subsection{Record status}
 
 The released record binds the public source commit and the raw-result commit.
 It contains the complete process, retry, control, analysis, and audit records
 for all four configurations. The audit validates all four configuration roots
-together.
+together. The separate RQ3 result record binds the frozen plan, the baseline
+record, and the confirmation record by hash.

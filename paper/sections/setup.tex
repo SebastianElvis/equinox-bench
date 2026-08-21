@@ -2,8 +2,8 @@
 \label{sec:experiment}
 \label{sec:setup}
 
-This section evaluates capability, task characteristics, and repeated-attempt
-robustness across four agent configurations.
+This section evaluates capability and task characteristics across four agent
+configurations. It also reports one focused repeated-execution experiment.
 
 \subsection{Research questions}
 
@@ -20,10 +20,14 @@ task sets that each configuration solves. This analysis measures association.
 It does not identify a cause.
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
-\emph{Do failures repeat across three attempts, and do repeated failures occur
-at the same evaluation check?} We count groups with zero, one, two, or three
-successful attempts. For zero-pass groups, we also compare the first rejecting
-outcome across attempts.
+\emph{Do failures repeat across new executions, and do repeated failures occur
+at the same evaluation gate?} We run a focused confirmation experiment with
+Sol. The frozen cohort contains \RQThreeTasks{} tasks that have no baseline
+pass and that pass the strict behavior-suitability control. It contains
+\RQThreeStableGateTasks{} tasks with one baseline rejection gate and
+\RQThreeMixedGateTasks{} tasks with different baseline rejection gates. We run
+\RQThreeConfirmationAttempts{} new executions for each task. We measure task
+recovery and gate consistency separately.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}
@@ -43,6 +47,13 @@ Each configuration makes \AttemptsPerTask{} attempts on each of the
 temperature and expose no controlled sampling seed. The run identifier records
 the attempt identity. Each record pins the task, submission, tools, evaluator
 image, and limits.
+
+\paragraph{Focused RQ3 configuration.}
+The RQ3 confirmation experiment uses \texttt{gpt-5.6-sol} at \texttt{max}
+effort. It uses the same agent interface and the strict evaluator. The run seed
+identifies an execution. It does not control model sampling. The plan binds the
+task set, task packages, dataset metadata, evaluator image, and execution
+limits.
 
 \paragraph{Task-set migration.}
 The repository contains 207 packages. A current bounded-execution record

@@ -13,6 +13,12 @@ Each task passed the strict behavior-suitability control.
 It plans ten new attempts for each task. It does not change the RQ1 or RQ2
 campaign.
 
+`rq3-repeat-runs.json` will store the safe public confirmation rows after
+scoring. `rq3-repeat-results.json` will store the focused RQ3 measures. The
+paper macros, figure, and text will read the result record. The private raw
+repository will keep prompts, event text, logs, workspaces, and submitted
+bytes.
+
 Create and review the scored run plan before generation:
 
 ```sh
