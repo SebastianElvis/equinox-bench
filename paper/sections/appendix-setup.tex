@@ -1,19 +1,19 @@
-\section{Additional detail for experimental setup}
+\section{Reproducibility details}
 \label{sec:appendix-setup}
 
 % This section supports Section~\ref{sec:setup}. Run configuration and usage
 % values come from the audited records in paper/records/ and from
 % docs/EVALUATION.md.
 
-This section provides supporting detail for Section~\ref{sec:setup}. It states
-the resource, accounting, retry, and record rules used by the experiment.
+This section states the attempt policy, analysis units, token measure, and
+released evidence for the experiment in Section~\ref{sec:setup}.
 
-\subsection{Limits and enforcement}
+\subsection{Attempt resources and retries}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Limits applied to each planned attempt. The accounting limit defines
-the reported result. The safety ceiling stops an abnormal generation.}
+\caption{Limits applied to each planned attempt. The safety ceiling stops an
+abnormal generation. It does not define success.}
 \label{tab:experiment-limits}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -23,56 +23,62 @@ Limit & Value \\
 \midrule
 Generation wall clock & 5{,}400\,s \\
 AI agent tool calls & 300 \\
-Token accounting & 250{,}000 \\
 Token safety ceiling & 20{,}000{,}000 \\
 TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Claude reports usage between model calls. Its executor can stop before the
-next call when the accounting total reaches 250{,}000 tokens. Codex reports
-authoritative usage in its terminal event. The analysis applies the same limit
-after generation. Each run record states the enforcement mode. The
-20{,}000{,}000-token ceiling is a separate safety control. It does not define
-an official pass.
-% source: docs/EVALUATION.md section 1; paper/records/
+Claude reports usage between model calls. Codex reports usage in its terminal
+event. The 20{,}000{,}000-token ceiling is a safety control. It does not define
+a pass.
 
 A provider or command-line failure before the final generation record permits
 a retry with the same run identity. The retry does not create another sample.
-A generation timeout, tool limit, invalid submission, or completed over-budget
-run remains the final attempt. It stays in the official denominator. An
-evaluator infrastructure error leaves that denominator.
+A generation timeout, tool limit, or invalid submission remains the final
+attempt.
 % source: docs/EVALUATION.md section 1; paper/records/
 
-\subsection{Metrics and sampling ranges}
+\subsection{Analysis units and denominator}
 \label{sec:metric-details}
 
-For AI agent \(a\), let \(S_a\) be its official passes and \(T_a\) be the
+The attempt-level analysis uses the \EligibleRuns{} attempts that return an
+evaluator verdict. An evaluator infrastructure error gives no attempt-level
+verdict. The record keeps each error and its attempt identity.
+
+Pass@3 uses one planned configuration--task group as its unit. It retains all
+\TaskCount{} groups for each configuration. A group is successful when any of
+its three attempts passes all five checks. An errored attempt records no
+success, but it does not remove its group. Thus, every configuration rate has
+the same denominator of \TaskCount{}. The paper reports descriptive point
+estimates for this fixed benchmark. It does not report a confidence interval
+or a significance test.
+
+\subsection{Token-efficiency measure}
+
+For configuration \(a\), let \(S_a\) be its five-check passes and \(T_a\) be the
 recorded tokens from all of its eligible attempts. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
 The total includes fresh input, cache creation, and output. It excludes cache
-reads. Failed and invalid attempts remain in \(T_a\).
-
-The 95\% ranges use 10{,}000 task-clustered bootstrap samples. Each sample
-draws tasks with replacement. It keeps all AI agents and attempts for a
-selected task together. These samples are recomputed task sets. They are not
-new agent runs. The task is the independent unit. The \TaskCount{} tasks are
-not a probability sample. A range measures sensitivity to task selection
-inside this benchmark. It is not a confidence interval for all concurrent and
-distributed protocols.
+reads. Failed and invalid eligible attempts remain in \(T_a\). We report this
+measure for each configuration. We do not combine token efficiency across
+providers.
 % source: paper/records/; src/data_analysis; docs/EVALUATION.md
 
-\subsection{Released records and evidence coverage}
+\subsection{Released evidence}
 
-The public record stores all \CampaignRuns{} run records and a hash for each
-scored input. It also stores the sanitized score process, control, analysis,
-and audit records. These records pin the task and submission digests, tool
-versions, container image, limits, usage, and public verdicts. They omit private TLC
-traces, hidden module names, private evaluator paths, and credentials. A reader
-can score a saved agent output again without a new generation run. The audit
-uses all planned attempts. The official analysis uses eligible attempts and
-complete pass@3 groups from all four configurations.
+The public record stores all \CampaignRuns{} planned run records and a hash for
+each scored input. It also stores the sanitized score process, control,
+analysis, and audit records. These records pin the task and submission digests,
+tool versions, container image, limits, usage, and public verdicts. They omit
+private TLC traces, hidden module names, private evaluator paths, and
+credentials. A reader can score a saved agent output again without a new
+generation run. The audit uses all planned attempts.
+
+The archived run rows also retain old derived token fields for source-record
+continuity. The revised paper derives success from the five public checks. It
+does not use those old fields. Appendix~\ref{sec:appendix-results} gives the
+supporting result tables.
 % source: docs/EVALUATION.md sections 1 and 2; paper/records/

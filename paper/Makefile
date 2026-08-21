@@ -19,7 +19,6 @@ EVALUATION_FIGURE := ../docs/assets/evaluation-flow.pdf
 RESULT_MACROS := records/results-macros.tex
 TASK_SET := records/eval-task-set.json
 MACRO_INPUTS := records/clean-evaluation-audit.json \
-	records/clean-evaluation-summary.json \
 	records/clean-task-mix-findings.json \
 	records/clean-agent-behavior-insights.json \
 	$(RUN_RECORD) \

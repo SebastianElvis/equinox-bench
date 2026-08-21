@@ -135,7 +135,7 @@ def test_parse_runs_counts_a_task_solved_on_any_attempt() -> None:
     assert points[0].task_count == 2
 
 
-def test_parse_runs_excludes_an_incomplete_eligible_group() -> None:
+def test_parse_runs_keeps_every_planned_group() -> None:
     rows = []
     for model in figures.AGENT_STYLES:
         for task in ("alpha", "beta"):
@@ -157,7 +157,7 @@ def test_parse_runs_excludes_an_incomplete_eligible_group() -> None:
 
     points = figures.parse_effectiveness_runs({"runs": rows})
 
-    assert points[0].task_count == 1
+    assert points[0].task_count == 2
     assert points[1].task_count == 2
 
 
@@ -227,7 +227,7 @@ def test_overlap_omits_models_that_are_not_in_the_record(tmp_path: Path) -> None
     assert output.read_bytes().startswith(b"%PDF")
 
 
-def test_overlap_excludes_a_pass_from_an_incomplete_group() -> None:
+def test_overlap_keeps_a_pass_from_a_planned_group() -> None:
     payload = {
         "runs": [
             {
@@ -250,7 +250,7 @@ def test_overlap_excludes_a_pass_from_an_incomplete_group() -> None:
     columns = figures.parse_overlap_runs(payload)
 
     incomplete = next(column for column in columns if column.task == "incomplete")
-    assert "claude-opus-5" not in incomplete.passers
+    assert "claude-opus-5" in incomplete.passers
 
 
 def test_parse_runs_requires_the_same_task_set_for_each_model() -> None:

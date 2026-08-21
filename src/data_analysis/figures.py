@@ -26,6 +26,7 @@ from matplotlib import pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from .families import Family, protocol_families  # noqa: E402
+from .outcomes import five_check_pass  # noqa: E402
 from .repeat import (  # noqa: E402
     RepeatRobustnessSeries,
     parse_repeat_robustness,
@@ -318,7 +319,7 @@ def parse_summary(payload: object) -> list[PlotPoint]:
 
 
 def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
-    """Calculate pass@k from complete groups and cost from eligible runs."""
+    """Calculate pass@k from planned groups and cost from eligible runs."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")
@@ -366,20 +367,9 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
             expected_attempts = attempt_count
         elif attempt_count != expected_attempts:
             raise ValueError("each model must use the same attempt count")
-        complete = {
-            task: eligible
-            for task, group in groups.items()
-            if len(
-                eligible := [
-                    row
-                    for row in group
-                    if row.get("eligible_for_official_score") is not False
-                ]
-            )
-            == attempt_count
-        }
+        complete = groups
         solved = sum(
-            any(row.get("official_pass") is True for row in group)
+            any(five_check_pass(row) for row in group)
             for group in complete.values()
         )
         eligible_rows = [
@@ -387,7 +377,7 @@ def parse_effectiveness_runs(payload: object) -> list[PlotPoint]:
             for row in rows
             if row.get("eligible_for_official_score") is not False
         ]
-        passed = sum(row.get("official_pass") is True for row in eligible_rows)
+        passed = sum(five_check_pass(row) for row in eligible_rows)
         tokens = sum(
             _number(row.get("tokens_used"), f"runs.{model}.tokens_used")
             for row in eligible_rows
@@ -455,7 +445,9 @@ def render_effectiveness(
     axis.yaxis.set_major_locator(MaxNLocator(nbins=6))
     axis.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
     _apply_style(axis)
-    axis.set_xlabel(f"Pass@{points[0].reported_k} over complete groups")
+    axis.set_xlabel(
+        f"Pass@{points[0].reported_k} over {points[0].task_count} planned tasks"
+    )
     axis.set_ylabel("Successful runs per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner
@@ -533,11 +525,7 @@ class OverlapColumn:
 
 
 def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
-    """Collect tasks that at least one complete pass@k group solved.
-
-    A task is one column. An official pass in an incomplete group has no
-    pass@k value and does not mark the task as solved.
-    """
+    """Collect the configurations that solve each planned task group."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")
@@ -561,16 +549,11 @@ def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
     attempt_count = attempts.pop()
     passers: dict[str, set[str]] = {}
     for (model, task), group in groups.items():
-        eligible = [
-            row
-            for row in group
-            if row.get("eligible_for_official_score") is not False
-        ]
-        seeds = {int(row.get("seed") or 0) for row in eligible}
+        seeds = {int(row.get("seed") or 0) for row in group}
         if (
-            len(eligible) == attempt_count
+            len(group) == attempt_count
             and len(seeds) == attempt_count
-            and any(row.get("official_pass") is True for row in eligible)
+            and any(five_check_pass(row) for row in group)
         ):
             passers.setdefault(task, set()).add(model)
 
@@ -586,7 +569,7 @@ def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
 def render_overlap(
     columns: list[OverlapColumn], output: Path, *, draft_claude: bool = False
 ) -> None:
-    """Write the one-column figure of which tasks each agent passes."""
+    """Write the one-column figure of which tasks each configuration passes."""
 
     if not columns:
         raise ValueError("expected at least one passed task")
@@ -602,6 +585,7 @@ def render_overlap(
     rows = [name for name in AGENT_STYLES if name in models]
     if not rows:
         raise ValueError("expected at least one supported model")
+
     for index, name in enumerate(rows):
         color, marker = AGENT_STYLES[name]
         position = len(rows) - 1 - index
@@ -634,9 +618,6 @@ def render_overlap(
             zorder=3,
         )
 
-    # One tick for each group of tasks with the same number of passes. The tick
-    # names that number and the axis label reads it, so the group needs no
-    # second row of counts.
     ticks: list[float] = []
     labels: list[str] = []
     start = 0
@@ -664,10 +645,10 @@ def render_overlap(
     axis.set_ylim(-0.6, len(rows) - 0.4)
     _apply_style(axis)
     axis.grid(visible=False)
-    axis.set_xlabel("AI agents that pass this task")
+    axis.set_xlabel("Configurations that solve this task")
 
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Which tasks each agent passes")
+    _save(figure, output, "Which tasks each configuration passes")
 
 
 def render_families(
@@ -761,7 +742,7 @@ CHECK_SURVIVAL_LABELS = (
     "Nontrivial",
     "Required",
     "Extra",
-    "Official",
+    "Both",
 )
 
 
@@ -807,7 +788,7 @@ def parse_check_survival(payload: object) -> list[CheckSurvivalSeries]:
             sum(passed(row, *prerequisites) for row in rows),
             sum(passed(row, *prerequisites, "required_behavior") for row in rows),
             sum(passed(row, *prerequisites, "extra_behavior") for row in rows),
-            sum(row.get("official_pass") is True for row in rows),
+            sum(five_check_pass(row) for row in rows),
         )
         series.append(
             CheckSurvivalSeries(
@@ -846,7 +827,7 @@ def render_check_survival(
     axis.set_xticks(positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right")
     axis.set_ylim(0, 102)
     axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
-    axis.set_ylabel("Eligible attempts that survive")
+    axis.set_ylabel("Eligible attempts that pass")
     _apply_style(axis)
     axis.grid(axis="x", visible=False)
     axis.legend(
@@ -859,7 +840,7 @@ def render_check_survival(
         borderaxespad=0.0,
     )
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Check survival by agent configuration")
+    _save(figure, output, "Check survival by configuration")
 
 
 def render_repeat_robustness(
@@ -895,7 +876,7 @@ def render_repeat_robustness(
     multiplicity_axis.set_yticks(
         positions, [record.name for record in series], family="monospace"
     )
-    multiplicity_axis.set_xlabel("Model–task groups")
+    multiplicity_axis.set_xlabel("Configuration–task groups")
     multiplicity_axis.set_title(
         "(a) Successful attempts in each group", loc="left", fontsize=8
     )
@@ -973,8 +954,8 @@ def parse_rq3(payload: object) -> RQ3FigureData:
             row := _mapping(raw_row, "runs.runs item")
         ).get("eligible_for_official_score") is not False
     ]
-    passed = [row for row in rows if row.get("official_pass") is True]
-    failed = [row for row in rows if row.get("official_pass") is not True]
+    passed = [row for row in rows if five_check_pass(row)]
+    failed = [row for row in rows if not five_check_pass(row)]
     if not passed or not failed:
         raise ValueError("RQ3 requires both successful and failed attempts")
 
