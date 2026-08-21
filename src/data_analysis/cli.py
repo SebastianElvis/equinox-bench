@@ -257,21 +257,9 @@ def _candidate_structure(args: argparse.Namespace) -> int:
 
 
 def _figure_rq3(args: argparse.Namespace) -> int:
-    from .figures import (
-        add_draft_claude_placeholders,
-        parse_rq3,
-        read_json,
-        render_rq3,
-    )
+    from .figures import parse_rq3, read_json, render_rq3
 
-    payload = read_json(args.runs, "evaluation runs")
-    if args.draft_claude_placeholders:
-        payload = add_draft_claude_placeholders(payload)
-    render_rq3(
-        parse_rq3(payload),
-        args.output,
-        draft_claude=args.draft_claude_placeholders,
-    )
+    render_rq3(parse_rq3(read_json(args.results, "RQ3 results")), args.output)
     return 0
 
 
@@ -386,11 +374,14 @@ def _parser() -> argparse.ArgumentParser:
     check_survival.set_defaults(run=_figure_check_survival)
 
     rq3_figure = sub.add_parser(
-        "figure-rq3", help="write the RQ3 budget and behavior figure"
+        "figure-rq3", help="write the focused repeated-execution figure"
     )
-    rq3_figure.add_argument("--runs", type=Path, required=True)
+    rq3_figure.add_argument(
+        "--results",
+        type=Path,
+        default=RECORDS / "rq3-repeat-results.json",
+    )
     rq3_figure.add_argument("--output", type=Path, required=True)
-    rq3_figure.add_argument("--draft-claude-placeholders", action="store_true")
     rq3_figure.set_defaults(run=_figure_rq3)
 
     repeat_robustness = sub.add_parser(

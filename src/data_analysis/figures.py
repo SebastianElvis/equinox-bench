@@ -15,7 +15,6 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
-from statistics import median
 from typing import Any
 
 import matplotlib
@@ -944,82 +943,85 @@ def render_repeat_robustness(
 
 @dataclass(frozen=True)
 class RQ3FigureData:
-    """Hold the token and behavior values for the RQ3 figure."""
+    """Hold the focused repeated-execution values for the RQ3 figure."""
 
-    passed_median_tokens: float
-    failed_median_tokens: float
-    both_mismatch: int
-    extra_only: int
-    missing_only: int
-
-    @property
-    def behavior_failures(self) -> int:
-        """Return the number of completed behavior failures."""
-
-        return self.both_mismatch + self.extra_only + self.missing_only
+    attempts: tuple[int, ...]
+    recovered_tasks: tuple[int, ...]
+    task_count: int
+    stable_gate_tasks: int
+    repeated_original_gate_tasks: int
+    mixed_gate_tasks: int
+    converged_gate_tasks: int
 
 
 def parse_rq3(payload: object) -> RQ3FigureData:
-    """Read the token use and completed behavior failures."""
+    """Read the focused repeated-execution result record."""
 
-    root = _mapping(payload, "runs")
-    raw_rows = root.get("runs")
-    if not isinstance(raw_rows, list) or not raw_rows:
-        raise ValueError("expected a nonempty list at runs.runs")
-    rows = [
-        row
-        for raw_row in raw_rows
-        if (
-            row := _mapping(raw_row, "runs.runs item")
-        ).get("eligible_for_official_score") is not False
+    root = _mapping(payload, "results")
+    if root.get("kind") != "rq3_repeat_experiment_results":
+        raise ValueError("expected an RQ3 repeat experiment result record")
+    overall = _mapping(root.get("overall"), "results.overall")
+    stable = _mapping(
+        _mapping(root.get("by_stratum"), "results.by_stratum").get("stable_gate"),
+        "results.by_stratum.stable_gate",
+    )
+    mixed = _mapping(
+        _mapping(root.get("by_stratum"), "results.by_stratum").get("mixed_gate"),
+        "results.by_stratum.mixed_gate",
+    )
+    raw_curve = overall.get("recovery_curve")
+    if not isinstance(raw_curve, list) or not raw_curve:
+        raise ValueError("expected a nonempty results.overall.recovery_curve")
+
+    curve = [
+        _mapping(point, f"results.overall.recovery_curve[{index}]")
+        for index, point in enumerate(raw_curve)
     ]
-    passed = [row for row in rows if row.get("official_pass") is True]
-    failed = [row for row in rows if row.get("official_pass") is not True]
-    if not passed or not failed:
-        raise ValueError("RQ3 requires both successful and failed attempts")
-
-    def token_median(group: list[dict[str, Any]], label: str) -> float:
-        return float(
-            median(
-                _number(row.get("tokens_used"), f"{label}.tokens_used")
-                for row in group
-            )
+    attempts = tuple(
+        _count(point.get("attempt"), f"results.overall.recovery_curve[{index}].attempt")
+        for index, point in enumerate(curve)
+    )
+    expected_attempts = tuple(range(1, len(curve) + 1))
+    if attempts != expected_attempts:
+        raise ValueError("the RQ3 recovery attempts are not sequential")
+    recovered = tuple(
+        _count(
+            point.get("recovered_tasks"),
+            f"results.overall.recovery_curve[{index}].recovered_tasks",
         )
+        for index, point in enumerate(curve)
+    )
+    if tuple(sorted(recovered)) != recovered:
+        raise ValueError("the RQ3 recovery curve decreases")
 
-    behavior_rows: list[dict[str, Any]] = []
-    for row in rows:
-        checks = _mapping(row.get("checks"), "run.checks")
-        if (
-            row.get("submission_valid") is True
-            and row.get("evaluator_error") is None
-            and all(
-                checks.get(name) == "pass"
-                for name in ("package_build", "execution", "multiple_state")
-            )
-            and not (
-                checks.get("required_behavior") == "pass"
-                and checks.get("extra_behavior") == "pass"
-            )
-        ):
-            behavior_rows.append(row)
-
-    both = extra = missing = 0
-    for row in behavior_rows:
-        checks = _mapping(row.get("checks"), "behavior run.checks")
-        required_pass = checks.get("required_behavior") == "pass"
-        extra_pass = checks.get("extra_behavior") == "pass"
-        both += not required_pass and not extra_pass
-        extra += required_pass and not extra_pass
-        missing += not required_pass and extra_pass
-    if both + extra + missing != len(behavior_rows):
-        raise ValueError("the behavior failure groups do not cover the run set")
+    task_count = _count(overall.get("tasks"), "results.overall.tasks")
+    stable_count = _count(stable.get("tasks"), "results.by_stratum.stable_gate.tasks")
+    mixed_count = _count(mixed.get("tasks"), "results.by_stratum.mixed_gate.tasks")
+    repeated = _count(
+        stable.get("repeated_original_gate_tasks"),
+        "results.by_stratum.stable_gate.repeated_original_gate_tasks",
+    )
+    converged = _count(
+        mixed.get("converged_gate_tasks"),
+        "results.by_stratum.mixed_gate.converged_gate_tasks",
+    )
+    if stable_count + mixed_count != task_count:
+        raise ValueError("the RQ3 stratum counts do not cover the task set")
+    if recovered[-1] != _count(
+        overall.get("recovered_tasks"), "results.overall.recovered_tasks"
+    ):
+        raise ValueError("the RQ3 recovery curve has an inconsistent final count")
+    if recovered[-1] > task_count or repeated > stable_count or converged > mixed_count:
+        raise ValueError("an RQ3 result count exceeds its task count")
 
     return RQ3FigureData(
-        passed_median_tokens=token_median(passed, "passed"),
-        failed_median_tokens=token_median(failed, "failed"),
-        both_mismatch=both,
-        extra_only=extra,
-        missing_only=missing,
+        attempts=attempts,
+        recovered_tasks=recovered,
+        task_count=task_count,
+        stable_gate_tasks=stable_count,
+        repeated_original_gate_tasks=repeated,
+        mixed_gate_tasks=mixed_count,
+        converged_gate_tasks=converged,
     )
 
 
@@ -1039,74 +1041,64 @@ def _labelled_bar_limit(values: tuple[float, ...], label_offset: float) -> float
     return max(1.0, maximum + label_offset + max(label_offset, maximum * 0.08))
 
 
-def render_rq3(
-    data: RQ3FigureData, output: Path, *, draft_claude: bool = False
-) -> None:
-    """Show why more tokens do not identify the missing capability."""
+def render_rq3(data: RQ3FigureData, output: Path) -> None:
+    """Show recovery and gate consistency across repeated executions."""
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.65))
+    figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.85))
     figure.subplots_adjust(
-        left=0.105, right=0.985, bottom=0.32, top=0.84, wspace=0.65
+        left=0.12, right=0.985, bottom=0.27, top=0.84, wspace=0.60
     )
 
-    token_axis, behavior_axis = axes
-    token_labels = ("Successful", "Failed")
-    token_values = (
-        data.passed_median_tokens / 1000,
-        data.failed_median_tokens / 1000,
+    recovery_axis, gate_axis = axes
+    recovery_axis.plot(
+        data.attempts,
+        data.recovered_tasks,
+        color="#08519C",
+        marker="o",
+        markersize=3.5,
+        linewidth=1.2,
     )
-    token_positions = (1, 0)
-    token_axis.barh(
-        token_positions,
-        token_values,
+    recovery_axis.set_xlim(0.7, data.attempts[-1] + 0.3)
+    recovery_axis.set_ylim(0, max(1, data.task_count))
+    recovery_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+    recovery_axis.yaxis.set_major_locator(MaxNLocator(integer=True))
+    recovery_axis.set_xlabel("New attempt")
+    recovery_axis.set_ylabel("Cumulative recovered tasks")
+    recovery_axis.set_title("(a) Recovery across attempts", loc="left", fontsize=8)
+    _apply_style(recovery_axis)
+
+    gate_labels = (
+        "Stable baseline:\nsame original gate",
+        "Mixed baseline:\none confirmation gate",
+    )
+    gate_values = (
+        data.repeated_original_gate_tasks,
+        data.converged_gate_tasks,
+    )
+    gate_positions = (1, 0)
+    gate_axis.barh(
+        gate_positions,
+        gate_values,
         height=0.5,
-        color=("#9ECAE1", "#08519C"),
+        color=("#08519C", "#9ECAE1"),
         zorder=2,
     )
-    for position, value in zip(token_positions, token_values):
-        token_axis.text(
-            value + 3,
+    totals = (data.stable_gate_tasks, data.mixed_gate_tasks)
+    for position, value, total in zip(gate_positions, gate_values, totals):
+        gate_axis.text(
+            value + 0.25,
             position,
-            f"{value:.0f}k",
+            f"{value} of {total}",
             fontsize=6.5,
             color="#22221F",
             va="center",
         )
-    token_axis.set_yticks(token_positions, labels=token_labels)
-    token_axis.set_xlim(0, _labelled_bar_limit(token_values, 3))
-    token_axis.set_xlabel("Recorded tokens (thousands)")
-    token_axis.set_title("(a) Median token use", loc="left", fontsize=8)
-    _plain_bar_axis(token_axis)
+    gate_axis.set_yticks(gate_positions, labels=gate_labels)
+    gate_axis.set_xlim(0, _labelled_bar_limit(tuple(gate_values), 1.5))
+    gate_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+    gate_axis.set_xlabel("Tasks with consistent failure gates")
+    gate_axis.set_title("(b) Gate consistency", loc="left", fontsize=8)
+    _plain_bar_axis(gate_axis)
 
-    behavior_labels = (
-        "Both errors",
-        "Adds forbidden\nbehavior only",
-        "Omits required\nbehavior only",
-    )
-    behavior_values = (data.both_mismatch, data.extra_only, data.missing_only)
-    behavior_positions = (2, 1, 0)
-    behavior_axis.barh(
-        behavior_positions,
-        behavior_values,
-        height=0.5,
-        color=("#08519C", "#9ECAE1", "#9ECAE1"),
-        zorder=2,
-    )
-    for position, value in zip(behavior_positions, behavior_values):
-        behavior_axis.text(
-            value + 1.5,
-            position,
-            str(value),
-            fontsize=6.5,
-            color="#22221F",
-            va="center",
-        )
-    behavior_axis.set_yticks(behavior_positions, labels=behavior_labels)
-    behavior_axis.set_xlim(0, _labelled_bar_limit(behavior_values, 1.5))
-    behavior_axis.set_xlabel(f"Solutions ({data.behavior_failures} failures)")
-    behavior_axis.set_title("(b) Which behavior errors occur", loc="left", fontsize=8)
-    _plain_bar_axis(behavior_axis)
-
-    _mark_draft(figure, draft_claude)
-    _save(figure, output, "Do failed agents need more budget or better checks?")
+    _save(figure, output, "Recovery and failure-gate consistency across attempts")

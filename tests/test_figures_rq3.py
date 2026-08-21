@@ -1,91 +1,75 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
-from data_analysis.figures import RQ3FigureData, _labelled_bar_limit, parse_rq3
-
-
-def _row(
-    *,
-    tokens: int,
-    passed: bool,
-    required: str = "pass",
-    extra: str = "pass",
-) -> dict[str, object]:
-    return {
-        "tokens_used": tokens,
-        "official_pass": passed,
-        "submission_valid": True,
-        "evaluator_error": None,
-        "checks": {
-            "package_build": "pass",
-            "execution": "pass",
-            "multiple_state": "pass",
-            "required_behavior": required,
-            "extra_behavior": extra,
-        },
-    }
+from data_analysis.cli import _parser
+from data_analysis.figures import RQ3FigureData, parse_rq3, render_rq3
 
 
 def _record() -> dict[str, object]:
     return {
-        "runs": [
-            _row(tokens=10, passed=True),
-            _row(tokens=30, passed=True),
-            _row(
-                tokens=40,
-                passed=False,
-                required="behavior_mismatch",
-                extra="behavior_mismatch",
-            ),
-            _row(
-                tokens=60,
-                passed=False,
-                extra="behavior_mismatch",
-            ),
-            _row(
-                tokens=80,
-                passed=False,
-                required="behavior_mismatch",
-            ),
-        ]
+        "kind": "rq3_repeat_experiment_results",
+        "overall": {
+            "tasks": 11,
+            "recovered_tasks": 4,
+            "recovery_curve": [
+                {"attempt": 1, "seed": 4, "recovered_tasks": 1},
+                {"attempt": 2, "seed": 5, "recovered_tasks": 1},
+                {"attempt": 3, "seed": 6, "recovered_tasks": 4},
+            ],
+        },
+        "by_stratum": {
+            "stable_gate": {
+                "tasks": 8,
+                "repeated_original_gate_tasks": 5,
+            },
+            "mixed_gate": {
+                "tasks": 3,
+                "converged_gate_tasks": 2,
+            },
+        },
     }
 
 
-def test_parse_rq3_reads_token_use_and_behavior_failures() -> None:
+def test_parse_rq3_reads_recovery_and_gate_counts() -> None:
     assert parse_rq3(_record()) == RQ3FigureData(
-        passed_median_tokens=20,
-        failed_median_tokens=60,
-        both_mismatch=1,
-        extra_only=1,
-        missing_only=1,
+        attempts=(1, 2, 3),
+        recovered_tasks=(1, 1, 4),
+        task_count=11,
+        stable_gate_tasks=8,
+        repeated_original_gate_tasks=5,
+        mixed_gate_tasks=3,
+        converged_gate_tasks=2,
     )
 
 
-def test_parse_rq3_excludes_an_evaluator_error() -> None:
+def test_parse_rq3_rejects_a_decreasing_recovery_curve() -> None:
     record = _record()
-    record["runs"].append(
-        {
-            **_row(tokens=10_000, passed=False),
-            "eligible_for_official_score": False,
-            "evaluator_error": "evaluator infrastructure error",
-        }
-    )
+    record["overall"]["recovery_curve"][2]["recovered_tasks"] = 0
 
-    assert parse_rq3(record).failed_median_tokens == 60
-
-
-def test_parse_rq3_requires_both_outcomes() -> None:
-    record = _record()
-    record["runs"] = [
-        row for row in record["runs"] if row.get("official_pass") is not True
-    ]
-
-    with pytest.raises(ValueError, match="both successful and failed"):
+    with pytest.raises(ValueError, match="recovery curve decreases"):
         parse_rq3(record)
 
 
-def test_labelled_bar_limit_expands_for_pass_at_three_data() -> None:
-    assert _labelled_bar_limit((84.0, 241.0), 3.0) > 260.0
-    assert _labelled_bar_limit((280.0, 47.0, 16.0), 1.5) > 300.0
-    assert _labelled_bar_limit((0.0,), 1.5) >= 3.0
+def test_parse_rq3_rejects_inconsistent_stratum_counts() -> None:
+    record = _record()
+    record["by_stratum"]["mixed_gate"]["tasks"] = 2
+
+    with pytest.raises(ValueError, match="do not cover"):
+        parse_rq3(record)
+
+
+def test_render_rq3_writes_a_pdf(tmp_path: Path) -> None:
+    output = tmp_path / "rq3-repeat-results.pdf"
+
+    render_rq3(parse_rq3(_record()), output)
+
+    assert output.read_bytes().startswith(b"%PDF")
+
+
+def test_figure_rq3_uses_the_focused_result_record_by_default() -> None:
+    args = _parser().parse_args(["figure-rq3", "--output", "result.pdf"])
+
+    assert args.results == Path("paper/records/rq3-repeat-results.json")
