@@ -958,6 +958,8 @@ def parse_rq3(payload: object) -> RQ3FigureData:
     """Read the focused repeated-execution result record."""
 
     root = _mapping(payload, "results")
+    if root.get("schema_version") != "1.0":
+        raise ValueError("the RQ3 repeat schema version is not 1.0")
     if root.get("kind") != "rq3_repeat_experiment_results":
         raise ValueError("expected an RQ3 repeat experiment result record")
     overall = _mapping(root.get("overall"), "results.overall")
@@ -984,6 +986,10 @@ def parse_rq3(payload: object) -> RQ3FigureData:
     expected_attempts = tuple(range(1, len(curve) + 1))
     if attempts != expected_attempts:
         raise ValueError("the RQ3 recovery attempts are not sequential")
+    if len(curve) != _count(
+        root.get("confirmation_attempts"), "results.confirmation_attempts"
+    ):
+        raise ValueError("the RQ3 recovery curve has an incorrect length")
     recovered = tuple(
         _count(
             point.get("recovered_tasks"),

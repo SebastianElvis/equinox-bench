@@ -10,7 +10,9 @@ from data_analysis.figures import RQ3FigureData, parse_rq3, render_rq3
 
 def _record() -> dict[str, object]:
     return {
+        "schema_version": "1.0",
         "kind": "rq3_repeat_experiment_results",
+        "confirmation_attempts": 3,
         "overall": {
             "tasks": 11,
             "recovered_tasks": 4,
@@ -50,6 +52,14 @@ def test_parse_rq3_rejects_a_decreasing_recovery_curve() -> None:
     record["overall"]["recovery_curve"][2]["recovered_tasks"] = 0
 
     with pytest.raises(ValueError, match="recovery curve decreases"):
+        parse_rq3(record)
+
+
+def test_parse_rq3_rejects_an_unknown_schema() -> None:
+    record = _record()
+    record["schema_version"] = "2.0"
+
+    with pytest.raises(ValueError, match="schema version"):
         parse_rq3(record)
 
 
