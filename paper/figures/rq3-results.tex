@@ -2,11 +2,10 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/rq3-repeat-results.pdf}
-  \caption{RQ3. One cell is one confirmation execution. Each row is one
-  selected task, and each column is one position in the frozen seed order. The
-  color names the check that rejects the execution. A darker color means that
-  the execution passes more checks. The darkest color marks a pass, and no
-  cell uses it. The \RQThreeEquivalenceRuns{} executions that reach the
-  behavior checks all fail the extra-behavior check.}
+  \caption{RQ3: Repeated execution does not recover selected failures. Each
+  cell is one confirmation execution, grouped by task and frozen seed order.
+  Color gives the rejecting check; darker colors indicate more checks passed.
+  No execution passes. All \RQThreeEquivalenceRuns{} executions that reach G4
+  and G5 fail G5.}
   \label{fig:rq3-guidance}
 \end{figure*}

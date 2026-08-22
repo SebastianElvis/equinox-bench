@@ -63,10 +63,9 @@ behavior comparison is \texttt{not\_satisfied}. It therefore selects
 
 \begin{table}[H]
 \centering
-\caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. The evaluation set contains \TaskCount{} tasks. The
-bounded-behavior-comparison row includes the 11 satisfied records that the
-confirmation experiment adds.}
+\caption{Suitability states for 207 packages; each row sums to 207. The 15
+satisfied behavior-comparison records include 11 from the confirmation
+experiment. Evaluator filters yield \TaskCount{} tasks.}
 \label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -100,9 +99,8 @@ configurations, so it is not among the seventeen.
 
 \begin{table}[H]
 \centering
-\caption{The first cause that prevents 89 pinned sources from satisfying
-bounded execution. The deadlock or property-violation row contains three
-deadlocks and one safety violation.}
+\caption{First cause that blocks bounded execution for 89 sources. The
+deadlock/property row contains three deadlocks and one safety violation.}
 \label{tab:bounded}
 \small
 \begin{tabular}{lr}
@@ -174,10 +172,9 @@ Actions: \texttt{A1}, \texttt{A2(self)}, \texttt{A3(self)},
 \texttt{A4(self)}. Operators: \texttt{Init}, \texttt{Next},
 \texttt{O1}--\texttt{O8}, \texttt{O9(n)}, \texttt{Spec}.
 \end{framedblock}
-\caption{Excerpt of one task prompt. The nine prompt sections describe the
-protocol without TLA+ fragments, protocol names, or source identifiers.
-Generated aliases (\texttt{V1}, \texttt{A2}, \texttt{O3}, \ldots) replace the
-source names; the hidden reverse map restores them during evaluation.}
+\caption{Excerpt from an aliased nine-section prompt. It contains no TLA+
+fragment, protocol name, or source identifier. The hidden reverse map restores
+source names during evaluation.}
 \label{fig:task-example}
 \end{figure}
 
@@ -242,7 +239,7 @@ reports both root-module lines and all primary-source lines.
 
 \begin{table}[H]
 \centering
-\caption{Task-package scale. Prompt statistics use the 205 packages with a
+\caption{Task-package scale. Prompt statistics cover the 205 packages with a
 satisfied task definition. Source statistics exclude separately licensed
 external modules.}
 \label{tab:dataset-scale}
