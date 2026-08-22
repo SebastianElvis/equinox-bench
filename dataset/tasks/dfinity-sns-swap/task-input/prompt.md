@@ -8,36 +8,43 @@ finalize, and refund calls. The lifecycle is OPEN, COMMITTED, or ABORTED.
 
 ## State
 
-Record lifecycle, per-user accepted ICP contributions, generated neuron
-recipes, ICP and SNS balances, four asynchronous request/response channels,
-process locations, and local state for accounts, remaining buyers/investors,
-and refund arguments.
+`V5` is the lifecycle. `V2` maps buyers to accepted ICP amounts and two
+transfer flags. `V6` holds neuron recipes. `V3` and `V13` hold ICP and SNS
+balances. `V15` and `V16` are FIFO request channels to the ledgers. `V4` and
+`V14` are unordered response sets. `V9` holds process locations. `V1`, `V7`,
+`V8`, `V10`, `V11`, and `V12` hold the account, next buyer, next investor,
+refund arguments, remaining buyers, and remaining investors.
 
-Initially the swap is open, no buyer is recorded, no neuron recipe exists,
-every user has the configured ICP balance, special principals have their
-initial balances, and all channels are empty.
+Initially the swap is open. The buyer function and neuron-recipe sequence are
+empty. Each user has `INITIAL_PER_USER_BALANCE` ICP. Each escrow account and
+the governance account have zero ICP. Each user has zero SNS. All channels are
+empty. Each local value is empty or `defaultInitValue` as its type requires.
 
 ## Communication
 
-Refresh and refund query or transfer ICP through the ICP ledger. Finalization
-sweeps buyer ICP to governance and distributes SNS tokens through the SNS
-ledger. Each process permits at most one outstanding call and blocks for its
-matching response. Dedicated environment loops may inject ledger errors.
+Refresh queries the ICP ledger. Refund and finalization request ICP transfers.
+Committed finalization sweeps buyer ICP to governance and distributes SNS
+tokens through the SNS ledger. Each process permits at most one outstanding
+call and blocks for its matching response. Dedicated environment loops may
+inject ledger errors.
 
 ## Transitions
 
-- A user may transfer ICP to its swap escrow account.
-- `A13(self)` queries that escrow balance and updates the
-  buyer's accepted amount only after a successful response.
-- Independent actions move the open swap to COMMITTED or ABORTED.
-- `A5(self)` snapshots remaining buyers. On commit it sweeps ICP to
-  governance, constructs neuron recipes, and distributes SNS balances; on
-  abort it does not perform committed distribution. Repeated and concurrent
-  finalization must be idempotent.
-- `A16(self)` returns an aborted buyer's remaining escrowed ICP,
-  correctly handling success and error replies.
-- ICP and SNS ledger loops apply valid transfers atomically; error loops
-  nondeterministically reject calls.
+- `A11` lets a user transfer any permitted ICP amount to its escrow account.
+- `A13(self)` combines `A14(self)`, which requests an escrow balance, and
+  `A12(self)`, which consumes the matching response. A successful response can
+  leave the buyer record unchanged or increase its accepted amount by any
+  positive value that does not exceed the new escrow balance.
+- `A2` commits an open swap and copies `V2` to `V6`. `A1` aborts an open swap.
+- `A5(self)` combines `A6`, `A9`, `A10`, `A3`, `A20`, `A21`, and `A4` for one
+  finalizer. These actions snapshot and scan buyers, process ICP responses,
+  then scan recipes and process SNS responses on commit. On abort, the ICP
+  sweep sends accepted amounts back to buyers and skips the SNS sweep.
+- `A16(self)` combines `A17(self)` and `A15(self)`. It may request an ICP
+  refund after either commit or abort. It consumes a matching response without
+  inspecting its status and then clears the local arguments.
+- `A7` and `A18` process one ICP or SNS request. `A8` and `A19` instead consume
+  one request and return an error.
 
 The candidate `Init` must admit the same initial states as the source `Init`;
 the candidate `Next` must implement the source `Next` transition relation.
@@ -49,16 +56,31 @@ overlap and be retried. There are no Byzantine ledgers or process crashes.
 
 ## Fairness
 
-Expose the source `O7` and `O28`. Under fair service,
-committed ICP sweeps and aborted refunds eventually settle. `Spec` remains the
+`O7` requires weak fairness for both successful ledger loops, commit, abort,
+and every finalizer. It also forbids spontaneous ledger-only errors from
+occurring infinitely often. `O28` adds `O7` to `Spec`. `Spec` remains the
 unfair safety behavior.
 
 ## Properties
 
-While open, buyer accounting must match escrow balances and total ICP must be
-conserved except for modeled transfers. Spontaneous ledger errors may break
-progress but not safety. Expose the separate committed-sweep and aborted-refund
-liveness properties.
+`O13` requires each accepted buyer amount not to exceed that buyer's escrow
+balance while the swap is open. `O10` requires committed ICP and SNS balances
+to reach the recorded buyer amounts. It also forbids SNS distribution after
+abort. `O11` assumes user transfers eventually stop and suitable refund calls
+continue. It then requires each user's combined ICP and SNS value to equal its
+initial ICP value, and requires full ICP recovery after abort.
+
+`O14` through `O18` are diagnostic predicates for zero buyer amounts, zero
+governance balance, no abort, no commit, and no buyers. `O23` is the
+no-infinite-spontaneous-errors condition used by `O7`. `O25` is the union of
+all singleton and set process ids. `O8`, `O9`, `O12`, `O26`, and `O27` are
+the five environment loop actions described above.
+
+`O2` constructs a balance query. `O31` constructs a transfer request. `O5`
+and `O24` construct error and success responses. `O3(msg)` returns its caller.
+`O19`, `O20`, `O21`, and `O22` test the query, error, success, and transfer
+kinds. `O6(user)` is `<<SWAP_PRINCIPAL, user>>`. `O30` moves an amount between
+two entries of a ledger function. `O29(S)` sums ICP balances over `S`.
 
 ## Observable Interface
 
