@@ -9,14 +9,16 @@ timestamps. Values are abstracted away; only their version timestamps matter.
 
 ## State
 
-For each client record lifecycle state, start/commit timestamps, primary and
-secondary keys, and pending prewrites. For each key record uncommitted data
-versions, at most one logical lock identified by start timestamp and primary,
-and an ordered sequence of committed versions. Auxiliary per-key state records
-the greatest snapshot read timestamp and whether snapshot isolation has held.
+`V1`, `V2`, and `V3` map each client to its keys, lifecycle state, and
+timestamps. The key record contains a primary key, all other keys as
+secondaries, and all keys as pending. `V4`, `V6`, and `V8` map each key to its
+provisional versions, lock set, and committed-version sequence. `V5` and `V7`
+map each key to its greatest read timestamp and snapshot-isolation flag. `V9`
+is the next timestamp.
 
-Initially the timestamp service value is positive, all clients are idle, and every key's data,
-lock, and write histories are empty.
+Initially `V9` is zero, all clients are in `"init"`, all timestamps are zero,
+and every key history and lock set is empty. Every read timestamp is zero, and
+every snapshot-isolation flag is true.
 
 ## Communication
 
@@ -26,18 +28,21 @@ secondary operations, leaving locks for another transaction to resolve.
 
 ## Transitions
 
-- `A6(c)` allocates a fresh start timestamp, initializes the transaction's
-  primary and secondary key sets, and enters its read/prewrite lifecycle.
-- `A4(c)` reads the latest committed version not newer than the start
-  timestamp. Before reading it resolves a stale lock whose start timestamp is
-  no later than the reader's timestamp.
-- `A5(c)` writes provisional data and locks each pending key, rejecting
-  write conflict with a version committed after the transaction started. The
-  primary lock identifies transaction outcome for secondary cleanup.
-- `A3(c)` first commits the primary at a fresh commit timestamp, then
-  commits secondaries with the same outcome. Committing removes provisional
-  data and locks and appends one write record.
-- `A1(c)` removes the transaction's provisional versions and locks.
+- `A6(c)` increments `V9`, stores that value as the start timestamp, and moves
+  a client from `"init"` to `"working"`.
+- `A4(c)` either moves a working client to `"prewriting"`, cleans one stale
+  primary or secondary lock, or updates one key's greatest read timestamp.
+- `A5(c)` locks one pending key when pending keys remain. It locks the primary
+  first. A key can lock only when it has no lock and no committed version with
+  a commit timestamp at least equal to the transaction start timestamp. When
+  no key remains, the action allocates the commit timestamp and moves the
+  client to `"committing"`.
+- `A3(c)` commits only the primary. It removes the primary lock, appends the
+  write record, updates the snapshot flag, and moves the client to
+  `"committed"`.
+- `A1(c)` moves any client that is not committed to `"aborted"`. It leaves
+  all provisional data and locks for later cleanup.
+- `A2(c)` is the disjunction of `A1(c)` and `A3(c)` through `A6(c)`.
 - Resolving a secondary lock commits it if the primary write exists;
   otherwise it rolls the secondary back. Resolving an uncommitted primary
   always rolls back.
@@ -54,11 +59,24 @@ transactions and stuttering.
 
 ## Properties
 
-`O16` constrains every state component. Locks and provisional data
-must correspond; a committed primary determines every secondary outcome; an
-aborted transaction has no surviving provisional state; committed versions
-are unique by both start and commit timestamp; and `O15`
-requires every read to observe a consistent timestamp snapshot.
+`O16` is the conjunction of the nine type invariants `O2`, `O3`, `O4`, `O6`,
+`O7`, `O8`, `O9`, `O10`, and `O12`. `O17` orders committed versions and
+requires each commit timestamp to exceed its start timestamp. `O11` permits
+at most one lock per key and constrains the locks of a committing client.
+`O5` constrains the primary and secondary outcomes of a committed client.
+`O1` prevents an aborted client with a commit timestamp from having a
+committed primary. `O15` requires every `V7` entry to remain true.
+
+`O14(m)` returns the range of function or sequence `m`. `O18(k, ts)` tests
+whether a key can lock. `O19(k, commit_ts)` updates its snapshot flag.
+`O20(c)` and `O21(k, ts)` perform client and key stale-lock cleanup. `O22` and
+`O30` are the client-variable and key-variable tuples. `O23(c)` commits a
+primary. `O24(k, ts)` and `O25(k, ts)` find writes by commit and start
+timestamp. `O26(k, ts)` and `O27(k, ts)` test for equal and no-later locks.
+`O28(k, ts)` and `O29(l, ts)` test for stale locks. `O31(c)` locks the next
+pending key. `O32(k, start_ts, primary)` installs one lock and provisional
+version. `O33(c)` performs one read-timestamp update. `O13` is the behavior
+formula `Init /\ [][Next]_vars` with the complete variable tuple.
 
 ## Observable Interface
 

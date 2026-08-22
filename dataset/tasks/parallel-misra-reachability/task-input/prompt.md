@@ -20,11 +20,15 @@ separate steps.
 
 ## Transitions
 
-At `A2(self)`, a worker selects/removes a frontier node or finishes if none
-exists. At `A3(self)`, it adds the selected node to `V1` and computes
-unmarked successors into private `V3`. At `A4(self)`, it atomically merges
-that set into `V5` and begins another iteration. `Next` schedules one
-worker. `A1` stutters after every worker is done.
+At `A2(self)`, a worker selects a frontier node without removing it, or
+finishes if the frontier is empty. At `A3(self)`, an unmarked selected node is
+added to `V1`, its complete successor set is stored in private `V3`, and the
+worker enters the merge loop. If the node is already marked, the worker
+removes it from `V5` and starts another iteration. At `A4(self)`, the worker
+moves one node from its private set into `V5`. It returns to selection only
+when the private set is empty. `A5(self)` is the disjunction of `A2(self)`,
+`A3(self)`, and `A4(self)`. `Next` schedules one worker. `A1` stutters after
+every worker is done.
 
 ## Faults
 
@@ -32,15 +36,24 @@ No worker failures or weak-memory effects are modeled.
 
 ## Fairness
 
-`Spec` permits stuttering and imposes no fairness; `O12` is a
-diagnostic temporal formula.
+`Spec` permits stuttering and applies weak fairness to `A5(self)` for every
+worker. `O12` requires every worker eventually to reach `"Done"`.
 
 ## Properties
 
-`O2` preserves reachability and partitioning of shared/private work.
-`O9` maps the union of shared and private frontier state to the
-sequential reachability specification. At termination, `V1` must equal
-`O7`.
+`O2` gives the stated set and function types. It also requires `V3[q]` to be
+empty outside `"c"` and requires `V4[q]` to be in `V5 \union V1` at `"b"`.
+`O14` is `V5` union all private `V3` sets. `O13` is `"Done"` only when every
+worker is done and is `"a"` otherwise. `O9` applies these two mappings to the
+sequential reachability behavior. At termination, `V1` equals `O7`. The
+pinned config checks only `O2`.
+
+`O3(p, m, n)` tests whether sequence `p` is a nonempty path from `m` to `n`.
+`O1(m, n)` states that such a path exists. `O8(S)` returns all nodes reachable
+from set `S`, and `O7` is `O8({Root})`. `O5` is `Procs`. The finite wrapper
+sets `O4` to `{"n1_OF_NODE", "n2_OF_NODE", "n3_OF_NODE"}`, `O6` to
+`{"p1_OF_PROC", "p2_OF_PROC"}`, `O10` to `"n1_OF_NODE"`, and `O11[n]` to
+every value in `O4` other than `n`.
 
 ## Observable Interface
 

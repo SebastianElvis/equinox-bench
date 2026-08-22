@@ -8,14 +8,18 @@ timestamp service allocates unique start and commit timestamps.
 
 ## State
 
-Maintain the ordinary Percolator client lifecycle, timestamp, primary,
-secondary, and pending-key state. Each key has provisional data, a lock, and
-an ordered write history containing either committed writes or rollback
-records. A rollback carries its start timestamp and a logical-deletion flag.
-Track snapshot-read timestamps and snapshot-isolation status per key.
+`V1`, `V2`, and `V3` map each client to its keys, lifecycle state, and
+timestamps. The key record contains its configured primary, all other keys as
+secondaries, and all keys as pending. `V4`, `V6`, and `V8` map each key to its
+provisional versions, lock set, and ordered write history. A write record has
+commit timestamp, type `"write"`, start timestamp, and deletion flag. A
+rollback has its start timestamp as `ts`, type `"rollback"`, and a deletion
+flag. `V5` and `V7` map each key to its greatest read timestamp and
+snapshot-isolation flag. `V9` is the next timestamp.
 
-Initially clients are idle and every key history, lock, and provisional-data
-set is empty.
+Initially `V9` is zero, all clients are in `"init"`, all timestamps are zero,
+and every key history, lock set, and provisional-data set is empty. Every read
+timestamp is zero, and every snapshot-isolation flag is true.
 
 ## Communication
 
@@ -25,14 +29,21 @@ the primary-lock protocol.
 
 ## Transitions
 
-- Start, read, prewrite, primary commit, secondary commit, and abort follow
-  Percolator's two-phase transaction protocol.
-- Rolling back a transaction appends a rollback record for its start
-  timestamp, preventing a delayed prewrite from resurrecting that transaction.
-- When a legitimate later prewrite encounters a rollback at its own start
-  timestamp, the protocol may collapse that rollback by marking it logically
-  deleted, then proceed. Protected or still-live rollback records must not be
-  collapsed.
+- `A6(c)` allocates the start timestamp. `A4(c)` either enters prewrite,
+  cleans one stale lock, or updates one key's read timestamp. `A5(c)` locks any
+  pending key, or allocates the commit timestamp when none remain. `A3(c)`
+  commits only the primary. `A1(c)` only moves a noncommitted client to
+  `"aborted"`; it leaves cleanup to later clients. `A2(c)` is the disjunction
+  of these five actions.
+- Locking requires an empty lock set and no write or rollback whose `ts` is at
+  least the transaction start timestamp.
+- Erasing a stale lock removes its provisional data and lock. It also records
+  a rollback at the lock timestamp. Before it appends this rollback, it finds
+  the active record with greatest `ts` no greater than that timestamp. It
+  logically deletes that record only when the record is a rollback.
+- If a deleted rollback already has the same timestamp, the source update
+  keeps that record and reconstructs every other record with its `ts`, type,
+  and a false deletion flag.
 - Reads and lock cleanup ignore logically deleted rollbacks but preserve
   visible committed-version ordering.
 - Secondary resolution follows the primary: commit if a primary write exists,
@@ -50,10 +61,28 @@ must distinguish safe rollback collapse from transaction resurrection.
 
 ## Properties
 
-Expose the source type invariant plus write, lock, commit, abort, and rollback
-consistency. A transaction cannot have incompatible effective write and
-rollback outcomes; a logically deleted rollback is not an active abort
-marker; write timestamps remain unique; and snapshot isolation is maintained.
+`O17` is the conjunction of the nine type invariants `O2`, `O3`, `O4`, `O6`,
+`O7`, `O8`, `O9`, `O10`, and `O12`. `O19` orders committed writes and requires
+each commit timestamp to exceed its start timestamp. `O11`, `O5`, and `O1`
+constrain locks, committed clients, and aborted clients. `O15` prevents a
+positive start timestamp from having both a write and any rollback. `O18`
+requires unique effective start timestamps per key. `O16` requires every
+snapshot-isolation flag to remain true.
+
+`O14(m)` returns the range of `m`. `O20(k, ts)` tests whether a key can lock.
+`O21(k, commit_ts)` updates the snapshot flag. `O22(c)` and `O23(k, ts)` clean
+stale locks. `O24` and `O39` are the client-variable and key-variable tuples.
+`O25(w, ts)` collapses the latest eligible rollback. `O26(c)` commits a
+primary. `O27(kw, ts)` returns active records no later than `ts`. `O28(k, ts)`
+and `O29(k, ts)` find writes by commit and start timestamp. `O30(w)` chooses a
+record with maximal `ts`. `O31(k, ts)` and `O32(k, ts)` test for equal and
+no-later locks. `O33(k, ts)`, `O34(k, ts)`, and `O35(ws, ts)` test for any,
+active, and deleted rollbacks. `O36(k, ts)` and `O38(l, ts)` test for stale
+locks. `O37(w, ts)` tests for a deleted rollback. `O40(c)` locks one pending
+key. `O41(k, start_ts, primary)` installs one lock and provisional version.
+`O42(seq, e)` marks each occurrence of `e` deleted. `O43(c)` performs one
+read-timestamp update. `O44(ws, ts)` records a rollback. `O13` is
+`Init /\ [][Next]_vars` with the complete variable tuple.
 
 ## Observable Interface
 
