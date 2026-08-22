@@ -1,0 +1,20 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: bounded-btree-operations
+verdict: not_satisfied
+reason: missing_protocol_docs
+explanation: >-
+  The imported document identifies the model and links to an external blog.
+  It does not contain the state, actions, split rules, fairness, or properties
+  in the prompt. The prompt cannot be audited from the committed source
+  document.
+mappings: []
+inputs:
+  source_record_sha256: 72fb404ba4e14345b3225dafda5a3488825c710a4866dc102310bd28aa3fc4b9
+  prompt_sha256: ccd6f3516cbaf197a5a72f09a8e25e9712db4145acb241797a89d7612d99e4e5
+  interface_sha256: b62317003d4c1eebcc6f98b7c29526045cc64d44bf61cae22534495169c6ccec
+  source_adapter_sha256: 443e006efb960de20715605d72534be3a8f02516c89c258a7722068aac6e2f00
+  behavior_config_sha256: e1266a1cb70da482c9d353c3cda2ffe983f04bd5fb21ecfb650647fb3c012f69
+  source_documents:
+  - path: upstream/specifications/btree/README.md
+    sha256: 6d89312f13dc2d1ba33d164df91502badaf7382c5a2a81fc883d0690dcaba8ec

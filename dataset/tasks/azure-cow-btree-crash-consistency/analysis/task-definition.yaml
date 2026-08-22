@@ -1,0 +1,22 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: azure-cow-btree-crash-consistency
+verdict: not_satisfied
+reason: missing_protocol_docs
+explanation: >-
+  The imported documents describe the project and the storage daemon. They do
+  not describe this copy-on-write crash model, its page schemas, its actions,
+  or its recovery rules. The prompt cannot be derived from these documents
+  without reading the source TLA+ module.
+mappings: []
+inputs:
+  source_record_sha256: 9773111c5a98e6ad88fcfb4beb9da14e7aa4eaadcf6bace1a88ee782b252b306
+  prompt_sha256: ff18497a87314278117edac46684f83daf8f541e1542266b0d3949aa69c7e80a
+  interface_sha256: f8ef0a0796acff8d84a1953b11a41ebc7ea49eb2065ebd988b5fec0e414184e5
+  source_adapter_sha256: 48292e2c57dd094ce2b3ad430b762ad4aa87971ca16675d8012dd17a59d08488
+  behavior_config_sha256: d1e3fa7d253fc429fc4c862f7857a00c4ef1f54511e89f76a8ba964d426b10cd
+  source_documents:
+  - path: upstream/README.md
+    sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
+  - path: upstream/cmd/unbounded-storage/README.md
+    sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a

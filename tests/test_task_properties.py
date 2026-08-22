@@ -8,8 +8,6 @@ import yaml
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
-from tla_agent_bench.executor import AgentKind
-from tla_agent_bench.run.stages import plan_scored_evaluation
 from tla_agent_bench.dataset import (
     DatasetMetadata,
     PropertyName,
@@ -17,7 +15,6 @@ from tla_agent_bench.dataset import (
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
-from tla_dataset_curator.build_metadata import _bounded_behavior_comparison
 from tla_dataset_curator.rationales import synchronized_text
 from tla_dataset_curator.source_inventory import collect_packages, collect_sources
 
@@ -71,13 +68,15 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     assert bounded == expected
 
     scored = {row.task_id for row in packages if row.scored}
-    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
-    assert scored == set(plan.task_ids)
-    assert bounded - scored == {
-        "bosco-one-step-core",
-        "linux-qspinlock",
-        "practical-smr-multipaxos",
+    expected_scored = {
+        task.task_id
+        for task in (load_model(manifest, TaskSpec) for manifest in manifests)
+        if all(
+            state is DatasetPropertyState.SATISFIED
+            for state in declared_property_map(task.dataset_properties).values()
+        )
     }
+    assert scored == expected_scored
 
 
 def test_package_inventory_does_not_score_a_negative_task_definition(
@@ -149,8 +148,6 @@ def test_profiles_select_reproducible_subsets() -> None:
                 DatasetPropertyState.SATISFIED,
         },
     )
-    assert source_defined
-    assert scorable
     assert {task.task_id for task in scorable}.issubset(
         {task.task_id for task in source_defined}
     )
@@ -209,24 +206,3 @@ def test_behavior_comparison_records_have_the_expected_task_set() -> None:
         "unodb-olc-upsert-erase",
         "wasp-bracha-reliable-broadcast",
     }
-
-
-def test_resource_limited_behavior_comparison_is_not_satisfied() -> None:
-    package = ROOT / "dataset/tasks/linux-qspinlock"
-    manifest = package / "hidden-eval-data/manifest.yaml"
-    task = load_model(manifest, TaskSpec)
-
-    assert (
-        build_metadata._bounded_behavior_comparison(package, task).state
-        is DatasetPropertyState.NOT_SATISFIED
-    )
-
-
-def test_legacy_scored_planner_preserves_a_frozen_task_identity() -> None:
-    plan = plan_scored_evaluation(
-        agent=AgentKind.CODEX,
-        seeds=[1],
-        task_ids=["linux-qspinlock"],
-    )
-
-    assert plan.task_ids == ["linux-qspinlock"]

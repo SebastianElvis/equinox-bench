@@ -1,0 +1,20 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: asyncio-lock-cancel-holder-bug
+verdict: not_satisfied
+reason: private_source_material
+explanation: >-
+  The source document explains the lock bugs, but it gives the detailed state
+  and transition rules through TLA+ diffs and TLA+ traces. The prose does not
+  independently define the complete transition system in the prompt. A
+  positive mapping would use source TLA+ text as prompt material.
+mappings: []
+inputs:
+  source_record_sha256: 508398c8c9bf4748c0a9feac5081e01e4170fdcf64f7dbea7af6057481f4a787
+  prompt_sha256: fe1e43270de0809e5e0c58aa5b59db1fe1997f25467d47be46021b08ddcf62d1
+  interface_sha256: 1104007e2e43eb2c17a76ce4d65229cbcd8c639b3631e1693050363abd721d35
+  source_adapter_sha256: 28c75fd2b61c31c7578ad5d39cfcd341732a9e91102a5809df0de840ba5958b8
+  behavior_config_sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
+  source_documents:
+  - path: upstream/asyncio-lock/README.md
+    sha256: e776d96753cc1c13dc093d85496737c8a1efc0675c7a6d24f988c7075e506113

@@ -237,11 +237,8 @@ def plan_scored_evaluation(
 ) -> ScoredPlan:
     """Select scored tasks and make one planned run for each task and seed.
 
-    A scored task is one that reproduces its source result inside the
-    declared budget and carries a prompt with an observable interface. The
-    source module is the scoring reference, so no separate evaluator record
-    accepts a task. `_load_selection` applies the dataset property filter, so the
-    plan cannot select a task the index does not mark as ready for scoring.
+    A scored task passes all four dataset properties. `_load_selection`
+    applies this filter before the plan selects a task.
     """
 
     seeds = sorted(seeds or [1])
@@ -254,59 +251,31 @@ def plan_scored_evaluation(
     from ..dataset import PropertyName
     from ..models import DatasetPropertyState
 
-    # One property selects a task. The bounded-execution probe reads the
-    # imported source files and the observable interface, and it records a
-    # digest of each, so it cannot report `satisfied` unless `source_record`
-    # and `task_definition` are also satisfied. Filtering on those two as well
-    # removes nothing, and a silent filter that removes nothing hides the
-    # dependency. Select on bounded execution and then assert the other two, so
-    # a package that ever breaks the containment raises instead of vanishing.
     _, selected = _load_selection(
         metadata_path,
-        {PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED},
+        {
+            name: DatasetPropertyState.SATISFIED
+            for name in PropertyName
+        },
     )
-    selected = [
-        item
-        for item in selected
-        if item["properties"][
-            PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
-        ]["state"]
-        == DatasetPropertyState.SATISFIED.value
-    ]
-    implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
-    for item in selected:
-        unmet = sorted(
-            name.value
-            for name in implied
-            if item["properties"][name.value]["state"]
-            != DatasetPropertyState.SATISFIED.value
-        )
-        if unmet:
-            raise ValueError(
-                f"{item['task_id']} satisfies bounded execution but not "
-                + ", ".join(unmet)
-            )
-    records_with_reference = []
     for item in selected:
         task_root = package_root_from_manifest(
             REPOSITORY / item["manifest_path"]
         )
         contract_path = task_root / SOURCE_ADAPTER
         config_path = task_root / BEHAVIOR_CONFIG
-        if contract_path.is_file() and config_path.is_file():
-            contract = yaml.safe_load(
-                contract_path.read_text(encoding="utf-8")
+        if not contract_path.is_file() or not config_path.is_file():
+            raise ValueError(
+                f"{item['task_id']} lacks required evaluator files"
             )
-            if not isinstance(contract, dict) or not contract.get(
-                "source_variables"
-            ):
-                continue
-            records_with_reference.append(item)
+        contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
+        if not isinstance(contract, dict) or not contract.get("source_variables"):
+            raise ValueError(f"{item['task_id']} has no source variable mapping")
     wanted = set(task_ids or [])
     records = sorted(
         [
             item
-            for item in records_with_reference
+            for item in selected
             if not wanted or item["task_id"] in wanted
         ],
         key=lambda item: item["task_id"],
@@ -316,6 +285,8 @@ def plan_scored_evaluation(
         raise ValueError(
             "requested tasks are not ready for scoring: " + ", ".join(sorted(missing))
         )
+    if not records:
+        raise ValueError("no tasks pass the strict admission properties")
 
     (
         evaluator_profile_sha256,
@@ -741,6 +712,10 @@ def run_evaluation(
         raise ValueError(
             "scoring requires the scored resource profile"
         )
+    if not write_plan and not preserve_existing_plan and not task_ids:
+        raise ValueError(
+            "--no-write-plan requires --preserve-existing-plan or --task-id"
+        )
 
     plan_path = result_root / "plan.json"
     if preserve_existing_plan:
@@ -778,10 +753,6 @@ def run_evaluation(
         plan_path.write_text(
             plan.model_dump_json(indent=2) + "\n",
             encoding="utf-8",
-        )
-    elif not write_plan and not preserve_existing_plan and not task_ids:
-        raise ValueError(
-            "--no-write-plan requires --preserve-existing-plan or --task-id"
         )
 
     outcomes: list[StageOutcome] = []

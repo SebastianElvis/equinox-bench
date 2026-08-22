@@ -1,0 +1,20 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: chameneos-concurrency-game
+verdict: not_satisfied
+reason: missing_protocol_docs
+explanation: >-
+  The imported document names the task and links to an external problem
+  statement. It does not contain the state, meeting transitions, fairness, or
+  properties in the prompt. The prompt cannot be audited from the committed
+  source document.
+mappings: []
+inputs:
+  source_record_sha256: 04458484cf4e69f3e9b6b701542f6904adae1a5baaa54eddef6fca9798998c11
+  prompt_sha256: 8941a3926eaf91ff774a968de1b7d136b32d28cd7583671103ae1ac1a02b6fd7
+  interface_sha256: 33faa8a8f38d565d6264bd9b4dc1edfd3b006422e287d7b3c7c2cf2814a43d04
+  source_adapter_sha256: e60774c603707f1af4644f17fb94391d6330b424a958cc324862d57a55167df8
+  behavior_config_sha256: 9c6e17ad33f0c098b8da0cb71faf2136cfde210cfa10e76192a279a7002c2cc2
+  source_documents:
+  - path: upstream/specifications/Chameneos/README.md
+    sha256: 445df3d6ba94aee2231c53a82971f0c5beb4335fe825a36ec5da8b499b432b7e

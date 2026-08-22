@@ -37,7 +37,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 | `source_record` | `unknown` | the source license is provisional. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
-| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `task_definition` | `unknown` | the task definition has no prompt-to-source audit. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
@@ -46,6 +46,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 - `source_record` is `unknown`: the source license is provisional.
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
+- `task_definition` is `unknown`: the task definition has no prompt-to-source audit.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

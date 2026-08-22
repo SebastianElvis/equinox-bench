@@ -1,0 +1,24 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: fortress-rollback-input-queue
+verdict: not_satisfied
+reason: missing_protocol_docs
+explanation: >-
+  The source documents define the queue fields, main invariants, production
+  mapping, and freeze goals. They do not define all action guards, updates, and
+  no-op cases in the prompt. The complete prompt cannot be derived without
+  reading the source TLA+ module.
+mappings: []
+inputs:
+  source_record_sha256: 60aca52a9cd9a8ab271f372b6b6688f2a5e5a55132ae7bf8feb55fb3bd09ea4b
+  prompt_sha256: 2cdec920691148e01ad0cd530e759d3b0d0249afd9b3c5cada521e5a055d1564
+  interface_sha256: 4794e3abb363d0a428d7adda6a8bbe6feb2832ca0794395e8dc8f91641c3e458
+  source_adapter_sha256: ea44b7782d951973f3d18f417344d1edbad80c0daaec232cefd1abaaa371471a
+  behavior_config_sha256: 427d5680d2600a55b7ed82dea0c46f84037c5735fa182b25a64321bc78b7f0f3
+  source_documents:
+  - path: upstream/docs/architecture.md
+    sha256: e6a62f2c98d32def797758bd2134ffdcc55a683774bd2a32e74f28ea50a27a9c
+  - path: upstream/docs/specs/spec-divergences.md
+    sha256: c1275e80c3e20e88ca7299a1a5c875cd81fa6d533ef29564214c282dbe47408e
+  - path: upstream/specs/tla/README.md
+    sha256: 9736aa9b244bcc18ef975d58b7d19fa282363b2fc6e7c13776d50a0189d80684

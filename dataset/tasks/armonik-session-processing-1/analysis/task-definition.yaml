@@ -1,0 +1,24 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: armonik-session-processing-1
+verdict: not_satisfied
+reason: missing_protocol_docs
+explanation: >-
+  The source documents describe the repository and list model-checking
+  results. They do not define the session states, actions, fairness, or
+  properties in the prompt. The prompt cannot be derived from these documents
+  without reading the source TLA+ modules.
+mappings: []
+inputs:
+  source_record_sha256: 8a9e39210745e7108a09db13c794f8dfc14c31550fa94b182dc820168d8c01f5
+  prompt_sha256: a9a91606ca80c6bf2de49f90967102712ed656441d11a25d8267b24c8d5ecbad
+  interface_sha256: ec645cd29c715924a6a9aa75d93063fb82f0058864d5f8cd0476dfe3302807c9
+  source_adapter_sha256: 2e5ec9593fc061e2235d3cc1ba94f3bb021427b12b175bab5a0a0c61e7162677
+  behavior_config_sha256: 7583b1530ac96d14afefd07c2a2d0f9d09a284ea32af602e1f92edd5518cddbd
+  source_documents:
+  - path: upstream/README.md
+    sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+  - path: upstream/manifest.yaml
+    sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+  - path: upstream/scripts/install-tools.sh
+    sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d

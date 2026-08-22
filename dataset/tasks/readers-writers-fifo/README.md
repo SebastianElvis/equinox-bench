@@ -38,7 +38,7 @@ The small configuration is the source configuration with three actors.
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
-| `task_definition` | `satisfied` | the prompt and observable interface are present. |
+| `task_definition` | `unknown` | the task definition has no prompt-to-source audit. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
@@ -46,6 +46,7 @@ The small configuration is the source configuration with three actors.
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
+- `task_definition` is `unknown`: the task definition has no prompt-to-source audit.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

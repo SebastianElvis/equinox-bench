@@ -1,0 +1,19 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: asyncio-lock-canceled-waiter-bug
+verdict: not_satisfied
+reason: private_source_material
+explanation: >-
+  The source document explains the stale-waiter bug, but it gives the detailed
+  state and transition rules through TLA+ diffs and TLA+ traces. The prose does
+  not independently define the complete transition system in the prompt.
+mappings: []
+inputs:
+  source_record_sha256: b19923ebac94a760268d4675520efd166596d91f522c72d309bc64d77149779c
+  prompt_sha256: 0d15f00ee015734d7bd95264561719f12aa35576741306ba65560a6461fd32e9
+  interface_sha256: 36c53e5b4938464cca56a472f7bcd9f981406b49e44740ef8e9399dbc67fbfd3
+  source_adapter_sha256: b3b60d8d937cc168d16835104806726bd2ffbc58ce20ed717a27783592d0a9f6
+  behavior_config_sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
+  source_documents:
+  - path: upstream/asyncio-lock/README.md
+    sha256: e776d96753cc1c13dc093d85496737c8a1efc0675c7a6d24f988c7075e506113

@@ -81,8 +81,8 @@ The curator builds four directories for each task package:
 
 - `upstream/` contains the immutable imported source files.
 - `analysis/` contains curator records and optional source-run model files. It
-  does not contain task inputs or scoring inputs. A task-definition review in
-  this directory records a confirmed public prompt defect.
+  does not contain task inputs or scoring inputs. A task-definition audit in
+  this directory records prompt-to-source mappings and its verdict.
 - `task-input/` contains the prompt, the public interface, and optional files
   and configurations for the agent.
 - `hidden-eval-data/` contains the manifest and private scoring inputs.
@@ -95,10 +95,10 @@ refactor does not create a missing input for an unqualified task.
 
 The curator imports the pinned source, runs one bounded execution, and writes
 the prompt and the observable interface. A source-derived control also records
-whether behavior comparison fits the declared budget. A hash-bound negative
-review can record that a prompt is not self-contained. These records determine
-four property states in `hidden-eval-data/manifest.yaml`. The metadata builder
-collects the task manifests into the hash-linked index in
+whether behavior comparison fits the declared budget. A hash-bound audit
+records whether the prompt and interface match the source records. These
+records determine four property states in `hidden-eval-data/manifest.yaml`.
+The metadata builder collects the task manifests into the hash-linked index in
 `dataset/metadata.yaml`. It does not compute one general readiness state.
 
 Before the source-derived control enters the evaluator, the curator stages one

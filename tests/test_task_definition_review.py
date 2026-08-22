@@ -16,6 +16,7 @@ from tla_agent_bench.task_package import (
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.task_definition import (
     TASK_DEFINITION_REVIEW,
+    TaskDefinitionMapping,
     TaskDefinitionReview,
     task_definition_inputs,
     task_definition_review_is_current,
@@ -57,6 +58,7 @@ def _record(package: Path, task: TaskSpec) -> TaskDefinitionReview:
         verdict="not_satisfied",
         reason="prompt_not_self_contained",
         explanation="The prompt omits required observable meanings.",
+        mappings=[],
         inputs=task_definition_inputs(package, task),
     )
 
@@ -79,6 +81,8 @@ def test_current_negative_review_sets_task_definition_not_satisfied(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     package, task = _package(tmp_path)
+    record = _record(package, task)
+    (package / record.inputs.source_documents[0].path).write_bytes(b"\xff")
     _write_record(package, _record(package, task))
     monkeypatch.setattr(build_metadata, "ROOT", tmp_path)
 
@@ -86,8 +90,7 @@ def test_current_negative_review_sets_task_definition_not_satisfied(
 
     assert observation.state is DatasetPropertyState.NOT_SATISFIED
     assert observation.reason == (
-        "the current task definition review found that the prompt is "
-        "not self-contained"
+        "the current prompt-to-source audit is not_satisfied"
     )
     assert any(
         record.path.endswith("analysis/task-definition.yaml")
@@ -172,6 +175,64 @@ def test_review_rejects_a_blank_explanation(tmp_path: Path) -> None:
 
     with pytest.raises(ValidationError, match="must contain text"):
         TaskDefinitionReview.model_validate(payload)
+
+
+def test_current_positive_review_sets_task_definition_satisfied(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    package, task = _package(tmp_path)
+    inputs = task_definition_inputs(package, task)
+    record = TaskDefinitionReview(
+        task_id=task.task_id,
+        verdict="satisfied",
+        reason="prompt_matches_source",
+        explanation="The prompt matches the source document.",
+        mappings=[
+            TaskDefinitionMapping(
+                prompt="A complete public prompt.",
+                source_document=inputs.source_documents[0].path,
+                source="Source document",
+            )
+        ],
+        inputs=inputs,
+    )
+    _write_record(package, record)
+    monkeypatch.setattr(build_metadata, "ROOT", tmp_path)
+
+    observation = build_metadata._task_definition(package, task)
+
+    assert observation.state is DatasetPropertyState.SATISFIED
+
+
+def test_positive_review_rejects_an_absent_mapping(tmp_path: Path) -> None:
+    package, task = _package(tmp_path)
+    payload = _record(package, task).model_dump(mode="json")
+    payload.update(verdict="satisfied", reason="prompt_matches_source")
+
+    with pytest.raises(ValidationError, match="must contain source mappings"):
+        TaskDefinitionReview.model_validate(payload)
+
+
+def test_changed_mapping_text_makes_review_stale(tmp_path: Path) -> None:
+    package, task = _package(tmp_path)
+    inputs = task_definition_inputs(package, task)
+    record = TaskDefinitionReview(
+        task_id=task.task_id,
+        verdict="satisfied",
+        reason="prompt_matches_source",
+        explanation="The prompt matches the source document.",
+        mappings=[
+            TaskDefinitionMapping(
+                prompt="Text that is not in the prompt.",
+                source_document=inputs.source_documents[0].path,
+                source="Source document",
+            )
+        ],
+        inputs=inputs,
+    )
+
+    assert not task_definition_review_is_current(record, package, task)
 
 
 def test_malformed_review_is_an_explicit_error(

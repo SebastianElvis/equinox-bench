@@ -118,12 +118,11 @@ def test_simple_plan_selects_all_tasks_without_behavior_evaluator_processes(
     assert all(run.evaluator is EvaluatorName.SIMPLE for run in plan.runs)
 
 
-def test_behavior_plan_uses_a_property_selected_task_set(
+def test_behavior_plan_uses_a_property_filter(
     tmp_path: Path,
 ) -> None:
     requirements = {
         PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED,
-        PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
     }
     plan = plan_task_batch(
         property_requirements=requirements,
@@ -150,7 +149,7 @@ def test_behavior_plan_rejects_a_task_without_its_evaluator_files(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
             evaluator="behavior",
-            task_ids=["transaction-commit"],
+            task_ids=["alpha-memory-barrier"],
         )
 
 

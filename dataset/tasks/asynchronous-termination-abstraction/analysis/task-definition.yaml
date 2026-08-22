@@ -1,0 +1,26 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: asynchronous-termination-abstraction
+verdict: not_satisfied
+reason: private_source_material
+explanation: >-
+  The PDF is a rendered TLA+ module. The other documents describe the concrete
+  token algorithm and trace tools. They do not independently define the
+  abstract transition system in the prompt. A positive mapping would use the
+  hidden source specification as prompt material.
+mappings: []
+inputs:
+  source_record_sha256: 0a2afc8e9c612329c5e4bd6001e6393c622e941e76266bfe7f0da49b4f16e322
+  prompt_sha256: e75c9e4b4da17b6a5b3182a2ccab9e6db6e34aef179fc40fa4f454c3038f6e9c
+  interface_sha256: fb6a7c0fa713a2c339b1bfc16335f3bcab0078c81919a61a649e6625c45885a5
+  source_adapter_sha256: c85a4f7bdda259d32c63f77be6284682b8543a0ed7a0f1057d26ef225b534805
+  behavior_config_sha256: f4fcf27b16f41dd7515a26c9cce94dd5ba9736a8a07b2b99a6cc4b742fefebd2
+  source_documents:
+  - path: upstream/specifications/ewd998/EWD998.pdf
+    sha256: f797d8b103bcab5ce0981b29fb22e83af2983917960215386d4a3ecaf0745911
+  - path: upstream/specifications/ewd998/EWD998ChanTrace.md
+    sha256: ec1e806d84f169b34ce2648dea01d20de140fded1be4a3e8150bbab9d70a651a
+  - path: upstream/specifications/ewd998/README.Rmd
+    sha256: 7288b3fd77a208bf773ac4b13d52a6d1f999b3c01daf89117e78407eee18988c
+  - path: upstream/specifications/ewd998/README.md
+    sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
