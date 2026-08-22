@@ -214,7 +214,7 @@ task-definition result.
 | `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
 | `bounded_behavior_comparison` | A source-derived positive control completes both behavior directions in the declared budget. | `analysis/bounded-behavior-comparison.yaml`, `hidden-eval-data/source-adapter.yaml`, and `hidden-eval-data/behavior.cfg` |
-| `task_definition` | The prompt and the observable interface are present, and no current review finds a prompt defect. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
+| `task_definition` | The prompt and the observable interface are present, and no current audit finds a prompt-to-reference mismatch. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all four states. It is the
 definition. These rules follow it.
@@ -268,14 +268,12 @@ declares an observable interface in either shape. A committed
 `task-input/interface.yaml` satisfies the interface rule. An `observable`
 block in `hidden-eval-data/manifest.yaml` also satisfies it.
 
-A current negative review overrides this structural result and gives
-`not_satisfied`. The record binds the source record, prompt, interface, source
-adapter, behavior configuration, and each source document by SHA-256. A stale
-record gives `unknown`. A malformed record is an explicit validation error.
-The only review verdict is `not_satisfied`, and the only current reason is
-`prompt_not_self_contained`. Remove the defect and run a new review before you
-remove the negative record. Read [File layout](#file-layout) for the interface
-shapes.
+A current audit binds only the prompt and the pinned source record by SHA-256.
+The source record includes the paths and hashes of the TLA+ reference files.
+A positive audit gives `satisfied`. A negative audit gives `not_satisfied`.
+A stale record gives `unknown`. A malformed record is an explicit validation
+error. The audit does not test the evaluator or its finite limits. Read [File
+layout](#file-layout) for the interface shapes.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
@@ -535,6 +533,7 @@ Property observations use stable defect codes:
 - `out_of_scope`
 - `duplicate_lineage`
 - `prompt_not_self_contained`
+- `prompt_reference_mismatch`
 - `runtime_failure`
 - `ai_authorship_risk`
 - `unauditable_authorship_history`
@@ -573,7 +572,7 @@ dataset/tasks/<task_id>/
   upstream/                     # immutable imported source files
   analysis/                     # curator analysis records
     bounded-execution.yaml      # backs the bounded_execution property
-    task-definition.yaml        # optional negative prompt review
+    task-definition.yaml        # optional prompt-to-reference audit
     model/                      # optional curator source-run model files
   task-input/                   # files that define the agent task
     prompt.md                   # scored prompt
@@ -892,33 +891,27 @@ suitability record runs serially in the scored container and uses the scored
 ### Release check
 
 The release check closes stage 2. Each check confirms that the task is
-complete. Write `analysis/task-definition.yaml` when the review confirms that
-the prompt is not self-contained. Do not use this record for an evaluator or
-candidate failure.
+complete. Write `analysis/task-definition.yaml` after a curator compares the
+complete prompt with the pinned TLA+ reference. Do not use this record for an
+evaluator or candidate failure.
 
-Use this strict negative-record shape:
+Use this strict audit-record shape:
 
 ```yaml
 schema_version: '1.0'
 kind: task_definition_review
 task_id: example-task
-verdict: not_satisfied
-reason: prompt_not_self_contained
-explanation: The prompt omits a required observable meaning.
+verdict: satisfied
+reason: prompt_matches_reference
+explanation: The prompt matches the pinned TLA+ reference.
 inputs:
   source_record_sha256: 0123... # 64 lowercase hexadecimal characters
   prompt_sha256: 0123...
-  interface_sha256: 0123...
-  source_adapter_sha256: 0123...
-  behavior_config_sha256: 0123...
-  source_documents:
-    - path: upstream/docs/protocol.md
-      sha256: 0123...
 ```
 
-Use package-relative source-document paths. Do not use an absolute path or
-`..`. List each path once. The metadata builder recomputes every digest. A
-changed input makes the review stale.
+Use `verdict: not_satisfied` and `reason: prompt_reference_mismatch` when the
+prompt does not match the reference. The metadata builder recomputes both
+digests. A changed prompt or source record makes the audit stale.
 
 Run the pinned source module through the five checks as the reference
 submission. It must pass every check. A failed reference run is a dataset defect

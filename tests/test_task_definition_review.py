@@ -8,11 +8,7 @@ from pydantic import ValidationError
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
-from tla_agent_bench.task_package import (
-    BEHAVIOR_CONFIG,
-    SOURCE_ADAPTER,
-    TASK_INTERFACE,
-)
+from tla_agent_bench.task_package import TASK_INTERFACE
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.task_definition import (
     TASK_DEFINITION_REVIEW,
@@ -34,16 +30,7 @@ def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
     files = {
         task.prompt_path: "A complete public prompt.\n",
         TASK_INTERFACE.as_posix(): "interface: {}\n",
-        SOURCE_ADAPTER.as_posix(): "source_variables: {state: V1}\n",
-        BEHAVIOR_CONFIG.as_posix(): "CONSTANT Value = 1\n",
     }
-    documents = {
-        item.source_path: item.local_path
-        for item in task.local_files
-        if item.source_id == "primary"
-    }
-    for source_path in task.source_record.documents:
-        files[documents[source_path]] = f"Source document {source_path}.\n"
     for relative, content in files.items():
         path = package / relative
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -86,8 +73,7 @@ def test_current_negative_review_sets_task_definition_not_satisfied(
 
     assert observation.state is DatasetPropertyState.NOT_SATISFIED
     assert observation.reason == (
-        "the current task definition review found that the prompt is "
-        "not self-contained"
+        "the current prompt-to-reference audit is not_satisfied"
     )
     assert any(
         record.path.endswith("analysis/task-definition.yaml")
@@ -95,23 +81,13 @@ def test_current_negative_review_sets_task_definition_not_satisfied(
     )
 
 
-@pytest.mark.parametrize(
-    "relative",
-    [
-        "task-input/prompt.md",
-        TASK_INTERFACE.as_posix(),
-        SOURCE_ADAPTER.as_posix(),
-        BEHAVIOR_CONFIG.as_posix(),
-    ],
-)
 def test_changed_input_makes_review_stale(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    relative: str,
 ) -> None:
     package, task = _package(tmp_path)
     _write_record(package, _record(package, task))
-    path = package / relative
+    path = package / task.prompt_path
     path.write_bytes(path.read_bytes() + b"changed\n")
     monkeypatch.setattr(build_metadata, "ROOT", tmp_path)
 
@@ -119,17 +95,6 @@ def test_changed_input_makes_review_stale(
 
     assert observation.state is DatasetPropertyState.UNKNOWN
     assert observation.reason == "the task definition review is stale"
-
-
-def test_changed_source_document_makes_review_stale(
-    tmp_path: Path,
-) -> None:
-    package, task = _package(tmp_path)
-    record = _record(package, task)
-    document = package / record.inputs.source_documents[0].path
-    document.write_bytes(document.read_bytes() + b"changed\n")
-
-    assert not task_definition_review_is_current(record, package, task)
 
 
 def test_changed_source_record_makes_review_stale(tmp_path: Path) -> None:
@@ -141,27 +106,32 @@ def test_changed_source_record_makes_review_stale(tmp_path: Path) -> None:
     assert not task_definition_review_is_current(record, package, changed)
 
 
-@pytest.mark.parametrize("path", ["../secret.md", "/private/secret.md"])
-def test_review_rejects_an_unsafe_source_document_path(
+def test_positive_review_sets_task_definition_satisfied(
     tmp_path: Path,
-    path: str,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     package, task = _package(tmp_path)
-    payload = _record(package, task).model_dump(mode="json")
-    payload["inputs"]["source_documents"][0]["path"] = path
+    record = TaskDefinitionReview(
+        task_id=task.task_id,
+        verdict="satisfied",
+        reason="prompt_matches_reference",
+        explanation="The prompt matches the pinned TLA+ reference.",
+        inputs=task_definition_inputs(package, task),
+    )
+    _write_record(package, record)
+    monkeypatch.setattr(build_metadata, "ROOT", tmp_path)
 
-    with pytest.raises(ValidationError, match="relative"):
-        TaskDefinitionReview.model_validate(payload)
+    observation = build_metadata._task_definition(package, task)
+
+    assert observation.state is DatasetPropertyState.SATISFIED
 
 
-def test_review_rejects_duplicate_source_document_paths(tmp_path: Path) -> None:
+def test_review_rejects_a_mismatched_verdict(tmp_path: Path) -> None:
     package, task = _package(tmp_path)
     payload = _record(package, task).model_dump(mode="json")
-    payload["inputs"]["source_documents"].append(
-        dict(payload["inputs"]["source_documents"][0])
-    )
+    payload.update(verdict="satisfied", reason="prompt_reference_mismatch")
 
-    with pytest.raises(ValidationError, match="must be unique"):
+    with pytest.raises(ValidationError, match="do not match"):
         TaskDefinitionReview.model_validate(payload)
 
 
