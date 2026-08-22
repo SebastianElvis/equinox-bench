@@ -104,7 +104,7 @@ Expose exactly these required names and signatures.
 - Constants: `r1`, `r2`, `r3`, `resources`, `t1`, `t2`, `t3`, `t4`, `transactions`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `Spec`
 
 ## Deliverables
 

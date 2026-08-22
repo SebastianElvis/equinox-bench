@@ -57,7 +57,7 @@ Expose exactly these required names and signatures.
 - Constants: `Acceptor`, `Quorum`, `Value`, `a1`, `a2`, `a3`, `v1`, `v2`
 - Variables: `V1`, `V2`, `V3`, `V4`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`
+- Operators: `Init`, `Next`, `None`, `O10`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

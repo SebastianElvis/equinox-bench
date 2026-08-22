@@ -63,7 +63,7 @@ Expose exactly these required names and signatures.
 - Constants: none
 - Variables: `V1`, `V2`, `V3`, `V4`
 - Actions: none
-- Operators: `Init`, `Next`, `O1(Sigma, bot, decr(_))`, `O10`, `O11(A, actionId, context, bot, initVal, decr(_))`, `O12(A, enabled, actionId, context, bot, initVal, decr(_))`, `O13`, `O14(Sigma, bot, decr(_))`, `O15`, `O16(alt_label)`, `O17(self)`, `O18(self, label, stutter)`, `O19(self)`, `O2`, `O20`, `O3`, `O4(A, actionId, context, bot, initVal, decr(_))`, `O5(A, enabled, actionId, context, bot, initVal, decr(_))`, `O6`, `O7(A)`, `O8(A)`, `O9(p)`
+- Operators: `Init`, `Next`, `O1(Sigma, bot, decr(_))`, `O10`, `O11(A, actionId, context, bot, initVal, decr(_))`, `O12(A, enabled, actionId, context, bot, initVal, decr(_))`, `O13`, `O14(Sigma, bot, decr(_))`, `O15`, `O16(alt_label)`, `O17(self)`, `O18(self, label, stutter)`, `O19(self)`, `O2`, `O20`, `O3`, `O4(A, actionId, context, bot, initVal, decr(_))`, `O5(A, enabled, actionId, context, bot, initVal, decr(_))`, `O6`, `O7(A)`, `O8(A)`, `O9(p)`, `Spec`
 
 ## Deliverables
 

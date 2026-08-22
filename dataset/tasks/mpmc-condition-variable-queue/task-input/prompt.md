@@ -62,18 +62,14 @@ capacity.
 The exact source checker uses capacity one, producers `p1` and `p2`, and
 consumer `c1`. It checks both invariants from `Init` through `Next`.
 
-## Observable interface
+## Observable Interface
 
-Expose exactly these source names:
+Expose exactly these required names and signatures.
 
-- Constants: `BUFFER_SIZE`, `PRODUCERS`, `CONSUMERS`
+- Constants: `BUFFER_SIZE`, `CONSUMERS`, `PRODUCERS`
 - Variables: `V1`, `V2`
-- Actions: `A3(t)`, `O3(g)`, `A2(t)`, `A1(t)`
-- Operators: `O1`, `Init`, `Next`, `O4`,
-  `O2`
-
-Do not rename or omit these names. You may add helper operators and auxiliary
-variables.
+- Actions: `A1(t)`, `A2(t)`, `A3(t)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3(g)`, `O4`
 
 ## Deliverables
 

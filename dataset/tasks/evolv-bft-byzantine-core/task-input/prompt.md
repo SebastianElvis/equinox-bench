@@ -84,7 +84,7 @@ Expose exactly these required names and signatures.
 - Constants: `F`, `MAX_BLOCKS`, `N`, `VIEWS`
 - Variables: `blocks`, `commitQC`, `decided`, `lockedQC`, `tcs`, `timeouts`, `view`, `votes`
 - Actions: `AdvanceAfterQC(node)`, `ByzPropose(byz, v)`, `ByzVote(byz, v)`, `Commit3Chain(node, v1, v2, v3)`, `FastCommit2Chain(node, v1, v2)`, `FormTC(v)`, `HonestPropose(leader, v)`, `HonestVote(node, v)`, `SyncQC(node)`, `SyncViewChange`, `Timeout(node, v)`, `UpdateLock(node, qc)`, `ViewChange(node)`
-- Operators: `ByzNodes`, `FastPathThreshold`, `HonestCommitPrefix`, `HonestLockMonotonicity`, `HonestNodes`, `HonestSafety`, `Init`, `Liveness`, `MaxHonestQCView`, `Next`, `Nodes`, `QuorumSize`, `SafeNode(node, b)`, `Spec`, `ViewSet`
+- Operators: `HonestCommitPrefix`, `HonestLockMonotonicity`, `HonestSafety`, `Init`, `Next`, `Spec`
 
 ## Deliverables
 

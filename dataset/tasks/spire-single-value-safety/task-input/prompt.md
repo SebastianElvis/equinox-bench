@@ -76,7 +76,7 @@ Expose exactly these required names and signatures.
 - Constants: `Consenters`, `MaxRound`, `Quorums`, `Values`
 - Variables: `V1`, `V2`, `V3`, `V4`
 - Actions: none
-- Operators: `Init`, `Next`, `O1(p)`, `O10`, `O11`, `O12`, `O2`, `O3`, `O4`, `O5`, `O6(a, b)`, `O7`, `O8(M)`, `O9`
+- Operators: `Init`, `Next`, `O1(p)`, `O10`, `O11`, `O12`, `O2`, `O3`, `O4`, `O5`, `O6(a, b)`, `O7`, `O8(M)`, `O9`, `Spec`
 
 ## Deliverables
 

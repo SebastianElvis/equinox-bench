@@ -65,15 +65,12 @@ serializable.
 
 ## Observable Interface
 
-- Constants: `Key, Val, TxId`
-- Variables: `store, tx, snapshotStore, written, missed`
-- Required operators: `Init, Next, NoVal, Spec, Store, TxIdSymmetric,
-  TypeInvariant, TxLifecycle`
-- Required parameterized actions: `OpenTx(t), Add(t,k,v), Update(t,k,v),
-  Remove(t,k), RollbackTx(t), CloseTx(t)`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact. Auxiliary state and helper operators are
-allowed.
+- Constants: `Key`, `TxId`, `Val`
+- Variables: `missed`, `snapshotStore`, `store`, `tx`, `written`
+- Actions: `Add(t, k, v)`, `CloseTx(t)`, `OpenTx(t)`, `Remove(t, k)`, `RollbackTx(t)`, `Update(t, k, v)`
+- Operators: `Init`, `Next`, `NoVal`, `Spec`, `TxLifecycle`, `TypeInvariant`
 
 ## Deliverables
 

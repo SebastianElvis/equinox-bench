@@ -59,8 +59,8 @@ Expose exactly these required names and signatures.
 
 - Constants: `BufCapacity`, `Consumers`, `Producers`
 - Variables: `B`, `C`, `P`, `buffer`, `cons`, `prod`, `waitSet`
-- Actions: `Cleanup`, `ConstInit`, `Constant`, `Get(t)`, `Put(t, d)`, `Terminate(t)`, `TypeInv`, `Wait(t)`
-- Operators: `BQSpec`, `GlobalTermination`, `Init`, `Next`, `NoDeadlock`, `NotifyOther(t)`, `Poison`, `QueueEmpty`, `Spec`, `consts`
+- Actions: `Cleanup`, `ConstInit`, `Constant`, `Get(t)`, `Put(t, d)`, `Terminate(t)`, `Wait(t)`
+- Operators: `GlobalTermination`, `Init`, `Next`, `NoDeadlock`, `Poison`, `QueueEmpty`, `Spec`, `TypeInv`
 
 ## Deliverables
 

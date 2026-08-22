@@ -91,7 +91,7 @@ Expose exactly these required names and signatures.
 - Constants: none
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`
+- Operators: `Init`, `Next`, `O1`, `Spec`
 
 ## Deliverables
 

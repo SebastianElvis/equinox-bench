@@ -53,8 +53,12 @@ be in and out of each active mode infinitely often under the stated fairness.
 
 ## Observable Interface
 
-Use all variables, action signatures, and required operators exactly as listed
-in `interface.yaml`. Auxiliary state is allowed.
+Expose exactly these required names and signatures.
+
+- Constants: `NumActors`
+- Variables: `readers`, `waiting`, `writers`
+- Actions: `ReadOrWrite`, `Stop`, `StopActivity(actor)`, `TryRead(actor)`, `TryWrite(actor)`
+- Operators: `Actors`, `Fairness`, `Init`, `Liveness`, `Next`, `Read(actor)`, `Safety`, `Spec`, `ToSet(s)`, `TypeOK`, `WaitingToRead`, `WaitingToWrite`, `Write(actor)`, `n`, `read(s)`, `write(s)`
 
 ## Deliverables
 

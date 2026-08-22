@@ -71,13 +71,12 @@ transaction number.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Key`, `Data`, `LBA`, `MetaSlots`, `MaxTxn`, `NONE`
+- Constants: `Data`, `Key`, `LBA`, `MaxTxn`, `MetaSlots`, `NONE`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: `A1(k, d)`, `A2`, `A3`, `A4`, `A5`
-- Operators: `Init`, `Next`, `Spec`, `O1(k)`,
-  `O2`, `O3`
+- Operators: `Init`, `Next`, `O1(k)`, `O2`, `O3`, `Spec`
 
 ## Deliverables
 

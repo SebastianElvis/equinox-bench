@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: kame-chunk-claim-publication
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
@@ -52,9 +52,8 @@ local_files:
   local_path: upstream/kamepoolalloc/tests/tlaplus/README.md
   sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457
 curator_status: prompt_ready
-notes: Byte-preserving import from the selected source module. The reconstruction
-  prompt follows the pre-fix/post-fix experiment documented by the pinned model and
-  report.
+notes: Byte-preserving import from the selected source module. The reconstruction prompt follows the pre-fix/post-fix
+  experiment documented by the pinned model and report.
 dataset_properties:
   source_record: satisfied
   bounded_execution: unknown

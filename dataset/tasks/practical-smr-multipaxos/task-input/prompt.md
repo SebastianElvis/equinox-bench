@@ -53,8 +53,8 @@ Expose exactly these required names and signatures.
 
 - Constants: `MaxBallot`, `Reads`, `Replicas`, `Writes`
 - Variables: `msgs`, `node`, `observed`, `pc`, `pending`
-- Actions: none
-- Operators: `AckPosOfCmd(c)`, `ConditionalPerm(set)`, `ConstMaxBallot`, `Init`, `IsLinearOrder(order)`, `LastWriteBefore(order, j)`, `Linearizability`, `Next`, `ObeysRealTime(order)`, `OrderIdxOfCmd(order, c)`, `ReqPosOfCmd(c)`, `ResultOfCmd(c)`, `SymmetricPerms`, `TypeOK`
+- Actions: `Replica(self)`, `Terminating`
+- Operators: `Init`, `Linearizability`, `Next`, `Spec`, `TypeOK`
 
 ## Deliverables
 

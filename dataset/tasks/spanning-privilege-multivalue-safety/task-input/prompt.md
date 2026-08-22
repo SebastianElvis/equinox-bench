@@ -96,7 +96,7 @@ Expose exactly these required names and signatures.
 - Constants: `Commands`, `Gamma`, `MaxSlot`, `MaxTheta`, `Null`, `Proposers`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `Spec`
 
 ## Deliverables
 

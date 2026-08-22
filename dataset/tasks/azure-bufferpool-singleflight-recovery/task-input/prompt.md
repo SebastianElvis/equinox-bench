@@ -82,7 +82,7 @@ Expose exactly these required names and signatures.
 - Constants: `Keys`, `MaxCancels`, `NONE`, `P`, `PreserveOnCancel`, `ReleaseBeforeWake`, `StripePages`, `Tasks`
 - Variables: `cancels`, `freeCount`, `holds`, `ldr`, `orphanPage`, `parked`, `slotPage`, `ss`, `st`, `teePending`, `tkey`, `waitQ`
 - Actions: `BecomeLeader(t)`, `Done`, `DrainOrphan(k)`, `LeaderAcquire(t)`, `LeaderCancel(t)`, `LeaderFault(t)`, `LeaderOk(t)`, `NeedPgGrab(t)`, `ParkSub(t)`, `ReadDone(t)`, `ReadError(t)`, `ReadStart(t)`, `RecycleIdle(k)`, `RecycleSlot(k)`, `Start(t)`, `TeeWrite(k)`
-- Operators: `Fairness`, `Finished`, `HoldsConsistent`, `Init`, `IsTerminal(k)`, `LeaderConsistency`, `Next`, `OrphanedPages`, `OwnedPages`, `PageConservation`, `SingleFlight`, `Spec`, `StateConstraint`, `Symmetry`, `TasksLeading(k)`, `TeeSafety`, `WaitQConsistent`, `WaiterLiveness`
+- Operators: `HoldsConsistent`, `Init`, `LeaderConsistency`, `Next`, `PageConservation`, `SingleFlight`, `Spec`, `TeeSafety`, `WaitQConsistent`, `WaiterLiveness`
 
 ## Deliverables
 

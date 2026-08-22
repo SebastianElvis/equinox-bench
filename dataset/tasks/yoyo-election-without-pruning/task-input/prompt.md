@@ -39,16 +39,12 @@ Require `O11`, `O6`, `O8`, eventual permanent
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `O9`, `O1`
-- Variables: `V4`, `V1`, `V3`, `V2`
-- Actions: `A3(n)`, `A2(n)`, `A1(n)`, `A6(n)`,
-  `A5(n)`, `A4(n)`
-- Message and classification helpers: `O7(n)`, `O4(S)`, `O13(n)`,
-  `O3`, `O12(s, v)`, `O14(s, r)`
-- Operators: `O11`, `Init`, `Next`, `Spec`, `O5`,
-  `O6`, `O8`, `O10`, `O2`
+- Constants: none
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1(n)`, `A2(n)`, `A3(n)`, `A4(n)`, `A5(n)`, `A6(n)`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12(s, v)`, `O13(n)`, `O14(s, r)`, `O2`, `O3`, `O4(S)`, `O5`, `O6`, `O7(n)`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

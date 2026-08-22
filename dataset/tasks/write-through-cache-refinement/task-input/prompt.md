@@ -53,8 +53,8 @@ Expose exactly these required names and signatures.
 
 - Constants: `Adr`, `InitMemInt`, `Proc`, `QLen`, `Reply`, `Send`, `Val`
 - Variables: `buf`, `cache`, `ctl`, `memInt`, `memQ`, `wmem`
-- Actions: none
-- Operators: `Init`, `LM_Inner_Do(p)`, `LM_Inner_IInit`, `LM_Inner_INext`, `LM_Inner_ISpec`, `LM_Inner_Req(p)`, `LM_Inner_Rsp(p)`, `LM_Inner_TypeInvariant`, `MCInitMemInt`, `MCReply(p, d, oldMemInt, newMemInt)`, `MCSend(p, d, oldMemInt, newMemInt)`, `Next`, `obuf`, `octl`, `omem`
+- Actions: `DoRd(p)`, `DoWr(p)`, `Evict(p, a)`, `MemQRd`, `MemQWr`, `RdMiss(p)`, `Req(p)`, `Rsp(p)`
+- Operators: `Coherence`, `Init`, `LM_Inner_ISpec`, `LM_Inner_TypeInvariant`, `Next`, `NoVal`, `Spec`, `TypeInvariant`
 
 ## Deliverables
 

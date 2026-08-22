@@ -48,13 +48,12 @@ the abstract lock, whose behavior is exposed as `O2`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Variables: `V2`, `V1`, `V3`
-- Actions: `A1(self)`, `A2(self)`, `A3(self)`, `A4(self)`, `A6(self)`,
-  `A5(self)`, `A7(self)`
-- Operators: `O3(p)`, `O4`, `Init`, `Next`, `Spec`, `O5`,
-  `O7(i)`, `O1`, `O8(label)`, `O6`, `O2`
+- Constants: none
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1(self)`, `A2(self)`, `A3(self)`, `A4(self)`, `A5(self)`, `A6(self)`, `A7(self)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3(p)`, `O4`, `O5`, `O6`, `O7(i)`, `O8(label)`, `Spec`
 
 ## Deliverables
 

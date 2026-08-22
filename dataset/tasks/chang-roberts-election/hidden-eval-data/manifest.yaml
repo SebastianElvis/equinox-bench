@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: chang-roberts-election
-prompt_version: '1.3'
+prompt_version: '1.4'
 split: dev
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -35,14 +35,12 @@ observable:
     description: Immutable choice of which nodes initiate the election.
   - name: state
     tla_type: '[1..N -> {"cand", "lost", "won"}]'
-    description: Election status of each node, using the exact quoted string literals
-      shown.
+    description: Election status of each node, using the exact quoted string literals shown.
   actions:
   - name: n0
     parameters:
     - self
-    description: A node performs its one-time startup and sends its own identifier
-      iff it is an initiator.
+    description: A node performs its one-time startup and sends its own identifier iff it is an initiator.
   - name: n1
     parameters:
     - self

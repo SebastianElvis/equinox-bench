@@ -50,7 +50,7 @@ Expose exactly these required names and signatures.
 
 - Constants: `Data`, `Proc`
 - Variables: `V1`, `V2`
-- Actions: `A1(p, t)`, `A2(p, t)`, `A3`
+- Actions: `A1(p, t)`, `A2(p, t)`
 - Operators: `Init`, `Next`, `O1`, `Spec`
 
 ## Deliverables

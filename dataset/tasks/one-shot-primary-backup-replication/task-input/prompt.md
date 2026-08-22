@@ -102,7 +102,7 @@ Expose exactly these required names and signatures.
 - Constants: none
 - Variables: `action`, `clientPrimary`, `crashed`, `fifo`, `nextGUID`, `responses`, `servers`, `value`
 - Actions: `ClientGiveup`, `ClientSucceed`, `Fail`, `NotifyFail`, `PrimaryBeginUpdate`, `PrimaryCompleteUpdate`, `ReceiveResponse`, `ReceiveSync`
-- Operators: `Agreement`, `CLIENT`, `ClientSend`, `Init`, `Inv`, `Next`, `NullInt`, `NullStr`, `SERVERS`, `Sanity0`, `Sanity1`, `Sanity10`, `Sanity2`, `Sanity3`, `Sanity4`, `Sanity5`, `Sanity6`, `Sanity7`, `Sanity8`, `Sanity9`, `TargetValue`, `_response`, `_sync`, `_updateHist`, `response(guid, value)`, `sync(guid, value)`, `updateHist(value)`
+- Operators: `Init`, `Inv`, `Next`
 
 ## Deliverables
 

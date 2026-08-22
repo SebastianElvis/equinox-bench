@@ -101,7 +101,7 @@ Expose exactly these required names and signatures.
 - Constants: `Dealer`, `Faulty`, `Nodes`
 - Variables: `msgs`
 - Actions: `Fairness`, `HandleDeal(n)`, `HandleImplicate(n)`, `HandleOK(n)`, `HandleReadyQuorum(n)`, `HandleReadySupport(n)`, `HandleRecover(n)`, `Input`, `NodeActions(n)`, `RBC`
-- Operators: `AllFairNodesOutput`, `Deal`, `F`, `Fair`, `FairDealerAlwaysOK`, `FairNodeOutputImpliesAllFair`, `FairNodesWillReceiveDeals`, `Init`, `Msgs`, `N`, `Next`, `QF1`, `QNF`, `Spec`, `ToMuchFaultyDealsMeansNoOutput`, `TypeOK`
+- Operators: `FairDealerAlwaysOK`, `FairNodeOutputImpliesAllFair`, `FairNodesWillReceiveDeals`, `Init`, `Next`, `Spec`, `ToMuchFaultyDealsMeansNoOutput`, `TypeOK`
 
 ## Deliverables
 

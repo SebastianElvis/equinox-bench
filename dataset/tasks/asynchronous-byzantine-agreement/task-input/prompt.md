@@ -66,15 +66,12 @@ eventually every process is either accepted or Byzantine.
 
 ## Observable Interface
 
-- Constants: `N, T, F`
-- Variables: `nSntE, nSntR, nRcvdE, nRcvdR, nByz, pc`
-- Required operators: `Init, Init0, Init1, Next, Spec, Spec0, TypeOK,
-  Unforg_Ltl, Corr_Ltl, Agreement_Ltl`
-- Required parameterized actions: `BecomeByzantine(i), Receive(i, includeByz),
-  SendEcho(i), SendReady(i), Decide(i)`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact. Auxiliary state and helper operators are
-allowed.
+- Constants: `F`, `N`, `T`
+- Variables: `nByz`, `nRcvdE`, `nRcvdR`, `nSntE`, `nSntR`, `pc`
+- Actions: `BecomeByzantine(i)`, `Decide(i)`, `Init0`, `Init1`, `Receive(i, includeByz)`, `SendEcho(i)`, `SendReady(i)`
+- Operators: `Agreement_Ltl`, `Corr_Ltl`, `Init`, `Next`, `Spec`, `TypeOK`, `Unforg_Ltl`
 
 ## Deliverables
 

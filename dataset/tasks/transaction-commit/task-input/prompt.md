@@ -86,9 +86,12 @@ also not a crash-recovery version of 2PC.
 
 ## Observable Interface
 
-Keep every variable, action signature, and required operator named in
-`interface.yaml`. Auxiliary variables and helpers are allowed and projected
-away.
+Expose exactly these required names and signatures.
+
+- Constants: none
+- Variables: `rmState`, `tmState`, `tmPrepared`, `msgs`
+- Actions: `TMRcvPrepared(rm)`, `TMCommit`, `TMAbort`, `RMPrepare(rm)`, `RMChooseToAbort(rm)`, `RMRcvCommitMsg(rm)`, `RMRcvAbortMsg(rm)`
+- Operators: `Init`, `Next`, `Spec`, `TypeOK`
 
 ## Deliverables
 

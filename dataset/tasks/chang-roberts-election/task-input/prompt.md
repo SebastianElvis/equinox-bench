@@ -63,9 +63,12 @@ eventually some node wins. Do not claim progress without an initiator.
 
 ## Observable Interface
 
-Keep every variable, literal, action signature, and required operator exactly
-as declared in `interface.yaml`. Helpers and auxiliary variables are allowed
-and projected away.
+Expose exactly these required names and signatures.
+
+- Constants: `N`
+- Variables: `initiator`, `msgs`, `pc`, `state`
+- Actions: `Terminating`, `n0(self)`, `n1(self)`, `node(self)`
+- Operators: `Correctness`, `Id`, `Init`, `Liveness`, `Next`, `Node`, `ProcSet`, `Spec`, `Termination`, `TypeOK`, `succ(n)`
 
 ## Deliverables
 

@@ -53,13 +53,12 @@ diagnostic property.
 
 ## Observable Interface
 
-- Constants: `RM, RMMAYFAIL, TMMAYFAIL`
-- Variables: `rmState, tmState, pc`
-- Required operators: `Init, Next, Spec, Termination, TypeOK, Consistency,
-  NotCommitted`
-- Required actions: `RManager(self), TManager, BTManager, Terminating`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `RM`, `RMMAYFAIL`, `TMMAYFAIL`
+- Variables: `pc`, `rmState`, `tmState`
+- Actions: `BTA`, `BTC`, `BTManager`, `BTS`, `F1`, `F2`, `RManager(self)`, `TA`, `TC`, `TManager`, `TS`, `Terminating`
+- Operators: `Consistency`, `Init`, `Next`, `Spec`, `TypeOK`
 
 ## Deliverables
 

@@ -53,12 +53,12 @@ typing, completed-write facts, and the condition ensuring `O2`.
 
 ## Observable Interface
 
-- Constant and process set: `N, O3`
-- Variables: `V2, V3, V1`
-- Required actions: `A2(self), A3(self), A4(self), A5(self), A1`
-- Required operators: `Init, Next, Spec, O4, O2, O5, O1`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact. Auxiliary helper operators are allowed.
+- Constants: `N`
+- Variables: `V1`, `V2`, `V3`
+- Actions: `A1`, `A2(self)`, `A3(self)`, `A4(self)`, `A5(self)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `Spec`
 
 ## Deliverables
 

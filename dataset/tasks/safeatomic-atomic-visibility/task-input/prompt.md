@@ -58,11 +58,12 @@ enabled write, replacement, read, or crash may remain unchosen forever.
 
 ## Observable Interface
 
-Expose constants `Old`, `New`, `Partial`, and `NoneVal`; variables `V3`,
-`V4`, `V2`, and `V1`; and operators `O4`, `Init`,
-`A5`, `A4`, `A3`, `A2`, `A1`,
-`Next`, `Spec`, `O3`, `O1`, and
-`O2`.
+Expose exactly these required names and signatures.
+
+- Constants: `New`, `NoneVal`, `Old`, `Partial`
+- Variables: `V1`, `V2`, `V3`, `V4`
+- Actions: `A1`, `A2`, `A3`, `A4`, `A5`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `Spec`
 
 ## Deliverables
 

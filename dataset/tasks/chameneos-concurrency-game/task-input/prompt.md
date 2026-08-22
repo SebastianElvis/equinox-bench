@@ -20,7 +20,7 @@ zero, the meeting place is empty, and the total meeting count is zero.
 
 ## Shared-memory interaction
 
-`O2` is the set of the three ordinary colors and `O4` is outside that
+`O2` is the set of the three ordinary colors and `Faded` is outside that
 set. `O3(c1, c2)` returns the common color when the arguments agree
 and otherwise returns the unique third ordinary color. A creature may act
 only while it has not faded.
@@ -57,14 +57,12 @@ is exactly twice `N`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `M`
+- Constants: `M`, `N`
 - Variables: `V1`, `V2`, `V3`
-- Action: `O5(cid)`
-- Operators: `O7(f, S)`, `O2`, `O4`, `O3(c1, c2)`,
-  `O1`, `O6`, `O9`, `Init`, `Next`, `Spec`,
-  `O8`
+- Actions: none
+- Operators: `Faded`, `Init`, `MeetingPlaceEmpty`, `Next`, `O1`, `O2`, `O3(c1, c2)`, `O5(cid)`, `O7(f, S)`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

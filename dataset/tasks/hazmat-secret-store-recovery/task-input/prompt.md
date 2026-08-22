@@ -69,20 +69,12 @@ session baseline.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `Harnesses`, `Versions`, `NoSecret`, `NoHarness`
-- Variables: `V8`, `V1`, `V5`, `V2`, `V6`, `V4`,
-  `V7`, `V9`, `V3`
-- Actions: `A3`, `A10(h)`, `A6`, `A2(h)`,
-  `A9(h)`, `A8(h)`, `A14(h, v)`,
-  `A15(h, v)`, `A13(h)`, `A5(h, v)`,
-  `A1(h)`, `A7(h)`, `A11(h)`, `A4`, `A12`
-- Operators: `Init`, `Next`, `Spec`, `O8`,
-  `O5`, `O1`,
-  `O2`,
-  `O3`, `O7`,
-  `O6`, `O4`
+- Constants: `Harnesses`, `NoHarness`, `NoSecret`, `Versions`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(h)`, `A10(h)`, `A11(h)`, `A12`, `A13(h)`, `A14(h, v)`, `A15(h, v)`, `A2(h)`, `A3`, `A4`, `A5(h, v)`, `A6`, `A7(h)`, `A8(h)`, `A9(h)`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `Spec`
 
 ## Deliverables
 

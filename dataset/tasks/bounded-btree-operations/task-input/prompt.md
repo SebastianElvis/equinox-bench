@@ -77,7 +77,7 @@ Expose exactly these required names and signatures.
 - Constants: `ADD_TO_LEAF`, `FIND_LEAF_TO_ADD`, `GET_VALUE`, `MaxKey`, `MaxNode`, `MaxOccupancy`, `READY`, `SPLIT_INNER`, `SPLIT_LEAF`, `SPLIT_ROOT_INNER`, `SPLIT_ROOT_LEAF`, `UPDATE_LEAF`, `Vals`, `WHICH_TO_SPLIT`
 - Variables: `V1`, `V10`, `V11`, `V12`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
 - Actions: `A1`, `A10(key, val)`, `A11`, `A2`, `A3(key)`, `A4`, `A5(key, val)`, `A6`, `A7`, `A8`, `A9`
-- Operators: `Init`, `Next`, `O1(node)`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16(xs)`, `O17`, `O18`, `O19(node)`, `O2(node, key)`, `O20(n)`, `O21(keys)`, `O22`, `O23`, `O3`, `O4(node, key)`, `O5`, `O6`, `O7`, `O8(node)`, `O9(node)`, `Spec`
+- Operators: `Init`, `Next`, `O1(node)`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16(xs)`, `O17`, `O18`, `O19(node)`, `O2(node, key)`, `O20(n)`, `O21(keys)`, `O22`, `O23`, `O3`, `O4(node, key)`, `O5`, `O6`, `O7`, `O8(node)`, `O9(node)`, `Spec`, `missing`, `nil`
 
 ## Deliverables
 

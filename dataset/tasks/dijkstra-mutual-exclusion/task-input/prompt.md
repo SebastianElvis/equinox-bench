@@ -61,7 +61,7 @@ Expose exactly these required names and signatures.
 - Constants: `Proc`, `defaultInitValue`, `p1`, `p2`, `p3`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `Spec`
 
 ## Deliverables
 

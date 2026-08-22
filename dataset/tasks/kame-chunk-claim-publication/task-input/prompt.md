@@ -60,16 +60,12 @@ through `LookupBase(u)`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `Speculative`
-- Variables: `claim`, `backoff`, `phase`, `myBase`
-- Actions: `ScanChoose(p)`, `WriteBackoffPre(p)`, `CasPre(p)`, `CasPost(p)`,
-  `GiveUp(p)`, `Terminating`
-- Operators: `Procs`, `CUof`, `NUnits`, `MaxCU`, `FREE`, `Units`,
-  `Range(b, cu)`, `ValidBase(p, b)`, `RangeFree(b, cu)`, `Init`, `Next`,
-  `Done`, `Spec`, `TypeOK`, `NoOverlap`, `BackoffConsistent`,
-  `LookupBase(u)`, `LookupResolvesOwner`
+- Constants: `Speculative`
+- Variables: `backoff`, `claim`, `myBase`, `phase`
+- Actions: `CasPost(p)`, `CasPre(p)`, `GiveUp(p)`, `ScanChoose(p)`, `WriteBackoffPre(p)`
+- Operators: `BackoffConsistent`, `Init`, `LookupResolvesOwner`, `Next`, `NoOverlap`, `Spec`, `TypeOK`
 
 ## Deliverables
 

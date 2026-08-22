@@ -77,18 +77,12 @@ chain traversal and `O3` requires it to terminate at `NIL`.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N1`, `N2`, `N3`, `NIL`, `GateOnOwned`, `OwnerRef`, `MaxGen`
-- Variables: `V5`, `V6`, `V3`, `V7`, `V9`, `V8`,
-  `V10`, `V4`, `V2`, `V1`
-- Actions: `A5(n)`, `A4(n)`, `A9(n)`, `A11`,
-  `A10(p)`, `A6`, `A3(n)`, `A1(n)`,
-  `A2(n)`, `A7(n)`, `A8(n)`
-- Operators: `O9`, `O10(n, ownd)`, `O1(n)`, `O11(n)`,
-  `O12(n, h, nx, pr, sp, ownd)`, `O13`, `Init`, `Next`, `Spec`,
-  `O5`, `O4`, `O7`,
-  `O6`, `O8`, `O2(n, i)`, `O3`
+- Constants: `GateOnOwned`, `MaxGen`, `N1`, `N2`, `N3`, `NIL`, `OwnerRef`
+- Variables: `V1`, `V10`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
+- Actions: `A1(n)`, `A10(p)`, `A11`, `A2(n)`, `A3(n)`, `A4(n)`, `A5(n)`, `A6`, `A7(n)`, `A8(n)`, `A9(n)`
+- Operators: `Init`, `Next`, `O1(n)`, `O10(n, ownd)`, `O11(n)`, `O12(n, h, nx, pr, sp, ownd)`, `O13`, `O2(n, i)`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

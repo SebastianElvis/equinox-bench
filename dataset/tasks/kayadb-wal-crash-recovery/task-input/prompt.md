@@ -55,14 +55,12 @@ durable length never exceeds the volatile log length.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `MaxRecords`
-- Variables: `V2`, `V5`, `V1`, `V4`, `V3`
-- Actions: `A1`, `A3`, `A2`
-- Operators: `Init`, `Next`, `Spec`, `O5`, `O4`,
-  `O2`, `O1`,
-  `O3`
+- Constants: `MaxRecords`
+- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
+- Actions: `A1`, `A2`, `A3`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `Spec`
 
 ## Deliverables
 
