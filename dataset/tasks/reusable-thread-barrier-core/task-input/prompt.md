@@ -41,12 +41,13 @@ other process is outside.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `N`
-- Variables: `V1`
+- Constant: `N`
+- Variable: `V1`
 - Actions: `A1(self)`, `A2`
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `Spec`
+- Operators: `O2`, `Init`, `Next`, `Spec`, `O3`,
+  `O1`
 
 ## Deliverables
 

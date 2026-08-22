@@ -73,12 +73,19 @@ claimed unit's computed base to remain in the region.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `AllowWrap`, `MaxLocalEpoch`, `Null`, `NumUnits`, `SinglePayout`, `Threads`
-- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V15`, `V16`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
-- Actions: `A1(t)`, `A2(t)`, `A3(t)`, `A4(t)`, `A5(t)`, `A6(t)`
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5(t)`, `O6(u)`, `O7(u, span)`, `O8`, `Spec`
+- Constants: `Threads`, `NumUnits`, `MaxLocalEpoch`, `AllowWrap`,
+  `SinglePayout`, `Null`
+- Variables: `V2`, `V12`, `V14`, `V3`, `V4`,
+  `V13`, `V1`, `V15`, `V11`, `V7`,
+  `V8`, `V9`, `V5`, `V10`, `V6`,
+  `V16`
+- Actions: `A1(t)`, `A6(t)`, `A5(t)`, `A2(t)`,
+  `A3(t)`, `A4(t)`
+- Operators: `O8`, `O1`, `O7(u, span)`, `O5(t)`,
+  `O6(u)`, `Init`, `Next`, `Spec`, `O4`,
+  `O3`, `O2`
 
 ## Deliverables
 

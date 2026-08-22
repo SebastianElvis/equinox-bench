@@ -15,14 +15,19 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-from tla_agent_bench.dataset import declared_property_map
+import yaml
+
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import (
     CATEGORY_LABELS,
     DatasetPropertyState,
     TaskSpec,
 )
-from tla_agent_bench.task_package import task_manifests
+from tla_agent_bench.task_package import (
+    BEHAVIOR_CONFIG,
+    SOURCE_ADAPTER,
+    task_manifests,
+)
 
 from .build_metadata import ROOT
 
@@ -145,13 +150,33 @@ def collect_packages(root: Path = ROOT) -> list[PackageRow]:
     rows = []
     for manifest in manifests:
         task = load_model(manifest, TaskSpec)
+        task_root = manifest.parent.parent
+        adapter_path = task_root / SOURCE_ADAPTER
+        behavior_path = task_root / BEHAVIOR_CONFIG
+        adapter = (
+            yaml.safe_load(adapter_path.read_text(encoding="utf-8"))
+            if adapter_path.is_file()
+            else None
+        )
         bounded = (
             task.dataset_properties.bounded_execution
             is DatasetPropertyState.SATISFIED
         )
-        scored = all(
-            state is DatasetPropertyState.SATISFIED
-            for state in declared_property_map(task.dataset_properties).values()
+        task_definition_ready = (
+            task.dataset_properties.task_definition
+            is DatasetPropertyState.SATISFIED
+        )
+        behavior_suitability_failed = (
+            task.dataset_properties.bounded_behavior_comparison
+            is DatasetPropertyState.NOT_SATISFIED
+        )
+        scored = bool(
+            bounded
+            and task_definition_ready
+            and not behavior_suitability_failed
+            and behavior_path.is_file()
+            and isinstance(adapter, dict)
+            and adapter.get("source_variables")
         )
         project = _display_name(str(task.source_record.repository))
         rows.append(

@@ -16,9 +16,21 @@ interface:
   - WriteBackoffPre(p)
   operators:
   - BackoffConsistent
+  - CUof
+  - Done
+  - FREE
   - Init
+  - LookupBase(u)
   - LookupResolvesOwner
+  - MaxCU
+  - NUnits
   - Next
   - NoOverlap
+  - Procs
+  - Range(b, cu)
+  - RangeFree(b, cu)
   - Spec
+  - Terminating
   - TypeOK
+  - Units
+  - ValidBase(p, b)

@@ -62,7 +62,7 @@ Expose exactly these required names and signatures.
 - Constants: `NumActors`
 - Variables: `V1`, `V2`, `V3`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `Spec`
+- Operators: `Init`, `Next`, `O1`
 
 ## Deliverables
 

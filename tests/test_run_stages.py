@@ -139,9 +139,34 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
         stage_range(Stage.REPORT, Stage.GENERATE)
 
 
-def test_default_scored_plan_requires_an_admitted_task() -> None:
-    with pytest.raises(ValueError, match="strict admission"):
-        plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+# The scored planner takes a task whose properties hold and whose package
+# carries a private behavior reference. The dataset decides the count, so
+# this states the count the current dataset yields.
+SCORED_TASK_COUNT = 115
+
+
+def test_default_scored_plan_requires_private_reference_inputs() -> None:
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+
+    assert len(plan.task_ids) == SCORED_TASK_COUNT
+    assert plan.schema_version == "5.0"
+    assert plan.reasoning_effort == "max"
+    assert {run.reasoning_effort for run in plan.runs} == {"max"}
+    for run in plan.runs:
+        task_root = Path(run.manifest_path).parent.parent
+        assert (
+            task_root / "hidden-eval-data/source-adapter.yaml"
+        ).is_file()
+        assert (
+            task_root / "hidden-eval-data/behavior.cfg"
+        ).is_file()
+
+
+def test_default_scored_plan_excludes_known_behavior_defects() -> None:
+    plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
+
+    assert "bosco-one-step-core" not in plan.task_ids
+    assert "linux-qspinlock" not in plan.task_ids
 
 
 def test_prospective_plan_requires_behavior_suitability(
@@ -152,20 +177,14 @@ def test_prospective_plan_requires_behavior_suitability(
     selected = "abstract-thread-barrier"
     for task in payload["tasks"]:
         task["properties"]["bounded_behavior_comparison"]["state"] = "unknown"
-        task["properties"]["task_definition"]["state"] = "unknown"
         if task["task_id"] == selected:
             task["properties"]["bounded_behavior_comparison"]["state"] = (
                 "satisfied"
             )
-            task["properties"]["task_definition"]["state"] = "satisfied"
     summary = payload["summary"]["bounded_behavior_comparison"]
     summary["satisfied"] = 1
     summary["not_satisfied"] = 0
     summary["unknown"] = len(payload["tasks"]) - 1
-    task_definition = payload["summary"]["task_definition"]
-    task_definition["satisfied"] = 1
-    task_definition["not_satisfied"] = 0
-    task_definition["unknown"] = len(payload["tasks"]) - 1
     metadata_path = tmp_path / "metadata.yaml"
     metadata_path.write_text(yaml.safe_dump(payload), encoding="utf-8")
     rootfs = "a" * 64
@@ -187,14 +206,13 @@ def test_prospective_plan_requires_behavior_suitability(
     assert plan.evaluator_runtime_sha256 == runtime
 
 
-def test_run_evaluation_preserves_the_existing_task_set(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    plan = _plan((1,))
-    monkeypatch.setattr(
-        "tla_agent_bench.run.stages.plan_scored_evaluation",
-        lambda **kwargs: plan,
+def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="gpt-5.6-sol",
+        effort="max",
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
     )
     plan.dataset_metadata_path = "/another/checkout/dataset/metadata.yaml"
     result_root = tmp_path / "results"
@@ -208,9 +226,9 @@ def test_run_evaluation_preserves_the_existing_task_set(
 
     summary = run_evaluation(
         result_root=result_root,
-        agent=AgentKind.CLAUDE,
-        model="claude-opus-5",
-        effort="high",
+        agent=AgentKind.CODEX,
+        model="gpt-5.6-sol",
+        effort="max",
         seeds=[1],
         start=Stage.PLAN,
         through=Stage.PLAN,
@@ -371,14 +389,14 @@ def test_strict_score_stage_rejects_a_different_image_runtime(
 
 def test_run_evaluation_rejects_a_changed_dataset_digest(
     tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    current = _plan((1,))
-    monkeypatch.setattr(
-        "tla_agent_bench.run.stages.plan_scored_evaluation",
-        lambda **kwargs: current,
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="gpt-5.6-sol",
+        effort="max",
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
     )
-    plan = current.model_copy(deep=True)
     plan.dataset_metadata_sha256 = "0" * 64
     result_root = tmp_path / "results"
     result_root.mkdir()
@@ -390,9 +408,9 @@ def test_run_evaluation_rejects_a_changed_dataset_digest(
     with pytest.raises(ValueError, match="current task contracts"):
         run_evaluation(
             result_root=result_root,
-            agent=AgentKind.CLAUDE,
-            model="claude-opus-5",
-            effort="high",
+            agent=AgentKind.CODEX,
+            model="gpt-5.6-sol",
+            effort="max",
             seeds=[1],
             start=Stage.PLAN,
             through=Stage.PLAN,

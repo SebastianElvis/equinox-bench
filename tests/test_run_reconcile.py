@@ -507,6 +507,24 @@ def test_strict_reconciliation_rejects_a_nonprofile_worker_count(
         )
 
 
+def test_reconciliation_restores_the_complete_plan(tmp_path: Path) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    configuration.root.mkdir(parents=True)
+    (configuration.root / "plan.json").write_text(
+        '{"runs": [{"run_id": "one-retry"}]}\n', encoding="utf-8"
+    )
+
+    runs = reconcile.planned_runs(configuration, [1])
+
+    assert len(runs) == 115  # 115 scored tasks x 1 run label
+    restored = json.loads((configuration.root / "plan.json").read_text())
+    assert len(restored["runs"]) == 115
+    assert restored["reasoning_effort"] == "high"
+    assert {run["reasoning_effort"] for run in restored["runs"]} == {"high"}
+
+
 def test_reconciliation_preserves_and_validates_a_frozen_plan(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -514,18 +532,31 @@ def test_reconciliation_preserves_and_validates_a_frozen_plan(
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
     )
-    _write_strict_plan(configuration.root, "b" * 64)
+    configuration.root.mkdir(parents=True)
+    plan = reconcile.plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        model="model-a",
+        effort="high",
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+    )
     plan_path = configuration.root / "plan.json"
+    plan_path.write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
     original = plan_path.read_bytes()
-    plan = reconcile.ScoredPlan.model_validate(json.loads(original))
     monkeypatch.setattr(
-        "tla_agent_bench.run.stages.plan_scored_evaluation",
+        reconcile,
+        "plan_scored_evaluation",
         lambda **kwargs: plan,
     )
 
     runs = reconcile.planned_runs(configuration, [1], True)
 
-    assert runs == []
+    assert [run["run_id"] for run in runs] == [
+        "abstract-thread-barrier-codex-seed1"
+    ]
     assert plan_path.read_bytes() == original
 
 

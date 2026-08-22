@@ -66,9 +66,8 @@ is chosen when one quorum has same-round, all-primed answers for that value.
 The consistency property requires any two chosen values to be equal. The
 stronger inductive invariant covers message provenance, value propagation,
 consenter state, and one answer per consenter per round. The bounded checker
-also requires `O11`: no round has two distinct values in primed answers. It
-requires `O3`: a value chosen in one round must have an earlier quorum of
-unprimed answers for that value.
+also requires `O11`: no round has two distinct primed offers. It requires
+`O3`: a chosen value must have an earlier unprimed offer of that value.
 
 ## Observable Interface
 
@@ -77,7 +76,7 @@ Expose exactly these required names and signatures.
 - Constants: `Consenters`, `MaxRound`, `Quorums`, `Values`
 - Variables: `V1`, `V2`, `V3`, `V4`
 - Actions: none
-- Operators: `Init`, `Next`, `O1(p)`, `O10`, `O11`, `O12`, `O2`, `O3`, `O4`, `O5`, `O6(a, b)`, `O7`, `O8(M)`, `O9`, `Spec`
+- Operators: `Init`, `Next`, `O1(p)`, `O10`, `O11`, `O12`, `O2`, `O3`, `O4`, `O5`, `O6(a, b)`, `O7`, `O8(M)`, `O9`
 
 ## Deliverables
 

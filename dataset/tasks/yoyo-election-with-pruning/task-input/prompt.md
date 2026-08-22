@@ -40,12 +40,17 @@ Require `O12`, `O7`, `O11`, `O3`, and
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: none
-- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
-- Actions: `A1(n)`, `A2(n)`, `A3(n)`, `A4(n)`, `A5(n)`, `A6(n)`
-- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13(s, v)`, `O14(n)`, `O15(s, r, p)`, `O2`, `O3`, `O4`, `O5(S)`, `O6`, `O7`, `O8(n)`, `O9`, `Spec`
+- Constants: `O10`, `O1`
+- Variables: `V1`, `V5`, `V2`, `V4`, `V3`
+- Actions: `A3(n)`, `A2(n)`, `A1(n)`, `A6(n)`,
+  `A5(n)`, `A4(n)`
+- Message and classification helpers: `O8(n)`, `O5(S)`, `O14(n)`,
+  `O4`, `O13(s, v)`, `O15(s, r, p)`
+- Operators: `O12`, `Init`, `Next`, `Spec`, `O6`,
+  `O7`, `O9`, `O11`, `O3`,
+  `O2`
 
 ## Deliverables
 

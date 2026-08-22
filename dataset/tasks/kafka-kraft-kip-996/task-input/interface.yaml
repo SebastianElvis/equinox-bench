@@ -83,12 +83,9 @@ interface:
   - ChangeNetworkConnectivity
   - CheckQuorumResign(s)
   - ConcludePreVote(s)
-  - ConfigAllOrNothing(config_id)
-  - ConfigInServerLogAndCommitted(s, config_id)
   - CrashLoseState(s)
   - DivergingFetchRequest(s, peer)
   - EntryRemovesServerFromCluster(i, new_hwm)
-  - FunctionalLeaderExists
   - HandleClientRequest(s)
   - HandleFetchResponse(s, peer)
   - HandleObserverFetch(s, peer, m, entries)
@@ -97,8 +94,6 @@ interface:
   - InitAuxVars
   - InitInvVars
   - InitLogVars(servers, first_entry)
-  - IsCurrentLeader(s)
-  - IsProspective(s)
   - NoMorePreVotesToCount(s)
   - NotEnoughVotes(s, pre_vote)
   - OnlyUpdateFollowerMap(s, new_end_offset)
@@ -109,21 +104,29 @@ interface:
   - SendFetchRequest(s, peer)
   - ShouldSendFetch(s, peer)
   - StartNewServer
-  - ValueInServerLogAndCommitted(s, v)
   - VoterElectionTimeout(s)
   - VoterFetchTimeout(s)
   operators:
-  - Durability
-  - ElectionSafety
-  - EventuallyLeaderElected
+  - AddVoterCheck(s, add_server)
+  - CausalElectionTimeout(s)
+  - CrashAllowed(s)
+  - EventualElectionTimeout(s)
+  - Fairness
+  - FinalState(s, peer, m, state0, grant_vote, pre_vote)
+  - GrantPreVote(s, state0, log_ok)
+  - GrantVote(s, peer, state0, log_ok)
+  - HandleVoterFetch(s, peer, m, entries)
   - Init
-  - LeaderCompleteness
+  - InitCandidateVars(servers)
+  - InitLeaderVars(servers)
+  - InitServerVars(init_leader, server_identities)
   - LivenessSpec
-  - LogMatching
+  - MaybeLoseLeadership(s, state1)
+  - NewHighwaterMark(s, new_end_offset)
   - Next
-  - NoIllegalState
-  - NotStuckInProspective
-  - ReconfigurationNotStuck
+  - RemoveVoterCheck(s, peer)
+  - SendPreVoteRequests(s)
+  - ShouldResign(s)
   - Spec
-  - ValidRolesAndStates
-  - ValuesEventuallyAcked
+  - WithinEpochLimit(s)
+  - WithinValuesPerEpochLimit(s)

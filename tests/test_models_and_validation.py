@@ -67,6 +67,7 @@ def test_task_manifest_loads() -> None:
     task = TaskSpec.model_validate(payload)
     assert task.task_id == "chang-roberts-election"
     assert task.has_liveness
+    assert len(task.configurations) == 3
 
 
 def test_task_manifest_rejects_curator_authored_golden() -> None:
@@ -425,8 +426,8 @@ def test_task_rationale_records_must_match_manifest(tmp_path: Path) -> None:
     rationale = task_root / "README.md"
     rationale.write_text(
         rationale.read_text(encoding="utf-8").replace(
-            "| `task_definition` | `unknown` |",
             "| `task_definition` | `satisfied` |",
+            "| `task_definition` | `unknown` |",
         ),
         encoding="utf-8",
     )

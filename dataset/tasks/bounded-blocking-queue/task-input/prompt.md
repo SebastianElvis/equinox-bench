@@ -32,9 +32,8 @@ The exact source action/helper signatures are `O6(Others)`,
 
 ## Faults
 
-The model abstracts away data values and thread scheduling. It considers all
-producer and consumer interleavings. Do not add invalid-operation error
-handling. Notification chooses at most one eligible waiter and need not be
+There are no crashes, spurious wakeups, lost queue elements, or weak-memory
+effects. Notification chooses at most one eligible waiter and need not be
 FIFO.
 
 ## Fairness

@@ -55,8 +55,8 @@ Expose exactly these required names and signatures.
 
 - Constants: `MARK_EXPIRED_ID`, `PROCESSES`
 - Variables: `critical`, `dead`, `files`, `idx`, `pc`, `result_buffer`
-- Actions: `Check_Stale(self)`, `Client(self)`, `Fairness`, `Lease_Begin(self)`, `Loop_Expiry`, `Mark_Expired`, `Next_With_Killing_And_Idling`, `Release(self)`, `Rename_Loop(self)`, `Wait_For_Lock_0(self)`, `Wait_For_Lock_1(self)`, `Wait_For_Stale(self)`, `Wait_For_Stale_1(self)`
-- Operators: `Init`, `Next`, `No_Two_Files_With_Same_Id`, `Only_One_Alive_Critical`, `Someone_Always_Eventually_Gets_Lease_Or_All_Dead`, `Spec`, `Spec_With_Fairness`
+- Actions: `Check_Stale(self)`, `Client(self)`, `Lease_Begin(self)`, `Mark_Expired`, `Release(self)`, `Rename_Loop(self)`, `Wait_For_Lock_0(self)`, `Wait_For_Lock_1(self)`, `Wait_For_Stale(self)`, `Wait_For_Stale_1(self)`
+- Operators: `Already_Exists(files, n)`, `Cant_Reach_P_Processes`, `Everyone_Eventually_Gets_Lease_Or_Dies`, `Fairness`, `Init`, `Is_Expired(fs, idx)`, `Loop_Expiry`, `Move(fs, from, to)`, `Next`, `Next_With_Killing_And_Idling`, `No_Two_Files_With_Same_Id`, `Only_One_Alive_Critical`, `ProcSet`, `Remove_File(fs, id)`, `Someone_Always_Eventually_Gets_Lease_Or_All_Dead`, `Spec`, `Spec_With_Fairness`, `Symmetry_Permutations`, `Symmetry_Sets`
 
 ## Deliverables
 

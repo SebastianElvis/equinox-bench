@@ -48,12 +48,14 @@ and control state.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `Keys`, `MISSING`, `NIL`, `Vals`
-- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
-- Actions: `A1(key)`, `A2`, `A3(key)`, `A4`, `A5(key, val)`, `A6`, `A7(key, val)`, `A8`
-- Operators: `Init`, `Next`, `O1(key)`, `O2`, `O3(key)`, `O4`, `Spec`
+- Constants: `Keys`, `Vals`, `MISSING`, `NIL`
+- Variables: `V3`, `V1`, `V4`, `V5`, `V2`
+- Actions: `A3(key)`, `A4`, `A5(key, val)`, `A6`,
+  `A7(key, val)`, `A8`, `A1(key)`, `A2`
+- Operators: `O2`, `Init`, `Next`, `Spec`, `O4`, `O3(key)`,
+  `O1(key)`
 
 ## Deliverables
 

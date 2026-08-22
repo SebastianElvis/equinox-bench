@@ -51,6 +51,34 @@ interface:
   - Send_Loop(self)
   - Terminating
   operators:
+  - Archive_Nodes_Not_Overflowing
+  - Archive_Sanity
+  - Balance_Sum(bs)
+  - Blockchain_Is_A_Chain
+  - Can_Fill_Two_Archives
+  - Constant_Balance_Sum
+  - Drop(s, n)
+  - DropWhile(s, p(_))
+  - Full_Invariant
   - Init
   - Next
+  - No_Duplicate_Transactions
+  - No_Messages_To_Archive
+  - Nonminting_Number_Stays_Limited
+  - Nothing_In_Blockchain
+  - ProcSet
+  - RestrictToComplement(f, S)
+  - Send_Sanity
   - Spec
+  - Take(s, n)
+  - Termination
+  - Test_Dropwhile
+  - add_block(blockchain, tx, parent, timestamp)
+  - balances_add_payment(balances, from, to, amount, fee)
+  - block_from_transaction(tx, parent, timestamp)
+  - capacity_message
+  - nonzero_accounts(bs)
+  - not_duplicates(block1, block2)
+  - purge_old_transactions(transactions, now)
+  - to_trim(balances, max_num)
+  - transaction(memo, from, to, amount, fee, timestamp)

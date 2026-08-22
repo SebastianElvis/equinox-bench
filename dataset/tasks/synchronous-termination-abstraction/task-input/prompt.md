@@ -48,12 +48,14 @@ inactivity eventually to lead to detection.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose the following names exactly:
 
-- Constants: `N`
+- Constant: `N`
 - Variables: `V1`, `V2`
-- Actions: `A1`, `A2(i)`, `A3(i, j)`
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `Spec`
+- Required actions: `A2(i)`, `A3(i, j)`, and the nullary
+  `A1`
+- Required operators: `Init`, `Next`, `Spec`, `O4`, `O3`,
+  `O2`, `O1`
 
 ## Deliverables
 

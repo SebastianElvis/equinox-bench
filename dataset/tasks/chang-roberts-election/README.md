@@ -30,7 +30,10 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 
 **Scope and assumptions.**
 
-The small configuration uses the source configuration with three nodes.
+- Edge: one node, isolating startup and self-return election.
+- Small: three nodes with identifiers `<<3,1,2>>`, the official model order.
+- Medium: four nodes with identifiers `<<4,1,3,2>>`, adding another forwarding
+  and extinction interleaving.
 
 ## Records
 
@@ -40,7 +43,7 @@ The small configuration uses the source configuration with three nodes.
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
-| `task_definition` | `unknown` | the task definition has no prompt-to-source audit. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
@@ -48,14 +51,18 @@ The small configuration uses the source configuration with three nodes.
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
-- `task_definition` is `unknown`: the task definition has no prompt-to-source audit.
 <!-- tlacurator:gaps:end -->
 
 ## Source record
 
-The source module follows `ChangRoberts.tla` in the official TLA+ Examples
-repository at revision `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`. The task
-keeps the source labels, identifier operator, and source configuration.
+The source module follows `ChangRoberts.tla` in the official TLA+ Examples repository
+at revision `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`. We rename generated
+PlusCal labels `n0`/`n1` to behavior startup/receive control and exposes the
+handled message as an action parameter; this does not change behavior.
+Because TLC configuration files cannot directly assign a sequence literal,
+the finite TLC configuration supplies four scalar identifier constants and requires the
+public `Id` operator to assemble the active prefix. This is a configuration
+encoding only; every observable transition still uses the source's `Id[n]`.
 
 The primary paper describes highest-ID election. The pinned module
 deliberately uses the dual comparison and elects the smallest initiating ID.

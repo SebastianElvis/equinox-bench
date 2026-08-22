@@ -44,12 +44,12 @@ disabledness of `Next`.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `Edges`, `MaxCardinality`, `Nodes`, `Root`
-- Variables: `V1`, `V2`
-- Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2(n)`, `O3`, `O4`, `O5`, `Spec`
+- Constants: `Nodes`, `Edges`, `Root`, `MaxCardinality`
+- Variables: `V2`, `V1`
+- Operators: `O2(n)`, `O5`, `Init`, `Next`, `Spec`, `O3`,
+  `O4`, `O1`
 
 ## Deliverables
 

@@ -101,7 +101,7 @@ Expose exactly these required names and signatures.
 - Constants: `COLOS`, `KEYS`, `MAX_WRITES`, `VALUES`
 - Variables: `V1`, `V10`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`
 
 ## Deliverables
 

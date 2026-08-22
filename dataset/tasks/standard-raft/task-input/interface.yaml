@@ -58,8 +58,33 @@ interface:
   - UpdateTerm
   - _SendOnce(m)
   operators:
+  - CommittedEntriesReachMajority
   - Init
+  - InitCandidateVars
+  - LastTerm(xlog)
   - LeaderHasAllAckedValues
+  - LivenessSpec
+  - LogOk(i, m)
+  - Max(s)
+  - Min(s)
+  - MinCommitIndex(s1, s2)
   - Next
   - NoLogDivergence
+  - NoStuttering
+  - Quorum
+  - Send(m)
   - Spec
+  - TestInv
+  - TruncateLog(m, i)
+  - ValueAllOrNothing(v)
+  - ValueInServerLog(i, v)
+  - ValuesNotStuck
+  - _SendNoRestriction(m)
+  - auxVars
+  - candidateVars
+  - leaderVars
+  - logVars
+  - serverVars
+  - symmServers
+  - symmValues
+  - view

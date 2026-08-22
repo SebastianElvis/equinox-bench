@@ -58,8 +58,28 @@ interface:
   - SendPullEntriesRequest(i, j)
   - UpdateTerm
   operators:
+  - CommittedEntriesReachMajority
+  - CompareEntries(index1, term1, index2, term2)
   - Init
+  - LastCommonEntry(i, lastIndex, lastTerm)
+  - LastTerm(xlog)
   - LeaderHasAllAckedValues
+  - Max(s)
+  - Min(s)
+  - MinCommitIndex(s1, s2)
+  - NewCommitIndex(i, iMatchIndex)
   - Next
   - NoLogDivergence
+  - Quorum
   - Spec
+  - TestInv
+  - TruncateLog(i, m)
+  - ValidPullPosition(i, m)
+  - auxVars
+  - candidateVars
+  - leaderVars
+  - logVars
+  - serverVars
+  - symmServers
+  - symmValues
+  - view

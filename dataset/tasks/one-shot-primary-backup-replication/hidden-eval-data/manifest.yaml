@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: one-shot-primary-backup-replication
-prompt_version: '1.3'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -46,6 +46,6 @@ notes: The prompt describes the exact one-shot crash-stop primary-backup model. 
   checks agreement after client success.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: unknown
+  bounded_execution: not_satisfied
   bounded_behavior_comparison: unknown
-  task_definition: unknown
+  task_definition: satisfied

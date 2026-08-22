@@ -67,13 +67,16 @@ timeouts, or retries.
 
 ## Properties
 
-`TypeOK` must check the state types. The behavior must preserve transaction
-consistency: no reachable state has one resource manager committed and another
-aborted. A manager commits only after all Prepared messages have been sent.
+`Safety` must include type correctness and transaction consistency: no
+reachable state has one resource manager committed and another aborted. It
+must also capture the message/provenance facts needed to justify that result,
+including that the manager commits only after all Prepared messages have been
+sent.
 
 `Spec` is `Init` followed by the stuttering closure of `Next`. The source
-module specifies safety only. Do not promise termination, nonblocking
-progress, or eventual message handling.
+module specifies safety only. Consequently `Liveness` must not promise
+termination, nonblocking progress, or eventual message handling; define it as
+the trivial temporal property.
 
 ### Abstract contract versus operational protocol
 
@@ -86,12 +89,9 @@ also not a crash-recovery version of 2PC.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
-
-- Constants: none
-- Variables: `rmState`, `tmState`, `tmPrepared`, `msgs`
-- Actions: `TMRcvPrepared(rm)`, `TMCommit`, `TMAbort`, `RMPrepare(rm)`, `RMChooseToAbort(rm)`, `RMRcvCommitMsg(rm)`, `RMRcvAbortMsg(rm)`
-- Operators: `Init`, `Next`, `Spec`, `TypeOK`
+Keep every variable, action signature, and required operator named in
+`interface.yaml`. Auxiliary variables and helpers are allowed and projected
+away.
 
 ## Deliverables
 

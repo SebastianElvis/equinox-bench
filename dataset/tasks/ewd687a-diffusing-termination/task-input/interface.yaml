@@ -16,20 +16,9 @@ interface:
   - rcvdUnacked
   - sentUnacked
   - upEdge
-  actions:
-  - Idle(p)
-  - RcvAck(p)
-  - RcvMsg(p)
-  - SendAck(p)
-  - SendMsg(p)
-  - Terminated
-  - neutral(p)
+  actions: []
   operators:
-  - CountersConsistent
-  - DT1Inv
-  - DT2
-  - Init
-  - Next
-  - Spec
-  - TreeWithRoot
-  - TypeOK
+  - const_1633116534008310000
+  - const_1633116534008311000
+  - const_1633116534008312000
+  - constr_1633116534008313000

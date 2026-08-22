@@ -50,6 +50,7 @@ interface:
   - IsLeaving(m)
   - IsUnknown(m)
   - LiveMemberExpired(c)
+  - LivenessSpec
   - ReceiveBadHeartbeatRequest(c)
   - ReceiveErrorResponse(c)
   - ReceiveLeaveHeartbeatRequest(c)
@@ -60,13 +61,60 @@ interface:
   - StartLeaveGroup(c)
   - ValidGroupAssignment(assignment)
   operators:
+  - ClientSideMemberEpochIsMonotonic
+  - ClientState
+  - ClientStatuses
+  - ComputeCurrentAssignment(updated_member, m, target_epoch, target_assignment)
+  - CreateNewAssignment(mid, updated_member, new_epoch)
+  - DeadMemberExpired
+  - Errors
+  - EventuallyConverges
+  - FenceMember(mid)
+  - GcSideMemberEpochIsMonotonic
+  - GroupMemberState
+  - GroupStatuses
+  - HeartbeatRequest
+  - HeartbeatResponse
   - Init
+  - IsNotReconciled(member, target_epoch)
+  - IsValidTransition(prev, next)
+  - JOIN_GROUP_MEMBER_EPOCH
+  - LEAVE_GROUP_MEMBER_EPOCH
+  - LeaveProcess
   - LegalTargetAssignment
-  - LivenessSpec
+  - MaybeTransitionFromAssigningToAssigningOrStable(updated_member, target_epoch)
+  - MaybeTransitionFromRevokingToAssigningOrStable(updated_member, m, target_epoch)
+  - MaybeUpdateGroupState(new_member_state, new_group_epoch, new_target_epoch)
+  - MaybeUpdatePartitionEpochs(mid, updated_member)
+  - MaybeUpdatePartitionEpochs2(mid, updated_member)
+  - MemberStatuses
+  - MemberUpdated(c)
+  - MonotonicEpoch(c)
+  - NewMemberState(m, member_id)
   - Next
+  - NextClientStatus(cs)
+  - NextStatus(pending_revoke, pending_assign)
   - NoDoubleClientAssignment
+  - Reconcile(c, cs2)
+  - ReconcileProcess
+  - RemoveOldAddNew(old_partitions, new_partitions, p_epochs, updated_member)
+  - Reply(d, m)
   - Spec
+  - SubscriptionPartitions
+  - TestInv
+  - TestLiveness
+  - Topics
+  - TransitionTo(prev, next)
+  - TransitionToNewTargetAssignmentState(updated_member, target_epoch, target_assignment)
   - TypeOK
+  - UpdateClientState(c, cs)
+  - UpdatedGroupMemberState(mid, updated_member)
   - ValidMemberEpoch
+  - ValidMemberId(c, m)
   - ValidPartitionEpoch
   - ValidStableGroupState
+  - aux_vars
+  - client_vars
+  - group_vars
+  - symmClients
+  - view

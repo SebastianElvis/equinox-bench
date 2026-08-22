@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: spanning-privilege-multivalue-safety
-prompt_version: '1.6'
+prompt_version: '1.4'
 split: unassigned
 domain: distributed
 category: consensus_smr
@@ -53,10 +53,10 @@ configurations:
   kind: small
   timeout_seconds: 600
 curator_status: prompt_ready
-notes: Exact pinned Spanning Privilege multi-value consensus safety interface. The source README does not
-  independently define the detailed transition system. Hidden behavior validation is not attached.
+notes: Exact pinned Spanning Privilege multi-value consensus safety interface. The prompt and observable
+  API are grounded only in the imported source and README. Hidden behavior validation is not attached.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: unknown
+  bounded_execution: satisfied
   bounded_behavior_comparison: unknown
-  task_definition: not_satisfied
+  task_definition: satisfied

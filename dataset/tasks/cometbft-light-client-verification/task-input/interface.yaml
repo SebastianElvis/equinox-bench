@@ -33,6 +33,35 @@ interface:
   - VerifyToTargetDone
   - VerifyToTargetLoop
   operators:
+  - ApiPostInv
+  - CanScheduleTo(newHeight, pLatestVerified, pNextHeight, pTargetHeight)
+  - Complexity
+  - CopyLightBlockFromChain(block, height)
+  - CorrectPrimaryAndTimeliness
+  - CorrectnessInv
+  - FetchLightBlockInto(block, height)
+  - HEIGHTS
   - Init
+  - LightStoreUpdateBlocks(lightBlocks, block)
+  - LightStoreUpdateStates(statuses, ht, blockState)
+  - NeverFinish
+  - NeverFinishNegative
+  - NeverFinishNegativeWhenTrusted
+  - NeverFinishPositive
   - Next
+  - NoFailedBlocksOnSuccessInv
+  - NoTrustOnFaultyBlockInv
+  - PositiveBeforeTrustedHeaderExpires
+  - PrecisionBuggyInv
+  - PrecisionInv
+  - ProofOfChainOfTrustInv
+  - States
+  - StoredHeadersAreVerifiedInv
+  - StoredHeadersAreVerifiedOrNotTrustedInv
+  - SuccessOnCorrectPrimaryAndChainOfTrustGlobal
+  - SuccessOnCorrectPrimaryAndChainOfTrustLocal
+  - TargetHeightOnSuccessInv
   - TypeOK
+  - ULTIMATE_HEIGHT
+  - bcvars
+  - lcvars

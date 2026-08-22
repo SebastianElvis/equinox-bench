@@ -15,16 +15,16 @@ Define four quorum families over `O1`. `O11` contains sets of size `O3+1`.
 
 Use the exact variables `V1`, `V2`, `V5`, `V4`, and `V3`.
 The broadcaster `V1` is any node. If it is correct, `V2` is in
-`Value`. If it is faulty, `V2` is the distinguished value `NotValue`,
+`Value`. If it is faulty, `V2` is the distinguished value `O10`,
 which is outside `Value`.
 
 `V5` maps every correct node to a Boolean. `V4` maps every correct
-node to either a value or `NotValue`. `V3` is a set of message records. Each
+node to either a value or `O10`. `V3` is a set of message records. Each
 message has a type in `PROPOSE`, `ECHO`, or `READY`, a source in `O1`, and a
 value in `Value`.
 
 Initially, predicates are chosen independently, every correct output is
-`NotValue`, and `V3` contains every possible message of every type and value
+`O10`, and `V3` contains every possible message of every type and value
 from every faulty node. This initial message set models arbitrary Byzantine
 messages. Do not replace it with an initially empty network.
 
@@ -59,7 +59,7 @@ chosen node has not sent READY, add its READY for that value.
 `O11` of READY senders.
 
 `A5(rq)` requires a `2*O3+1` quorum from `O12` of READY senders for
-one value. It chooses a correct node whose output is still `NotValue` and sets
+one value. It chooses a correct node whose output is still `O10` and sets
 that output to the value.
 
 `Next` is the disjunction of these actions, with the same existential choices
@@ -97,7 +97,7 @@ Expose exactly these required names and signatures.
 - Constants: `CN`, `FN`, `Value`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: `A1`, `A2`, `A3(eq)`, `A4(pm)`, `A5(rq)`, `A6(rq)`, `A7`
-- Operators: `Init`, `Next`, `NotValue`, `O1`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O2`, `O3`, `O4(n, vs)`, `O5(n)`, `O6(n, vs)`, `O7(n, vs)`, `O8`, `O9`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O10`, `O11`, `O12`, `O13`, `O14`, `O15`, `O16`, `O17`, `O18`, `O2`, `O3`, `O4(n, vs)`, `O5(n)`, `O6(n, vs)`, `O7(n, vs)`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 

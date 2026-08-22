@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: phantom-read-copy-update-memory-safety
-prompt_version: '1.4'
+prompt_version: '1.3'
 split: unassigned
 domain: concurrent
 category: memory_reclamation
@@ -60,6 +60,6 @@ notes: Byte-preserving import from the selected source module. The reconstructio
   PlusCal action boundaries and RCU documentation.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: unknown
+  bounded_execution: satisfied
   bounded_behavior_comparison: unknown
-  task_definition: unknown
+  task_definition: satisfied

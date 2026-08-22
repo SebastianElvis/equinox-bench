@@ -18,5 +18,13 @@ interface:
   - ReceiveRequest(proc, req)
   - SendResponse(proc, idx)
   operators:
+  - BeforeOrderOK
   - Init
+  - InnerSpec
+  - Liveness
   - Next
+  - ReqSeqEntry
+  - TypeInvariant
+  - aVars
+  - reqId
+  - reqIdSeq

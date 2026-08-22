@@ -75,7 +75,7 @@ Expose exactly these required names and signatures.
 - Constants: `Bridge`, `CarsLeft`, `CarsRight`, `Positions`
 - Variables: `V1`, `V2`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
 
 ## Deliverables
 

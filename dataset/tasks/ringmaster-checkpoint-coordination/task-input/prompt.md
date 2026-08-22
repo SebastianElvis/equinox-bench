@@ -58,7 +58,7 @@ Expose exactly these required names and signatures.
 - Constants: `Majority`, `MaxLog`, `MaxNat`, `Node`
 - Variables: `V1`, `V10`, `V11`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
 - Actions: none
-- Operators: `Init`, `Next`, `NoCheckpointLease`, `NoNode`, `O1(currentLease)`, `O2`, `O3`, `O4`, `O5`, `Spec`
+- Operators: `Init`, `Next`, `O1(currentLease)`, `O2`, `O3`, `O4`, `O5`
 
 ## Deliverables
 

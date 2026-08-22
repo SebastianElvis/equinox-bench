@@ -18,24 +18,7 @@ interface:
   - input
   - output
   - phase
-  actions:
-  - EndPhase0(p)
-  - EndPhase1or2(p)
-  - Fail(p)
-  - HNext
-  - InitializePhase(p)
-  - Phase0Read(p, d)
-  - Phase1or2Read(p, d, q)
-  - Phase1or2Write(p, d)
-  - StartBallot(p)
-  - valueChosen(v)
+  actions: []
   operators:
-  - HInit
-  - HInv1
-  - HInv2
-  - HInv3
-  - HInv4
-  - HInv6
-  - Init
-  - Next
-  - NotAnInput
+  - BallotImpl(p)
+  - IsMajorityImpl(s)

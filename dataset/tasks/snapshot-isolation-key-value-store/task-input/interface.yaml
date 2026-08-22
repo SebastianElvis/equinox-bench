@@ -11,17 +11,6 @@ interface:
   - store
   - tx
   - written
-  actions:
-  - Add(t, k, v)
-  - CloseTx(t)
-  - OpenTx(t)
-  - Remove(t, k)
-  - RollbackTx(t)
-  - Update(t, k, v)
+  actions: []
   operators:
-  - Init
-  - Next
-  - NoVal
-  - Spec
-  - TxLifecycle
-  - TypeInvariant
+  - TxIdSymmetric

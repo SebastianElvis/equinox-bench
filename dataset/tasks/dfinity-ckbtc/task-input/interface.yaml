@@ -62,12 +62,73 @@ interface:
   - Update_Balance_Receive_Utxos(self)
   - Update_Balance_Start(self)
   operators:
+  - BTC_Balance_Of(addresses)
+  - BTC_Canister_Loop
+  - BTC_Loop
+  - BTC_To_W(btc_addr)
+  - Burn_Request(caller_id, address, amount)
+  - CK_BTC_ADDRESSES
+  - Caller(msg)
+  - Empty_Fun
+  - Error_Response(caller_id)
+  - Fairness_Condition
+  - Get_Utxos_Request(caller_id, btc_address)
+  - Get_Utxos_Request_Address(req)
+  - Get_Utxos_Response(caller_id, utxos)
+  - Get_Utxos_Result(response)
   - Init
   - Inv_Available_Exist_On_The_BTC_Network
   - Inv_BTC_Supply_Constant
   - Inv_Distinct_Utxo_Ids
   - Inv_No_Locks_When_Done
   - Inv_No_Unbacked_Ck_BTC
+  - Is_Burn_Request(req)
+  - Is_Get_Utxos_Request(req)
+  - Is_Mint_Request(req)
+  - Is_Ok(status)
+  - Is_Submission_Request(req)
+  - Is_System_Err(status)
+  - Ledger_Loop
+  - Liveness_Spec
+  - MINTER_BTC_ADDRESS
+  - Map(f(_), seq)
+  - Mint_Request(caller_id, to_address, amount)
+  - New_Outputs(utxos, requests, change_address)
+  - New_Submission(consumed_utxos, outputs, other_data)
   - Next
   - No_BTC_Left_Behind
+  - Prevent_Donations_To_Change_Address
+  - Prevent_External_Transfers_To_Change_Address
+  - Prevent_Retrievals_To_Change_Address
+  - ProcSet
+  - Proper_Subsets(S)
+  - Queue_Pending(pending, request_id, address, amount)
+  - Remove_Argument(f, x)
+  - Remove_Arguments(f, S)
+  - Remove_Balance_If_Zero(addr, b)
+  - Sanity_Inv_At_Most_One_Utxo
+  - Sanity_Inv_Cant_Deposit_To_Ck_BTC
+  - Sanity_Inv_Cant_Deposit_To_Two_Ck_BTC_Addresses
+  - Sanity_Inv_Cant_Have_Two_Deposits_To_Ck_BTC
+  - Sanity_Inv_Cant_Mint_Ck_BTC
+  - Sanity_Inv_Cant_Mint_To_Two_Addresses
+  - Sanity_Inv_Cant_Update_Two_Different_Addresses
+  - Sanity_Inv_Just_One_Message_To_BTC_Canister
+  - Sanity_Inv_Just_One_Message_To_Ledger
+  - Sanity_Inv_Just_One_Response_From_BTC_Canister
+  - Sanity_No_Simultaneous_Minter_And_User_Owned_BTC
+  - Sanity_User_Stays_At_0
   - Spec
+  - Status(msg)
+  - Status_Err
+  - Status_Ok
+  - Status_System_Err
+  - Submission_Request(caller_id, submission)
+  - Sum_F(f(_), S)
+  - Sum_Seq(seq)
+  - Sum_Utxos(S)
+  - Symmetry_Permutations
+  - Symmetry_Sets
+  - Utxos_Of(transaction)
+  - Utxos_Owned_By(utxos, S)
+  - With_Default(f, x, default)

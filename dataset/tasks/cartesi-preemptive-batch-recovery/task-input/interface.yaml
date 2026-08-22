@@ -30,8 +30,29 @@ interface:
   - SchedulerStep
   - SubmitBatch
   operators:
+  - BatchNoncesContiguous
+  - Bronze
+  - ColorOrd(c)
+  - Colors
+  - CountGold(s)
+  - DeadNotYetIncluded
+  - FirstNonGold(s)
+  - Gold
   - Init
   - Inv
+  - InvalidOnlyOnGold
+  - IsStaleByCurrent(b)
+  - IsStaleByInclusion(b)
+  - L1BeforeCursor
+  - L1WNonceUnique
+  - NONE
   - Next
+  - Pending
+  - PendingAtWNonce(s, wn)
+  - SchedulerBehindL1
+  - Silver
+  - SilverAtBN(s, bn)
   - Spec
+  - Tip
   - TypeOK
+  - ZombieSafety

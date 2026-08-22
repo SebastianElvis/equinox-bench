@@ -65,12 +65,18 @@ eventually be released.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `AllowReown`, `MaxGen`, `MaxPush`, `N1`, `N2`, `N3`, `NIL`, `SelfRef`
-- Variables: `bad_release`, `filled`, `gen`, `head`, `nxt`, `pushes`, `released`
-- Actions: `Free(n)`, `HeadAdvance`, `Push(n)`, `Release(n)`, `Revive(n)`, `SelfResetNext(c)`, `SweepRelink(p)`
-- Operators: `Init`, `Inv_Acyclic`, `Inv_HeadAlive`, `Inv_LiveNeverReleased`, `Inv_NoBadRelease`, `Inv_NoDanglingNext`, `Inv_ReleasedNoIncoming`, `Next`, `Spec`, `TypeOK`
+- Constants: `N1`, `N2`, `N3`, `NIL`, `SelfRef`, `AllowReown`, `MaxGen`,
+  `MaxPush`
+- Variables: `head`, `nxt`, `filled`, `released`, `gen`, `pushes`,
+  `bad_release`
+- Actions: `Free(n)`, `Revive(n)`, `SweepRelink(p)`, `SelfResetNext(c)`,
+  `HeadAdvance`, `Push(n)`, `Release(n)`
+- Operators: `Nodes`, `ChainIn(n)`, `StructRefs(n)`, `TypeOK`, `Init`, `Next`,
+  `Spec`, `Fairness`, `SpecLive`, `Inv_NoBadRelease`,
+  `Inv_LiveNeverReleased`, `Inv_NoDanglingNext`, `Inv_HeadAlive`,
+  `Inv_ReleasedNoIncoming`, `Hops(n, i)`, `Inv_Acyclic`, `Liveness`
 
 ## Deliverables
 

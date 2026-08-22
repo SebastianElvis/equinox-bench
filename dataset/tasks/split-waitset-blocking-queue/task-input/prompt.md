@@ -35,9 +35,10 @@ corresponding wait-set update. The specification permits stuttering.
 
 ## Faults
 
-Each wait set is unordered. Notification may choose any one eligible
-opposite-side waiter. It leaves the state unchanged when the opposite wait
-set is empty.
+There are no crashes, cancellation, data corruption, dynamic threads,
+spurious removal from a wait set, or weak-memory effects. Notification may
+choose any one eligible opposite-side waiter and may leave all waiters blocked
+when the opposite wait set is empty.
 
 ## Fairness
 

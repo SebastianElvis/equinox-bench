@@ -67,12 +67,19 @@ eventually remains both empty and unreferenced to eventually be released.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `AllowLiveRemoval`, `AllowReown`, `MaxGen`, `MaxPush`, `N1`, `N2`, `N3`, `NIL`
-- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`
-- Actions: `A1(n)`, `A2(n)`, `A3(n)`, `A4`, `A5(n)`, `A6(n)`, `A7(n)`, `A8(p)`
-- Operators: `Init`, `Next`, `O1(n)`, `O10`, `O11`, `O12(n)`, `O13`, `O14`, `O2`, `O3(n, i)`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
+- Constants: `N1`, `N2`, `N3`, `NIL`, `AllowReown`, `AllowLiveRemoval`,
+  `MaxGen`, `MaxPush`
+- Variables: `V4`, `V5`, `V2`, `V6`, `V8`, `V3`, `V7`,
+  `V1`
+- Actions: `A2(n)`, `A3(n)`, `A5(n)`,
+  `A6(n)`, `A8(p)`, `A4`, `A1(n)`,
+  `A7(n)`
+- Operators: `O11`, `O1(n)`, `O12(n)`, `O14`, `Init`, `Next`,
+  `Spec`, `O2`, `O13`, `O6`,
+  `O8`, `O7`, `O5`,
+  `O9`, `O3(n, i)`, `O4`, `O10`
 
 ## Deliverables
 

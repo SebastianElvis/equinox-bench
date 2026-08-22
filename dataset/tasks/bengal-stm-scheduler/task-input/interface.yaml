@@ -75,15 +75,44 @@ interface:
   - UnsubClear(o, u)
   - UnsubDrain(o, u)
   operators:
+  - ActualFP(t)
+  - AllTxns
   - BoundsNeverBind
   - CompletionAtMostOnce
   - ContractC
+  - DeclaredBase(t)
+  - ExecSlots
+  - ExecSlotsFull(ex, t)
+  - ExecWindowPcs
+  - InExecWindow(t)
   - Init
+  - LoggedFP(t)
   - Next
   - NoDoubleExec
   - NoDoublePublish
   - NoDroppedSpawn
+  - NoExec
   - NoExecOnCompleted
+  - NoHolder
+  - NoSweep
+  - NoUnsub
+  - PickTarget(S)
+  - RetryPred(t, versionsFn)
+  - SpawnExec(ex, t, i)
+  - SpawnUnsub(uw, t, edges, ownInc)
   - Spec
+  - StateConstraint
+  - SweepSlots
   - TallyNonNegative
+  - TxnRank(t)
   - TypeOK
+  - UnsubSlots
+  - UnsubSlotsFull(uw, t)
+  - V1
+  - V2
+  - VarIds
+  - Writes(t)
+  - retryVars
+  - schedVars
+  - submitVars
+  - txnVars

@@ -53,12 +53,14 @@ permutes clients and resources for model checking.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
 - Constants: `Clients`, `Resources`
-- Variables: `V1`, `V2`
-- Actions: `A1(c, S)`, `A2(c, S)`, `A3(c, S)`
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`
+- Variables: `V2`, `V1`
+- Actions: `A2(c, S)`, `A1(c, S)`, `A3(c, S)`
+- Operators: `O8`, `O9`, `Init`, `Next`,
+  `O5`, `O4`, `O2`,
+  `O1`, `O3`, `O7`, `O6`
 
 ## Deliverables
 

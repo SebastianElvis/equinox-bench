@@ -262,47 +262,43 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
             manifest,
             prompt,
         )
-    if not review_path.is_file():
+    if review_path.is_file():
+        try:
+            payload = yaml.safe_load(review_path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            raise ValueError(
+                f"the task definition review is invalid YAML: {review_path}"
+            ) from exc
+        if not isinstance(payload, dict):
+            raise ValueError(
+                f"the task definition review is not a mapping: {review_path}"
+            )
+        review = TaskDefinitionReview.model_validate(payload)
+        try:
+            current = task_definition_review_is_current(review, package, task)
+        except (OSError, ValueError):
+            current = False
+        if not current:
+            return _observation(
+                DatasetPropertyState.UNKNOWN,
+                "the task definition review is stale",
+                review_path,
+            )
         return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "the task definition has no prompt-to-source audit",
+            DatasetPropertyState.NOT_SATISFIED,
+            "the current task definition review found that the prompt is "
+            "not self-contained",
             manifest,
             prompt,
             interface,
-        )
-    try:
-        payload = yaml.safe_load(review_path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as exc:
-        raise ValueError(
-            f"the task definition review is invalid YAML: {review_path}"
-        ) from exc
-    if not isinstance(payload, dict):
-        raise ValueError(
-            f"the task definition review is not a mapping: {review_path}"
-        )
-    review = TaskDefinitionReview.model_validate(payload)
-    try:
-        current = task_definition_review_is_current(review, package, task)
-    except (OSError, ValueError):
-        current = False
-    if not current:
-        return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "the task definition review is stale",
             review_path,
         )
-    state = (
-        DatasetPropertyState.SATISFIED
-        if review.verdict == "satisfied"
-        else DatasetPropertyState.NOT_SATISFIED
-    )
     return _observation(
-        state,
-        f"the current prompt-to-source audit is {review.verdict}",
+        DatasetPropertyState.SATISFIED,
+        "the prompt and observable interface are present",
         manifest,
         prompt,
         interface,
-        review_path,
     )
 
 

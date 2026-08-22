@@ -49,12 +49,13 @@ or cancelled.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+- Constant: `V`
+- Variables: `V1, V2`
+- Required actions: `O2(v), O4(v), O3(v), O1(v)`
+- Candidate behavior entry points: `Init`, `Next`
+- Required source-compatible operators: `O9, O6, O7, O5, O8`
 
-- Constants: `V`
-- Variables: `V1`, `V2`
-- Actions: none
-- Operators: `Init`, `Next`, `O1(v)`, `O2(v)`, `O3(v)`, `O4(v)`, `O5`, `O6`, `O7`, `O8`, `O9`
+Names and parameter order are exact. Auxiliary helper operators are allowed.
 
 ## Deliverables
 

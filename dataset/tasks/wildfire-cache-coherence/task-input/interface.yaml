@@ -36,6 +36,55 @@ interface:
   - ProcReceiveRequest(p, req)
   - ProcSendResponse(p, idx)
   operators:
+  - AdrToReqIdx(p, adr)
+  - CacheEntry
+  - CacheVersionEntry
+  - CanDequeueMsgSet(q, pl, idx)
+  - CanExecuteFromCache(p, idx)
+  - CanIssueOrExecuteRdOrWr(p, idx)
+  - ChangeToExclusive
+  - ChangeToExclusiveAck
+  - Comsig
+  - ComsigClear
+  - DirOpInProgress(proc, adr)
+  - DirectoryProcessRequest(msg, queues)
+  - DirectoryProcessVictim(m, ls, queues)
+  - Fill
+  - FillMarker
+  - ForwardedGet
+  - GetExclusive
+  - GetShared
+  - InMemory
+  - InShadowMode(adr)
   - Init
+  - Inval
+  - InvalidData
+  - Liveness
+  - MemDirEntry
+  - Message
+  - MessageInvariant
+  - MiscellaneousInvariant
+  - MsgDestination(m)
+  - MustFollow(q, m1, m2)
+  - Newest(version)
+  - NewestIdx(version)
   - Next
+  - Oldest(version)
+  - OldestIdx(version)
+  - ProcRetireRdOrWr(p, idx, cch)
+  - Q0Message
+  - Q1Message
+  - ReducedCacheEntry(entry)
+  - SeqMinusItem(q, idx)
+  - ShadowClear
   - Spec
+  - TypeInvariant
+  - Unlocked
+  - Victim
+  - VictimAck
+  - allQLocations
+  - msgsInLoop(adr, type)
+  - msgsInQueue(q)
+  - msgsInTransit
+  - procVars
+  - wVars

@@ -44,12 +44,15 @@ two philosophers sharing a fork from eating simultaneously.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `NP`
-- Variables: `V1`, `V2`, `V3`
-- Actions: `A1(self)`, `A2(self)`, `A3(self)`, `A4(self)`
-- Operators: `Init`, `Next`, `O1(p)`, `O10(p)`, `O11(p, q)`, `O12`, `O2(p)`, `O3`, `O4(p)`, `O5(p)`, `O6(p)`, `O7`, `O8`, `O9(p)`, `Spec`
+- Constant: `NP`
+- Variables: `V1`, `V3`, `V2`
+- Actions: `A2(self)`, `A4(self)`, `A1(self)`, `A3(self)`
+- Operators: `O5(p)`, `O9(p)`, `O6(p)`,
+  `O10(p)`, `O4(p)`, `O1(p)`,
+  `O2(p)`, `O8`, `Init`, `Next`, `Spec`, `O11(p, q)`, `O12`,
+  `O3`, `O7`
 
 ## Deliverables
 

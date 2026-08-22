@@ -49,104 +49,30 @@ interface:
   - sentIndex
   - votedFor
   - votesGranted
-  actions:
-  - ABSCopyMaxAndExtend(i)
-  - AcceptAppendEntriesRequest(i, j, logOk, m)
-  - AdvanceCommitIndex(i)
-  - AppendEntries(i, j)
-  - AppendEntriesAlreadyDone(i, j, index, m)
-  - AppendEntriesRequestTypeOK(m)
-  - AppendEntriesResponseTypeOK(m)
-  - AppendRetiredCommitted(i)
-  - BecomeCandidate(i)
-  - BecomeCandidateFromPreVoteCandidate(i)
-  - BecomeLeader(i)
-  - BecomePreVoteCandidate(i)
-  - CandidateVarsTypeInv
-  - ConflictAppendEntriesRequest(i, index, m)
-  - CoverageExpressions
-  - DropIgnoredMessage(i, j, m)
-  - DropStaleResponse(i, j, m)
-  - EntryTypeOK(entry)
-  - Fairness
-  - HandleAppendEntriesResponse(i, j, m)
-  - HandleRequestVoteResponse(i, j, m)
-  - InitCandidateVars
-  - InitLeaderVars
-  - InitLogConfigServerVars(startNodes, logPrefix(_,_))
-  - InitMessagesVars
-  - InitPreVoteStatus
-  - InitReconfigurationVars
-  - IsRetiredCommitted(i)
-  - IsRetiredCommittedLog(log_i, commit_index_i, i)
-  - LeaderVarsTypeInv
-  - LogVarsTypeInv
-  - MCInitPreVoteStatus
-  - MessageVarsTypeInv
-  - NoConflictAppendEntriesRequest(i, j, m)
-  - ProposeVoteRequestTypeOK(m)
-  - RcvAppendEntriesRequest(i, j)
-  - RcvAppendEntriesResponse(i, j)
-  - RcvDropIgnoredMessage(i, j)
-  - RcvRequestVoteRequest(i, j)
-  - RcvRequestVoteResponse(i, j)
-  - RcvUpdateTerm(i, j)
-  - Receive(i, j)
-  - ReconfigurationVarsTypeInv
-  - RejectAppendEntriesRequest(i, j, m, logOk)
-  - RequestVote(i, j)
-  - RequestVoteRequestTypeOK(m)
-  - RequestVoteResponseTypeOK(m)
-  - ReturnToFollowerState(i, m)
-  - ServerVarsTypeInv
-  - SigTermProposeVote(i)
-  - UpdateTerm(i, j, m)
+  actions: []
   operators:
-  - CandidateTermNotInLogInv
-  - ChangeConfigurationInt(i, newConfiguration)
-  - CheckQuorum(i)
-  - ClientRequest(i)
-  - CommitCommittableIndices
-  - CommittedLogAppendOnlyProp
-  - ElectionSafetyInv
+  - ABSCopyMaxAndExtend(i)
+  - ABSExtend(i)
+  - AllReconfigurationsCommitted
+  - AreAllCovered
+  - Configurations
+  - CoverageExpressions
+  - DebugAllReconfigurationsReachableInv
+  - DebugNotTooManySigsInv
   - Init
-  - LeaderCompletenessInv
-  - LogConfigurationConsistentInv
-  - LogInv
-  - LogMatchingInv
   - MCChangeConfigurationInt(i, newConfiguration)
   - MCCheckQuorum(i)
   - MCClientRequest(i)
   - MCInit
+  - MCInitPreVoteStatus
   - MCRcvProposeVoteRequest(i, j)
   - MCSend(msg)
   - MCSignCommittableMessages(i)
   - MCTimeout(i)
-  - MatchIndexBoundedByLogInv
-  - MembershipStateConsistentInv
-  - MembershipStateTransitionsProp
-  - MonoLogInv
-  - MonoTermInv
-  - MonotonicMatchIndexProp
-  - MonotonicTermProp
-  - MoreThanOneLeaderInv
-  - NeverCommitEntryPrevTermsProp
   - Next
-  - Nil
-  - NoLeaderBeforeInitialTerm
-  - PendingBecomesFollowerProp
-  - PermittedLogChangesProp
-  - QuorumLogInv
-  - RcvProposeVoteRequest(i, j)
-  - RefinementToAbsProp
-  - ReplicationInv
-  - RetiredCommittedInv
-  - RetirementCompletedAreRetirementCompletedInv
-  - RetirementCompletedNotInConfigsInv
-  - Send(m)
-  - SignCommittableMessages(i)
-  - SignatureInv
-  - Spec
-  - StateTransitionsProp
-  - Timeout(i)
-  - TypeInv
+  - PostConditions
+  - RequestCount
+  - Symmetry
+  - TermCount
+  - ToServers
+  - View

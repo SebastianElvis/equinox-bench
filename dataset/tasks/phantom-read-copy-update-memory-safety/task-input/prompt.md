@@ -78,7 +78,7 @@ Expose exactly these required names and signatures.
 - Constants: `OperationCount`, `SectionCount`, `ThreadCount`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: none
-- Operators: `Init`, `Next`, `Spec`
+- Operators: `Init`, `Next`
 
 ## Deliverables
 

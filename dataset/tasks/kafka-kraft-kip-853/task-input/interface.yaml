@@ -83,18 +83,14 @@ interface:
   - ChangeNetworkConnectivity
   - CheckQuorumResign(s)
   - ClientRequest(s)
-  - ConfigAllOrNothing(config_id)
-  - ConfigInServerLogAndCommitted(s, config_id)
   - CrashLoseState(s)
   - DivergingFetchRequest(s, peer)
-  - FunctionalLeaderExists
   - HandleFetchResponse(s, peer)
   - HandleVoteRequest(s, peer)
   - HandleVoteResponse(s, peer)
   - InitAuxVars
   - InitInvVars
   - InitLogVars(servers, first_entry)
-  - IsCurrentLeader(s)
   - IsRemovedFromCluster(i, new_hwm)
   - NeedsResend(s, peer)
   - NotEnoughVotes(s)
@@ -105,18 +101,21 @@ interface:
   - SendFetchRequest(s, peer)
   - SendRequestVote(s)
   - StartNewServer
-  - ValueInServerLogAndCommitted(s, v)
   operators:
-  - AckedValueNotLost
-  - EventuallyLeaderElected
+  - AddVoterCheck(s, add_server)
+  - AddVoterLivenessCondition(s, add_server)
+  - Fairness
+  - FetchOrElectionTimeout(s)
   - Init
-  - LeaderHasAllAckedValues
+  - InitCandidateVars(servers)
+  - InitLeaderVars(servers)
+  - InitServerVars(init_leader, server_identities)
   - LivenessSpec
-  - NeverTwoLeadersInSameEpoch
+  - NewHighwaterMark(s, new_end_offset)
   - Next
-  - NoIllegalState
-  - NoLogDivergence
-  - ReconfigurationNotStuck
+  - RemoveVoterCheck(s, peer)
+  - RemoveVoterLivenessCondition(s, remove_server)
   - Spec
-  - StatesMatchRoles
-  - ValuesEventuallyAcked
+  - ValidObserverTimeout(s)
+  - WithinEpochLimit(s)
+  - WithinValuesPerEpochLimit(s, v)

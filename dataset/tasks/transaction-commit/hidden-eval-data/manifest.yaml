@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: transaction-commit
-prompt_version: '1.4'
+prompt_version: '1.3'
 split: dev
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -26,19 +26,21 @@ observable:
   variables:
   - name: rmState
     tla_type: '[RM -> {"working", "prepared", "committed", "aborted"}]'
-    description: Current abstract state of every resource manager, using the exact quoted string literals
-      shown.
+    description: Current abstract state of every resource manager, using the exact
+      quoted string literals shown.
   - name: tmState
     tla_type: '{"init", "committed", "aborted"}'
-    description: Current transaction-manager decision state, using the exact quoted string literals shown.
+    description: Current transaction-manager decision state, using the exact quoted
+      string literals shown.
   - name: tmPrepared
     tla_type: SUBSET RM
-    description: Resource managers whose persistent Prepared messages the manager has processed.
+    description: Resource managers whose persistent Prepared messages the manager
+      has processed.
   - name: msgs
-    tla_type: 'SUBSET ({[type |-> "Prepared", rm |-> r] : r \in RM} \cup {[type |-> "Commit"], [type |->
-      "Abort"]})'
-    description: 'Set of all messages ever sent: Prepared records have exactly fields type and rm; Commit
-      and Abort records have exactly the type field.'
+    tla_type: 'SUBSET ({[type |-> "Prepared", rm |-> r] : r \in RM} \cup {[type |->
+      "Commit"], [type |-> "Abort"]})'
+    description: 'Set of all messages ever sent: Prepared records have exactly fields
+      type and rm; Commit and Abort records have exactly the type field.'
   actions:
   - name: TMRcvPrepared
     parameters:
@@ -46,7 +48,8 @@ observable:
     description: The undecided manager processes rm's already-sent Prepared message.
   - name: TMCommit
     parameters: []
-    description: The manager commits after processing Prepared from every resource manager.
+    description: The manager commits after processing Prepared from every resource
+      manager.
   - name: TMAbort
     parameters: []
     description: The undecided manager spontaneously aborts.
@@ -57,7 +60,8 @@ observable:
   - name: RMChooseToAbort
     parameters:
     - rm
-    description: A working resource manager spontaneously aborts without sending a message.
+    description: A working resource manager spontaneously aborts without sending a
+      message.
   - name: RMRcvCommitMsg
     parameters:
     - rm
@@ -71,12 +75,25 @@ observable:
   - Next
   - Spec
   - TypeOK
+  - Safety
+  - Liveness
+  - StateConstraint
 configurations:
 - id: small
   config: task-input/configurations/small.cfg
   kind: small
   timeout_seconds: 120
   max_states: 100000
+- id: medium
+  config: task-input/configurations/medium.cfg
+  kind: medium
+  timeout_seconds: 600
+  max_states: 500000
+- id: edge
+  config: task-input/configurations/edge.cfg
+  kind: edge
+  timeout_seconds: 120
+  max_states: 50000
 allowed_modules:
 - Naturals
 - Integers
@@ -85,7 +102,7 @@ allowed_modules:
 has_liveness: false
 has_fault_model: false
 multiphase: true
-curator_status: prompt_ready
+curator_status: audited
 local_files:
 - role: license
   source_path: LICENSE.md
@@ -111,4 +128,4 @@ dataset_properties:
   source_record: satisfied
   bounded_execution: unknown
   bounded_behavior_comparison: unknown
-  task_definition: unknown
+  task_definition: satisfied

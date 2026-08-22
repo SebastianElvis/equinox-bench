@@ -101,7 +101,7 @@ Expose exactly these required names and signatures.
 - Constants: `A`, `B`, `Peers`
 - Variables: `V1`, `V2`, `V3`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`
 
 ## Deliverables
 

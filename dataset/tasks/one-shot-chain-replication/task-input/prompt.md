@@ -73,7 +73,7 @@ Expose exactly these required names and signatures.
 - Constants: none
 - Variables: `action`, `crashed`, `fifo`, `response`, `retries`, `servers`, `value`
 - Actions: `ClientSucceed`, `Fail`, `NotifyFail`, `ReceiveSync`, `ReceiveUpdateHist`
-- Operators: `Init`, `Inv`, `Next`
+- Operators: `Agreement`, `CLIENT`, `ClientSend`, `Init`, `Inv`, `Max(S)`, `Min(S)`, `Next`, `NullInt`, `NullStr`, `Pred(servers_, p)`, `SERVERS`, `Sanity0`, `Sanity1`, `Sanity2`, `Sanity3`, `Sanity4`, `Sanity5`, `Sanity6`, `Sanity7`, `Sanity8`, `Succ(servers_, p)`, `TARGET_VALUE`, `_sync`, `_updateHist`, `sync(value)`, `updateHist(value)`
 
 ## Deliverables
 

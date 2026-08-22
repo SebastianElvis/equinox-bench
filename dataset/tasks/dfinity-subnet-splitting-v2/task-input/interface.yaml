@@ -25,12 +25,38 @@ interface:
   - Start_Flush_Parent_To_And_From_All(cs, parent_subnet_id)
   - Start_Flush_To_Child(cs, parent_subnet_id, child_subnet_id)
   operators:
+  - Empty_Subnet_State(canisters)
+  - Get_Message(queue_msg)
   - Guaranteed_Response
+  - INIT_SUBNET_INFO
   - Init
   - Inv_At_Most_One_Response
   - Inv_In_Order
   - Inv_Queues_Correct
   - Inv_Registry_Length_Capped
   - Inv_Requests_Capped
+  - Is_Split_Enacted(split_state)
+  - Is_Split_Flushing_Parent_To_And_From_All(split_state)
+  - Is_Split_Flushing_To_Child(split_state)
+  - Live_Stream(from, to)
+  - MAX_REQUESTS
+  - MAX_RESCHEDULINGS
+  - MAX_SPLITS
   - Next
+  - Queue_History(q)
+  - Response_Fairness_Condition
+  - SPLIT_SUBNET_ENACTED(registry_version)
+  - SPLIT_SUBNET_FLUSHING_PARENT_TO_AND_FROM_ALL(outgoing_indices, incoming_indices)
+  - SPLIT_SUBNET_FLUSHING_TO_CHILD(index)
+  - Sanity_Migration_List_Never_Cleared
+  - Sanity_No_Canister_Ever_Moves
+  - Sanity_No_Responses_Exist
+  - Sanity_Split_Never_Finishes
+  - Set_Split_State(split_proc, cs, state)
   - Spec
+  - execution_vars
+  - induction_vars
+  - non_execution_vars
+  - non_induction_vars
+  - non_registry_vars
+  - registry_ops_vars

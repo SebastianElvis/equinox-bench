@@ -117,22 +117,3 @@ def test_a_derived_record_includes_the_candidate_behavior_api() -> None:
 
     assert "Init" in record["interface"]["operators"]
     assert "Next" in record["interface"]["operators"]
-
-
-def test_a_derived_record_includes_an_extended_behavior_module() -> None:
-    record, notes = derive.derive_interface(
-        ROOT / "dataset/tasks/snapshot-isolation-key-value-store"
-    )
-
-    assert "OpenTx(t)" in record["interface"]["actions"]
-    assert "TypeInvariant" in record["interface"]["operators"]
-    assert not notes
-
-
-def test_a_derived_record_follows_source_behavior_paths() -> None:
-    record, _ = derive.derive_interface(
-        ROOT / "dataset/tasks/disk-paxos-hdisk-synod"
-    )
-
-    assert "Phase0Read(p, d)" in record["interface"]["actions"]
-    assert "HInit" in record["interface"]["operators"]

@@ -45,39 +45,32 @@ _CFG_KEYWORD = re.compile(
     r"POSTCONDITION)\b",
     re.IGNORECASE,
 )
-_CFG_CHECKED = re.compile(
-    r"^(SPECIFICATION|INIT|NEXT|INVARIANTS?|PROPERT(?:Y|IES))\b",
-    re.IGNORECASE,
-)
+_CFG_CHECKED = re.compile(r"^(INVARIANTS?|PROPERT(?:Y|IES))\b", re.IGNORECASE)
 _CFG_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # A TLA+ name holds letters, digits, and underscores, with at least one
 # letter. A PlusCal translation writes `1aMessage` and `_acked`.
 _TLA_NAME = re.compile(r"[A-Za-z0-9_]*[A-Za-z][A-Za-z0-9_]*")
 
 
-def _configured_operators(
-    task: Any, package_root: Path
-) -> tuple[set[str], set[str]]:
-    """Return the observed operators and next-state operators.
+def _configured_operators(task: Any, package_root: Path) -> set[str]:
+    """Return the operator names that a declared configuration checks.
 
-    An interface names the behavior and the checks that a run observes.
+    An interface names what a run observes. The invariants and the properties
+    of a configuration are exactly that, so this reader collects them.
     """
 
     names: set[str] = set()
-    next_names: set[str] = set()
     for relative in task.source_record.configs:
         path = package_root / "upstream" / relative
         if not path.is_file():
             continue
         collecting = False
-        collecting_next = False
         for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
             line = raw.split("\\*", 1)[0].strip()
             if not line:
                 continue
             if _CFG_KEYWORD.match(line):
                 collecting = bool(_CFG_CHECKED.match(line))
-                collecting_next = line.upper().startswith("NEXT")
                 # A keyword may carry its first operand on the same line.
                 line = line.split(None, 1)[1].strip() if len(line.split(None, 1)) > 1 else ""
                 if not line:
@@ -86,11 +79,11 @@ def _configured_operators(
                 for token in line.split():
                     if _CFG_NAME.match(token):
                         names.add(token)
-                        if collecting_next:
-                            next_names.add(token)
-    return names, next_names
+    return names
 
 
+# `Next` names the whole relation and `Spec` names the behavior, so neither is
+# an action even though both reach one.
 # `Next` names the whole relation and `Spec` names the behavior. An initial
 # predicate and a type invariant state no transition. None of these is an
 # action, even though each one reaches or constrains the state.
@@ -174,16 +167,8 @@ def _candidate_behavior_operators(package_root: Path) -> set[str]:
         for field in ("init_operator", "next_operator")
         if isinstance(raw.get(field), str) and raw[field]
     }
-    overrides = raw.get("nullary_operator_overrides") or {}
-    if not isinstance(overrides, dict):
-        raise ValueError("nullary_operator_overrides must be a mapping")
     if any(not _is_declarable(name) for name in operators):
         raise ValueError("candidate behavior operators must be identifiers")
-    operators.update(
-        str(name)
-        for name in overrides.values()
-        if _is_declarable(str(name))
-    )
     return operators
 
 
@@ -237,66 +222,33 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
     search_paths = tuple(dict.fromkeys(path.parent for path, _ in module_files))
     semantics = read_module(root_path, search_paths=search_paths)
     module = semantics.root_module()
-    source_modules = {path.stem for path, _ in module_files}
-    source_definitions = tuple(
-        item for item in module.definitions if item.module in source_modules
-    )
-    configured, configured_next = _configured_operators(task, package_root)
-    not_actions = _NOT_AN_ACTION.union(configured - configured_next)
-    behavior_modules = {module.name}
-    behavior_modules.update(
-        item.module
-        for item in source_definitions
-        if item.module is not None
-        and item.name in set(INTERFACE_OPERATORS).union(configured)
-    )
-    relation_names = {"Next"}.union(configured_next)
-    relation_actions = {
-        action
-        for item in source_definitions
-        if item.module in behavior_modules and item.name in relation_names
-        for action in item.leaf_actions
-    }
-    behavior_modules.update(
-        item.module
-        for item in source_definitions
-        if item.module is not None and item.name in relation_actions
-    )
-    interface_definitions = tuple(
-        item for item in source_definitions if item.module in behavior_modules
-    )
-    definitions = {item.name: item for item in interface_definitions}
+    definitions = {item.name: item for item in module.own_definitions()}
 
     notes: list[str] = []
-    next_definitions = tuple(
-        item
-        for item in interface_definitions
-        if item.name in relation_names and item.leaf_actions
-    )
+    next_definition = definitions.get("Next")
     # An action is a leaf disjunct that the next-state relation reaches. TLC
     # reports exactly these in a coverage run, so a reachability check can
     # observe them.
     action_names: set[str] = set()
-    if not next_definitions:
+    if next_definition is None:
         notes.append("the root module defines no `Next`, so the record names no action")
     else:
-        if any(not item.leaf_actions_complete for item in next_definitions):
+        if not next_definition.leaf_actions_complete:
             notes.append(
                 "SANY did not decompose every disjunct of `Next`, so a curator "
                 "must confirm the action list"
             )
         action_names.update(
             name
-            for item in next_definitions
-            for name in item.leaf_actions
-            if name not in not_actions
+            for name in next_definition.leaf_actions
+            if name not in _NOT_AN_ACTION
         )
 
     # A PlusCal process reads as a wrapper whose body is a disjunction of the
     # labels inside it. The prompt describes the process, so the record names
     # the wrapper as well as the labels it reaches.
-    for item in interface_definitions:
-        if item.name in not_actions or item.name in action_names:
+    for item in module.own_definitions():
+        if item.name in _NOT_AN_ACTION or item.name in action_names:
             continue
         if not _is_declarable(item.name):
             continue
@@ -325,14 +277,12 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
         )
         if alias is not None and name in definitions and _is_declarable(name)
     ]
-    required_operators = set(INTERFACE_OPERATORS).union(
-        configured, aliases["operators"]
-    )
+    # Every remaining definition of the root module is an operator. That covers
+    # the invariants, the properties, and the helpers that the source defines.
     operators = [
         _signature(public("operators", item.name), item.parameters)
-        for item in interface_definitions
-        if item.name in required_operators
-        and item.name not in action_names
+        for item in module.own_definitions()
+        if item.name not in action_names
         and item.name not in _NOT_AN_OPERATOR
         and _is_declarable(item.name)
         and not item.local

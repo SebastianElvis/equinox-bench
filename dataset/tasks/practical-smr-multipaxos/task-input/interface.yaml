@@ -12,12 +12,19 @@ interface:
   - observed
   - pc
   - pending
-  actions:
-  - Replica(self)
-  - Terminating
+  actions: []
   operators:
+  - AckPosOfCmd(c)
+  - ConditionalPerm(set)
+  - ConstMaxBallot
   - Init
+  - IsLinearOrder(order)
+  - LastWriteBefore(order, j)
   - Linearizability
   - Next
-  - Spec
+  - ObeysRealTime(order)
+  - OrderIdxOfCmd(order, c)
+  - ReqPosOfCmd(c)
+  - ResultOfCmd(c)
+  - SymmetricPerms
   - TypeOK

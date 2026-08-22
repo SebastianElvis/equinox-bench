@@ -85,7 +85,7 @@ Expose exactly these required names and signatures.
 - Constants: `ATTACKER_BASEPORT`, `AttackerCfg`, `ClientCfg`, `MATCH_ANY`, `NAT_FLAG`, `SDPSvrCfg`, `SvrCfg`, `UNKNOWN_AUTH_ID`, `USER_BASEPORT`
 - Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V15`, `V16`, `V17`, `V18`, `V19`, `V2`, `V20`, `V21`, `V22`, `V23`, `V24`, `V25`, `V26`, `V27`, `V28`, `V29`, `V3`, `V30`, `V31`, `V32`, `V33`, `V34`, `V35`, `V36`, `V37`, `V38`, `V39`, `V4`, `V40`, `V5`, `V6`, `V7`, `V8`, `V9`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`
 
 ## Deliverables
 

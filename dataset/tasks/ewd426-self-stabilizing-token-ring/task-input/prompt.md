@@ -48,7 +48,7 @@ Expose exactly these required names and signatures.
 - Constants: `M`, `N`
 - Variables: `c`
 - Actions: `CreateToken`, `PassToken(i)`
-- Operators: `Init`, `Next`, `Spec`, `Stab`, `TypeOK`
+- Operators: `Alias`, `Init`, `Next`, `Node`, `Spec`, `Stab`, `TypeOK`, `UniqueToken`
 
 ## Deliverables
 

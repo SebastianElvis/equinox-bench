@@ -20,13 +20,16 @@ interface:
   - Get(t)
   - Put(t, d)
   - Terminate(t)
+  - TypeInv
   - Wait(t)
   operators:
+  - BQSpec
   - GlobalTermination
   - Init
   - Next
   - NoDeadlock
+  - NotifyOther(t)
   - Poison
   - QueueEmpty
   - Spec
-  - TypeInv
+  - consts

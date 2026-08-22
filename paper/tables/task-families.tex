@@ -3,7 +3,7 @@
 % (category, domain, dataset_properties.bounded_execution).
 \begin{table}[H]
 \centering
-\caption{The collection's 12 protocol families. \texttt{Domain} is distributed (\texttt{dist.}) or concurrent (\texttt{conc.}). \texttt{Committed} counts imported packages; \texttt{Bounded} counts packages that satisfy bounded execution. Further filters yield 115 evaluation tasks. Table~\ref{tab:task-inventory} names each package's family.}
+\caption{The 12 protocol families of the collection. \texttt{Domain} is \texttt{dist.} for distributed and \texttt{conc.} for concurrent; the family fixes it. \texttt{Committed} counts every imported task package and \texttt{Bounded} the packages that satisfy bounded execution. The evaluation set also excludes each known unsuitable task and requires a complete private source-state alias map. It contains 115 packages. Table~\ref{tab:task-inventory} names the family of every package.}
 \label{tab:task-families}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -11,20 +11,20 @@
 \toprule
 Protocol family & Domain & Committed & Bounded \\
 \midrule
-Consensus and SMR & dist. & 23 & 3 \\
-Byzantine agreement & dist. & 17 & 5 \\
-Election and termination & dist. & 27 & 14 \\
-Storage and replication & dist. & 34 & 12 \\
-Reconfiguration & dist. & 25 & 9 \\
-Mutual exclusion & conc. & 17 & 7 \\
-Data structures & conc. & 21 & 11 \\
-Scheduling and barriers & conc. & 14 & 10 \\
-Memory reclamation & conc. & 9 & 6 \\
+Consensus and SMR & dist. & 23 & 8 \\
+Byzantine agreement & dist. & 17 & 7 \\
+Election and termination & dist. & 27 & 16 \\
+Storage and replication & dist. & 34 & 19 \\
+Reconfiguration & dist. & 25 & 12 \\
+Mutual exclusion & conc. & 17 & 13 \\
+Data structures & conc. & 21 & 12 \\
+Scheduling and barriers & conc. & 14 & 13 \\
+Memory reclamation & conc. & 9 & 7 \\
 Recoverable concurrency & conc. & 8 & 6 \\
 Weak memory & conc. & 6 & 0 \\
-Concurrent transactions & conc. & 6 & 4 \\
+Concurrent transactions & conc. & 6 & 5 \\
 \midrule
-Total & --- & 207 & 87 \\
+Total & --- & 207 & 118 \\
 \bottomrule
 \end{tabular}
 \end{table}

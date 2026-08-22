@@ -77,7 +77,7 @@ Expose exactly these required names and signatures.
 - Constants: `abort`, `commit`, `no`, `notsent`, `participants`, `undecided`, `waiting`, `yes`
 - Variables: `V1`, `V2`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`, `O2`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2`
 
 ## Deliverables
 

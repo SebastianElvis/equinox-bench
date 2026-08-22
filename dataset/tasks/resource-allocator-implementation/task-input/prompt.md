@@ -66,12 +66,17 @@ exposes the abstract scheduling behavior refined by `O12`.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
 - Constants: `Clients`, `Resources`
-- Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`
-- Actions: `A1(c, S)`, `A2(m)`, `A3(m)`, `A4(m)`, `A5(c, S)`, `A6(c, S)`, `A7`
-- Operators: `Init`, `Next`, `O1(c)`, `O10(c)`, `O11`, `O12`, `O13`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8(c)`, `O9`
+- Variables: `V6`, `V1`, `V5`, `V4`, `V2`, `V3`
+- Actions: `A5(c, S)`, `A3(m)`, `A1(c, S)`, `A2(m)`,
+  `A6(c, S)`, `A4(m)`, `A7`
+- Operators: `O7`, `O13`, `Init`, `Next`, `O6`,
+  `O12`, `O8(c)`, `O1(c)`,
+  `O10(c)`, `O5`, `O9`,
+  `O3`, `O2`, `O4`,
+  `O11`
 
 ## Deliverables
 

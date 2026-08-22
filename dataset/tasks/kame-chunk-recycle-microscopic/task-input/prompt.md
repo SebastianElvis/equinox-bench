@@ -61,12 +61,18 @@ No fairness condition is imposed; the model is safety-only.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `FreeBeforeLookup`, `MaxGen`, `Null`, `NumUnits`, `SinglePayout`, `Threads`
-- Variables: `V1`, `V10`, `V11`, `V12`, `V13`, `V14`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
-- Actions: `A1(t)`, `A2(t)`, `A3(t)`, `A4(t)`, `A5(t)`, `A6(t)`
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5(u)`, `O6(u, span)`, `O7`, `Spec`
+- Constants: `Threads`, `NumUnits`, `MaxGen`, `FreeBeforeLookup`,
+  `SinglePayout`, `Null`
+- Variables: `V4`, `V13`, `V2`, `V11`, `V3`, `V10`,
+  `V1`, `V12`, `V9`, `V6`, `V5`, `V8`, `V7`,
+  `V14`
+- Actions: `A1(t)`, `A6(t)`, `A5(t)`, `A2(t)`,
+  `A3(t)`, `A4(t)`
+- Operators: `O7`, `O6(u, span)`, `O1`,
+  `O5(u)`, `Init`, `Next`, `Spec`, `O4`,
+  `O3`, `O2`
 
 ## Deliverables
 

@@ -1,4 +1,4 @@
-"""Strict records for one prompt-to-source audit."""
+"""Strict records for a negative review of one task definition."""
 
 from __future__ import annotations
 
@@ -50,34 +50,15 @@ class TaskDefinitionInputs(StrictModel):
         return self
 
 
-class TaskDefinitionMapping(StrictModel):
-    """Exact prompt and source text that one audit mapping uses."""
-
-    prompt: str = Field(min_length=1)
-    source_document: str
-    source: str = Field(min_length=1)
-
-    _validate_source_document = field_validator("source_document")(
-        safe_relative_path
-    )
-
-
 class TaskDefinitionReview(StrictModel):
-    """A current audit of a public task definition."""
+    """A current negative review of a public task definition."""
 
     schema_version: Literal["1.0"] = "1.0"
     kind: Literal["task_definition_review"] = "task_definition_review"
     task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    verdict: Literal["satisfied", "not_satisfied"]
-    reason: Literal[
-        "prompt_matches_source",
-        "prompt_not_self_contained",
-        "prompt_source_mismatch",
-        "missing_protocol_docs",
-        "private_source_material",
-    ]
+    verdict: Literal["not_satisfied"]
+    reason: Literal["prompt_not_self_contained"]
     explanation: str = Field(min_length=1)
-    mappings: list[TaskDefinitionMapping]
     inputs: TaskDefinitionInputs
 
     @field_validator("explanation")
@@ -88,18 +69,6 @@ class TaskDefinitionReview(StrictModel):
         if not value.strip():
             raise ValueError("explanation must contain text")
         return value
-
-    @model_validator(mode="after")
-    def verdict_matches_record(self) -> "TaskDefinitionReview":
-        """Require mappings and the matching reason for a positive audit."""
-
-        if self.verdict == "satisfied" and not self.mappings:
-            raise ValueError("a satisfied review must contain source mappings")
-        if self.verdict == "satisfied" and self.reason != "prompt_matches_source":
-            raise ValueError("a satisfied review must use prompt_matches_source")
-        if self.verdict == "not_satisfied" and self.reason == "prompt_matches_source":
-            raise ValueError("a negative review cannot use prompt_matches_source")
-        return self
 
 
 def task_definition_inputs(
@@ -176,24 +145,7 @@ def task_definition_review_is_current(
 ) -> bool:
     """Return whether a review binds the current task-definition inputs."""
 
-    if record.task_id != task.task_id:
-        return False
-    if record.inputs != task_definition_inputs(package, task):
-        return False
-    prompt = resolve_inside(package, task.prompt_path, label="task prompt").read_text(
-        encoding="utf-8"
-    )
-    mapped_documents = {mapping.source_document for mapping in record.mappings}
-    documents = {
-        item.path: resolve_inside(package, item.path, label="source document").read_text(
-            encoding="utf-8"
-        )
-        for item in record.inputs.source_documents
-        if item.path in mapped_documents
-    }
-    return all(
-        mapping.prompt in prompt
-        and mapping.source_document in documents
-        and mapping.source in documents[mapping.source_document]
-        for mapping in record.mappings
+    return bool(
+        record.task_id == task.task_id
+        and record.inputs == task_definition_inputs(package, task)
     )

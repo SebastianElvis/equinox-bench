@@ -95,7 +95,7 @@ Expose exactly these required names and signatures.
 - Constants: `Aborted`, `Busy`, `Committed`, `Err`, `Obj`, `Ok`, `Open`, `T0`, `Tr`, `Unstarted`, `V0`, `Val`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
 - Actions: none
-- Operators: `Init`, `Next`, `None`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6(t, obj)`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`, `O5`, `O6(t, obj)`
 
 ## Deliverables
 

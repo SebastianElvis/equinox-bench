@@ -50,12 +50,19 @@ state.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `N`
-- Variables: `V1`, `V2`, `V3`, `V4`, `V5`
-- Actions: `A1(n)`, `A2(n)`, `A3(n)`, `A4(n)`, `A5(n)`, `A6(n)`
-- Operators: `Init`, `Next`, `O1`, `O10`, `O11(s, v)`, `O12(n)`, `O13(s, r, p)`, `O2`, `O3`, `O4`, `O5(S)`, `O6`, `O7`, `O8`, `O9`, `Spec`
+- Constant: `N`
+- Variables: `V1`, `V5`, `V2`, `V4`, `V3`
+- Actions: `A3(n)`, `A2(n)`, `A1(n)`, `A6(n)`,
+  `A5(n)`, `A4(n)`
+- Message and classification helpers: `O12(n)`, `O4`, `O11(s, v)`,
+  `O13(s, r, p)`
+- Other operators: `O8`, `O1`, `O5(S)`, `Init`, `Next`, `Spec`,
+  `O10`, `O6`, `O7`, `O9`, `O3`,
+  `O2`
+
+Names, capitalization, and parameter order are exact.
 
 ## Deliverables
 

@@ -101,12 +101,23 @@ The property operators have the following source behavior:
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `BitsPerWord`, `MaxOps`, `Null`, `NumWords`, `OwnerThread`, `Threads`
-- Variables: `V1`, `V10`, `V11`, `V12`, `V2`, `V3`, `V4`, `V5`, `V6`, `V7`, `V8`, `V9`
-- Actions: `A1(t)`, `A10(t)`, `A11(t)`, `A12(t)`, `A13(t)`, `A14(t)`, `A15(t)`, `A2(t)`, `A3(t)`, `A4(t)`, `A5(t)`, `A6(u)`, `A7(u)`, `A8(u)`, `A9(u)`
-- Operators: `Init`, `Next`, `O1`, `O10`, `O11(set, w)`, `O12(s)`, `O13`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7(set)`, `O8`, `O9`, `Spec`
+- Constants: `Threads`, `OwnerThread`, `NumWords`, `BitsPerWord`, `MaxOps`,
+  `Null`
+- Variables: `V7`, `V2`, `V10`, `V6`, `V3`,
+  `V4`, `V5`, `V9`, `V12`,
+  `V1`, `V8`, `V11`
+- Actions: `A5(t)`, `A4(t)`, `A2(t)`, `A1(t)`,
+  `A3(t)`, `A10(t)`, `A11(t)`,
+  `A6(u)`, `A7(u)`, `A8(u)`,
+  `A9(u)`, `A14(t)`, `A12(t)`,
+  `A13(t)`, `A15(t)`
+- Operators: `O13`, `O1`, `O10`, `O12(s)`,
+  `O11(set, w)`, `O7(set)`, `O8`, `Init`, `Next`,
+  `Spec`, `O5`, `O2`,
+  `O6`, `O9`, `O4`,
+  `O3`
 
 ## Deliverables
 

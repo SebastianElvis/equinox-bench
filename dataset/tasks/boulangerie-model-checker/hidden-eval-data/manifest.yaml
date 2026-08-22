@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: boulangerie-model-checker
-prompt_version: '1.4'
+prompt_version: '1.3'
 split: unassigned
 domain: concurrent
 category: mutual_exclusion_locks
@@ -75,6 +75,6 @@ notes: Byte-preserving import from TLA+ Examples plus separately pinned authorit
   where required. The reconstruction prompt follows the safe-register PlusCal controls.
 dataset_properties:
   source_record: satisfied
-  bounded_execution: unknown
+  bounded_execution: satisfied
   bounded_behavior_comparison: unknown
-  task_definition: unknown
+  task_definition: satisfied

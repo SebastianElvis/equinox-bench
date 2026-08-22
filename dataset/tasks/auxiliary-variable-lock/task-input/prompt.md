@@ -40,12 +40,12 @@ and requires the lock to be held whenever one exists.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: none
-- Variables: `V1`, `V2`
-- Actions: `A1(self)`, `A2(self)`, `A3(self)`, `A4(self)`, `A5(self)`
-- Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4(i)`, `Spec`
+- Variables: `V2`, `V1`
+- Actions: `A2(self)`, `A3(self)`, `A1(self)`, `A4(self)`, `A5(self)`
+- Operators: `O2`, `Init`, `Next`, `Spec`, `O3`, `O4(i)`,
+  `O1`
 
 ## Deliverables
 

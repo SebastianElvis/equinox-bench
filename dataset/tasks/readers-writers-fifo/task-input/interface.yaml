@@ -1,32 +1,20 @@
 schema_version: '1.0'
 task_id: readers-writers-fifo
 interface:
-  constants:
-  - NumActors
+  constants: []
   variables:
   - readers
-  - waiting
   - writers
+  - waiting
   actions:
-  - ReadOrWrite
-  - Stop
-  - StopActivity(actor)
-  - TryRead(actor)
-  - TryWrite(actor)
+  - RequestRead(a)
+  - RequestWrite(a)
+  - Admit
+  - Finish(a)
   operators:
-  - Actors
-  - Fairness
   - Init
-  - Liveness
   - Next
-  - Read(actor)
-  - Safety
   - Spec
-  - ToSet(s)
   - TypeOK
-  - WaitingToRead
-  - WaitingToWrite
-  - Write(actor)
-  - n
-  - read(s)
-  - write(s)
+  - Safety
+  - Liveness

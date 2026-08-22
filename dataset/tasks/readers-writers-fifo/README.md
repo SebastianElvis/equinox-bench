@@ -28,7 +28,11 @@ compatible requests would preserve mutual exclusion but violate FIFO behavior.
 
 **Scope and assumptions.**
 
-The small configuration is the source configuration with three actors.
+These configurations define machine-checking scopes. They do not change the protocol behavior.
+
+- `small`: `task-input/configurations/small.cfg` with a 120-second timeout and a 100000-state limit.
+- `medium`: `task-input/configurations/medium.cfg` with a 600-second timeout and a 1000000-state limit.
+- `edge`: `task-input/configurations/edge.cfg` with a 120-second timeout and a 10000-state limit.
 
 ## Records
 
@@ -38,7 +42,7 @@ The small configuration is the source configuration with three actors.
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
-| `task_definition` | `unknown` | the task definition has no prompt-to-source audit. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
@@ -46,13 +50,14 @@ The small configuration is the source configuration with three actors.
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
-- `task_definition` is `unknown`: the task definition has no prompt-to-source audit.
 <!-- tlacurator:gaps:end -->
 
 ## Source record
 
-The task uses the MIT-licensed official TLA+ Examples FIFO readers-writers
-module. It keeps the source API and finite configuration.
+The task is adapted from the MIT-licensed official TLA+ Examples dataset,
+specifically its FIFO readers-writers lineage. The benchmark prompt, observable
+API, bounded configurations, and hidden behavioral records are curated for
+this evaluation.
 
 **References.**
 

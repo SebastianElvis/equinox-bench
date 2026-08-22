@@ -52,9 +52,9 @@ The number of Byzantine processes is monotone and bounded by `F`.
 
 ## Fairness
 
-`Spec` and `Spec0` must weakly fairly schedule the disjunction of correct
-delivery, ECHO sending, READY sending, and decision. Byzantine-inclusive
-receive steps are not required to be fair.
+`Spec`, `Spec0`, and the corresponding all-one behavior must weakly fairly
+schedule the disjunction of correct delivery, ECHO sending, READY sending, and
+decision. Byzantine-inclusive receive steps are not required to be fair.
 
 ## Properties
 
@@ -66,12 +66,15 @@ eventually every process is either accepted or Byzantine.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+- Constants: `N, T, F`
+- Variables: `nSntE, nSntR, nRcvdE, nRcvdR, nByz, pc`
+- Required operators: `Init, Init0, Init1, Next, Spec, Spec0, TypeOK,
+  Unforg_Ltl, Corr_Ltl, Agreement_Ltl`
+- Required parameterized actions: `BecomeByzantine(i), Receive(i, includeByz),
+  SendEcho(i), SendReady(i), Decide(i)`
 
-- Constants: `F`, `N`, `T`
-- Variables: `nByz`, `nRcvdE`, `nRcvdR`, `nSntE`, `nSntR`, `pc`
-- Actions: `BecomeByzantine(i)`, `Decide(i)`, `Init0`, `Init1`, `Receive(i, includeByz)`, `SendEcho(i)`, `SendReady(i)`
-- Operators: `Agreement_Ltl`, `Corr_Ltl`, `Init`, `Next`, `Spec`, `TypeOK`, `Unforg_Ltl`
+Names and parameter order are exact. Auxiliary state and helper operators are
+allowed.
 
 ## Deliverables
 

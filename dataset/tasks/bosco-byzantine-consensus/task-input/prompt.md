@@ -65,12 +65,16 @@ validity conditions for unanimous-zero and unanimous-one initial proposals.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+- Constants: `N, T, F`
+- Variables: `pc, rcvd, sent`
+- Required operators: `Init, Next, Spec, TypeOK, Lemma3_0, Lemma3_1,
+  Lemma4_0, Lemma4_1, OneStep0, OneStep1`
+- Required parameterized actions: `Receive(self), UponV0(self),
+  UponV1(self), UponOneStep0(self), UponOneStep1(self),
+  UponUnderlying0(self), UponUnderlying1(self),
+  UponUnderlyingUndecided(self), Step(self)`
 
-- Constants: `F`, `N`, `T`
-- Variables: `pc`, `rcvd`, `sent`
-- Actions: `Step(self)`
-- Operators: `Init`, `Lemma3_0`, `Lemma3_1`, `Lemma4_0`, `Lemma4_1`, `Next`, `Spec`, `TypeOK`
+Names and parameter order are exact. Auxiliary state and helpers are allowed.
 
 ## Deliverables
 

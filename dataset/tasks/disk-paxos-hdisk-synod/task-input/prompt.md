@@ -3,10 +3,8 @@
 ## Model
 
 Model `N` processes, values `Inputs`, shared storage devices `Disk`, disjoint
-positive ballot sets `Ballot(p)`, and a predicate `IsMajority`.
-`BallotCountPerProcess` bounds the ballot set of each process in the finite
-model. The source assumes that `Disk` is a majority and that any two majority
-sets have a nonempty union. Each device stores one persistent block per process.
+positive ballot sets `Ballot(p)`, and a predicate `IsMajority` whose majority
+device sets intersect. Each device stores one persistent block per process.
 Processes may fail and restart while disks retain their contents.
 
 ## State
@@ -66,12 +64,15 @@ output equals it.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
-
-- Constants: `Ballot`, `BallotCountPerProcess`, `Disk`, `Inputs`, `IsMajority`, `N`
-- Variables: `allInput`, `blocksRead`, `chosen`, `dblock`, `disk`, `disksWritten`, `input`, `output`, `phase`
-- Actions: `EndPhase0(p)`, `EndPhase1or2(p)`, `Fail(p)`, `HNext`, `InitializePhase(p)`, `Phase0Read(p, d)`, `Phase1or2Read(p, d, q)`, `Phase1or2Write(p, d)`, `StartBallot(p)`, `valueChosen(v)`
-- Operators: `HInit`, `HInv1`, `HInv2`, `HInv3`, `HInv4`, `HInv6`, `Init`, `Next`, `NotAnInput`
+Expose constants `N`, `Inputs`, `Ballot(_)`, `Disk`, `IsMajority(_)`;
+variables `input`, `output`, `disk`, `dblock`, `phase`, `disksWritten`,
+`blocksRead`, `allInput`, `chosen`; and operators/actions `Proc`,
+`NotAnInput`, `DiskBlock`, `InitDB`, `Init`, `hasRead(p,d,q)`,
+`allBlocksRead(p)`, `InitializePhase(p)`, `StartBallot(p)`,
+`Phase0Read(p,d)`, `EndPhase0(p)`, `Phase1or2Write(p,d)`,
+`Phase1or2Read(p,d,q)`, `EndPhase1or2(p)`, `Fail(p)`, `Next`,
+`DiskSynodSpec`, `HInit`, `HNext`, `HInv1`, `HInv2`, `HInv3`, `HInv4`,
+`HInv5`, `valueChosen(v)`, `HInv6`.
 
 ## Deliverables
 

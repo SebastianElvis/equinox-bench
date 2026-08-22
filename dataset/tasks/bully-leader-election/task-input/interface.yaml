@@ -22,7 +22,22 @@ interface:
   - Peer(self)
   - Terminating
   operators:
+  - AllWorkingIDSAreCoordinatedByNewLeader
+  - DoesNotReceiveAnyResponse(id)
+  - DoesNotReceiveOKResponseFromNewLeaders(receiver)
+  - ElectionInitiators(receiver)
   - EventuallySolved
+  - FailedIDS
+  - IDS
+  - IDSBiggerThan
+  - IDSBiggerThanExceptFailedLeader
+  - IDSSmallerThan
+  - IDThatShouldBecomeNewLeader
   - Init
+  - MessageSenders(receiver)
+  - NewLeaders(receiver)
   - Next
+  - ProcSet
   - Spec
+  - Termination
+  - WorkingIDS

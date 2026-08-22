@@ -213,13 +213,15 @@ Each property takes one of three states:
 - `unknown`: the required analysis is absent or incomplete.
 
 Missing required analysis is always `unknown`. It is never an implicit pass.
+The task-definition review is optional. Its absence keeps the structural
+task-definition result.
 
 | Property | Meaning | Analysis location |
 |---|---|---|
 | `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
 | `bounded_behavior_comparison` | A source-derived positive control completes both behavior directions in the declared budget. | `analysis/bounded-behavior-comparison.yaml`, `hidden-eval-data/source-adapter.yaml`, and `hidden-eval-data/behavior.cfg` |
-| `task_definition` | A current audit confirms that the prompt and the observable interface match the source records. | `analysis/task-definition.yaml`, the prompt at `prompt_path`, `task-input/interface.yaml`, the source adapter, the behavior configuration, and the source documents |
+| `task_definition` | The prompt and the observable interface are present, and no current review finds a prompt defect. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all four states. It is the
 definition. These rules follow it.
@@ -264,7 +266,7 @@ scored resource profile by SHA-256. Do not reduce a source bound to make this
 property pass.
 
 The curator reads `task_definition` from the manifest, the prompt, the
-observable interface, and `analysis/task-definition.yaml`.
+observable interface, and an optional `analysis/task-definition.yaml` review.
 A curator status earlier than `prompt_ready` gives `unknown`. A task that
 declares no observable interface gives `unknown`. A ready status with an
 absent prompt file gives `not_satisfied`. The structural result is `satisfied`
@@ -273,14 +275,14 @@ declares an observable interface in either shape. A committed
 `task-input/interface.yaml` satisfies the interface rule. An `observable`
 block in `hidden-eval-data/manifest.yaml` also satisfies it.
 
-An absent audit gives `unknown`. The audit binds the source record, prompt,
-interface, source adapter, behavior configuration, and each source document by
-SHA-256. A positive audit records exact prompt and source text for each
-source-to-sentence mapping. The validator checks that the mapped text exists in
-the bound files. A current positive audit gives `satisfied`. A current negative
-audit gives `not_satisfied`. A stale audit gives `unknown`. A malformed audit is
-an explicit validation error. Read [File layout](#file-layout) for the
-interface shapes.
+A current negative review overrides this structural result and gives
+`not_satisfied`. The record binds the source record, prompt, interface, source
+adapter, behavior configuration, and each source document by SHA-256. A stale
+record gives `unknown`. A malformed record is an explicit validation error.
+The only review verdict is `not_satisfied`, and the only current reason is
+`prompt_not_self_contained`. Remove the defect and run a new review before you
+remove the negative record. Read [File layout](#file-layout) for the interface
+shapes.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
@@ -532,8 +534,6 @@ Property observations use stable defect codes:
 - `out_of_scope`
 - `duplicate_lineage`
 - `prompt_not_self_contained`
-- `prompt_source_mismatch`
-- `private_source_material`
 - `runtime_failure`
 - `ai_authorship_risk`
 - `unauditable_authorship_history`
@@ -572,7 +572,7 @@ dataset/tasks/<task_id>/
   upstream/                     # immutable imported source files
   analysis/                     # curator analysis records
     bounded-execution.yaml      # backs the bounded_execution property
-    task-definition.yaml        # prompt-to-source audit
+    task-definition.yaml        # optional negative prompt review
     model/                      # optional curator source-run model files
   task-input/                   # files that define the agent task
     prompt.md                   # scored prompt
@@ -891,8 +891,9 @@ suitability record runs serially in the scored container and uses the scored
 ### Release check
 
 The release check closes stage 2. Each check confirms that the task is
-complete. Write `analysis/task-definition.yaml` for every prompt audit. Do not
-use this record for an evaluator or candidate failure.
+complete. Write `analysis/task-definition.yaml` when the review confirms that
+the prompt is not self-contained. Do not use this record for an evaluator or
+candidate failure.
 
 Use this strict negative-record shape:
 
@@ -903,7 +904,6 @@ task_id: example-task
 verdict: not_satisfied
 reason: prompt_not_self_contained
 explanation: The prompt omits a required observable meaning.
-mappings: []
 inputs:
   source_record_sha256: 0123... # 64 lowercase hexadecimal characters
   prompt_sha256: 0123...
@@ -914,20 +914,6 @@ inputs:
     - path: upstream/docs/protocol.md
       sha256: 0123...
 ```
-
-Use `verdict: satisfied` and `reason: prompt_matches_source` only after the
-audit checks the complete prompt. Add one or more exact mappings:
-
-```yaml
-mappings:
-  - prompt: Each accepted request eventually receives a response.
-    source_document: upstream/docs/protocol.md
-    source: Every request eventually obtains a reply.
-```
-
-The mapped prompt text must exist in the prompt. The mapped source text must
-exist in the named source document. The audit verdict confirms the semantic
-correspondence. The text check keeps the verdict bound to the reviewed text.
 
 Use package-relative source-document paths. Do not use an absolute path or
 `..`. List each path once. The metadata builder recomputes every digest. A

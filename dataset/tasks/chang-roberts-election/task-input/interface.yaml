@@ -1,27 +1,21 @@
 schema_version: '1.0'
 task_id: chang-roberts-election
 interface:
-  constants:
-  - N
+  constants: []
   variables:
-  - initiator
   - msgs
   - pc
+  - initiator
   - state
   actions:
-  - Terminating
-  - n0(self)
-  - n1(self)
-  - node(self)
+  - Start(n)
+  - Handle(n, id)
   operators:
-  - Correctness
   - Id
   - Init
-  - Liveness
   - Next
-  - Node
-  - ProcSet
   - Spec
-  - Termination
   - TypeOK
-  - succ(n)
+  - Safety
+  - Liveness
+  - StateConstraint
