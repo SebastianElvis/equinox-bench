@@ -27,7 +27,7 @@ Appendix~\ref{sec:appendix-independence} describes the prompt controls and shows
 The agent executor creates an anonymous writable workspace outside the repository.
 It stages copies of the public task, a TLA+ quick reference, and the pinned TLA+ Tools.
 A request service runs SANY and TLC in a separate network-disabled container.
-The executor invokes one agent configuration, supervises its wall-clock, token, and tool-event budgets, and records its events.
+The executor invokes one agent, supervises its wall-clock, token, and tool-event budgets, and records its events.
 The agent cannot read the repository or the hidden evaluation data.
 After the agent exits, the executor saves the workspace and identifies the submission for evaluation.
 The execution record describes the attempt but makes no correctness claim.
