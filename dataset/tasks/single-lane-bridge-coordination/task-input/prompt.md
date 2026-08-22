@@ -56,8 +56,8 @@ bridge failures, direction changes, or weak-memory effects.
 ## Fairness
 
 The fairness condition requires weak fairness for each car's outside-bridge
-move, inside-bridge move, and bridge-admission action. The behavior
-specification includes these assumptions and permits stuttering.
+and inside-bridge moves. It also requires weak fairness for the combined
+bridge-admission action. The behavior specification permits stuttering.
 
 ## Properties
 
@@ -76,6 +76,9 @@ Expose exactly these required names and signatures.
 - Variables: `V1`, `V2`
 - Actions: none
 - Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
+
+`O1`, `O2`, `O3`, and `O4` denote the configured values of `CarsRight`,
+`CarsLeft`, `Bridge`, and `Positions`, respectively.
 
 ## Deliverables
 

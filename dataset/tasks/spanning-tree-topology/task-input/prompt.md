@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a connected undirected graph. `Nodes` is a finite nonempty set,
+Model an undirected graph. `Nodes` is a finite nonempty set,
 `Edges` is a set of two-element subsets of `Nodes`, and `Root` is a member of
 `Nodes`. `MaxCardinality` is a natural number at least as large as the number
 of nodes. Each node asynchronously improves its parent/distance estimate
@@ -29,7 +29,7 @@ the root never changes.
 
 ## Faults
 
-No faults; the graph is connected, undirected, and loop-free.
+No faults. The graph is undirected and loop-free. It can be disconnected.
 
 ## Fairness
 
@@ -37,10 +37,11 @@ Require weak fairness of combined `Next`.
 
 ## Properties
 
-`O5` types parents/distances. `O3` requires parent links to
-form a rooted spanning tree with distances matching path length. `O4`
-says every terminal state satisfies it; `O1` requires eventual
-disabledness of `Next`.
+`O5` types parents and distances. `O3` requires the root to select itself at
+distance zero. Each reachable non-root node selects a neighbor at the prior
+distance. Each unreachable node selects itself at `MaxCardinality` and has
+only neighbors at that distance. `O4` says every terminal state satisfies
+`O3`. `O1` requires eventual disabledness of `Next`.
 
 ## Observable Interface
 

@@ -8,9 +8,10 @@ must win.
 
 ## State
 
-Expose set inboxes `V2`, per-node `V3`, Boolean `V1`, and election
-`V4` in candidate/lost/won. Initial inboxes are empty; initiators are
-candidates and other nodes lost.
+`V2` maps each node to a set inbox. `V3` maps each node to control label
+`n0`, `n1`, or `Done`. `V1` selects initiators. `V4` maps each node to
+`cand`, `lost`, or `won`. Initially, inboxes are empty, all control labels
+are `n0`, initiators are candidates, and other nodes have lost.
 
 ## Communication
 
@@ -18,9 +19,12 @@ Identity messages move to the successor and inboxes are sets.
 
 ## Transitions
 
-Initiators first send themselves. A lost node forwards received identities.
-A candidate forwards smaller identities and loses, discards larger ones, and
-wins on receiving itself.
+`A2(self)` performs a node's initial send and advances its control label.
+`A3(self)` receives one identity. A lost node forwards it. A candidate
+forwards a smaller identity and loses, discards a larger identity, and wins
+on its own identity. `A4(self)` combines these two actions. `A1` leaves all
+state unchanged when every control label is `Done`. `Next` chooses `A4` for
+one node or chooses `A1`.
 
 ## Faults
 
@@ -32,7 +36,13 @@ Require per-node weak fairness as in the source `Spec`.
 
 ## Properties
 
-`O8`, `O1`, and `O3` retain source meanings.
+`O8` checks the types of all state. `O1` says that a winner is an initiator,
+all other nodes have lost, and every other initiator has a larger identity.
+`O3` says that the presence of a candidate leads to a winner. `O7` requires
+all control labels eventually to become `Done`.
+
+`O2` is `<<3, 1, 2>>`, and `O4` is `3`. `O5` is `1..N`, and `O6` is the
+same node set. `O9(n)` returns node `n`'s ring successor.
 
 ## Observable Interface
 
