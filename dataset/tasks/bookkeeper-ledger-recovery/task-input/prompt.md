@@ -86,5 +86,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable `Solution.tla` module implementing this state machine and
-observable interface.
+Write an executable module named `Solution` in direct TLA+.

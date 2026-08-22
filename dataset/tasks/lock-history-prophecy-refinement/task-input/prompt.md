@@ -67,5 +67,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. The
-supplied modules named "Lock" and "Stuttering" may be used locally.
+Write an executable module named `Solution` in direct TLA+.

@@ -60,5 +60,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. Use `O1` as the
-checker-facing refinement property.
+Write an executable module named `Solution` in direct TLA+.

@@ -51,11 +51,10 @@ is not fair. The specification permits ordinary stuttering.
 
 ## Properties
 
-Type correctness restricts task and lock states. Mutual exclusion requires
-that no two distinct tasks are acquired simultaneously. The termination
-property requires eventual completion or cancellation of every task. The
-separate unlock-progress property is intentionally not required by this
-variant because holder cancellation can violate it.
+`O1` says every task is done or canceled. `O2` requires every locked state
+eventually to become unlocked. `O3` prohibits two acquired tasks. `O4`
+requires eventual `O1`. `O5` restricts task and lock states. The finite
+configuration omits `O2` because holder cancellation can violate it.
 
 ## Observable Interface
 
@@ -69,5 +68,3 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+.
-Auxiliary state and helper operators are allowed, but preserve the observable
-interface exactly.

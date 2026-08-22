@@ -66,4 +66,4 @@ Names, capitalization, and parameter order are exact.
 
 ## Deliverables
 
-Write executable `Solution.tla`, retaining nondeterministic topology choice.
+Write an executable module named `Solution` in direct TLA+.

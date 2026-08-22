@@ -54,8 +54,8 @@ Keep the following source action boundaries:
 - Writer: `O23`, `O26`, `O22`, `O25`, `O24`, and
   `O21`.
 
-`O5` is their disjunction. `Spec` starts with `Init`, permits stuttering, and
-applies weak fairness to `O5`.
+`O5` is their disjunction, and `Next` is the same relation. `Spec` starts with
+`Init`, permits stuttering, and applies weak fairness to `O5`.
 
 ## Faults
 
@@ -76,7 +76,8 @@ successful erase to equal the upserter's saved observation. `O2`
 forbids the upserter and writer from both holding the write lock.
 `O20` relates odd versions to exactly one write-lock owner.
 `O3` forbids the upserter from reaching its erase point with an
-empty slot. `O19` says the upserter eventually completes.
+empty slot. `O19` says the upserter eventually completes. `O4` bounds `V5`
+at ten.
 
 ## Observable Interface
 
@@ -89,7 +90,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. Keep
-the required names and action boundaries. The supplied finite configuration
-uses two values and bounds the version counter at ten through the exact
-source constraint.
+Write an executable module named `Solution` in direct TLA+.

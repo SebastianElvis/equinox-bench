@@ -54,5 +54,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla`, preserving nondeterministic per-value
-path selection.
+Write an executable module named `Solution` in direct TLA+.

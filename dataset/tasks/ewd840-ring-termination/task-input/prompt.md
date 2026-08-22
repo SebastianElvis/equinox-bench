@@ -9,11 +9,10 @@ environment may activate and deactivate nodes independently of the detector.
 
 ## State
 
-Record whether each node is active, its color from the exact literal strings
-`"white"` and `"black"`, the token position, and the token's value from that
-same two-string color domain. Initially all type-correct combinations of node
-activity, node colors, and token position are possible, but the token is
-`"black"`.
+`V1` maps each node to its activity Boolean. `V2` maps each node to
+`"white"` or `"black"`. `V3` is the token position, and `V4` is the token
+color. Initially, activity, node colors, and token position are arbitrary in
+their domains, and the token is black.
 
 ## Communication
 
@@ -23,20 +22,20 @@ is passed atomically to the predecessor in the ring.
 
 ## Transitions
 
-- Node 0 may initiate a probe only while holding the token and when either
+- `A3` lets node 0 initiate a probe only while holding the token and when either
   node 0 or the token is black. It sends a white token to node `N-1` and
   paints itself white.
-- A nonzero token holder may pass the token to its predecessor when it is
+- `A4(i)` lets a nonzero token holder pass the token to its predecessor when it is
   inactive, it is black, or the token is black. A black holder stains the
   token black; otherwise the token keeps its color. The holder becomes white.
-- Any active node may send an application message to another node, atomically
+- `A5(i)` lets active node `i` send an application message to another node, atomically
   activating the receiver. A send from a lower-numbered node to a
   higher-numbered node paints the sender black; other sends preserve its
   color.
-- Any active node may become inactive.
+- `A1(i)` lets any active node become inactive.
 
-`Next` is the disjunction of detector-controlled and environment-controlled
-steps. Stuttering is allowed by the behavior specification.
+`A6` combines `A3` and `A4`. `A2` combines `A5` and `A1`. `Next` combines
+`A6` and `A2`. Stuttering is allowed by the behavior specification.
 
 ## Faults
 
@@ -72,6 +71,13 @@ termination, wakeup, and explicit detection steps with stuttering; and weak
 fairness of abstract detection. It is a behavior/refinement property, not an
 additional state invariant.
 
+`O3` is `{ "white", "black" }`, and `O8` is `0..N-1`. `O14` says all nodes
+are inactive. `O12` says the token is black. `O7` says node colors never
+change. `O4` says repeated inactivity of every node leads to detection. `O2`
+starts from `O13 /\ O5` and then permits `Next` and stuttering. `O9` replaces
+token fairness with weak fairness of all `Next`. `O1` says that eventual
+permanent absence of sends leads to all nodes becoming inactive.
+
 ## Observable Interface
 
 Expose exactly these required names and signatures.
@@ -83,6 +89,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It may
-introduce helpers and auxiliary state, but the required observable state and
-operators must retain the behavior above.
+Write an executable module named `Solution` in direct TLA+.

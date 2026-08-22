@@ -60,5 +60,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Helpers are allowed
-without changing the required interface or behavior.
+Write an executable module named `Solution` in direct TLA+.

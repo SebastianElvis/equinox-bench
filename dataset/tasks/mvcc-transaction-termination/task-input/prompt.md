@@ -20,7 +20,7 @@ object, or an object-value pair. `V5[t]` is a value or the exact result atom
 `Ok`, `Busy`, or `Err`. `V7` identifies the transaction of the most recent
 visible operation.
 
-`V2[obj]` is a set of version records with fields `val` and `V7`. `V9[t]` is
+`V2[obj]` is a set of version records with fields `val` and `tr`. `V9[t]` is
 the set of transactions visible to transaction `t`. `V8[t]` is one of
 `Unstarted`, `Open`, `Committed`, or `Aborted`. `V6[t]` is a natural logical
 identifier or a distinguished absent-identifier value. `V3` records
@@ -84,9 +84,17 @@ strong fairness for commit or abort.
 ## Properties
 
 `O5` says that the system eventually completes every transaction. This is the
-only property enabled in the exact source config. The type invariant, `O4`,
-and the monotonic-identifier property exist in the source wrapper but are
-commented out in the source config.
+only property enabled in the exact source config. `O6(t, obj)` says that
+transaction `t` wrote a version of `obj`. `O2` detects two committed,
+concurrent writers of one object whose visible values differ. `O4` is the
+negation of `O2`.
+
+`O1` is `[Deps |-> dependency relation, TCD |-> its transitive closure,
+stuck |-> its cycle members]`. `O3` preserves the source's unusual check.
+Let `S` be the members of `Tr` that are themselves equal to `Open`,
+`Committed`, or `Aborted`. For each transaction `t` at operation `"s"` and
+each `tt` in `S` other than `t`, require `V6[t] > V6[tt]` or
+`V4[tt] = "s"`. The exact source config comments out `O3` and `O4`.
 
 ## Observable Interface
 
@@ -99,5 +107,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact source finite config and configured termination property.
+Write an executable module named `Solution` in direct TLA+.

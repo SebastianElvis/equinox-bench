@@ -15,9 +15,9 @@ summary:
     not_satisfied: 81
     unknown: 8
   bounded_behavior_comparison:
-    satisfied: 15
+    satisfied: 3
     not_satisfied: 2
-    unknown: 190
+    unknown: 202
   task_definition:
     satisfied: 205
     not_satisfied: 1
@@ -111,7 +111,7 @@ tasks:
         sha256: 60e105b915fdacf45f17a990a770b330a39f7fe8d75ee57de07d20cf6ae028d5
 - task_id: alexander-dual-writes-vector-clock
   manifest_path: dataset/tasks/alexander-dual-writes-vector-clock/hidden-eval-data/manifest.yaml
-  manifest_sha256: 1d93d0f4ead39424a5b90e4ea511b0e224f46e13ed635a21368c548fee9e20ec
+  manifest_sha256: 24f457cf74e1c4b79adde0cc6892ea6735b1e7e9136225b1f7a994f307958257
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -122,7 +122,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/hidden-eval-data/manifest.yaml
-        sha256: 1d93d0f4ead39424a5b90e4ea511b0e224f46e13ed635a21368c548fee9e20ec
+        sha256: 24f457cf74e1c4b79adde0cc6892ea6735b1e7e9136225b1f7a994f307958257
       - path: dataset/tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla
@@ -142,8 +142,8 @@ tasks:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/analysis/bounded-execution.yaml
         sha256: 4ae5a095cb4f6e35242cde52302da76fbef9202b47374f7e7c51c59fd406bff4
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/analysis/bounded-behavior-comparison.yaml
         sha256: c3bcfd30dbe2c90534d90326239b031ebd0158263a55ff76a8b378c02bbc3893
@@ -152,9 +152,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/hidden-eval-data/manifest.yaml
-        sha256: 1d93d0f4ead39424a5b90e4ea511b0e224f46e13ed635a21368c548fee9e20ec
+        sha256: 24f457cf74e1c4b79adde0cc6892ea6735b1e7e9136225b1f7a994f307958257
       - path: dataset/tasks/alexander-dual-writes-vector-clock/task-input/prompt.md
-        sha256: 335b690e94fb9e9c052e920704e5d8acb6fdd894f0e84508a136ac8d1cb34c00
+        sha256: 83d9432177892a2b0d9ceb74bb915b16fd8f11b2253c2580a144038c3a34ec7c
       - path: dataset/tasks/alexander-dual-writes-vector-clock/task-input/interface.yaml
         sha256: 7d280105e99607f2e742af0ee95d07fafa1e68b125344bdda0927bdf7bf2df20
 - task_id: alpha-memory-barrier
@@ -329,7 +329,7 @@ tasks:
         sha256: cf0cb5fd199e548a4a9078cb600bee16443bccf7a44ec65fe4baf77da987eb4d
 - task_id: armonik-object-processing-1
   manifest_path: dataset/tasks/armonik-object-processing-1/hidden-eval-data/manifest.yaml
-  manifest_sha256: 43938b06f25150f51ee7a83b75f7613ff8defd7fb8a8fa747cd5a45ba0c34f79
+  manifest_sha256: 89448c5f7b55f28bb7cf9411a9f007aac3bdce64fdaea685a0c4745596d7a240
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -340,7 +340,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-object-processing-1/hidden-eval-data/manifest.yaml
-        sha256: 43938b06f25150f51ee7a83b75f7613ff8defd7fb8a8fa747cd5a45ba0c34f79
+        sha256: 89448c5f7b55f28bb7cf9411a9f007aac3bdce64fdaea685a0c4745596d7a240
       - path: dataset/tasks/armonik-object-processing-1/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-object-processing-1/upstream/external/community-modules/modules/Folds.tla
@@ -378,14 +378,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/armonik-object-processing-1/hidden-eval-data/manifest.yaml
-        sha256: 43938b06f25150f51ee7a83b75f7613ff8defd7fb8a8fa747cd5a45ba0c34f79
+        sha256: 89448c5f7b55f28bb7cf9411a9f007aac3bdce64fdaea685a0c4745596d7a240
       - path: dataset/tasks/armonik-object-processing-1/task-input/prompt.md
-        sha256: cfe0c4094d5cd3279d8eef5d21dd3426cfbc88049221dc413926c10330ff9b03
+        sha256: b0ffbc7dccc6394e4ca05691ee6622484362ae72fc4446d550366bbd58aeda46
       - path: dataset/tasks/armonik-object-processing-1/task-input/interface.yaml
         sha256: 6afacd6a8dfa19f57d9fffd6fd6aef8a2e9240832ad41e399315227d51f0f001
 - task_id: armonik-object-processing-2
   manifest_path: dataset/tasks/armonik-object-processing-2/hidden-eval-data/manifest.yaml
-  manifest_sha256: 251d945e7aea931c498823448b6453ca6259e74830d3a7c1c1116ad7adafe54a
+  manifest_sha256: 10f7451086aa0a25cca4deec65e199b341e7e597ea3ac42bb01e35d81c58b704
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -396,7 +396,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-object-processing-2/hidden-eval-data/manifest.yaml
-        sha256: 251d945e7aea931c498823448b6453ca6259e74830d3a7c1c1116ad7adafe54a
+        sha256: 10f7451086aa0a25cca4deec65e199b341e7e597ea3ac42bb01e35d81c58b704
       - path: dataset/tasks/armonik-object-processing-2/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-object-processing-2/upstream/external/community-modules/modules/Folds.tla
@@ -431,8 +431,7 @@ tasks:
         sha256: 22c54f59f52d578ecfd4c7815b01370c073bd191cb15f365176fa1f36f829679
     bounded_behavior_comparison:
       state: unknown
-      reason: the source-derived control did not pass all prerequisite gates or found
-        a mismatch or infrastructure error
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/armonik-object-processing-2/analysis/bounded-behavior-comparison.yaml
         sha256: aa072fd84d8440ec931cd87cff02b6e5e05060db94584b68f4fcbcd127a2d4f5
@@ -441,14 +440,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/armonik-object-processing-2/hidden-eval-data/manifest.yaml
-        sha256: 251d945e7aea931c498823448b6453ca6259e74830d3a7c1c1116ad7adafe54a
+        sha256: 10f7451086aa0a25cca4deec65e199b341e7e597ea3ac42bb01e35d81c58b704
       - path: dataset/tasks/armonik-object-processing-2/task-input/prompt.md
-        sha256: 05ad020f6a28fae9401581b7e27453e8cb07efbca015c6b431989d3b9e91af5f
+        sha256: fb967e4dc93718b162d751baaa7850226715743f1ecba1f4a5ba4e43b741ca7e
       - path: dataset/tasks/armonik-object-processing-2/task-input/interface.yaml
         sha256: d32dcfb2f71ac28f267307024351aaca363be8d537e61f0c7944ecefa34d6480
 - task_id: armonik-object-processing-3
   manifest_path: dataset/tasks/armonik-object-processing-3/hidden-eval-data/manifest.yaml
-  manifest_sha256: 59bd69ebcc1f967697afcb041a33927eba4ee35b44d6bc0c47e2994877e34547
+  manifest_sha256: dda50986c9fd74bb34f11d69a99133fcedf3dc08d8233f0f37b0e9b4f5c4cb1b
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -459,7 +458,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-object-processing-3/hidden-eval-data/manifest.yaml
-        sha256: 59bd69ebcc1f967697afcb041a33927eba4ee35b44d6bc0c47e2994877e34547
+        sha256: dda50986c9fd74bb34f11d69a99133fcedf3dc08d8233f0f37b0e9b4f5c4cb1b
       - path: dataset/tasks/armonik-object-processing-3/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-object-processing-3/upstream/external/community-modules/modules/Folds.tla
@@ -505,14 +504,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/armonik-object-processing-3/hidden-eval-data/manifest.yaml
-        sha256: 59bd69ebcc1f967697afcb041a33927eba4ee35b44d6bc0c47e2994877e34547
+        sha256: dda50986c9fd74bb34f11d69a99133fcedf3dc08d8233f0f37b0e9b4f5c4cb1b
       - path: dataset/tasks/armonik-object-processing-3/task-input/prompt.md
-        sha256: dc177411dfffc7a0aef1ad5f137573a14a35b1dec0ad4c3fe2501f0b9a2cce3d
+        sha256: c2569eb78db628d1f53c1b2855d7200f13f73536cfbf564c6b13edea0077e197
       - path: dataset/tasks/armonik-object-processing-3/task-input/interface.yaml
         sha256: ac4c1feaafef0c13aab8105169e5937983ee45a3ab66ebc8acf410688db00309
 - task_id: armonik-session-processing-1
   manifest_path: dataset/tasks/armonik-session-processing-1/hidden-eval-data/manifest.yaml
-  manifest_sha256: 03563143182e5b57759d61d5cae0a87e4c75be6e1012ed81e658322764ceadaf
+  manifest_sha256: fc960bec885f1a7826c5b817ac1d2adde1df66ccb823b3321eb2704d1462e278
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -523,7 +522,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-session-processing-1/hidden-eval-data/manifest.yaml
-        sha256: 03563143182e5b57759d61d5cae0a87e4c75be6e1012ed81e658322764ceadaf
+        sha256: fc960bec885f1a7826c5b817ac1d2adde1df66ccb823b3321eb2704d1462e278
       - path: dataset/tasks/armonik-session-processing-1/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-session-processing-1/upstream/external/community-modules/modules/Folds.tla
@@ -554,8 +553,7 @@ tasks:
         sha256: 2d3e41fdeba9ef585f3c89eaa27bbceb302fc186931b4c3f551525a69eea0652
     bounded_behavior_comparison:
       state: unknown
-      reason: the source-derived control did not pass all prerequisite gates or found
-        a mismatch or infrastructure error
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/armonik-session-processing-1/analysis/bounded-behavior-comparison.yaml
         sha256: d7f18bf2876d5ad6bf6b03fd099cc31319c51da0f288ea5ece3584eba1276c9a
@@ -564,14 +562,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/armonik-session-processing-1/hidden-eval-data/manifest.yaml
-        sha256: 03563143182e5b57759d61d5cae0a87e4c75be6e1012ed81e658322764ceadaf
+        sha256: fc960bec885f1a7826c5b817ac1d2adde1df66ccb823b3321eb2704d1462e278
       - path: dataset/tasks/armonik-session-processing-1/task-input/prompt.md
-        sha256: a9a91606ca80c6bf2de49f90967102712ed656441d11a25d8267b24c8d5ecbad
+        sha256: 6ff04fa6b446fedbd9dab674973bdb97af44e46ff78b1a4d205d93b5dfd7dc15
       - path: dataset/tasks/armonik-session-processing-1/task-input/interface.yaml
         sha256: ec645cd29c715924a6a9aa75d93063fb82f0058864d5f8cd0476dfe3302807c9
 - task_id: armonik-task-processing-1
   manifest_path: dataset/tasks/armonik-task-processing-1/hidden-eval-data/manifest.yaml
-  manifest_sha256: d6ca296be09427db53103488271b68566597f76ab991f1633aec55b3517ad67d
+  manifest_sha256: 00b0c17bfc908c027c7ccfd19946c6c5d552d0dca110b78c42c258fed1659ff5
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -582,7 +580,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-task-processing-1/hidden-eval-data/manifest.yaml
-        sha256: d6ca296be09427db53103488271b68566597f76ab991f1633aec55b3517ad67d
+        sha256: 00b0c17bfc908c027c7ccfd19946c6c5d552d0dca110b78c42c258fed1659ff5
       - path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/modules/Folds.tla
@@ -620,9 +618,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/armonik-task-processing-1/hidden-eval-data/manifest.yaml
-        sha256: d6ca296be09427db53103488271b68566597f76ab991f1633aec55b3517ad67d
+        sha256: 00b0c17bfc908c027c7ccfd19946c6c5d552d0dca110b78c42c258fed1659ff5
       - path: dataset/tasks/armonik-task-processing-1/task-input/prompt.md
-        sha256: 469b628182ad9b51003c79e2842bcc2ef1057eede309ceaaf860c6fad7ae936b
+        sha256: 5c5f9820a80d416c2a61f718da4c2fd9b53dc774cd020b41e12e440191c3a47a
       - path: dataset/tasks/armonik-task-processing-1/task-input/interface.yaml
         sha256: 2b83342d19868166fe2e6e041b15069f01e358a6345f353a26cb773546ae4d33
 - task_id: asynchronous-byzantine-agreement
@@ -669,7 +667,7 @@ tasks:
         sha256: 73990134e5a65ba3acd6d4981e5bdb1cb28d0a15a3a10704665a24dba5d31e5f
 - task_id: asynchronous-termination-abstraction
   manifest_path: dataset/tasks/asynchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-  manifest_sha256: c85c0c399656d55fc941d4b598f4847465976510aac57e830a075f1756aa72cd
+  manifest_sha256: e6a25339df0bf460f4be52076461660324e1e393ec0b768aff80f702ba67f40a
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -680,7 +678,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-        sha256: c85c0c399656d55fc941d4b598f4847465976510aac57e830a075f1756aa72cd
+        sha256: e6a25339df0bf460f4be52076461660324e1e393ec0b768aff80f702ba67f40a
       - path: dataset/tasks/asynchronous-termination-abstraction/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.cfg
@@ -702,8 +700,8 @@ tasks:
       - path: dataset/tasks/asynchronous-termination-abstraction/analysis/bounded-execution.yaml
         sha256: afe80b2439552e0d9d51394d34414ec4f0008041b5504b749b0d625ab571b60b
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/analysis/bounded-behavior-comparison.yaml
         sha256: b90d8d158b255fd3c20203b95ed3ef523b0fbbd64651fdb0389de9c0469374db
@@ -712,14 +710,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-        sha256: c85c0c399656d55fc941d4b598f4847465976510aac57e830a075f1756aa72cd
+        sha256: e6a25339df0bf460f4be52076461660324e1e393ec0b768aff80f702ba67f40a
       - path: dataset/tasks/asynchronous-termination-abstraction/task-input/prompt.md
-        sha256: e75c9e4b4da17b6a5b3182a2ccab9e6db6e34aef179fc40fa4f454c3038f6e9c
+        sha256: b982193619d38e0a6b997696e1b4e1ad89161006e003c61296cb34a78bc81b29
       - path: dataset/tasks/asynchronous-termination-abstraction/task-input/interface.yaml
         sha256: fb6a7c0fa713a2c339b1bfc16335f3bcab0078c81919a61a649e6625c45885a5
 - task_id: asyncio-lock-cancel-holder-bug
   manifest_path: dataset/tasks/asyncio-lock-cancel-holder-bug/hidden-eval-data/manifest.yaml
-  manifest_sha256: ebc64aeb11a0e23cc4ac35116da717dd72da5e796fb00574a02ec9241fbff35d
+  manifest_sha256: 49ad2470766bd1ea811af0d9813db016e23ab8f1092320dd0b399a6eb5db7629
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -730,7 +728,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/hidden-eval-data/manifest.yaml
-        sha256: ebc64aeb11a0e23cc4ac35116da717dd72da5e796fb00574a02ec9241fbff35d
+        sha256: 49ad2470766bd1ea811af0d9813db016e23ab8f1092320dd0b399a6eb5db7629
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/upstream/LICENSE
         sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/README.md
@@ -746,8 +744,8 @@ tasks:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/bounded-execution.yaml
         sha256: 372c97806229cae63660263a0a66a0da526b76df47eee9404ccdeedede5e12b1
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/bounded-behavior-comparison.yaml
         sha256: d452d5adb42557852967e1b71858cfbb72a6d15d66cbcfd5704e3c67e280a1bb
@@ -756,14 +754,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/hidden-eval-data/manifest.yaml
-        sha256: ebc64aeb11a0e23cc4ac35116da717dd72da5e796fb00574a02ec9241fbff35d
+        sha256: 49ad2470766bd1ea811af0d9813db016e23ab8f1092320dd0b399a6eb5db7629
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/task-input/prompt.md
-        sha256: fe1e43270de0809e5e0c58aa5b59db1fe1997f25467d47be46021b08ddcf62d1
+        sha256: 1a112349e004b5bce267da3f699a6b29f838e4a32298abba50c5caa2f024d80f
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/task-input/interface.yaml
         sha256: 1104007e2e43eb2c17a76ce4d65229cbcd8c639b3631e1693050363abd721d35
 - task_id: asyncio-lock-canceled-waiter-bug
   manifest_path: dataset/tasks/asyncio-lock-canceled-waiter-bug/hidden-eval-data/manifest.yaml
-  manifest_sha256: 103e8b6f15696fbf6c209e802ecf9d67737384ba139a5243c70c7445eab8e421
+  manifest_sha256: 3723b6ab6a50481b0510ce1d2b3dd39faf2ef7377751b46f3a0f31a8e5db27ba
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -774,7 +772,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/hidden-eval-data/manifest.yaml
-        sha256: 103e8b6f15696fbf6c209e802ecf9d67737384ba139a5243c70c7445eab8e421
+        sha256: 3723b6ab6a50481b0510ce1d2b3dd39faf2ef7377751b46f3a0f31a8e5db27ba
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/upstream/LICENSE
         sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/README.md
@@ -792,8 +790,8 @@ tasks:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/analysis/bounded-execution.yaml
         sha256: ba9276bd62b08608f17e4b3e0b55e0d2ab7cb52c650ecff7ea3405f3216ff6af
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/analysis/bounded-behavior-comparison.yaml
         sha256: d8b0453a077641bac7bd44540b27bbfb8260accd65c639081c29f605ae0504b8
@@ -802,14 +800,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/hidden-eval-data/manifest.yaml
-        sha256: 103e8b6f15696fbf6c209e802ecf9d67737384ba139a5243c70c7445eab8e421
+        sha256: 3723b6ab6a50481b0510ce1d2b3dd39faf2ef7377751b46f3a0f31a8e5db27ba
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/task-input/prompt.md
-        sha256: 0021c7f5d85119d203f3d5335de58737846759e07c255034fdae18987d067d4c
+        sha256: 500f768fc37ed95728628419070a45a3029a25d9253c9f8c77d1353028c5f80a
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/task-input/interface.yaml
         sha256: 36c53e5b4938464cca56a472f7bcd9f981406b49e44740ef8e9399dbc67fbfd3
 - task_id: asyncio-lock-canceled-waiter-fix
   manifest_path: dataset/tasks/asyncio-lock-canceled-waiter-fix/hidden-eval-data/manifest.yaml
-  manifest_sha256: acc6dff6a0fe11b11c265725ca57c32acfb04b05766c10441c4b974324dd16dc
+  manifest_sha256: c3ad6965d972ed8c259fc68f01fbc052bcbaa34a5e3a26d90f24e479964d3864
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -820,7 +818,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/hidden-eval-data/manifest.yaml
-        sha256: acc6dff6a0fe11b11c265725ca57c32acfb04b05766c10441c4b974324dd16dc
+        sha256: c3ad6965d972ed8c259fc68f01fbc052bcbaa34a5e3a26d90f24e479964d3864
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/LICENSE
         sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/README.md
@@ -840,8 +838,8 @@ tasks:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/analysis/bounded-execution.yaml
         sha256: 1a83944009bdcba63619814c7317418ff45f99ebaeedad11e3393da3db2a6669
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/analysis/bounded-behavior-comparison.yaml
         sha256: 4e16fd799b1ef2eb5cde1e3afdb714c960f272ece76dc6079fc40dde88798a34
@@ -850,14 +848,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/hidden-eval-data/manifest.yaml
-        sha256: acc6dff6a0fe11b11c265725ca57c32acfb04b05766c10441c4b974324dd16dc
+        sha256: c3ad6965d972ed8c259fc68f01fbc052bcbaa34a5e3a26d90f24e479964d3864
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/task-input/prompt.md
-        sha256: 6d039ebee499f4305edd56df21179ff80e3a6accbf56fac280cdb17c5e0b55d3
+        sha256: 9bb19b35b2ce745fd116d7003e942add81b1cbd9eebd994f7bcbbbbe1e660fd0
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/task-input/interface.yaml
         sha256: 190f40cbe56bc4fcc99961c1f05d7180869591fdc1912420f4f96399fac0b03c
 - task_id: authenticated-byzantine-broadcast
   manifest_path: dataset/tasks/authenticated-byzantine-broadcast/hidden-eval-data/manifest.yaml
-  manifest_sha256: cf1fe7f7f981c668916d74f1f734d6c34877e9337fcc17f9749546b8b410f421
+  manifest_sha256: 09f4573e2073ccde0e57a9413894f52a1042cf604d96d83feca7489fcba1391c
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -868,7 +866,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/authenticated-byzantine-broadcast/hidden-eval-data/manifest.yaml
-        sha256: cf1fe7f7f981c668916d74f1f734d6c34877e9337fcc17f9749546b8b410f421
+        sha256: 09f4573e2073ccde0e57a9413894f52a1042cf604d96d83feca7489fcba1391c
       - path: dataset/tasks/authenticated-byzantine-broadcast/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/authenticated-byzantine-broadcast/upstream/external/community-modules/modules/Folds.tla
@@ -906,8 +904,8 @@ tasks:
       - path: dataset/tasks/authenticated-byzantine-broadcast/analysis/bounded-execution.yaml
         sha256: ec8030bd315a8d8edc73305b1e1c373e82fd8a632a7fc46e9edc4b2606f1b99f
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/authenticated-byzantine-broadcast/analysis/bounded-behavior-comparison.yaml
         sha256: 7f324b5f7ba76e27a2523321791218ed9f75b6b344a05c06969f7e77101fde7d
@@ -916,14 +914,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/authenticated-byzantine-broadcast/hidden-eval-data/manifest.yaml
-        sha256: cf1fe7f7f981c668916d74f1f734d6c34877e9337fcc17f9749546b8b410f421
+        sha256: 09f4573e2073ccde0e57a9413894f52a1042cf604d96d83feca7489fcba1391c
       - path: dataset/tasks/authenticated-byzantine-broadcast/task-input/prompt.md
-        sha256: bbf6de66ac9036668cc99110929978523855c277af8123f44a9542535b93af46
+        sha256: 97d42acbb244f50337596b5d7f73a7e4c59199efb1d1cec03ee5d948c8951390
       - path: dataset/tasks/authenticated-byzantine-broadcast/task-input/interface.yaml
         sha256: 4401bbc26fa788c0edeffb50eb92a1f16cba4314dfd63919468ba770b49825dc
 - task_id: auxiliary-variable-lock
   manifest_path: dataset/tasks/auxiliary-variable-lock/hidden-eval-data/manifest.yaml
-  manifest_sha256: d0529a24f77bb9c6ef2b8a94754adf43a32a966b2935fb4c601e24b10e69d4f1
+  manifest_sha256: d5f27b6f69ee4563e18c697a6a81658c996f7e9559e5bf7b4f26a8565617f43b
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -934,7 +932,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/auxiliary-variable-lock/hidden-eval-data/manifest.yaml
-        sha256: d0529a24f77bb9c6ef2b8a94754adf43a32a966b2935fb4c601e24b10e69d4f1
+        sha256: d5f27b6f69ee4563e18c697a6a81658c996f7e9559e5bf7b4f26a8565617f43b
       - path: dataset/tasks/auxiliary-variable-lock/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.cfg
@@ -962,9 +960,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/auxiliary-variable-lock/hidden-eval-data/manifest.yaml
-        sha256: d0529a24f77bb9c6ef2b8a94754adf43a32a966b2935fb4c601e24b10e69d4f1
+        sha256: d5f27b6f69ee4563e18c697a6a81658c996f7e9559e5bf7b4f26a8565617f43b
       - path: dataset/tasks/auxiliary-variable-lock/task-input/prompt.md
-        sha256: 621bffb7a8b13e7dfe4ac96012198865274c3ec8e072ca16b1fe660475122b56
+        sha256: 501d4c7f01fd76fc1ccb5584657595ce2bc99986f38d806bcb7e28064c98cb62
       - path: dataset/tasks/auxiliary-variable-lock/task-input/interface.yaml
         sha256: 7a8447044320b96d83f8e269dc734306e6dc5f9f60e16917ce8062f1d8f346d2
 - task_id: azure-bufferpool-singleflight-recovery
@@ -1238,7 +1236,7 @@ tasks:
         sha256: c3ec670c4989cd93de0ffd2b5d2a6821245606a8882590e01080ecbdfefe6182
 - task_id: bookkeeper-ledger-recovery
   manifest_path: dataset/tasks/bookkeeper-ledger-recovery/hidden-eval-data/manifest.yaml
-  manifest_sha256: 76a53ded8758b6c7fea47c3194b4978006f833d8d9f61dd335d3b378263c1107
+  manifest_sha256: 79476f4bf070544e4c760a62c3d61b0d728a33f40aad4f2a6fde7b0bc3d73430
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -1249,7 +1247,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/bookkeeper-ledger-recovery/hidden-eval-data/manifest.yaml
-        sha256: 76a53ded8758b6c7fea47c3194b4978006f833d8d9f61dd335d3b378263c1107
+        sha256: 79476f4bf070544e4c760a62c3d61b0d728a33f40aad4f2a6fde7b0bc3d73430
       - path: dataset/tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -1285,9 +1283,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/bookkeeper-ledger-recovery/hidden-eval-data/manifest.yaml
-        sha256: 76a53ded8758b6c7fea47c3194b4978006f833d8d9f61dd335d3b378263c1107
+        sha256: 79476f4bf070544e4c760a62c3d61b0d728a33f40aad4f2a6fde7b0bc3d73430
       - path: dataset/tasks/bookkeeper-ledger-recovery/task-input/prompt.md
-        sha256: 9ab0d113e4e24f67819f58232c4b16d4247e10c94417e04887d400eb5d74b363
+        sha256: 27dece09f23e8b2b65c8822ed25b02615ee5e7e3982103bc4d6375083ca9d4ac
       - path: dataset/tasks/bookkeeper-ledger-recovery/task-input/interface.yaml
         sha256: 05d36a25462ab9ed25890d0e98652f4e5b15e13a91fc0c21be0a43b0d7f46eaf
 - task_id: bosco-byzantine-consensus
@@ -1605,7 +1603,7 @@ tasks:
         sha256: 00c51eec8e81edaf96d71a53df92237be66966ca73e4bfb76cd3e1a55ad44c6d
 - task_id: byzantine-paxos-consensus
   manifest_path: dataset/tasks/byzantine-paxos-consensus/hidden-eval-data/manifest.yaml
-  manifest_sha256: dd876aea4346fcd157a53a0b94c14da27e3e4bfc224f27723ef2f2816b3058dd
+  manifest_sha256: b22855f988d60ea11fd439c957369f3138571fc015bf73d850b425c35b0d7492
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -1616,7 +1614,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/byzantine-paxos-consensus/hidden-eval-data/manifest.yaml
-        sha256: dd876aea4346fcd157a53a0b94c14da27e3e4bfc224f27723ef2f2816b3058dd
+        sha256: b22855f988d60ea11fd439c957369f3138571fc015bf73d850b425c35b0d7492
       - path: dataset/tasks/byzantine-paxos-consensus/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/byzantine-paxos-consensus/upstream/external/community-modules/modules/Folds.tla
@@ -1656,9 +1654,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/byzantine-paxos-consensus/hidden-eval-data/manifest.yaml
-        sha256: dd876aea4346fcd157a53a0b94c14da27e3e4bfc224f27723ef2f2816b3058dd
+        sha256: b22855f988d60ea11fd439c957369f3138571fc015bf73d850b425c35b0d7492
       - path: dataset/tasks/byzantine-paxos-consensus/task-input/prompt.md
-        sha256: f2479965d9cedcbed860467b02b40705cae21454612d552f39b6e3c15371512a
+        sha256: 1cc1d0d60bfe75ccb87e61e3894d3d5273017144dc33a2c44ac4078a9fb9e4ed
       - path: dataset/tasks/byzantine-paxos-consensus/task-input/interface.yaml
         sha256: 2e8ece2850ae1aed2d93feab6c5e6fa0246eb420253f54d8fe5fe5345e1a84a4
 - task_id: byzantine-paxos-consistency-proof
@@ -1727,7 +1725,7 @@ tasks:
         sha256: ce82fb5386215e8a913720b4e85b9a005f8f5a4e1f545f31430511d64ab48632
 - task_id: byzantine-paxos-vote-proof
   manifest_path: dataset/tasks/byzantine-paxos-vote-proof/hidden-eval-data/manifest.yaml
-  manifest_sha256: e84d4823f2092b6ea83b1e016aba1891cc3e13a2d004f689a1aef7be781aed1d
+  manifest_sha256: dc5fde9924e7fa9191c60c6cba0023a13fbfa51cb2d6c2332980f14c5b4549b4
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -1738,7 +1736,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/byzantine-paxos-vote-proof/hidden-eval-data/manifest.yaml
-        sha256: e84d4823f2092b6ea83b1e016aba1891cc3e13a2d004f689a1aef7be781aed1d
+        sha256: dc5fde9924e7fa9191c60c6cba0023a13fbfa51cb2d6c2332980f14c5b4549b4
       - path: dataset/tasks/byzantine-paxos-vote-proof/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/byzantine-paxos-vote-proof/upstream/external/community-modules/modules/Folds.tla
@@ -1780,14 +1778,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/byzantine-paxos-vote-proof/hidden-eval-data/manifest.yaml
-        sha256: e84d4823f2092b6ea83b1e016aba1891cc3e13a2d004f689a1aef7be781aed1d
+        sha256: dc5fde9924e7fa9191c60c6cba0023a13fbfa51cb2d6c2332980f14c5b4549b4
       - path: dataset/tasks/byzantine-paxos-vote-proof/task-input/prompt.md
-        sha256: a97869eb889137a034fb9f71b29b8e26e9cd23455316b31f128804d4ae632852
+        sha256: 21a608d30d0c0d7e0e53a96beb5c22c31e67ab812648bad82e1c726541a2a07a
       - path: dataset/tasks/byzantine-paxos-vote-proof/task-input/interface.yaml
         sha256: 20394770dc9b6d7897e18ea7b6a8d4782b6ea65838f9a1b0b31b00a4eaf25f7a
 - task_id: cactus-double-buffer
   manifest_path: dataset/tasks/cactus-double-buffer/hidden-eval-data/manifest.yaml
-  manifest_sha256: 403d0d052aaf6f2a8975315262b381f3fcdac6fee2d0d7b9c4d2375cd3c9372c
+  manifest_sha256: 81f3e4ea131714b78078569e247f6241854293a26913440fb312299afb600633
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -1798,7 +1796,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cactus-double-buffer/hidden-eval-data/manifest.yaml
-        sha256: 403d0d052aaf6f2a8975315262b381f3fcdac6fee2d0d7b9c4d2375cd3c9372c
+        sha256: 81f3e4ea131714b78078569e247f6241854293a26913440fb312299afb600633
       - path: dataset/tasks/cactus-double-buffer/upstream/LICENSE
         sha256: fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85
       - path: dataset/tasks/cactus-double-buffer/upstream/README.md
@@ -1824,9 +1822,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/cactus-double-buffer/hidden-eval-data/manifest.yaml
-        sha256: 403d0d052aaf6f2a8975315262b381f3fcdac6fee2d0d7b9c4d2375cd3c9372c
+        sha256: 81f3e4ea131714b78078569e247f6241854293a26913440fb312299afb600633
       - path: dataset/tasks/cactus-double-buffer/task-input/prompt.md
-        sha256: 739a0948d13c522d42928534763da067fad667df3358ad05fca5182af03b3a27
+        sha256: 610d83f9113c4b37a3c56d515d34925127bed842b629a5c14c0ace4dc2b04aae
       - path: dataset/tasks/cactus-double-buffer/task-input/interface.yaml
         sha256: f1a7301153fe3391b65a38009cadbad9652e96413dff7765222ce111953005f7
 - task_id: cartesi-optimistic-batch-recovery
@@ -1921,7 +1919,7 @@ tasks:
         sha256: cf01294ed6be0422f3267db9dc7be5909504daa4df67844a122996935bc42c1b
 - task_id: ccf-abstract-consensus
   manifest_path: dataset/tasks/ccf-abstract-consensus/hidden-eval-data/manifest.yaml
-  manifest_sha256: 41d45d10759e9d7f78455216a1fe644490b1b51ce6373ebd954ec9bf95f684b3
+  manifest_sha256: 3a36fc0137117414e3ff6e8d32ab9a7167b28b0a3289d7d4b430477ca5595a89
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -1932,7 +1930,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ccf-abstract-consensus/hidden-eval-data/manifest.yaml
-        sha256: 41d45d10759e9d7f78455216a1fe644490b1b51ce6373ebd954ec9bf95f684b3
+        sha256: 3a36fc0137117414e3ff6e8d32ab9a7167b28b0a3289d7d4b430477ca5595a89
       - path: dataset/tasks/ccf-abstract-consensus/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/ccf-abstract-consensus/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -1970,9 +1968,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ccf-abstract-consensus/hidden-eval-data/manifest.yaml
-        sha256: 41d45d10759e9d7f78455216a1fe644490b1b51ce6373ebd954ec9bf95f684b3
+        sha256: 3a36fc0137117414e3ff6e8d32ab9a7167b28b0a3289d7d4b430477ca5595a89
       - path: dataset/tasks/ccf-abstract-consensus/task-input/prompt.md
-        sha256: 278f71d2fd19b2ef4708287e16080ad5b200259382af92ffbec1de80dfc70c2b
+        sha256: 2b76a76ade5685af01900fd3b3b73a628116e919c4557b3606d85570fdfcf577
       - path: dataset/tasks/ccf-abstract-consensus/task-input/interface.yaml
         sha256: 315d001d975716b7a963997b9c9f83304ef108e64ab95a0d604cc2298d0a0d65
 - task_id: ccf-consistency-generic
@@ -2019,7 +2017,7 @@ tasks:
         sha256: c74fc5e20be0ea7064f2818af7369c288870faa59d0b69343c03622d66c19835
 - task_id: ccf-multi-node-consistency
   manifest_path: dataset/tasks/ccf-multi-node-consistency/hidden-eval-data/manifest.yaml
-  manifest_sha256: cdc1421d5d281d1250cbdac91d12dda1bc7f976989fd6bdbe9e30e291e2b5c20
+  manifest_sha256: 57755dc0b64cba8165098844acf801d3f694f2bafbd63c3f9906484259ec10a0
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -2030,7 +2028,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ccf-multi-node-consistency/hidden-eval-data/manifest.yaml
-        sha256: cdc1421d5d281d1250cbdac91d12dda1bc7f976989fd6bdbe9e30e291e2b5c20
+        sha256: 57755dc0b64cba8165098844acf801d3f694f2bafbd63c3f9906484259ec10a0
       - path: dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -2074,9 +2072,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ccf-multi-node-consistency/hidden-eval-data/manifest.yaml
-        sha256: cdc1421d5d281d1250cbdac91d12dda1bc7f976989fd6bdbe9e30e291e2b5c20
+        sha256: 57755dc0b64cba8165098844acf801d3f694f2bafbd63c3f9906484259ec10a0
       - path: dataset/tasks/ccf-multi-node-consistency/task-input/prompt.md
-        sha256: a0cfdafa72d281b9335f5276819c82d74c969d87092861bcfc80e370f4f8d4f9
+        sha256: f9d1f92352f3a4f993ccf54640e66a8c5bac5aac5482bc1690c8d6d99253cea4
       - path: dataset/tasks/ccf-multi-node-consistency/task-input/interface.yaml
         sha256: f07a4e84c2ff28b1f602ef1e2f4a6de56ad328e01f41deef98061a19938e79be
 - task_id: ccf-raft-model-checking
@@ -2149,7 +2147,7 @@ tasks:
         sha256: 945161d21a297ff66b0640f4d59eacecf639a97bfaf9b8ec5920b9b5f4cb36ea
 - task_id: ccf-single-node-consistency
   manifest_path: dataset/tasks/ccf-single-node-consistency/hidden-eval-data/manifest.yaml
-  manifest_sha256: c9becd10c23f51d7c962bb5efa911dd911734552ba65945d5dca21fec143f719
+  manifest_sha256: d2179bea66898b8e05a56d8c4b77214646297213e3ad3e1e5e82c46bddd9e57b
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -2160,7 +2158,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ccf-single-node-consistency/hidden-eval-data/manifest.yaml
-        sha256: c9becd10c23f51d7c962bb5efa911dd911734552ba65945d5dca21fec143f719
+        sha256: d2179bea66898b8e05a56d8c4b77214646297213e3ad3e1e5e82c46bddd9e57b
       - path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/ccf-single-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -2202,14 +2200,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ccf-single-node-consistency/hidden-eval-data/manifest.yaml
-        sha256: c9becd10c23f51d7c962bb5efa911dd911734552ba65945d5dca21fec143f719
+        sha256: d2179bea66898b8e05a56d8c4b77214646297213e3ad3e1e5e82c46bddd9e57b
       - path: dataset/tasks/ccf-single-node-consistency/task-input/prompt.md
-        sha256: 8d9e9c15a112a4db700e5388f269225042bceed3fbe3278b1368be693500e00c
+        sha256: a049b023b2ae8844ded7b1091f63cb0046f580c8ad66b69208791bc449c71524
       - path: dataset/tasks/ccf-single-node-consistency/task-input/interface.yaml
         sha256: 049b8a959158306ea55a9ef8cfb86081fa4c6cdcffb7b9aff7cd32b83b6ea02c
 - task_id: cf1s-one-step-crash-consensus
   manifest_path: dataset/tasks/cf1s-one-step-crash-consensus/hidden-eval-data/manifest.yaml
-  manifest_sha256: 4b4d6dd64f591b094a4373e11a9e18b59e5cc5aa5464247fde8178343fa45343
+  manifest_sha256: 9a11cd37bcb396efc6535b6936130a5f71db78e618cb3b472046a0ae0ba37b47
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -2220,7 +2218,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cf1s-one-step-crash-consensus/hidden-eval-data/manifest.yaml
-        sha256: 4b4d6dd64f591b094a4373e11a9e18b59e5cc5aa5464247fde8178343fa45343
+        sha256: 9a11cd37bcb396efc6535b6936130a5f71db78e618cb3b472046a0ae0ba37b47
       - path: dataset/tasks/cf1s-one-step-crash-consensus/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/README.md
@@ -2244,9 +2242,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/cf1s-one-step-crash-consensus/hidden-eval-data/manifest.yaml
-        sha256: 4b4d6dd64f591b094a4373e11a9e18b59e5cc5aa5464247fde8178343fa45343
+        sha256: 9a11cd37bcb396efc6535b6936130a5f71db78e618cb3b472046a0ae0ba37b47
       - path: dataset/tasks/cf1s-one-step-crash-consensus/task-input/prompt.md
-        sha256: 9b63204aad018c887e5291558fea0c037ff1212ea68eade6de2b7491bc24f3f9
+        sha256: b6ba733ce37fd31ac3901ddef5ac3bafd74941315c2fe40cae116c5920c80e79
       - path: dataset/tasks/cf1s-one-step-crash-consensus/task-input/interface.yaml
         sha256: 9aec453a50bc68a2d9fea5e36aa66a4a8db474dcb5f2103f1544a1ece91ce577
 - task_id: chameneos-concurrency-game
@@ -2295,7 +2293,7 @@ tasks:
         sha256: 6d611a45a40ac4a6106ba1b65b4e80ca7c353ccb2879ab4d23496999400e3b7e
 - task_id: chang-roberts-apalache-instance
   manifest_path: dataset/tasks/chang-roberts-apalache-instance/hidden-eval-data/manifest.yaml
-  manifest_sha256: 4694577160d2c8e41b1da4d606cf32c88df120e57acb58c1a23fc53c9c6b267e
+  manifest_sha256: 8133cdd433e054964cdfd8a1e9c0ff2c5833d91ff7768d89dcc521ca46dd2a39
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -2306,7 +2304,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/chang-roberts-apalache-instance/hidden-eval-data/manifest.yaml
-        sha256: 4694577160d2c8e41b1da4d606cf32c88df120e57acb58c1a23fc53c9c6b267e
+        sha256: 8133cdd433e054964cdfd8a1e9c0ff2c5833d91ff7768d89dcc521ca46dd2a39
       - path: dataset/tasks/chang-roberts-apalache-instance/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/APChangRoberts.cfg
@@ -2332,9 +2330,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/chang-roberts-apalache-instance/hidden-eval-data/manifest.yaml
-        sha256: 4694577160d2c8e41b1da4d606cf32c88df120e57acb58c1a23fc53c9c6b267e
+        sha256: 8133cdd433e054964cdfd8a1e9c0ff2c5833d91ff7768d89dcc521ca46dd2a39
       - path: dataset/tasks/chang-roberts-apalache-instance/task-input/prompt.md
-        sha256: b2adc24b43cc7b675817514610fc0a9366a4da4cd3d583844b0db1d58f69dac8
+        sha256: 84d69ff94c3a501b28c9b1fc1c2b70e9fed48fd92b489de5fdedb356deaddabb
       - path: dataset/tasks/chang-roberts-apalache-instance/task-input/interface.yaml
         sha256: daae640c65c228a1dc60daff32581fa35b649f38ac1812f916649190e41787a6
 - task_id: chang-roberts-election
@@ -2383,7 +2381,7 @@ tasks:
         sha256: 895ecdd757cfb7ed9e0c247ebfc305281bb1d104166b0d9bf402bd975919fba6
 - task_id: chang-roberts-ring-election-checker
   manifest_path: dataset/tasks/chang-roberts-ring-election-checker/hidden-eval-data/manifest.yaml
-  manifest_sha256: cee309efe55978c096ba58cbe2d6f7f88c4ec536caae3eeae44acb4bf4d557dc
+  manifest_sha256: b95cbcf12a2058a0709301ee4e7e4f0ee5afc40c4138896fdab07624512f213e
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -2394,7 +2392,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/chang-roberts-ring-election-checker/hidden-eval-data/manifest.yaml
-        sha256: cee309efe55978c096ba58cbe2d6f7f88c4ec536caae3eeae44acb4bf4d557dc
+        sha256: b95cbcf12a2058a0709301ee4e7e4f0ee5afc40c4138896fdab07624512f213e
       - path: dataset/tasks/chang-roberts-ring-election-checker/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla
@@ -2420,9 +2418,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/chang-roberts-ring-election-checker/hidden-eval-data/manifest.yaml
-        sha256: cee309efe55978c096ba58cbe2d6f7f88c4ec536caae3eeae44acb4bf4d557dc
+        sha256: b95cbcf12a2058a0709301ee4e7e4f0ee5afc40c4138896fdab07624512f213e
       - path: dataset/tasks/chang-roberts-ring-election-checker/task-input/prompt.md
-        sha256: 0dde884c108633a1096d233908e8039122525d965641826abd3c718b1e4a7ad5
+        sha256: 295e743db166697a9182767b304a5a9cf5ec3691365a8294788105d6ee45f9a5
       - path: dataset/tasks/chang-roberts-ring-election-checker/task-input/interface.yaml
         sha256: cd662ae772b5ccfb667eb81f13912ff62b064941673ef733269d74737219d3cd
 - task_id: cigarette-smokers-synchronization
@@ -2471,7 +2469,7 @@ tasks:
         sha256: e8c0ac541348b48aa150c4f1c6f497892bbe72652a8a39724cabfa91e30ce68c
 - task_id: client-centric-two-phase-locking
   manifest_path: dataset/tasks/client-centric-two-phase-locking/hidden-eval-data/manifest.yaml
-  manifest_sha256: ae5c95816310496c08c7c68a7703e26152d5424aa08bd58eb990ee0ec66b2913
+  manifest_sha256: 9081556f291529aa374a00379933fae44e9fa51a9b27656e5f76590217342314
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -2482,7 +2480,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/client-centric-two-phase-locking/hidden-eval-data/manifest.yaml
-        sha256: ae5c95816310496c08c7c68a7703e26152d5424aa08bd58eb990ee0ec66b2913
+        sha256: 9081556f291529aa374a00379933fae44e9fa51a9b27656e5f76590217342314
       - path: dataset/tasks/client-centric-two-phase-locking/upstream/ClientCentric.tla
         sha256: a32bdc4931261cf05f2488f4a332411b319c7596201d1c763ed6fe92a1917980
       - path: dataset/tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla
@@ -2512,9 +2510,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/client-centric-two-phase-locking/hidden-eval-data/manifest.yaml
-        sha256: ae5c95816310496c08c7c68a7703e26152d5424aa08bd58eb990ee0ec66b2913
+        sha256: 9081556f291529aa374a00379933fae44e9fa51a9b27656e5f76590217342314
       - path: dataset/tasks/client-centric-two-phase-locking/task-input/prompt.md
-        sha256: e6dc9735cbad89c791fc7d80e9003b0fadb87dda5b6bd886a1e139b077c33dd4
+        sha256: 8ef49f6914dac70775533ed15410ceabf2d9c680a42abdd1511d871b8c8deadf
       - path: dataset/tasks/client-centric-two-phase-locking/task-input/interface.yaml
         sha256: 24a65db2864f5c977af942f2ee3c7246a395b3e753ff7a7c0853c0b0e5d24066
 - task_id: cometbft-light-client-accountability
@@ -2807,7 +2805,7 @@ tasks:
         sha256: 6a2635dc0a5a55b6b83a0d5079c97ee208657f085941e55b15872b1b385d51a9
 - task_id: cosmos-anomalies
   manifest_path: dataset/tasks/cosmos-anomalies/hidden-eval-data/manifest.yaml
-  manifest_sha256: a76b8c6a0f91d0443dbd01163d66a5a8a46a76e50cd609fc4ab9c73652107f38
+  manifest_sha256: a9b108c093dad8b91a74a2d3527b502f5323c06dce9f9416910d62e73b5bfbf8
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -2818,7 +2816,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/cosmos-anomalies/hidden-eval-data/manifest.yaml
-        sha256: a76b8c6a0f91d0443dbd01163d66a5a8a46a76e50cd609fc4ab9c73652107f38
+        sha256: a9b108c093dad8b91a74a2d3527b502f5323c06dce9f9416910d62e73b5bfbf8
       - path: dataset/tasks/cosmos-anomalies/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/cosmos-anomalies/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -2860,14 +2858,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/cosmos-anomalies/hidden-eval-data/manifest.yaml
-        sha256: a76b8c6a0f91d0443dbd01163d66a5a8a46a76e50cd609fc4ab9c73652107f38
+        sha256: a9b108c093dad8b91a74a2d3527b502f5323c06dce9f9416910d62e73b5bfbf8
       - path: dataset/tasks/cosmos-anomalies/task-input/prompt.md
-        sha256: 90e53ef4b5871cf78f7c1baffba301af915309a0539bd0d293dc7130afc6567a
+        sha256: 2b5b4d0277ea4c0e9bb683db8f8e34fea2678aa2487bf1a960c85fd82958fe9a
       - path: dataset/tasks/cosmos-anomalies/task-input/interface.yaml
         sha256: af61bd461ab737b8ef7553614b80a30ad19b1965ebfa98332df949dc325b7354
 - task_id: crash-fault-folklore-broadcast
   manifest_path: dataset/tasks/crash-fault-folklore-broadcast/hidden-eval-data/manifest.yaml
-  manifest_sha256: 7fb24a54053700a4ecb3fef323eec6c96a26002cb5360fa133618a98053e59f1
+  manifest_sha256: c77c11ae07ed0f6fa8634757b85c74c8ebe70ae95109f6bc2dece73b23af5675
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -2878,7 +2876,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/crash-fault-folklore-broadcast/hidden-eval-data/manifest.yaml
-        sha256: 7fb24a54053700a4ecb3fef323eec6c96a26002cb5360fa133618a98053e59f1
+        sha256: c77c11ae07ed0f6fa8634757b85c74c8ebe70ae95109f6bc2dece73b23af5675
       - path: dataset/tasks/crash-fault-folklore-broadcast/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/APbcastFolklore.cfg
@@ -2904,9 +2902,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/crash-fault-folklore-broadcast/hidden-eval-data/manifest.yaml
-        sha256: 7fb24a54053700a4ecb3fef323eec6c96a26002cb5360fa133618a98053e59f1
+        sha256: c77c11ae07ed0f6fa8634757b85c74c8ebe70ae95109f6bc2dece73b23af5675
       - path: dataset/tasks/crash-fault-folklore-broadcast/task-input/prompt.md
-        sha256: bb294f55d788ea8982df686b7b259e0540244f8c5db0fffd63f5fae1ce212fb4
+        sha256: c24d9c47b7d77245cf9b6841d785a5aa62ec85734b81ce49d647888469f8079b
       - path: dataset/tasks/crash-fault-folklore-broadcast/task-input/interface.yaml
         sha256: b94a40a48bc10a4487e871448c26fdc117e97bd0a2d1c5dbb2ac19dc8598dd4a
 - task_id: dfinity-ckbtc
@@ -3253,7 +3251,7 @@ tasks:
         sha256: e6af573df02da9833c40e89e563d6ec685b08791c748cf27fedaf87e3329c845
 - task_id: dfinity-sns-swap
   manifest_path: dataset/tasks/dfinity-sns-swap/hidden-eval-data/manifest.yaml
-  manifest_sha256: 41e3d99de75bcb793a21223450d1638facd7632d413841427e95e570027de73b
+  manifest_sha256: 520d8a2f242dffdd386ef19b23f945611636741a84ad3c34f207bdbb87105386
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -3264,7 +3262,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/dfinity-sns-swap/hidden-eval-data/manifest.yaml
-        sha256: 41e3d99de75bcb793a21223450d1638facd7632d413841427e95e570027de73b
+        sha256: 520d8a2f242dffdd386ef19b23f945611636741a84ad3c34f207bdbb87105386
       - path: dataset/tasks/dfinity-sns-swap/upstream/LICENSE
         sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
       - path: dataset/tasks/dfinity-sns-swap/upstream/README.md
@@ -3298,9 +3296,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/dfinity-sns-swap/hidden-eval-data/manifest.yaml
-        sha256: 41e3d99de75bcb793a21223450d1638facd7632d413841427e95e570027de73b
+        sha256: 520d8a2f242dffdd386ef19b23f945611636741a84ad3c34f207bdbb87105386
       - path: dataset/tasks/dfinity-sns-swap/task-input/prompt.md
-        sha256: 1bacb272ee2765cb10ea93c15b226ae51ee04abb0760a66acf917ee136af9930
+        sha256: fe2b416e43a72e4ec510f1e767a4c04f4a33d6e664280673719183b903c0266a
       - path: dataset/tasks/dfinity-sns-swap/task-input/interface.yaml
         sha256: 2b1c8c13ee6dc88a7ee8f09211c838a64d96fdddefc3a84a70d4db838463da46
 - task_id: dfinity-subnet-splitting-v1
@@ -3851,7 +3849,7 @@ tasks:
         sha256: e0fd2c7949ba9b0f7b086583504ac1543485225cd2bfb43861a1d74c5e8cfda1
 - task_id: distributed-spanning-tree
   manifest_path: dataset/tasks/distributed-spanning-tree/hidden-eval-data/manifest.yaml
-  manifest_sha256: fe92bc9e1bb3475f96e12840b6c0f3220073e7ed9d970381a09d1e20b48e0d7f
+  manifest_sha256: 9b9bd2075269e622a7cfc278e81e0f17d7bfa58683f3aa0d9981259810571070
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -3862,7 +3860,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/distributed-spanning-tree/hidden-eval-data/manifest.yaml
-        sha256: fe92bc9e1bb3475f96e12840b6c0f3220073e7ed9d970381a09d1e20b48e0d7f
+        sha256: 9b9bd2075269e622a7cfc278e81e0f17d7bfa58683f3aa0d9981259810571070
       - path: dataset/tasks/distributed-spanning-tree/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.cfg
@@ -3888,14 +3886,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/distributed-spanning-tree/hidden-eval-data/manifest.yaml
-        sha256: fe92bc9e1bb3475f96e12840b6c0f3220073e7ed9d970381a09d1e20b48e0d7f
+        sha256: 9b9bd2075269e622a7cfc278e81e0f17d7bfa58683f3aa0d9981259810571070
       - path: dataset/tasks/distributed-spanning-tree/task-input/prompt.md
-        sha256: ddf0bbb1a24894a5124dbaaf8ea51c7e7967c9cb8576b98bd7cdd107fd31939a
+        sha256: 86b7349154c33f060a9b3843835a49a2548c53d682eb60c95491bdd29d326617
       - path: dataset/tasks/distributed-spanning-tree/task-input/interface.yaml
         sha256: b65fead6546d2f7c497169a272b337c0d4faa9f0d8ecfd40d96fdc453182846e
 - task_id: echo-wave-checker
   manifest_path: dataset/tasks/echo-wave-checker/hidden-eval-data/manifest.yaml
-  manifest_sha256: 37994b1227616b9b844d803c6362dc7305d7b6546dffc06f3c8e10595ad49a14
+  manifest_sha256: 4b9a4e9eac42b0f6c5ff1147fc946a1f65cc892fe83e29b01f4bcd866bdf7a67
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -3906,7 +3904,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/echo-wave-checker/hidden-eval-data/manifest.yaml
-        sha256: 37994b1227616b9b844d803c6362dc7305d7b6546dffc06f3c8e10595ad49a14
+        sha256: 4b9a4e9eac42b0f6c5ff1147fc946a1f65cc892fe83e29b01f4bcd866bdf7a67
       - path: dataset/tasks/echo-wave-checker/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/echo-wave-checker/upstream/specifications/echo/Echo.tla
@@ -3934,9 +3932,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/echo-wave-checker/hidden-eval-data/manifest.yaml
-        sha256: 37994b1227616b9b844d803c6362dc7305d7b6546dffc06f3c8e10595ad49a14
+        sha256: 4b9a4e9eac42b0f6c5ff1147fc946a1f65cc892fe83e29b01f4bcd866bdf7a67
       - path: dataset/tasks/echo-wave-checker/task-input/prompt.md
-        sha256: 195286bd2e5cf636dee56f1e25d2d3bb68a0df4928b7e841a5d16d4db468eab8
+        sha256: 0b458b259e0510966cb49b706bff11e8fdbdc3518fb6c25744f4a55335c94ef7
       - path: dataset/tasks/echo-wave-checker/task-input/interface.yaml
         sha256: b352616d9e47aaff5a4dd958bfbc7061d1e2ad08bea0b152429596929d8029f7
 - task_id: etcd-raft-model-checking
@@ -4145,7 +4143,7 @@ tasks:
         sha256: 37360d7aeb824735fb9fb57256b1ce46ab7b886abd06260d23d1e8867969fe5a
 - task_id: ewd840-apalache-instance
   manifest_path: dataset/tasks/ewd840-apalache-instance/hidden-eval-data/manifest.yaml
-  manifest_sha256: 893668d7a1b9185e32077512dd75e12784e19c54484ccb6c1dad5c98144e355d
+  manifest_sha256: 0625a454e6b31109de5442db79f98ae19c8457a510406dccec41941d0a403618
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -4156,7 +4154,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ewd840-apalache-instance/hidden-eval-data/manifest.yaml
-        sha256: 893668d7a1b9185e32077512dd75e12784e19c54484ccb6c1dad5c98144e355d
+        sha256: 0625a454e6b31109de5442db79f98ae19c8457a510406dccec41941d0a403618
       - path: dataset/tasks/ewd840-apalache-instance/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.cfg
@@ -4184,9 +4182,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ewd840-apalache-instance/hidden-eval-data/manifest.yaml
-        sha256: 893668d7a1b9185e32077512dd75e12784e19c54484ccb6c1dad5c98144e355d
+        sha256: 0625a454e6b31109de5442db79f98ae19c8457a510406dccec41941d0a403618
       - path: dataset/tasks/ewd840-apalache-instance/task-input/prompt.md
-        sha256: 520a1710c48e1f52cd7e4c16299c20b66f9af82d99d8b880e9b58b4c7cc03fd4
+        sha256: d108f576a73d9a2c6e95eb4045ff65c77c0a517edde03815f8591eb1e31a3bf5
       - path: dataset/tasks/ewd840-apalache-instance/task-input/interface.yaml
         sha256: 626cf0a8f98c741d44e0fa4cdde793321f0e87295f892f27ee2a68f9695f8953
 - task_id: ewd840-json-trace-export
@@ -4235,7 +4233,7 @@ tasks:
         sha256: 237291045e20ded3423c7ddc47b55a5aa077e646e7bbecaf30df436159e6382c
 - task_id: ewd840-ring-termination
   manifest_path: dataset/tasks/ewd840-ring-termination/hidden-eval-data/manifest.yaml
-  manifest_sha256: e2f93bdaf9f3c748ae419de1a83de7f8c56ed9e9aa93265b62818e85f74934e2
+  manifest_sha256: 61f547914fdffc869e80cccb32e27cc7000b809d6f51bc94257796445f1bc451
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -4246,7 +4244,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ewd840-ring-termination/hidden-eval-data/manifest.yaml
-        sha256: e2f93bdaf9f3c748ae419de1a83de7f8c56ed9e9aa93265b62818e85f74934e2
+        sha256: 61f547914fdffc869e80cccb32e27cc7000b809d6f51bc94257796445f1bc451
       - path: dataset/tasks/ewd840-ring-termination/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.cfg
@@ -4272,9 +4270,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ewd840-ring-termination/hidden-eval-data/manifest.yaml
-        sha256: e2f93bdaf9f3c748ae419de1a83de7f8c56ed9e9aa93265b62818e85f74934e2
+        sha256: 61f547914fdffc869e80cccb32e27cc7000b809d6f51bc94257796445f1bc451
       - path: dataset/tasks/ewd840-ring-termination/task-input/prompt.md
-        sha256: b364f1d499f3e75ee22dcada1bf0510a7b9165358b7af9118ddadd6ff4981c6f
+        sha256: 540a1a2d0ba75afed66777be91bfd5c1b07dad20ee2e90f8cb7c851d22b0e46e
       - path: dataset/tasks/ewd840-ring-termination/task-input/interface.yaml
         sha256: d405c6247546a424623a04fbf8539ff9cb42418a24cbed4e4a36631f390290c5
 - task_id: flexible-raft
@@ -4321,7 +4319,7 @@ tasks:
         sha256: 279832c73095f33ccc5b4cf508c0475b51f9d110b6da4a2c5150593f38244866
 - task_id: fortress-rollback-input-queue
   manifest_path: dataset/tasks/fortress-rollback-input-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: ee178d6508d5541a0962077b1c26f6af75fe0d2de4a0f69cb8179397d31fc7cd
+  manifest_sha256: 0565699f09042c6740e9798028afa57405300486989fa4348f9e9c926296bfe3
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -4332,7 +4330,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/fortress-rollback-input-queue/hidden-eval-data/manifest.yaml
-        sha256: ee178d6508d5541a0962077b1c26f6af75fe0d2de4a0f69cb8179397d31fc7cd
+        sha256: 0565699f09042c6740e9798028afa57405300486989fa4348f9e9c926296bfe3
       - path: dataset/tasks/fortress-rollback-input-queue/upstream/LICENSE-MIT
         sha256: 508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1
       - path: dataset/tasks/fortress-rollback-input-queue/upstream/docs/architecture.md
@@ -4352,8 +4350,8 @@ tasks:
       - path: dataset/tasks/fortress-rollback-input-queue/analysis/bounded-execution.yaml
         sha256: 4da09ca109d864db11fe3bfc6bcaba9b81df5fc14765447cd414338deec8dbe8
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/fortress-rollback-input-queue/analysis/bounded-behavior-comparison.yaml
         sha256: 6954b42ee68e082f46ae2e4c95507389c8ab0950f6315732c935fdf8e27f6cc7
@@ -4362,9 +4360,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/fortress-rollback-input-queue/hidden-eval-data/manifest.yaml
-        sha256: ee178d6508d5541a0962077b1c26f6af75fe0d2de4a0f69cb8179397d31fc7cd
+        sha256: 0565699f09042c6740e9798028afa57405300486989fa4348f9e9c926296bfe3
       - path: dataset/tasks/fortress-rollback-input-queue/task-input/prompt.md
-        sha256: 3cae88d9fa972595035bb68d16b21bf85512ecbb52a2e7339caf41cd4674040a
+        sha256: 6f3daed62556a5d3854757c3ed3cbd7d596d1e4ab7ddfafed04a9a2246a2cfb8
       - path: dataset/tasks/fortress-rollback-input-queue/task-input/interface.yaml
         sha256: 4794e3abb363d0a428d7adda6a8bbe6feb2832ca0794395e8dc8f91641c3e458
 - task_id: hazmat-secret-store-recovery
@@ -4457,7 +4455,7 @@ tasks:
         sha256: 7cfde5111e13245e5480de24c5c495807746071ea783191094173dae213a5ed5
 - task_id: julia-scheduler-wakeup
   manifest_path: dataset/tasks/julia-scheduler-wakeup/hidden-eval-data/manifest.yaml
-  manifest_sha256: b7e85dfc7b12763cfd5a612a147783188dca4ab4ad788f1c5a282c838abeb234
+  manifest_sha256: ff065acd3d63d9ee85cc22b96a3fe4b1b7994d503b5e3eabe35c24064cd1bc02
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -4468,7 +4466,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/julia-scheduler-wakeup/hidden-eval-data/manifest.yaml
-        sha256: b7e85dfc7b12763cfd5a612a147783188dca4ab4ad788f1c5a282c838abeb234
+        sha256: ff065acd3d63d9ee85cc22b96a3fe4b1b7994d503b5e3eabe35c24064cd1bc02
       - path: dataset/tasks/julia-scheduler-wakeup/upstream/LICENSE.md
         sha256: 590d71f5c9696d9a93bdace9183cde676a617e841e0862f3b59f8c9f428cfe82
       - path: dataset/tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup.md
@@ -4494,9 +4492,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/julia-scheduler-wakeup/hidden-eval-data/manifest.yaml
-        sha256: b7e85dfc7b12763cfd5a612a147783188dca4ab4ad788f1c5a282c838abeb234
+        sha256: ff065acd3d63d9ee85cc22b96a3fe4b1b7994d503b5e3eabe35c24064cd1bc02
       - path: dataset/tasks/julia-scheduler-wakeup/task-input/prompt.md
-        sha256: 8077fe5073a81cabb5492b305a40444066201fbd128b4bfd8ac289ceb8301b1c
+        sha256: 3f5566263ebef0a5416ab6389c2bfcf8f5ef9637c10a232394a342c7094bfcee
       - path: dataset/tasks/julia-scheduler-wakeup/task-input/interface.yaml
         sha256: 0c94b9540e454bc54c8e53b6ce9d97355b4d9d18ac393f9aad93a4e154e41290
 - task_id: kafka-consumer-group-kip-848
@@ -5089,7 +5087,7 @@ tasks:
         sha256: cc939ed8adbf1225d4deaeb7af586d636238390a3dea183f54a1a58deab3a72a
 - task_id: kayadb-wal-crash-recovery
   manifest_path: dataset/tasks/kayadb-wal-crash-recovery/hidden-eval-data/manifest.yaml
-  manifest_sha256: 395defbfb9e31527794c88f13bbfdf03e4a5cf4830b3004fc207cc2daba46196
+  manifest_sha256: 3f8febcd6e85144e90c3f1ddc4f05e83548824ac57ca9c03d0fbb8cc29a6cc32
   domain: concurrent
   category: persistent_recoverable_concurrency
   split: unassigned
@@ -5100,7 +5098,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/kayadb-wal-crash-recovery/hidden-eval-data/manifest.yaml
-        sha256: 395defbfb9e31527794c88f13bbfdf03e4a5cf4830b3004fc207cc2daba46196
+        sha256: 3f8febcd6e85144e90c3f1ddc4f05e83548824ac57ca9c03d0fbb8cc29a6cc32
       - path: dataset/tasks/kayadb-wal-crash-recovery/upstream/LICENSE-APACHE
         sha256: 10521d389680830a90bfe3ba3a05f09668c4c30eccd0244e5c5621119251a5ab
       - path: dataset/tasks/kayadb-wal-crash-recovery/upstream/README.md
@@ -5126,9 +5124,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/kayadb-wal-crash-recovery/hidden-eval-data/manifest.yaml
-        sha256: 395defbfb9e31527794c88f13bbfdf03e4a5cf4830b3004fc207cc2daba46196
+        sha256: 3f8febcd6e85144e90c3f1ddc4f05e83548824ac57ca9c03d0fbb8cc29a6cc32
       - path: dataset/tasks/kayadb-wal-crash-recovery/task-input/prompt.md
-        sha256: e981b302ec7a6f6c631e27f5499605435c53ca9b46f6348dc951b438f09cbbf3
+        sha256: 817ae422f349616dfdb8974d00ffe394a5eb2641a5f9a2e5e5aa45eb27e343b7
       - path: dataset/tasks/kayadb-wal-crash-recovery/task-input/interface.yaml
         sha256: 16397e61ac0fae96ca9aafd144d52253669a38617eb4a3a9d5bdb0e6c736a6b5
 - task_id: kraft-pull-raft
@@ -5311,7 +5309,7 @@ tasks:
         sha256: 2e9a7dc1a099403646be3a1619b3a731ddeecb2ef38e9ae0de6c17ab7c459023
 - task_id: lamport-fast-mutual-exclusion
   manifest_path: dataset/tasks/lamport-fast-mutual-exclusion/hidden-eval-data/manifest.yaml
-  manifest_sha256: 761d5ad95a4338fc93fadd444c59ce0a1db038c94e0ed71acde0cb450fda5e9f
+  manifest_sha256: 3692434de27ddb65ef2f74dd201b95ccc373d2406bdc56f2ae45340d10d61911
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -5322,7 +5320,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/lamport-fast-mutual-exclusion/hidden-eval-data/manifest.yaml
-        sha256: 761d5ad95a4338fc93fadd444c59ce0a1db038c94e0ed71acde0cb450fda5e9f
+        sha256: 3692434de27ddb65ef2f74dd201b95ccc373d2406bdc56f2ae45340d10d61911
       - path: dataset/tasks/lamport-fast-mutual-exclusion/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla
@@ -5350,9 +5348,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/lamport-fast-mutual-exclusion/hidden-eval-data/manifest.yaml
-        sha256: 761d5ad95a4338fc93fadd444c59ce0a1db038c94e0ed71acde0cb450fda5e9f
+        sha256: 3692434de27ddb65ef2f74dd201b95ccc373d2406bdc56f2ae45340d10d61911
       - path: dataset/tasks/lamport-fast-mutual-exclusion/task-input/prompt.md
-        sha256: 103cfa93de5a005e3f9f09a1adf97b0cd2b528ec29841d4c0a969605e4735097
+        sha256: 7c61c9d3f35648865e7525f9343af39f275cc4cc3e87a0eda7570708c05bfea2
       - path: dataset/tasks/lamport-fast-mutual-exclusion/task-input/interface.yaml
         sha256: 39b610c67f9b2f2ec9cbbb20c7cce5183e8b6e5def3d9586549c49f30b72ef2f
 - task_id: linux-qspinlock
@@ -5445,7 +5443,7 @@ tasks:
         sha256: 575dc5d88456828ed8640dab79db5fb34e2b96a4776926d6a573eca3a2024196
 - task_id: lock-history-prophecy-refinement
   manifest_path: dataset/tasks/lock-history-prophecy-refinement/hidden-eval-data/manifest.yaml
-  manifest_sha256: e50ca9356221338d659d85209ee54c25c48f83f957fd87f0f6766791b43baa55
+  manifest_sha256: 149e9b3d0863849c915dd07d1f807d6715ff618901c594961e82c6781c99f870
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -5456,7 +5454,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/lock-history-prophecy-refinement/hidden-eval-data/manifest.yaml
-        sha256: e50ca9356221338d659d85209ee54c25c48f83f957fd87f0f6766791b43baa55
+        sha256: 149e9b3d0863849c915dd07d1f807d6715ff618901c594961e82c6781c99f870
       - path: dataset/tasks/lock-history-prophecy-refinement/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla
@@ -5492,14 +5490,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/lock-history-prophecy-refinement/hidden-eval-data/manifest.yaml
-        sha256: e50ca9356221338d659d85209ee54c25c48f83f957fd87f0f6766791b43baa55
+        sha256: 149e9b3d0863849c915dd07d1f807d6715ff618901c594961e82c6781c99f870
       - path: dataset/tasks/lock-history-prophecy-refinement/task-input/prompt.md
-        sha256: 3e9b16ebc1a7ac860794307261cbdbfb7a150e2875fc0b81ad2adfc962be3203
+        sha256: 2e00733dfafc9bbe0299b28988d63a2b0fe805fe51b4a8a0c3757abbb200790a
       - path: dataset/tasks/lock-history-prophecy-refinement/task-input/interface.yaml
         sha256: a2cd22e45867af42e3a2c3eb9bce57b469e9ceb43aabcdf56a6502172e808b18
 - task_id: minimalstdlib-lockfree-skiplist-reclamation
   manifest_path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/hidden-eval-data/manifest.yaml
-  manifest_sha256: 5f111b8f9f984cc967c502650332795d4c7be18c5984b18065e32beb7c0256e1
+  manifest_sha256: 93ad655f468cb2f63512851a9a3c5f319c5a9cbd5614b6439058348950d38249
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -5510,7 +5508,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/hidden-eval-data/manifest.yaml
-        sha256: 5f111b8f9f984cc967c502650332795d4c7be18c5984b18065e32beb7c0256e1
+        sha256: 93ad655f468cb2f63512851a9a3c5f319c5a9cbd5614b6439058348950d38249
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/LICENSE
         sha256: 883e44b1aecd3acededfc713102bc63785b67949b4cc94fd4c13a55138b9c340
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
@@ -5542,14 +5540,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/hidden-eval-data/manifest.yaml
-        sha256: 5f111b8f9f984cc967c502650332795d4c7be18c5984b18065e32beb7c0256e1
+        sha256: 93ad655f468cb2f63512851a9a3c5f319c5a9cbd5614b6439058348950d38249
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task-input/prompt.md
-        sha256: 97516fc867c656cd75a8d83d4cbe6b2eebf7baa2a7d91475fd4226ea6c4a68a2
+        sha256: ad1f5c04e2dac76ba5932556d6c73fafc9b7147d8e42855645c9a6899b2dfd3b
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task-input/interface.yaml
         sha256: 1627ade1dac907a27b3a34a92044e11dfe75b66c65f8ff7fada7059161bab9f5
 - task_id: mongodb-range-deletion-secondary-safety
   manifest_path: dataset/tasks/mongodb-range-deletion-secondary-safety/hidden-eval-data/manifest.yaml
-  manifest_sha256: d93525fa0028c5056c0dc4d54081d277941ee4beedb3073b682b0a700746a2b3
+  manifest_sha256: ca1294980ded536ea5210bac81aee5cfad1bcbf8fb271d36c89b1b0f525e4b65
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -5560,7 +5558,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/hidden-eval-data/manifest.yaml
-        sha256: d93525fa0028c5056c0dc4d54081d277941ee4beedb3073b682b0a700746a2b3
+        sha256: ca1294980ded536ea5210bac81aee5cfad1bcbf8fb271d36c89b1b0f525e4b65
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/README.md
         sha256: c1647877a97e7bca0612cd87dfdd6e578c008f80ea05c81862dd7d9d03e5e743
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
@@ -5586,14 +5584,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/hidden-eval-data/manifest.yaml
-        sha256: d93525fa0028c5056c0dc4d54081d277941ee4beedb3073b682b0a700746a2b3
+        sha256: ca1294980ded536ea5210bac81aee5cfad1bcbf8fb271d36c89b1b0f525e4b65
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/task-input/prompt.md
-        sha256: 1a7b20b2a6ab3304696fc712913dab2240b3b1b7fbef36733745819d365336fa
+        sha256: c2e4ce1dce8e685b6ad659fe6e0518afa84d40092cff63de8dec886648b478f5
       - path: dataset/tasks/mongodb-range-deletion-secondary-safety/task-input/interface.yaml
         sha256: 584e77ca923b73d0663ced19106fdb62ee8aa7915f10656f63c7d3401690299f
 - task_id: mpmc-condition-variable-queue
   manifest_path: dataset/tasks/mpmc-condition-variable-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: da9ca7eea4891da9626e5cbe1b63ab65c04cb07b8450462cfb9a6dc1eb651dd2
+  manifest_sha256: 1fe62dfeec7a87dfaea502caef5f41a267834a51b9e2d06b82e05afc6522c3f0
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -5604,7 +5602,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/mpmc-condition-variable-queue/hidden-eval-data/manifest.yaml
-        sha256: da9ca7eea4891da9626e5cbe1b63ab65c04cb07b8450462cfb9a6dc1eb651dd2
+        sha256: 1fe62dfeec7a87dfaea502caef5f41a267834a51b9e2d06b82e05afc6522c3f0
       - path: dataset/tasks/mpmc-condition-variable-queue/upstream/LICENSE
         sha256: c4bacd0ee0cec1269ce3512d83ee73db15040b11478a7aca69dac1a0bb45788a
       - path: dataset/tasks/mpmc-condition-variable-queue/upstream/mpmc-queue/README.md
@@ -5628,9 +5626,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/mpmc-condition-variable-queue/hidden-eval-data/manifest.yaml
-        sha256: da9ca7eea4891da9626e5cbe1b63ab65c04cb07b8450462cfb9a6dc1eb651dd2
+        sha256: 1fe62dfeec7a87dfaea502caef5f41a267834a51b9e2d06b82e05afc6522c3f0
       - path: dataset/tasks/mpmc-condition-variable-queue/task-input/prompt.md
-        sha256: 210c15c66390ff77598bd15259ffdfd0c03efa6c21fb0d245e85fb912ab1f347
+        sha256: e9480d5b884674cb5945718c1f09d2a51b0108d89cc19bd1e6cb06bb5c63e0ff
       - path: dataset/tasks/mpmc-condition-variable-queue/task-input/interface.yaml
         sha256: 2e1d0165decc704036a3595fd9f825bae3c1f99e6acd1ae1249670eade9d47b0
 - task_id: multiple-consumer-single-producer-queue
@@ -5679,7 +5677,7 @@ tasks:
         sha256: ff894ce3fe68eca458874e30428915c74cdc02b9755b3a3f7d66053fd99caf75
 - task_id: mvcc-transaction-termination
   manifest_path: dataset/tasks/mvcc-transaction-termination/hidden-eval-data/manifest.yaml
-  manifest_sha256: a55dc305c27c5aa63a48cdc34b78db3bc70e35ae0cd6057fc941539a805d16ff
+  manifest_sha256: 93eccecf164ba47f3fa123adcdecd853ac96ecce93bbe49b98174da088e11fc2
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -5690,7 +5688,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/mvcc-transaction-termination/hidden-eval-data/manifest.yaml
-        sha256: a55dc305c27c5aa63a48cdc34b78db3bc70e35ae0cd6057fc941539a805d16ff
+        sha256: 93eccecf164ba47f3fa123adcdecd853ac96ecce93bbe49b98174da088e11fc2
       - path: dataset/tasks/mvcc-transaction-termination/upstream/LICENSE
         sha256: a8cb5681fa92ebdb720f0bb7a6a2471bd556c3dfd5f032a7b925882af16b2cc5
       - path: dataset/tasks/mvcc-transaction-termination/upstream/MCMVCC.cfg
@@ -5718,14 +5716,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/mvcc-transaction-termination/hidden-eval-data/manifest.yaml
-        sha256: a55dc305c27c5aa63a48cdc34b78db3bc70e35ae0cd6057fc941539a805d16ff
+        sha256: 93eccecf164ba47f3fa123adcdecd853ac96ecce93bbe49b98174da088e11fc2
       - path: dataset/tasks/mvcc-transaction-termination/task-input/prompt.md
-        sha256: d064a67154d880ca5fc52d462041e3397f98edabe493d476926af0bebe75eb74
+        sha256: 73ba6c8e848d900b2cc62ff980eb72d8b0f5fef729409b271aec76a1cdc361a7
       - path: dataset/tasks/mvcc-transaction-termination/task-input/interface.yaml
         sha256: c60b6e490dda4d9dbfb9ae6d62985f9e6eb5a84ab01bbc0b2489a2f68264530a
 - task_id: nbacg-failure-sensitive-atomic-commit
   manifest_path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/hidden-eval-data/manifest.yaml
-  manifest_sha256: 3050b9bb6eee09295a457d608dbdc87998db48aa9c5db1acb679060af4405029
+  manifest_sha256: d1f8f54b16a7f98dbb149f51772f69386d054681468ac5577a524e8c0d0002f4
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -5736,7 +5734,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/hidden-eval-data/manifest.yaml
-        sha256: 3050b9bb6eee09295a457d608dbdc87998db48aa9c5db1acb679060af4405029
+        sha256: d1f8f54b16a7f98dbb149f51772f69386d054681468ac5577a524e8c0d0002f4
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/README.md
@@ -5760,14 +5758,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/hidden-eval-data/manifest.yaml
-        sha256: 3050b9bb6eee09295a457d608dbdc87998db48aa9c5db1acb679060af4405029
+        sha256: d1f8f54b16a7f98dbb149f51772f69386d054681468ac5577a524e8c0d0002f4
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/task-input/prompt.md
-        sha256: 88aedf258294f6a59e145a5adcb4ab031c8a2d71448fab54bf09ef03b935e47c
+        sha256: 418be8449a786b452687eba1c9bfcaadf5fbc531308026ee3c85f230840f57b1
       - path: dataset/tasks/nbacg-failure-sensitive-atomic-commit/task-input/interface.yaml
         sha256: decb3fd02dda8d88cd5a5323bd13d6f7ac46d1600b877f28c1655544150a103f
 - task_id: nonblocking-atomic-commit
   manifest_path: dataset/tasks/nonblocking-atomic-commit/hidden-eval-data/manifest.yaml
-  manifest_sha256: 8139fe95520e3ae5e831348e87064ea4da70482866872f84f548bc18ba790a9b
+  manifest_sha256: 1a3bc5c93c882cf6b6321f14c191475e5007da8e799dd5fdd137b2e62215eed5
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -5778,7 +5776,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/nonblocking-atomic-commit/hidden-eval-data/manifest.yaml
-        sha256: 8139fe95520e3ae5e831348e87064ea4da70482866872f84f548bc18ba790a9b
+        sha256: 1a3bc5c93c882cf6b6321f14c191475e5007da8e799dd5fdd137b2e62215eed5
       - path: dataset/tasks/nonblocking-atomic-commit/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla
@@ -5806,14 +5804,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/nonblocking-atomic-commit/hidden-eval-data/manifest.yaml
-        sha256: 8139fe95520e3ae5e831348e87064ea4da70482866872f84f548bc18ba790a9b
+        sha256: 1a3bc5c93c882cf6b6321f14c191475e5007da8e799dd5fdd137b2e62215eed5
       - path: dataset/tasks/nonblocking-atomic-commit/task-input/prompt.md
-        sha256: fad8e6e29d9f79a577efdab88456a784c4cf41afd596704e9dadb574ffff82e1
+        sha256: 4d595aa717807946dbbf696a282754f7f507738e0d05c6e2d99633984e42446e
       - path: dataset/tasks/nonblocking-atomic-commit/task-input/interface.yaml
         sha256: 3326d63bbd31c1f3038c15ebc6b24e3ab123df9df264b45f8af5bd2ed38ae93f
 - task_id: nonblocking-atomic-commit-state-model
   manifest_path: dataset/tasks/nonblocking-atomic-commit-state-model/hidden-eval-data/manifest.yaml
-  manifest_sha256: 85da67415a07b5468e1d8d271da2808035e27486ae6509a42728edb491ddbcf0
+  manifest_sha256: 39edab0408d13fead5ee334458507209051655568c1816be99b41eb94be622c7
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -5824,7 +5822,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/hidden-eval-data/manifest.yaml
-        sha256: 85da67415a07b5468e1d8d271da2808035e27486ae6509a42728edb491ddbcf0
+        sha256: 39edab0408d13fead5ee334458507209051655568c1816be99b41eb94be622c7
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB.tla
@@ -5850,9 +5848,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/hidden-eval-data/manifest.yaml
-        sha256: 85da67415a07b5468e1d8d271da2808035e27486ae6509a42728edb491ddbcf0
+        sha256: 39edab0408d13fead5ee334458507209051655568c1816be99b41eb94be622c7
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/task-input/prompt.md
-        sha256: 93aa9827774fa4f076212421d4f1210b0e2ab04f8ba7644075132e68e9710261
+        sha256: 898d9e0196b8c7d74e57ec1ff1eeb6dfa6bea6a9b76a0417691ba9954d587c11
       - path: dataset/tasks/nonblocking-atomic-commit-state-model/task-input/interface.yaml
         sha256: 04fa4420a61ca4999a3d002ce5aca139b8cdf2bcf7ec0db9cb78544dcd67e1c9
 - task_id: one-communication-step-consensus
@@ -5985,7 +5983,7 @@ tasks:
         sha256: 6171571d1c61992cb7f085163bb4f70b5854f10144c4bc7f588730bcf743ac58
 - task_id: parallel-misra-reachability
   manifest_path: dataset/tasks/parallel-misra-reachability/hidden-eval-data/manifest.yaml
-  manifest_sha256: 16e9f20314e94669ec24f01cf3c710691264a9f5f6abfce152f0f1e0d971a510
+  manifest_sha256: b6ba19cab835854574fd4fad5b33ca1cc2906bae32efb0520142a601ad4b33a8
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -5996,7 +5994,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/parallel-misra-reachability/hidden-eval-data/manifest.yaml
-        sha256: 16e9f20314e94669ec24f01cf3c710691264a9f5f6abfce152f0f1e0d971a510
+        sha256: b6ba19cab835854574fd4fad5b33ca1cc2906bae32efb0520142a601ad4b33a8
       - path: dataset/tasks/parallel-misra-reachability/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.cfg
@@ -6026,14 +6024,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/parallel-misra-reachability/hidden-eval-data/manifest.yaml
-        sha256: 16e9f20314e94669ec24f01cf3c710691264a9f5f6abfce152f0f1e0d971a510
+        sha256: b6ba19cab835854574fd4fad5b33ca1cc2906bae32efb0520142a601ad4b33a8
       - path: dataset/tasks/parallel-misra-reachability/task-input/prompt.md
-        sha256: b9bccc33bbe91f991329d66578d4abfadc37ef8b596cbeaeb5ede285e3e6136d
+        sha256: 785d37bcaa646cdd331d066ad7ed54736c061858ca4f560546c1e4a6b311e672
       - path: dataset/tasks/parallel-misra-reachability/task-input/interface.yaml
         sha256: 5fc90e410503ca092b9ba5ac6617d4214c8d67e862f1027c2b42ee1b00c1be5d
 - task_id: paxos-commit-protocol
   manifest_path: dataset/tasks/paxos-commit-protocol/hidden-eval-data/manifest.yaml
-  manifest_sha256: 45a85314b333c220cc4c5c714a73eae7bbd6911a64b9e24b181b0142922f6123
+  manifest_sha256: e53b82d7977541ea94aec7b5e82bcb9ccf9f4bc6cb467233602bdd116062086f
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6044,7 +6042,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/paxos-commit-protocol/hidden-eval-data/manifest.yaml
-        sha256: 45a85314b333c220cc4c5c714a73eae7bbd6911a64b9e24b181b0142922f6123
+        sha256: e53b82d7977541ea94aec7b5e82bcb9ccf9f4bc6cb467233602bdd116062086f
       - path: dataset/tasks/paxos-commit-protocol/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.cfg
@@ -6062,8 +6060,8 @@ tasks:
       - path: dataset/tasks/paxos-commit-protocol/analysis/bounded-execution.yaml
         sha256: 246b7aa2796c1d80f56435fd731a8ec977a743b16a60d04e089c9f6e8e3fec46
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/paxos-commit-protocol/analysis/bounded-behavior-comparison.yaml
         sha256: 4eb6e567d8d2dd9b0c378a1f20f15c0ef68c032a00ef26469e60011ef80f27ca
@@ -6072,14 +6070,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/paxos-commit-protocol/hidden-eval-data/manifest.yaml
-        sha256: 45a85314b333c220cc4c5c714a73eae7bbd6911a64b9e24b181b0142922f6123
+        sha256: e53b82d7977541ea94aec7b5e82bcb9ccf9f4bc6cb467233602bdd116062086f
       - path: dataset/tasks/paxos-commit-protocol/task-input/prompt.md
-        sha256: 7c64fda6d7c0f7d734b68e35c326b823dbe28f3d98ec3e4b195fbea258d28575
+        sha256: bbe1f9832ff36bf68a42be943794612a0bb908f48faad3882d5a2a880c77be85
       - path: dataset/tasks/paxos-commit-protocol/task-input/interface.yaml
         sha256: 48e452f33fe19d875b970adef996cb3e8cedc57958baad50eb3e96199878fa35
 - task_id: paxos-model-checker
   manifest_path: dataset/tasks/paxos-model-checker/hidden-eval-data/manifest.yaml
-  manifest_sha256: 1bab8f21446ed658ce4fec197c0c82ac8d730e01ecf8abf043d20d42b9e88f4c
+  manifest_sha256: dc040c40d4250f915e06f8aa6d87d009944895d6a87060922432a67ad1516653
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -6090,7 +6088,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/paxos-model-checker/hidden-eval-data/manifest.yaml
-        sha256: 1bab8f21446ed658ce4fec197c0c82ac8d730e01ecf8abf043d20d42b9e88f4c
+        sha256: dc040c40d4250f915e06f8aa6d87d009944895d6a87060922432a67ad1516653
       - path: dataset/tasks/paxos-model-checker/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/paxos-model-checker/upstream/external/community-modules/modules/Folds.tla
@@ -6136,14 +6134,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/paxos-model-checker/hidden-eval-data/manifest.yaml
-        sha256: 1bab8f21446ed658ce4fec197c0c82ac8d730e01ecf8abf043d20d42b9e88f4c
+        sha256: dc040c40d4250f915e06f8aa6d87d009944895d6a87060922432a67ad1516653
       - path: dataset/tasks/paxos-model-checker/task-input/prompt.md
-        sha256: 58dee2325cb2fc944c279e0a1eb5211e8eb4dba6cbe57da8abfe791bc310d4cb
+        sha256: 4f71685c3413ab3f3a544d104b41bace0cad3e1e15becbfebcf47de58140afa8
       - path: dataset/tasks/paxos-model-checker/task-input/interface.yaml
         sha256: 6f55be63a9750af2bf6c6858c263104568cee8fbcc4a062869f74b520e7d9a73
 - task_id: pduarte-refined-gossip
   manifest_path: dataset/tasks/pduarte-refined-gossip/hidden-eval-data/manifest.yaml
-  manifest_sha256: 5e253cd0875af845ecf988679a9482337320b81c9914db6122cda1da912d50d1
+  manifest_sha256: 76ef938874d39ed057bde1f7af5ff98a2cbaf7458e4d030d47a1bae445b91286
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -6154,7 +6152,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pduarte-refined-gossip/hidden-eval-data/manifest.yaml
-        sha256: 5e253cd0875af845ecf988679a9482337320b81c9914db6122cda1da912d50d1
+        sha256: 76ef938874d39ed057bde1f7af5ff98a2cbaf7458e4d030d47a1bae445b91286
       - path: dataset/tasks/pduarte-refined-gossip/upstream/LICENSE
         sha256: 24baf01197b3235787b6de30289d21af7b3343a0be73a854fc9e91821b663fce
       - path: dataset/tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/README.md
@@ -6178,14 +6176,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/pduarte-refined-gossip/hidden-eval-data/manifest.yaml
-        sha256: 5e253cd0875af845ecf988679a9482337320b81c9914db6122cda1da912d50d1
+        sha256: 76ef938874d39ed057bde1f7af5ff98a2cbaf7458e4d030d47a1bae445b91286
       - path: dataset/tasks/pduarte-refined-gossip/task-input/prompt.md
-        sha256: fe08bbe7245e620c574726dd09edb9e9b5e08726999463a9337c528e29e7fc62
+        sha256: f38b7661dad93e15b51d1e6de8a3c46aa020a3be1b59d468165fdd9fea2de807
       - path: dataset/tasks/pduarte-refined-gossip/task-input/interface.yaml
         sha256: 59aa2d9c100e70a502d48e9930a7cf74ff724df51566205609277e16f7c224a5
 - task_id: pduarte-vector-clocks
   manifest_path: dataset/tasks/pduarte-vector-clocks/hidden-eval-data/manifest.yaml
-  manifest_sha256: cabccd2e9eec6b35943252df88acb0b64c24d4693ce814e833f2e7009327e8f5
+  manifest_sha256: 68dc3912f88b898445ef0bd40a3ecbafdb2ac0e74895752387f9037ca32c217f
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -6196,7 +6194,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pduarte-vector-clocks/hidden-eval-data/manifest.yaml
-        sha256: cabccd2e9eec6b35943252df88acb0b64c24d4693ce814e833f2e7009327e8f5
+        sha256: 68dc3912f88b898445ef0bd40a3ecbafdb2ac0e74895752387f9037ca32c217f
       - path: dataset/tasks/pduarte-vector-clocks/upstream/LICENSE
         sha256: 24baf01197b3235787b6de30289d21af7b3343a0be73a854fc9e91821b663fce
       - path: dataset/tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/README.md
@@ -6220,14 +6218,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/pduarte-vector-clocks/hidden-eval-data/manifest.yaml
-        sha256: cabccd2e9eec6b35943252df88acb0b64c24d4693ce814e833f2e7009327e8f5
+        sha256: 68dc3912f88b898445ef0bd40a3ecbafdb2ac0e74895752387f9037ca32c217f
       - path: dataset/tasks/pduarte-vector-clocks/task-input/prompt.md
-        sha256: 11d825707abb48b1901bf2fe9e650d1bafbdfdd5f31942d3016081f37c12b2eb
+        sha256: f7baac1d6068ab5649eae430636d7d8754e7a1382fc1a00125c38bb9fcfb0af1
       - path: dataset/tasks/pduarte-vector-clocks/task-input/interface.yaml
         sha256: 5a25a65903daed4eaa17acc26a555b815b80458059adb7a1c82f6b5d3452139d
 - task_id: peter-zeller-reliable-broadcast
   manifest_path: dataset/tasks/peter-zeller-reliable-broadcast/hidden-eval-data/manifest.yaml
-  manifest_sha256: fe9f6e8191038c1f470d443910166d87755a0840e33e500edc134d343fd49613
+  manifest_sha256: 602c884be4e901e8963611864865dfeea68743c149e2195da86580542c04e45a
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -6238,7 +6236,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/peter-zeller-reliable-broadcast/hidden-eval-data/manifest.yaml
-        sha256: fe9f6e8191038c1f470d443910166d87755a0840e33e500edc134d343fd49613
+        sha256: 602c884be4e901e8963611864865dfeea68743c149e2195da86580542c04e45a
       - path: dataset/tasks/peter-zeller-reliable-broadcast/upstream/LICENSE
         sha256: 3355517eedc24a67851a4bb7a71355fbac3906a9ff9283d7c4c75e71b19956bc
       - path: dataset/tasks/peter-zeller-reliable-broadcast/upstream/readme.md
@@ -6264,14 +6262,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/peter-zeller-reliable-broadcast/hidden-eval-data/manifest.yaml
-        sha256: fe9f6e8191038c1f470d443910166d87755a0840e33e500edc134d343fd49613
+        sha256: 602c884be4e901e8963611864865dfeea68743c149e2195da86580542c04e45a
       - path: dataset/tasks/peter-zeller-reliable-broadcast/task-input/prompt.md
-        sha256: 96f48127dc49bbb108f523654aef1f90358a8763bd29c21f740d8bab3975521a
+        sha256: d3fad8435a87a1d51d2092252af6f8a0e19176771865a09f06c9ae8046608a73
       - path: dataset/tasks/peter-zeller-reliable-broadcast/task-input/interface.yaml
         sha256: 1e1ba2294098c5841f1872dbd19cdd3b75591d2e7c0f2c41563d7a36bacd66a8
 - task_id: peterson-lock-refinement
   manifest_path: dataset/tasks/peterson-lock-refinement/hidden-eval-data/manifest.yaml
-  manifest_sha256: ac86928d23ea9dfb5cda32c1f6b46d3d240401fd027c3e8ff62505700b84ccd3
+  manifest_sha256: af222c68e5e7c1215911e7d9938a9eb870be43f1da69d51c22a49c3aee9cc861
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -6282,7 +6280,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/peterson-lock-refinement/hidden-eval-data/manifest.yaml
-        sha256: ac86928d23ea9dfb5cda32c1f6b46d3d240401fd027c3e8ff62505700b84ccd3
+        sha256: af222c68e5e7c1215911e7d9938a9eb870be43f1da69d51c22a49c3aee9cc861
       - path: dataset/tasks/peterson-lock-refinement/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla
@@ -6312,9 +6310,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/peterson-lock-refinement/hidden-eval-data/manifest.yaml
-        sha256: ac86928d23ea9dfb5cda32c1f6b46d3d240401fd027c3e8ff62505700b84ccd3
+        sha256: af222c68e5e7c1215911e7d9938a9eb870be43f1da69d51c22a49c3aee9cc861
       - path: dataset/tasks/peterson-lock-refinement/task-input/prompt.md
-        sha256: dde57ce7e75a4206445e6223672a36c3f1059a21f4b883131862acaadca1e5a3
+        sha256: 02ef99f36a1d9ebadbe12dde4d5a4fa6b2480d768cdd9ed7179f87f343d92580
       - path: dataset/tasks/peterson-lock-refinement/task-input/interface.yaml
         sha256: 1b81d75ec21d198938220ae944ad4f1fba8cf496d931dc74902cd1f86a76d289
 - task_id: phantom-read-copy-update-memory-safety
@@ -6367,7 +6365,7 @@ tasks:
         sha256: 8d6e0e51d66752246dd4703e1b23f061898e646a765670d03380c45146870cac
 - task_id: pingcap-collapse-rollbacks
   manifest_path: dataset/tasks/pingcap-collapse-rollbacks/hidden-eval-data/manifest.yaml
-  manifest_sha256: 73f7c52776aea5cb4582a6bfebca7fb53ea82c4f497d962cf3d361979e7517ff
+  manifest_sha256: 5f72a0e7841a57ca0e684391ee0f37e2ab26d0346735326812b9968b66836e07
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6378,7 +6376,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pingcap-collapse-rollbacks/hidden-eval-data/manifest.yaml
-        sha256: 73f7c52776aea5cb4582a6bfebca7fb53ea82c4f497d962cf3d361979e7517ff
+        sha256: 5f72a0e7841a57ca0e684391ee0f37e2ab26d0346735326812b9968b66836e07
       - path: dataset/tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/CollapseRollbacks.tla
         sha256: 22e517abe23f054b5755ec05336f33fbe88e0c09241282535da7666600e0b3b6
       - path: dataset/tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/Test1.cfg
@@ -6408,9 +6406,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/pingcap-collapse-rollbacks/hidden-eval-data/manifest.yaml
-        sha256: 73f7c52776aea5cb4582a6bfebca7fb53ea82c4f497d962cf3d361979e7517ff
+        sha256: 5f72a0e7841a57ca0e684391ee0f37e2ab26d0346735326812b9968b66836e07
       - path: dataset/tasks/pingcap-collapse-rollbacks/task-input/prompt.md
-        sha256: 9a8c9fbe3a41e4333fed13a6128eab704bde2d99d3bfb799f4cb712ca3398f5c
+        sha256: f672136966c02752f6a3971ebf83ba7d693b8217b7da05783a0442c0c7d6f633
       - path: dataset/tasks/pingcap-collapse-rollbacks/task-input/interface.yaml
         sha256: 4653a6569709de731f3aec6069bb0fac8e9a6b65ff5b3a72af023843d86365ce
 - task_id: pingcap-distributed-transaction
@@ -6477,7 +6475,7 @@ tasks:
         sha256: eee42ff67cc5eb3ac0b786611f7c735cbf7e170107a3056fe67f9e5872e3b3a1
 - task_id: pingcap-percolator
   manifest_path: dataset/tasks/pingcap-percolator/hidden-eval-data/manifest.yaml
-  manifest_sha256: ef7303f3ec86f6b9a8f95b7d34eb35968a0e06b8583dde934b98b9c295b830c9
+  manifest_sha256: e296871f918aa774c0af5982c3a6d0680d8fd3aacc97000cd5b17d20a7629c97
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6488,7 +6486,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pingcap-percolator/hidden-eval-data/manifest.yaml
-        sha256: ef7303f3ec86f6b9a8f95b7d34eb35968a0e06b8583dde934b98b9c295b830c9
+        sha256: e296871f918aa774c0af5982c3a6d0680d8fd3aacc97000cd5b17d20a7629c97
       - path: dataset/tasks/pingcap-percolator/upstream/LICENSE
         sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
       - path: dataset/tasks/pingcap-percolator/upstream/Percolator/Percolator.tla
@@ -6520,9 +6518,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/pingcap-percolator/hidden-eval-data/manifest.yaml
-        sha256: ef7303f3ec86f6b9a8f95b7d34eb35968a0e06b8583dde934b98b9c295b830c9
+        sha256: e296871f918aa774c0af5982c3a6d0680d8fd3aacc97000cd5b17d20a7629c97
       - path: dataset/tasks/pingcap-percolator/task-input/prompt.md
-        sha256: 94531c71dcc01628a2370af1615e440ce507c176ede815e95aa79fba1c92a590
+        sha256: b34b14cd6b3b37f83f5c12b32591543be60c75af8e6b05cbac5d5a6880cb0939
       - path: dataset/tasks/pingcap-percolator/task-input/interface.yaml
         sha256: 52f91b2b958a52662ae23ed184b5b1a6b68e38f1b158250fc9836df70fbca531
 - task_id: pingcap-raft-merge
@@ -6575,7 +6573,7 @@ tasks:
         sha256: 4c4373cef1c0dd2f04ad355e57c1241c5a9a52f356a756fa02c467ebf487f07b
 - task_id: pingcap-resolved-ts
   manifest_path: dataset/tasks/pingcap-resolved-ts/hidden-eval-data/manifest.yaml
-  manifest_sha256: 92f03c4587ed5ab624f75643e092395c2b6f7058772e4778b9c0010233f0b941
+  manifest_sha256: 345dd3f1faa347b3f2a025ef47cfe623a60a41c1606db1ddc29aab7949538f5a
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6586,7 +6584,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/pingcap-resolved-ts/hidden-eval-data/manifest.yaml
-        sha256: 92f03c4587ed5ab624f75643e092395c2b6f7058772e4778b9c0010233f0b941
+        sha256: 345dd3f1faa347b3f2a025ef47cfe623a60a41c1606db1ddc29aab7949538f5a
       - path: dataset/tasks/pingcap-resolved-ts/upstream/LICENSE
         sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
       - path: dataset/tasks/pingcap-resolved-ts/upstream/README.md
@@ -6612,9 +6610,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/pingcap-resolved-ts/hidden-eval-data/manifest.yaml
-        sha256: 92f03c4587ed5ab624f75643e092395c2b6f7058772e4778b9c0010233f0b941
+        sha256: 345dd3f1faa347b3f2a025ef47cfe623a60a41c1606db1ddc29aab7949538f5a
       - path: dataset/tasks/pingcap-resolved-ts/task-input/prompt.md
-        sha256: 6bc275303706a44042972dbebf390f3117482a56a71c6055ac5e5dd54b582ea1
+        sha256: b28eae55ab8015d5fa398777b121c709ca86dd8c59c05bde5666233dfd5c5cac
       - path: dataset/tasks/pingcap-resolved-ts/task-input/interface.yaml
         sha256: 51c08f85bdb07b74addacd6f42738c3cce143546777a8d621444e6bce32ed2e0
 - task_id: poison-apple-blocking-queue
@@ -7109,7 +7107,7 @@ tasks:
         sha256: 6312c11983759c3fb449c28d99e38743d8f6afac7429aa48fa896ded9fd46662
 - task_id: resource-allocator-implementation
   manifest_path: dataset/tasks/resource-allocator-implementation/hidden-eval-data/manifest.yaml
-  manifest_sha256: 1c8b3c1d34cf2848bfe6b99f65422f222ae76a967bda47b46cdf16c0de5d9f66
+  manifest_sha256: 38130ab99439ed29dc59cfff0b40a28de8c7aab32fbd046e6aa1fa199162e46c
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -7120,7 +7118,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/resource-allocator-implementation/hidden-eval-data/manifest.yaml
-        sha256: 1c8b3c1d34cf2848bfe6b99f65422f222ae76a967bda47b46cdf16c0de5d9f66
+        sha256: 38130ab99439ed29dc59cfff0b40a28de8c7aab32fbd046e6aa1fa199162e46c
       - path: dataset/tasks/resource-allocator-implementation/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.cfg
@@ -7150,14 +7148,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/resource-allocator-implementation/hidden-eval-data/manifest.yaml
-        sha256: 1c8b3c1d34cf2848bfe6b99f65422f222ae76a967bda47b46cdf16c0de5d9f66
+        sha256: 38130ab99439ed29dc59cfff0b40a28de8c7aab32fbd046e6aa1fa199162e46c
       - path: dataset/tasks/resource-allocator-implementation/task-input/prompt.md
-        sha256: 5bea5136fab360c1d75c257fae1fd2e559421d5d0f4d73ec62aad3c9af6f449f
+        sha256: 16b0f3aa0db9dafda8c20c1500d8337de13b6051ca75b9fa84d8bddbc9234a0c
       - path: dataset/tasks/resource-allocator-implementation/task-input/interface.yaml
         sha256: 5616c582c4e7072621bc3ef4b4e5bce5417b55b27a8aceee384891ebb53daa83
 - task_id: resource-allocator-refinement
   manifest_path: dataset/tasks/resource-allocator-refinement/hidden-eval-data/manifest.yaml
-  manifest_sha256: 5de135c0d1117caf9872c3b1bc583e82da14690262cd4fa6cf13f6a7022d5ed5
+  manifest_sha256: 125e4a070cf7f94f2d2529cac68b4ddc7dc66431941b061629ae6d0b95658f44
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -7168,7 +7166,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/resource-allocator-refinement/hidden-eval-data/manifest.yaml
-        sha256: 5de135c0d1117caf9872c3b1bc583e82da14690262cd4fa6cf13f6a7022d5ed5
+        sha256: 125e4a070cf7f94f2d2529cac68b4ddc7dc66431941b061629ae6d0b95658f44
       - path: dataset/tasks/resource-allocator-refinement/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.cfg
@@ -7198,9 +7196,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/resource-allocator-refinement/hidden-eval-data/manifest.yaml
-        sha256: 5de135c0d1117caf9872c3b1bc583e82da14690262cd4fa6cf13f6a7022d5ed5
+        sha256: 125e4a070cf7f94f2d2529cac68b4ddc7dc66431941b061629ae6d0b95658f44
       - path: dataset/tasks/resource-allocator-refinement/task-input/prompt.md
-        sha256: 004e182b7a05cbebd91e80bcdc3661bddafc7ba75a47eb9195add10bf7797b1d
+        sha256: a92dbfe9c72938f035dee98afea1c8b6e74e8d877f84be4247dd8ab72fdc098a
       - path: dataset/tasks/resource-allocator-refinement/task-input/interface.yaml
         sha256: 1d65f4b4875d048fd5dfff2d39a63f0a827b16998044f310a8d768c758a02e84
 - task_id: reusable-thread-barrier-core
@@ -7305,7 +7303,7 @@ tasks:
         sha256: b3add9332eda35d7e6d68b548d23d8955fe0214435ec25ffb09fec30d8fcf326
 - task_id: ringmaster-checkpoint-coordination
   manifest_path: dataset/tasks/ringmaster-checkpoint-coordination/hidden-eval-data/manifest.yaml
-  manifest_sha256: 6858167b4f5bf0ae9deac805ed25c49e1673277bbd3a349aae445e0aa1401f84
+  manifest_sha256: c565f03242eff7a26ebf2bee64b2ecd886f8a108e24b8f3f6ae707e767c0f677
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -7316,7 +7314,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ringmaster-checkpoint-coordination/hidden-eval-data/manifest.yaml
-        sha256: 6858167b4f5bf0ae9deac805ed25c49e1673277bbd3a349aae445e0aa1401f84
+        sha256: c565f03242eff7a26ebf2bee64b2ecd886f8a108e24b8f3f6ae707e767c0f677
       - path: dataset/tasks/ringmaster-checkpoint-coordination/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla
@@ -7344,14 +7342,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ringmaster-checkpoint-coordination/hidden-eval-data/manifest.yaml
-        sha256: 6858167b4f5bf0ae9deac805ed25c49e1673277bbd3a349aae445e0aa1401f84
+        sha256: c565f03242eff7a26ebf2bee64b2ecd886f8a108e24b8f3f6ae707e767c0f677
       - path: dataset/tasks/ringmaster-checkpoint-coordination/task-input/prompt.md
-        sha256: c97957b92071412832331b1fb1b4ae86e7ce27a0fc7b0bd6a82eeec592509371
+        sha256: e94b6f113bbf7387f7afdb3fad822efdabddf092adc13782fe47951131bd2620
       - path: dataset/tasks/ringmaster-checkpoint-coordination/task-input/interface.yaml
         sha256: c67eed9c5a06433f6a6e54f8f9a3581054f2f969537ea38d91348e4eace62b29
 - task_id: safeatomic-atomic-visibility
   manifest_path: dataset/tasks/safeatomic-atomic-visibility/hidden-eval-data/manifest.yaml
-  manifest_sha256: 280eaa736bc83ee56b6a5c73fa00445e8e300fb5525c278232e0b6ea8d671205
+  manifest_sha256: 56a9d4a9997087b4608ba30a8207471fedf06bd7440ff604e54acfdbea7a8e53
   domain: concurrent
   category: persistent_recoverable_concurrency
   split: unassigned
@@ -7362,7 +7360,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/safeatomic-atomic-visibility/hidden-eval-data/manifest.yaml
-        sha256: 280eaa736bc83ee56b6a5c73fa00445e8e300fb5525c278232e0b6ea8d671205
+        sha256: 56a9d4a9997087b4608ba30a8207471fedf06bd7440ff604e54acfdbea7a8e53
       - path: dataset/tasks/safeatomic-atomic-visibility/upstream/LICENSE
         sha256: 7eb2f34f8964b91b771e628765b1f0d24da840b97454291abab9e1a5b80ca3d9
       - path: dataset/tasks/safeatomic-atomic-visibility/upstream/formal/README.md
@@ -7386,14 +7384,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/safeatomic-atomic-visibility/hidden-eval-data/manifest.yaml
-        sha256: 280eaa736bc83ee56b6a5c73fa00445e8e300fb5525c278232e0b6ea8d671205
+        sha256: 56a9d4a9997087b4608ba30a8207471fedf06bd7440ff604e54acfdbea7a8e53
       - path: dataset/tasks/safeatomic-atomic-visibility/task-input/prompt.md
-        sha256: 5d7c054c568882c1b69841c2d88856fc852aed5fa37fd2a41252f00a2de724d9
+        sha256: 7fd8f08e963ca1de0608f739ccecb2e966eb4eb5fa0ef3c80df746e82df4a273
       - path: dataset/tasks/safeatomic-atomic-visibility/task-input/interface.yaml
         sha256: 66613573a8a4274403ddb0e91e0971208025493567e6b78168374f5ea32485a4
 - task_id: safeatomic-checksum-sidecar
   manifest_path: dataset/tasks/safeatomic-checksum-sidecar/hidden-eval-data/manifest.yaml
-  manifest_sha256: 6be7ad724e938fadf729faae9836b2ed5ee373411266b2068b05921df8fc8fdc
+  manifest_sha256: b0a9af3d3f9a134888df45966f9746a6da466250d9f7dd2a9bb98e9e5264bd9d
   domain: concurrent
   category: persistent_recoverable_concurrency
   split: unassigned
@@ -7404,7 +7402,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/safeatomic-checksum-sidecar/hidden-eval-data/manifest.yaml
-        sha256: 6be7ad724e938fadf729faae9836b2ed5ee373411266b2068b05921df8fc8fdc
+        sha256: b0a9af3d3f9a134888df45966f9746a6da466250d9f7dd2a9bb98e9e5264bd9d
       - path: dataset/tasks/safeatomic-checksum-sidecar/upstream/LICENSE
         sha256: 7eb2f34f8964b91b771e628765b1f0d24da840b97454291abab9e1a5b80ca3d9
       - path: dataset/tasks/safeatomic-checksum-sidecar/upstream/formal/README.md
@@ -7428,9 +7426,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/safeatomic-checksum-sidecar/hidden-eval-data/manifest.yaml
-        sha256: 6be7ad724e938fadf729faae9836b2ed5ee373411266b2068b05921df8fc8fdc
+        sha256: b0a9af3d3f9a134888df45966f9746a6da466250d9f7dd2a9bb98e9e5264bd9d
       - path: dataset/tasks/safeatomic-checksum-sidecar/task-input/prompt.md
-        sha256: 3d909bff859ce78099282a6ee88999982c3bbf052897d3126fb6d666ea55da29
+        sha256: d9c83872a89e57393e683805675e5106161c36b639e01661c356a46d034fca1f
       - path: dataset/tasks/safeatomic-checksum-sidecar/task-input/interface.yaml
         sha256: b0e2a629d0ddae13a38ffa1a794b9a5cd413a54ce573f7dae68e7fc61a964b56
 - task_id: safra-asynchronous-termination
@@ -7543,7 +7541,7 @@ tasks:
         sha256: 6ea2f95b565c691d010df99dc77dea525f554795d57c5dba46535eb56a0079b9
 - task_id: saswap-succinct-atomic-swap
   manifest_path: dataset/tasks/saswap-succinct-atomic-swap/hidden-eval-data/manifest.yaml
-  manifest_sha256: 790a072731afeff71b0cb164502e7693a3e4e495340b240c79baad33da1f0423
+  manifest_sha256: c2e4ebc2a6895ff5cdbbd5928fd1d082daecd716606009db74b6f9546b7708e1
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -7554,7 +7552,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/saswap-succinct-atomic-swap/hidden-eval-data/manifest.yaml
-        sha256: 790a072731afeff71b0cb164502e7693a3e4e495340b240c79baad33da1f0423
+        sha256: c2e4ebc2a6895ff5cdbbd5928fd1d082daecd716606009db74b6f9546b7708e1
       - path: dataset/tasks/saswap-succinct-atomic-swap/upstream/COPYING
         sha256: a74f81f49d1bc2e74e99e95c35e394caed4ed815d0cb88b33da5007933b537e1
       - path: dataset/tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla
@@ -7586,14 +7584,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/saswap-succinct-atomic-swap/hidden-eval-data/manifest.yaml
-        sha256: 790a072731afeff71b0cb164502e7693a3e4e495340b240c79baad33da1f0423
+        sha256: c2e4ebc2a6895ff5cdbbd5928fd1d082daecd716606009db74b6f9546b7708e1
       - path: dataset/tasks/saswap-succinct-atomic-swap/task-input/prompt.md
-        sha256: a3c115ad1043f8da2b85ef506cde6e7f1738f03e3d1ec3a8de5da24308c8175f
+        sha256: a56f85b31dd0c330decb870d6900ae9f18bc3fe90ae0ba0eb902c3fde76d0aec
       - path: dataset/tasks/saswap-succinct-atomic-swap/task-input/interface.yaml
         sha256: 0e57432ed2694b4c7c0b9805f4ed0ea186e045d8d2600e3f01508bb033395831
 - task_id: scalecube-self-electing-quorum
   manifest_path: dataset/tasks/scalecube-self-electing-quorum/hidden-eval-data/manifest.yaml
-  manifest_sha256: ff7d1db118ec7eb0b9670d87c32ef7f744bda5616bfe3dcf7cc4ab346c407fc4
+  manifest_sha256: afa8a555f31348ce31a4b94dbb4279cab6fd867ca579c6db1808442b1cdd597d
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -7604,7 +7602,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/scalecube-self-electing-quorum/hidden-eval-data/manifest.yaml
-        sha256: ff7d1db118ec7eb0b9670d87c32ef7f744bda5616bfe3dcf7cc4ab346c407fc4
+        sha256: afa8a555f31348ce31a4b94dbb4279cab6fd867ca579c6db1808442b1cdd597d
       - path: dataset/tasks/scalecube-self-electing-quorum/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/README.md
@@ -7620,8 +7618,8 @@ tasks:
       - path: dataset/tasks/scalecube-self-electing-quorum/analysis/bounded-execution.yaml
         sha256: 9c16bd005bf9f1dc76c9bb950a2ffb5fea7c7e935814282e97e4d4b4a1c66368
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/scalecube-self-electing-quorum/analysis/bounded-behavior-comparison.yaml
         sha256: 1e9bc7815d7b6d15482486c3d61c9597080d073f660ccd64c0ffadfe9918d971
@@ -7630,14 +7628,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/scalecube-self-electing-quorum/hidden-eval-data/manifest.yaml
-        sha256: ff7d1db118ec7eb0b9670d87c32ef7f744bda5616bfe3dcf7cc4ab346c407fc4
+        sha256: afa8a555f31348ce31a4b94dbb4279cab6fd867ca579c6db1808442b1cdd597d
       - path: dataset/tasks/scalecube-self-electing-quorum/task-input/prompt.md
-        sha256: 01bfd2923fb4ec61aab361b1956ad000e8bee34c203fb6a9c9b6ef5569667b49
+        sha256: 7ad75ca409a59e7c6c51e2faedf2cdb3f6c25275b997ed52323cec48b9fb60fa
       - path: dataset/tasks/scalecube-self-electing-quorum/task-input/interface.yaml
         sha256: 98d709c7625e7ad580a476fa8cdf6281b4de615f90f6054dcebb4176bd054d99
 - task_id: scalecube-static-lease-election
   manifest_path: dataset/tasks/scalecube-static-lease-election/hidden-eval-data/manifest.yaml
-  manifest_sha256: 300c230358660648d7f7a835007c673687ffd2c7e5cfa6273e0b985dff0c846a
+  manifest_sha256: 4afb9381d9a06024c31367845de9ecf7f173ebce11aa2251bbbb965292d2465a
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -7648,7 +7646,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/scalecube-static-lease-election/hidden-eval-data/manifest.yaml
-        sha256: 300c230358660648d7f7a835007c673687ffd2c7e5cfa6273e0b985dff0c846a
+        sha256: 4afb9381d9a06024c31367845de9ecf7f173ebce11aa2251bbbb965292d2465a
       - path: dataset/tasks/scalecube-static-lease-election/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.cfg
@@ -7672,14 +7670,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/scalecube-static-lease-election/hidden-eval-data/manifest.yaml
-        sha256: 300c230358660648d7f7a835007c673687ffd2c7e5cfa6273e0b985dff0c846a
+        sha256: 4afb9381d9a06024c31367845de9ecf7f173ebce11aa2251bbbb965292d2465a
       - path: dataset/tasks/scalecube-static-lease-election/task-input/prompt.md
-        sha256: ce34cb0da52535defc7d6d73a0214d0a355aa62cd482a4c6d5012ee1b4e0129b
+        sha256: 3297283313396acb64da298443f85d93300bd85d1b68cd8dfb957ccb8dfc0824
       - path: dataset/tasks/scalecube-static-lease-election/task-input/interface.yaml
         sha256: 143bc771a8b6316dea05db443ebb83578d4753fb98a315cfd3a6958f53a920fd
 - task_id: scalene-lock-queue-topology
   manifest_path: dataset/tasks/scalene-lock-queue-topology/hidden-eval-data/manifest.yaml
-  manifest_sha256: 197d8dfc0dc5e911c86446c3a03aaa6d3102131a85b186245ff885d6668eb0f4
+  manifest_sha256: 78f36fb3fbfa0b99063c0d39855ca5754a9243c00655e9f33ae03f321efe796b
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -7690,7 +7688,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/scalene-lock-queue-topology/hidden-eval-data/manifest.yaml
-        sha256: 197d8dfc0dc5e911c86446c3a03aaa6d3102131a85b186245ff885d6668eb0f4
+        sha256: 78f36fb3fbfa0b99063c0d39855ca5754a9243c00655e9f33ae03f321efe796b
       - path: dataset/tasks/scalene-lock-queue-topology/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/scalene-lock-queue-topology/upstream/formal/README.md
@@ -7716,9 +7714,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/scalene-lock-queue-topology/hidden-eval-data/manifest.yaml
-        sha256: 197d8dfc0dc5e911c86446c3a03aaa6d3102131a85b186245ff885d6668eb0f4
+        sha256: 78f36fb3fbfa0b99063c0d39855ca5754a9243c00655e9f33ae03f321efe796b
       - path: dataset/tasks/scalene-lock-queue-topology/task-input/prompt.md
-        sha256: e4dece79ce92366ad2d11f310f953e8ced338f2b996902adb5a734d7b3519426
+        sha256: 31065c78244f3aadbb6b54ca6188ddbc94d1fb1af1c4eb5d9988810acb4cb6f2
       - path: dataset/tasks/scalene-lock-queue-topology/task-input/interface.yaml
         sha256: 72d2c40a5bd62ec10a5fba3296109847468200ac518e5e96c5915bdac744f373
 - task_id: scalene-signal-snapshot-safety
@@ -7920,7 +7918,7 @@ tasks:
         sha256: fc0843d387a3d58dd22c3d42a0a928abba8436ffc9948cc7e9481992b454f8f1
 - task_id: serverbox-mcsp-queue
   manifest_path: dataset/tasks/serverbox-mcsp-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: 0586b1735a7e86ac26a9eb03ecbd9023a2e4274f0864705891b370a8c644b061
+  manifest_sha256: 50c341354e6335fb652a0159cab8ff7251d9a3cd8a87032d9d1c65353010c9af
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -7931,7 +7929,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/serverbox-mcsp-queue/hidden-eval-data/manifest.yaml
-        sha256: 0586b1735a7e86ac26a9eb03ecbd9023a2e4274f0864705891b370a8c644b061
+        sha256: 50c341354e6335fb652a0159cab8ff7251d9a3cd8a87032d9d1c65353010c9af
       - path: dataset/tasks/serverbox-mcsp-queue/upstream/LICENSE
         sha256: b5abadf9dec71cd462b67a653bae7b8d9c2c91d475b366bdb4520c6fbf307a15
       - path: dataset/tasks/serverbox-mcsp-queue/upstream/README.md
@@ -7947,8 +7945,8 @@ tasks:
       - path: dataset/tasks/serverbox-mcsp-queue/analysis/bounded-execution.yaml
         sha256: 08d37af155bf0aaab035af312bfd164f04bda30b25c5f2020195ef31173a7679
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/serverbox-mcsp-queue/analysis/bounded-behavior-comparison.yaml
         sha256: d8e456f6e263b4f29c50a5e17605344947ce2affd0e987dfeef0a9b25cfb0453
@@ -7957,14 +7955,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/serverbox-mcsp-queue/hidden-eval-data/manifest.yaml
-        sha256: 0586b1735a7e86ac26a9eb03ecbd9023a2e4274f0864705891b370a8c644b061
+        sha256: 50c341354e6335fb652a0159cab8ff7251d9a3cd8a87032d9d1c65353010c9af
       - path: dataset/tasks/serverbox-mcsp-queue/task-input/prompt.md
-        sha256: c2bc07d0e2f0a5eb2fd37ade7fd2f5d8c9d99ea43248ee21075b54910b296b9e
+        sha256: 58fa45fa7105b7aa1f0e6c3b1b78fe46b05ee735d290168edb9d7c225f89536f
       - path: dataset/tasks/serverbox-mcsp-queue/task-input/interface.yaml
         sha256: 8973d4fb4532e89dda256cd04d10376096bbd89fd938098c8ed4463963a30c15
 - task_id: serverbox-task-scheduler
   manifest_path: dataset/tasks/serverbox-task-scheduler/hidden-eval-data/manifest.yaml
-  manifest_sha256: fdd805ef947dae9da03b2a65b66cb2c7e1b44d4f40ebe2903876d8880415444e
+  manifest_sha256: cb8683e83f40f364057633f3f53a0101017042258d9b18016acf93065fddaf20
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -7975,7 +7973,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/serverbox-task-scheduler/hidden-eval-data/manifest.yaml
-        sha256: fdd805ef947dae9da03b2a65b66cb2c7e1b44d4f40ebe2903876d8880415444e
+        sha256: cb8683e83f40f364057633f3f53a0101017042258d9b18016acf93065fddaf20
       - path: dataset/tasks/serverbox-task-scheduler/upstream/LICENSE
         sha256: b5abadf9dec71cd462b67a653bae7b8d9c2c91d475b366bdb4520c6fbf307a15
       - path: dataset/tasks/serverbox-task-scheduler/upstream/README.md
@@ -7999,9 +7997,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/serverbox-task-scheduler/hidden-eval-data/manifest.yaml
-        sha256: fdd805ef947dae9da03b2a65b66cb2c7e1b44d4f40ebe2903876d8880415444e
+        sha256: cb8683e83f40f364057633f3f53a0101017042258d9b18016acf93065fddaf20
       - path: dataset/tasks/serverbox-task-scheduler/task-input/prompt.md
-        sha256: 563adaae96d2704a954f3c680847ab3c37ebdf6347dc280cf7f21ebd5e5f2e5a
+        sha256: d77316ef588a98de0f945a90a9b8e42a739b310aed0e1537c7b88739e5a36286
       - path: dataset/tasks/serverbox-task-scheduler/task-input/interface.yaml
         sha256: 9073c4b2ae81bfb4f1d15ad85ac27a26df3f87fc14d71d798a0b4a45c75a4480
 - task_id: simple-resource-allocator
@@ -8052,7 +8050,7 @@ tasks:
         sha256: 9ab8854e772e42b227c62da3f01c5b556e79e3b82a5c5622b72a358db3f6ea6a
 - task_id: simplified-fast-paxos
   manifest_path: dataset/tasks/simplified-fast-paxos/hidden-eval-data/manifest.yaml
-  manifest_sha256: 2c0e9a96d4b628a8731799216ec25b7cc2ab8662569876407e08e8e1f692e893
+  manifest_sha256: 3c09c99caf8a5d6bf22885463068bae47555937a60800431e9e3921c1587452a
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -8063,7 +8061,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/simplified-fast-paxos/hidden-eval-data/manifest.yaml
-        sha256: 2c0e9a96d4b628a8731799216ec25b7cc2ab8662569876407e08e8e1f692e893
+        sha256: 3c09c99caf8a5d6bf22885463068bae47555937a60800431e9e3921c1587452a
       - path: dataset/tasks/simplified-fast-paxos/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.cfg
@@ -8089,9 +8087,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/simplified-fast-paxos/hidden-eval-data/manifest.yaml
-        sha256: 2c0e9a96d4b628a8731799216ec25b7cc2ab8662569876407e08e8e1f692e893
+        sha256: 3c09c99caf8a5d6bf22885463068bae47555937a60800431e9e3921c1587452a
       - path: dataset/tasks/simplified-fast-paxos/task-input/prompt.md
-        sha256: 95adeef996112165be3e8244b3eccde682d1cb446c99776207436094112b3e0e
+        sha256: a6ba2d9c2f99e6a3ab94d7d3128dd78d5ba2188dcaf81ef92d872a04287c249b
       - path: dataset/tasks/simplified-fast-paxos/task-input/interface.yaml
         sha256: 3cea80842113b96193c554c1ac9712973504591fca9d5876e7f5f0ab194200a5
 - task_id: single-lane-bridge-coordination
@@ -8188,7 +8186,7 @@ tasks:
         sha256: c8fecdacb5f3cff3fa63f6bd2e5d2038c33be6a5a2a200feec7ebe87c845a66c
 - task_id: spanning-algorithm-checker
   manifest_path: dataset/tasks/spanning-algorithm-checker/hidden-eval-data/manifest.yaml
-  manifest_sha256: 7f641f0299b10e8628de8f553f3649dc676abe621d1965f16efa104ab40ae1fc
+  manifest_sha256: ef804b5ee122bcf03de34720f97677ae28b4d9858402cd35e725c7e17592d5a7
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -8199,7 +8197,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/spanning-algorithm-checker/hidden-eval-data/manifest.yaml
-        sha256: 7f641f0299b10e8628de8f553f3649dc676abe621d1965f16efa104ab40ae1fc
+        sha256: ef804b5ee122bcf03de34720f97677ae28b4d9858402cd35e725c7e17592d5a7
       - path: dataset/tasks/spanning-algorithm-checker/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.cfg
@@ -8225,14 +8223,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/spanning-algorithm-checker/hidden-eval-data/manifest.yaml
-        sha256: 7f641f0299b10e8628de8f553f3649dc676abe621d1965f16efa104ab40ae1fc
+        sha256: ef804b5ee122bcf03de34720f97677ae28b4d9858402cd35e725c7e17592d5a7
       - path: dataset/tasks/spanning-algorithm-checker/task-input/prompt.md
-        sha256: 0b353dc0c29568e2a025f4dd3d03c07c43c211ee4141bec703896e90efaba70d
+        sha256: 5057987cb624288f714897b74140b54fe1e3b72268d08454f36604bb76a6ab88
       - path: dataset/tasks/spanning-algorithm-checker/task-input/interface.yaml
         sha256: 6088334735caacbf211fc082212728549ef5b6925d3aba492bb60ee019505ce7
 - task_id: spanning-privilege-multivalue-safety
   manifest_path: dataset/tasks/spanning-privilege-multivalue-safety/hidden-eval-data/manifest.yaml
-  manifest_sha256: efaf54652ab4e2a1732e8fd5c5089aec6876574ca1895a5402034c9165a94467
+  manifest_sha256: ff3d7c8b266078cea32d5b4c5bdbfb85cd5d8139447402f6212b3d0837fc1a53
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -8243,7 +8241,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/spanning-privilege-multivalue-safety/hidden-eval-data/manifest.yaml
-        sha256: efaf54652ab4e2a1732e8fd5c5089aec6876574ca1895a5402034c9165a94467
+        sha256: ff3d7c8b266078cea32d5b4c5bdbfb85cd5d8139447402f6212b3d0837fc1a53
       - path: dataset/tasks/spanning-privilege-multivalue-safety/upstream/LICENSE
         sha256: ee99a03db516e95cc1d979cd7c00c8fb3539ac008923ad84e07c975c91e2d6fa
       - path: dataset/tasks/spanning-privilege-multivalue-safety/upstream/README.md
@@ -8269,9 +8267,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/spanning-privilege-multivalue-safety/hidden-eval-data/manifest.yaml
-        sha256: efaf54652ab4e2a1732e8fd5c5089aec6876574ca1895a5402034c9165a94467
+        sha256: ff3d7c8b266078cea32d5b4c5bdbfb85cd5d8139447402f6212b3d0837fc1a53
       - path: dataset/tasks/spanning-privilege-multivalue-safety/task-input/prompt.md
-        sha256: 20c233b8e62a582cd2e788079d0219a8f7b2d9537b100c19deefda0b514de281
+        sha256: ad47df22eea39197cd4aa512eff836d899379c0dfe6f6c88a1e44863c74ffebd
       - path: dataset/tasks/spanning-privilege-multivalue-safety/task-input/interface.yaml
         sha256: 8311f09861bbd643faf7e63c6c3f25e80e1acfb21a6eed27d0c7a4a2eeb10164
 - task_id: spanning-tree-all-topologies
@@ -8320,7 +8318,7 @@ tasks:
         sha256: 2945d7d00155513cc1c895d130bccc923c8e6a551fe0137b15b75ffd7df53d7e
 - task_id: spanning-tree-topology
   manifest_path: dataset/tasks/spanning-tree-topology/hidden-eval-data/manifest.yaml
-  manifest_sha256: bb860f37839a15201867cb943526357bce3dc7b418f90adc796d30414f427044
+  manifest_sha256: 7052f9fa65ce247bd628c3cdba343fe45ec94ab570caa91edddc1b51906b78b4
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -8331,7 +8329,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/spanning-tree-topology/hidden-eval-data/manifest.yaml
-        sha256: bb860f37839a15201867cb943526357bce3dc7b418f90adc796d30414f427044
+        sha256: 7052f9fa65ce247bd628c3cdba343fe45ec94ab570caa91edddc1b51906b78b4
       - path: dataset/tasks/spanning-tree-topology/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/spanning-tree-topology/upstream/specifications/SpanningTree/README.txt
@@ -8361,14 +8359,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/spanning-tree-topology/hidden-eval-data/manifest.yaml
-        sha256: bb860f37839a15201867cb943526357bce3dc7b418f90adc796d30414f427044
+        sha256: 7052f9fa65ce247bd628c3cdba343fe45ec94ab570caa91edddc1b51906b78b4
       - path: dataset/tasks/spanning-tree-topology/task-input/prompt.md
-        sha256: 4eb184d8831d7f0a7bdbb6b3d5439aaa3807a56fcf084642ae8597a60b65cdc5
+        sha256: b077c1da35812d10e42c086b2729511c2dad4595a737fb6f6d1b6e4ef2b91c26
       - path: dataset/tasks/spanning-tree-topology/task-input/interface.yaml
         sha256: 9608e9a8176899d3aac2a2459fafe7cc78b0df14382264ec690c29480acab5be
 - task_id: spire-single-value-safety
   manifest_path: dataset/tasks/spire-single-value-safety/hidden-eval-data/manifest.yaml
-  manifest_sha256: 1f2838d932a308ed6b399dbd5eb7a0211298c61ffe48ebcded76c164753f7f47
+  manifest_sha256: 139b2ff2f1a3b67dfefcad1918ab7850c372a5dc9d201beb2c5c79175e3305fe
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -8379,7 +8377,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/spire-single-value-safety/hidden-eval-data/manifest.yaml
-        sha256: 1f2838d932a308ed6b399dbd5eb7a0211298c61ffe48ebcded76c164753f7f47
+        sha256: 139b2ff2f1a3b67dfefcad1918ab7850c372a5dc9d201beb2c5c79175e3305fe
       - path: dataset/tasks/spire-single-value-safety/upstream/LICENSE
         sha256: ee99a03db516e95cc1d979cd7c00c8fb3539ac008923ad84e07c975c91e2d6fa
       - path: dataset/tasks/spire-single-value-safety/upstream/README.md
@@ -8405,14 +8403,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/spire-single-value-safety/hidden-eval-data/manifest.yaml
-        sha256: 1f2838d932a308ed6b399dbd5eb7a0211298c61ffe48ebcded76c164753f7f47
+        sha256: 139b2ff2f1a3b67dfefcad1918ab7850c372a5dc9d201beb2c5c79175e3305fe
       - path: dataset/tasks/spire-single-value-safety/task-input/prompt.md
-        sha256: ef7cf1d5d07fe32d2ef9c4275d5b498ca961d2480917e732ff99d588ad05268f
+        sha256: 0f216a125712b6247678705093981a06adce4e90a232952f5f7675bb2220b1af
       - path: dataset/tasks/spire-single-value-safety/task-input/interface.yaml
         sha256: a68c97e1adfe2d5efa56d8617ac502905dd5a108a2664506b42a2657948f6a28
 - task_id: split-waitset-blocking-queue
   manifest_path: dataset/tasks/split-waitset-blocking-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: c97f69593cc588dedb97445f79abfa6a85a7c10dbaf1313888e1cfa7fbfd6180
+  manifest_sha256: dfd50e0e78d81b93ed476b3762fa053f2b183bfbb8188b9e1c9619be0d272046
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -8423,7 +8421,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/split-waitset-blocking-queue/hidden-eval-data/manifest.yaml
-        sha256: c97f69593cc588dedb97445f79abfa6a85a7c10dbaf1313888e1cfa7fbfd6180
+        sha256: dfd50e0e78d81b93ed476b3762fa053f2b183bfbb8188b9e1c9619be0d272046
       - path: dataset/tasks/split-waitset-blocking-queue/upstream/.github/notes.md
         sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
       - path: dataset/tasks/split-waitset-blocking-queue/upstream/BlockingQueue.swud.md
@@ -8453,9 +8451,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/split-waitset-blocking-queue/hidden-eval-data/manifest.yaml
-        sha256: c97f69593cc588dedb97445f79abfa6a85a7c10dbaf1313888e1cfa7fbfd6180
+        sha256: dfd50e0e78d81b93ed476b3762fa053f2b183bfbb8188b9e1c9619be0d272046
       - path: dataset/tasks/split-waitset-blocking-queue/task-input/prompt.md
-        sha256: c9a54c9a49fd76bb1ff9e078b28e964638c9ec32b81cdd31a87451e349c7e26c
+        sha256: e57d79aceda40a1dfe3bc609ba9fd74dfd0832fce2590cb12d59f09c8cd0fdb0
       - path: dataset/tasks/split-waitset-blocking-queue/task-input/interface.yaml
         sha256: 66048041586262fe523b572598ee94ddd0fc975811bfe91bdf648ce4e2555a01
 - task_id: standard-raft
@@ -8504,7 +8502,7 @@ tasks:
         sha256: 4066d451967a20e1dd48f84f729ef38cab529cf0ada4bb027218234e99b8d3c7
 - task_id: synchronous-termination-abstraction
   manifest_path: dataset/tasks/synchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-  manifest_sha256: 69d17fb1fbf12af4341bce5b275803600264ca2fe8c53446208791181465a454
+  manifest_sha256: e7d8d31962e49de36afd8462d0539c1fcfde8708bdd3e84d5af500b29d5e1ba7
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -8515,7 +8513,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/synchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-        sha256: 69d17fb1fbf12af4341bce5b275803600264ca2fe8c53446208791181465a454
+        sha256: e7d8d31962e49de36afd8462d0539c1fcfde8708bdd3e84d5af500b29d5e1ba7
       - path: dataset/tasks/synchronous-termination-abstraction/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/README.md
@@ -8539,14 +8537,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/synchronous-termination-abstraction/hidden-eval-data/manifest.yaml
-        sha256: 69d17fb1fbf12af4341bce5b275803600264ca2fe8c53446208791181465a454
+        sha256: e7d8d31962e49de36afd8462d0539c1fcfde8708bdd3e84d5af500b29d5e1ba7
       - path: dataset/tasks/synchronous-termination-abstraction/task-input/prompt.md
-        sha256: a2ea9d2a3fc4b76649726e08586ae508d18aef5dc96c4f116f6894942a7f323c
+        sha256: 48154e36b3bfcaf64e62ed880fb090f2594430864c2aeb823c8de106379c4a52
       - path: dataset/tasks/synchronous-termination-abstraction/task-input/interface.yaml
         sha256: 5b8eb4cebc1d2a1235f98079fc74b108a8c3bfbc46c90e9c5b3d40c9496844c9
 - task_id: synchronous-termination-apalache-instance
   manifest_path: dataset/tasks/synchronous-termination-apalache-instance/hidden-eval-data/manifest.yaml
-  manifest_sha256: 69da2f609eaa316fce43576a546c3bc52392147ed35d0d31f6859a0be16c2f84
+  manifest_sha256: 00764c2bf18dfb624dbab46207b7e92ec813fbd9829bc86e97b9b72b5fd70f74
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -8557,7 +8555,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/synchronous-termination-apalache-instance/hidden-eval-data/manifest.yaml
-        sha256: 69da2f609eaa316fce43576a546c3bc52392147ed35d0d31f6859a0be16c2f84
+        sha256: 00764c2bf18dfb624dbab46207b7e92ec813fbd9829bc86e97b9b72b5fd70f74
       - path: dataset/tasks/synchronous-termination-apalache-instance/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.cfg
@@ -8583,14 +8581,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/synchronous-termination-apalache-instance/hidden-eval-data/manifest.yaml
-        sha256: 69da2f609eaa316fce43576a546c3bc52392147ed35d0d31f6859a0be16c2f84
+        sha256: 00764c2bf18dfb624dbab46207b7e92ec813fbd9829bc86e97b9b72b5fd70f74
       - path: dataset/tasks/synchronous-termination-apalache-instance/task-input/prompt.md
-        sha256: d271db2a999e3b57be3b59db0cb9a201fdaa2569ea63efa48ce3b2a212322329
+        sha256: caf3e1050de5d019b4c4da0fb1875928b04682b69e5b14431fe92c523b0d2092
       - path: dataset/tasks/synchronous-termination-apalache-instance/task-input/interface.yaml
         sha256: 9a3e67d4048bc2ec18c23c5ff360fcfa963ed92b828ad870014190df8c804ff1
 - task_id: tcp-connection-establishment
   manifest_path: dataset/tasks/tcp-connection-establishment/hidden-eval-data/manifest.yaml
-  manifest_sha256: d19b6cfd2fb97b99b52321af0f26d1a10d6d3e821417eda44aee6f869f280d0b
+  manifest_sha256: e20c23a9b41b5cf8a68999a6b7ff4ccbb03d87379725935dfbe093b9318b8e9c
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -8601,7 +8599,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/tcp-connection-establishment/hidden-eval-data/manifest.yaml
-        sha256: d19b6cfd2fb97b99b52321af0f26d1a10d6d3e821417eda44aee6f869f280d0b
+        sha256: e20c23a9b41b5cf8a68999a6b7ff4ccbb03d87379725935dfbe093b9318b8e9c
       - path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -8637,9 +8635,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/tcp-connection-establishment/hidden-eval-data/manifest.yaml
-        sha256: d19b6cfd2fb97b99b52321af0f26d1a10d6d3e821417eda44aee6f869f280d0b
+        sha256: e20c23a9b41b5cf8a68999a6b7ff4ccbb03d87379725935dfbe093b9318b8e9c
       - path: dataset/tasks/tcp-connection-establishment/task-input/prompt.md
-        sha256: ca19c6fc98404a068af96dbbb3ad49433ee74e32cae422edeadbd9ef099fe244
+        sha256: 3b22f1c8db0b02778d4b15931875e7171718d14af69f6d9aa7208e1e64e7add1
       - path: dataset/tasks/tcp-connection-establishment/task-input/interface.yaml
         sha256: c61a552e6f0f8852ce7c5f416cf79b8b12d2050e359110ebeaa28e2ba7d2046c
 - task_id: teaching-concurrency-simple-regular
@@ -8694,7 +8692,7 @@ tasks:
         sha256: 40a6736fccbfff6dcf28702c2cd13f4401e28b41a78b2d3e41a685d0e0127c1a
 - task_id: tlaplus-nano-blockchain-small
   manifest_path: dataset/tasks/tlaplus-nano-blockchain-small/hidden-eval-data/manifest.yaml
-  manifest_sha256: 8fa2b3dba211d87a384b5fe8ee8c0ee5297f117aa65be274d38607bcf15aeee1
+  manifest_sha256: b52a67037258347a8a877d9f73001a0d0ad19c5c768c9bfb47dad0da27c443de
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -8705,7 +8703,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/tlaplus-nano-blockchain-small/hidden-eval-data/manifest.yaml
-        sha256: 8fa2b3dba211d87a384b5fe8ee8c0ee5297f117aa65be274d38607bcf15aeee1
+        sha256: b52a67037258347a8a877d9f73001a0d0ad19c5c768c9bfb47dad0da27c443de
       - path: dataset/tasks/tlaplus-nano-blockchain-small/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/tlaplus-nano-blockchain-small/upstream/specifications/NanoBlockchain/MCNano.tla
@@ -8731,9 +8729,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/tlaplus-nano-blockchain-small/hidden-eval-data/manifest.yaml
-        sha256: 8fa2b3dba211d87a384b5fe8ee8c0ee5297f117aa65be274d38607bcf15aeee1
+        sha256: b52a67037258347a8a877d9f73001a0d0ad19c5c768c9bfb47dad0da27c443de
       - path: dataset/tasks/tlaplus-nano-blockchain-small/task-input/prompt.md
-        sha256: 9b8152c89708c6c0efb408033262289f2aa59f62611ce9ef72d35603d3c44e6f
+        sha256: a9cc82efaf490edae38a257a22aa272a02a4531eee5f166703b601152227af72
       - path: dataset/tasks/tlaplus-nano-blockchain-small/task-input/interface.yaml
         sha256: d8ff9e3cea83fc08711ddc3f09dbad93235b0ae2dad7b07b614455f8f9a24c97
 - task_id: transaction-commit
@@ -8782,7 +8780,7 @@ tasks:
         sha256: 160cd3d7361396a4557ce0abf4a2b85937ab311bdba72f57322d265fa012d928
 - task_id: turso-sqlite-wal-transactions
   manifest_path: dataset/tasks/turso-sqlite-wal-transactions/hidden-eval-data/manifest.yaml
-  manifest_sha256: f12153f3bd81b159000cec2d798bde4a1e52f6c14e5f9e0081ad192ac734d753
+  manifest_sha256: 3fffd4698ebbaa5b5d1aa65509599b1cf2777f1c3cd2dbea716ca4b3ea3fd7c9
   domain: concurrent
   category: concurrent_transactions_misc
   split: unassigned
@@ -8793,7 +8791,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/turso-sqlite-wal-transactions/hidden-eval-data/manifest.yaml
-        sha256: f12153f3bd81b159000cec2d798bde4a1e52f6c14e5f9e0081ad192ac734d753
+        sha256: 3fffd4698ebbaa5b5d1aa65509599b1cf2777f1c3cd2dbea716ca4b3ea3fd7c9
       - path: dataset/tasks/turso-sqlite-wal-transactions/upstream/LICENSE.md
         sha256: b646f9ee8bcaf87e8de75153b9df7a2861c7ac445c87e741768b3c2bccf47bc5
       - path: dataset/tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/README.md
@@ -8817,9 +8815,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/turso-sqlite-wal-transactions/hidden-eval-data/manifest.yaml
-        sha256: f12153f3bd81b159000cec2d798bde4a1e52f6c14e5f9e0081ad192ac734d753
+        sha256: 3fffd4698ebbaa5b5d1aa65509599b1cf2777f1c3cd2dbea716ca4b3ea3fd7c9
       - path: dataset/tasks/turso-sqlite-wal-transactions/task-input/prompt.md
-        sha256: 3c8c92cd3c563a2549f019d110a12362a32d7806a6d013a325748c4472657c71
+        sha256: cb6748ab90f13afd6fffd051330e9bb5f7b9656c7c7f713dc4b00aac96174a88
       - path: dataset/tasks/turso-sqlite-wal-transactions/task-input/interface.yaml
         sha256: 365657b4b67ae830e3f44b50da9d7f306f670170cb570f2744c2f9f124cd491d
 - task_id: two-phase-commit-btm
@@ -8866,7 +8864,7 @@ tasks:
         sha256: 36f32c4857701d0cc363dd4486dd006bfa7640e11f5ebe8fd82adcf6e0957e39
 - task_id: two-phase-commit-protocol
   manifest_path: dataset/tasks/two-phase-commit-protocol/hidden-eval-data/manifest.yaml
-  manifest_sha256: c726b6779cd8adf558bda8c2be4728442678808f27b3e937648eed1c82be555f
+  manifest_sha256: 63bb7e8f22ffb04802825b3e00f021652794a4ba80743797921faf2c39db345a
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -8877,7 +8875,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/two-phase-commit-protocol/hidden-eval-data/manifest.yaml
-        sha256: c726b6779cd8adf558bda8c2be4728442678808f27b3e937648eed1c82be555f
+        sha256: 63bb7e8f22ffb04802825b3e00f021652794a4ba80743797921faf2c39db345a
       - path: dataset/tasks/two-phase-commit-protocol/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/README
@@ -8903,9 +8901,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/two-phase-commit-protocol/hidden-eval-data/manifest.yaml
-        sha256: c726b6779cd8adf558bda8c2be4728442678808f27b3e937648eed1c82be555f
+        sha256: 63bb7e8f22ffb04802825b3e00f021652794a4ba80743797921faf2c39db345a
       - path: dataset/tasks/two-phase-commit-protocol/task-input/prompt.md
-        sha256: 1769fa1ee3b074d58bd9624dcd9661d6a98c960c59a53795718ebb42af1905a0
+        sha256: 8347694a18762e25af30d458e956c6ec7be77e70bb49f0d3ea50335d62ed08da
       - path: dataset/tasks/two-phase-commit-protocol/task-input/interface.yaml
         sha256: 09f458a94c560681bbf782a5a650ae6432b9e54a97936237e71cdb3316761d21
 - task_id: ubisoft-task-scheduler
@@ -8954,7 +8952,7 @@ tasks:
         sha256: 12e4365b6ce0f0262ef9dea9c25af60955b5a65c49628b8d29d8159eeeec014a
 - task_id: unodb-olc-upsert-erase
   manifest_path: dataset/tasks/unodb-olc-upsert-erase/hidden-eval-data/manifest.yaml
-  manifest_sha256: 7cb6db660d4a2fac0a6992aca56d16979605b26e20b0323eeecfd4c097cefb1f
+  manifest_sha256: 720abb2a1bd0bf25e936e9eaf53b1f4b847fd3883de1e833a06a14aa6ab7a079
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -8965,7 +8963,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/hidden-eval-data/manifest.yaml
-        sha256: 7cb6db660d4a2fac0a6992aca56d16979605b26e20b0323eeecfd4c097cefb1f
+        sha256: 720abb2a1bd0bf25e936e9eaf53b1f4b847fd3883de1e833a06a14aa6ab7a079
       - path: dataset/tasks/unodb-olc-upsert-erase/upstream/LICENSE
         sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
       - path: dataset/tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.cfg
@@ -8981,8 +8979,8 @@ tasks:
       - path: dataset/tasks/unodb-olc-upsert-erase/analysis/bounded-execution.yaml
         sha256: 669f81cf2be7264fa0aab08311fbe1ac1224eb6492eb55b6fb9cb0d2a1fe91f1
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/analysis/bounded-behavior-comparison.yaml
         sha256: 13c2d4edd82db05935211cef87227d38a1e383ec38455a2bfc8b8b855e3deb10
@@ -8991,9 +8989,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/hidden-eval-data/manifest.yaml
-        sha256: 7cb6db660d4a2fac0a6992aca56d16979605b26e20b0323eeecfd4c097cefb1f
+        sha256: 720abb2a1bd0bf25e936e9eaf53b1f4b847fd3883de1e833a06a14aa6ab7a079
       - path: dataset/tasks/unodb-olc-upsert-erase/task-input/prompt.md
-        sha256: 0f75b17b1a0b0c3102f75652ab3f71649226cb3f6cec89473bbf3234a7888c1a
+        sha256: 33e375527c1f91e377c2fd7fda7e5ae471451c1afd7792dd09f03cb9682dacb6
       - path: dataset/tasks/unodb-olc-upsert-erase/task-input/interface.yaml
         sha256: e12bb1bffaa87321262454419d4e4c595ca048e6d23581ce39936ff8a25efd22
 - task_id: unreliable-failure-detector
@@ -9044,7 +9042,7 @@ tasks:
         sha256: 373dd2a2b092e2518f04f4aa42cff65725ef94a28a63a550c17fe8ba9bc59771
 - task_id: venice-leapfrog-divergence-detection
   manifest_path: dataset/tasks/venice-leapfrog-divergence-detection/hidden-eval-data/manifest.yaml
-  manifest_sha256: 1b395675f4c404fd79cb27ae501c7d27e1e49a9093d59a6c93ac243d49002bf2
+  manifest_sha256: c73b759f24b482ba9b397d49c8c2e1b38b0943f9c689dfd0917dc053992c33e8
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -9055,7 +9053,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/venice-leapfrog-divergence-detection/hidden-eval-data/manifest.yaml
-        sha256: 1b395675f4c404fd79cb27ae501c7d27e1e49a9093d59a6c93ac243d49002bf2
+        sha256: c73b759f24b482ba9b397d49c8c2e1b38b0943f9c689dfd0917dc053992c33e8
       - path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/LICENSE
         sha256: 00a832d974f720701b1404744f16d5ff15ada8eb658a71eecf33dcd1b2da7549
       - path: dataset/tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.cfg
@@ -9081,9 +9079,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/venice-leapfrog-divergence-detection/hidden-eval-data/manifest.yaml
-        sha256: 1b395675f4c404fd79cb27ae501c7d27e1e49a9093d59a6c93ac243d49002bf2
+        sha256: c73b759f24b482ba9b397d49c8c2e1b38b0943f9c689dfd0917dc053992c33e8
       - path: dataset/tasks/venice-leapfrog-divergence-detection/task-input/prompt.md
-        sha256: bdc05600cbafd4c56663d5de71f720f1ceeff3849205c06a6f0c0ccd8142341a
+        sha256: 1d63877f739e6168fc6d51f6293ab82c1f2629a8f5b0527e2585b34810af1b84
       - path: dataset/tasks/venice-leapfrog-divergence-detection/task-input/interface.yaml
         sha256: 0ba2c517119a337f10c45016dd7ff13a524cf09669ede90f63091e83ab97ccb5
 - task_id: voucher-transaction-lifecycle
@@ -9242,7 +9240,7 @@ tasks:
         sha256: a80f5d78df1565cb3637e9869152a832d0cccd3702fda1fc07642e3784d6c6eb
 - task_id: vsr-view-change-incremental-resend
   manifest_path: dataset/tasks/vsr-view-change-incremental-resend/hidden-eval-data/manifest.yaml
-  manifest_sha256: 30d64f1b7a48d48742e92eea46f384bd64146c64053999947eeb96e2d85bc1b1
+  manifest_sha256: 6f2ed7ecf30a1e872ec1b40a630104534de8dd6e8523821e84c6505ccf86b41d
   domain: distributed
   category: consensus_smr
   split: unassigned
@@ -9253,7 +9251,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/vsr-view-change-incremental-resend/hidden-eval-data/manifest.yaml
-        sha256: 30d64f1b7a48d48742e92eea46f384bd64146c64053999947eeb96e2d85bc1b1
+        sha256: 6f2ed7ecf30a1e872ec1b40a630104534de8dd6e8523821e84c6505ccf86b41d
       - path: dataset/tasks/vsr-view-change-incremental-resend/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/vsr-view-change-incremental-resend/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -9291,9 +9289,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/vsr-view-change-incremental-resend/hidden-eval-data/manifest.yaml
-        sha256: 30d64f1b7a48d48742e92eea46f384bd64146c64053999947eeb96e2d85bc1b1
+        sha256: 6f2ed7ecf30a1e872ec1b40a630104534de8dd6e8523821e84c6505ccf86b41d
       - path: dataset/tasks/vsr-view-change-incremental-resend/task-input/prompt.md
-        sha256: e492d812b499abd28286319589bcea5901c01ebe0698a7a8bca80144374b40d8
+        sha256: 9a15ef364de0288101c30001d2b42be8fe90f2b8197a3c18a9517ec3dcc56f00
       - path: dataset/tasks/vsr-view-change-incremental-resend/task-input/interface.yaml
         sha256: 64ca64d2b0f94da71ac0370ebd280270b2a4e66a7488967991cae5941a9fafc4
 - task_id: wasp-asynchronous-verifiable-secret-sharing
@@ -9344,7 +9342,7 @@ tasks:
         sha256: a324291232a2ae3f93fdf33d31f61bc0a693f332b694f04b353eb6d89a05905e
 - task_id: wasp-bracha-reliable-broadcast
   manifest_path: dataset/tasks/wasp-bracha-reliable-broadcast/hidden-eval-data/manifest.yaml
-  manifest_sha256: ea603dd6b1422a4e4c4dc76b224acdbf9c27f6ec3c270a2a7edf8aef155f0187
+  manifest_sha256: d1aefeef593ecd40de64fe371322e3566a5891df5d13881e1ad2b60d8303cd5a
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -9355,7 +9353,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/hidden-eval-data/manifest.yaml
-        sha256: ea603dd6b1422a4e4c4dc76b224acdbf9c27f6ec3c270a2a7edf8aef155f0187
+        sha256: d1aefeef593ecd40de64fe371322e3566a5891df5d13881e1ad2b60d8303cd5a
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/upstream/LICENSE
         sha256: 6505dd0c52c1e1d7c9232d335d52941339003eed4102023fc280ca29f1e4f4ec
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/upstream/README.md
@@ -9371,8 +9369,8 @@ tasks:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/analysis/bounded-execution.yaml
         sha256: 0b0e4bdd3812261038157a3862e20bfda6e1177fc58e00ba14de38d1b69cdcf6
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/analysis/bounded-behavior-comparison.yaml
         sha256: 67cb89159db478d41225c7350bb447d3abfb63c0d478595403393781f8a68990
@@ -9381,14 +9379,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/hidden-eval-data/manifest.yaml
-        sha256: ea603dd6b1422a4e4c4dc76b224acdbf9c27f6ec3c270a2a7edf8aef155f0187
+        sha256: d1aefeef593ecd40de64fe371322e3566a5891df5d13881e1ad2b60d8303cd5a
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/task-input/prompt.md
-        sha256: 6f8261c20f3e57f9092232a5eb3af9bd8c1f23258c5c48134c7075c3da101fcc
+        sha256: eb332fc7b03122584ef96bcbffa76658703f9262cfa23974f4ed9aebb821360e
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/task-input/interface.yaml
         sha256: 3a1c5f86ec740823723e964b558a88edc96aaf6ef27dc5dda7e67b2a5df729f1
 - task_id: wasp-consensus-journal-recovery
   manifest_path: dataset/tasks/wasp-consensus-journal-recovery/hidden-eval-data/manifest.yaml
-  manifest_sha256: 561a94168515099f23fbf35df000e124c94307b82e330d8d7abffda90efc58b2
+  manifest_sha256: 72ee64050abd85927310dcac11f511ddd53f58177092d513dffdbf34a151f98d
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -9399,7 +9397,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/wasp-consensus-journal-recovery/hidden-eval-data/manifest.yaml
-        sha256: 561a94168515099f23fbf35df000e124c94307b82e330d8d7abffda90efc58b2
+        sha256: 72ee64050abd85927310dcac11f511ddd53f58177092d513dffdbf34a151f98d
       - path: dataset/tasks/wasp-consensus-journal-recovery/upstream/LICENSE
         sha256: 6505dd0c52c1e1d7c9232d335d52941339003eed4102023fc280ca29f1e4f4ec
       - path: dataset/tasks/wasp-consensus-journal-recovery/upstream/README.md
@@ -9423,9 +9421,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/wasp-consensus-journal-recovery/hidden-eval-data/manifest.yaml
-        sha256: 561a94168515099f23fbf35df000e124c94307b82e330d8d7abffda90efc58b2
+        sha256: 72ee64050abd85927310dcac11f511ddd53f58177092d513dffdbf34a151f98d
       - path: dataset/tasks/wasp-consensus-journal-recovery/task-input/prompt.md
-        sha256: 7768c4372ff86f774cf95639ff6e264269ceb76ec1136fb473d891192e6c5d40
+        sha256: b70b94b373e19d14d3c073938d01390202c8ac3887acc629bfc75f2d903f9aff
       - path: dataset/tasks/wasp-consensus-journal-recovery/task-input/interface.yaml
         sha256: d363afaa4439ed7aa24e0df8e0de3a136f674de596e96c3a2c7cb188de1f67ea
 - task_id: wildfire-cache-coherence
@@ -9510,7 +9508,7 @@ tasks:
         sha256: a0aab7f63b34c8fc848c2927021fd9f237e3d2a1168055fbbb54871c40cb0b4d
 - task_id: yoyo-election-all-graphs
   manifest_path: dataset/tasks/yoyo-election-all-graphs/hidden-eval-data/manifest.yaml
-  manifest_sha256: cc9a756d51083192937585a71b083bb10ab1291e8efb5405ac046ce2f16633f5
+  manifest_sha256: f12288a863782dc2b404f3828cde2ce897a83da2691a57293fb2a32928b3f310
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -9521,7 +9519,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/yoyo-election-all-graphs/hidden-eval-data/manifest.yaml
-        sha256: cc9a756d51083192937585a71b083bb10ab1291e8efb5405ac046ce2f16633f5
+        sha256: f12288a863782dc2b404f3828cde2ce897a83da2691a57293fb2a32928b3f310
       - path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/yoyo-election-all-graphs/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -9557,14 +9555,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/yoyo-election-all-graphs/hidden-eval-data/manifest.yaml
-        sha256: cc9a756d51083192937585a71b083bb10ab1291e8efb5405ac046ce2f16633f5
+        sha256: f12288a863782dc2b404f3828cde2ce897a83da2691a57293fb2a32928b3f310
       - path: dataset/tasks/yoyo-election-all-graphs/task-input/prompt.md
-        sha256: 06ef81b2b3aa082bbde253a8ed2fe7e2b03adffef916919ab1c7c7a05c2dbdb1
+        sha256: fde8a1c2c59aebfb1c29906739b0136d8430556724c6e7621b957d0c1c7728ef
       - path: dataset/tasks/yoyo-election-all-graphs/task-input/interface.yaml
         sha256: 7a2628f5758f8a6c55ab776742309138586fba1e425da536e1bd9c6847ef4116
 - task_id: yoyo-election-with-pruning
   manifest_path: dataset/tasks/yoyo-election-with-pruning/hidden-eval-data/manifest.yaml
-  manifest_sha256: 66e9fa34b26e05c383cd63f0966030e4e513951667c6bedc2c9e947afd1a3524
+  manifest_sha256: 1e7990f04474458f0f034ea725e24689ec4abd0ab2d1e5c40ff916d8b02b10dc
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -9575,7 +9573,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/yoyo-election-with-pruning/hidden-eval-data/manifest.yaml
-        sha256: 66e9fa34b26e05c383cd63f0966030e4e513951667c6bedc2c9e947afd1a3524
+        sha256: 1e7990f04474458f0f034ea725e24689ec4abd0ab2d1e5c40ff916d8b02b10dc
       - path: dataset/tasks/yoyo-election-with-pruning/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -9613,14 +9611,14 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/yoyo-election-with-pruning/hidden-eval-data/manifest.yaml
-        sha256: 66e9fa34b26e05c383cd63f0966030e4e513951667c6bedc2c9e947afd1a3524
+        sha256: 1e7990f04474458f0f034ea725e24689ec4abd0ab2d1e5c40ff916d8b02b10dc
       - path: dataset/tasks/yoyo-election-with-pruning/task-input/prompt.md
-        sha256: 9d1484ed1d2b0618f731b148d21c1a3c062b3c32d9929cdf870f61294888eb27
+        sha256: c0d339fbb15778d7208054e10e78bbc1ab3a738775753fd0c23e287d253a9574
       - path: dataset/tasks/yoyo-election-with-pruning/task-input/interface.yaml
         sha256: 3e4977c71697c53a167c18d0a8ae91a969ba8d3e3b3a5ed0d7c63c039f01a1c5
 - task_id: yoyo-election-without-pruning
   manifest_path: dataset/tasks/yoyo-election-without-pruning/hidden-eval-data/manifest.yaml
-  manifest_sha256: 00e2c6402b76ccd8ea1ed9b53dd16e886b7fd852ffd52f6ae585eafab0346ceb
+  manifest_sha256: 29bf53d049ff55f93075921d31b8a80362a130d0c30cef6cc87a1c8a78491905
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -9631,7 +9629,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/yoyo-election-without-pruning/hidden-eval-data/manifest.yaml
-        sha256: 00e2c6402b76ccd8ea1ed9b53dd16e886b7fd852ffd52f6ae585eafab0346ceb
+        sha256: 29bf53d049ff55f93075921d31b8a80362a130d0c30cef6cc87a1c8a78491905
       - path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -9669,9 +9667,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/yoyo-election-without-pruning/hidden-eval-data/manifest.yaml
-        sha256: 00e2c6402b76ccd8ea1ed9b53dd16e886b7fd852ffd52f6ae585eafab0346ceb
+        sha256: 29bf53d049ff55f93075921d31b8a80362a130d0c30cef6cc87a1c8a78491905
       - path: dataset/tasks/yoyo-election-without-pruning/task-input/prompt.md
-        sha256: 32ba52f2ec55401bda73362d47c16208c37541bb8766433f41ace2b70176f108
+        sha256: 410f483f9a9b21c6e3ccff9f1f51816702aa6a0d79b8912f5c069689e9e658d9
       - path: dataset/tasks/yoyo-election-without-pruning/task-input/interface.yaml
         sha256: ceeb5c2f4e0e42c54ba1a81441481eb7977e239947e35a009e5a847ec5a9924e
 - task_id: zcash-pre-ai-block-synchronization

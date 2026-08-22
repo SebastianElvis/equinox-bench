@@ -81,8 +81,8 @@ the deleted document is absent from the last-applied snapshot.
 
 The liveness properties require the deletion, invalidation, query completion,
 both applier commits, and batch commit to occur eventually. The model-checking
-wrapper also exposes `O1`, which can be negated during counterexample search
-to show that a successful query execution exists.
+wrapper also exposes `O1`, which says `V5` is not `"DONE_OK"`. Negate it
+during counterexample search to show that a successful query execution exists.
 
 ## Observable Interface
 
@@ -96,5 +96,3 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+.
-Preserve the exact observable names and action parameters. Auxiliary helpers
-are allowed.

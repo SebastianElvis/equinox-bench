@@ -81,6 +81,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Keep the offer,
-answer, decision-marker, and bounded-termination transitions separate and
-retain the exact observable names and arities.
+Write an executable module named `Solution` in direct TLA+.

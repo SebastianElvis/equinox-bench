@@ -105,5 +105,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ that
-implements the protocol and finite wrapper behavior described above.
+Write an executable module named `Solution` in direct TLA+.

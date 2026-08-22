@@ -21,8 +21,9 @@ always removes the channel head.
 
 ## Transitions
 
-A request step records a process's current clock as its own request. It
-broadcasts the request and initializes acknowledgements with that process. A
+A request step requires no current local request and records the process's
+current clock as its own request. It broadcasts the request and initializes
+acknowledgements with that process. A
 request-receive step consumes a peer's request and stores its timestamp. It
 advances the receiver's clock above both values and sends an acknowledgement.
 An acknowledgement-receive step consumes the acknowledgement and records its
@@ -46,7 +47,8 @@ No fairness condition is imposed.
 The type invariant checks all domains. The clock constraint bounds clocks.
 The network constraint bounds every channel length by three. The
 mutual-exclusion invariant requires the critical set to contain at most one
-process.
+process. `O1` is `0..MaxNat` and replaces the natural-number set in the finite
+configuration.
 
 ## Observable Interface
 

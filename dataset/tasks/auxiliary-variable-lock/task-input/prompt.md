@@ -34,7 +34,8 @@ No fairness condition is imposed.
 
 ## Properties
 
-`O3` checks lock and control domains. `O4(i)` includes the critical and
+`O2` is the process set `1..2`. `O3` checks lock and control domains.
+`O4(i)` includes the critical and
 unlock controls. `O1` prohibits two distinct processes in those controls
 and requires the lock to be held whenever one exists.
 

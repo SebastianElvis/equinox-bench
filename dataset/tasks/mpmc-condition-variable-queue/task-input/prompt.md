@@ -77,6 +77,4 @@ variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact source finite configuration and both configured
-invariants.
+Write an executable module named `Solution` in direct TLA+.

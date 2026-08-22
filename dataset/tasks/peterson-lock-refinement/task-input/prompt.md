@@ -43,8 +43,16 @@ No fairness condition is imposed.
 
 `O5` checks all domains. `O1` relates flags to controls, constrains turn
 while a process is in or leaving the critical section, and enforces mutual
-exclusion. `O8` and `O6` map the implementation to
-the abstract lock, whose behavior is exposed as `O2`.
+exclusion. `O4` is `1..2`, and `O7(i)` says process `i` is at `"cs"` or
+`"a4"`.
+
+`O8(label)` maps `"a0"` to `"l0"`, `"a1"` through `"a3"` to `"l1"`,
+`"cs"` to itself, and `"a4"` to `"l2"`. `O6` is zero when some process is
+at `"cs"` or `"a4"`, and one otherwise. Under these mappings, `O2` starts
+with both abstract controls at `"l0"` and lock value one. It permits one
+process to move `"l0"` to `"l1"`, acquire from `"l1"` to `"cs"`, move
+`"cs"` to `"l2"`, or unlock from `"l2"` to `"l0"`, with stuttering and no
+fairness.
 
 ## Observable Interface
 
@@ -58,5 +66,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. The
-provided abstract-lock module may be used locally.
+Write an executable module named `Solution` in direct TLA+.

@@ -62,4 +62,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla`, preserving replicated lease grants.
+Write an executable module named `Solution` in direct TLA+.

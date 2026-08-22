@@ -69,6 +69,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Preserve the exact
-observable names and action parameters. Auxiliary definitions are allowed but
-must not change visible behavior.
+Write an executable module named `Solution` in direct TLA+.

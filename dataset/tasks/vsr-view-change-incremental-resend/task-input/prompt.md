@@ -145,5 +145,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Preserve
-incremental re-send counts and per-view do-view-change accumulation.
+Write an executable module named `Solution` in direct TLA+.

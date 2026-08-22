@@ -101,7 +101,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Keep abstract
-per-slot choice, self-promotion, privileged proposal, chosen-value learning,
-reset, and bounded termination as separate transitions. Retain the exact
-observable names and arities.
+Write an executable module named `Solution` in direct TLA+.

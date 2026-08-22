@@ -101,5 +101,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact finite config, constraint, and safety invariant above.
+Write an executable module named `Solution` in direct TLA+.

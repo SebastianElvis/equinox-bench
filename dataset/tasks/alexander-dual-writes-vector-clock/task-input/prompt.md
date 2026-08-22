@@ -104,7 +104,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Preserve the exact
-observable names and action parameters above. If using PlusCal, preserve the
-same client and storage control flow after translation. The local module named
-"Json" is available for the trace representation.
+Write an executable module named `Solution` in direct TLA+.

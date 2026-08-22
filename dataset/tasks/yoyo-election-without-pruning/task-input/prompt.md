@@ -52,4 +52,4 @@ Expose exactly:
 
 ## Deliverables
 
-Write executable `Solution.tla`.
+Write an executable module named `Solution` in direct TLA+.

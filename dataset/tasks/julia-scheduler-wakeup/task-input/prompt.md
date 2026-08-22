@@ -106,6 +106,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the concrete bounded instance and the safety and deadlock checks
-described above.
+Write an executable module named `Solution` in direct TLA+.
