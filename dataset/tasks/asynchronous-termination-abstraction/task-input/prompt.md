@@ -33,9 +33,15 @@ There are no faults or message loss.
 
 ## Properties
 
-Expose `O11`, finite `O10`, safety `O8`, `O5`, `O2`,
-inductive `O1`, action/trace quiescence invariants, and
-`O9`.
+`O4` is the node set, and `O12` is the terminated-state predicate. `O11`
+checks the state domains. `O10` bounds every pending count by three for
+finite checking. `O8` says detection implies termination. `O5` says a
+terminated computation stays terminated. `O2` says termination leads to
+detection. `O1` combines `O11` and `O8`.
+
+`O6` and `O9` both state that termination is stable across one action.
+`O7(hist)` states the same rule over every ordered pair of states in a
+history. `O3` is `Next` or an unchanged state.
 
 ## Observable Interface
 

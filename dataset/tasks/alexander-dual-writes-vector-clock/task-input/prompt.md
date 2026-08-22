@@ -41,6 +41,9 @@ then appends a message to the destination queue. Receiving requires a nonempty
 queue, removes its head, increments the receiver component of the local clock,
 and merges that clock with the message clock.
 
+A local module named
+"Json" is available for the `V4` trace representation.
+
 Preserve FIFO order independently at each destination. There is no shared
 ordering between the database queue and cache queue.
 

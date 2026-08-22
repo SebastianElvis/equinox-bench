@@ -43,6 +43,9 @@ of these atomic changes:
   ballot.
 
 `Next` chooses any enabled `A5(self)` action.
+`A2(self, b)` is the highest-ballot change. `A4(self, b, v)` is the vote
+change. `A1(self, b)` is their disjunction. `A3` is the separate liveness
+assumption used by `O4`.
 
 ## Faults
 
@@ -56,12 +59,19 @@ source Byzantine Paxos proof. Do not add other behavior.
 
 ## Properties
 
+`O1` is the bounded ballot set. `O5` is the acceptor process set.
+`O14(a, b, v)` tests for one vote, `O3(a, b)` tests for no vote in a
+ballot, and `O7(b, v)` is the recursive safety test. `O2(b, v)` tests
+whether a quorum chose a value in one ballot, and `O15` collects all chosen
+values.
+
 `O8` checks the domains of both state variables. `O10` says one
 acceptor cannot vote for two values in one ballot. `O11` says every vote is
 safe at its ballot. `O12` says two acceptors cannot vote for different
 values in one ballot. `O13` connects an acceptor's highest ballot to the
 absence of votes in higher ballots. `O6` checks refinement to the
-source abstract consensus specification.
+source abstract consensus specification. `O9` combines `O8`, `O11`,
+`O12`, and `O13`. `O4` combines `Spec` with `A3`.
 
 ## Observable Interface
 

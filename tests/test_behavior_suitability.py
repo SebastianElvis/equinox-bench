@@ -454,7 +454,6 @@ def test_canonical_control_task_has_a_stable_no_record_state(
         first / "README.md"
     ).read_text(encoding="utf-8")
 
-    (package / "analysis/bounded-behavior-comparison.yaml").unlink()
     manifest = package / "hidden-eval-data/manifest.yaml"
     manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
     rationale = package / "README.md"
