@@ -131,6 +131,13 @@ The process has two stages.
    Read [Independent construction](#independent-construction) for the prompt
    rule.
 
+The strict source-derived run is a task sanity check. It checks the source
+build, source execution, multiple-state reachability, the positive behavior
+comparison, and the negative controls under one fixed resource profile. It
+does not prove prompt-to-source alignment. A separate task-definition audit
+checks the prompt and the observable interface against the source records.
+Both checks must pass before the dataset calls a task solvable.
+
 A release check closes stage 2. A failed prompt review adds a hash-bound
 negative record. Read [Release check](#release-check) for the checks.
 

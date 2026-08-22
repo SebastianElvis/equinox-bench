@@ -42,8 +42,19 @@ pdf: figures tables $(RESULT_MACROS)
 watch: figures tables $(RESULT_MACROS)
 	latexmk $(LATEXMK_FLAGS) -pvc -view=pdf $(MAIN).tex
 
+# The two panel copies keep paper/ self-contained for a submission archive.
+DATASET_FIGURE_COPY := figures/dataset-pipeline.pdf
+EVALUATION_FIGURE_COPY := figures/evaluation-flow.pdf
+
 figures: $(EFFECTIVENESS_FIGURE) $(CHECK_FIGURE) $(FAMILY_FIGURE) \
-	$(OVERLAP_FIGURE) $(RQ3_FIGURE) $(DATASET_FIGURE) $(EVALUATION_FIGURE)
+	$(OVERLAP_FIGURE) $(RQ3_FIGURE) $(DATASET_FIGURE_COPY) \
+	$(EVALUATION_FIGURE_COPY)
+
+$(DATASET_FIGURE_COPY): $(DATASET_FIGURE)
+	cp $< $@
+
+$(EVALUATION_FIGURE_COPY): $(EVALUATION_FIGURE)
+	cp $< $@
 
 tables: $(INVENTORY_TABLE) $(FAMILY_TABLE)
 

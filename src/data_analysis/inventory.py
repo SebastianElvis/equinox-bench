@@ -186,29 +186,21 @@ def _package_tables(
     for index, chunk in enumerate(chunks):
         if index == 0:
             caption = (
-                f"Every one of the {len(rows)} committed task packages, under "
-                "the source project that supplies it. "
-                "\\texttt{Root module} is the file name of the pinned root "
-                "module; the task manifest records its full path, its "
-                "SHA-256, and the paths and hashes of every dependency. "
-                "\\texttt{Protocol family} is the family of "
-                "Table~\\ref{tab:task-families}, which also fixes the "
-                "domain. \\texttt{Bounded} marks the "
+                f"The {len(rows)} packages, grouped by source project. "
+                "\\texttt{Root module} gives the file name; manifests pin "
+                "full paths and dependency hashes. \\texttt{Protocol family} "
+                "also fixes the domain. \\texttt{Bounded} marks the "
                 f"{bounded} packages that satisfy bounded execution. "
-                "The evaluation set also excludes each known unsuitable task "
-                "and requires a complete private source-state alias map. "
-                f"It contains {scored} packages. A dash "
-                "marks a package that stays in the collection with its "
-                "recorded defect. "
-                "Table~\\ref{tab:source-inventory} gives the pinned revision "
-                "and the license of each project. The table continues over "
-                f"{len(chunks)} pages."
+                f"Behavior-suitability and alias-map filters yield {scored} "
+                "evaluation tasks. A dash marks a recorded defect. "
+                "Table~\\ref{tab:source-inventory} gives source revisions "
+                f"and licenses. Continued over {len(chunks)} pages."
             )
             label = "\\label{tab:task-inventory}"
         else:
             caption = (
-                "Every committed task package, under the source project that "
-                f"supplies it (continued, page {index + 1} of {len(chunks)})."
+                "Task packages by source project "
+                f"(continued, page {index + 1} of {len(chunks)})."
             )
             label = ""
         tables.append(
@@ -270,15 +262,12 @@ def render_families(
         if committed[family]
     ]
     caption = (
-        f"The {len(lines)} protocol families of the collection. "
-        "\\texttt{Domain} is \\texttt{dist.} for distributed and "
-        "\\texttt{conc.} for concurrent; the family fixes it. "
-        "\\texttt{Committed} counts every imported task package and "
-        "\\texttt{Bounded} the packages that satisfy bounded execution. "
-        "The evaluation set also excludes each known unsuitable task and "
-        f"requires a complete private source-state alias map. It contains {scored} packages. "
-        "Table~\\ref{tab:task-inventory} names the "
-        "family of every package."
+        f"The collection's {len(lines)} protocol families. "
+        "\\texttt{Domain} is distributed (\\texttt{dist.}) or concurrent "
+        "(\\texttt{conc.}). \\texttt{Committed} counts imported packages; "
+        "\\texttt{Bounded} counts packages that satisfy bounded execution. "
+        f"Further filters yield {scored} evaluation tasks. "
+        "Table~\\ref{tab:task-inventory} names each package's family."
     )
     return "\n".join(
         (
@@ -313,25 +302,17 @@ def render_inventory(
     project_total = len({row.name for row in primary})
     revision_total = len({(row.name, row.revision) for row in primary})
     primary_caption = (
-        f"Every source project and pinned revision behind the {package_total} "
-        f"task packages. The benchmark imports {project_total} projects at "
-        f"{revision_total} pinned revisions. A project name without a host is "
-        "a GitHub repository. A 40-character revision is a Git commit, and it "
-        "links to its GitHub commit page. The 64-character revision is the "
-        "SHA-256 of a published archive, which has no commit and no link. "
-        "One row holds one project, one revision, and one "
-        "license identifier, so one revision takes two rows when its packages "
-        f"record different license identifiers ({len(primary)} rows). The "
-        "\\texttt{Packages} column counts the task packages that import the "
-        "revision. Each task manifest also pins the imported file paths, a "
-        "SHA-256 for each file, and the license URL."
+        f"Sources for {package_total} packages: {project_total} projects at "
+        f"{revision_total} pinned revisions. The table has {len(primary)} "
+        "rows because one revision has two licenses. Links identify Git "
+        "commits; the unlinked 64-character value hashes a published archive. "
+        "\\texttt{Packages} counts imports. Manifests pin paths, file hashes, "
+        "and license URLs."
     )
     module_caption = (
-        "Shared TLA+ module libraries that task packages import in addition to "
-        "their primary source. Each revision links to its GitHub commit page. "
-        "The \\texttt{Packages} column counts the task "
-        "packages that import the revision, so the counts overlap with "
-        "Table~\\ref{tab:source-inventory}."
+        "Shared TLA+ libraries imported beyond the primary sources. Revision "
+        "links identify Git commits. \\texttt{Packages} counts imports, so "
+        "counts overlap with Table~\\ref{tab:source-inventory}."
     )
     header = (
         f"% Generated by `{GENERATOR}`. Do not edit by hand.\n"
