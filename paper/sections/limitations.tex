@@ -3,41 +3,36 @@
 \label{sec:limitations}
 
 \paragraph{Acceptance scope.}
-The criterion checks equivalence with one published module, at one finite
-configuration, over one observable interface. It does not check larger scopes,
-hidden state, fairness, termination, or every reasonable interpretation of the
-prompt. A pass establishes bounded agreement, not unbounded correctness. A
-failure can also reflect an ambiguous description.
+The criterion checks equivalence with one published module, at one finite configuration, over one observable interface.
+It does not check larger scopes, hidden state, fairness, termination, or every reasonable interpretation of the prompt.
+A pass establishes bounded agreement, not unbounded correctness.
+A failure can also reflect an ambiguous description.
 
 \paragraph{Dataset and association scope.}
-Every source is public, so the benchmark cannot establish that a model did not
-see a reference during training. Protocol family, interface size, domain, and
-source group vary together. The observed splits measure associations in this
-task set and do not identify causes.
+Every source is public, so the benchmark cannot establish that a model did not see a reference during training.
+Protocol family, interface size, domain, and source group vary together.
+The observed splits measure associations in this task set and do not identify causes.
 
 \paragraph{Experimental scope.}
-The confirmation result applies to \RQThreeTasks{} selected baseline
-failures. These tasks pass the strict behavior-suitability control. The
-confirmation experiment uses one Sol model, one effort setting, one harness,
-one evaluator, and one set of limits. The run seed identifies an execution.
-It does not control model sampling. The result does not estimate recovery for
-all tasks. It does not isolate one system component or rank model families.
-It identifies the failed public check, not the source-level modeling error.
+The confirmation result applies to \RQThreeTasks{} selected baseline failures.
+These tasks pass the strict behaviour-suitability control.
+The confirmation experiment uses one Sol model, one effort setting, one harness, one evaluator, and one set of limits.
+The run seed identifies an execution.
+It does not control model sampling.
+The result does not estimate recovery for all tasks.
+It does not isolate one system component or rank model families.
+It identifies the failed public check, not the source-level modelling error.
 
 \paragraph{Evaluator coverage.}
-Bounded equivalence is complete only for the declared finite state space and
-limits. A timeout or evaluator error is not evidence of protocol mismatch. The
-attempt-level analysis keeps a resource timeout and excludes an evaluator
-infrastructure error. The pass@3 analysis
-retains all \PlannedAttemptGroups{} planned configuration--task groups. It
-records no success for an errored attempt. Thus, the \EvaluatorErrors{}
-evaluator errors can lower pass@3, but they cannot shrink its
-\TaskCount{}-task denominator. A rerun could
-increase a rate. Positive and negative controls test both behavior directions.
-Of \PositiveControlsBuilt{} positive controls, \PositiveControlsAssessed{}
-reach both behavior checks, and all \PositiveControlsPassed{} pass. The
-source rewriter gives no verdict for the other
-\PositiveControlsNoVerdict{} positive controls. The same rewriter limit gives
-no verdict for \NegativeControlsNoVerdict{} of \NegativeControls{} negative
-controls. The evaluator detects the other \NegativeControlsDetected{} negative
-controls.
+Bounded equivalence is complete only for the declared finite state space and limits.
+A timeout or evaluator error is not evidence of protocol mismatch.
+The attempt-level analysis keeps a resource timeout and excludes an evaluator infrastructure error.
+The pass@3 analysis retains all \PlannedAttemptGroups{} planned configuration--task groups.
+It records no success for an errored attempt.
+Thus, the \EvaluatorErrors{} evaluator errors can lower pass@3, but they cannot shrink its \TaskCount{}-task denominator.
+A rerun could increase a rate.
+Positive and negative controls test both behaviour directions.
+Of \PositiveControlsBuilt{} positive controls, \PositiveControlsAssessed{} reach both behaviour checks, and all \PositiveControlsPassed{} pass.
+The source rewriter gives no verdict for the other \PositiveControlsNoVerdict{} positive controls.
+The same rewriter limit gives no verdict for \NegativeControlsNoVerdict{} of \NegativeControls{} negative controls.
+The evaluator detects the other \NegativeControlsDetected{} negative controls.

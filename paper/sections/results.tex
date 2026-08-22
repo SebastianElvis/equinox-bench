@@ -1,75 +1,56 @@
 \subsection{Results and analysis}
 \label{sec:results}
 
-The public record includes all \CampaignRuns{} planned attempts from the four
-configurations. The attempt-level analysis includes \EligibleRuns{} eligible
-attempts. Package validation rejects \InvalidSubmissions{} submissions, and
-\OfficialPasses{} attempts record an official pass.
+The public record includes all \CampaignRuns{} planned attempts from the four configurations.
+The attempt-level analysis includes \EligibleRuns{} eligible attempts.
+Package validation rejects \InvalidSubmissions{} submissions, and \OfficialPasses{} attempts record an official pass.
 
 \subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
 
 \textbf{End-to-end semantic success remains low at pass@3.}
-Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all four
-configurations.
+Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all four configurations.
 
 \input{figures/rq1-results}
 
-Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%), Terra
-\TerraSolved{} (\TerraPassAtK\%), Opus \OpusSolved{} (\OpusPassAtK\%), and
-Sonnet \SonnetSolved{} (\SonnetPassAtK\%).
-Figure~\ref{fig:effectiveness-efficiency} also reports official passes per
-million recorded tokens for each configuration over \TotalTokens{} recorded
-tokens (Appendix~\ref{sec:appendix-rq1} gives the values).
+Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%), Terra \TerraSolved{} (\TerraPassAtK\%), Opus \OpusSolved{} (\OpusPassAtK\%), and Sonnet \SonnetSolved{} (\SonnetPassAtK\%).
+Figure~\ref{fig:effectiveness-efficiency} also reports official passes per million recorded tokens for each configuration over \TotalTokens{} recorded tokens (Appendix~\ref{sec:appendix-rq1} gives the values).
 
-\textbf{The behavior checks cause the largest measured loss.}
-G1 accepts \BuildSurvivors{} attempts. G2 and G3 leave
-\MultipleStateSurvivors{} executable, nontrivial outputs. The two
-behavior directions accept \EquivalencePasses{} attempts. Among the G1--G3
-survivors, \BidirectionalMismatch{} attempts both omit required behavior and
-admit extra behavior. Another \ExtraBehaviorOnly{} admit extra behavior
-only, and \RequiredBehaviorOnly{} omit required behavior only. Thus,
-nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while
-equivalence accepts \EquivalenceRate\%.
+\textbf{The behaviour checks cause the largest measured loss.}
+G1 accepts \BuildSurvivors{} attempts.
+G2 and G3 leave \MultipleStateSurvivors{} executable, nontrivial outputs.
+The two behaviour directions accept \EquivalencePasses{} attempts.
+Among the G1--G3 survivors, \BidirectionalMismatch{} attempts both omit required behaviour and admit extra behaviour.
+Another \ExtraBehaviorOnly{} admit extra behaviour only, and \RequiredBehaviorOnly{} omit required behaviour only.
+Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while equivalence accepts \EquivalenceRate\%.
 
-\textbf{RQ1 answer.} Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\%.
-Most outputs that reach the behavior checks do not match the hidden
-reference. A criterion that stops after nontrivial execution substantially
-overstates semantic success.
+\textbf{RQ1 answer.}
+Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\%.
+Most outputs that reach the behaviour checks do not match the hidden reference.
+A criterion that stops after nontrivial execution substantially overstates semantic success.
 
 \subsubsection{RQ2 (Task characteristics)}
 \label{sec:results-protocols}
 
 \textbf{Success concentrates on a shared subset of tasks.}
-Figure~\ref{fig:rq2} shows protocol-family rates and task-level success
-overlap. Appendix~\ref{sec:appendix-rq2} reports success multiplicity,
-pairwise solved-set overlap, and observable task properties.
+Figure~\ref{fig:rq2} shows protocol-family rates and task-level success overlap.
+Appendix~\ref{sec:appendix-rq2} reports success multiplicity, pairwise solved-set overlap, and observable task properties.
 
 \input{figures/rq2-results}
 
-Exactly \TasksSolvedByZeroConfigurations{} tasks are solved by no
-configuration, \TasksSolvedByOneConfiguration{} by exactly one,
-\TasksSolvedByTwoConfigurations{} by two,
-\TasksSolvedByThreeConfigurations{} by three, and
-\TasksSolvedByFourConfigurations{} by all four. Thus, the configurations solve
-\UnionPassTasks{} distinct tasks in total, with a mean of
-\MeanConfigurationsPerSolvedTask{} successful configurations for each solved
-task. Pairwise Jaccard similarity ranges from \LowestOverlapJaccard\% for
-\LowestOverlapPair{} to \HighestOverlapJaccard\% for \HighestOverlapPair{}.
+Exactly \TasksSolvedByZeroConfigurations{} tasks are solved by no configuration, \TasksSolvedByOneConfiguration{} by exactly one, \TasksSolvedByTwoConfigurations{} by two, \TasksSolvedByThreeConfigurations{} by three, and \TasksSolvedByFourConfigurations{} by all four.
+Thus, the configurations solve \UnionPassTasks{} distinct tasks in total, with a mean of \MeanConfigurationsPerSolvedTask{} successful configurations for each solved task.
+Pairwise Jaccard similarity ranges from \LowestOverlapJaccard\% for \LowestOverlapPair{} to \HighestOverlapJaccard\% for \HighestOverlapPair{}.
 
-The ever-solved and never-solved tasks also differ in observable features. The
-median ever-solved task has \EverSolvedMedianVariables{} observable variables,
-\EverSolvedMedianActions{} observable actions, and
-\EverSolvedMedianOperators{} required operators. The corresponding medians for
-the never-solved tasks are \NeverSolvedMedianVariables{},
-\NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
-Canonical examples form \EverSolvedCanonicalRate\% of the ever-solved tasks and
-\NeverSolvedCanonicalRate\% of the never-solved tasks. The features vary
-together, so these differences do not establish a cause.
+The ever-solved and never-solved tasks also differ in observable features.
+The median ever-solved task has \EverSolvedMedianVariables{} observable variables, \EverSolvedMedianActions{} observable actions, and \EverSolvedMedianOperators{} required operators.
+The corresponding medians for the never-solved tasks are \NeverSolvedMedianVariables{}, \NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
+Canonical examples form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
+The features vary together, so these differences do not establish a cause.
 
-\textbf{RQ2 answer.} The configurations differ in pass@3, but they succeed and
-fail on substantially overlapping task sets. Most tasks are never solved, and
-almost half of the solved tasks are solved by all four configurations.
+\textbf{RQ2 answer.}
+The configurations differ in pass@3, but they succeed and fail on substantially overlapping task sets.
+Most tasks are never solved, and almost half of the solved tasks are solved by all four configurations.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}
@@ -77,25 +58,17 @@ almost half of the solved tasks are solved by all four configurations.
 \input{figures/rq3-results}
 
 \textbf{Repeated execution does not close the measured capability gap.}
-Of \AttemptGroups{} configuration--task groups, \ZeroPassGroups{} have no
-successful attempt, and \StableZeroPassGroups{} of these fail the same check
-first in all three attempts. The confirmation experiment tests this stability
-with new executions. Figure~\ref{fig:rq3-guidance} shows the outcome of every
-confirmation execution: none of the \RQThreeTasks{} selected tasks passes in
-\RQThreeConfirmationRuns{} new executions.
+Of \AttemptGroups{} configuration--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
+The confirmation experiment tests this stability with new executions.
+Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution: none of the \RQThreeTasks{} selected tasks passes in \RQThreeConfirmationRuns{} new executions.
 
-Of these executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the
-behavior checks. The others are \RQThreeInvalidSubmissions{} invalid
-submissions, \RQThreeBuildFailures{} build failures, and
-\RQThreeExecutionFailures{} execution failures. All executions that reach the
-behavior checks fail the extra-behavior check. Of these,
-\RQThreeRequiredBehaviorFailures{} also fail the required-behavior check,
-while \RQThreeExtraBehaviorOnlyRuns{} fail only the extra-behavior check. This
-concentration identifies control of extra behavior as the dominant measured
-weakness. Appendix~\ref{sec:appendix-rq3} splits the cohort into a
-stable-check and a mixed-check stratum and reports outcome stability.
+Of these executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
+The others are \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
+All executions that reach the behaviour checks fail the extra-behaviour check.
+Of these, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the extra-behaviour check.
+This concentration identifies control of extra behaviour as the dominant measured weakness.
+Appendix~\ref{sec:appendix-rq3} splits the cohort into a stable-check and a mixed-check stratum and reports outcome stability.
 
-\textbf{RQ3 answer.} Retry does not close the capability gap:
-\RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks recover, and
-every execution that reaches the behavior checks fails the extra-behavior
-check. This result applies to the selected cohort and one configuration.
+\textbf{RQ3 answer.}
+Retry does not close the capability gap: \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks recover, and every execution that reaches the behaviour checks fails the extra-behaviour check.
+This result applies to the selected cohort and one configuration.

@@ -1,20 +1,14 @@
-Syntax, execution, and selected-property checks do not determine whether a
-generated TLA+ module captures the intended transition relation. They can
-accept an executable module that omits required behavior or admits extra
-behavior. We present EQUINOX, a benchmark of \TaskCount{} source-grounded
-tasks that ask an AI agent to write a TLA+ module from a protocol
-description. A private evaluator checks both directions of bounded behavior
-inclusion against a published reference that stays hidden during generation.
-We evaluate four model-and-harness configurations with three attempts on each
-task. A criterion that stops after nontrivial execution accepts
-\MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% pass
-both behavior directions. Pass@3 stays between \SonnetPassAtK\% and
-\OpusPassAtK\% across the four configurations. At least one configuration
-solves \UnionPassTasks{} tasks, while no configuration solves the other
-\NeverPassTasks{}. Retry does not close this gap: in a confirmation
-experiment with one configuration, none of the \RQThreeTasks{} selected
-baseline failures passes across \RQThreeConfirmationRuns{} new executions,
-and every execution that reaches the behavior checks fails the extra-behavior
-check. Thus, executability substantially overstates semantic correctness, and
-the tested configurations fail on largely the same tasks. We release the
-tasks, submissions, evaluator controls, and privacy-safe records.
+The distributed computing community writes TLA+ specifications to state what a protocol may do.
+Writing one is expensive and needs a scarce skill, so an AI agent could help.
+An AI agent helps only if a machine can check what it writes.
+Current natural-language-to-TLA+ benchmarks accept a module that parses, runs, and satisfies its declared properties.
+A module can pass all three checks and still describe a different protocol.
+It can omit required behaviour, admit forbidden behaviour, or both.
+We present EQUINOX, \TaskCount{} protocol formalisation tasks scored by bounded trace equivalence.
+Each task uses a published module as a hidden reference.
+A private, network-isolated evaluator compares the agent output and the reference in both directions at one finite scope, and it passes no mutated reference.
+Four AI agents, two command-line interfaces with two models each, pass \EquivalenceRate\% of \EligibleRuns{} eligible attempts.
+No AI agent passes \NeverPassTasks{} of the \TaskCount{} tasks.
+A check that stops at execution would report \MultipleStateRate\%, while the equivalence check reports \EquivalenceRate\%.
+Of \BehaviorDisagreements{} behaviour disagreements, \BidirectionalMismatch{} omit required behaviour and admit forbidden behaviour at the same time.
+We release all tasks and run records.
