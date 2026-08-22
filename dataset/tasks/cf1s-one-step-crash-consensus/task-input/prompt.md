@@ -62,7 +62,7 @@ Allow stuttering. `Spec` requires weak fairness for the existential choice of
 
 ## Properties
 
-`O5` must type all control states and counters within the source bounds.
+`O5` must type all control states and counters within the declared bounds.
 `O1` says that if all initial proposals are zero, no process later
 uses either fallback status or decides one. `O2` says that if all
 initial proposals are one, the system eventually reaches a state where no

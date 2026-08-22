@@ -29,7 +29,7 @@ def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
     task = load_model(
         ROOT / "dataset/tasks/transaction-commit/hidden-eval-data/manifest.yaml",
         TaskSpec,
-    )
+    ).model_copy(update={"curator_status": "prompt_ready"})
     package = tmp_path / "dataset/tasks/transaction-commit"
     files = {
         task.prompt_path: "A complete public prompt.\n",

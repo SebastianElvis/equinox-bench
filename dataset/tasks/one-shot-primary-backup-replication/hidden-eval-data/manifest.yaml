@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: one-shot-primary-backup-replication
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -42,8 +42,8 @@ local_files:
   local_path: upstream/spec.tla
   sha256: fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3
 curator_status: prompt_ready
-notes: The prompt describes the exact one-shot crash-stop primary-backup model. The
-  pinned source configuration checks agreement after client success.
+notes: The prompt describes the exact one-shot crash-stop primary-backup model. The pinned source configuration
+  checks agreement after client success.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

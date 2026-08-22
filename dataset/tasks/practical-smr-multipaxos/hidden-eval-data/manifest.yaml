@@ -45,6 +45,11 @@ local_files:
   source_path: specifications/MultiPaxos-SMR/README.md
   local_path: upstream/specifications/MultiPaxos-SMR/README.md
   sha256: 6211ad21157724feb3287228cead7a6efef066ff37ac91f4853e1e64112ae338
+configurations:
+- id: small
+  config: task-input/configurations/small.cfg
+  kind: small
+  timeout_seconds: 600
 curator_status: prompt_ready
 notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset; hidden behavior
   tests are not yet attached.

@@ -25,7 +25,6 @@ from tla_agent_bench.tla.behavior import (
     render_refinement_wrapper,
     render_behavior_config,
     render_source_candidate,
-    rewrite_source_as_candidate,
     validate_nullary_operator_overrides,
 )
 from tla_agent_bench.cli import _parser
@@ -133,68 +132,6 @@ def test_source_candidate_uses_private_paths_and_public_state_aliases() -> None:
     assert "state <- V1" in candidate
     assert "Init == Source!Machine!Start /\\ Source!Bounded" in candidate
     assert "Next == Source!Machine!Step /\\ (Source!Bounded)'" in candidate
-
-
-def test_source_rewrite_keeps_record_labels_and_field_access() -> None:
-    """A record label is not a variable.
-
-    `[value |-> value]` names a field on the left and reads a variable on the
-    right, and `record.value` reads a field. Renaming either one changes the
-    shape of the record, so the source-derived control stopped agreeing with
-    the source it came from.
-    """
-
-    contract = ObservableBehaviorContract(
-        source_module="Protocol",
-        variables=["V1"],
-        source_variables={"value": "V1"},
-    )
-
-    candidate = rewrite_source_as_candidate(
-        """---- MODULE Protocol ----
-VARIABLE value
-Init == value = [tag |-> "a", value |-> 0]
-Next == value' = [value EXCEPT !.value = value.value + 1]
-====
-""",
-        contract,
-    )
-
-    assert "VARIABLE V1" in candidate
-    assert 'Init == V1 = [tag |-> "a", value |-> 0]' in candidate
-    assert "V1' = [V1 EXCEPT !.value = V1.value + 1]" in candidate
-    assert "V1 |->" not in candidate
-
-
-def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
-    contract = ObservableBehaviorContract(
-        source_module="Protocol",
-        variables=["V1"],
-        source_variables={"state": "V1"},
-        source_actions={"Step": "A1"},
-        source_operators={"TypeOK": "O1"},
-        source_init_operator_path=["Start"],
-    )
-
-    candidate = rewrite_source_as_candidate(
-        """---- MODULE Protocol ----
-VARIABLE state
-Start == state = "state"
-Step(value) == state' = value
-Next == Step(1)
-TypeOK == state \\in Nat
-====
-""",
-        contract,
-    )
-
-    assert "---- MODULE Solution ----" in candidate
-    assert "VARIABLE V1" in candidate
-    assert 'Start == V1 = "state"' in candidate
-    assert "Init == Start" in candidate
-    assert "A1(p1) == Step(p1)" in candidate
-    assert "O1 == TypeOK" in candidate
-    assert candidate.index("Init == Start") < candidate.rindex("====")
 
 
 def test_extract_constant_config_drops_upstream_verdict_directives() -> None:
@@ -928,6 +865,22 @@ def test_audited_config_only_model_values_are_explicit_and_exact() -> None:
         declared_constants=["Node"],
     )
     assert "n1 = n1" in rendered
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            config_model_values={"n1": "n1"},
+        ),
+        module_names={
+            "Protocol": ModuleNames(),
+            "Solution": ModuleNames(constants=frozenset({"n1"})),
+        },
+    )
+    assert "CONSTANTS n1" in wrapper
+    assert wrapper.count("n1 <- n1") == 1
 
     with pytest.raises(ValueError, match="must equal n1"):
         render_behavior_config(
@@ -1011,171 +964,6 @@ def test_behavior_config_qualifies_exported_operator_substitutions() -> None:
     assert "Nat <- [Solution] MCNat" in rendered
     assert "\n  LogIndex <- MCLogIndex" not in rendered
     assert "\n  Nat <- MCNat" not in rendered
-
-
-STATE_MODULE = """---- MODULE States ----
-CONSTANT Node
-VARIABLE state
-
-Ready == {n \\in Node : state[n] = "ready"}
-====
-"""
-
-NESTED_INSTANCE_SOURCE = """---- MODULE Protocol ----
-CONSTANT Node
-VARIABLE state
-
-INSTANCE States
-
-Init == state = [n \\in Node |-> "ready"]
-
-Next == state' = [n \\in Node |-> "done"]
-====
-"""
-
-
-def _nested_instance_contract() -> ObservableBehaviorContract:
-    return ObservableBehaviorContract(
-        source_module="Protocol",
-        constants=["Node"],
-        variables=["V1"],
-        source_variables={"state": "V1"},
-        source_operators={"Ready": "O1"},
-    )
-
-
-def test_source_rewrite_substitutes_a_nested_variable_declaring_instance() -> None:
-    """A renamed variable must reach the module the source instantiates.
-
-    The source writes a bare `INSTANCE States`, so TLA+ substitutes every
-    declaration by its own name. Renaming `state` to `V1` takes that name away
-    and leaves the instantiated `state` with no substitution, which SANY
-    rejects. The rewrite must state the substitution the source left implicit.
-    """
-
-    candidate = rewrite_source_as_candidate(
-        NESTED_INSTANCE_SOURCE,
-        _nested_instance_contract(),
-        inherited_modules=[STATE_MODULE],
-    )
-
-    assert "INSTANCE States WITH state <- V1" in candidate
-    assert "VARIABLE V1" in candidate
-    # `Ready` comes from the instantiated module, so the arity reader must
-    # reach it to publish the contract alias.
-    assert "O1 == Ready" in candidate
-
-
-def test_source_rewrite_leaves_an_unrelated_instance_alone() -> None:
-    """A module that declares no renamed name keeps the source instance."""
-
-    helpers = """---- MODULE Helpers ----
-CONSTANT Node
-
-Peers(n) == Node \\ {n}
-====
-"""
-    source = NESTED_INSTANCE_SOURCE.replace(
-        "INSTANCE States", "INSTANCE Helpers"
-    )
-
-    candidate = rewrite_source_as_candidate(
-        source,
-        _nested_instance_contract().model_copy(
-            update={"source_operators": {"Peers": "O1"}}
-        ),
-        inherited_modules=[helpers],
-    )
-
-    assert "INSTANCE Helpers\n" in candidate
-    assert "WITH" not in candidate
-    assert "O1(p1) == Peers(p1)" in candidate
-
-
-def test_source_rewrite_keeps_the_left_side_of_a_stated_substitution() -> None:
-    """The left side of a WITH item names the instantiated module.
-
-    The rename must not reach it, because the instantiated module still
-    declares `state`. The right side is an expression of the enclosing module,
-    so the rename must reach that.
-    """
-
-    source = NESTED_INSTANCE_SOURCE.replace(
-        "INSTANCE States", "INSTANCE States WITH state <- state"
-    )
-
-    candidate = rewrite_source_as_candidate(
-        source,
-        _nested_instance_contract(),
-        inherited_modules=[STATE_MODULE],
-    )
-
-    assert "INSTANCE States WITH state <- V1" in candidate
-    assert candidate.count("INSTANCE States") == 1
-
-
-def test_source_rewrite_completes_a_partial_substitution_through_extends() -> None:
-    """An instance must substitute what the module inherits through EXTENDS.
-
-    The source states one substitution and leaves the second implicit. The
-    instantiated module inherits both declarations, so the rewrite must add the
-    one the source left out and keep the one the source stated.
-    """
-
-    base = """---- MODULE Base ----
-CONSTANT Node
-VARIABLES state, pending
-====
-"""
-    theorems = """---- MODULE Theorems ----
-EXTENDS Base
-
-Safe == pending = {}
-====
-"""
-    source = """---- MODULE Protocol ----
-CONSTANT Node
-VARIABLES state, pending
-
-Mirror == state
-
-Model == INSTANCE Theorems WITH state <- Mirror
-
-Init == state = "ready" /\\ pending = {}
-
-Next == UNCHANGED <<state, pending>>
-====
-"""
-    contract = ObservableBehaviorContract(
-        source_module="Protocol",
-        constants=["Node"],
-        variables=["V1", "V2"],
-        source_variables={"state": "V1", "pending": "V2"},
-    )
-
-    candidate = rewrite_source_as_candidate(
-        source, contract, inherited_modules=[base, theorems]
-    )
-
-    assert (
-        "Model == INSTANCE Theorems WITH pending <- V2, state <- Mirror"
-        in candidate
-    )
-
-
-def test_source_rewrite_ignores_an_instance_inside_a_comment() -> None:
-    source = NESTED_INSTANCE_SOURCE.replace(
-        "INSTANCE States", "\\* INSTANCE States\nINSTANCE States"
-    )
-
-    candidate = rewrite_source_as_candidate(
-        source,
-        _nested_instance_contract(),
-        inherited_modules=[STATE_MODULE],
-    )
-
-    assert "\\* INSTANCE States\n" in candidate
-    assert candidate.count("INSTANCE States WITH state <- V1") == 1
 
 
 def _exported_operator_contract() -> ObservableBehaviorContract:

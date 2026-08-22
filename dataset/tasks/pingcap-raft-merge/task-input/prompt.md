@@ -29,9 +29,8 @@ If the target cannot complete, the source may append and apply rollback,
 restoring normal status. Each region continues ordinary append/commit/apply
 actions around these phases.
 
-The candidate `Init` must admit the same initial states as the source `Init`.
-The candidate `Next` must implement the same transition relation as the source
-`Next`.
+The candidate `Init` must admit the initial states described above. The
+candidate `Next` must implement the transition relation described above.
 
 ## Faults
 

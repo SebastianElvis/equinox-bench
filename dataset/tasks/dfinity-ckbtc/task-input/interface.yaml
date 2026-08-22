@@ -91,7 +91,7 @@ interface:
   - Ledger_Loop
   - Liveness_Spec
   - MINTER_BTC_ADDRESS
-  - Map(f, seq)
+  - Map(f(_), seq)
   - Mint_Request(caller_id, to_address, amount)
   - New_Outputs(utxos, requests, change_address)
   - New_Submission(consumed_utxos, outputs, other_data)
@@ -124,7 +124,7 @@ interface:
   - Status_Ok
   - Status_System_Err
   - Submission_Request(caller_id, submission)
-  - Sum_F(f, S)
+  - Sum_F(f(_), S)
   - Sum_Seq(seq)
   - Sum_Utxos(S)
   - Symmetry_Permutations

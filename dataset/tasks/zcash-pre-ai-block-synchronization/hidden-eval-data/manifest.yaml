@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: zcash-pre-ai-block-synchronization
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -58,8 +58,8 @@ local_files:
   local_path: upstream/p2p.tla
   sha256: 2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7
 curator_status: prompt_ready
-notes: The prompt describes the exact pinned message-level block-synchronization model.
-  Hidden bidirectional behavior validation is still required.
+notes: The prompt describes the exact pinned message-level block-synchronization model. Hidden bidirectional
+  behavior validation is still required.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

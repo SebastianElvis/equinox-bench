@@ -29,6 +29,7 @@ from tla_dataset_curator.behavior_suitability import (
     control_task_digest,
     current_provenance,
     record_is_current,
+    source_control_text,
     stage_control_task,
 )
 from tla_dataset_curator.rationales import synchronized_text as synchronized_rationale
@@ -417,15 +418,29 @@ def test_control_submission_bytes_include_the_public_small_config() -> None:
     task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
     contents = control_submission_contents(package, task)
     small = next(item for item in task.configurations if item.kind == "small")
+    source = package / "upstream" / task.source_record.root
 
-    assert set(contents) == {"Solution.tla", "Solution.cfg", "submission.json"}
+    assert set(contents) == {
+        "AsyncTerminationDetection.tla",
+        "Solution.tla",
+        "Solution.cfg",
+        "submission.json",
+    }
+    assert contents["AsyncTerminationDetection.tla"] == source.read_bytes()
     assert contents["Solution.cfg"] == (
         b"INIT Init\nNEXT Next\n\n" + (package / small.config).read_bytes()
     )
-    assert contents["submission.json"] == (
-        b'{\n  "auxiliary_files": [],\n  "configurations": [\n'
-        b'    "Solution.cfg"\n  ],\n  "entry_module": "Solution",\n'
-        b'  "schema_version": "1.0"\n}\n'
+    assert json.loads(contents["submission.json"])["auxiliary_files"] == [
+        "AsyncTerminationDetection.tla"
+    ]
+
+
+def test_source_control_declares_configuration_model_values() -> None:
+    package = ROOT / "dataset/tasks/hazmat-secret-store-recovery"
+    task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
+
+    assert "CONSTANTS claude, codex, v1, v2" in source_control_text(
+        package, task
     )
 
 
@@ -472,10 +487,13 @@ def test_control_submission_includes_exact_source_dependencies(
     package = ROOT / "dataset/tasks" / task_id
     task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
     contents = control_submission_contents(package, task)
+    source = package / "upstream" / task.source_record.root
     dependency = package / "upstream/specifications/Disruptor/RingBuffer.tla"
     manifest = json.loads(contents["submission.json"])
+    source_name = source.stem + ".tla"
 
-    assert manifest["auxiliary_files"] == ["RingBuffer.tla"]
+    assert manifest["auxiliary_files"] == sorted([source_name, "RingBuffer.tla"])
+    assert contents[source_name] == source.read_bytes()
     assert contents["RingBuffer.tla"] == dependency.read_bytes()
 
 

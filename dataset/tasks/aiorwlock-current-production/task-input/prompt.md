@@ -57,13 +57,12 @@ WriteRead state held by a different task.
 
 ## Observable Interface
 
-Expose exactly:
+Expose exactly these required names and signatures.
 
-- Constant: `Task`
+- Constants: none
 - Variables: `V1`, `V2`, `V3`
-- Actions: `A1(t)`, `A2(t)`, `A3(t)`, `A4(t)`,
-  `A5`
-- Required operators: `Init`, `Next`, `Spec`, `O1`
+- Actions: `A1(t)`, `A2(t)`, `A3(t)`, `A4(t)`, `A5`
+- Operators: `Init`, `Next`, `Spec`, `O1`
 
 ## Deliverables
 

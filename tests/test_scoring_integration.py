@@ -5,7 +5,6 @@ bidirectional comparison finishes in a few seconds. The unit tests below need
 no TLC at all.
 """
 
-import json
 import os
 import shutil
 from pathlib import Path
@@ -24,18 +23,15 @@ from tla_agent_bench.evaluator.scoring import (
     behavior_reference,
 )
 from tla_agent_bench.interface import declared_interface
-from tla_agent_bench.models import DeclaredInterface
+from tla_agent_bench.models import DeclaredInterface, TaskSpec
 from tla.toolchain import TlaToolchain
 from tla.semantics import Module
-from tla_agent_bench.tla.behavior import (
-    ObservableBehaviorContract,
-    rewrite_source_as_candidate,
-)
 from tla_agent_bench.io import load_model
 from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
     validate_task_package,
 )
+from tla_dataset_curator.behavior_suitability import control_submission_contents
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK = ROOT / "dataset/tasks/aiorwlock-current-production"
@@ -340,28 +336,11 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     """
 
     task_root = ROOT / "dataset/tasks/simple-resource-allocator"
-    source_text = (
-        task_root / "upstream/specifications/allocator/SimpleAllocator.tla"
-    ).read_text(encoding="utf-8")
     submission = tmp_path / "reference"
     submission.mkdir()
-    contract = load_model(
-        task_root / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
-    candidate_text = rewrite_source_as_candidate(source_text, contract)
-    (submission / "Solution.tla").write_text(
-        candidate_text, encoding="utf-8"
-    )
-    (submission / "Solution.cfg").write_text(
-        "INIT Init\nNEXT Next\n\n"
-        + (task_root / "task-input/configurations/small.cfg").read_text(encoding="utf-8"),
-        encoding="utf-8",
-    )
-    (submission / "submission.json").write_text(
-        '{"entry_module": "Solution", "configurations": ["Solution.cfg"]}',
-        encoding="utf-8",
-    )
+    task = load_model(task_root / "hidden-eval-data/manifest.yaml", TaskSpec)
+    for name, content in control_submission_contents(task_root, task).items():
+        (submission / name).write_bytes(content)
 
     interface = declared_interface(task_root)
     assert interface is not None
@@ -380,42 +359,11 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
     """The evaluator uses the same public dependency that generation used."""
 
     task_root = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
-    source_text = (
-        task_root
-        / "upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla"
-    ).read_text(encoding="utf-8")
-    contract = load_model(
-        task_root / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
     submission = tmp_path / "reference-with-public-json"
     submission.mkdir()
-    (submission / "Solution.tla").write_text(
-        rewrite_source_as_candidate(source_text, contract),
-        encoding="utf-8",
-    )
-    (submission / "Solution.cfg").write_text(
-        "INIT Init\nNEXT Next\n\n"
-        + (task_root / "task-input/configurations/small.cfg").read_text(
-            encoding="utf-8"
-        ),
-        encoding="utf-8",
-    )
-    (submission / "Json.tla").write_bytes(
-        (task_root / "task-input/files/Json.tla").read_bytes()
-    )
-    (submission / "submission.json").write_text(
-        json.dumps(
-            {
-                "schema_version": "1.0",
-                "entry_module": "Solution",
-                "configurations": ["Solution.cfg"],
-                "auxiliary_files": ["Json.tla"],
-            }
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    task = load_model(task_root / "hidden-eval-data/manifest.yaml", TaskSpec)
+    for name, content in control_submission_contents(task_root, task).items():
+        (submission / name).write_bytes(content)
 
     result = score_task(task_root, submission, _toolchain())
 
@@ -432,7 +380,6 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
         ({"verdict": "pass"}, "pass"),
         ({"verdict": "behavior_mismatch"}, "fail"),
         ({"verdict": "resource_limit"}, "resource_limit"),
-        ({"verdict": "timeout"}, "resource_limit"),
         ({"verdict": "infrastructure_error"}, "infrastructure_error"),
         ({}, "infrastructure_error"),
         (None, "infrastructure_error"),

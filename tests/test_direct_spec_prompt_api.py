@@ -31,5 +31,5 @@ def test_direct_spec_prompts_require_candidate_init_and_next() -> None:
         assert validation["prompt_verified"] is True
         assert "candidate `Init`" in normalized_transitions
         assert "candidate `Next`" in normalized_transitions
-        assert "source `Init`" in normalized_transitions
-        assert "source `Next`" in normalized_transitions
+        assert "source `Init`" not in normalized_transitions
+        assert "source `Next`" not in normalized_transitions

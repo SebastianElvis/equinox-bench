@@ -553,11 +553,6 @@ def _parser() -> argparse.ArgumentParser:
         help="validate and use plan.json without replacing its task set",
     )
     run_eval.add_argument(
-        "--require-behavior-suitability",
-        action="store_true",
-        help="select only tasks with passing scored-profile control evidence",
-    )
-    run_eval.add_argument(
         "--no-write-plan",
         action="store_true",
         help="run the selected stages without replacing plan.json",
@@ -831,9 +826,6 @@ def main(argv: list[str] | None = None) -> int:
                 preflight=args.preflight,
                 generate_jobs=args.generate_jobs,
                 preserve_existing_plan=args.preserve_existing_plan,
-                require_behavior_suitability=(
-                    args.require_behavior_suitability
-                ),
                 write_plan=not args.no_write_plan,
                 reported_k=args.k,
             )

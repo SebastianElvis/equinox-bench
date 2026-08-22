@@ -29,9 +29,8 @@ different vouchers may interleave independently.
 - `O7` chooses one voucher and one enabled lifecycle action. Redeemed and
   cancelled vouchers have no outgoing nonstuttering lifecycle action.
 
-The candidate `Init` must admit the same initial states as source operator
-`O6`; the candidate `Next` must implement the source `O7` transition
-relation.
+The candidate `Init` must admit the initial states described above. The
+candidate `Next` must implement the transition relation described above.
 
 ## Faults
 

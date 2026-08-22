@@ -7,6 +7,11 @@ sets. Each client has a designated primary key. A single monotonically
 increasing timestamp service assigns unique transaction start and commit
 timestamps. Values are abstracted away; only their version timestamps matter.
 
+For the supplied small configuration, declare the model-value constants
+`c1`, `c2`, and `c3`. Define `Key` as the integers from 1 through 3. Define
+`Client` as these three model values. Define `ClientPrimaryKey` so that each
+client maps to key 1.
+
 ## State
 
 For each client record lifecycle state, start/commit timestamps, primary and

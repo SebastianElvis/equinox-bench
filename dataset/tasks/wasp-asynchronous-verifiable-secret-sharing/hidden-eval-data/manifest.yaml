@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: wasp-asynchronous-verifiable-secret-sharing
-prompt_version: '1.1'
+prompt_version: '1.2'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
@@ -52,8 +52,8 @@ local_files:
   local_path: upstream/packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg
   sha256: afe847b41c559b8a14a7f6d33eff077b796c89e9e1b199d46c2f0501511584de
 curator_status: prompt_ready
-notes: The fair-dealer configuration retains one faulty non-dealer node and checks
-  four temporal properties while finishing inside the screening budget.
+notes: The fair-dealer configuration retains one faulty non-dealer node and checks four temporal properties
+  while finishing inside the screening budget.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

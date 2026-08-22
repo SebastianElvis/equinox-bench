@@ -59,21 +59,12 @@ obey snapshot isolation.
 
 ## Observable Interface
 
-- Constants: `KEY, OPTIMISTIC_CLIENT, PESSIMISTIC_CLIENT, CLIENT_READ_KEY,
-  CLIENT_WRITE_KEY, CLIENT_PRIMARY`
-- Variables: `req_msgs, resp_msgs, key_data, key_lock, key_write,
-  client_stage, client_ts, client_key, client_read, next_ts`
-- Required operators: `Init, Next, Spec, TypeOK, UniqueCommitOrAbort,
-  CommitConsistency, AbortConsistency, WriteConsistency, UniqueLockOrWrite,
-  UniqueWrite, MsgTsConsistency, OptimisticReadSnapshotIsolation,
-  PessimisticReadSnapshotIsolation`
-- Required actions: `ClientReadOptimistic(c), ClientLockKey(c),
-  ClientPrewriteOptimistic(c), ClientPrewritePessimistic(c), ClientCommit(c),
-  ServerReadKey, ServerLockKey, ServerPrewriteOptimistic,
-  ServerPrewritePessimistic, ServerCommit, ServerCheckTxnStatus,
-  ServerResolveCommitted, ServerResolveRollbacked`
+Expose exactly these required names and signatures.
 
-Names and parameter order are exact.
+- Constants: `CLIENT_PRIMARY`, `CLIENT_READ_KEY`, `CLIENT_WRITE_KEY`, `KEY`, `OPTIMISTIC_CLIENT`, `PESSIMISTIC_CLIENT`
+- Variables: `client_key`, `client_read`, `client_stage`, `client_ts`, `key_data`, `key_lock`, `key_write`, `next_ts`, `req_msgs`, `resp_msgs`
+- Actions: `ClientCommit(c)`, `ClientLockKey(c)`, `ClientLockKeyFailedWriteConflict(resp)`, `ClientLockKeySucceed(resp)`, `ClientPrewriteOptimistic(c)`, `ClientPrewritePessimistic(c)`, `ClientPrewrited(resp)`, `ClientReadOptimistic(c)`, `ClientReadOptimisticSucceed(resp)`, `ClientResolveLock(resp)`, `ClientRetryCommit(resp)`, `MsgTsConsistency`, `ServerCheckTxnStatus`, `ServerCommit`, `ServerLockKey`, `ServerPrewriteOptimistic`, `ServerPrewritePessimistic`, `ServerReadKey`, `ServerResolveCommitted`, `ServerResolveRollbacked`, `commit(pk, start_ts, commit_ts)`, `keyCommitted(k, start_ts)`, `unlock_key(k)`
+- Operators: `AbortConsistency`, `CLIENT`, `CLIENT_KEY`, `CommitConsistency`, `DirectRespMessages`, `Init`, `Next`, `NoneTs`, `OptimisticReadSnapshotIsolation`, `PessimisticReadSnapshotIsolation`, `ReqMessages`, `RespMessages`, `SendReq(msg)`, `SendReqs(msgs)`, `SendResp(msg)`, `SendResps(msgs)`, `Spec`, `Ts`, `TypeOK`, `UniqueCommitOrAbort`, `UniqueLockOrWrite`, `UniqueWrite`, `ValueTs`, `WriteConsistency`, `add_client_read_history(c, k, value_ts)`, `check_txn_status_has_lock(lock, caller_start_ts, resolving_pessimistic_lock)`, `check_txn_status_missing_lock(start_ts, pk, resolving_pessimistic_lock)`, `client_vars`, `find_readable_commit(k, read_ts)`, `key_vars`, `msg_vars`, `respond_lock_key_succeed(k, start_ts, for_update_ts)`, `respond_read_succeed(k, start_ts)`, `rollback(k, start_ts)`
 
 ## Deliverables
 

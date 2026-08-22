@@ -157,7 +157,11 @@ public final class SanySemantics {
         if (node.getParams() != null) {
             for (tla2sany.semantic.FormalParamNode param : node.getParams()) {
                 if (param != null) {
-                    parameters.add(quote(param.getName().toString()));
+                    String name = param.getName().toString();
+                    if (param.getArity() > 0) {
+                        name += "(" + "_,".repeat(param.getArity() - 1) + "_" + ")";
+                    }
+                    parameters.add(quote(name));
                 }
             }
         }

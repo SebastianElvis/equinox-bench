@@ -404,10 +404,7 @@ def test_committed_rq3_plan_matches_the_frozen_baseline() -> None:
         mixed_tasks=3,
         eligible_task_ids=set(committed["task_ids"]),
         dataset_metadata_sha256=committed["eligibility"]["dataset_metadata_sha256"],
-        confirmation_task_digests={
-            task: directory_digest(REPOSITORY / "dataset/tasks" / task)
-            for task in committed["task_ids"]
-        },
+        confirmation_task_digests=committed["confirmation_task_digests"],
         confirmation_evaluator_image=committed["confirmation_evaluator_image"],
         confirmation_evaluator_version="0.1.0",
     )

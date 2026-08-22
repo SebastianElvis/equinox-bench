@@ -33,9 +33,8 @@ stutter enabled after all tasks are done or canceled. A running task faced
 with an unlocked lock and a sequence containing only canceled entries still
 takes the waiting branch and appends itself.
 
-The candidate `Init` must admit the same initial states as the source
-instance's inherited `Init` operator, and the candidate `Next` must implement
-the same transition relation as the source `Next`.
+The candidate `Init` must admit the initial states described above. The
+candidate `Next` must implement the transition relation described above.
 
 ## Faults
 

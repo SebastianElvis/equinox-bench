@@ -327,18 +327,10 @@ uv run tlabench run-task-batch \
 The options form a conjunctive filter. Omit all `--require` options to select
 all tasks. The batch plan records the metadata hash and the exact filter.
 
-The plan schema keeps `behavior_suitability_required` as an optional field.
-An old plan reads a missing field as `false`. This is a backward-compatible
-schema 4.0 addition. A preserved plan must match the requested policy. Add
-`--require-behavior-suitability` when you create each new scored plan. This
-option requires `bounded_behavior_comparison=satisfied`.
-
-The policy field records task selection only. It does not activate runtime
-enforcement. A plan can independently store `evaluator_profile_sha256`,
-`evaluator_rootfs_sha256`, and `evaluator_runtime_sha256`. All three fields are
-absent or all three fields are present. A behavior-suitability plan requires
-these fields. A legacy subset can store them while the policy field stays
-`false`.
+A scored plan requires `bounded_behavior_comparison=satisfied`.
+Plan schema 5.0 requires `evaluator_profile_sha256`,
+`evaluator_rootfs_sha256`, and `evaluator_runtime_sha256`.
+The scorer rejects an older plan or a plan without these bindings.
 
 ## 3. Source validation rules
 

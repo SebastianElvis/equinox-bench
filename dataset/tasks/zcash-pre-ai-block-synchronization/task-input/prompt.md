@@ -97,21 +97,12 @@ config does not select them.
 
 ## Observable Interface
 
-Expose exactly these source names and parameter lists:
+Expose exactly these required names and signatures.
 
-- Constants: `RunningBlockchain`, `MaxGetBlocksInvResponse`,
-  `MaxConnectionsPerPeer`, `defaultInitValue`
-- Variables: `the_network`, `channels`, `pc`, `stack`
-- Actions: `announce(self)`, `addr(self)`, `version(self)`, `verack(self)`,
-  `getblocks(self)`, `request_blocks(self)`, `inv(self)`, `getdata(self)`,
-  `LISTENER(self)`, `SYNCHRONIZER(self)`, `Terminating`
-- Operators and properties: `PeerProcessDiffId`, `ProcSet`, `Init`, `Next`,
-  `Spec`, `ExistsSyncPath`, `Liveness`, `ChainTipRespectsPeerSet`,
-  `ValidBlockPropagation`, `BlockOrdering`, `SyncProgress`, `ConnectionLimit`,
-  `ConsistentBlocksAcrossPeers`, `InductiveInvariant`, `Termination`
-
-The translated procedure-local variables may remain auxiliary state. Do not
-rename or omit the four observable variables or listed actions.
+- Constants: `MaxConnectionsPerPeer`, `MaxGetBlocksInvResponse`, `RunningBlockchain`, `defaultInitValue`
+- Variables: `best_tip`, `block_header_hashes`, `blocks_data`, `channels`, `command`, `end_height`, `found_blocks`, `hash_count`, `hashes`, `local_peer_id`, `local_peer_id_`, `local_peer_id_a`, `local_peer_id_g`, `local_peer_id_i`, `local_peer_id_r`, `local_peer_id_v`, `local_peer_id_ve`, `local_peer_index`, `pc`, `remote_peer_blocks`, `remote_peer_id`, `remote_peer_id_`, `remote_peer_id_a`, `remote_peer_id_g`, `remote_peer_id_i`, `remote_peer_id_r`, `remote_peer_id_v`, `remote_peer_id_ve`, `stack`, `start_height`, `the_network`
+- Actions: `Announce(self)`, `CheckSync(self)`, `HandleGetBlocksMsg(self)`, `HandleGetDataMsg(self)`, `HandleVersionMsg(self)`, `IncorporateBlocks(self)`, `LISTENER(self)`, `ListenerLoop(self)`, `Listening(self)`, `RequestInventory(self)`, `Requests(self)`, `SYNCHRONIZER(self)`, `SendInvMsg(self)`, `SendVerackMsg(self)`, `Terminating`, `addr(self)`, `announce(self)`, `getblocks(self)`, `getdata(self)`, `inv(self)`, `request_blocks(self)`, `verack(self)`, `version(self)`
+- Operators: `BlockOrdering`, `ChainTipRespectsPeerSet`, `ConnectionLimit`, `ConsistentBlocksAcrossPeers`, `ExistsSyncPath`, `HandleVerackMsg(self)`, `InductiveInvariant`, `Init`, `Liveness`, `Next`, `PeerProcessDiffId`, `ProcSet`, `SendAddrMsg(self)`, `SendGetBlocksMsg(self)`, `SendGetDataMsg(self)`, `SendVersionMsg(self)`, `Spec`, `SyncProgress`, `Termination`, `ValidBlockPropagation`
 
 ## Deliverables
 

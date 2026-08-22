@@ -118,7 +118,7 @@ class PlannedScoredRun(StrictModel):
 class ScoredPlan(StrictModel):
     """A dry, resumable plan. It carries no score and claims none."""
 
-    schema_version: Literal["4.0"] = "4.0"
+    schema_version: Literal["5.0"] = "5.0"
     kind: Literal["scored_evaluation_plan"] = "scored_evaluation_plan"
     dataset_metadata_path: str
     dataset_metadata_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
@@ -126,19 +126,9 @@ class ScoredPlan(StrictModel):
     model: str
     reasoning_effort: Literal["low", "medium", "high", "max"]
     seeds: list[int]
-    behavior_suitability_required: bool = False
-    evaluator_profile_sha256: str | None = Field(
-        default=None,
-        pattern=r"^[0-9a-f]{64}$",
-    )
-    evaluator_rootfs_sha256: str | None = Field(
-        default=None,
-        pattern=r"^[0-9a-f]{64}$",
-    )
-    evaluator_runtime_sha256: str | None = Field(
-        default=None,
-        pattern=r"^[0-9a-f]{64}$",
-    )
+    evaluator_profile_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    evaluator_rootfs_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    evaluator_runtime_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     task_ids: list[str]
     runs: list[PlannedScoredRun]
 
@@ -147,22 +137,6 @@ class ScoredPlan(StrictModel):
         """Require each run to use the configuration at the plan root."""
 
         expected = (self.agent, self.model, self.reasoning_effort)
-        binding = (
-            self.evaluator_profile_sha256,
-            self.evaluator_rootfs_sha256,
-            self.evaluator_runtime_sha256,
-        )
-        has_complete_binding = all(binding)
-        has_any_binding = any(binding)
-        if has_any_binding and not has_complete_binding:
-            raise ValueError(
-                "an evaluator binding must include the profile, rootfs, "
-                "and runtime digests"
-            )
-        if self.behavior_suitability_required and not has_complete_binding:
-            raise ValueError(
-                "a behavior-suitability plan must bind one evaluator profile"
-            )
         for run in self.runs:
             actual = (run.agent, run.model, run.reasoning_effort)
             if actual != expected:
@@ -260,7 +234,6 @@ def plan_scored_evaluation(
     effort: str | None = None,
     seeds: list[int] | None = None,
     task_ids: list[str] | None = None,
-    require_behavior_suitability: bool = False,
 ) -> ScoredPlan:
     """Select scored tasks and make one planned run for each task and seed.
 
@@ -292,24 +265,14 @@ def plan_scored_evaluation(
         metadata_path,
         {PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED},
     )
-    if require_behavior_suitability:
-        selected = [
-            item
-            for item in selected
-            if item["properties"][
-                PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
-            ]["state"]
-            == DatasetPropertyState.SATISFIED.value
-        ]
-    elif not task_ids:
-        selected = [
-            item
-            for item in selected
-            if item["properties"][
-                PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
-            ]["state"]
-            != DatasetPropertyState.NOT_SATISFIED.value
-        ]
+    selected = [
+        item
+        for item in selected
+        if item["properties"][
+            PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
+        ]["state"]
+        == DatasetPropertyState.SATISFIED.value
+    ]
     implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
     for item in selected:
         unmet = sorted(
@@ -354,15 +317,11 @@ def plan_scored_evaluation(
             "requested tasks are not ready for scoring: " + ", ".join(sorted(missing))
         )
 
-    evaluator_profile_sha256: str | None = None
-    evaluator_rootfs_sha256: str | None = None
-    evaluator_runtime_sha256: str | None = None
-    if require_behavior_suitability:
-        (
-            evaluator_profile_sha256,
-            evaluator_rootfs_sha256,
-            evaluator_runtime_sha256,
-        ) = _strict_evaluator_image_attestation(records)
+    (
+        evaluator_profile_sha256,
+        evaluator_rootfs_sha256,
+        evaluator_runtime_sha256,
+    ) = _strict_evaluator_image_attestation(records)
 
     runs = [
         PlannedScoredRun(
@@ -384,7 +343,6 @@ def plan_scored_evaluation(
         model=model,
         reasoning_effort=reasoning_effort,
         seeds=seeds,
-        behavior_suitability_required=require_behavior_suitability,
         evaluator_profile_sha256=evaluator_profile_sha256,
         evaluator_rootfs_sha256=evaluator_rootfs_sha256,
         evaluator_runtime_sha256=evaluator_runtime_sha256,
@@ -411,19 +369,7 @@ def validate_frozen_plan(
         effort=effort,
         seeds=seeds,
         task_ids=frozen.task_ids,
-        require_behavior_suitability=frozen.behavior_suitability_required,
     )
-    if (
-        not frozen.behavior_suitability_required
-        and frozen.evaluator_profile_sha256 is not None
-    ):
-        current = current.model_copy(
-            update={
-                "evaluator_profile_sha256": frozen.evaluator_profile_sha256,
-                "evaluator_rootfs_sha256": frozen.evaluator_rootfs_sha256,
-                "evaluator_runtime_sha256": frozen.evaluator_runtime_sha256,
-            }
-        )
     frozen_identity = frozen.model_dump(exclude={"dataset_metadata_path"})
     current_identity = current.model_dump(exclude={"dataset_metadata_path"})
     if frozen_identity != current_identity:
@@ -688,40 +634,32 @@ def run_score_stage(
     """
 
     result_root = result_root.resolve()
-    if plan.evaluator_profile_sha256 is not None:
-        if (
-            workers != SCORED_EVALUATOR_PROFILE.workers
-            or behavior_timeout_seconds
-            != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
-        ):
-            raise ValueError(
-                "strict scoring requires the scored resource profile"
-            )
-        if plan.evaluator_profile_sha256 != scored_profile_sha256():
-            raise ValueError(
-                "the plan evaluator profile differs from the scored profile"
-            )
-        (
-            resolved,
-            code_digest,
-            rootfs_digest,
-            runtime_digest,
-        ) = resolve_control_image(
-            evaluator_image
+    if (
+        workers != SCORED_EVALUATOR_PROFILE.workers
+        or behavior_timeout_seconds
+        != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ):
+        raise ValueError("scoring requires the scored resource profile")
+    if plan.evaluator_profile_sha256 != scored_profile_sha256():
+        raise ValueError(
+            "the plan evaluator profile differs from the scored profile"
         )
-        if code_digest != evaluator_code_sha256(REPOSITORY):
-            raise ValueError(
-                "the evaluator image code digest differs from the checkout"
-            )
-        if rootfs_digest != plan.evaluator_rootfs_sha256:
-            raise ValueError(
-                "the evaluator image rootfs differs from strict control evidence"
-            )
-        if runtime_digest != plan.evaluator_runtime_sha256:
-            raise ValueError(
-                "the evaluator image runtime differs from strict control evidence"
-            )
-        evaluator_image = resolved
+    resolved, code_digest, rootfs_digest, runtime_digest = (
+        resolve_control_image(evaluator_image)
+    )
+    if code_digest != evaluator_code_sha256(REPOSITORY):
+        raise ValueError(
+            "the evaluator image code digest differs from the checkout"
+        )
+    if rootfs_digest != plan.evaluator_rootfs_sha256:
+        raise ValueError(
+            "the evaluator image rootfs differs from control evidence"
+        )
+    if runtime_digest != plan.evaluator_runtime_sha256:
+        raise ValueError(
+            "the evaluator image runtime differs from control evidence"
+        )
+    evaluator_image = resolved
     ran = reused = failed = 0
     for planned_run in plan.runs:
         record_path = result_root / planned_run.run_id / "run.json"
@@ -783,7 +721,6 @@ def run_evaluation(
     generate_jobs: int | None = None,
     write_plan: bool = True,
     preserve_existing_plan: bool = False,
-    require_behavior_suitability: bool = False,
     reported_k: int = REPORTED_K,
 ) -> dict[str, Any]:
     """Run a contiguous range of stages over one result root.
@@ -796,13 +733,13 @@ def run_evaluation(
     stages = stage_range(start, through)
     result_root = result_root.resolve()
     result_root.mkdir(parents=True, exist_ok=True)
-    if require_behavior_suitability and (
+    if Stage.SCORE in stages and (
         workers != SCORED_EVALUATOR_PROFILE.workers
         or behavior_timeout_seconds
         != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
     ):
         raise ValueError(
-            "--require-behavior-suitability requires the scored resource profile"
+            "scoring requires the scored resource profile"
         )
 
     plan_path = result_root / "plan.json"
@@ -814,13 +751,6 @@ def run_evaluation(
         if not plan_path.is_file():
             raise ValueError(f"the existing plan is missing: {plan_path}")
         frozen = ScoredPlan.model_validate(read_json(plan_path))
-        if (
-            frozen.behavior_suitability_required
-            != require_behavior_suitability
-        ):
-            raise ValueError(
-                "the existing plan uses a different behavior-suitability policy"
-            )
         plan = validate_frozen_plan(
             frozen,
             metadata_path=metadata_path,
@@ -837,7 +767,6 @@ def run_evaluation(
             effort=effort,
             seeds=seeds,
             task_ids=task_ids,
-            require_behavior_suitability=require_behavior_suitability,
         )
     if preflight is not None:
         if preserve_existing_plan:
@@ -846,19 +775,8 @@ def run_evaluation(
             )
         plan = _preflight_plan(plan, preflight)
     if write_plan and not preserve_existing_plan:
-        excluded = (
-            {
-                "evaluator_profile_sha256",
-                "evaluator_rootfs_sha256",
-                "evaluator_runtime_sha256",
-            }
-            if plan.evaluator_profile_sha256 is None
-            else set()
-        )
-        if not plan.behavior_suitability_required:
-            excluded.add("behavior_suitability_required")
         plan_path.write_text(
-            plan.model_dump_json(indent=2, exclude=excluded) + "\n",
+            plan.model_dump_json(indent=2) + "\n",
             encoding="utf-8",
         )
     elif not write_plan and not preserve_existing_plan and not task_ids:

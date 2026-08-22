@@ -39,7 +39,7 @@ There are no failures, concurrency, capacity bounds, or persistence effects.
 ## Fairness
 
 Require weak fairness of the operation variable for the existentially
-quantified delete-request action, matching the source behavior.
+quantified delete-request action, as described above.
 
 ## Properties
 

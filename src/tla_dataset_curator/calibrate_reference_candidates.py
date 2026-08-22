@@ -25,8 +25,6 @@ from tla_agent_bench.task_package import (
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     evaluate_task_behavior,
-    rewrite_source_as_candidate,
-    source_closure_module_texts,
 )
 from tla_agent_bench.tla.probe import pinned_toolchain
 from tla_dataset_curator.behavior_suitability import (
@@ -34,6 +32,7 @@ from tla_dataset_curator.behavior_suitability import (
     BoundedBehaviorComparisonRecord,
     behavior_comparison_inputs,
     current_provenance,
+    source_control_text,
     stage_control_task,
     write_control_submission,
 )
@@ -241,17 +240,8 @@ def run(args: argparse.Namespace) -> int:
         config_path = task_root / BEHAVIOR_CONFIG
         contract = load_model(contract_path, ObservableBehaviorContract)
         task = load_model(task_root / TASK_MANIFEST, TaskSpec)
-        source_path = task_root / "upstream" / task.source_record.root
-        # A source module that a thin INSTANCE wrapper hides offers no
-        # definition to rewrite, so the evaluator cannot build a control for
-        # it. That is a property of the rewriter, not of the task, so record
-        # it apart from a control that was built and then failed.
         try:
-            candidate_text = rewrite_source_as_candidate(
-                source_path.read_text(encoding="utf-8"),
-                contract,
-                inherited_modules=source_closure_module_texts(task, task_root),
-            )
+            candidate_text = source_control_text(task_root, task)
         except (OSError, ValueError) as exc:
             records.append(
                 {

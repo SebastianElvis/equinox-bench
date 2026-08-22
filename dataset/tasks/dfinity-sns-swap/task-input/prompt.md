@@ -39,8 +39,8 @@ matching response. Dedicated environment loops may inject ledger errors.
 - ICP and SNS ledger loops apply valid transfers atomically; error loops
   nondeterministically reject calls.
 
-The candidate `Init` must admit the same initial states as the source `Init`;
-the candidate `Next` must implement the source `Next` transition relation.
+The candidate `Init` must admit the initial states described above. The
+candidate `Next` must implement the transition relation described above.
 
 ## Faults
 

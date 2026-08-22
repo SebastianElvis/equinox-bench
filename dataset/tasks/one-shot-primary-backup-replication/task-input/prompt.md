@@ -97,22 +97,12 @@ exactly `Agreement`. The source finite checker uses three servers and checks
 
 ## Observable Interface
 
-Expose exactly these source names:
+Expose exactly these required names and signatures.
 
-- Constants and tags: `NullInt`, `NullStr`, `_sync`, `_response`,
-  `_updateHist`, `TargetValue`, `SERVERS`, `CLIENT`
-- Constructors: `sync(guid, value)`, `response(guid, value)`,
-  `updateHist(value)`
-- Variables: `action`, `nextGUID`, `crashed`, `fifo`, `servers`, `responses`,
-  `value`, `clientPrimary`
-- State predicate: `Init`
-- Actions: `Fail`, `NotifyFail`, `ReceiveResponse`, `ReceiveSync`,
-  `PrimaryBeginUpdate`, `PrimaryCompleteUpdate`, `ClientSend`, `ClientGiveup`,
-  `ClientSucceed`, `Next`
-- Properties: `Agreement`, `Inv`
-
-Do not rename or omit a listed variable, action, or operator. You may add
-helper operators and auxiliary variables.
+- Constants: none
+- Variables: `action`, `clientPrimary`, `crashed`, `fifo`, `nextGUID`, `responses`, `servers`, `value`
+- Actions: `ClientGiveup`, `ClientSucceed`, `Fail`, `NotifyFail`, `PrimaryBeginUpdate`, `PrimaryCompleteUpdate`, `ReceiveResponse`, `ReceiveSync`
+- Operators: `Agreement`, `CLIENT`, `ClientSend`, `Init`, `Inv`, `Next`, `NullInt`, `NullStr`, `SERVERS`, `Sanity0`, `Sanity1`, `Sanity10`, `Sanity2`, `Sanity3`, `Sanity4`, `Sanity5`, `Sanity6`, `Sanity7`, `Sanity8`, `Sanity9`, `TargetValue`, `_response`, `_sync`, `_updateHist`, `response(guid, value)`, `sync(guid, value)`, `updateHist(value)`
 
 ## Deliverables
 

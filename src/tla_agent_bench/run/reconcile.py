@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from ..evaluator import resolve_control_image, resolve_evaluator_image
+from ..evaluator import resolve_control_image
 from ..executor import REPOSITORY, AgentKind
 from ..scored_profile import (
     SCORED_EVALUATOR_PROFILE,
@@ -352,60 +352,62 @@ def reconcile_scores(
     """Retry each unsettled score a bounded number of times."""
 
     score_bindings: set[tuple[str, str, str]] = set()
-    if preserve_existing_plans:
-        for configuration in configurations:
-            plan = ScoredPlan.model_validate(
+    for configuration in configurations:
+        plan = (
+            ScoredPlan.model_validate(
                 _read_json(configuration.root / "plan.json")
             )
-            if plan.evaluator_profile_sha256 is not None:
-                assert plan.evaluator_rootfs_sha256 is not None
-                assert plan.evaluator_runtime_sha256 is not None
-                score_bindings.add(
-                    (
-                        plan.evaluator_profile_sha256,
-                        plan.evaluator_rootfs_sha256,
-                        plan.evaluator_runtime_sha256,
-                    )
-                )
+            if preserve_existing_plans
+            else plan_scored_evaluation(
+                agent=AgentKind(configuration.agent),
+                model=configuration.model,
+                effort=configuration.effort,
+                seeds=seeds,
+            )
+        )
+        score_bindings.add(
+            (
+                plan.evaluator_profile_sha256,
+                plan.evaluator_rootfs_sha256,
+                plan.evaluator_runtime_sha256,
+            )
+        )
     if len(score_bindings) > 1:
         raise RuntimeError(
             "preserved plans use different evaluator score bindings"
         )
-    if score_bindings:
-        profile_digest, expected_rootfs, expected_runtime = next(
-            iter(score_bindings)
+    profile_digest, expected_rootfs, expected_runtime = next(
+        iter(score_bindings)
+    )
+    if profile_digest != scored_profile_sha256():
+        raise ValueError(
+            "the plan evaluator profile differs from the scored profile"
         )
-        if profile_digest != scored_profile_sha256():
-            raise ValueError(
-                "the plan evaluator profile differs from the scored profile"
-            )
-        if (
-            workers != SCORED_EVALUATOR_PROFILE.workers
-            or behavior_timeout_seconds
-            != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
-        ):
-            raise ValueError(
-                "strict reconciliation requires the scored resource profile"
-            )
-        (
-            resolved_evaluator_image,
-            code_digest,
-            rootfs_digest,
-            runtime_digest,
-        ) = resolve_control_image(evaluator_image)
-        if code_digest != evaluator_code_sha256(REPOSITORY):
-            raise ValueError(
-                "the evaluator image code digest differs from the checkout"
-            )
-        if (rootfs_digest, runtime_digest) != (
-            expected_rootfs,
-            expected_runtime,
-        ):
-            raise ValueError(
-                "the evaluator image differs from the plan score binding"
-            )
-    else:
-        resolved_evaluator_image = resolve_evaluator_image(evaluator_image)
+    if (
+        workers != SCORED_EVALUATOR_PROFILE.workers
+        or behavior_timeout_seconds
+        != SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds
+    ):
+        raise ValueError(
+            "reconciliation requires the scored resource profile"
+        )
+    (
+        resolved_evaluator_image,
+        code_digest,
+        rootfs_digest,
+        runtime_digest,
+    ) = resolve_control_image(evaluator_image)
+    if code_digest != evaluator_code_sha256(REPOSITORY):
+        raise ValueError(
+            "the evaluator image code digest differs from the checkout"
+        )
+    if (rootfs_digest, runtime_digest) != (
+        expected_rootfs,
+        expected_runtime,
+    ):
+        raise ValueError(
+            "the evaluator image differs from the plan score binding"
+        )
     delay = FIRST_DELAY
     retry_counts: dict[tuple[Path, str], int] = {}
     while True:

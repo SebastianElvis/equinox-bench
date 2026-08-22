@@ -49,12 +49,12 @@ interface under the supplied mapping.
 
 ## Observable Interface
 
-Expose constants `Send`, `Reply`, `InitMemInt`, `Proc`, `Adr`, `Val`, `QLen`;
-variables `memInt`, `wmem`, `ctl`, `buf`, `cache`, `memQ`; and
-`M_IInit`, `M_TypeInvariant`, `M_Req(p)`, `M_Do(p)`, `M_Rsp(p)`, `M_INext`,
-`M_ISpec`, `Init`, `TypeInvariant`, `Coherence`, `Req(p)`, `Rsp(p)`,
-`RdMiss(p)`, `DoRd(p)`, `DoWr(p)`, `MemQWr`, `MemQRd`, `Evict(p,a)`,
-`Next`, `Spec`, plus checker `MCInitMemInt` and all `LM_Inner_*` operators.
+Expose exactly these required names and signatures.
+
+- Constants: `Adr`, `InitMemInt`, `Proc`, `QLen`, `Reply`, `Send`, `Val`
+- Variables: `buf`, `cache`, `ctl`, `memInt`, `memQ`, `wmem`
+- Actions: none
+- Operators: `Init`, `LM_Inner_Do(p)`, `LM_Inner_IInit`, `LM_Inner_INext`, `LM_Inner_ISpec`, `LM_Inner_Req(p)`, `LM_Inner_Rsp(p)`, `LM_Inner_TypeInvariant`, `MCInitMemInt`, `MCReply(p, d, oldMemInt, newMemInt)`, `MCSend(p, d, oldMemInt, newMemInt)`, `Next`, `obuf`, `octl`, `omem`
 
 ## Deliverables
 

@@ -79,21 +79,12 @@ has a nonempty decision set.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose exactly these required names and signatures.
 
-- Constants: `N`, `F`, `VIEWS`, `MAX_BLOCKS`
-- Variables: `view`, `lockedQC`, `commitQC`, `blocks`, `votes`, `decided`,
-  `timeouts`, `tcs`
-- Required sets and thresholds: `Nodes`, `ByzNodes`, `HonestNodes`,
-  `QuorumSize`, `ViewSet`, `FastPathThreshold`
-- Required actions and behavior: `Init`, `HonestPropose`, `SyncQC`,
-  `HonestVote`, `UpdateLock`, `Commit3Chain`, `FastCommit2Chain`, `Timeout`,
-  `FormTC`, `ViewChange`, `SyncViewChange`, `AdvanceAfterQC`, `ByzPropose`,
-  `ByzVote`, `Next`, `Spec`
-- Required properties: `HonestSafety`, `HonestLockMonotonicity`,
-  `HonestCommitPrefix`, `Liveness`
-
-Names are exact. Helper operators may be added.
+- Constants: `F`, `MAX_BLOCKS`, `N`, `VIEWS`
+- Variables: `blocks`, `commitQC`, `decided`, `lockedQC`, `tcs`, `timeouts`, `view`, `votes`
+- Actions: `AdvanceAfterQC(node)`, `ByzPropose(byz, v)`, `ByzVote(byz, v)`, `Commit3Chain(node, v1, v2, v3)`, `FastCommit2Chain(node, v1, v2)`, `FormTC(v)`, `HonestPropose(leader, v)`, `HonestVote(node, v)`, `SyncQC(node)`, `SyncViewChange`, `Timeout(node, v)`, `UpdateLock(node, qc)`, `ViewChange(node)`
+- Operators: `ByzNodes`, `FastPathThreshold`, `HonestCommitPrefix`, `HonestLockMonotonicity`, `HonestNodes`, `HonestSafety`, `Init`, `Liveness`, `MaxHonestQCView`, `Next`, `Nodes`, `QuorumSize`, `SafeNode(node, b)`, `Spec`, `ViewSet`
 
 ## Deliverables
 

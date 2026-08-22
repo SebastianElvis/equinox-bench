@@ -42,7 +42,7 @@ These configurations define machine-checking scopes. They do not change the prot
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
-| `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
+| `bounded_behavior_comparison` | `unknown` | the bounded behavior comparison record is stale. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
@@ -50,7 +50,7 @@ These configurations define machine-checking scopes. They do not change the prot
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
-- `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
+- `bounded_behavior_comparison` is `unknown`: the bounded behavior comparison record is stale.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

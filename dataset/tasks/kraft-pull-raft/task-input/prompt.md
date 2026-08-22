@@ -29,8 +29,8 @@ position, and either reject, report divergence, or return a suffix. Followers
 truncate on divergence, append successful results, and advance high
 watermark. Restart preserves replicated state but resets volatile role.
 
-The candidate `Init` must admit the same initial states as the source `Init`;
-the candidate `Next` must implement the source `Next` transition relation.
+The candidate `Init` must admit the initial states described above. The
+candidate `Next` must implement the transition relation described above.
 
 ## Faults
 

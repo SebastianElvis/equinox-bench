@@ -45,8 +45,7 @@ class Definition:
 
     name: str
     arity: int
-    #: The formal parameter names that the source wrote, in order. An
-    #: interface renders a signature from these, so it reads like the source.
+    #: The formal parameter signatures that the source wrote, in order.
     parameters: tuple[str, ...]
     local: bool
     module: str | None

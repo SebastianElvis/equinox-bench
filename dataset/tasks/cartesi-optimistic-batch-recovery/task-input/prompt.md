@@ -89,5 +89,5 @@ Names are exact. Auxiliary state and helper operators are allowed.
 
 ## Deliverables
 
-Write an executable `Solution.tla` module, directly in TLA+ or as translatable
-PlusCal, implementing this state machine and observable interface.
+Write an executable `Solution.tla` module in direct TLA+. Implement this state
+machine and observable interface.

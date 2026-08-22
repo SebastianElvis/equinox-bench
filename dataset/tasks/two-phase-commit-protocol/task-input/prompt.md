@@ -43,9 +43,8 @@ Each transition preserves all state not explicitly mentioned. `O10` is
 exactly the disjunction of these transitions; the behavior permits
 stuttering.
 
-The candidate `Init` must admit the same initial states as source operator
-`O9`; the candidate `Next` must implement the source `O10` transition
-relation.
+The candidate `Init` must admit the initial states described above. The
+candidate `Next` must implement the transition relation described above.
 
 ## Faults
 
