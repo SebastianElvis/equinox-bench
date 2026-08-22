@@ -42,12 +42,12 @@ slot.
 
 A self-promotion step applies while a proposer has no learned privileged slot.
 It chooses a bounded candidate slot no greater than the highest proposed slot.
-When no proposal exists, it can instead choose the slot after the highest
-committed slot. If the preceding `Gamma - 1` slots are committed and are
-neutral or marked with that proposer's current identity and epoch, the step
-submits a command marked with that proposer. Otherwise, it submits a neutral
-command. This proposal does not exercise an existing privilege. The step
-advances `V3` for that proposer.
+When no proposal exists, it can instead choose any slot no greater than the
+slot after the highest committed slot. If the preceding `Gamma - 1` slots are
+committed and are neutral or marked with that proposer's current identity and
+epoch, the step submits a command marked with that proposer. Otherwise, it
+submits a neutral command. This proposal does not exercise an existing
+privilege. The step advances `V3` for that proposer.
 
 A privileged-proposal step applies when a proposer has a learned privileged
 slot. It proposes a command in the slot immediately after that proposer's
@@ -56,17 +56,18 @@ also records that the proposal exercised privilege. The selected slot must be
 no more than `Gamma` past that proposer's entry in `V2`.
 
 A chosen-proposal verification step examines the most recent proposed slot and
-up to the preceding `Gamma - 1` slots. If it finds a committed value that has
-the proposer's identity and current epoch after the last learned slot, it
-advances `V2` for that proposer.
+up to the preceding `Gamma - 1` slots. The most recent proposed slot must be
+committed. If the step finds a committed value that has the proposer's identity
+and current epoch after the last learned slot, it advances `V2` for that
+proposer.
 
 A reset step models a fail-stop followed by restart, or voluntary privilege
-yielding. It removes the proposer from `V3` and `V2`. It increments the
-proposer's epoch when the next bounded epoch exists. Proposals and committed
-values stay unchanged. A termination step is a stuttering marker. It is
-enabled when finite slot or epoch exhaustion leaves no consensus, proposal,
-verification, or reset step enabled. `Next` is the disjunction of these
-transitions.
+yielding. It applies only to a proposer that has an entry in `V3`. It removes
+the proposer from `V3` and `V2`. It increments the proposer's epoch when the
+next bounded epoch exists. Proposals and committed values stay unchanged. A
+termination step is a stuttering marker. It is enabled when finite slot or
+epoch exhaustion leaves no consensus, proposal, verification, or reset step
+enabled. `Next` is the disjunction of these transitions.
 
 ## Faults
 
