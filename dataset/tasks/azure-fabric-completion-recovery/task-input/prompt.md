@@ -72,7 +72,11 @@ with outstanding ids and enforces capacity. `O10` accounts for
 the counter difference using late notifications. `O6`
 separates stale and live occupants. `O4`,
 `O11`, and `O8` enforce result and buffer
-lifetime contracts.
+lifetime contracts. `O2`, `O7`, and `O13` are the connection, operation-kind,
+and request-status sets listed above. `O9` is the set of ids with status
+Issued. `O5` is the stated conjunction of weak-fairness conditions. `O12`
+bounds the live counter by the number of ids and bounds the issue and generation
+counters by `MaxOps`. `O14` is the union of all permutations of `Ids`.
 
 ## Observable Interface
 
