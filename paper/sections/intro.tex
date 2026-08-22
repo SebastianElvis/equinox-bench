@@ -1,90 +1,66 @@
 % Result counts come from records/results-macros.tex and its audited inputs.
-% The introduction follows one arc: background, problem, importance, gap,
-% proposal, results, and take-home message.
+% The introduction follows one arc: background, why AI agents suit this domain,
+% the problem, proposal, results, and findings.
 \section{Introduction}
 \label{sec:intro}
 
-AI agents now write formal specifications. A TLA+ specification states the
-allowed behaviors of a concurrent or distributed system, and TLC explores
-those behaviors at a finite
-scope~\citep{lamport1994tla,lamport2002specifying,yu1999tlc}.
-Amazon Web Services used this method to find design
-defects that testing and review missed~\citep{newcombe2015amazon}. The method
-needs scarce formal-methods expertise. An agent that turns a protocol
-description into a correct specification can remove that barrier. The open
-question is who verifies the agent's output.
+\paragraph{Background.}
+The distributed computing community writes TLA+ specifications to state what a protocol may do, and TLC explores the finite reachable state space to check them \citep{lamport1994tla,lamport2002specifying,yu1999tlc}.
+PlusCal adds an algorithm-like syntax \citep{lamport2009pluscal}.
+Engineering teams use this method to find concurrency defects that testing and design review miss \citep{newcombe2015amazon}.
+However, writing specifications is the costly step, and it requires expertise.
 
-Formal verification is a promising setting for AI assistance because an
-external checker can judge the result. Machine-checked mathematics already
-uses this property to reach olympiad-level
-results~\citep{trinh2024alphageometry,hubert2025alphaproof}. TLA-Prover
-similarly uses TLC as a direct signal for TLA+
-generation~\citep{spencer2026tlaprover}. However, a checker is useful only
-when its acceptance criterion matches the task. An agent that reviews its own
-reasoning does not reliably supply this external
-check~\citep{huang2024selfcorrect}.
+An AI agent that writes these specifications can accelerate this method and open it to more protocol designs.
+The domain also suits an AI agent, because a machine can check the result.
+Formal mathematics already demonstrates the power of agentic formal verification.
+A machine checks every step there, so a system can train against the checker and not against human labels, and such systems now reach olympiad level \citep{trinh2024alphageometry,hubert2025alphaproof}.
+\citet{spencer2026tlaprover} run the same loop for TLA+, with TLC as the reward signal and no learned reward model.
+An AI agent is therefore useful in this domain only when the checker accepts the right specifications.
 
 \paragraph{The problem.}
-A TLA+ specification denotes a set of behaviors. A generated module is wrong
-if it omits required behavior, admits extra behavior, or does both. Syntax,
-execution, and selected properties give useful evidence, but they do not
-define the complete transition relation. Current natural-language-to-TLA+
-benchmarks use these
-signals~\citep{bisharat2026tlaplus,spencer2026tlaprover,
-bisharat2026tlabench,cao2025informal}. Their criteria can therefore accept a
-nontrivial module for a different protocol
-(Table~\ref{tab:benchmark-comparison}). This mismatch reaches beyond one
-score: a leaderboard or a training loop that rewards execution can reward a
-wrong specification. The limited pool of public TLA+ modules creates a second
-concern: a model can have seen a reference during training. An evaluation
-must report how it handles that risk.
+A specification denotes a set of behaviours, so it must contain the complete transition relation.
+One omitted action removes a required execution.
+One extra action admits behaviour that the protocol forbids.
+Any single run can miss either fault.
+An acceptance criterion must therefore decide the transition relation, and not a sample of it.
+Current natural-language-to-TLA+ benchmarks check syntax, execution, or selected properties~\citep{bisharat2026tlaplus,spencer2026tlaprover,
+bisharat2026tlabench,cao2025informal}, so their criteria can accept a nontrivial module for a different protocol (Table~\ref{tab:benchmark-comparison}).
+This mismatch extends beyond a single score: a leaderboard or a training loop that rewards execution can reward a wrong specification.
+The limited pool of public TLA+ modules creates a second concern: a model can have seen a reference during training.
+An evaluation must report how it handles that risk.
 
 \paragraph{The EQUINOX benchmark (\S\ref{sec:design-evaluation}).}
-EQUINOX closes the criterion gap with two-way equivalence, an established
-idea in autoformalization~\citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}, applied to executable transition systems
-(Figure~\ref{fig:architecture}). Let \Ssrc{} and \Sout{} be the behaviors of
-a hidden source module and an agent output over the declared observable
-variables at one finite scope. The evaluator checks \(\Ssrc\subseteq\Sout\)
-for omitted behavior and \(\Sout\subseteq\Ssrc\) for extra behavior. It
-accepts only when both inclusions hold. A private evaluator applies this
-criterion after the agent session ends, so the reference never enters the
-generation environment. Our contribution is the integration of this criterion
-with a source-grounded task set.
+EQUINOX closes the criterion gap with two-way equivalence, an established idea in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,
+thakur2025clever}, applied to executable transition systems (Figure~\ref{fig:architecture}).
+Let \Ssrc{} and \Sout{} be the behaviours of a hidden source module and an agent output over the declared observable variables at one finite scope.
+The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted behaviour and \(\Sout\subseteq\Ssrc\) for extra behaviour.
+It accepts only when both inclusions hold.
+A private evaluator applies this criterion after the agent session ends, so the reference never enters the generation environment.
+Our contribution is the integration of this criterion with a source-grounded task set.
 
 \paragraph{Dataset construction (\S\ref{sec:design-curation}).}
-EQUINOX contains \TaskCount{} tasks built from published executable
-modules. Each task gives the agent a protocol description, an
-observable interface, and finite configurations. The published module and all
-source-name mappings remain hidden. The construction records source
-provenance and reports a contamination proxy instead of claiming that public
-sources are unseen.
+EQUINOX contains \TaskCount{} tasks built from published executable modules.
+Each task gives the agent a protocol description, an observable interface, and finite configurations.
+The published module and all source-name mappings remain hidden.
+The construction records source provenance and reports a contamination proxy instead of claiming that public sources are unseen.
 
 \paragraph{Evaluation (\S\ref{sec:setup}).}
-We run a controlled study of four model-and-harness configurations with three
-attempts on each of the \TaskCount{} tasks. The study measures complete
-configurations, not isolated models. Pass@3 ranges from \SonnetPassAtK\% to
-\OpusPassAtK\% across the four configurations. Nontrivial execution accepts
-\MultipleStateRate\% of eligible attempts, while bounded equivalence accepts
-only \EquivalenceRate\%. Success also concentrates: at least one
-configuration solves \UnionPassTasks{} tasks, all four solve
-\TasksSolvedByFourConfigurations{}, and no configuration solves the other
-\NeverPassTasks{}. Retry does not recover the failures. The \RQThreeTasks{}
-selected baseline failures produce zero passes in \RQThreeConfirmationRuns{}
-new executions, and the extra-behavior check rejects all
-\RQThreeEquivalenceRuns{} executions that reach the behavior checks. These
-values describe the tested configurations on this fixed benchmark and do not
-rank model families. We release all artifacts so that other work can
-reproduce and extend the study.
+We run a controlled study of four agents with three attempts on each of the \TaskCount{} tasks.
+Each agent combines a model, an effort setting, and a harness, so the study measures complete agents and not isolated models.
+Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\% across the four agents.
+Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded equivalence accepts only \EquivalenceRate\%.
+Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all four solve \TasksSolvedByFourAgents{}, and no agent solves the other \NeverPassTasks{}.
+Repeated attempts do not recover the failures.
+Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirmationAttempts{} new executions, and no task recovers in the \RQThreeConfirmationRuns{} executions.
+These values describe the tested agents on this fixed benchmark and do not rank model families.
+We release all artefacts so that other work can reproduce and extend the study.
 
 \begin{minipage}{\textwidth}
-\paragraph{What we learn.}
-The numbers give three lessons. First, execution is the wrong reward: an
-executable, nontrivial module is weak evidence of a correct formalization.
-Second, the difficulty is shared: the configurations succeed and fail on
-substantially overlapping task sets. The never-solved tasks mark a shared
-capability boundary. Third, retry needs a signal: independent executions
-repeat the same extra-behavior failure. The two inclusion directions provide
-that signal by showing whether a submission omits required behavior, admits
-extra behavior, or does both.
+\paragraph{Findings.}
+The results support three conclusions.
+First, execution is an inadequate acceptance criterion: an executable, nontrivial module is weak evidence of a correct formalisation.
+Second, the difficulty is shared: the agents succeed and fail on substantially overlapping task sets.
+The never-solved tasks mark a boundary that all four agents share.
+Third, the remaining failures mark a capability gap: \RQThreeConfirmationAttempts{} further executions of each selected failure recover no task.
+More attempts alone therefore do not close the gap, because the agents repeat the same modelling error rather than sample around it.
 \end{minipage}

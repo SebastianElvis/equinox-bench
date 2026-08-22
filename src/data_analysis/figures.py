@@ -56,11 +56,13 @@ DRAFT_CLAUDE_SOURCES = {
 }
 
 #: The label of each effectiveness point sits at this offset and alignment.
+#: Sonnet and Terra almost coincide, so their labels go above and below the
+#: marks. A side label for either one would touch the other.
 ANNOTATIONS = {
     "claude-opus-5": (-6, 0, "right", "center"),
-    "claude-sonnet-5": (6, 6, "left", "bottom"),
-    "gpt-5.6-sol": (-6, -6, "right", "top"),
-    "gpt-5.6-terra": (6, 0, "left", "center"),
+    "claude-sonnet-5": (0, -10, "center", "top"),
+    "gpt-5.6-sol": (6, -4, "left", "top"),
+    "gpt-5.6-terra": (0, 10, "center", "bottom"),
 }
 
 #: A vertical offset separates the four agent marks of one family. The family axis is
@@ -437,7 +439,7 @@ def render_effectiveness(
     y_values = [point.successful_runs_per_million_tokens for point in points]
     x_span = max(x_values) - min(x_values)
     y_span = max(y_values) - min(y_values)
-    x_pad = max(3.0, 0.25 * x_span)
+    x_pad = max(4.0, 0.25 * x_span)
     y_pad = max(0.5, 0.25 * y_span)
     axis.set_xlim(
         max(0.0, min(x_values) - x_pad),
@@ -451,7 +453,7 @@ def render_effectiveness(
     axis.set_xlabel(
         f"Pass@{points[0].reported_k} over {points[0].task_count} planned tasks"
     )
-    axis.set_ylabel("Successful runs per million tokens")
+    axis.set_ylabel("Official passes per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner
     # gives the reading direction and the caption does not have to state it.
@@ -648,10 +650,10 @@ def render_overlap(
     axis.set_ylim(-0.6, len(rows) - 0.4)
     _apply_style(axis)
     axis.grid(visible=False)
-    axis.set_xlabel("Configurations that solve this task")
+    axis.set_xlabel("Agents that solve this task")
 
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Which tasks each configuration passes")
+    _save(figure, output, "Which tasks each agent passes")
 
 
 def render_families(
@@ -843,7 +845,7 @@ def render_check_survival(
         borderaxespad=0.0,
     )
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Check survival by configuration")
+    _save(figure, output, "Check survival by agent")
 
 
 def render_repeat_robustness(
@@ -879,7 +881,7 @@ def render_repeat_robustness(
     multiplicity_axis.set_yticks(
         positions, [record.name for record in series], family="monospace"
     )
-    multiplicity_axis.set_xlabel("Configuration–task groups")
+    multiplicity_axis.set_xlabel("Agent–task groups")
     multiplicity_axis.set_title(
         "(a) Successful attempts in each group", loc="left", fontsize=8
     )

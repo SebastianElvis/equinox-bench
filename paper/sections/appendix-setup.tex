@@ -1,19 +1,18 @@
 \section{Reproducibility details}
 \label{sec:appendix-setup}
 
-% This section supports Section~\ref{sec:setup}. Run configuration and usage
+% This section supports Section~\ref{sec:setup}. Run settings and usage
 % values come from the audited records in paper/records/ and from
 % docs/EVALUATION.md.
 
-This section states the attempt policy, analysis units, token measure, and
-released evidence for the experiment in Section~\ref{sec:setup}.
+This section states the attempt policy, analysis units, token measure, and released evidence for the experiment in Section~\ref{sec:setup}.
 
 \subsection{Attempt resources and retries}
 
 \begin{table}[H]
 \centering
-\caption{Per-attempt limits. The token ceiling stops abnormal generation; it
-does not define success.}
+\caption{Per-attempt limits.
+The token ceiling stops abnormal generation; it does not define success.}
 \label{tab:experiment-limits}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -29,53 +28,52 @@ TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
 \end{tabular}
 \end{table}
 
-Claude Code reports usage between model calls. Codex reports usage in its
-terminal event.
+Claude Code reports usage between model calls.
+Codex reports usage in its terminal event.
 
-A provider or command-line failure before the final generation record permits
-a retry with the same run identity. The retry does not create another sample.
-A generation timeout, tool limit, or invalid submission remains the final
-attempt.
+A provider or command-line failure before the final generation record permits a retry with the same run identity.
+The retry does not create another sample.
+A generation timeout, tool limit, or invalid submission remains the final attempt.
 % source: docs/EVALUATION.md section 1; paper/records/
 
 \subsection{Analysis units and denominator}
 \label{sec:metric-details}
 
-The attempt-level analysis uses the \EligibleRuns{} attempts that return an
-evaluator verdict. An evaluator infrastructure error gives no attempt-level
-verdict. The record keeps each error and its attempt identity.
+The attempt-level analysis uses the \EligibleRuns{} attempts that return an evaluator verdict.
+An evaluator infrastructure error gives no attempt-level verdict.
+The record keeps each error and its attempt identity.
 
-Pass@3 uses one planned configuration--task group as its unit. It retains all
-\TaskCount{} groups for each configuration. A group is solved when any of
-its three attempts records an official pass. An errored attempt records no
-success, but it does not remove its group. Thus, every configuration rate has
-the same denominator of \TaskCount{}.
+Pass@3 uses one planned agent--task group as its unit.
+It retains all \TaskCount{} groups for each agent.
+A group is solved when any of its three attempts records an official pass.
+An errored attempt records no success, but it does not remove its group.
+Thus, every agent rate has the same denominator of \TaskCount{}.
 
 \subsection{Token-efficiency measure}
 
-For configuration \(a\), let \(S_a\) be its official passes and \(T_a\) be the
-recorded tokens from all of its eligible attempts. Token efficiency is
+For agent \(a\), let \(S_a\) be its official passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
+Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
 \]
-The total includes fresh input, cache creation, and output. It excludes cache
-reads. Failed and invalid eligible attempts remain in \(T_a\). We report this
-measure for each configuration. We do not combine token efficiency across
-providers.
+The total includes fresh input, cache creation, and output.
+It excludes cache reads.
+Failed and invalid eligible attempts remain in \(T_a\).
+We report this measure for each agent.
+We do not combine token efficiency across providers.
 % source: paper/records/; src/data_analysis; docs/EVALUATION.md
 
 \subsection{Released evidence}
 
-The public record stores all \CampaignRuns{} planned run records and a hash for
-each scored input. It also stores the sanitized score process, control,
-analysis, and audit records. These records pin the task and submission digests,
-tool versions, container image, limits, usage, and public verdicts. They omit
-private TLC traces, hidden module names, private evaluator paths, and
-credentials. A reader can score a saved agent output again without a new
-generation run. The audit uses all planned attempts.
+The public record stores all \CampaignRuns{} planned run records and a hash for each scored input.
+It also stores the sanitised score process, control, analysis, and audit records.
+These records pin the task and submission digests, tool versions, container image, limits, usage, and public verdicts.
+They omit private TLC traces, hidden module names, private evaluator paths, and credentials.
+A reader can score a saved agent output again without a new generation run.
+The audit uses all planned attempts.
 
-The archived run rows also retain old derived token fields for source-record
-continuity. This paper derives success from the five public checks. It
-does not use those old fields. Appendix~\ref{sec:appendix-results} gives the
-supporting result tables.
+The archived run rows also retain old derived token fields for source-record continuity.
+This paper derives success from the five public checks.
+It does not use those old fields.
+Appendix~\ref{sec:appendix-results} gives the supporting result tables.
 % source: docs/EVALUATION.md sections 1 and 2; paper/records/
