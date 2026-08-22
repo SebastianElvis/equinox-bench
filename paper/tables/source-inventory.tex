@@ -6,7 +6,7 @@
 % source_record.external_sources).
 \begin{table*}[p]
 \centering
-\caption{Every source project and pinned revision behind the 207 task packages. The benchmark imports 52 projects at 52 pinned revisions. A project name without a host is a GitHub repository. A 40-character revision is a Git commit, and it links to its GitHub commit page. The 64-character revision is the SHA-256 of a published archive, which has no commit and no link. One row holds one project, one revision, and one license identifier, so one revision takes two rows when its packages record different license identifiers (53 rows). The \texttt{Packages} column counts the task packages that import the revision. Each task manifest also pins the imported file paths, a SHA-256 for each file, and the license URL.}
+\caption{Sources for 207 packages: 52 projects at 52 pinned revisions. The table has 53 rows because one revision has two licenses. Links identify Git commits; the unlinked 64-character value hashes a published archive. \texttt{Packages} counts imports. Manifests pin paths, file hashes, and license URLs.}
 \label{tab:source-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -75,7 +75,7 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{Shared TLA+ module libraries that task packages import in addition to their primary source. Each revision links to its GitHub commit page. The \texttt{Packages} column counts the task packages that import the revision, so the counts overlap with Table~\ref{tab:source-inventory}.}
+\caption{Shared TLA+ libraries imported beyond the primary sources. Revision links identify Git commits. \texttt{Packages} counts imports, so counts overlap with Table~\ref{tab:source-inventory}.}
 \label{tab:source-modules}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -95,7 +95,7 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Bounded} marks the 118 packages that satisfy bounded execution. The evaluation set also excludes each known unsuitable task and requires a complete private source-state alias map. It contains 115 packages. A dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
+\caption{The 207 packages, grouped by source project. \texttt{Root module} gives the file name; manifests pin full paths and dependency hashes. \texttt{Protocol family} also fixes the domain. \texttt{Bounded} marks the 118 packages that satisfy bounded execution. Behavior-suitability and alias-map filters yield 115 evaluation tasks. A dash marks a recorded defect. Table~\ref{tab:source-inventory} gives source revisions and licenses. Continued over 4 pages.}
 \label{tab:task-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -177,7 +177,7 @@ Task package & Root module & Protocol family & Bounded \\
 
 \begin{table*}[p]
 \centering
-\caption{Every committed task package, under the source project that supplies it (continued, page 2 of 4).}
+\caption{Task packages by source project (continued, page 2 of 4).}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{0.95}
@@ -258,7 +258,7 @@ Task package & Root module & Protocol family & Bounded \\
 
 \begin{table*}[p]
 \centering
-\caption{Every committed task package, under the source project that supplies it (continued, page 3 of 4).}
+\caption{Task packages by source project (continued, page 3 of 4).}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{0.95}
@@ -339,7 +339,7 @@ Task package & Root module & Protocol family & Bounded \\
 
 \begin{table*}[p]
 \centering
-\caption{Every committed task package, under the source project that supplies it (continued, page 4 of 4).}
+\caption{Task packages by source project (continued, page 4 of 4).}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{0.95}

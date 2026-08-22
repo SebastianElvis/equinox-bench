@@ -43,7 +43,8 @@
 %     proves it satisfies that specification. Lean type-checks both proofs.
 %     The benchmark uses no tests and no model judge. It is built on HumanEval,
 %     so contamination is likely and uncontrolled.
-%   Hahn et al. (arXiv 2206.01962, preprint): six paired data sets for regular
+%   Hahn et al. (no table row; kept as background for the LTL comparison):
+%     (arXiv 2206.01962, preprint): six paired data sets for regular
 %     expressions, first-order logic, and LTL. The main metric is accuracy per
 %     sequence, that is exact sequence match. Only the regular-expression
 %     experiments add a language-equivalence check, which the authors call
@@ -81,7 +82,8 @@
 %     that the Sapic+ compiler exports to Tamarin. Every safety property that
 %     holds on the reference must hold on the agent output. The paper calls that
 %     agreement equivalence. It does not compare trace sets.
-%   P2FGPT (Scientific Reports 15:11866, 2025): 106 subprotocols formed by
+%   P2FGPT (no table row; declaration-only output does not fit the columns):
+%     (Scientific Reports 15:11866, 2025): 106 subprotocols formed by
 %     truncating four ProVerif demo protocols. The system emits only the
 %     declaration part of a ProVerif model. The authors append a fixed process
 %     and fixed queries so that ProVerif 2.05 can run as a syntax checker.
@@ -93,13 +95,12 @@
 %     executes complete formal code and compares the security verdict with the
 %     reference verdict. Contamination is discussed but not controlled.
 %
-% CONTAMINATION COLUMN. Note (f) reports whether a work controls training
-% contamination of its reference artifacts. It does NOT report that a benchmark
-% is free of contamination, and this benchmark is not: 55 of the 115 tasks come
-% from the canonical public TLA+ example repository, and every imported source
-% is public. Section~\ref{sec:results} reports the contamination gap. The
-% The limitations appendix states this. Do not strengthen this column into a
-% freedom-from-contamination claim.
+% CONTAMINATION COLUMN. The unlabeled first table note reports whether a work
+% controls training contamination of its reference artifacts. It does NOT
+% report that a benchmark is free of contamination, and this benchmark is not:
+% 55 of the 115 tasks come from the canonical public TLA+ example repository,
+% and every imported source is public. The limitations appendix states this.
+% Do not strengthen this column into a freedom-from-contamination claim.
 %
 % TERMS. The paper uses one word for semantic equality: "equivalence". Do not
 % reintroduce "trace equivalence", "behavioral equivalence", or "behavioral
@@ -117,10 +118,9 @@
 \begin{table*}[t]
 \centering
 \begin{threeparttable}
-\caption{Benchmarks that turn a natural-language description into a formal
-specification. The five evaluation columns show which forms of evidence the
-acceptance criterion establishes. The final column reports training
-contamination control. A dash marks evidence that does not apply.}
+\caption{Natural-language-to-formal-specification benchmarks. Columns state
+acceptance evidence and contamination control. A dash marks inapplicable
+evidence.}
 \label{tab:benchmark-comparison}
 \scriptsize
 \setlength{\tabcolsep}{1.8pt}
@@ -137,7 +137,7 @@ Work & \makecell{Formal\\output} & Tasks & \makecell{Static\\validity} & Executi
 FormalLM~\citep{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
 TLA-Prover~\citep{spencer2026tlaprover} & TLA+ & 30 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
 TLA+-Bench~\citep{bisharat2026tlabench} & TLA+ & 403 & \cmark & \cmark & \cmark\tnote{g} & \cmark & \xmark & \xmark \\
-\textbf{EQUINOX} (ours)                 & TLA+ & 115 & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\textbf{EQUINOX} (ours)                 & TLA+ & \TaskCount{} & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ other formal language}
 nl2spec~\citep{cosler2023nl2spec}       & LTL & 36 & \cmark & \xmark & -- & -- & \xmark & \xmark \\
@@ -162,9 +162,11 @@ CrypFormBench~\citep{li2026crypformbench} & 7 verifier languages & 700 & \cmark 
   does not establish that contamination is absent
   (Appendix~\ref{sec:limitations}).
 \item[g] 291 of the 403 configurations name a property; the other 112 name the
-  specification alone. \textbf{(h)}~Each statement must be provable from the
+  specification alone.
+\item[h] Each statement must be provable from the
   other, decided by a bounded automatic proof search; the search is incomplete,
-  so the check can miss an equivalent pair. \textbf{(i)}~The TLA+ part of a
+  so the check can miss an equivalent pair.
+\item[i] The TLA+ part of a
   five-language benchmark of about 4k tasks.
 \end{tablenotes}
 \end{threeparttable}

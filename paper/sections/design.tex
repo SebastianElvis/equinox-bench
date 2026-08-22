@@ -9,74 +9,67 @@ A task asks an AI agent to write one TLA+ module from a protocol description.
 The design has three goals. It must test semantic correctness, keep the target
 behavior outside the generation environment, and ground each target in an
 executable published source. Figure~\ref{fig:architecture} gives the full
-architecture. Its upper panel shows how published sources become task input
-and hidden evaluation data. Its lower panel shows how an agent executor and a
-private evaluator use those two parts.
-
-The benchmark has three components: instructions to AI agents, an agent
-executor, and an evaluator. The instructions define the task, the agent
-executor runs one attempt, and the evaluator scores the saved submission after
-the attempt ends. Section~\ref{sec:design-evaluation} defines these components.
-Section~\ref{sec:design-curation} explains how a published specification
-becomes the instructions and hidden evaluation data.
+architecture. The benchmark has three components: instructions to AI agents,
+an agent executor, and an evaluator. The instructions define the task, the
+agent executor runs one attempt, and the evaluator scores the saved
+submission after the attempt ends. Section~\ref{sec:design-evaluation}
+defines these components. Section~\ref{sec:design-curation} explains how a
+published specification becomes the instructions and hidden evaluation data.
 
 \subsection{Benchmark components}
 \label{sec:design-evaluation}
 
 \paragraph{Instructions to AI agents.}
 Each task gives the agent a protocol description, an observable interface,
-finite configurations, and submission requirements. Curators derive the
-description from project documentation and record how each requirement maps to
-that documentation. Scripts derive the interface from the parsed source graph
-and replace source names with generated aliases. The instructions contain no
-TLA+ fragment, citation, protocol name, or distinctive source identifier.
+finite configurations, and submission requirements. The instructions contain
+no TLA+ fragment, citation, protocol name, or distinctive source identifier.
+This rule makes the task a formalization problem rather than a transcription
+problem. Appendix~\ref{sec:appendix-independence} describes the prompt
+controls and shows one task.
 
 \paragraph{Agent executor.}
 The agent executor creates an anonymous writable workspace outside the
 repository. It stages copies of the public task, a TLA+ quick reference, and
-the pinned TLA+ tools. A request service runs SANY and TLC in a separate
+the pinned TLA+ Tools. A request service runs SANY and TLC in a separate
 network-disabled container. The executor invokes one agent configuration,
 supervises its wall-clock, token, and tool-event budgets, and records its
 events. The agent cannot read the repository or the hidden evaluation data.
-After the agent exits, the runner saves the workspace and identifies the
+After the agent exits, the executor saves the workspace and identifies the
 submission for evaluation. The execution record describes the attempt but
 makes no correctness claim.
 
 \paragraph{Evaluator.}
 \label{sec:design-gates}
-Two-way equivalence is an established criterion for generated formal
-statements \citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}. EQUINOX applies it to transition systems at a declared
-finite scope. Let \Ssrc{} and \Sout{} be the hidden source and output behaviors
-after projection on the observable variables. Acceptance requires
+The evaluator applies two-way equivalence to transition systems at a declared
+finite scope. Let \Ssrc{} and \Sout{} be the hidden source and output
+behaviors after projection on the observable variables. Acceptance requires
 \(\Ssrc=\Sout\), which combines \(\Ssrc\subseteq\Sout\) for omitted behavior
 and \(\Sout\subseteq\Ssrc\) for extra behavior. One direction alone can accept
 a system that allows too much or too little behavior.
 
 Five checks implement this criterion. G1 validates the package and interface.
-G2 executes the output with TLC. G3 requires at least two states. These checks
-establish nontrivial execution, not semantic agreement. G4 checks
-\(\Ssrc\subseteq\Sout\), and G5 checks \(\Sout\subseteq\Ssrc\). G4 and G5 use
-the same eligible submissions, so they are not a chain.
+G2 executes the output with TLC, and G3 requires at least two states. These
+checks establish nontrivial execution, not semantic agreement. The
+required-behavior check G4 decides \(\Ssrc\subseteq\Sout\), and the
+extra-behavior check G5 decides \(\Sout\subseteq\Ssrc\). G4 and G5 use the
+same G1--G3 survivors, so they are not a chain.
 
 The generated wrapper in Figure~\ref{fig:wrapper} lets one module drive while
 the other matches each observable step. Swapping the instances checks the
-other direction. The comparison permits stuttering. For state outside the
-observable contract, the evaluator instead checks inclusion between projected
-finite state graphs. An incomplete comparison cannot pass. Equality also
-entails agreement on every stutter-insensitive property over the observed
-variables at this scope; selected properties do not entail equality.
+other direction. The comparison permits stuttering. When the source or the
+submission declares state outside the observable contract, the evaluator
+instead checks inclusion between projected finite state graphs. An incomplete comparison cannot pass. Equivalence also
+entails agreement on every stutter-insensitive property over the observable
+variables at this scope; selected properties do not entail equivalence.
 
 After the agent session ends, the private evaluator mounts the hidden source
 and scores the saved submission in an isolated container. Public records
-remove private paths, hidden names, and TLC traces.
+remove private paths, hidden names, and TLC traces. Positive and negative
+controls test both behavior directions (Appendix~\ref{sec:limitations}).
 Appendix~\ref{sec:appendix-isolation} gives the isolation and record details.
-The evaluator reports official-pass rate and official passes per million
-recorded tokens. The first measures capability; the second measures token
-efficiency. Check survival is a diagnostic, not a correctness metric.
-Section~\ref{sec:experiment} defines the attempt count, pass@k rule,
-denominator, and token measurement for this study.
-\label{sec:design-report}
+A submission that passes all five checks records an official pass. The
+evaluator reports the official-pass rate and official passes per million
+recorded tokens. Check survival is a diagnostic, not a correctness metric.
 
 \begin{figure}[t]
 \centering
@@ -107,9 +100,9 @@ BehaviorAgreement == ~behaviorViolation
 ====
 \end{lstlisting}
 \end{framedblock}
-\caption{Generated wrapper for one inclusion direction. \texttt{Source} drives;
-\texttt{Target} matches each observable step. This decides G4; swapping the
-instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
+\caption{One inclusion wrapper. \texttt{Source} drives; \texttt{Target} matches
+observable steps. This checks G4; swapping the instances checks G5. Task
+metadata supplies aliases, substitutions, and scope.}
 \label{fig:wrapper}
 \end{minipage}
 \hfill
@@ -138,33 +131,31 @@ instances decides G5. Task metadata supplies aliases, substitutions, and scope.}
 .2 README{.}md\DTcomment{curator rationale}.
 }
 \end{framedblock}
-\caption{One task package. The AI agent and evaluator read disjoint halves. The
-hidden half points to the byte-identical imported source; generated aliases
-hide source names.}
+\caption{One task package. The agent and evaluator read disjoint halves.
+Hidden data points to the byte-identical source; aliases hide source names.}
 \label{fig:package}
 \end{minipage}
 \end{figure}
-
-Having defined the three components, we now describe how we construct their
-task-specific inputs.
 
 \subsection{Constructing benchmark tasks}
 \label{sec:design-curation}
 
 Task construction follows the artifact-derived method used by executable
-software benchmarks \citep{just2014defects4j,tomassi2019bugswarm,
+software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,
 silva2024gitbugjava}. EQUINOX starts from an existing executable artifact and
 builds task input and hidden evaluation data around it. The benchmark
 does not write a new transition system from a prose description.
 
 \paragraph{Published source and validation.}
 The repository contains 207 task packages from 52 public repositories. The
-scored set contains \TaskCount{} tasks from executable TLA+ or PlusCal modules.
-The importer pins one revision, copies each source and its dependencies without
-changes, and records a hash for every file. The evaluator reads those same
-bytes as the reference. EQUINOX therefore measures agreement with a published
-transition system, not with a reference that a curator wrote from the prompt.
-A hash proves file identity; it does not prove that the source model is correct.
+evaluation set contains \TaskCount{} tasks from executable TLA+ modules. Some
+source modules contain a PlusCal algorithm and its TLA+ translation. Every
+agent output is TLA+. The importer pins one revision, copies each source and
+its dependencies without changes, and records a hash for every file. The
+evaluator reads those same bytes as the reference. EQUINOX therefore measures
+agreement with a published transition system, not with a reference that a
+curator wrote from the prompt. A hash proves file identity; it does not prove
+that the source model is correct.
 
 A task enters the benchmark only after a bounded TLC run finishes within the
 curator budget and reaches every declared action. This decision occurs before
@@ -178,37 +169,34 @@ results.
 
 \paragraph{Instructions and evaluator data.}
 Task construction produces the public instructions and the private evaluator
-data from separate source records. A scored prompt contains no TLA+ fragment,
-citation, protocol name, or distinctive source identifier. This rule makes the
-task a formalization problem rather than a transcription problem.
-
-The source project supplies the transition system. Scripts generate
-namespaces, aliases, interfaces, hashes, and metadata. Curators derive the
-prompt, source adapter, and finite configuration from source records. No
-model-generated transition system becomes a scoring reference, and agent
-results never change task admission.
+data from separate source records. The source project supplies the transition
+system. Scripts generate namespaces, aliases, interfaces, hashes, and
+metadata. Curators derive the prompt, source adapter, and finite
+configuration from source records. No model-generated transition system
+becomes a scoring reference.
 
 Behavior comparison still requires shared names. The observable interface
 therefore lists the constants, variables, actions, and operators that a
-submission must declare. The curator derives this interface from the parsed
-source graph, replaces source names with generated aliases, and stores the
-reverse map with the hidden reference. The AI agent learns the required
-interface but not the source vocabulary or implementation. The same interface
-defines the projection used by the behavior checks.
+submission must declare. Scripts derive this interface from the parsed source
+graph and replace source names with generated aliases; the reverse map stays
+with the hidden reference. The AI agent learns the required interface but not
+the source vocabulary or implementation. The same interface defines the
+projection used by the behavior checks.
 
 \paragraph{Hidden evaluation data and release control.}
 The split between task input and hidden evaluation data follows benchmark
-practice \citep{chen2021humaneval,jimenez2024swebench}. EQUINOX adapts the split
-to TLA+ by storing the published source, source adapter, reverse name map, and
-finite behavior configuration as hidden evaluation data. Without the adapter
-or configuration, the evaluator returns no verdict instead of inventing a
-comparison target. All sources are public, so a model can have seen them during
-training. We report the canonical TLA+ example repository and other sources
-separately, but this split is only a contamination proxy.
+practice. EQUINOX adapts the split to TLA+ by storing the published source,
+source adapter, reverse name map, and finite behavior configuration as hidden
+evaluation data (Figure~\ref{fig:package}). Without the adapter or
+configuration, the evaluator returns no verdict instead of inventing a
+comparison target. All sources are public, so a model can have seen them
+during training. We report the canonical TLA+ example repository and other
+sources separately, but this split is only a contamination proxy.
 
-Every package also declares one protocol family from a closed taxonomy, and the
-family fixes the domain. The 207 committed packages cover 12 families. The
-\TaskCount{} scored tasks cover 11 because the 6 weak-memory packages all fail
-bounded execution. The largest scored family holds 19 tasks and the smallest
-5, so one family rate carries a wide sampling range. Table~\ref{tab:task-families} gives
-the full composition.
+Every package also declares one protocol family from a closed taxonomy, and
+the family fixes the domain. The 207 committed packages cover 12 families.
+The \TaskCount{} evaluation tasks cover 11 because the 6 weak-memory packages
+all fail bounded execution. The largest evaluation-set family holds 19 tasks
+and the smallest 5, so one family rate carries a wide sampling range.
+Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the
+family inventory.

@@ -19,22 +19,23 @@ finite configuration that transcribes a source scope. The curator cannot add a
 new bound to make a source run and cannot add or repair protocol transitions.
 
 Curation uses three different execution checks. The source screening run gives
-the selected source model 120 seconds and applies 13 legal, execution, scope,
+the selected source module 120 seconds and applies 13 legal, execution, scope,
 and integrity checks. The dataset diagnostic then runs every committed package
 with 600 seconds per configuration and records the
-\texttt{bounded\_execution} property. A scored task uses the separate per-task
-limits in its manifest. A package can satisfy one check and fail another, so
-the records keep these results separate.
+\texttt{bounded\_execution} property. An evaluation task uses the separate
+per-task limits in its manifest. A package can satisfy one check and fail
+another, so the records keep these results separate.
 % source: docs/DATASET.md sections 1--3; docs/ARCHITECTURE.md (Terms)
 
 The 13 source checks group into four families:
 \begin{description}
 \item[Legal.] The exact revision has an explicit license record with its
 identifier, path, URL, and file hash.
-\item[Execution.] The package has a complete TLA+ or PlusCal root, a complete
-dependency graph with unique module names, a source-selected finite scope, a
-meaningful property beyond \texttt{TypeOK}, an immutable revision, and a
-successful bounded source run.
+\item[Execution.] The package has a complete executable TLA+ root. The root can
+contain a PlusCal algorithm and its TLA+ translation. The package also has a
+complete dependency graph with unique module names, a source-selected finite
+scope, a meaningful property beyond \texttt{TypeOK}, an immutable revision,
+and a successful bounded source run.
 \item[Scope.] The source models concurrent or distributed behavior, has an
 independent history, and has enough documentation for a standalone prompt that
 contains no TLA+ fragment or hidden assumption.
@@ -48,9 +49,10 @@ negative result. Helper, adapter, and refinement modules do not qualify as
 behavior roots.
 % source: docs/DATASET.md section 3
 
-The three property states also keep different results separate.
-\texttt{not\_satisfied} means that a current hash-linked analysis refutes a
-property. \texttt{unknown} means that the available record cannot settle it.
+The three property states keep different results separate.
+\texttt{satisfied} means that a current hash-linked analysis supports a
+property. \texttt{not\_satisfied} means that such an analysis refutes it.
+\texttt{unknown} means that the available record cannot settle it.
 Table~\ref{tab:suitability} gives the complete property matrix. A total of
 118 packages satisfy bounded execution. One lacks a complete private
 source-state alias map. The campaign excludes two more because their bounded
@@ -59,10 +61,11 @@ behavior comparison is \texttt{not\_satisfied}. It therefore selects
 % source: dataset/metadata.yaml (summary block);
 % src/tla_agent_bench/run/stages.py (plan_scored_evaluation)
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Suitability records over the 207 committed task packages. Each row
-sums to 207. The evaluation set contains \TaskCount{} tasks.}
+\caption{Suitability states for 207 packages; each row sums to 207. The 15
+satisfied behavior-comparison records include 11 from the confirmation
+experiment. Evaluator filters yield \TaskCount{} tasks.}
 \label{tab:suitability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -72,7 +75,7 @@ Property & Satisfied & Not sat. & Unknown \\
 \midrule
 \texttt{source\_record}        & 201 &   0 &   6 \\
 \texttt{bounded\_execution}    & 118 &  81 &   8 \\
-\texttt{bounded\_behavior\_comparison} & 4 & 2 & 201 \\
+\texttt{bounded\_behavior\_comparison} & 15 & 2 & 190 \\
 \texttt{task\_definition}      & 205 &   1 &   1 \\
 \bottomrule
 \end{tabular}
@@ -88,16 +91,16 @@ bounded record after its source import changed.
 Table~\ref{tab:bounded} applies the diagnostic causes in order and counts each
 package once. The 32 timeouts depend on the declared budget and machine. The
 remaining 57 outcomes do not change with a larger timeout. Seventeen packages
-attempt no TLC configuration: 14 declare no finite configuration, and three
-fail at SANY first.
+attempt no TLC configuration: 14 declare no finite configuration, and 3 fail
+at SANY first. The fourth SANY-failure package attempts its declared TLC
+configurations, so it is not among the seventeen.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml; recomputed over all
 % 207 packages on 2026-08-12
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{The first cause that prevents 89 pinned sources from satisfying
-bounded execution. The deadlock or property-violation row contains three
-deadlocks and one safety violation.}
+\caption{First cause that blocks bounded execution for 89 sources. The
+deadlock/property row contains three deadlocks and one safety violation.}
 \label{tab:bounded}
 \small
 \begin{tabular}{lr}
@@ -140,12 +143,40 @@ public source was absent from model training data.
 % source: docs/DATASET.md sections 1 and 5; docs/ARCHITECTURE.md
 
 A scored prompt uses nine sections: Model, State, Communication, Transitions,
-Faults, Fairness, Properties, Observable Interface, and Deliverables. The
-release check normalizes identifiers, removes names and citations, and
-compares short prompt phrases with source documentation, papers, public
-specifications, and public TLA+ datasets. A curator performs this comparison
-manually. A low text match does not prove that the source was absent from
-training data.
+Faults, Fairness, Properties, Observable Interface, and Deliverables.
+Figure~\ref{fig:task-example} shows one evaluation task. The release check
+normalizes identifiers, removes names and citations, and compares short
+prompt phrases with source documentation, papers, public specifications, and
+public TLA+ datasets. A curator performs this comparison manually.
+
+\begin{figure}[H]
+\centering
+\begin{framedblock}
+\scriptsize\ttfamily
+\#\# Model\par
+Model a nonempty unidirectional ring of \texttt{N} positions with distinct
+natural identities. Any subset may initiate election; the smallest initiating
+identity must win.\par\smallskip
+\#\# State\par
+Expose set inboxes \texttt{V2}, per-node \texttt{V3}, Boolean \texttt{V1},
+and election \texttt{V4} in candidate/lost/won. Initial inboxes are empty;
+initiators are candidates and other nodes lost.\par\smallskip
+\#\# Transitions\par
+Initiators first send themselves. A lost node forwards received identities.
+A candidate forwards smaller identities and loses, discards larger ones, and
+wins on receiving itself.\par\smallskip
+[\ldots]\par\smallskip
+\#\# Observable Interface\par
+Constants: \texttt{Id}, \texttt{N}. Variables: \texttt{V1}--\texttt{V4}.
+Actions: \texttt{A1}, \texttt{A2(self)}, \texttt{A3(self)},
+\texttt{A4(self)}. Operators: \texttt{Init}, \texttt{Next},
+\texttt{O1}--\texttt{O8}, \texttt{O9(n)}, \texttt{Spec}.
+\end{framedblock}
+\caption{Excerpt from an aliased nine-section prompt. It contains no TLA+
+fragment, protocol name, or source identifier. The hidden reverse map restores
+source names during evaluation.}
+\label{fig:task-example}
+\end{figure}
 
 Prompt sufficiency is a separate release question. If no submission passes a
 task, the curators examine the prompt and its documentation mapping before they
@@ -156,16 +187,16 @@ replace these prompt controls.
 \subsection{Evaluator isolation}
 \label{sec:appendix-isolation}
 
-The runner stages only the prompt, public task files, tool wrappers, and the
+The executor stages only the prompt, public task files, tool wrappers, and the
 pinned TLA+ Tools JAR in a randomly named workspace outside the repository.
 Generation ends before the evaluator mounts the hidden source. The language
 model process cannot read or write the repository.
 % source: docs/ARCHITECTURE.md; docs/EVALUATION.md sections 1 and 2
 
-The build check generates an interface module for the agent output. It asks SANY
-to resolve every required action and operator at its declared arity. The same
-interface defines the observable projection for both behavior directions. An
-agent output can therefore use a different internal representation without
+The G1 build check generates an interface module for the agent output. It asks
+SANY to resolve every required action and operator at its declared arity. The
+same interface defines the observable projection for both behavior directions.
+An agent output can therefore use a different internal representation without
 changing the comparison contract.
 % source: src/tla_agent_bench/evaluator/scoring.py;
 % src/tla_agent_bench/interface.py
@@ -188,27 +219,27 @@ paths, hidden expressions, TLC traces, and counterexample states.
 \subsection{Source projects and task packages}
 \label{sec:appendix-sources}
 
-The 207 committed packages import 52 projects. The \TaskCount{} scored tasks
-come from 36 of those projects. Each manifest records the project URL, the
-immutable revision, every imported path and SHA-256 hash, and the license record.
-Validation recomputes the hashes.
+The 207 committed packages import 52 repositories. The \TaskCount{} evaluation
+tasks come from 36 of those repositories. Each manifest records the repository
+URL, the immutable revision, every imported path and SHA-256 hash, and the
+license record. Validation recomputes the hashes.
 
 The canonical TLA+ example repository supplies 83 packages. All three official
 TLA+ example repositories together supply 90 packages. The top three
-repositories supply 102 packages, while 36 of the 52 repositories supply at
-most two. A total of 37 packages import a separately licensed external source,
-and each dependency has its own revision, file list, hashes, and license
-record. Section~\ref{sec:appendix-rq2} reports the narrower source split over
-the \TaskCount{} scored tasks.
+repositories supply 102 packages, and most repositories supply at most two
+packages each. A total of 37 packages import a separately licensed external
+source, and each dependency has its own revision, file list, hashes, and
+license record. Section~\ref{sec:appendix-rq2} reports the narrower source
+split over the \TaskCount{} evaluation tasks.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 Table~\ref{tab:dataset-scale} reports the scale of the imported specifications
 and the prompts. The root can be a thin model-check adapter, so the table
 reports both root-module lines and all primary-source lines.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Task-package scale. Prompt statistics use the 205 packages with a
+\caption{Task-package scale. Prompt statistics cover the 205 packages with a
 satisfied task definition. Source statistics exclude separately licensed
 external modules.}
 \label{tab:dataset-scale}
@@ -228,17 +259,18 @@ Prompt words & 420 & 1{,}621 \\
 The collection contains 114{,}225 primary-source TLA+ lines.
 % source: dataset/tasks/*/upstream/**; dataset/tasks/*/task-input/prompt.md
 
-Of the 207 packages, 195 have a permissive or dual permissive license. Six
-packages come from a published archive with no license record. The release
-withholds those six, and none enters the scored set. The source table retains
-their archive SHA-256 so that the private source record remains reproducible.
+Of the 207 packages, 195 have a permissive or dual-permissive license, and
+six have another recorded license. The other six packages come from a
+published archive with no license record. The release withholds those six,
+and none enters the evaluation set. The source table retains their archive
+SHA-256 so that the private source record remains reproducible.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml;
 % dataset/metadata.yaml
 
-Table~\ref{tab:source-inventory} lists each source project and pinned revision.
-Table~\ref{tab:source-modules} lists the shared TLA+ module libraries.
-Table~\ref{tab:task-inventory} lists every committed task package, its root
-module, its protocol family, and whether it satisfies bounded execution. A
-reader can therefore map a public task record to its source project and exact
-revision.
+Table~\ref{tab:source-inventory} lists each source repository and pinned
+revision. Table~\ref{tab:source-modules} lists the shared TLA+ module
+libraries. Table~\ref{tab:task-inventory} lists every committed task package,
+its root module, its protocol family, and whether it satisfies bounded
+execution. A reader can therefore map a public task record to its source
+repository and exact revision.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
