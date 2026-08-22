@@ -26,7 +26,7 @@ status values; `V8` maps replicas to sequences of log entries;
 `V7` map replicas to naturals; `V10` maps
 each replica to a replica-to-natural function; the sent flags and
 `V4` map replicas to Booleans; `V3` is a finite function from
-message records to positive pending-delivery counts; and
+message records to natural pending-delivery counts; and
 `V1` is a finite partial function from `Values` to Booleans.
 For every replica, `V11` is a set whose elements are exactly
 do-view-change message records.
@@ -52,9 +52,9 @@ separate sentinel outside the replica, command, status, and message-type
 domains.
 
 A reachable log entry has exactly `view_number` (natural), `operation` (in
-`Values`), and `client_id` (natural). The source also declares an unused
-`O18` helper with a natural `request_number` field, but no action in
-this pinned variant constructs that fourth field. The exact reachable message
+`Values`), and `client_id` equal to `Nil`. The source also declares an unused
+`O18` record-set helper with natural `client_id` and `request_number` fields,
+but no action in this pinned variant constructs records from that set. The exact reachable message
 record fields are:
 
 - prepare: `type`, `view_number`, `message` (a log entry), `op_number`,
@@ -80,8 +80,9 @@ Timer and higher-view messages move replicas to view change. A timer may start
 a new round only before start-view-change has been sent or after
 do-view-change has been sent. Start-view-change is sent separately;
 `A18` sends another start-view-change to a peer only when the sender has
-no pending copy to that peer and has never observed the corresponding
-start-view-change from that peer. Start-view itself is not re-sent.
+no matching message whose count is exactly one and has never observed the
+corresponding start-view-change from that peer. Start-view itself is not
+re-sent.
 
 A replica sends do-view-change after sufficient evidence. On receipt, its
 per-replica tracker first discards reports below the supplied tracking view and
@@ -95,6 +96,21 @@ number; these choices need not come from the same report. It installs those
 three results, sends one start-view, and clears the tracker.
 `A7` controls schedulable replicas. `Next` includes all normal,
 view-change, network, and progress actions.
+
+`O40(r)` and `O17(r)` return the current and last normal views. `O29(v)`
+selects replica `1 + ((v - 1) % ReplicaCount)`. `O16(r)` tests whether `r` is
+that primary. `O6(r)` tests that `r` is not paused. `O19(a, b)` returns the
+smaller value. `O20` constructs a start-view-change record. `O38` updates the
+do-view-change tracker as described above. `O39` tests whether a tracked
+report has at least the current view.
+
+`O32` sends one message with count one. `O33` records a locally received
+message with count zero. `A21` sends only when the message is absent. `O34`,
+`O5`, and `O9` are the pure send, broadcast, and decrement functions. `O4`
+broadcasts. `O8` decrements one message. `A2` decrements and broadcasts. `A3`
+decrements and sends. `A8` tests message type, destination, and positive
+count. `O27`, `O28`, `O35`, `O10`, and `O36` are the five message record sets
+listed above.
 
 ## Faults
 
@@ -133,6 +149,18 @@ that predicate to recur infinitely often. `O24`
 requires every command recorded in `V1` eventually either to
 appear at all unpaused replicas or at none of them, with the blocked exception
 treated as paused.
+
+`O11`, `O12`, `O13`, and `O14` select the greatest commit number, best log,
+its length, and greatest view from valid tracked reports. `O15` tests majority
+acknowledgment for one operation number. `O25` and `O26` are the paused-or-no-
+operation and paused-or-has-operation predicates. `O30` is the diagnostic
+same-view predicate for tracked reports. `O31` tests whether a replica log
+contains a value.
+
+`O43`, `O44`, `O41`, and `O42` are the replica-state, view-change, auxiliary,
+and progress-control tuples in the order given in State. `O46` combines the
+replica-state, view-change, progress-control, replica-set, and message values.
+`O45` is the set of all permutations of `Values`.
 
 ## Observable Interface
 

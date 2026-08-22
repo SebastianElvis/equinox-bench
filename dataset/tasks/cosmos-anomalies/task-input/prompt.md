@@ -10,11 +10,11 @@ nondeterministically permitting exactly the responses a server may return.
 
 ## State
 
-Maintain an append-only logical write log, commit and read indices, and a
-monotone epoch. Record the most recent read result, its key and requested
-consistency level, all observed reads and writes, and the fixed write
-consistency level. The anomaly monitor additionally records one selected
-scripted trace and its interpretation index.
+`V5` is the logical write log. `V3`, `V8`, and `V4` are the commit index,
+read index, and epoch. `V6`, `V9`, and `V7` are the most recent read-result
+set, key, and consistency level. `V11` is the bag of write-history records.
+`V2` is the fixed write consistency level. `V1` selects one scripted trace,
+and `V10` is its interpretation index.
 
 ## Communication
 
@@ -26,17 +26,17 @@ their ordering constraints, and an uncommitted suffix may be truncated.
 
 ## Transitions
 
-- Initialize a write with a fresh log position and optionally a session token.
-- A strong read observes the committed point. Bounded staleness limits both
-  version lag and prefix distance. Session consistency respects a valid
-  caller token. Consistent-prefix reads observe some prefix, and eventual
-  reads may observe any admissible prefix.
-- Update a session token from the returned read.
-- Nondeterministically advance read and/or commit indices without exceeding
-  the log; truncation removes only an uncommitted suffix and advances epoch.
-- The anomaly monitor chooses a pinned trace and interprets its write, read,
-  index-advance, and truncation events in order, retaining the underlying
-  Cosmos behavior.
+The candidate does not execute the general database actions directly. They
+define `O4`, which is a property of the scripted behavior. In that general
+behavior, writes append at fresh positions, reads obey their consistency
+rules, indices can advance within the log, and truncation removes an
+uncommitted suffix and advances the epoch.
+
+`Init` chooses one trace from `O1`, sets `V10` to one, and applies `A1` to its
+first record. `O6(trace)` advances `V10` by one. It checks every field present
+in the current record and updates only fields present in the next record.
+`Next` either applies `O6` to the selected trace or stutters at its last
+record. `Spec` applies weak fairness to `Next`.
 
 ## Faults
 
@@ -51,10 +51,13 @@ of its trace index. Do not add stronger service fairness.
 
 ## Properties
 
-The task must reproduce the source regression scenarios, including strong and
-bounded-staleness dirty reads, consistency-level non-equivalences, durable
-dirty reads, and the case where bounded-staleness reads coexist with
-strong-consistency writes without enforcing the read bounds.
+`O11`, `O2`, `O10`, `O5`, `O3`, and `O9` are the scripted traces for strong
+dirty reads, bounded-staleness dirty reads, read non-equivalences, durable
+dirty reads, bounded-staleness reads under strong writes, and the pasted
+regression trace. `O1` maps each of these six sequences to itself. `O8` is the
+not-found record with value `NoValue` and log index zero. `O12` is the tuple of
+the nine database variables, selected trace, and trace index. `O4` requires
+the interpreted behavior to satisfy the general Cosmos behavior.
 
 ## Observable Interface
 

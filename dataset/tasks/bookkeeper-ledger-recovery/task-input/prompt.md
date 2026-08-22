@@ -11,13 +11,13 @@ at zero.
 
 ## State
 
-Metadata records whether the ledger is open, in recovery, or closed; its
-ordered fragments and ensembles; final entry; and version. Each bookie records
-stored entries, whether the ledger is fenced, and its last-add-confirmed.
-Each client records its metadata view and version, status, current fragment,
+`V8`, `V6`, `V7`, and `V9` are metadata status, ordered fragments, final
+entry, and version. `V1`, `V2`, and `V3` map each bookie to stored entries,
+fenced status, and last-add-confirmed. `V4` maps each client to its state.
+Each client state records its metadata view and version, status, current fragment,
 pending adds, last-add-pushed and confirmed, per-entry acknowledgers,
 confirmed fences, and recovery-phase read/write state. Communication uses an
-asynchronous set of request and response messages.
+asynchronous message bag `V5`.
 
 Initially all bookies are empty and unfenced, metadata is uninitialized, every
 client is inactive, and the network is empty. One client can create the open
@@ -39,9 +39,9 @@ positive. Messages may be delayed and responses arrive in any order.
 - A fenced response or an unavailable ensemble triggers an ensemble change.
   Metadata versioning serializes changes; pending writes targeting the old
   fragment are resent to the new ensemble.
-- A recovery client atomically marks an open ledger in recovery, fences the
-  last fragment's write quorum, and gathers enough last-add-confirmed replies
-  to cover every possible acknowledgement quorum.
+- A recovery client atomically marks an open ledger in recovery, sends fencing
+  requests to the last fragment ensemble, and gathers enough
+  last-add-confirmed replies to cover every possible acknowledgement quorum.
 - Recovery reads entries sequentially from the current fragment. Positive
   responses determine the entry to write back; sufficiently many negative
   responses establish the last recoverable entry; inconclusive responses wait
@@ -63,17 +63,48 @@ has already truncated.
 
 ## Fairness
 
-The source supplies a liveness condition stating that eventually no client is
-still open or in recovery. The base `Spec` itself is the stuttering closure of
-`Init` and `Next`; do not silently strengthen it with delivery fairness.
+`A21` adds weak fairness for `Next` and requires the ledger to be closed
+infinitely often. Closure means that metadata is closed and at least one
+client is closed. The base `Spec` is the stuttering closure of `Init` and
+`Next`; do not add delivery fairness to it.
 
 ## Properties
 
-`O38` constrains metadata, bookies, clients, and messages. A client's
-metadata view may not diverge from metadata at the same version. Every entry
-acknowledged to an application must remain readable from every applicable
-quorum, including after fencing, ensemble replacement, recovery write-back,
-and close.
+`O38` constrains metadata and bookie state. `O25` requires closed metadata to
+match exactly one closed client's last-add-confirmed and forbids every other
+non-recovery client from confirming beyond the metadata endpoint. `O2`
+requires every acknowledged entry to remain on at least one bookie in the
+entry's metadata ensemble. `O3` requires every closed entry to reach
+`AckQuorum`. `O26` requires entry data to equal its entry id.
+
+`O4`, `O10`, `O31`, and `O6` are the client, fragment, pending-add, and entry
+record sets. `O5` is the client-status set. `O8` is `1..SendLimit`. `O24` is
+the entry with id zero and data `Nil`. `O30`, `O9`, and `O34` are recovery
+phases zero, one, and two. `O20(cid)` is the initial client record. `O40` and
+`O41` are the bookie-state and metadata-state tuples.
+
+`O11` selects a fragment by sequence index. `O12` selects the fragment for an
+entry id. `O19` tests quorum coverage. `O35` selects a valid new ensemble.
+`O39` replaces or appends the current fragment. `O37` is the union of all
+permutations of `Bookies` and `Clients`.
+
+`O13`, `O15`, and `O18` construct add, fencing, and recovery-read request
+sets. `O14`, `O16`, and `O17` construct their response records. `O32` selects
+read responses, and `O33` classifies them. `O1`, `O21`, and `O22` update
+confirmation state and its contiguous prefix. `O23`, `O27`, `O28`, and `O29`
+test resend and read-response conditions. `O36` changes a pending operation to
+the current ensemble.
+
+`A9`, `A15`, `A10`, `A11`, `A6`, `A14`, `A8`, and `A7` are the normal
+create, send, receive-success, receive-fenced, change-ensemble, resend,
+close-success, and close-failure actions. `A17`, `A12`, `A16`, `A13`, `A18`,
+`A28`, `A26`, `A29`, and `A27` are the recovery start, receive-fence, send-read,
+receive-read, write-back, receive-write, change-ensemble, resend, and close
+actions. `A1` through `A4` are the four bookie response actions. `A5`, `A25`,
+`A30`, and `A31` are the shared change, receive-add, resend, and send helpers.
+`A19`, `A20`, and `A32` expose the availability, closure, and ensemble
+predicates. `A22` through `A24` are the negative, positive, and unknown
+read-result branches.
 
 ## Observable Interface
 
