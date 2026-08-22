@@ -17,8 +17,8 @@ The first `FirstBranch` branches begin empty.
 
 ## Communication
 
-A request receives the next transaction value. Execution may append it to any
-current or former leader branch. A response reports the
+A request receives a monotonically assigned transaction identifier. Execution
+may append it to any current or former leader branch. A response reports the
 prefix observed at execution and the transaction ID `(view, sequence number)`.
 Later status replies report that ID committed or invalid.
 

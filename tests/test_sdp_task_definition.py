@@ -8,6 +8,7 @@ from tla_agent_bench.io import load_model, sha256_file
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.tla.modules import stage1_input_digests
 from tla_dataset_curator import build_metadata
+from tla_dataset_curator.task_definition import task_definition_inputs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,17 @@ def test_sdp_negative_review_binds_the_current_task_definition() -> None:
     assert inputs["source_record_sha256"] == stage1_input_digests(
         task, PACKAGE
     )["source_record_sha256"]
-    assert inputs["prompt_sha256"] == sha256_file(PACKAGE / task.prompt_path)
+    for field, relative in {
+        "prompt_sha256": task.prompt_path,
+        "interface_sha256": "task-input/interface.yaml",
+        "source_adapter_sha256": "hidden-eval-data/source-adapter.yaml",
+        "behavior_config_sha256": "hidden-eval-data/behavior.cfg",
+    }.items():
+        assert inputs[field] == sha256_file(PACKAGE / relative)
+    assert inputs["source_documents"] == [
+        item.model_dump(mode="json")
+        for item in task_definition_inputs(PACKAGE, task).source_documents
+    ]
 
 
 def test_sdp_negative_review_sets_task_definition_not_satisfied() -> None:

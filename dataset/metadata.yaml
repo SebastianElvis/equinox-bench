@@ -1967,7 +1967,7 @@ tasks:
       records: []
     task_definition:
       state: satisfied
-      reason: the current prompt-to-reference audit is satisfied
+      reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ccf-abstract-consensus/hidden-eval-data/manifest.yaml
         sha256: 41d45d10759e9d7f78455216a1fe644490b1b51ce6373ebd954ec9bf95f684b3
@@ -1975,8 +1975,6 @@ tasks:
         sha256: 278f71d2fd19b2ef4708287e16080ad5b200259382af92ffbec1de80dfc70c2b
       - path: dataset/tasks/ccf-abstract-consensus/task-input/interface.yaml
         sha256: 315d001d975716b7a963997b9c9f83304ef108e64ab95a0d604cc2298d0a0d65
-      - path: dataset/tasks/ccf-abstract-consensus/analysis/task-definition.yaml
-        sha256: e5d080d93e469d244f2e2e6e466436b8b5b64837f1cdf0e6448e7cbd5c4d9b6e
 - task_id: ccf-consistency-generic
   manifest_path: dataset/tasks/ccf-consistency-generic/hidden-eval-data/manifest.yaml
   manifest_sha256: c95c2719aca9e1384e5cf9344a0b6cd124a74a3a3a7bef28d72101f1c5ea382d
@@ -2021,7 +2019,7 @@ tasks:
         sha256: c74fc5e20be0ea7064f2818af7369c288870faa59d0b69343c03622d66c19835
 - task_id: ccf-multi-node-consistency
   manifest_path: dataset/tasks/ccf-multi-node-consistency/hidden-eval-data/manifest.yaml
-  manifest_sha256: cdc1421d5d281d1250cbdac91d12dda1bc7f976989fd6bdbe9e30e291e2b5c20
+  manifest_sha256: 4124c517fa3c31336ff303461ab655f257699ce87af9c323f243fcdb35c2a77d
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -2032,7 +2030,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ccf-multi-node-consistency/hidden-eval-data/manifest.yaml
-        sha256: cdc1421d5d281d1250cbdac91d12dda1bc7f976989fd6bdbe9e30e291e2b5c20
+        sha256: 4124c517fa3c31336ff303461ab655f257699ce87af9c323f243fcdb35c2a77d
       - path: dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/ccf-multi-node-consistency/upstream/external/community-modules/modules/FiniteSetsExt.tla
@@ -2073,16 +2071,14 @@ tasks:
       records: []
     task_definition:
       state: satisfied
-      reason: the current prompt-to-reference audit is satisfied
+      reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ccf-multi-node-consistency/hidden-eval-data/manifest.yaml
-        sha256: cdc1421d5d281d1250cbdac91d12dda1bc7f976989fd6bdbe9e30e291e2b5c20
+        sha256: 4124c517fa3c31336ff303461ab655f257699ce87af9c323f243fcdb35c2a77d
       - path: dataset/tasks/ccf-multi-node-consistency/task-input/prompt.md
-        sha256: a0cfdafa72d281b9335f5276819c82d74c969d87092861bcfc80e370f4f8d4f9
+        sha256: 61bc73cc25a0874c0970c07a153e0816b40779c0b96286c61eec208e59dfc05e
       - path: dataset/tasks/ccf-multi-node-consistency/task-input/interface.yaml
         sha256: f07a4e84c2ff28b1f602ef1e2f4a6de56ad328e01f41deef98061a19938e79be
-      - path: dataset/tasks/ccf-multi-node-consistency/analysis/task-definition.yaml
-        sha256: d2b4ea61f153951659054fb46b6da459da08d5c7918245bd48dff7bc093adc52
 - task_id: ccf-raft-model-checking
   manifest_path: dataset/tasks/ccf-raft-model-checking/hidden-eval-data/manifest.yaml
   manifest_sha256: cdbfa467fec1ea4c4b8387863a516a32bbd2376413efa21b70897f4d443ce73d
@@ -2203,7 +2199,7 @@ tasks:
       records: []
     task_definition:
       state: satisfied
-      reason: the current prompt-to-reference audit is satisfied
+      reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ccf-single-node-consistency/hidden-eval-data/manifest.yaml
         sha256: c9becd10c23f51d7c962bb5efa911dd911734552ba65945d5dca21fec143f719
@@ -2211,8 +2207,6 @@ tasks:
         sha256: 8d9e9c15a112a4db700e5388f269225042bceed3fbe3278b1368be693500e00c
       - path: dataset/tasks/ccf-single-node-consistency/task-input/interface.yaml
         sha256: 049b8a959158306ea55a9ef8cfb86081fa4c6cdcffb7b9aff7cd32b83b6ea02c
-      - path: dataset/tasks/ccf-single-node-consistency/analysis/task-definition.yaml
-        sha256: 3b6c7a9f846d925efcacc8b7e00ffcd7cb8b7ff4fbc296161768fac8b8820835
 - task_id: cf1s-one-step-crash-consensus
   manifest_path: dataset/tasks/cf1s-one-step-crash-consensus/hidden-eval-data/manifest.yaml
   manifest_sha256: 4b4d6dd64f591b094a4373e11a9e18b59e5cc5aa5464247fde8178343fa45343
@@ -7867,7 +7861,7 @@ tasks:
       records: []
     task_definition:
       state: not_satisfied
-      reason: the current prompt-to-reference audit is not_satisfied
+      reason: the current task definition review found that the prompt is not self-contained
       records:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/hidden-eval-data/manifest.yaml
         sha256: b9823c71e44c2f888c890b7b03a8bda43eb72f0a44c14202d314ecfdcc0cc227
@@ -7876,7 +7870,7 @@ tasks:
       - path: dataset/tasks/sdp-zero-trust-access-protocol/task-input/interface.yaml
         sha256: 1cc355cf883883021e15040c88b41805433a824db47f338214edc810fc4243f7
       - path: dataset/tasks/sdp-zero-trust-access-protocol/analysis/task-definition.yaml
-        sha256: d1f05f9b4dfb645ea4ca73403912e43fe781c36d042b57293a7c547f18338ba2
+        sha256: ac35b183b20a6c3369a838abb111a635782428bbd6c260f7ef624c06a79720ad
 - task_id: sequence-ring-multicast
   manifest_path: dataset/tasks/sequence-ring-multicast/hidden-eval-data/manifest.yaml
   manifest_sha256: f4e92aaf893358a44746dd716a9d4c3b2649c3bd0524b2fcb57c96569adfb331

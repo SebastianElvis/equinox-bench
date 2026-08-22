@@ -1,4 +1,4 @@
-"""Strict records for one prompt-to-reference audit."""
+"""Strict records for a negative review of one task definition."""
 
 from __future__ import annotations
 
@@ -8,7 +8,12 @@ from typing import Literal
 from pydantic import Field, field_validator, model_validator
 
 from tla_agent_bench.io import resolve_inside, sha256_file
-from tla_agent_bench.models import StrictModel, TaskSpec
+from tla_agent_bench.models import StrictModel, TaskSpec, safe_relative_path
+from tla_agent_bench.task_package import (
+    BEHAVIOR_CONFIG,
+    SOURCE_ADAPTER,
+    TASK_INTERFACE,
+)
 from tla_agent_bench.tla.modules import stage1_input_digests
 
 
@@ -16,25 +21,43 @@ _DIGEST_PATTERN = r"^[0-9a-f]{64}$"
 TASK_DEFINITION_REVIEW = Path("analysis/task-definition.yaml")
 
 
+class TaskDefinitionSourceDocument(StrictModel):
+    """One source document that the review used."""
+
+    path: str
+    sha256: str = Field(pattern=_DIGEST_PATTERN)
+
+    _validate_path = field_validator("path")(safe_relative_path)
+
+
 class TaskDefinitionInputs(StrictModel):
-    """Exact prompt and reference that one audit used."""
+    """Exact package inputs that one task-definition review used."""
 
     source_record_sha256: str = Field(pattern=_DIGEST_PATTERN)
     prompt_sha256: str = Field(pattern=_DIGEST_PATTERN)
+    interface_sha256: str = Field(pattern=_DIGEST_PATTERN)
+    source_adapter_sha256: str = Field(pattern=_DIGEST_PATTERN)
+    behavior_config_sha256: str = Field(pattern=_DIGEST_PATTERN)
+    source_documents: list[TaskDefinitionSourceDocument] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def source_document_paths_are_unique(self) -> "TaskDefinitionInputs":
+        """Reject two records for one source document path."""
+
+        paths = [document.path for document in self.source_documents]
+        if len(paths) != len(set(paths)):
+            raise ValueError("source document paths must be unique")
+        return self
 
 
 class TaskDefinitionReview(StrictModel):
-    """A current prompt-to-reference audit."""
+    """A current negative review of a public task definition."""
 
     schema_version: Literal["1.0"] = "1.0"
     kind: Literal["task_definition_review"] = "task_definition_review"
     task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    verdict: Literal["satisfied", "not_satisfied"]
-    reason: Literal[
-        "prompt_matches_reference",
-        "prompt_reference_mismatch",
-        "prompt_not_self_contained",
-    ]
+    verdict: Literal["not_satisfied"]
+    reason: Literal["prompt_not_self_contained"]
     explanation: str = Field(min_length=1)
     inputs: TaskDefinitionInputs
 
@@ -47,21 +70,36 @@ class TaskDefinitionReview(StrictModel):
             raise ValueError("explanation must contain text")
         return value
 
-    @model_validator(mode="after")
-    def verdict_matches_reason(self) -> "TaskDefinitionReview":
-        """Require the matching reason for a positive audit."""
-
-        matches = self.reason == "prompt_matches_reference"
-        if matches != (self.verdict == "satisfied"):
-            raise ValueError("the audit verdict and reason do not match")
-        return self
-
 
 def task_definition_inputs(
     package: Path,
     task: TaskSpec,
 ) -> TaskDefinitionInputs:
-    """Digest the current prompt and pinned source record."""
+    """Digest each current input to a task-definition review."""
+
+    documents_by_source_path = {
+        item.source_path: item.local_path
+        for item in task.local_files
+        if item.source_id == "primary"
+    }
+    source_documents = []
+    for source_path in task.source_record.documents:
+        local_path = documents_by_source_path.get(source_path)
+        if local_path is None:
+            raise ValueError(
+                f"source document has no imported file: {source_path}"
+            )
+        document = resolve_inside(
+            package,
+            local_path,
+            label="source document",
+        )
+        source_documents.append(
+            TaskDefinitionSourceDocument(
+                path=local_path,
+                sha256=sha256_file(document),
+            )
+        )
 
     source_record_sha256 = stage1_input_digests(task, package)[
         "source_record_sha256"
@@ -71,6 +109,31 @@ def task_definition_inputs(
         source_record_sha256=source_record_sha256,
         prompt_sha256=sha256_file(
             resolve_inside(package, task.prompt_path, label="task prompt")
+        ),
+        interface_sha256=sha256_file(
+            resolve_inside(
+                package,
+                TASK_INTERFACE.as_posix(),
+                label="task interface",
+            )
+        ),
+        source_adapter_sha256=sha256_file(
+            resolve_inside(
+                package,
+                SOURCE_ADAPTER.as_posix(),
+                label="source adapter",
+            )
+        ),
+        behavior_config_sha256=sha256_file(
+            resolve_inside(
+                package,
+                BEHAVIOR_CONFIG.as_posix(),
+                label="behavior configuration",
+            )
+        ),
+        source_documents=sorted(
+            source_documents,
+            key=lambda document: document.path,
         ),
     )
 

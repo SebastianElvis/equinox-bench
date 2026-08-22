@@ -284,14 +284,10 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
                 "the task definition review is stale",
                 review_path,
             )
-        state = (
-            DatasetPropertyState.SATISFIED
-            if review.verdict == "satisfied"
-            else DatasetPropertyState.NOT_SATISFIED
-        )
         return _observation(
-            state,
-            f"the current prompt-to-reference audit is {review.verdict}",
+            DatasetPropertyState.NOT_SATISFIED,
+            "the current task definition review found that the prompt is "
+            "not self-contained",
             manifest,
             prompt,
             interface,
