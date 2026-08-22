@@ -1,19 +1,20 @@
 Syntax, execution, and selected-property checks do not determine whether a
 generated TLA+ module captures the intended transition relation. They can
-accept an executable module that omits required behavior or adds forbidden
+accept an executable module that omits required behavior or admits extra
 behavior. We present EQUINOX, a benchmark of \TaskCount{} source-grounded
-protocol-formalization tasks. A private evaluator checks both directions of
-bounded behavioral inclusion against a published reference that stays hidden
-during generation. We evaluate four model-and-harness configurations with three
-attempts on each task. A criterion that stops after nontrivial execution accepts
-\MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% pass both
-behavior directions. Pass@3 remains low: Sol reaches \SolPassAtK\%, Terra
-\TerraPassAtK\%, Opus \OpusPassAtK\%, and Sonnet \SonnetPassAtK\%. Success is
-also concentrated. At least one configuration solves \UnionPassTasks{} tasks,
-while no configuration solves the other \NeverPassTasks{}. Repeated execution
-does not close this gap: in a focused Sol experiment, none of \RQThreeTasks{}
-selected baseline failures passes across \RQThreeConfirmationRuns{} new
-executions, and all \RQThreeEquivalenceRuns{} executions that reach behavior
-evaluation fail the extra-behavior check. Thus, executability
-substantially overstates semantic correctness, and the tested configurations
-share much of the same task difficulty.
+tasks that ask an AI agent to write a TLA+ module from a protocol
+description. A private evaluator checks both directions of bounded behavior
+inclusion against a published reference that stays hidden during generation.
+We evaluate four model-and-harness configurations with three attempts on each
+task. A criterion that stops after nontrivial execution accepts
+\MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% pass
+both behavior directions. Pass@3 stays between \SonnetPassAtK\% and
+\OpusPassAtK\% across the four configurations. At least one configuration
+solves \UnionPassTasks{} tasks, while no configuration solves the other
+\NeverPassTasks{}. Retry does not close this gap: in a confirmation
+experiment with one configuration, none of the \RQThreeTasks{} selected
+baseline failures passes across \RQThreeConfirmationRuns{} new executions,
+and every execution that reaches the behavior checks fails the extra-behavior
+check. Thus, executability substantially overstates semantic correctness, and
+the tested configurations fail on largely the same tasks. We release the
+tasks, submissions, evaluator controls, and privacy-safe records.

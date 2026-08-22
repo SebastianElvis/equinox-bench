@@ -13,13 +13,13 @@
   \centering
   \begin{subfigure}{\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../docs/assets/dataset-pipeline}
-    \caption{Dataset construction. The curator imports 207 tasks from 52 pinned
-    repositories. Source checks and one bounded TLC run admit 118 and retain
-    89 recorded defects. The campaign uses \TaskCount{} tasks after the
-    private-reference and known-unsuitable-task filters. Each scored task
-    separates task input from hidden evaluation data and uses generated aliases
-    for source names.}
+    \includegraphics[width=\textwidth]{figures/dataset-pipeline}
+    \caption{Dataset construction. The curator imports 207 task packages from
+    52 pinned repositories. Source checks and one bounded TLC run admit 118
+    packages and retain 89 recorded defects. The study uses \TaskCount{}
+    tasks after the private-reference and known-unsuitable-task filters. Each
+    scored task separates task input from hidden evaluation data and uses
+    generated aliases for source names.}
     \label{fig:dataset}
   \end{subfigure}
 
@@ -27,11 +27,11 @@
 
   \begin{subfigure}{\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{../docs/assets/evaluation-flow}
+    \includegraphics[width=\textwidth]{figures/evaluation-flow}
     \caption{Evaluation. The agent executor gives the task input to the
     agent and records its raw results. The evaluator combines those results
     with the hidden evaluation data. It applies five checks and reports the
-    pass rate and token efficiency.}
+    official-pass rate and token efficiency.}
     \label{fig:evaluation}
   \end{subfigure}
   \caption{EQUINOX constructs source-grounded tasks and evaluates agents

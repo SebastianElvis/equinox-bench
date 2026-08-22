@@ -21,7 +21,7 @@ configuration. Each configuration makes three attempts on each task. The
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
-Configuration & Runs & Invalid & Eval. errors & Five checks & Solved/\TaskCount & Pass@3 \\
+Configuration & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCount & Pass@3 \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
@@ -40,16 +40,15 @@ Configuration & Runs & Invalid & Eval. errors & Five checks & Solved/\TaskCount 
 }
 \end{table}
 
-The four configurations record \OfficialPasses{} five-check passes from
+The four configurations record \OfficialPasses{} official passes from
 \CampaignRuns{} attempts. Sol produces \SolEfficiency{} such passes per
-million eligible-attempt tokens. Terra produces \TerraEfficiency{}. Opus
+million recorded tokens. Terra produces \TerraEfficiency{}. Opus
 produces \OpusEfficiency{}. Sonnet produces \SonnetEfficiency{}. Provider
-token records can differ. These values describe cost inside each
-configuration. We do not combine them.
+token records can differ.
 
 \paragraph{Check survival.}
 Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main
-evaluation stages. The behavior comparison causes the largest measured loss.
+evaluation stages. The behavior checks cause the largest measured loss.
 
 \begin{table}[H]
 \centering
@@ -60,12 +59,12 @@ evaluation stages. The behavior comparison causes the largest measured loss.
 \toprule
 Cumulative criterion & Sol & Terra & Opus & Sonnet \\
 \midrule
-Package builds & \SolBuildSurvivors & \TerraBuildSurvivors &
+G1 (package builds) & \SolBuildSurvivors & \TerraBuildSurvivors &
 \OpusBuildSurvivors & \SonnetBuildSurvivors \\
-Executes and reaches multiple states & \SolMultipleStateSurvivors &
+G1--G3 (executes, multiple states) & \SolMultipleStateSurvivors &
 \TerraMultipleStateSurvivors &
 \OpusMultipleStateSurvivors & \SonnetMultipleStateSurvivors \\
-Passes both behavior directions & \SolEquivalencePasses &
+G1--G5 (official pass) & \SolEquivalencePasses &
 \TerraEquivalencePasses &
 \OpusEquivalencePasses & \SonnetEquivalencePasses \\
 \bottomrule
@@ -113,25 +112,24 @@ intersection count and Jaccard similarity.}
 \scriptsize
 \begin{tabular}{lrrrr}
 \toprule
- & Opus & Sonnet & Sol & Terra \\
+ & Sol & Terra & Opus & Sonnet \\
 \midrule
-Opus & \OpusSolved{} (100\%) & \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) &
+Sol & \SolSolved{} (100\%) & \SolTerraIntersection{} (\SolTerraJaccard\%) &
   \OpusSolIntersection{} (\OpusSolJaccard\%) &
-  \OpusTerraIntersection{} (\OpusTerraJaccard\%) \\
-Sonnet & & \SonnetSolved{} (100\%) &
-  \SonnetSolIntersection{} (\SonnetSolJaccard\%) &
+  \SonnetSolIntersection{} (\SonnetSolJaccard\%) \\
+Terra & & \TerraSolved{} (100\%) &
+  \OpusTerraIntersection{} (\OpusTerraJaccard\%) &
   \SonnetTerraIntersection{} (\SonnetTerraJaccard\%) \\
-Sol & & & \SolSolved{} (100\%) &
-  \SolTerraIntersection{} (\SolTerraJaccard\%) \\
-Terra & & & & \TerraSolved{} (100\%) \\
+Opus & & & \OpusSolved{} (100\%) &
+  \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) \\
+Sonnet & & & & \SonnetSolved{} (100\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Observable properties.}
 Table~\ref{tab:rq2-observable-properties} compares tasks that at least one
-configuration solves with tasks that no configuration solves. These
-associations do not establish a cause.
+configuration solves with tasks that no configuration solves.
 
 \begin{table}[H]
 \centering
@@ -199,31 +197,36 @@ groups. The corresponding counts are \OpusStableZeroPassGroups{} of
 task groups for each configuration. The record reports evaluator errors
 separately.
 
-\paragraph{Focused confirmation experiment.}
-Table~\ref{tab:rq3-repeat} reports the two baseline strata of the focused Sol
-experiment.
+\paragraph{Confirmation experiment.}
+A task passes the strict behavior-suitability control when a current record
+shows its bounded behavior comparison satisfied under the strict evaluator
+image. Table~\ref{tab:rq3-repeat} reports the two baseline strata of the
+confirmation experiment. The stable-check stratum contains
+\RQThreeStableGateTasks{} tasks with one baseline rejecting check. The
+mixed-check stratum contains \RQThreeMixedGateTasks{} tasks with different
+baseline rejecting checks.
 
 \begin{table}[H]
 \centering
-\caption{Outcomes for the focused RQ3 strata.}
+\caption{Outcomes for the two confirmation strata.}
 \label{tab:rq3-repeat}
 \scriptsize
 \begin{tabular}{lrrr}
 \toprule
-Baseline stratum & Tasks & Evaluable & Consistent gate \\
+Baseline stratum & Tasks & Evaluable & Consistent check \\
 \midrule
-Stable gate & \RQThreeStableGateTasks & \RQThreeStableGateEvaluableTasks &
+Stable check & \RQThreeStableGateTasks & \RQThreeStableGateEvaluableTasks &
   \RQThreeRepeatedOriginalGateTasks \\
-Mixed gate & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
+Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
   \RQThreeConvergedGateTasks \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The stable-gate count requires every failed confirmation execution to stop at
-the original baseline gate. The mixed-gate count requires every failed
-confirmation execution to stop at one gate. Both counts require at least two
-failed confirmation executions. Across both strata,
+The stable-check count requires every failed confirmation execution to stop at
+the original baseline check. The mixed-check count requires every failed
+confirmation execution to stop at the same check. Both counts require at least
+two failed confirmation executions. Across both strata,
 \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{}
 tasks pass at least once.
 

@@ -110,10 +110,12 @@ def _save(figure: Any, output: Path, title: str) -> None:
         output,
         format="pdf",
         facecolor="white",
+        # Keep the Author and Creator fields empty. The submission is
+        # double-blind, and a project name in the PDF metadata would leak.
         metadata={
             "Title": title,
-            "Author": "TLA-AgentBench",
-            "Creator": "src/data_analysis/figures.py",
+            "Author": "",
+            "Creator": "",
             "CreationDate": None,
             "ModDate": None,
         },

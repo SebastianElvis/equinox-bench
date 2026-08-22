@@ -29,9 +29,8 @@ TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
 \end{tabular}
 \end{table}
 
-Claude reports usage between model calls. Codex reports usage in its terminal
-event. The 20{,}000{,}000-token ceiling is a safety control. It does not define
-a pass.
+Claude Code reports usage between model calls. Codex reports usage in its
+terminal event.
 
 A provider or command-line failure before the final generation record permits
 a retry with the same run identity. The retry does not create another sample.
@@ -47,16 +46,14 @@ evaluator verdict. An evaluator infrastructure error gives no attempt-level
 verdict. The record keeps each error and its attempt identity.
 
 Pass@3 uses one planned configuration--task group as its unit. It retains all
-\TaskCount{} groups for each configuration. A group is successful when any of
-its three attempts passes all five checks. An errored attempt records no
+\TaskCount{} groups for each configuration. A group is solved when any of
+its three attempts records an official pass. An errored attempt records no
 success, but it does not remove its group. Thus, every configuration rate has
-the same denominator of \TaskCount{}. The paper reports descriptive point
-estimates for this fixed benchmark. It does not report a confidence interval
-or a significance test.
+the same denominator of \TaskCount{}.
 
 \subsection{Token-efficiency measure}
 
-For configuration \(a\), let \(S_a\) be its five-check passes and \(T_a\) be the
+For configuration \(a\), let \(S_a\) be its official passes and \(T_a\) be the
 recorded tokens from all of its eligible attempts. Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
@@ -78,7 +75,7 @@ credentials. A reader can score a saved agent output again without a new
 generation run. The audit uses all planned attempts.
 
 The archived run rows also retain old derived token fields for source-record
-continuity. The revised paper derives success from the five public checks. It
+continuity. This paper derives success from the five public checks. It
 does not use those old fields. Appendix~\ref{sec:appendix-results} gives the
 supporting result tables.
 % source: docs/EVALUATION.md sections 1 and 2; paper/records/

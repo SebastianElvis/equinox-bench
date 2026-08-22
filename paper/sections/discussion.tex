@@ -1,48 +1,37 @@
 \section{Discussion and conclusion}
 \label{sec:discussion}
-\label{sec:conclusion}
 
 This paper presents EQUINOX, a benchmark of \TaskCount{}
-natural-language-to-TLA+ tasks that come from published executable modules.
-Its private evaluator checks both directions of behavioral inclusion between
-the agent output and a hidden reference module, over a declared observable
-interface, at one finite scope. We study four model-and-harness configurations
-with three attempts on each task. The results show that nontrivial execution
-accepts \MultipleStateRate\% of eligible attempts while bounded equivalence
-accepts only \EquivalenceRate\%. Pass@3 stays between \SonnetPassAtK\% and
-\OpusPassAtK\%, and success concentrates: the four configurations solve
-\UnionPassTasks{} tasks in union, and none of the other \NeverPassTasks{}.
+natural-language-to-TLA+ tasks that come from published executable modules,
+scored by a private evaluator that accepts only bounded equivalence with a
+hidden reference. Three lessons follow from the study.
 
 \paragraph{An executable module is weak evidence of a correct formalization.}
-Most outputs that reach semantic evaluation describe a different transition
+Most outputs that reach the behavior checks describe a different transition
 system: \BidirectionalMismatch{} of the \MultipleStateSurvivors{} executable,
-nontrivial outputs both omit required behavior and admit forbidden behavior.
-The gap between \MultipleStateRate\% and \EquivalenceRate\% measures how much
-an execution-only criterion overstates success, so a benchmark or a training
-loop that rewards execution rewards the wrong target. Future work can extend
-the criterion with a larger finite scope, refinement mappings for hidden
-state, or fairness and termination properties.
+nontrivial outputs both omit required behavior and admit extra behavior. The
+gap from \MultipleStateRate\% executable to \EquivalenceRate\% equivalent
+measures how much an execution-only criterion overstates success. A
+benchmark or a training loop that rewards execution therefore optimizes the
+wrong target. Future work can extend the criterion with a larger finite
+scope, refinement mappings for hidden state, or fairness and termination
+properties.
 
-\paragraph{The configurations solve heavily overlapping task sets.}
-The four configurations differ in pass@3, but their successes fall on the same
-tasks. Almost half of the solved tasks pass in all four configurations, and
-\NeverPassTasks{} tasks pass in none. The never-solved tasks also carry more
+\paragraph{The configurations solve substantially overlapping task sets.}
+The four configurations differ in pass@3, but their successes fall largely on
+the same tasks. \TasksSolvedByFourConfigurations{} of the \UnionPassTasks{}
+solved tasks pass in all four configurations, and \NeverPassTasks{} tasks pass
+in none. The never-solved tasks also carry more
 observable structure: median variables move from \EverSolvedMedianVariables{}
 to \NeverSolvedMedianVariables{} and median actions from
-\EverSolvedMedianActions{} to \NeverSolvedMedianActions{}. These features vary
-together, so they show an association. Controlled task variants that change
-one feature at a time can test a cause.
+\EverSolvedMedianActions{} to \NeverSolvedMedianActions{}. Controlled task
+variants that change one feature at a time can test a cause.
 
 \paragraph{Repeated attempts do not remove the failures.}
-Of \AttemptGroups{} configuration--task groups, \ZeroPassGroups{} have no
-successful attempt, and \StableZeroPassGroups{} of these fail the same check
-first in all three attempts. The focused Sol experiment repeats this result
-with new executions: none of \RQThreeTasks{} selected baseline failures passes
-across \RQThreeConfirmationRuns{} new executions, and all
-\RQThreeEquivalenceRuns{} executions that reach behavior evaluation fail the
-extra-behavior check. Independent samples from one configuration repeat
-one error, so an agent needs a different signal. The two inclusion directions
-supply one: a system can report whether a candidate omits required behavior,
-admits forbidden behavior, or does both. Future work can give this directional
-feedback between attempts and measure the effect, which this study does not
-test.
+The confirmation experiment repeats the baseline stability result with new
+executions: no selected baseline failure passes, and every execution that
+reaches the behavior checks fails the same extra-behavior check
+(Section~\ref{sec:results-rq3}). Independent samples from one configuration
+repeat one error, so an agent needs directional feedback between attempts:
+which inclusion direction failed. Future work can supply this feedback and
+measure its effect.
