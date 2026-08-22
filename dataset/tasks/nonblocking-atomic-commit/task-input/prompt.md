@@ -10,13 +10,14 @@ predecision to every participant before making it its local decision.
 
 ## State
 
-For each participant, record its vote, alive and faulty flags, final decision,
-whether it sent its vote, and a per-destination forwarding map whose values
-are not-sent, commit, or abort. For the coordinator, record per-participant
-vote-request flags, received votes, per-participant decision broadcasts, its
-decision, and alive/faulty flags. Initially everyone is alive and nonfaulty,
-participants are undecided with unsent votes and empty forwarding maps, and
-the coordinator is undecided with no requests, votes, or broadcasts.
+`V2` maps each participant to its vote, alive and faulty flags, final decision,
+vote-sent flag, and per-destination forwarding map. Each forwarding value is
+not-sent, commit, or abort. `V1` records the coordinator's per-participant
+vote-request flags, received votes, per-participant decision broadcasts,
+decision, and alive and faulty flags. Initially everyone is alive and
+nonfaulty. Participants are undecided with unsent votes and all forwarding
+entries not-sent. The coordinator is undecided with no requests, votes, or
+broadcasts.
 
 ## Communication
 
@@ -68,7 +69,8 @@ Atomic-commit safety requires agreement. It permits commit only after all yes
 votes. It permits abort only after a no vote or a process fault. `O1` requires
 stable final decisions. Liveness requires an eventual global decision or a
 fault. It also requires an eventual decision or fault for every participant.
-Also preserve the type invariant.
+Also preserve the type invariant. `O2` is the set of all permutations of
+`participants`.
 
 ## Observable Interface
 

@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: d8ff9e3cea83fc08711ddc3f09dbad93235b0ae2dad7b07b614455f8f9a24c97
+  interface_sha256: 082c85bbfd2ad950954d56d5aecb5797ae699607217991f566b94337d87afa3a
   source_record_sha256: e334f62640689b51a2911392f8e22fff232ccc1097e818626bca4d90b6b9e9a2
 kind: source_module_build_probe
 limitations:
@@ -22,21 +22,18 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/NanoBlockchain/MCNanoSmall.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 1
 required_action_reachability:
   available: true
   missing_actions: []
-  observed_counts:
-    HashOf: 0
+  observed_counts: {}
   passed: null
-  reason: required_actions_not_reported
-  required_actions: &id001
-  - HashOf
-  unreported_actions:
-  - HashOf
+  reason: no_required_actions_declared
+  required_actions: []
+  unreported_actions: []
 required_api:
   available: true
   limitations: This checks required names and arities only. It does not prove reachability,
@@ -48,18 +45,18 @@ required_api:
     variables: []
   passed: true
   reason: null
-  required_actions: *id001
+  required_actions: []
   required_counts:
-    actions: 1
+    actions: 0
     constants: 8
     operators: 12
     variables: 4
   scope: provided TLA+ module set
   unsupported_modules: []
 sany:
-  action_counts: &id002 {}
+  action_counts: &id001 {}
   distinct_states: null
-  duration_seconds: 0.48629445815458894
+  duration_seconds: 0.13599575031548738
   exhaustive: true
   exit_code: 0
   passed: true
@@ -102,9 +99,9 @@ sany:
   timed_out: false
   violation: null
 sany_entries:
-- action_counts: *id002
+- action_counts: *id001
   distinct_states: null
-  duration_seconds: 0.48629445815458894
+  duration_seconds: 0.13599575031548738
   entry_module: MCNano.tla
   exhaustive: true
   exit_code: 0
@@ -163,7 +160,7 @@ tlc:
   attempted: true
   config: specifications/NanoBlockchain/MCNanoSmall.cfg
   distinct_states: 3003
-  duration_seconds: 1.5854430000763386
+  duration_seconds: 0.8952001668512821
   entry_module: specifications/NanoBlockchain/MCNano.tla
   exhaustive: true
   exit_code: 0
@@ -221,8 +218,8 @@ tlc:
     \ Nano: 3003\nEnd of statistics.\n6083 states generated, 3003 distinct states\
     \ found, 0 states left on queue.\nThe depth of the complete state graph search\
     \ is 7.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 24 and the 95th percentile is 11).\nFinished in 01s at (2026-08-02\
-    \ 09:28:10)\n"
+    \ the maximum 25 and the 95th percentile is 11).\nFinished in 00s at (2026-08-22\
+    \ 23:43:34)\n"
   timed_out: false
   violation: null
 toolchain:
