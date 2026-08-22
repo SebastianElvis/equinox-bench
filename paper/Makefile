@@ -6,7 +6,8 @@ EFFECTIVENESS_FIGURE := figures/effectiveness-efficiency.pdf
 CHECK_FIGURE := figures/check-survival.pdf
 FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
-RQ3_FIGURE := figures/rq3-repeat-robustness.pdf
+RQ3_FIGURE := figures/rq3-repeat-results.pdf
+RQ3_RESULTS := records/rq3-repeat-results.json
 ANALYSIS := $(wildcard ../src/data_analysis/*.py)
 RUN_RECORD := records/clean-evaluation-runs.json
 INVENTORY_TABLE := tables/source-inventory.tex
@@ -25,7 +26,8 @@ MACRO_INPUTS := records/clean-evaluation-audit.json \
 	records/clean-agent-process.json \
 	records/clean-candidate-structure.json \
 	records/reference-calibration.json \
-	records/behavior-control-calibration.json
+	records/behavior-control-calibration.json \
+	records/rq3-repeat-results.json
 
 .PHONY: pdf watch figures tables clean
 
@@ -77,9 +79,9 @@ $(OVERLAP_FIGURE): $(ANALYSIS) $(RUN_RECORD)
 		--runs $(RUN_RECORD) \
 		--output $(OVERLAP_FIGURE)
 
-$(RQ3_FIGURE): $(ANALYSIS) $(RUN_RECORD)
-	uv run --extra paper tlaanalysis figure-repeat-robustness \
-		--runs $(RUN_RECORD) \
+$(RQ3_FIGURE): $(ANALYSIS) $(RQ3_RESULTS)
+	uv run --extra paper tlaanalysis figure-rq3 \
+		--results $(RQ3_RESULTS) \
 		--output $(RQ3_FIGURE)
 
 # One command writes both source tables. Make 3.81 has no grouped target, so

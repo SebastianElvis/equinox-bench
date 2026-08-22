@@ -23,7 +23,12 @@ from tla_agent_bench.run.batch import (
     plan_task_batch,
 )
 from tla_agent_bench.dataset import PropertyName
-from tla_agent_bench.cli import _parser, parse_property_requirements, parse_seeds
+from tla_agent_bench.cli import (
+    _parser,
+    parse_property_requirements,
+    parse_seeds,
+    read_task_set,
+)
 
 
 def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentRunResult:
@@ -552,6 +557,31 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
     assert named.evaluator == "behavior"
     assert named.shard_count == 4
     assert named.shard_index == 2
+
+
+def test_scored_evaluation_reads_an_experiment_task_set(tmp_path: Path) -> None:
+    task_set = tmp_path / "plan.json"
+    task_set.write_text(
+        json.dumps({"task_ids": ["task-b", "task-a"]}),
+        encoding="utf-8",
+    )
+
+    assert read_task_set(task_set) == ["task-b", "task-a"]
+    args = _parser().parse_args(
+        [
+            "run-evaluation",
+            "results/rq3-repeat",
+            "--agent",
+            "codex",
+            "--task-set",
+            str(task_set),
+        ]
+    )
+    assert args.task_set == task_set
+
+    task_set.write_text(json.dumps({"task_ids": ["task-a", 2]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="nonempty strings"):
+        read_task_set(task_set)
 
 
 def test_property_requirement_parser_is_explicit_and_reports_explicit_error() -> None:

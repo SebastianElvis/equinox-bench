@@ -86,15 +86,25 @@ do not explain a configuration failure.
 
 \input{figures/rq3-results}
 
-Failures usually repeat. Of \AttemptGroups{} configuration--task groups,
-\ZeroPassGroups{} have zero successful attempts,
-\OnePassGroups{} have one, \TwoPassGroups{} have two, and
-\ThreePassGroups{} pass all three attempts. Among the zero-pass groups,
-\StableZeroPassGroups{} have the same first rejection in all three attempts.
-This stability shows that most measured failures
-are not removed by three attempts under the fixed setup.
+\textbf{Repeated execution does not close the measured capability gap.}
+Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation
+execution. None of the \RQThreeTasks{} selected tasks passes in
+\RQThreeConfirmationRuns{} new executions. Each task therefore fails all
+\RQThreeConfirmationAttempts{} executions.
 
-\textbf{RQ3 answer.} \ZeroPassGroups{} of \AttemptGroups{} groups
-never pass. The first rejection is also stable for most zero-pass groups. This
-result measures repeated failure in this setup. It does not establish a general
-capability limit.
+Of these executions, \RQThreeEquivalenceRuns{} pass the three prerequisite
+checks and reach both behavior checks. The others include
+\RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{}
+build failures, and \RQThreeExecutionFailures{} execution failures. All
+behavior-stage executions fail the extra-behavior check.
+\RQThreeRequiredBehaviorFailures{} also fail the required-behavior check,
+while \RQThreeExtraBehaviorOnlyRuns{} fail only the extra-behavior check. This
+concentration identifies control of extra behavior as the dominant measured
+weakness. It does not identify the source-level modeling error.
+
+\textbf{RQ3 answer.} Under the fixed Sol confirmation setup, retry does not
+close the capability gap: \RQThreeRecoveredTasks{} of the \RQThreeTasks{}
+selected tasks recover across \RQThreeConfirmationRuns{} executions. Every
+execution that reaches behavior evaluation fails the extra-behavior check.
+This result applies to the selected cohort and the tested Sol configuration.
+It does not establish a general model-family limit.

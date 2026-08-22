@@ -1,91 +1,91 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
-from data_analysis.figures import RQ3FigureData, _labelled_bar_limit, parse_rq3
-
-
-def _row(
-    *,
-    tokens: int,
-    passed: bool,
-    required: str = "pass",
-    extra: str = "pass",
-) -> dict[str, object]:
-    return {
-        "tokens_used": tokens,
-        "official_pass": passed,
-        "submission_valid": True,
-        "evaluator_error": None,
-        "checks": {
-            "package_build": "pass",
-            "execution": "pass",
-            "multiple_state": "pass",
-            "required_behavior": required,
-            "extra_behavior": extra,
-        },
-    }
+from data_analysis.cli import _parser
+from data_analysis.figures import RQ3FigureData, parse_rq3, render_rq3
 
 
 def _record() -> dict[str, object]:
     return {
-        "runs": [
-            _row(tokens=10, passed=True),
-            _row(tokens=30, passed=True),
-            _row(
-                tokens=40,
-                passed=False,
-                required="behavior_mismatch",
-                extra="behavior_mismatch",
-            ),
-            _row(
-                tokens=60,
-                passed=False,
-                extra="behavior_mismatch",
-            ),
-            _row(
-                tokens=80,
-                passed=False,
-                required="behavior_mismatch",
-            ),
-        ]
+        "schema_version": "1.0",
+        "kind": "rq3_repeat_experiment_results",
+        "confirmation_attempts": 3,
+        "tasks": [
+            {
+                "task": "alpha",
+                "confirmation_outcomes": [
+                    "invalid submission",
+                    "build fails",
+                    "execution fails",
+                ],
+            },
+            {
+                "task": "beta",
+                "confirmation_outcomes": [
+                    "extra-behavior check fails",
+                    "required-behavior check fails",
+                    "both behavior checks fail",
+                ],
+            },
+            {
+                "task": "gamma",
+                "confirmation_outcomes": ["pass", "build fails", "pass"],
+            },
+        ],
     }
 
 
-def test_parse_rq3_reads_token_use_and_behavior_failures() -> None:
+def test_parse_rq3_reads_the_outcome_of_every_execution() -> None:
     assert parse_rq3(_record()) == RQ3FigureData(
-        passed_median_tokens=20,
-        failed_median_tokens=60,
-        both_mismatch=1,
-        extra_only=1,
-        missing_only=1,
+        tasks=("alpha", "beta", "gamma"),
+        outcomes=(
+            ("invalid submission", "build fails", "execution fails"),
+            (
+                "extra-behavior check fails",
+                "required-behavior check fails",
+                "both behavior checks fail",
+            ),
+            ("pass", "build fails", "pass"),
+        ),
     )
 
 
-def test_parse_rq3_excludes_an_evaluator_error() -> None:
+def test_parse_rq3_rejects_outcomes_that_do_not_cover_the_attempts() -> None:
     record = _record()
-    record["runs"].append(
-        {
-            **_row(tokens=10_000, passed=False),
-            "eligible_for_official_score": False,
-            "evaluator_error": "evaluator infrastructure error",
-        }
-    )
+    record["tasks"][1]["confirmation_outcomes"] = ["pass"]
 
-    assert parse_rq3(record).failed_median_tokens == 60
-
-
-def test_parse_rq3_requires_both_outcomes() -> None:
-    record = _record()
-    record["runs"] = [
-        row for row in record["runs"] if row.get("official_pass") is not True
-    ]
-
-    with pytest.raises(ValueError, match="both successful and failed"):
+    with pytest.raises(ValueError, match="does not cover"):
         parse_rq3(record)
 
 
-def test_labelled_bar_limit_expands_for_pass_at_three_data() -> None:
-    assert _labelled_bar_limit((84.0, 241.0), 3.0) > 260.0
-    assert _labelled_bar_limit((280.0, 47.0, 16.0), 1.5) > 300.0
-    assert _labelled_bar_limit((0.0,), 1.5) >= 3.0
+def test_parse_rq3_rejects_an_unknown_schema() -> None:
+    record = _record()
+    record["schema_version"] = "2.0"
+
+    with pytest.raises(ValueError, match="schema version"):
+        parse_rq3(record)
+
+
+def test_parse_rq3_rejects_an_unknown_outcome_class() -> None:
+    record = _record()
+    record["tasks"][0]["confirmation_outcomes"][0] = "unknown gate"
+
+    with pytest.raises(ValueError, match="unexpected RQ3 outcome class"):
+        parse_rq3(record)
+
+
+def test_render_rq3_writes_a_pdf(tmp_path: Path) -> None:
+    output = tmp_path / "rq3-repeat-results.pdf"
+
+    render_rq3(parse_rq3(_record()), output)
+
+    assert output.read_bytes().startswith(b"%PDF")
+
+
+def test_figure_rq3_uses_the_focused_result_record_by_default() -> None:
+    args = _parser().parse_args(["figure-rq3", "--output", "result.pdf"])
+
+    assert args.results == Path("paper/records/rq3-repeat-results.json")

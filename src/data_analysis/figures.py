@@ -15,7 +15,6 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
-from statistics import median
 from typing import Any
 
 import matplotlib
@@ -23,6 +22,8 @@ import matplotlib
 matplotlib.use("pdf")
 
 from matplotlib import pyplot as plt  # noqa: E402
+from matplotlib.colors import ListedColormap  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from .families import Family, protocol_families  # noqa: E402
@@ -925,87 +926,59 @@ def render_repeat_robustness(
 
 @dataclass(frozen=True)
 class RQ3FigureData:
-    """Hold the token and behavior values for the RQ3 figure."""
+    """Hold the outcome of every RQ3 confirmation execution."""
 
-    passed_median_tokens: float
-    failed_median_tokens: float
-    both_mismatch: int
-    extra_only: int
-    missing_only: int
+    tasks: tuple[str, ...]
+    outcomes: tuple[tuple[str, ...], ...]
 
-    @property
-    def behavior_failures(self) -> int:
-        """Return the number of completed behavior failures."""
 
-        return self.both_mismatch + self.extra_only + self.missing_only
+#: The outcome classes, from the least progress to a pass, with the color and
+#: the reader-facing label of each one. The darkest color marks a pass, so a
+#: reader sees at once that no execution passes.
+RQ3_OUTCOME_STYLES = (
+    ("invalid submission", "#BDBDBD", "Invalid package"),
+    ("evaluator error", "#969696", "Evaluator error"),
+    ("build fails", "#DEEBF7", "Build fails"),
+    ("execution fails", "#C6DBEF", "Execution fails"),
+    ("both behavior checks fail", "#9ECAE1", "Both behavior checks fail"),
+    ("required-behavior check fails", "#6BAED6", "Required behavior fails"),
+    ("extra-behavior check fails", "#4292C6", "Extra behavior fails"),
+    ("pass", "#08306B", "Pass"),
+)
 
 
 def parse_rq3(payload: object) -> RQ3FigureData:
-    """Read the token use and completed behavior failures."""
+    """Read the focused repeated-execution result record."""
 
-    root = _mapping(payload, "runs")
-    raw_rows = root.get("runs")
-    if not isinstance(raw_rows, list) or not raw_rows:
-        raise ValueError("expected a nonempty list at runs.runs")
-    rows = [
-        row
-        for raw_row in raw_rows
-        if (
-            row := _mapping(raw_row, "runs.runs item")
-        ).get("eligible_for_official_score") is not False
-    ]
-    passed = [row for row in rows if five_check_pass(row)]
-    failed = [row for row in rows if not five_check_pass(row)]
-    if not passed or not failed:
-        raise ValueError("RQ3 requires both successful and failed attempts")
-
-    def token_median(group: list[dict[str, Any]], label: str) -> float:
-        return float(
-            median(
-                _number(row.get("tokens_used"), f"{label}.tokens_used")
-                for row in group
-            )
-        )
-
-    behavior_rows: list[dict[str, Any]] = []
-    for row in rows:
-        checks = _mapping(row.get("checks"), "run.checks")
-        if (
-            row.get("submission_valid") is True
-            and row.get("evaluator_error") is None
-            and all(
-                checks.get(name) == "pass"
-                for name in ("package_build", "execution", "multiple_state")
-            )
-            and not (
-                checks.get("required_behavior") == "pass"
-                and checks.get("extra_behavior") == "pass"
-            )
-        ):
-            behavior_rows.append(row)
-
-    both = extra = missing = 0
-    for row in behavior_rows:
-        checks = _mapping(row.get("checks"), "behavior run.checks")
-        required_pass = checks.get("required_behavior") == "pass"
-        extra_pass = checks.get("extra_behavior") == "pass"
-        both += not required_pass and not extra_pass
-        extra += required_pass and not extra_pass
-        missing += not required_pass and extra_pass
-    if both + extra + missing != len(behavior_rows):
-        raise ValueError("the behavior failure groups do not cover the run set")
-
-    return RQ3FigureData(
-        passed_median_tokens=token_median(passed, "passed"),
-        failed_median_tokens=token_median(failed, "failed"),
-        both_mismatch=both,
-        extra_only=extra,
-        missing_only=missing,
+    root = _mapping(payload, "results")
+    if root.get("schema_version") != "1.0":
+        raise ValueError("the RQ3 repeat schema version is not 1.0")
+    if root.get("kind") != "rq3_repeat_experiment_results":
+        raise ValueError("expected an RQ3 repeat experiment result record")
+    attempts = _count(
+        root.get("confirmation_attempts"), "results.confirmation_attempts"
     )
+    raw_tasks = root.get("tasks")
+    if not isinstance(raw_tasks, list) or not raw_tasks:
+        raise ValueError("expected a nonempty results.tasks list")
+
+    known = {name for name, _, _ in RQ3_OUTCOME_STYLES}
+    names, outcomes = [], []
+    for index, raw_task in enumerate(raw_tasks):
+        task = _mapping(raw_task, f"results.tasks[{index}]")
+        row = task.get("confirmation_outcomes")
+        if not isinstance(row, list) or len(row) != attempts:
+            raise ValueError(f"results.tasks[{index}] does not cover the attempts")
+        unknown = sorted({str(outcome) for outcome in row} - known)
+        if unknown:
+            raise ValueError(f"unexpected RQ3 outcome class: {unknown[0]}")
+        names.append(str(task.get("task")))
+        outcomes.append(tuple(str(outcome) for outcome in row))
+    return RQ3FigureData(tasks=tuple(names), outcomes=tuple(outcomes))
 
 
 def _plain_bar_axis(axis: Any) -> None:
-    """Apply the common style for one RQ3 panel."""
+    """Apply the common style for one horizontal bar panel."""
 
     _apply_style(axis)
     axis.spines["left"].set_visible(False)
@@ -1013,81 +986,57 @@ def _plain_bar_axis(axis: Any) -> None:
     axis.grid(axis="y", visible=False)
 
 
-def _labelled_bar_limit(values: tuple[float, ...], label_offset: float) -> float:
-    """Return an upper limit that leaves space for the largest bar label."""
-
-    maximum = max(values, default=0.0)
-    return max(1.0, maximum + label_offset + max(label_offset, maximum * 0.08))
-
-
-def render_rq3(
-    data: RQ3FigureData, output: Path, *, draft_claude: bool = False
-) -> None:
-    """Show why more tokens do not identify the missing capability."""
+def render_rq3(data: RQ3FigureData, output: Path) -> None:
+    """Show the outcome of every execution of every RQ3 task."""
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.65))
-    figure.subplots_adjust(
-        left=0.105, right=0.985, bottom=0.32, top=0.84, wspace=0.65
+    attempts = len(data.outcomes[0])
+    figure, axis = plt.subplots(figsize=(5.50, 2.55))
+    figure.subplots_adjust(left=0.30, right=0.99, bottom=0.34, top=0.99)
+    order = {name: index for index, (name, _, _) in enumerate(RQ3_OUTCOME_STYLES)}
+    colors = [color for _, color, _ in RQ3_OUTCOME_STYLES]
+    grid = [[order[outcome] for outcome in row] for row in data.outcomes]
+    axis.imshow(
+        grid,
+        cmap=ListedColormap(colors),
+        vmin=-0.5,
+        vmax=len(colors) - 0.5,
+        aspect="auto",
+        interpolation="none",
     )
+    axis.set_xticks(range(attempts), [str(number) for number in range(1, attempts + 1)])
+    axis.set_yticks(range(len(data.tasks)), data.tasks, family="monospace")
+    axis.set_xticks([value - 0.5 for value in range(attempts + 1)], minor=True)
+    axis.set_yticks(
+        [value - 0.5 for value in range(len(data.tasks) + 1)], minor=True
+    )
+    axis.grid(which="minor", color="white", linewidth=0.8)
+    axis.grid(which="major", visible=False)
+    axis.tick_params(which="both", length=0)
+    axis.tick_params(axis="y", labelsize=5.6)
+    axis.set_xlabel("Execution in the frozen seed order")
+    for spine in axis.spines.values():
+        spine.set_visible(False)
 
-    token_axis, behavior_axis = axes
-    token_labels = ("Successful", "Failed")
-    token_values = (
-        data.passed_median_tokens / 1000,
-        data.failed_median_tokens / 1000,
+    # A pass stays in the legend even with no cell, because its absence is
+    # the result.
+    present = [
+        (color, label)
+        for name, color, label in RQ3_OUTCOME_STYLES
+        if name == "pass" or any(name in row for row in data.outcomes)
+    ]
+    axis.legend(
+        handles=[
+            Patch(facecolor=color, label=label, edgecolor="none")
+            for color, label in present
+        ],
+        loc="upper left",
+        bbox_to_anchor=(0.0, -0.22),
+        ncol=3,
+        frameon=False,
+        handlelength=1.1,
+        handleheight=0.9,
+        columnspacing=1.0,
+        borderaxespad=0.0,
     )
-    token_positions = (1, 0)
-    token_axis.barh(
-        token_positions,
-        token_values,
-        height=0.5,
-        color=("#9ECAE1", "#08519C"),
-        zorder=2,
-    )
-    for position, value in zip(token_positions, token_values):
-        token_axis.text(
-            value + 3,
-            position,
-            f"{value:.0f}k",
-            fontsize=6.5,
-            color="#22221F",
-            va="center",
-        )
-    token_axis.set_yticks(token_positions, labels=token_labels)
-    token_axis.set_xlim(0, _labelled_bar_limit(token_values, 3))
-    token_axis.set_xlabel("Recorded tokens (thousands)")
-    token_axis.set_title("(a) Median token use", loc="left", fontsize=8)
-    _plain_bar_axis(token_axis)
-
-    behavior_labels = (
-        "Both errors",
-        "Adds forbidden\nbehavior only",
-        "Omits required\nbehavior only",
-    )
-    behavior_values = (data.both_mismatch, data.extra_only, data.missing_only)
-    behavior_positions = (2, 1, 0)
-    behavior_axis.barh(
-        behavior_positions,
-        behavior_values,
-        height=0.5,
-        color=("#08519C", "#9ECAE1", "#9ECAE1"),
-        zorder=2,
-    )
-    for position, value in zip(behavior_positions, behavior_values):
-        behavior_axis.text(
-            value + 1.5,
-            position,
-            str(value),
-            fontsize=6.5,
-            color="#22221F",
-            va="center",
-        )
-    behavior_axis.set_yticks(behavior_positions, labels=behavior_labels)
-    behavior_axis.set_xlim(0, _labelled_bar_limit(behavior_values, 1.5))
-    behavior_axis.set_xlabel(f"Solutions ({data.behavior_failures} failures)")
-    behavior_axis.set_title("(b) Which behavior errors occur", loc="left", fontsize=8)
-    _plain_bar_axis(behavior_axis)
-
-    _mark_draft(figure, draft_claude)
-    _save(figure, output, "Do failed agents need more budget or better checks?")
+    _save(figure, output, "RQ3 outcome of every confirmation execution")

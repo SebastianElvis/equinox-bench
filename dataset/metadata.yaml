@@ -15,9 +15,9 @@ summary:
     not_satisfied: 81
     unknown: 8
   bounded_behavior_comparison:
-    satisfied: 4
+    satisfied: 15
     not_satisfied: 2
-    unknown: 201
+    unknown: 190
   task_definition:
     satisfied: 205
     not_satisfied: 1
@@ -111,7 +111,7 @@ tasks:
         sha256: 60e105b915fdacf45f17a990a770b330a39f7fe8d75ee57de07d20cf6ae028d5
 - task_id: alexander-dual-writes-vector-clock
   manifest_path: dataset/tasks/alexander-dual-writes-vector-clock/hidden-eval-data/manifest.yaml
-  manifest_sha256: 8e0598503b96c00b6c62281ef9fa922def5a7547799ce3973da2e3cb085c18e8
+  manifest_sha256: 1d93d0f4ead39424a5b90e4ea511b0e224f46e13ed635a21368c548fee9e20ec
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -122,7 +122,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/hidden-eval-data/manifest.yaml
-        sha256: 8e0598503b96c00b6c62281ef9fa922def5a7547799ce3973da2e3cb085c18e8
+        sha256: 1d93d0f4ead39424a5b90e4ea511b0e224f46e13ed635a21368c548fee9e20ec
       - path: dataset/tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/alexander-dual-writes-vector-clock/upstream/external/community-modules/modules/Json.tla
@@ -142,15 +142,17 @@ tasks:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/analysis/bounded-execution.yaml
         sha256: 4ae5a095cb4f6e35242cde52302da76fbef9202b47374f7e7c51c59fd406bff4
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/alexander-dual-writes-vector-clock/analysis/bounded-behavior-comparison.yaml
+        sha256: c3bcfd30dbe2c90534d90326239b031ebd0158263a55ff76a8b378c02bbc3893
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/alexander-dual-writes-vector-clock/hidden-eval-data/manifest.yaml
-        sha256: 8e0598503b96c00b6c62281ef9fa922def5a7547799ce3973da2e3cb085c18e8
+        sha256: 1d93d0f4ead39424a5b90e4ea511b0e224f46e13ed635a21368c548fee9e20ec
       - path: dataset/tasks/alexander-dual-writes-vector-clock/task-input/prompt.md
         sha256: 335b690e94fb9e9c052e920704e5d8acb6fdd894f0e84508a136ac8d1cb34c00
       - path: dataset/tasks/alexander-dual-writes-vector-clock/task-input/interface.yaml
@@ -429,8 +431,11 @@ tasks:
         sha256: 22c54f59f52d578ecfd4c7815b01370c073bd191cb15f365176fa1f36f829679
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/armonik-object-processing-2/analysis/bounded-behavior-comparison.yaml
+        sha256: aa072fd84d8440ec931cd87cff02b6e5e05060db94584b68f4fcbcd127a2d4f5
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -549,8 +554,11 @@ tasks:
         sha256: 2d3e41fdeba9ef585f3c89eaa27bbceb302fc186931b4c3f551525a69eea0652
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/armonik-session-processing-1/analysis/bounded-behavior-comparison.yaml
+        sha256: d7f18bf2876d5ad6bf6b03fd099cc31319c51da0f288ea5ece3584eba1276c9a
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -698,7 +706,7 @@ tasks:
       reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/asynchronous-termination-abstraction/analysis/bounded-behavior-comparison.yaml
-        sha256: cbb35929b75335deb5a7a49ecd26d109e88972f2970f1edf4930ab16c390a71e
+        sha256: b90d8d158b255fd3c20203b95ed3ef523b0fbbd64651fdb0389de9c0469374db
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -711,7 +719,7 @@ tasks:
         sha256: fb6a7c0fa713a2c339b1bfc16335f3bcab0078c81919a61a649e6625c45885a5
 - task_id: asyncio-lock-cancel-holder-bug
   manifest_path: dataset/tasks/asyncio-lock-cancel-holder-bug/hidden-eval-data/manifest.yaml
-  manifest_sha256: 680bd4a91640e980cb2370c0399c78999208a7bd5b0a1cd000b11196a0c5ec01
+  manifest_sha256: ebc64aeb11a0e23cc4ac35116da717dd72da5e796fb00574a02ec9241fbff35d
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -722,7 +730,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/hidden-eval-data/manifest.yaml
-        sha256: 680bd4a91640e980cb2370c0399c78999208a7bd5b0a1cd000b11196a0c5ec01
+        sha256: ebc64aeb11a0e23cc4ac35116da717dd72da5e796fb00574a02ec9241fbff35d
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/upstream/LICENSE
         sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/README.md
@@ -738,22 +746,24 @@ tasks:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/bounded-execution.yaml
         sha256: 372c97806229cae63660263a0a66a0da526b76df47eee9404ccdeedede5e12b1
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/asyncio-lock-cancel-holder-bug/analysis/bounded-behavior-comparison.yaml
+        sha256: d452d5adb42557852967e1b71858cfbb72a6d15d66cbcfd5704e3c67e280a1bb
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/hidden-eval-data/manifest.yaml
-        sha256: 680bd4a91640e980cb2370c0399c78999208a7bd5b0a1cd000b11196a0c5ec01
+        sha256: ebc64aeb11a0e23cc4ac35116da717dd72da5e796fb00574a02ec9241fbff35d
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/task-input/prompt.md
         sha256: fe1e43270de0809e5e0c58aa5b59db1fe1997f25467d47be46021b08ddcf62d1
       - path: dataset/tasks/asyncio-lock-cancel-holder-bug/task-input/interface.yaml
         sha256: 1104007e2e43eb2c17a76ce4d65229cbcd8c639b3631e1693050363abd721d35
 - task_id: asyncio-lock-canceled-waiter-bug
   manifest_path: dataset/tasks/asyncio-lock-canceled-waiter-bug/hidden-eval-data/manifest.yaml
-  manifest_sha256: 82abb2185a1b833d7898d44b57dbd4c5740ef0ddb8d0aa3082fab664657ee7e8
+  manifest_sha256: 103e8b6f15696fbf6c209e802ecf9d67737384ba139a5243c70c7445eab8e421
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -764,7 +774,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/hidden-eval-data/manifest.yaml
-        sha256: 82abb2185a1b833d7898d44b57dbd4c5740ef0ddb8d0aa3082fab664657ee7e8
+        sha256: 103e8b6f15696fbf6c209e802ecf9d67737384ba139a5243c70c7445eab8e421
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/upstream/LICENSE
         sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/README.md
@@ -782,22 +792,24 @@ tasks:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/analysis/bounded-execution.yaml
         sha256: ba9276bd62b08608f17e4b3e0b55e0d2ab7cb52c650ecff7ea3405f3216ff6af
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/analysis/bounded-behavior-comparison.yaml
+        sha256: d8b0453a077641bac7bd44540b27bbfb8260accd65c639081c29f605ae0504b8
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/hidden-eval-data/manifest.yaml
-        sha256: 82abb2185a1b833d7898d44b57dbd4c5740ef0ddb8d0aa3082fab664657ee7e8
+        sha256: 103e8b6f15696fbf6c209e802ecf9d67737384ba139a5243c70c7445eab8e421
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/task-input/prompt.md
         sha256: 0021c7f5d85119d203f3d5335de58737846759e07c255034fdae18987d067d4c
       - path: dataset/tasks/asyncio-lock-canceled-waiter-bug/task-input/interface.yaml
         sha256: 36c53e5b4938464cca56a472f7bcd9f981406b49e44740ef8e9399dbc67fbfd3
 - task_id: asyncio-lock-canceled-waiter-fix
   manifest_path: dataset/tasks/asyncio-lock-canceled-waiter-fix/hidden-eval-data/manifest.yaml
-  manifest_sha256: da331e9439740d6f382aedaf746550d5f65cbd690fed66aede99ff0ddccbf9e5
+  manifest_sha256: acc6dff6a0fe11b11c265725ca57c32acfb04b05766c10441c4b974324dd16dc
   domain: concurrent
   category: mutual_exclusion_locks
   split: unassigned
@@ -808,7 +820,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/hidden-eval-data/manifest.yaml
-        sha256: da331e9439740d6f382aedaf746550d5f65cbd690fed66aede99ff0ddccbf9e5
+        sha256: acc6dff6a0fe11b11c265725ca57c32acfb04b05766c10441c4b974324dd16dc
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/LICENSE
         sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/README.md
@@ -828,22 +840,24 @@ tasks:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/analysis/bounded-execution.yaml
         sha256: 1a83944009bdcba63619814c7317418ff45f99ebaeedad11e3393da3db2a6669
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/analysis/bounded-behavior-comparison.yaml
+        sha256: 4e16fd799b1ef2eb5cde1e3afdb714c960f272ece76dc6079fc40dde88798a34
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/hidden-eval-data/manifest.yaml
-        sha256: da331e9439740d6f382aedaf746550d5f65cbd690fed66aede99ff0ddccbf9e5
+        sha256: acc6dff6a0fe11b11c265725ca57c32acfb04b05766c10441c4b974324dd16dc
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/task-input/prompt.md
         sha256: 6d039ebee499f4305edd56df21179ff80e3a6accbf56fac280cdb17c5e0b55d3
       - path: dataset/tasks/asyncio-lock-canceled-waiter-fix/task-input/interface.yaml
         sha256: 190f40cbe56bc4fcc99961c1f05d7180869591fdc1912420f4f96399fac0b03c
 - task_id: authenticated-byzantine-broadcast
   manifest_path: dataset/tasks/authenticated-byzantine-broadcast/hidden-eval-data/manifest.yaml
-  manifest_sha256: 9b501d201bba298c6a997ff18c4a8d754cc93a0de392b7c6249810d30008feee
+  manifest_sha256: cf1fe7f7f981c668916d74f1f734d6c34877e9337fcc17f9749546b8b410f421
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -854,7 +868,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/authenticated-byzantine-broadcast/hidden-eval-data/manifest.yaml
-        sha256: 9b501d201bba298c6a997ff18c4a8d754cc93a0de392b7c6249810d30008feee
+        sha256: cf1fe7f7f981c668916d74f1f734d6c34877e9337fcc17f9749546b8b410f421
       - path: dataset/tasks/authenticated-byzantine-broadcast/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/authenticated-byzantine-broadcast/upstream/external/community-modules/modules/Folds.tla
@@ -892,15 +906,17 @@ tasks:
       - path: dataset/tasks/authenticated-byzantine-broadcast/analysis/bounded-execution.yaml
         sha256: ec8030bd315a8d8edc73305b1e1c373e82fd8a632a7fc46e9edc4b2606f1b99f
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/authenticated-byzantine-broadcast/analysis/bounded-behavior-comparison.yaml
+        sha256: 7f324b5f7ba76e27a2523321791218ed9f75b6b344a05c06969f7e77101fde7d
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/authenticated-byzantine-broadcast/hidden-eval-data/manifest.yaml
-        sha256: 9b501d201bba298c6a997ff18c4a8d754cc93a0de392b7c6249810d30008feee
+        sha256: cf1fe7f7f981c668916d74f1f734d6c34877e9337fcc17f9749546b8b410f421
       - path: dataset/tasks/authenticated-byzantine-broadcast/task-input/prompt.md
         sha256: bbf6de66ac9036668cc99110929978523855c277af8123f44a9542535b93af46
       - path: dataset/tasks/authenticated-byzantine-broadcast/task-input/interface.yaml
@@ -1071,8 +1087,11 @@ tasks:
         sha256: cfcef7c4b9fd06c8235e6f822d51a137fde00fedcd707917669a91a7eb1435ee
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/azure-cow-btree-crash-consistency/analysis/bounded-behavior-comparison.yaml
+        sha256: 3b9c3c50dc3de4554dc349131604d32c5139bb41fff5ee9f959afc2a605c1eec
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1348,7 +1367,7 @@ tasks:
       reason: the source-derived control reached a scored resource limit
       records:
       - path: dataset/tasks/bosco-one-step-core/analysis/bounded-behavior-comparison.yaml
-        sha256: 224167ca8fee61568acf4a31f603a22e7e1bfb838b0b27aa649a7f9d18aa38f7
+        sha256: c4c1bfe57bb5b8f3c813e209fe3a43215ff5897a275c0b96c2acc7dd66f02f67
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -1485,8 +1504,11 @@ tasks:
         sha256: bf8322b6ec7e14e04aac1d1fdf9f454ef4e4f241982fff21c025b1913e026a71
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/bounded-btree-operations/analysis/bounded-behavior-comparison.yaml
+        sha256: 8ab4b2b9e9954ae1589ba1f0dd22cd7599de3097823773e9592ce1a6933998a4
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -2257,8 +2279,11 @@ tasks:
         sha256: 0dd4a4492bd9b8efed6aeed5d18071dc6735aaaba2409b4126df96ea249c6c4a
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/chameneos-concurrency-game/analysis/bounded-behavior-comparison.yaml
+        sha256: 61ed5a19a49be0f2c854a2230fc32d6a8e8bf697830d77822f7fb23d557d3686
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -3674,7 +3699,7 @@ tasks:
       reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/disruptor-mpmc/analysis/bounded-behavior-comparison.yaml
-        sha256: 8e251ec16092b9c95f351e5e00d5ed50bb4244e44d048fd8bcea3e1e26762c64
+        sha256: aab0874d8a953bc8a5edfcd72e40a5947d79f566718c847ead320b8f71f3a3d3
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -3768,7 +3793,7 @@ tasks:
       reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/disruptor-spmc/analysis/bounded-behavior-comparison.yaml
-        sha256: e811e5e3e0372d1628bc7d204198a26ce66ecb76639585b01a5afb3c8d68428c
+        sha256: e2246a0ba82a8e19a44a51e3b783d210fb5e754fafbdfdc74e0c73fdc9bbcb62
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -4297,7 +4322,7 @@ tasks:
         sha256: 279832c73095f33ccc5b4cf508c0475b51f9d110b6da4a2c5150593f38244866
 - task_id: fortress-rollback-input-queue
   manifest_path: dataset/tasks/fortress-rollback-input-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: 89bbb2962eb6277970501f92db7d10d265705018d69f712dc36fc6eac656a605
+  manifest_sha256: ee178d6508d5541a0962077b1c26f6af75fe0d2de4a0f69cb8179397d31fc7cd
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -4308,7 +4333,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/fortress-rollback-input-queue/hidden-eval-data/manifest.yaml
-        sha256: 89bbb2962eb6277970501f92db7d10d265705018d69f712dc36fc6eac656a605
+        sha256: ee178d6508d5541a0962077b1c26f6af75fe0d2de4a0f69cb8179397d31fc7cd
       - path: dataset/tasks/fortress-rollback-input-queue/upstream/LICENSE-MIT
         sha256: 508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1
       - path: dataset/tasks/fortress-rollback-input-queue/upstream/docs/architecture.md
@@ -4328,22 +4353,24 @@ tasks:
       - path: dataset/tasks/fortress-rollback-input-queue/analysis/bounded-execution.yaml
         sha256: 4da09ca109d864db11fe3bfc6bcaba9b81df5fc14765447cd414338deec8dbe8
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/fortress-rollback-input-queue/analysis/bounded-behavior-comparison.yaml
+        sha256: 6954b42ee68e082f46ae2e4c95507389c8ab0950f6315732c935fdf8e27f6cc7
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/fortress-rollback-input-queue/hidden-eval-data/manifest.yaml
-        sha256: 89bbb2962eb6277970501f92db7d10d265705018d69f712dc36fc6eac656a605
+        sha256: ee178d6508d5541a0962077b1c26f6af75fe0d2de4a0f69cb8179397d31fc7cd
       - path: dataset/tasks/fortress-rollback-input-queue/task-input/prompt.md
         sha256: 3cae88d9fa972595035bb68d16b21bf85512ecbb52a2e7339caf41cd4674040a
       - path: dataset/tasks/fortress-rollback-input-queue/task-input/interface.yaml
         sha256: 4794e3abb363d0a428d7adda6a8bbe6feb2832ca0794395e8dc8f91641c3e458
 - task_id: hazmat-secret-store-recovery
   manifest_path: dataset/tasks/hazmat-secret-store-recovery/hidden-eval-data/manifest.yaml
-  manifest_sha256: fce6d70f0068f4328b5f2b8327904fe8361eccd2a175a1522512a86c550902d0
+  manifest_sha256: e967cafb73b96535232cf4dd45af014cfe972669fb732cc1a5cddfd91d3274e4
   domain: concurrent
   category: concurrent_transactions_misc
   split: unassigned
@@ -4354,7 +4381,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/hazmat-secret-store-recovery/hidden-eval-data/manifest.yaml
-        sha256: fce6d70f0068f4328b5f2b8327904fe8361eccd2a175a1522512a86c550902d0
+        sha256: e967cafb73b96535232cf4dd45af014cfe972669fb732cc1a5cddfd91d3274e4
       - path: dataset/tasks/hazmat-secret-store-recovery/upstream/LICENSE
         sha256: e7a9a3c2f46642113f8889d8c80cee9b7e48cec8260a757cb5417214e95e426e
       - path: dataset/tasks/hazmat-secret-store-recovery/upstream/README.md
@@ -4372,15 +4399,17 @@ tasks:
       - path: dataset/tasks/hazmat-secret-store-recovery/analysis/bounded-execution.yaml
         sha256: c14e040910746f9bdfaa6b3b9ecb379bc9f849503e812e0687f26a8320be06cd
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/hazmat-secret-store-recovery/analysis/bounded-behavior-comparison.yaml
+        sha256: 0292eeef6403f873f06573584e4ef27015831f708019ab10de89746514678bf3
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/hazmat-secret-store-recovery/hidden-eval-data/manifest.yaml
-        sha256: fce6d70f0068f4328b5f2b8327904fe8361eccd2a175a1522512a86c550902d0
+        sha256: e967cafb73b96535232cf4dd45af014cfe972669fb732cc1a5cddfd91d3274e4
       - path: dataset/tasks/hazmat-secret-store-recovery/task-input/prompt.md
         sha256: f097e557b0dadb28024c1ccdb55eb86fbb8ae1b0d56ddbc185db0df2de99c836
       - path: dataset/tasks/hazmat-secret-store-recovery/task-input/interface.yaml
@@ -4801,8 +4830,11 @@ tasks:
         sha256: 37916d53c9211617ab249b6cd02bbf69398a28fde12109c08af87a6f1ff5032f
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/kame-chunk-allocation/analysis/bounded-behavior-comparison.yaml
+        sha256: 8d154e543e9e43b9442afc68a1c3eaca81b538ec2106f83c700e403302f5be45
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -4993,8 +5025,11 @@ tasks:
         sha256: 6dde7454948e495e657619cc1ac3fe57b744eea3e1471229cb61d7c7e3866fe2
     bounded_behavior_comparison:
       state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      reason: the source-derived control did not pass all prerequisite gates or found
+        a mismatch or infrastructure error
+      records:
+      - path: dataset/tasks/kame-separate-counts-orphan-chain/analysis/bounded-behavior-comparison.yaml
+        sha256: 0d091fdfcc479b86e937c7e4354808fe0d59bc7988a8a1a741e125eee55c3aaf
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5354,7 +5389,7 @@ tasks:
       reason: the source-derived control reached a scored resource limit
       records:
       - path: dataset/tasks/linux-qspinlock/analysis/bounded-behavior-comparison.yaml
-        sha256: fa8ac1ec4ece57866790bdf2268324030017a713a382694abc818c489c2cc487
+        sha256: 93f510ab454b10b58ad75e4a81c0f3782e64e19826937c869b5a1429b771dc0b
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -5999,7 +6034,7 @@ tasks:
         sha256: 5fc90e410503ca092b9ba5ac6617d4214c8d67e862f1027c2b42ee1b00c1be5d
 - task_id: paxos-commit-protocol
   manifest_path: dataset/tasks/paxos-commit-protocol/hidden-eval-data/manifest.yaml
-  manifest_sha256: 69e498e518792c4409ebd967d6e24f91a8b91db42dcf8c182199af9336391816
+  manifest_sha256: 45a85314b333c220cc4c5c714a73eae7bbd6911a64b9e24b181b0142922f6123
   domain: distributed
   category: transactions_storage_replication_consistency
   split: unassigned
@@ -6010,7 +6045,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/paxos-commit-protocol/hidden-eval-data/manifest.yaml
-        sha256: 69e498e518792c4409ebd967d6e24f91a8b91db42dcf8c182199af9336391816
+        sha256: 45a85314b333c220cc4c5c714a73eae7bbd6911a64b9e24b181b0142922f6123
       - path: dataset/tasks/paxos-commit-protocol/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.cfg
@@ -6028,15 +6063,17 @@ tasks:
       - path: dataset/tasks/paxos-commit-protocol/analysis/bounded-execution.yaml
         sha256: 246b7aa2796c1d80f56435fd731a8ec977a743b16a60d04e089c9f6e8e3fec46
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/paxos-commit-protocol/analysis/bounded-behavior-comparison.yaml
+        sha256: 4eb6e567d8d2dd9b0c378a1f20f15c0ef68c032a00ef26469e60011ef80f27ca
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/paxos-commit-protocol/hidden-eval-data/manifest.yaml
-        sha256: 69e498e518792c4409ebd967d6e24f91a8b91db42dcf8c182199af9336391816
+        sha256: 45a85314b333c220cc4c5c714a73eae7bbd6911a64b9e24b181b0142922f6123
       - path: dataset/tasks/paxos-commit-protocol/task-input/prompt.md
         sha256: 7c64fda6d7c0f7d734b68e35c326b823dbe28f3d98ec3e4b195fbea258d28575
       - path: dataset/tasks/paxos-commit-protocol/task-input/interface.yaml
@@ -7557,7 +7594,7 @@ tasks:
         sha256: 0e57432ed2694b4c7c0b9805f4ed0ea186e045d8d2600e3f01508bb033395831
 - task_id: scalecube-self-electing-quorum
   manifest_path: dataset/tasks/scalecube-self-electing-quorum/hidden-eval-data/manifest.yaml
-  manifest_sha256: b92b70069fc3b596fe0334d0a8186599f7f7e6bceb19fa3eea6297542bebbc87
+  manifest_sha256: ff7d1db118ec7eb0b9670d87c32ef7f744bda5616bfe3dcf7cc4ab346c407fc4
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -7568,7 +7605,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/scalecube-self-electing-quorum/hidden-eval-data/manifest.yaml
-        sha256: b92b70069fc3b596fe0334d0a8186599f7f7e6bceb19fa3eea6297542bebbc87
+        sha256: ff7d1db118ec7eb0b9670d87c32ef7f744bda5616bfe3dcf7cc4ab346c407fc4
       - path: dataset/tasks/scalecube-self-electing-quorum/upstream/LICENSE
         sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
       - path: dataset/tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/README.md
@@ -7584,15 +7621,17 @@ tasks:
       - path: dataset/tasks/scalecube-self-electing-quorum/analysis/bounded-execution.yaml
         sha256: 9c16bd005bf9f1dc76c9bb950a2ffb5fea7c7e935814282e97e4d4b4a1c66368
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/scalecube-self-electing-quorum/analysis/bounded-behavior-comparison.yaml
+        sha256: 1e9bc7815d7b6d15482486c3d61c9597080d073f660ccd64c0ffadfe9918d971
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/scalecube-self-electing-quorum/hidden-eval-data/manifest.yaml
-        sha256: b92b70069fc3b596fe0334d0a8186599f7f7e6bceb19fa3eea6297542bebbc87
+        sha256: ff7d1db118ec7eb0b9670d87c32ef7f744bda5616bfe3dcf7cc4ab346c407fc4
       - path: dataset/tasks/scalecube-self-electing-quorum/task-input/prompt.md
         sha256: 01bfd2923fb4ec61aab361b1956ad000e8bee34c203fb6a9c9b6ef5569667b49
       - path: dataset/tasks/scalecube-self-electing-quorum/task-input/interface.yaml
@@ -7882,7 +7921,7 @@ tasks:
         sha256: fc0843d387a3d58dd22c3d42a0a928abba8436ffc9948cc7e9481992b454f8f1
 - task_id: serverbox-mcsp-queue
   manifest_path: dataset/tasks/serverbox-mcsp-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: 82b12f4feaa2b3e619fbec94a07a1464d475b70ac2c119254ffccb4bdec289a6
+  manifest_sha256: 0586b1735a7e86ac26a9eb03ecbd9023a2e4274f0864705891b370a8c644b061
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -7893,7 +7932,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/serverbox-mcsp-queue/hidden-eval-data/manifest.yaml
-        sha256: 82b12f4feaa2b3e619fbec94a07a1464d475b70ac2c119254ffccb4bdec289a6
+        sha256: 0586b1735a7e86ac26a9eb03ecbd9023a2e4274f0864705891b370a8c644b061
       - path: dataset/tasks/serverbox-mcsp-queue/upstream/LICENSE
         sha256: b5abadf9dec71cd462b67a653bae7b8d9c2c91d475b366bdb4520c6fbf307a15
       - path: dataset/tasks/serverbox-mcsp-queue/upstream/README.md
@@ -7909,15 +7948,17 @@ tasks:
       - path: dataset/tasks/serverbox-mcsp-queue/analysis/bounded-execution.yaml
         sha256: 08d37af155bf0aaab035af312bfd164f04bda30b25c5f2020195ef31173a7679
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/serverbox-mcsp-queue/analysis/bounded-behavior-comparison.yaml
+        sha256: d8e456f6e263b4f29c50a5e17605344947ce2affd0e987dfeef0a9b25cfb0453
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/serverbox-mcsp-queue/hidden-eval-data/manifest.yaml
-        sha256: 82b12f4feaa2b3e619fbec94a07a1464d475b70ac2c119254ffccb4bdec289a6
+        sha256: 0586b1735a7e86ac26a9eb03ecbd9023a2e4274f0864705891b370a8c644b061
       - path: dataset/tasks/serverbox-mcsp-queue/task-input/prompt.md
         sha256: c2bc07d0e2f0a5eb2fd37ade7fd2f5d8c9d99ea43248ee21075b54910b296b9e
       - path: dataset/tasks/serverbox-mcsp-queue/task-input/interface.yaml
@@ -8945,7 +8986,7 @@ tasks:
       reason: the source-derived control passed both behavior directions
       records:
       - path: dataset/tasks/unodb-olc-upsert-erase/analysis/bounded-behavior-comparison.yaml
-        sha256: 3b3a999c64c45b26a53285ad1fc310b69a0ebea66e3782ec948019b58ed0d751
+        sha256: 13c2d4edd82db05935211cef87227d38a1e383ec38455a2bfc8b8b855e3deb10
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
@@ -9304,7 +9345,7 @@ tasks:
         sha256: a324291232a2ae3f93fdf33d31f61bc0a693f332b694f04b353eb6d89a05905e
 - task_id: wasp-bracha-reliable-broadcast
   manifest_path: dataset/tasks/wasp-bracha-reliable-broadcast/hidden-eval-data/manifest.yaml
-  manifest_sha256: 6085eabf865a1894cbdcfbabff6956bc999b337a6be20cba3ab69a91af1ce272
+  manifest_sha256: ea603dd6b1422a4e4c4dc76b224acdbf9c27f6ec3c270a2a7edf8aef155f0187
   domain: distributed
   category: byzantine_agreement_broadcast
   split: unassigned
@@ -9315,7 +9356,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/hidden-eval-data/manifest.yaml
-        sha256: 6085eabf865a1894cbdcfbabff6956bc999b337a6be20cba3ab69a91af1ce272
+        sha256: ea603dd6b1422a4e4c4dc76b224acdbf9c27f6ec3c270a2a7edf8aef155f0187
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/upstream/LICENSE
         sha256: 6505dd0c52c1e1d7c9232d335d52941339003eed4102023fc280ca29f1e4f4ec
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/upstream/README.md
@@ -9331,15 +9372,17 @@ tasks:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/analysis/bounded-execution.yaml
         sha256: 0b0e4bdd3812261038157a3862e20bfda6e1177fc58e00ba14de38d1b69cdcf6
     bounded_behavior_comparison:
-      state: unknown
-      reason: a bounded behavior comparison is not recorded
-      records: []
+      state: satisfied
+      reason: the source-derived control passed both behavior directions
+      records:
+      - path: dataset/tasks/wasp-bracha-reliable-broadcast/analysis/bounded-behavior-comparison.yaml
+        sha256: 67cb89159db478d41225c7350bb447d3abfb63c0d478595403393781f8a68990
     task_definition:
       state: satisfied
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/hidden-eval-data/manifest.yaml
-        sha256: 6085eabf865a1894cbdcfbabff6956bc999b337a6be20cba3ab69a91af1ce272
+        sha256: ea603dd6b1422a4e4c4dc76b224acdbf9c27f6ec3c270a2a7edf8aef155f0187
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/task-input/prompt.md
         sha256: 6f8261c20f3e57f9092232a5eb3af9bd8c1f23258c5c48134c7075c3da101fcc
       - path: dataset/tasks/wasp-bracha-reliable-broadcast/task-input/interface.yaml

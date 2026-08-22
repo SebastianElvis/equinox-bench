@@ -9,8 +9,8 @@ package writes there. `tla_agent_bench` and `tla_dataset_curator` produce the
 experimental results that this package reads. Nothing in either package
 depends on this one.
 
-`cli` exposes the `tlaanalysis` command. One other module answers one question:
+`cli` exposes the `tlaanalysis` command. Each module answers one question:
 `families` for the protocol split, `structure` for the candidate modules,
-`inventory` for the source tables, `macros` for every printed number, and
-`figures` for the artwork.
+`inventory` for the source tables, `rq3_repeat` for the repeated-execution
+study, `macros` for every printed number, and `figures` for the artwork.
 """

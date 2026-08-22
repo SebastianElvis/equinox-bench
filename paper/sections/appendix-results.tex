@@ -162,7 +162,6 @@ evaluation set distinct. Each family rate in Figure~\ref{fig:protocol-families}
 uses all planned tasks in that family for one configuration.
 
 \input{tables/task-families}
-
 \subsection{RQ3: Repeated-attempt outcomes}
 \label{sec:appendix-rq3}
 
@@ -199,3 +198,48 @@ groups. The corresponding counts are \OpusStableZeroPassGroups{} of
 \SonnetZeroPassGroups{} for Sonnet. These counts use all \TaskCount{} planned
 task groups for each configuration. The record reports evaluator errors
 separately.
+
+\paragraph{Focused confirmation experiment.}
+Table~\ref{tab:rq3-repeat} reports the two baseline strata of the focused Sol
+experiment.
+
+\begin{table}[H]
+\centering
+\caption{Outcomes for the focused RQ3 strata.}
+\label{tab:rq3-repeat}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Baseline stratum & Tasks & Evaluable & Consistent gate \\
+\midrule
+Stable gate & \RQThreeStableGateTasks & \RQThreeStableGateEvaluableTasks &
+  \RQThreeRepeatedOriginalGateTasks \\
+Mixed gate & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
+  \RQThreeConvergedGateTasks \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stable-gate count requires every failed confirmation execution to stop at
+the original baseline gate. The mixed-gate count requires every failed
+confirmation execution to stop at one gate. Both counts require at least two
+failed confirmation executions. Across both strata,
+\RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{}
+tasks pass at least once.
+
+Across both strata, \RQThreeEquivalenceRuns{} executions reach both behavior
+checks. All fail the extra-behavior check, and
+\RQThreeRequiredBehaviorFailures{} also fail the required-behavior check.
+
+The frozen plan binds each task package digest. The public confirmation rows
+lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts. The
+result record reports this count instead of assuming that each row contains a
+digest.
+
+\subsection{Record status}
+
+The released record binds the public source commit and the raw-result commit.
+It contains the complete process, retry, control, analysis, and audit records
+for all four configurations. The audit validates all four configuration roots
+together. The separate RQ3 result record binds the frozen plan, the baseline
+record, and the confirmation record by hash.

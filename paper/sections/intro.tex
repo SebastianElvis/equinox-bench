@@ -66,7 +66,7 @@ release the tasks, submissions, evaluator controls, and privacy-safe records so
 that other work can reproduce and extend the study.
 
 \paragraph{What we learn (Section~\ref{sec:results}).}
-Three findings define the empirical result. First, semantic success remains
+Four findings define the empirical result. First, semantic success remains
 low after three attempts. Pass@3 ranges from \SonnetPassAtK\% to
 \OpusPassAtK\% across the four configurations. Second, nontrivial execution
 accepts \MultipleStateRate\% of eligible attempts, while bounded equivalence
@@ -74,6 +74,10 @@ accepts only \EquivalenceRate\%. Execution therefore substantially
 overestimates correctness. Third, successes concentrate on a shared task set.
 At least one configuration solves \UnionPassTasks{} tasks, all four solve
 \TasksSolvedByFourConfigurations{}, and no configuration solves
-\NeverPassTasks{}. These values describe the fixed benchmark and tested
+\NeverPassTasks{}. Fourth, repeated execution does not close the gap. None of
+\RQThreeTasks{} selected Sol failures passes across
+\RQThreeConfirmationRuns{} new executions, and all
+\RQThreeEquivalenceRuns{} executions that reach behavior evaluation fail the
+extra-behavior check. These values describe the fixed benchmark and tested
 configurations. They do not rank model families or estimate performance over
 all protocols.

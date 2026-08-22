@@ -184,12 +184,30 @@ def test_behavior_comparison_records_have_the_expected_task_set() -> None:
         ).is_file()
     }
     assert legacy == {
+        "alexander-dual-writes-vector-clock",
+        "armonik-object-processing-2",
+        "armonik-session-processing-1",
         "asynchronous-termination-abstraction",
+        "asyncio-lock-cancel-holder-bug",
+        "asyncio-lock-canceled-waiter-bug",
+        "asyncio-lock-canceled-waiter-fix",
+        "authenticated-byzantine-broadcast",
+        "azure-cow-btree-crash-consistency",
         "bosco-one-step-core",
+        "bounded-btree-operations",
+        "chameneos-concurrency-game",
         "disruptor-mpmc",
         "disruptor-spmc",
+        "fortress-rollback-input-queue",
+        "hazmat-secret-store-recovery",
+        "kame-chunk-allocation",
+        "kame-separate-counts-orphan-chain",
         "linux-qspinlock",
+        "paxos-commit-protocol",
+        "scalecube-self-electing-quorum",
+        "serverbox-mcsp-queue",
         "unodb-olc-upsert-erase",
+        "wasp-bracha-reliable-broadcast",
     }
 
 

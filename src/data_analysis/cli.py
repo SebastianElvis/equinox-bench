@@ -13,7 +13,9 @@ import json
 import sys
 from pathlib import Path
 
-from tla_agent_bench.io import sha256_file
+import yaml
+
+from tla_agent_bench.io import directory_digest, sha256_file
 from tla_dataset_curator.source_inventory import collect_packages
 
 from .inventory import (
@@ -26,6 +28,7 @@ from .inventory import (
 from .macros import RECORD_INPUTS, generate, load_record
 from .pass3_checkpoint import render_macros as render_pass3_macros
 from .pass3_checkpoint import summarize as summarize_pass3
+from .rq3_repeat import analyze_rq3_repeat, plan_rq3_repeat
 from .structure import analyze_candidate_structure
 
 
@@ -88,6 +91,63 @@ def _pass3_checkpoint(args: argparse.Namespace) -> int:
     )
     args.output_macros.parent.mkdir(parents=True, exist_ok=True)
     args.output_macros.write_text(render_pass3_macros(summary), encoding="utf-8")
+    return 0
+
+
+def _write_json(path: Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _rq3_plan(args: argparse.Namespace) -> int:
+    baseline = load_record(args.baseline)
+    eligible_task_ids = None
+    task_digests = None
+    metadata_sha256 = None
+    if args.dataset_metadata is not None:
+        metadata = yaml.safe_load(args.dataset_metadata.read_text(encoding="utf-8"))
+        eligible_task_ids = {
+            str(task["task_id"])
+            for task in metadata["tasks"]
+            if task["properties"]["bounded_behavior_comparison"]["state"]
+            == "satisfied"
+        }
+        metadata_sha256 = sha256_file(args.dataset_metadata)
+        task_digests = {
+            task_id: directory_digest(args.dataset_root / "tasks" / task_id)
+            for task_id in eligible_task_ids
+        }
+    plan = plan_rq3_repeat(
+        baseline,
+        baseline_sha256=sha256_file(args.baseline),
+        model=args.model,
+        stable_tasks=args.stable_tasks,
+        mixed_tasks=args.mixed_tasks,
+        confirmation_attempts=args.confirmation_attempts,
+        selection_seed=args.selection_seed,
+        eligible_task_ids=eligible_task_ids,
+        dataset_metadata_sha256=metadata_sha256,
+        confirmation_task_digests=task_digests,
+        confirmation_evaluator_image=args.evaluator_image,
+        confirmation_evaluator_version=args.evaluator_version,
+    )
+    _write_json(args.output, plan)
+    return 0
+
+
+def _rq3_results(args: argparse.Namespace) -> int:
+    results = analyze_rq3_repeat(
+        load_record(args.plan),
+        load_record(args.baseline),
+        load_record(args.confirmation),
+        plan_sha256=sha256_file(args.plan),
+        baseline_sha256=sha256_file(args.baseline),
+        confirmation_sha256=sha256_file(args.confirmation),
+    )
+    _write_json(args.output, results)
     return 0
 
 
@@ -197,21 +257,9 @@ def _candidate_structure(args: argparse.Namespace) -> int:
 
 
 def _figure_rq3(args: argparse.Namespace) -> int:
-    from .figures import (
-        add_draft_claude_placeholders,
-        parse_rq3,
-        read_json,
-        render_rq3,
-    )
+    from .figures import parse_rq3, read_json, render_rq3
 
-    payload = read_json(args.runs, "evaluation runs")
-    if args.draft_claude_placeholders:
-        payload = add_draft_claude_placeholders(payload)
-    render_rq3(
-        parse_rq3(payload),
-        args.output,
-        draft_claude=args.draft_claude_placeholders,
-    )
+    render_rq3(parse_rq3(read_json(args.results, "RQ3 results")), args.output)
     return 0
 
 
@@ -264,6 +312,33 @@ def _parser() -> argparse.ArgumentParser:
     checkpoint.add_argument("--output-macros", type=Path, required=True)
     checkpoint.set_defaults(run=_pass3_checkpoint)
 
+    rq3_plan = sub.add_parser(
+        "rq3-plan",
+        help="select and freeze the focused RQ3 experiment",
+    )
+    rq3_plan.add_argument("--baseline", type=Path, required=True)
+    rq3_plan.add_argument("--output", type=Path, required=True)
+    rq3_plan.add_argument("--model", default="gpt-5.6-sol")
+    rq3_plan.add_argument("--stable-tasks", type=int, default=20)
+    rq3_plan.add_argument("--mixed-tasks", type=int, default=10)
+    rq3_plan.add_argument("--confirmation-attempts", type=int, default=10)
+    rq3_plan.add_argument("--selection-seed", type=int, default=20260821)
+    rq3_plan.add_argument("--dataset-metadata", type=Path)
+    rq3_plan.add_argument("--dataset-root", type=Path, default=Path("dataset"))
+    rq3_plan.add_argument("--evaluator-image")
+    rq3_plan.add_argument("--evaluator-version")
+    rq3_plan.set_defaults(run=_rq3_plan)
+
+    rq3_results = sub.add_parser(
+        "rq3-results",
+        help="analyze the focused RQ3 confirmation runs",
+    )
+    rq3_results.add_argument("--plan", type=Path, required=True)
+    rq3_results.add_argument("--baseline", type=Path, required=True)
+    rq3_results.add_argument("--confirmation", type=Path, required=True)
+    rq3_results.add_argument("--output", type=Path, required=True)
+    rq3_results.set_defaults(run=_rq3_results)
+
     effectiveness = sub.add_parser(
         "figure-effectiveness", help="write the effectiveness and efficiency figure"
     )
@@ -299,11 +374,14 @@ def _parser() -> argparse.ArgumentParser:
     check_survival.set_defaults(run=_figure_check_survival)
 
     rq3_figure = sub.add_parser(
-        "figure-rq3", help="write the RQ3 budget and behavior figure"
+        "figure-rq3", help="write the focused repeated-execution figure"
     )
-    rq3_figure.add_argument("--runs", type=Path, required=True)
+    rq3_figure.add_argument(
+        "--results",
+        type=Path,
+        default=RECORDS / "rq3-repeat-results.json",
+    )
     rq3_figure.add_argument("--output", type=Path, required=True)
-    rq3_figure.add_argument("--draft-claude-placeholders", action="store_true")
     rq3_figure.set_defaults(run=_figure_rq3)
 
     repeat_robustness = sub.add_parser(

@@ -36,7 +36,11 @@ one feature at a time can test a cause.
 \paragraph{Repeated attempts do not remove the failures.}
 Of \AttemptGroups{} configuration--task groups, \ZeroPassGroups{} have no
 successful attempt, and \StableZeroPassGroups{} of these fail the same check
-first in all three attempts. Independent samples from one configuration repeat
+first in all three attempts. The focused Sol experiment repeats this result
+with new executions: none of \RQThreeTasks{} selected baseline failures passes
+across \RQThreeConfirmationRuns{} new executions, and all
+\RQThreeEquivalenceRuns{} executions that reach behavior evaluation fail the
+extra-behavior check. Independent samples from one configuration repeat
 one error, so an agent needs a different signal. The two inclusion directions
 supply one: a system can report whether a candidate omits required behavior,
 admits forbidden behavior, or does both. Future work can give this directional

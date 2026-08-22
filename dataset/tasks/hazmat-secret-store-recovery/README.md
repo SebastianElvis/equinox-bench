@@ -39,14 +39,14 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
-| `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
+| `bounded_behavior_comparison` | `satisfied` | the source-derived control passed both behavior directions. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
+- The current dataset-property records have no recorded gap.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

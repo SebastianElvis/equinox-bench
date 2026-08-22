@@ -7,7 +7,7 @@ rather than writing a macro that two records disagree on.
 
 The macros group by research question. RQ1 reads the run table and the process
 record. RQ2 reads the task features and the protocol families. RQ3 reads the
-token totals, the termination records, and the two behavior checks.
+focused repeated-execution result record.
 """
 
 from __future__ import annotations
@@ -65,6 +65,7 @@ RECORD_INPUTS = {
     "structure": "clean-candidate-structure.json",
     "positive_controls": "reference-calibration.json",
     "negative_controls": "behavior-control-calibration.json",
+    "rq3_repeat": "rq3-repeat-results.json",
 }
 
 
@@ -109,6 +110,145 @@ def _format_number(value: float) -> str:
 
 def _macro(name: str, value: object) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}"
+
+
+def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
+    """Return macros from one complete RQ3 repeat result record."""
+
+    if record.get("schema_version") != "1.0":
+        raise ValueError("the RQ3 repeat schema version is not 1.0")
+    if record.get("kind") != "rq3_repeat_experiment_results":
+        raise ValueError("the RQ3 repeat record has an incorrect kind")
+
+    overall = _mapping(record.get("overall"), "RQ3 repeat overall")
+    strata = _mapping(record.get("by_stratum"), "RQ3 repeat by_stratum")
+    stable = _mapping(strata.get("stable_gate"), "RQ3 stable_gate")
+    mixed = _mapping(strata.get("mixed_gate"), "RQ3 mixed_gate")
+    equivalence = _mapping(
+        overall.get("equivalence_stage"), "RQ3 overall.equivalence_stage"
+    )
+    outcomes = _mapping(
+        overall.get("outcome_class_counts"), "RQ3 overall.outcome_class_counts"
+    )
+    values = {
+        "RQThreeTasks": _integer(overall.get("tasks"), "RQ3 overall.tasks"),
+        "RQThreeConfirmationAttempts": _integer(
+            record.get("confirmation_attempts"), "RQ3 confirmation_attempts"
+        ),
+        "RQThreeRepeatedFailureTasks": _integer(
+            overall.get("repeated_failure_tasks"),
+            "RQ3 overall.repeated_failure_tasks",
+        ),
+        "RQThreeRecoveredTasks": _integer(
+            overall.get("recovered_tasks"), "RQ3 overall.recovered_tasks"
+        ),
+        "RQThreeStableGateTasks": _integer(
+            stable.get("tasks"), "RQ3 stable_gate.tasks"
+        ),
+        "RQThreeStableGateEvaluableTasks": _integer(
+            stable.get("gate_evaluable_tasks"),
+            "RQ3 stable_gate.gate_evaluable_tasks",
+        ),
+        "RQThreeRepeatedOriginalGateTasks": _integer(
+            stable.get("repeated_original_gate_tasks"),
+            "RQ3 stable_gate.repeated_original_gate_tasks",
+        ),
+        "RQThreeMixedGateTasks": _integer(
+            mixed.get("tasks"), "RQ3 mixed_gate.tasks"
+        ),
+        "RQThreeMixedGateEvaluableTasks": _integer(
+            mixed.get("gate_evaluable_tasks"),
+            "RQ3 mixed_gate.gate_evaluable_tasks",
+        ),
+        "RQThreeConvergedGateTasks": _integer(
+            mixed.get("converged_gate_tasks"),
+            "RQ3 mixed_gate.converged_gate_tasks",
+        ),
+        "RQThreeConfirmationRuns": sum(
+            _integer(count, "RQ3 outcome count") for count in outcomes.values()
+        ),
+        "RQThreeIdenticalOutcomeTasks": _integer(
+            overall.get("identical_outcome_tasks"),
+            "RQ3 overall.identical_outcome_tasks",
+        ),
+        "RQThreeEquivalenceRuns": _integer(
+            equivalence.get("runs"), "RQ3 overall.equivalence_stage.runs"
+        ),
+        "RQThreeExtraBehaviorFailures": _integer(
+            equivalence.get("extra_behavior_failures"),
+            "RQ3 overall.equivalence_stage.extra_behavior_failures",
+        ),
+        "RQThreeRequiredBehaviorFailures": _integer(
+            equivalence.get("required_behavior_failures"),
+            "RQ3 overall.equivalence_stage.required_behavior_failures",
+        ),
+        "RQThreeExtraBehaviorOnlyRuns": _integer(
+            outcomes.get("extra-behavior check fails", 0),
+            "RQ3 overall.outcome_class_counts",
+        ),
+        "RQThreeInvalidSubmissions": _integer(
+            outcomes.get("invalid submission", 0),
+            "RQ3 overall.outcome_class_counts",
+        ),
+        "RQThreeBuildFailures": _integer(
+            outcomes.get("build fails", 0),
+            "RQ3 overall.outcome_class_counts",
+        ),
+        "RQThreeExecutionFailures": _integer(
+            outcomes.get("execution fails", 0),
+            "RQ3 overall.outcome_class_counts",
+        ),
+        "RQThreeUnverifiedTaskDigests": _integer(
+            record.get("unverified_task_digest_attempts"),
+            "RQ3 unverified_task_digest_attempts",
+        ),
+    }
+    if any(value < 0 for value in values.values()):
+        raise ValueError("the RQ3 repeat record contains a negative count")
+    if values["RQThreeConfirmationAttempts"] < 1:
+        raise ValueError("the RQ3 repeat attempt count must be positive")
+    if (
+        values["RQThreeRepeatedFailureTasks"]
+        + values["RQThreeRecoveredTasks"]
+        != values["RQThreeTasks"]
+    ):
+        raise ValueError("the RQ3 outcome counts do not cover the tasks")
+    if (
+        values["RQThreeStableGateTasks"] + values["RQThreeMixedGateTasks"]
+        != values["RQThreeTasks"]
+    ):
+        raise ValueError("the RQ3 strata do not cover the tasks")
+    if (
+        values["RQThreeStableGateEvaluableTasks"]
+        > values["RQThreeStableGateTasks"]
+        or values["RQThreeMixedGateEvaluableTasks"]
+        > values["RQThreeMixedGateTasks"]
+        or values["RQThreeRepeatedOriginalGateTasks"]
+        > values["RQThreeStableGateEvaluableTasks"]
+        or values["RQThreeConvergedGateTasks"]
+        > values["RQThreeMixedGateEvaluableTasks"]
+    ):
+        raise ValueError("an RQ3 gate count exceeds its denominator")
+    runs = values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
+    if values["RQThreeConfirmationRuns"] != runs:
+        raise ValueError("the RQ3 outcome classes do not cover the attempts")
+    if values["RQThreeEquivalenceRuns"] > runs:
+        raise ValueError("the RQ3 equivalence run count exceeds the attempt count")
+    if (
+        values["RQThreeExtraBehaviorFailures"] > values["RQThreeEquivalenceRuns"]
+        or values["RQThreeRequiredBehaviorFailures"]
+        > values["RQThreeEquivalenceRuns"]
+        or values["RQThreeExtraBehaviorOnlyRuns"]
+        > values["RQThreeExtraBehaviorFailures"]
+    ):
+        raise ValueError("an RQ3 equivalence count exceeds its denominator")
+    if values["RQThreeIdenticalOutcomeTasks"] > values["RQThreeTasks"]:
+        raise ValueError("the RQ3 identical outcome count exceeds the task count")
+    if values["RQThreeUnverifiedTaskDigests"] > (
+        values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
+    ):
+        raise ValueError("the RQ3 digest count exceeds the attempt count")
+    return [_macro(name, value) for name, value in values.items()]
 
 
 def _official_pass(record: dict[str, Any]) -> bool:
@@ -315,6 +455,7 @@ def generate(
     structure: dict[str, Any],
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
+    rq3_repeat: dict[str, Any],
     preview: bool = False,
 ) -> str:
     """Return a validated LaTe macro file.
@@ -1288,5 +1429,7 @@ def generate(
             sum(record.stable_zero_pass for record in repeat.values()),
         )
     )
+
+    lines.extend(_rq3_repeat_macros(rq3_repeat))
 
     return "\n".join(lines) + "\n"

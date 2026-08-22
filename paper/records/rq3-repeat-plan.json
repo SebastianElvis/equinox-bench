@@ -1,0 +1,264 @@
+{
+  "baseline_attempts": 3,
+  "baseline_runs_sha256": "3890e262dfabfc210177fb6503b5f36a867fca27aee91dbb2a80d94511b0a55a",
+  "configuration": {
+    "agent": "codex",
+    "cli_version": "codex-cli 0.145.0",
+    "limits": {
+      "cpus": 8,
+      "memory_gb": 16,
+      "token_limit": 20000000,
+      "tool_call_limit": 300,
+      "wall_time_seconds": 5400
+    },
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "max",
+    "token_enforcement": "post_hoc"
+  },
+  "confirmation_attempts": 10,
+  "confirmation_evaluator_image": "tla-agent-bench:rq3-strict@sha256:fd9c0ff3148306c8a986ea2d287daba605e52b5d2e7aeee6e6bb6fd3081a0862",
+  "confirmation_evaluator_version": "0.1.0",
+  "confirmation_seeds": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "confirmation_task_digests": {
+    "alexander-dual-writes-vector-clock": "sha256:19c8ddcd2500165fbe01de5f665f28ba107679cc6af4681c77894694ccae4415",
+    "asyncio-lock-cancel-holder-bug": "sha256:38a8287cd269f0be681bca5a1355bc77793ede9af16946533791d8b8b4cb8074",
+    "asyncio-lock-canceled-waiter-bug": "sha256:83296029dacc38d07a2629e2c3203f45605528eb449523709b99876586cedb0d",
+    "asyncio-lock-canceled-waiter-fix": "sha256:00990b5aedf0cbd0aef0e943e396cd3942d6a14e5ab8e29a83c04470010dab03",
+    "authenticated-byzantine-broadcast": "sha256:838bd466d4181ed0c8bd1240832642c744c2a39bff9856d0ea041f6078667c2c",
+    "fortress-rollback-input-queue": "sha256:8d2e56bd6f34cec87739bd3de0c86107f55c5601aac85ca9400d3d8a670091c4",
+    "hazmat-secret-store-recovery": "sha256:9e5eeacebee3e1f009e9c3e5be93c995b86e70620383f39764249bebed712884",
+    "paxos-commit-protocol": "sha256:ece7499a060f5065d337bb52dc13d833b4581a257fb591dd3d9a2c6172a0e10f",
+    "scalecube-self-electing-quorum": "sha256:b4f47e1481ec28a6fdb4ff0f61a17bea83a32c394c70a6c6e03982d2fa4c6e59",
+    "serverbox-mcsp-queue": "sha256:702e8c6b9a06edd4961792751a5eb00ea0ba951defb690c5469acd62ab0d7088",
+    "wasp-bracha-reliable-broadcast": "sha256:a73a7c756551d65e0e48e37ffeeb9c9c3013c21194d2761d93c85d9dff2db30f"
+  },
+  "eligibility": {
+    "bounded_behavior_comparison": "satisfied",
+    "dataset_metadata_sha256": "86cf6d9c6ce3caad61659effeac4a5abe378c7af82228a2129e6992ea35b4935"
+  },
+  "expected_run_count": 110,
+  "kind": "rq3_repeat_experiment_plan",
+  "population": {
+    "mixed_gate_tasks": 3,
+    "stable_gate_tasks": 8,
+    "zero_pass_tasks": 11
+  },
+  "question": "Do failures repeat across attempts, and do repeated failures occur at the same evaluation gate?",
+  "schema_version": "1.0",
+  "selected_task_count": 11,
+  "selection_method": "Balance rejection patterns first and protocol categories second. Use the selection seed to break ties.",
+  "selection_seed": 20260821,
+  "status": "frozen",
+  "strata": {
+    "mixed_gate": {
+      "population_tasks": 3,
+      "selected_tasks": [
+        {
+          "baseline_rejections": [
+            "execution",
+            "execution",
+            "invalid submission"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "election_membership_clocks_snapshots_termination",
+          "stable_gate": false,
+          "task": "alexander-dual-writes-vector-clock",
+          "task_digest": "sha256:b196fc697b1e10898e1f9d990eff61d227f936c36612eae8288901a48eab2b95"
+        },
+        {
+          "baseline_rejections": [
+            "execution",
+            "extra_behavior",
+            "extra_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "mutual_exclusion_locks",
+          "stable_gate": false,
+          "task": "asyncio-lock-canceled-waiter-bug",
+          "task_digest": "sha256:8134d6403d76d2767d611893790cf66d84b35c36d0cdd15be0249041f71a4374"
+        },
+        {
+          "baseline_rejections": [
+            "required_behavior",
+            "package_build",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "byzantine_agreement_broadcast",
+          "stable_gate": false,
+          "task": "authenticated-byzantine-broadcast",
+          "task_digest": "sha256:fb3d55a50df02c4f1b61e3ff68eeb64394e86df91618649b3f7977507e4bc662"
+        }
+      ]
+    },
+    "stable_gate": {
+      "population_tasks": 8,
+      "selected_tasks": [
+        {
+          "baseline_rejections": [
+            "extra_behavior",
+            "extra_behavior",
+            "extra_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "mutual_exclusion_locks",
+          "stable_gate": true,
+          "task": "asyncio-lock-cancel-holder-bug",
+          "task_digest": "sha256:76326eca7aedef79b39db9b9b3f6102fff2596bf71cd0d225f20586e86ead717"
+        },
+        {
+          "baseline_rejections": [
+            "extra_behavior",
+            "extra_behavior",
+            "extra_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "mutual_exclusion_locks",
+          "stable_gate": true,
+          "task": "asyncio-lock-canceled-waiter-fix",
+          "task_digest": "sha256:ef6ad07debfc64f60fec6063fed3c6fa4d3bd881a544401d1b085656a3e24e9e"
+        },
+        {
+          "baseline_rejections": [
+            "required_behavior",
+            "required_behavior",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "concurrent_data_structures",
+          "stable_gate": true,
+          "task": "fortress-rollback-input-queue",
+          "task_digest": "sha256:7ab5407d02de181abbc9da6d15a266b6e1a42e31dfa62e5ef6523d8a5bf35412"
+        },
+        {
+          "baseline_rejections": [
+            "extra_behavior",
+            "extra_behavior",
+            "extra_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "concurrent_transactions_misc",
+          "stable_gate": true,
+          "task": "hazmat-secret-store-recovery",
+          "task_digest": "sha256:6e42c5dde51d0e7d621ad6d7264a40066d8f83700c405e784df5a86ee1615c8b"
+        },
+        {
+          "baseline_rejections": [
+            "required_behavior",
+            "required_behavior",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "transactions_storage_replication_consistency",
+          "stable_gate": true,
+          "task": "paxos-commit-protocol",
+          "task_digest": "sha256:cc6551fdee1e214c337a5f7671d42335ff547a13fd4a285bf46eeea55eae4f8f"
+        },
+        {
+          "baseline_rejections": [
+            "extra_behavior",
+            "extra_behavior",
+            "extra_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "reconfiguration_topology_coordination",
+          "stable_gate": true,
+          "task": "scalecube-self-electing-quorum",
+          "task_digest": "sha256:6af68549a8ad98b191980ff7be716c1694fef56dac321490ebd288701a19c5e2"
+        },
+        {
+          "baseline_rejections": [
+            "required_behavior",
+            "required_behavior",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "concurrent_data_structures",
+          "stable_gate": true,
+          "task": "serverbox-mcsp-queue",
+          "task_digest": "sha256:da0ced89753f93a91fb31ede18615e58984c4dc38052117eec6c6aa69ff142b5"
+        },
+        {
+          "baseline_rejections": [
+            "package_build",
+            "package_build",
+            "package_build"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "byzantine_agreement_broadcast",
+          "stable_gate": true,
+          "task": "wasp-bracha-reliable-broadcast",
+          "task_digest": "sha256:f687963fb3432ebde0584e55432229298100f5b149e677ef8a72929f1e84f858"
+        }
+      ]
+    }
+  },
+  "task_ids": [
+    "alexander-dual-writes-vector-clock",
+    "asyncio-lock-cancel-holder-bug",
+    "asyncio-lock-canceled-waiter-bug",
+    "asyncio-lock-canceled-waiter-fix",
+    "authenticated-byzantine-broadcast",
+    "fortress-rollback-input-queue",
+    "hazmat-secret-store-recovery",
+    "paxos-commit-protocol",
+    "scalecube-self-electing-quorum",
+    "serverbox-mcsp-queue",
+    "wasp-bracha-reliable-broadcast"
+  ]
+}

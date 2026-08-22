@@ -10,6 +10,10 @@ attempts on each task. A criterion that stops after nontrivial execution accepts
 behavior directions. Pass@3 remains low: Sol reaches \SolPassAtK\%, Terra
 \TerraPassAtK\%, Opus \OpusPassAtK\%, and Sonnet \SonnetPassAtK\%. Success is
 also concentrated. At least one configuration solves \UnionPassTasks{} tasks,
-while no configuration solves the other \NeverPassTasks{}. Thus, executability
+while no configuration solves the other \NeverPassTasks{}. Repeated execution
+does not close this gap: in a focused Sol experiment, none of \RQThreeTasks{}
+selected baseline failures passes across \RQThreeConfirmationRuns{} new
+executions, and all \RQThreeEquivalenceRuns{} executions that reach behavior
+evaluation fail the extra-behavior check. Thus, executability
 substantially overstates semantic correctness, and the tested configurations
 share much of the same task difficulty.
