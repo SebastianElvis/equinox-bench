@@ -2251,7 +2251,7 @@ tasks:
         sha256: 9aec453a50bc68a2d9fea5e36aa66a4a8db474dcb5f2103f1544a1ece91ce577
 - task_id: chameneos-concurrency-game
   manifest_path: dataset/tasks/chameneos-concurrency-game/hidden-eval-data/manifest.yaml
-  manifest_sha256: b9b3019d619d96134a2404ba5ea374bc18b4ca0292d5af43cb9f28e877bdda13
+  manifest_sha256: e0434a4bff11de023ab9183d7d7787459cca5bad5122d7f9f2ac3640d10e8c8f
   domain: concurrent
   category: scheduling_work_stealing_barriers
   split: unassigned
@@ -2262,7 +2262,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/chameneos-concurrency-game/hidden-eval-data/manifest.yaml
-        sha256: b9b3019d619d96134a2404ba5ea374bc18b4ca0292d5af43cb9f28e877bdda13
+        sha256: e0434a4bff11de023ab9183d7d7787459cca5bad5122d7f9f2ac3640d10e8c8f
       - path: dataset/tasks/chameneos-concurrency-game/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.cfg
@@ -2279,8 +2279,7 @@ tasks:
         sha256: 0dd4a4492bd9b8efed6aeed5d18071dc6735aaaba2409b4126df96ea249c6c4a
     bounded_behavior_comparison:
       state: unknown
-      reason: the source-derived control did not pass all prerequisite gates or found
-        a mismatch or infrastructure error
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/chameneos-concurrency-game/analysis/bounded-behavior-comparison.yaml
         sha256: 61ed5a19a49be0f2c854a2230fc32d6a8e8bf697830d77822f7fb23d557d3686
@@ -2289,9 +2288,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/chameneos-concurrency-game/hidden-eval-data/manifest.yaml
-        sha256: b9b3019d619d96134a2404ba5ea374bc18b4ca0292d5af43cb9f28e877bdda13
+        sha256: e0434a4bff11de023ab9183d7d7787459cca5bad5122d7f9f2ac3640d10e8c8f
       - path: dataset/tasks/chameneos-concurrency-game/task-input/prompt.md
-        sha256: 7fcedee989d46f291f9a7996be9617c6d89c137b70a858a5e4ede279a7bd9176
+        sha256: c9ca0f5d6412adb925ae049de65fb231c72aaeb97ebec0ffb2001e8931f86c2e
       - path: dataset/tasks/chameneos-concurrency-game/task-input/interface.yaml
         sha256: 6d611a45a40ac4a6106ba1b65b4e80ca7c353ccb2879ab4d23496999400e3b7e
 - task_id: chang-roberts-apalache-instance
@@ -5594,7 +5593,7 @@ tasks:
         sha256: 584e77ca923b73d0663ced19106fdb62ee8aa7915f10656f63c7d3401690299f
 - task_id: mpmc-condition-variable-queue
   manifest_path: dataset/tasks/mpmc-condition-variable-queue/hidden-eval-data/manifest.yaml
-  manifest_sha256: 145f1698b41fbd05d4b443e5f768aa33178252f9841a01b1554e0ee34623cd55
+  manifest_sha256: da9ca7eea4891da9626e5cbe1b63ab65c04cb07b8450462cfb9a6dc1eb651dd2
   domain: concurrent
   category: concurrent_data_structures
   split: unassigned
@@ -5605,7 +5604,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/mpmc-condition-variable-queue/hidden-eval-data/manifest.yaml
-        sha256: 145f1698b41fbd05d4b443e5f768aa33178252f9841a01b1554e0ee34623cd55
+        sha256: da9ca7eea4891da9626e5cbe1b63ab65c04cb07b8450462cfb9a6dc1eb651dd2
       - path: dataset/tasks/mpmc-condition-variable-queue/upstream/LICENSE
         sha256: c4bacd0ee0cec1269ce3512d83ee73db15040b11478a7aca69dac1a0bb45788a
       - path: dataset/tasks/mpmc-condition-variable-queue/upstream/mpmc-queue/README.md
@@ -5629,9 +5628,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/mpmc-condition-variable-queue/hidden-eval-data/manifest.yaml
-        sha256: 145f1698b41fbd05d4b443e5f768aa33178252f9841a01b1554e0ee34623cd55
+        sha256: da9ca7eea4891da9626e5cbe1b63ab65c04cb07b8450462cfb9a6dc1eb651dd2
       - path: dataset/tasks/mpmc-condition-variable-queue/task-input/prompt.md
-        sha256: b785eb248394a6eb84797e3746db9f5e091fe38bb635bd842f2402e30469da8f
+        sha256: 210c15c66390ff77598bd15259ffdfd0c03efa6c21fb0d245e85fb912ab1f347
       - path: dataset/tasks/mpmc-condition-variable-queue/task-input/interface.yaml
         sha256: 2e1d0165decc704036a3595fd9f825bae3c1f99e6acd1ae1249670eade9d47b0
 - task_id: multiple-consumer-single-producer-queue
@@ -9089,7 +9088,7 @@ tasks:
         sha256: 0ba2c517119a337f10c45016dd7ff13a524cf09669ede90f63091e83ab97ccb5
 - task_id: voucher-transaction-lifecycle
   manifest_path: dataset/tasks/voucher-transaction-lifecycle/hidden-eval-data/manifest.yaml
-  manifest_sha256: 4d6895e22b6b352d027afb9a4abf55aee87f7104fbb7b22470367c32706b9ae8
+  manifest_sha256: 4c2ac8d533ccd146f0af61c509e04691cdc756792913ee15faea7913c2a53e4e
   domain: concurrent
   category: concurrent_transactions_misc
   split: unassigned
@@ -9100,7 +9099,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/voucher-transaction-lifecycle/hidden-eval-data/manifest.yaml
-        sha256: 4d6895e22b6b352d027afb9a4abf55aee87f7104fbb7b22470367c32706b9ae8
+        sha256: 4c2ac8d533ccd146f0af61c509e04691cdc756792913ee15faea7913c2a53e4e
       - path: dataset/tasks/voucher-transaction-lifecycle/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/README.md
@@ -9124,9 +9123,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/voucher-transaction-lifecycle/hidden-eval-data/manifest.yaml
-        sha256: 4d6895e22b6b352d027afb9a4abf55aee87f7104fbb7b22470367c32706b9ae8
+        sha256: 4c2ac8d533ccd146f0af61c509e04691cdc756792913ee15faea7913c2a53e4e
       - path: dataset/tasks/voucher-transaction-lifecycle/task-input/prompt.md
-        sha256: 3cd42b682aae952dfef41370a70665bf1206f443c6bf35307b1b6673f41f441c
+        sha256: 6f01da79214e8843de15a6a9bd295370e8ad23132772b2043cede32f9dd54e8d
       - path: dataset/tasks/voucher-transaction-lifecycle/task-input/interface.yaml
         sha256: 3a989230da85673238e4cbdf8b7b41122cc5e05a3c3365b3732acd121ad602f8
 - task_id: vsr-revisited
