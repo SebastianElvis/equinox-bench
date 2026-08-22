@@ -1,0 +1,43 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: kame-chunk-recycle-microscopic
+verdict: satisfied
+reason: prompt_matches_source
+explanation: >-
+  The source report defines the two-load lookup, reclaim and recycle window,
+  experimental controls, and stale-generation property. The source adapter
+  maps each public alias to the reviewed source declaration.
+mappings:
+- prompt: |-
+    Deallocation performs two separate unsynchronized loads: unit back-offset and
+    then allocator identity at the resulting base.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: Models the two unsynchronised `lookup_chunk` loads
+- prompt: Recycle may occur between them.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: across a reclaim+recycle
+- prompt: The faithful variant keeps the slot live through lookup.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: |-
+    under the *faithful* lookup ordering (bit cleared only after
+    the lookup resolves)
+- prompt: |-
+    The permissive variant allows reclaim during lookup and exposes the missing
+    generation check.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: no generation/identity check
+inputs:
+  source_record_sha256: 71a6d6af792affdb64fc28a610fdff0d9c405d8df52417174c0256f6c9f69b3e
+  prompt_sha256: 5ad696d7b433b4d7bbdb75ce6f02fbe680a568d0bc96038ab1a5309a61852b42
+  interface_sha256: 0a12e9b9121336e39fc9af131eebcd34a4725eb671d5941cd246f8dc44b91476
+  source_adapter_sha256: 7c799d665a54e198757addcd4b6c6f4a938b0cb8ea2828a2e343104df01bd7e6
+  behavior_config_sha256: c22c0359ad3f1a364fd4870245e21951b40b621470a91a0be641603829814d28
+  source_documents:
+  - path: upstream/kamepoolalloc/LICENSE-APACHE-2.0
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - path: upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+  - path: upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+  - path: upstream/kamepoolalloc/tests/tlaplus/README.md
+    sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457

@@ -19,9 +19,9 @@ summary:
     not_satisfied: 0
     unknown: 207
   task_definition:
-    satisfied: 7
+    satisfied: 12
     not_satisfied: 22
-    unknown: 178
+    unknown: 173
 tasks:
 - task_id: abstract-thread-barrier
   manifest_path: dataset/tasks/abstract-thread-barrier/hidden-eval-data/manifest.yaml
@@ -4823,7 +4823,7 @@ tasks:
         sha256: 4cf48b65ad39f94f5ffb8718ac6b000e2c07a06213fd81c22ffb8a864ed4ff1a
 - task_id: kame-chunk-allocation
   manifest_path: dataset/tasks/kame-chunk-allocation/hidden-eval-data/manifest.yaml
-  manifest_sha256: c5b5a9388de6ebf33f078ebc4d4dfff47381af1f33539d83c8906e17e449cfa2
+  manifest_sha256: 77bcc978386dcda2961bb6bcf7c6b1d66cc87cf8b1285e2e18142c682a24576e
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -4834,7 +4834,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/kame-chunk-allocation/hidden-eval-data/manifest.yaml
-        sha256: c5b5a9388de6ebf33f078ebc4d4dfff47381af1f33539d83c8906e17e449cfa2
+        sha256: 77bcc978386dcda2961bb6bcf7c6b1d66cc87cf8b1285e2e18142c682a24576e
       - path: dataset/tasks/kame-chunk-allocation/upstream/kamepoolalloc/LICENSE
         sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
       - path: dataset/tasks/kame-chunk-allocation/upstream/kamepoolalloc/LICENSE-APACHE-2.0
@@ -4862,15 +4862,17 @@ tasks:
       - path: dataset/tasks/kame-chunk-allocation/analysis/bounded-behavior-comparison.yaml
         sha256: 81435a3051d53014a24f49908a31844b005e9fda445fb8bd58caf51facffc809
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: satisfied
+      reason: the current prompt-to-source audit is satisfied
       records:
       - path: dataset/tasks/kame-chunk-allocation/hidden-eval-data/manifest.yaml
-        sha256: c5b5a9388de6ebf33f078ebc4d4dfff47381af1f33539d83c8906e17e449cfa2
+        sha256: 77bcc978386dcda2961bb6bcf7c6b1d66cc87cf8b1285e2e18142c682a24576e
       - path: dataset/tasks/kame-chunk-allocation/task-input/prompt.md
         sha256: e1b63d257fce70465ed0fa9e33db109ef6629bdcf6417c0245373ed3c82972e9
       - path: dataset/tasks/kame-chunk-allocation/task-input/interface.yaml
         sha256: 536a6ef7b4369e1cc15c4c39602d3ad7269414fb519308f519aa999e114c356d
+      - path: dataset/tasks/kame-chunk-allocation/analysis/task-definition.yaml
+        sha256: 204925266927d293af9fb8202c55ad24189bc0d627612c1289d6c9cda2697c3b
 - task_id: kame-chunk-claim-publication
   manifest_path: dataset/tasks/kame-chunk-claim-publication/hidden-eval-data/manifest.yaml
   manifest_sha256: 27156a34666d8cea1d759a168c6b20e3aa73761836bc783b3ef534f37f96514b
@@ -4921,7 +4923,7 @@ tasks:
         sha256: 80d74ccf3a88afef987d851d30c43ed0411b825693eb170e629992adde18c087
 - task_id: kame-chunk-recycle-microscopic
   manifest_path: dataset/tasks/kame-chunk-recycle-microscopic/hidden-eval-data/manifest.yaml
-  manifest_sha256: 2f1ddafa6ac1bad7cdaeed93f2e42cc6952388860f49f18b5827f24eb4c092fb
+  manifest_sha256: 62c2a0e92c38db4a865edb26487ea0ea167b8c3338541c56d94b212f6b854f1e
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -4932,7 +4934,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/kame-chunk-recycle-microscopic/hidden-eval-data/manifest.yaml
-        sha256: 2f1ddafa6ac1bad7cdaeed93f2e42cc6952388860f49f18b5827f24eb4c092fb
+        sha256: 62c2a0e92c38db4a865edb26487ea0ea167b8c3338541c56d94b212f6b854f1e
       - path: dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/LICENSE
         sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
       - path: dataset/tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/LICENSE-APACHE-2.0
@@ -4958,18 +4960,20 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: satisfied
+      reason: the current prompt-to-source audit is satisfied
       records:
       - path: dataset/tasks/kame-chunk-recycle-microscopic/hidden-eval-data/manifest.yaml
-        sha256: 2f1ddafa6ac1bad7cdaeed93f2e42cc6952388860f49f18b5827f24eb4c092fb
+        sha256: 62c2a0e92c38db4a865edb26487ea0ea167b8c3338541c56d94b212f6b854f1e
       - path: dataset/tasks/kame-chunk-recycle-microscopic/task-input/prompt.md
         sha256: 5ad696d7b433b4d7bbdb75ce6f02fbe680a568d0bc96038ab1a5309a61852b42
       - path: dataset/tasks/kame-chunk-recycle-microscopic/task-input/interface.yaml
         sha256: 0a12e9b9121336e39fc9af131eebcd34a4725eb671d5941cd246f8dc44b91476
+      - path: dataset/tasks/kame-chunk-recycle-microscopic/analysis/task-definition.yaml
+        sha256: a36930b28884793e257395f8eeac167475d8b7096b568b01e7f2b8abd759e169
 - task_id: kame-orphan-chain-adoption
   manifest_path: dataset/tasks/kame-orphan-chain-adoption/hidden-eval-data/manifest.yaml
-  manifest_sha256: e2228a47fb03c576464c75ecce0271c1aaaf75da941516f0ac33f9d89ea5f21b
+  manifest_sha256: 1e3f17b69f2b33626ce50697b4170789e943b055fb1dd9b55b894d0caf8c4c6a
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -4980,7 +4984,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/kame-orphan-chain-adoption/hidden-eval-data/manifest.yaml
-        sha256: e2228a47fb03c576464c75ecce0271c1aaaf75da941516f0ac33f9d89ea5f21b
+        sha256: 1e3f17b69f2b33626ce50697b4170789e943b055fb1dd9b55b894d0caf8c4c6a
       - path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/LICENSE
         sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
       - path: dataset/tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/LICENSE-APACHE-2.0
@@ -5006,18 +5010,20 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: satisfied
+      reason: the current prompt-to-source audit is satisfied
       records:
       - path: dataset/tasks/kame-orphan-chain-adoption/hidden-eval-data/manifest.yaml
-        sha256: e2228a47fb03c576464c75ecce0271c1aaaf75da941516f0ac33f9d89ea5f21b
+        sha256: 1e3f17b69f2b33626ce50697b4170789e943b055fb1dd9b55b894d0caf8c4c6a
       - path: dataset/tasks/kame-orphan-chain-adoption/task-input/prompt.md
-        sha256: afe87865960a5d5b09762f69a993fd25235872965cabbec5888c64a7e791ce4d
+        sha256: 696cb8a56bab3f2330989001998f218e2055deac490d65c633f26c54ce22b51a
       - path: dataset/tasks/kame-orphan-chain-adoption/task-input/interface.yaml
         sha256: 7ec72d2e0e81576a995e71ac9979b84b95bc14fdafb47e9d2a4438d783953404
+      - path: dataset/tasks/kame-orphan-chain-adoption/analysis/task-definition.yaml
+        sha256: ec0c249ae3e562c8e7b91828d6029584f3da82a38aceada08b2ffa64ff5cb137
 - task_id: kame-separate-counts-orphan-chain
   manifest_path: dataset/tasks/kame-separate-counts-orphan-chain/hidden-eval-data/manifest.yaml
-  manifest_sha256: 2cd095913fe0767c7b9e6bb72eb866ede3bb1f989ddb0c0e4363245038e7e035
+  manifest_sha256: 1c97ad0d57b170afd1ac5ec08a4f4a7fc7bb54bfc879a533263a167fb76d55a7
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -5028,7 +5034,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/kame-separate-counts-orphan-chain/hidden-eval-data/manifest.yaml
-        sha256: 2cd095913fe0767c7b9e6bb72eb866ede3bb1f989ddb0c0e4363245038e7e035
+        sha256: 1c97ad0d57b170afd1ac5ec08a4f4a7fc7bb54bfc879a533263a167fb76d55a7
       - path: dataset/tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/LICENSE
         sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
       - path: dataset/tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/LICENSE-APACHE-2.0
@@ -5056,18 +5062,20 @@ tasks:
       - path: dataset/tasks/kame-separate-counts-orphan-chain/analysis/bounded-behavior-comparison.yaml
         sha256: 56587f6576c28bca78507ba081b79a6f4e367b4f6670f6eb5ad5b720cf80a3e8
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: satisfied
+      reason: the current prompt-to-source audit is satisfied
       records:
       - path: dataset/tasks/kame-separate-counts-orphan-chain/hidden-eval-data/manifest.yaml
-        sha256: 2cd095913fe0767c7b9e6bb72eb866ede3bb1f989ddb0c0e4363245038e7e035
+        sha256: 1c97ad0d57b170afd1ac5ec08a4f4a7fc7bb54bfc879a533263a167fb76d55a7
       - path: dataset/tasks/kame-separate-counts-orphan-chain/task-input/prompt.md
         sha256: 30dd4417df255d611d44f25ec5f1d862c3f4cdee1de779f7ed944e5d0230f20a
       - path: dataset/tasks/kame-separate-counts-orphan-chain/task-input/interface.yaml
         sha256: c5193be32013f1c3b8e95289a1eedc259d36ef807326809db64c2213e3d6ddd4
+      - path: dataset/tasks/kame-separate-counts-orphan-chain/analysis/task-definition.yaml
+        sha256: eb8398b7f1f5dbf43f2f4d14678f69512f1db4726d193c901f4257d8583bbdd5
 - task_id: kame-thread-epoch-seqlock-reclamation
   manifest_path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/hidden-eval-data/manifest.yaml
-  manifest_sha256: e0309e5e1923b196fdd838ed4a5fe1926833b4428af679870abe44f39670157f
+  manifest_sha256: c77e80b8385a2eae2982ef12abf3799ad15bd9d0234919b9970ad68df6a4afcc
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -5078,7 +5086,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/hidden-eval-data/manifest.yaml
-        sha256: e0309e5e1923b196fdd838ed4a5fe1926833b4428af679870abe44f39670157f
+        sha256: c77e80b8385a2eae2982ef12abf3799ad15bd9d0234919b9970ad68df6a4afcc
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/LICENSE
         sha256: d9d7702b49f7418a70ba853b7176655bda062b757f3633289838b18d1594f4ab
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/LICENSE-APACHE-2.0
@@ -5104,15 +5112,17 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: satisfied
+      reason: the current prompt-to-source audit is satisfied
       records:
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/hidden-eval-data/manifest.yaml
-        sha256: e0309e5e1923b196fdd838ed4a5fe1926833b4428af679870abe44f39670157f
+        sha256: c77e80b8385a2eae2982ef12abf3799ad15bd9d0234919b9970ad68df6a4afcc
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/task-input/prompt.md
         sha256: f79aba9f96eff3056453bead5000f2c1837e05b36d17c7ab056e93bf6c5bd9f7
       - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/task-input/interface.yaml
         sha256: cc939ed8adbf1225d4deaeb7af586d636238390a3dea183f54a1a58deab3a72a
+      - path: dataset/tasks/kame-thread-epoch-seqlock-reclamation/analysis/task-definition.yaml
+        sha256: 38a0da520678808e44e3f1c77465d7c5df0820532940650487c40d77e1a06504
 - task_id: kayadb-wal-crash-recovery
   manifest_path: dataset/tasks/kayadb-wal-crash-recovery/hidden-eval-data/manifest.yaml
   manifest_sha256: e341cfbafd141eb018bcef54f405311b4cca91bcd0bd6998de5c505b3367a7c3

@@ -1,0 +1,44 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: kame-orphan-chain-adoption
+verdict: satisfied
+reason: prompt_matches_source
+explanation: >-
+  The source report defines the three adoption steps, both free mechanisms,
+  the ownership gate, and the owner-reference fix. The source adapter maps
+  each public alias to the reviewed source declaration.
+mappings:
+- prompt: |-
+    Adoption is deliberately split into pop, ownership claim, and
+    temporary-reference drop.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: splits adopt into its three real atomic steps
+- prompt: |-
+    Empty-owner exit either drops the owner reference
+    and follows normal disposal, or, when `OwnerRef` is disabled, directly
+    reclaims without consulting residual references.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: owner direct free
+- prompt: |-
+    Disabling `GateOnOwned` intentionally permits smart-pointer
+    disposal of owned nodes.
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: disposal gate is correct and load-bearing
+- prompt: '`OwnerRef` controls whether ownership contributes a reference'
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: '`OwnerRef=TRUE` CLEAN'
+inputs:
+  source_record_sha256: 8ff1e37c16d390d02db9698b8f9bd69322d5e3f1e47aa787f21b2dd4afa03e83
+  prompt_sha256: 696cb8a56bab3f2330989001998f218e2055deac490d65c633f26c54ce22b51a
+  interface_sha256: 7ec72d2e0e81576a995e71ac9979b84b95bc14fdafb47e9d2a4438d783953404
+  source_adapter_sha256: 53f8eadb5525d25069c263f8c78c185539bb48023e8a6ce8b4aca291191ff87a
+  behavior_config_sha256: 6185d735decab1fd4835639fafb9ead88ccca29ea2ffcd41baa23df01b378af4
+  source_documents:
+  - path: upstream/kamepoolalloc/LICENSE-APACHE-2.0
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - path: upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+  - path: upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+  - path: upstream/kamepoolalloc/tests/tlaplus/README.md
+    sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457

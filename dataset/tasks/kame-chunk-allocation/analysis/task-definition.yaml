@@ -1,0 +1,38 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: kame-chunk-allocation
+verdict: satisfied
+reason: prompt_matches_source
+explanation: >-
+  The source report defines the split allocation, count update, cross-free,
+  reclaim, and safety rules. The source adapter maps each public alias to the
+  reviewed source declaration.
+mappings:
+- prompt: |-
+    Allocation's bit publication and count increment are separate
+    atomic steps
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: Splits allocate into `A_CAS → A_BumpCount`
+- prompt: |-
+    If its word becomes empty, it
+      decrements the count
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: cross-free `atomicDecAndTest` at op granularity
+- prompt: '`O5` forbids two owners of one slot.'
+  source_document: upstream/kamepoolalloc/tests/tlaplus/README.md
+  source: '`Inv_NoDoubleClaim`'
+inputs:
+  source_record_sha256: c4c3564752294298ed016c2fbc601c8c0ff4131f1291f9b6b9b9a56825bd1031
+  prompt_sha256: e1b63d257fce70465ed0fa9e33db109ef6629bdcf6417c0245373ed3c82972e9
+  interface_sha256: 536a6ef7b4369e1cc15c4c39602d3ad7269414fb519308f519aa999e114c356d
+  source_adapter_sha256: 03b9e19a3cf9f2a9ea46283bd13e923976dc69740e7ae59485f0227bdac93dbc
+  behavior_config_sha256: 3cd3bc73b1cfd152ffe0cd4eff37f97b294fa9fca664a54e2af396a50e149e51
+  source_documents:
+  - path: upstream/kamepoolalloc/LICENSE-APACHE-2.0
+    sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - path: upstream/kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
+    sha256: a16b8695858e14e676da3b6db60bb85df323fc36035a0d53f05eb36d349fb0e0
+  - path: upstream/kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+    sha256: cff092692485bd2ba013a5ca24deb9aa038334f000259d2b533dcc0f6054700f
+  - path: upstream/kamepoolalloc/tests/tlaplus/README.md
+    sha256: d56b954151377f722649859b48dbaf5b6dce1aa661ebacb21ad048871175b457

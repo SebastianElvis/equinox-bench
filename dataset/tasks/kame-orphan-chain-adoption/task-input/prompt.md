@@ -5,8 +5,7 @@
 Model the three-step adoption and synchronous disposal protocol of a
 three-node intrusive orphan chain. Chain links, an adopter's temporary hold,
 a scrubber's temporary pin, and optionally an owner-held self reference
-contribute to lifetime. Nodes owned by a thread are off the shared chain.
-Each transition is one atomic operation.
+contribute to lifetime. Each transition is one atomic operation.
 
 ## State
 
