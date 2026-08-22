@@ -75,25 +75,12 @@ observable:
   - Next
   - Spec
   - TypeOK
-  - Safety
-  - Liveness
-  - StateConstraint
 configurations:
 - id: small
   config: task-input/configurations/small.cfg
   kind: small
   timeout_seconds: 120
   max_states: 100000
-- id: medium
-  config: task-input/configurations/medium.cfg
-  kind: medium
-  timeout_seconds: 600
-  max_states: 500000
-- id: edge
-  config: task-input/configurations/edge.cfg
-  kind: edge
-  timeout_seconds: 120
-  max_states: 50000
 allowed_modules:
 - Naturals
 - Integers
@@ -102,7 +89,7 @@ allowed_modules:
 has_liveness: false
 has_fault_model: false
 multiphase: true
-curator_status: audited
+curator_status: prompt_ready
 local_files:
 - role: license
   source_path: LICENSE.md

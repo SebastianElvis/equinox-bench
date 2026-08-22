@@ -1,0 +1,22 @@
+schema_version: '1.0'
+source_module: MCKVS
+wrapper_module: Solution
+constants:
+- Key
+- TxId
+- Val
+variables:
+- missed
+- snapshotStore
+- store
+- tx
+- written
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next
+nullary_operator_overrides:
+  NoVal: NoVal

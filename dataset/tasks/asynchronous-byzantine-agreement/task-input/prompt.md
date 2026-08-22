@@ -52,9 +52,9 @@ The number of Byzantine processes is monotone and bounded by `F`.
 
 ## Fairness
 
-`Spec`, `Spec0`, and the corresponding all-one behavior must weakly fairly
-schedule the disjunction of correct delivery, ECHO sending, READY sending, and
-decision. Byzantine-inclusive receive steps are not required to be fair.
+`Spec` and `Spec0` must weakly fairly schedule the disjunction of correct
+delivery, ECHO sending, READY sending, and decision. Byzantine-inclusive
+receive steps are not required to be fair.
 
 ## Properties
 

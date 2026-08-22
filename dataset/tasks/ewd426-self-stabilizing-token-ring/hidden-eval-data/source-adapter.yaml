@@ -1,11 +1,15 @@
-schema_version: "1.0"
+schema_version: '1.0'
 source_module: TokenRing
 wrapper_module: Solution
 constants:
-  - M
-  - N
+- M
+- N
 variables:
-  - c
+- c
 init_operator: Init
 next_operator: Next
 allow_stuttering: true
+source_init_operator_path:
+- Init
+source_next_operator_path:
+- Next

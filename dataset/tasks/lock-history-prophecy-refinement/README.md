@@ -29,7 +29,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `unknown` | the bounded execution record does not match the current package records. |
-| `bounded_behavior_comparison` | `unknown` | the bounded behavior comparison record is stale. |
+| `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
@@ -37,7 +37,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `unknown`: the bounded execution record does not match the current package records.
-- `bounded_behavior_comparison` is `unknown`: the bounded behavior comparison record is stale.
+- `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

@@ -95,7 +95,7 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Bounded} marks the 118 packages that satisfy bounded execution. The evaluation set also excludes each known unsuitable task and requires a complete private source-state alias map. It contains 115 packages. A dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
+\caption{Every one of the 207 committed task packages, under the source project that supplies it. \texttt{Root module} is the file name of the pinned root module; the task manifest records its full path, its SHA-256, and the paths and hashes of every dependency. \texttt{Protocol family} is the family of Table~\ref{tab:task-families}, which also fixes the domain. \texttt{Bounded} marks the 87 packages that satisfy bounded execution. The evaluation set also excludes each known unsuitable task and requires a complete private source-state alias map. It contains 87 packages. A dash marks a package that stays in the collection with its recorded defect. Table~\ref{tab:source-inventory} gives the pinned revision and the license of each project. The table continues over 4 pages.}
 \label{tab:task-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -141,7 +141,7 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{cometbft-light-client-verification} & \texttt{Lightclient\_003\_draft.tla} & Byzantine agreement & --- \\
 \quad \texttt{cometbft-proposer-based-timestamp} & \texttt{TendermintPBT.tla} & Byzantine agreement & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{cwi-swat/tla-ci}\hfill\textit{1 package}} \\
-\quad \texttt{client-centric-two-phase-locking} & \texttt{ClientCentric2PL\_MC.tla} & Storage and replication & yes \\
+\quad \texttt{client-centric-two-phase-locking} & \texttt{ClientCentric2PL\_MC.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{danwt/demo-chain-replication}\hfill\textit{1 package}} \\
 \quad \texttt{one-shot-chain-replication} & \texttt{spec.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{danwt/demo-primary-backup-replication}\hfill\textit{1 package}} \\
@@ -161,7 +161,7 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{dfinity-subnet-splitting-v1} & \texttt{Subnet\_Splitting.tla} & Reconfiguration & --- \\
 \quad \texttt{dfinity-subnet-splitting-v2} & \texttt{Subnet\_Splitting\_v2.tla} & Reconfiguration & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{dgpv/SASwap\_TLAplus\_spec}\hfill\textit{1 package}} \\
-\quad \texttt{saswap-succinct-atomic-swap} & \texttt{MC.tla} & Storage and replication & yes \\
+\quad \texttt{saswap-succinct-atomic-swap} & \texttt{MC.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{dredozubov/hazmat}\hfill\textit{1 package}} \\
 \quad \texttt{hazmat-secret-store-recovery} & \texttt{MC\_SecretStoreRecovery.tla} & Concurrent transactions & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{Entrolution/bengal-stm}\hfill\textit{1 package}} \\
@@ -189,10 +189,10 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{serverbox-task-scheduler} & \texttt{TaskScheduler.tla} & Scheduling and barriers & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{iotaledger/wasp-legacy}\hfill\textit{3 packages}} \\
 \quad \texttt{wasp-asynchronous-verifiable-secret-sharing} & \texttt{WaspACSS.tla} & Byzantine agreement & --- \\
-\quad \texttt{wasp-bracha-reliable-broadcast} & \texttt{BrachaRBC.tla} & Byzantine agreement & yes \\
+\quad \texttt{wasp-bracha-reliable-broadcast} & \texttt{BrachaRBC.tla} & Byzantine agreement & --- \\
 \quad \texttt{wasp-consensus-journal-recovery} & \texttt{WaspChainConsensusJournal.tla} & Election and termination & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{JoshuaRowePhantom/Phantom.Coroutines}\hfill\textit{1 package}} \\
-\quad \texttt{phantom-read-copy-update-memory-safety} & \texttt{MCReadCopyUpdate\_MemorySafety.tla} & Memory reclamation & yes \\
+\quad \texttt{phantom-read-copy-update-memory-safety} & \texttt{MCReadCopyUpdate\_MemorySafety.tla} & Memory reclamation & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{JuliaLang/julia}\hfill\textit{1 package}} \\
 \quad \texttt{julia-scheduler-wakeup} & \texttt{MCFixed.tla} & Scheduling and barriers & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{lamport.org/tla/wildfire-challenge.zip}\hfill\textit{6 packages}} \\
@@ -210,9 +210,9 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{poison-pill-blocking-queue} & \texttt{BlockingQueuePoisonPill.tla} & Data structures & --- \\
 \quad \texttt{split-waitset-blocking-queue} & \texttt{BlockingQueueSplit.tla} & Data structures & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{linkedin/venice}\hfill\textit{1 package}} \\
-\quad \texttt{venice-leapfrog-divergence-detection} & \texttt{MCleapfrog.tla} & Storage and replication & yes \\
+\quad \texttt{venice-leapfrog-divergence-detection} & \texttt{MCleapfrog.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{lorin/snapshot-isolation-tla}\hfill\textit{1 package}} \\
-\quad \texttt{mvcc-transaction-termination} & \texttt{MCMVCC.tla} & Storage and replication & yes \\
+\quad \texttt{mvcc-transaction-termination} & \texttt{MCMVCC.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{lorin/tla-prophecy}\hfill\textit{2 packages}} \\
 \quad \texttt{herlihy-wing-prophecy-queue} & \texttt{HWQueueProphecy.tla} & Data structures & --- \\
 \quad \texttt{lock-based-linked-list-queue} & \texttt{LLLQueue.tla} & Data structures & --- \\
@@ -223,7 +223,7 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{ccf-raft-model-checking} & \texttt{MCccfraft.tla} & Consensus and SMR & --- \\
 \quad \texttt{ccf-single-node-consistency} & \texttt{MCSingleNode.tla} & Storage and replication & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{mongodb/mongo}\hfill\textit{1 package}} \\
-\quad \texttt{mongodb-range-deletion-secondary-safety} & \texttt{MCRangeDeletionsSecondaryNodes.tla} & Storage and replication & yes \\
+\quad \texttt{mongodb-range-deletion-secondary-safety} & \texttt{MCRangeDeletionsSecondaryNodes.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{nikolskiy/learn-tla}\hfill\textit{1 package}} \\
 \quad \texttt{mpmc-condition-variable-queue} & \texttt{queue.tla} & Data structures & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{northriv/KAME}\hfill\textit{7 packages}} \\
@@ -235,12 +235,12 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{kame-separate-counts-orphan-chain} & \texttt{OrphanChain\_pathB.tla} & Memory reclamation & yes \\
 \quad \texttt{kame-thread-epoch-seqlock-reclamation} & \texttt{ChunkRecycle\_threadepoch.tla} & Memory reclamation & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{obsidiandynamics/spire-tla}\hfill\textit{2 packages}} \\
-\quad \texttt{spanning-privilege-multivalue-safety} & \texttt{SPSafe.tla} & Consensus and SMR & yes \\
-\quad \texttt{spire-single-value-safety} & \texttt{SpireSafe.tla} & Consensus and SMR & yes \\
+\quad \texttt{spanning-privilege-multivalue-safety} & \texttt{SPSafe.tla} & Consensus and SMR & --- \\
+\quad \texttt{spire-single-value-safety} & \texttt{SpireSafe.tla} & Consensus and SMR & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{oxarbitrage/zcash-p2p-spec}\hfill\textit{1 package}} \\
 \quad \texttt{zcash-pre-ai-block-synchronization} & \texttt{p2p.tla} & Storage and replication & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{pduarte21/tla-plus-by-example}\hfill\textit{2 packages}} \\
-\quad \texttt{pduarte-refined-gossip} & \texttt{RefinedGossip.tla} & Reconfiguration & yes \\
+\quad \texttt{pduarte-refined-gossip} & \texttt{RefinedGossip.tla} & Reconfiguration & --- \\
 \quad \texttt{pduarte-vector-clocks} & \texttt{VectorClocks.tla} & Election and termination & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{peterzeller/TLA-broadcast-algorithms}\hfill\textit{1 package}} \\
 \quad \texttt{peter-zeller-reliable-broadcast} & \texttt{reliable\_broadcast.tla} & Byzantine agreement & yes \\
@@ -272,7 +272,7 @@ Task package & Root module & Protocol family & Bounded \\
 \multicolumn{4}{@{}l@{}}{\texttt{polikow/bully\_election}\hfill\textit{1 package}} \\
 \quad \texttt{bully-leader-election} & \texttt{bully.tla} & Election and termination & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{rs3lab/kernel-tla}\hfill\textit{1 package}} \\
-\quad \texttt{linux-qspinlock} & \texttt{qspinlock.tla} & Mutual exclusion & yes \\
+\quad \texttt{linux-qspinlock} & \texttt{qspinlock.tla} & Mutual exclusion & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{scalecube/scalecube-prism}\hfill\textit{2 packages}} \\
 \quad \texttt{scalecube-self-electing-quorum} & \texttt{SelfElectingQuorum.tla} & Reconfiguration & yes \\
 \quad \texttt{scalecube-static-lease-election} & \texttt{LeaseElection.tla} & Election and termination & yes \\
@@ -288,21 +288,21 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{auxiliary-variable-lock} & \texttt{Lock.tla} & Mutual exclusion & yes \\
 \quad \texttt{bosco-byzantine-consensus} & \texttt{APbosco.tla} & Byzantine agreement & --- \\
 \quad \texttt{bosco-one-step-core} & \texttt{bosco.tla} & Byzantine agreement & yes \\
-\quad \texttt{boulangerie-model-checker} & \texttt{MCBoulanger.tla} & Mutual exclusion & yes \\
-\quad \texttt{bounded-btree-operations} & \texttt{btree.tla} & Data structures & yes \\
+\quad \texttt{boulangerie-model-checker} & \texttt{MCBoulanger.tla} & Mutual exclusion & --- \\
+\quad \texttt{bounded-btree-operations} & \texttt{btree.tla} & Data structures & --- \\
 \quad \texttt{btree-key-value-store-core} & \texttt{kvstore.tla} & Data structures & yes \\
-\quad \texttt{byzantine-paxos-consensus} & \texttt{Consensus.tla} & Byzantine agreement & yes \\
+\quad \texttt{byzantine-paxos-consensus} & \texttt{Consensus.tla} & Byzantine agreement & --- \\
 \quad \texttt{byzantine-paxos-consistency-proof} & \texttt{BPConProof.tla} & Byzantine agreement & --- \\
 \quad \texttt{byzantine-paxos-vote-proof} & \texttt{VoteProof.tla} & Byzantine agreement & yes \\
 \quad \texttt{cf1s-one-step-crash-consensus} & \texttt{cf1s\_folklore.tla} & Consensus and SMR & yes \\
-\quad \texttt{chameneos-concurrency-game} & \texttt{Chameneos.tla} & Scheduling and barriers & yes \\
+\quad \texttt{chameneos-concurrency-game} & \texttt{Chameneos.tla} & Scheduling and barriers & --- \\
 \quad \texttt{chang-roberts-apalache-instance} & \texttt{APChangRoberts.tla} & Election and termination & yes \\
 \quad \texttt{chang-roberts-election} & \texttt{MCChangRoberts.tla} & Election and termination & --- \\
 \quad \texttt{chang-roberts-ring-election-checker} & \texttt{MCChangRoberts.tla} & Election and termination & yes \\
-\quad \texttt{cigarette-smokers-synchronization} & \texttt{APCigaretteSmokers.tla} & Scheduling and barriers & yes \\
+\quad \texttt{cigarette-smokers-synchronization} & \texttt{APCigaretteSmokers.tla} & Scheduling and barriers & --- \\
 \quad \texttt{crash-fault-folklore-broadcast} & \texttt{APbcastFolklore.tla} & Byzantine agreement & yes \\
 \quad \texttt{dijkstra-mutex-four-processors} & \texttt{MC.tla} & Mutual exclusion & --- \\
-\quad \texttt{dijkstra-mutual-exclusion} & \texttt{MC.tla} & Mutual exclusion & yes \\
+\quad \texttt{dijkstra-mutual-exclusion} & \texttt{MC.tla} & Mutual exclusion & --- \\
 \quad \texttt{dijkstra-scholten-termination-checker} & \texttt{MCEWD687a.tla} & Election and termination & --- \\
 \quad \texttt{dining-philosophers} & \texttt{DiningPhilosophers.tla} & Mutual exclusion & yes \\
 \quad \texttt{disk-paxos-hdisk-synod} & \texttt{MC\_HDiskSynod.tla} & Consensus and SMR & --- \\
@@ -311,25 +311,25 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{disruptor-spmc} & \texttt{Disruptor\_SPMC.tla} & Data structures & yes \\
 \quad \texttt{disruptor-spmc-apalache} & \texttt{APDisruptor\_SPMC.tla} & Data structures & --- \\
 \quad \texttt{distributed-spanning-tree} & \texttt{APspanning.tla} & Reconfiguration & yes \\
-\quad \texttt{echo-wave-checker} & \texttt{MCEcho.tla} & Election and termination & yes \\
+\quad \texttt{echo-wave-checker} & \texttt{MCEcho.tla} & Election and termination & --- \\
 \quad \texttt{ewd426-self-stabilizing-token-ring} & \texttt{TokenRing.tla} & Reconfiguration & --- \\
 \quad \texttt{ewd687a-diffusing-termination} & \texttt{MCEWD687a.tla} & Election and termination & --- \\
 \quad \texttt{ewd840-apalache-instance} & \texttt{APEWD840.tla} & Election and termination & yes \\
 \quad \texttt{ewd840-json-trace-export} & \texttt{EWD840\_json.tla} & Election and termination & --- \\
 \quad \texttt{ewd840-ring-termination} & \texttt{EWD840.tla} & Election and termination & yes \\
-\quad \texttt{lamport-bakery-model-checker} & \texttt{MCBakery.tla} & Mutual exclusion & yes \\
+\quad \texttt{lamport-bakery-model-checker} & \texttt{MCBakery.tla} & Mutual exclusion & --- \\
 \quad \texttt{lamport-clocked-mutual-exclusion} & \texttt{APLamportMutex.tla} & Mutual exclusion & --- \\
-\quad \texttt{lamport-fast-mutual-exclusion} & \texttt{MCLamportMutex.tla} & Mutual exclusion & yes \\
-\quad \texttt{lock-history-prophecy-refinement} & \texttt{LockHS.tla} & Mutual exclusion & yes \\
+\quad \texttt{lamport-fast-mutual-exclusion} & \texttt{MCLamportMutex.tla} & Mutual exclusion & --- \\
+\quad \texttt{lock-history-prophecy-refinement} & \texttt{LockHS.tla} & Mutual exclusion & --- \\
 \quad \texttt{nbacg-failure-sensitive-atomic-commit} & \texttt{nbacg\_guer01.tla} & Storage and replication & yes \\
-\quad \texttt{nonblocking-atomic-commit} & \texttt{ACP\_NB\_TLC.tla} & Storage and replication & yes \\
-\quad \texttt{nonblocking-atomic-commit-state-model} & \texttt{ACP\_SB\_TLC.tla} & Storage and replication & yes \\
+\quad \texttt{nonblocking-atomic-commit} & \texttt{ACP\_NB\_TLC.tla} & Storage and replication & --- \\
+\quad \texttt{nonblocking-atomic-commit-state-model} & \texttt{ACP\_SB\_TLC.tla} & Storage and replication & --- \\
 \quad \texttt{one-communication-step-consensus} & \texttt{APc1cs.tla} & Consensus and SMR & --- \\
 \quad \texttt{parallel-misra-reachability} & \texttt{APParReach.tla} & Scheduling and barriers & yes \\
 \quad \texttt{paxos-commit-protocol} & \texttt{PaxosCommit.tla} & Storage and replication & yes \\
-\quad \texttt{paxos-model-checker} & \texttt{MCPaxos.tla} & Consensus and SMR & yes \\
+\quad \texttt{paxos-model-checker} & \texttt{MCPaxos.tla} & Consensus and SMR & --- \\
 \quad \texttt{peterson-lock-refinement} & \texttt{Peterson.tla} & Mutual exclusion & yes \\
-\quad \texttt{practical-smr-multipaxos} & \texttt{MultiPaxos\_MC.tla} & Consensus and SMR & yes \\
+\quad \texttt{practical-smr-multipaxos} & \texttt{MultiPaxos\_MC.tla} & Consensus and SMR & --- \\
 \quad \texttt{priority-message-resource-pool} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & --- \\
 \quad \texttt{readers-writers-fifo} & \texttt{MC.tla} & Mutual exclusion & --- \\
 \bottomrule
@@ -348,12 +348,12 @@ Task package & Root module & Protocol family & Bounded \\
 \toprule
 Task package & Root module & Protocol family & Bounded \\
 \midrule
-\quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & yes \\
+\quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & --- \\
 \quad \texttt{resource-allocator-implementation} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & yes \\
 \quad \texttt{resource-allocator-refinement} & \texttt{AllocatorRefinement.tla} & Scheduling and barriers & yes \\
 \quad \texttt{reusable-thread-barrier-core} & \texttt{Barrier.tla} & Scheduling and barriers & yes \\
 \quad \texttt{ring-credit-termination} & \texttt{EWD998.tla} & Election and termination & --- \\
-\quad \texttt{ringmaster-checkpoint-coordination} & \texttt{MCCheckpointCoordination.tla} & Election and termination & yes \\
+\quad \texttt{ringmaster-checkpoint-coordination} & \texttt{MCCheckpointCoordination.tla} & Election and termination & --- \\
 \quad \texttt{safra-asynchronous-termination} & \texttt{EWD998.tla} & Election and termination & --- \\
 \quad \texttt{sailfish-dag-consensus-checker} & \texttt{TLCSailfish2.tla} & Consensus and SMR & --- \\
 \quad \texttt{scheduling-resource-allocator} & \texttt{SchedulingAllocator.tla} & Scheduling and barriers & yes \\
@@ -361,14 +361,14 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{sequence-ring-multicast} & \texttt{Disruptor\_MPMC.tla} & Data structures & --- \\
 \quad \texttt{simple-resource-allocator} & \texttt{SimpleAllocator.tla} & Scheduling and barriers & yes \\
 \quad \texttt{simplified-fast-paxos} & \texttt{FastPaxos.tla} & Consensus and SMR & yes \\
-\quad \texttt{single-lane-bridge-coordination} & \texttt{MC.tla} & Scheduling and barriers & yes \\
+\quad \texttt{single-lane-bridge-coordination} & \texttt{MC.tla} & Scheduling and barriers & --- \\
 \quad \texttt{snapshot-isolation-key-value-store} & \texttt{MCKVS.tla} & Storage and replication & --- \\
-\quad \texttt{spanning-algorithm-checker} & \texttt{MC\_spanning.tla} & Reconfiguration & yes \\
+\quad \texttt{spanning-algorithm-checker} & \texttt{MC\_spanning.tla} & Reconfiguration & --- \\
 \quad \texttt{spanning-tree-all-topologies} & \texttt{SpanTreeTest.tla} & Reconfiguration & yes \\
 \quad \texttt{spanning-tree-topology} & \texttt{SpanTree.tla} & Reconfiguration & yes \\
 \quad \texttt{synchronous-termination-abstraction} & \texttt{SyncTerminationDetection.tla} & Election and termination & yes \\
 \quad \texttt{synchronous-termination-apalache-instance} & \texttt{APSyncTerminationDetection.tla} & Election and termination & yes \\
-\quad \texttt{tcp-connection-establishment} & \texttt{MCtcp.tla} & Reconfiguration & yes \\
+\quad \texttt{tcp-connection-establishment} & \texttt{MCtcp.tla} & Reconfiguration & --- \\
 \quad \texttt{teaching-concurrency-simple-regular} & \texttt{SimpleRegular.tla} & Concurrent transactions & yes \\
 \quad \texttt{tlaplus-nano-blockchain-small} & \texttt{MCNano.tla} & Storage and replication & yes \\
 \quad \texttt{transaction-commit} & \texttt{TwoPhase.tla} & Storage and replication & --- \\
@@ -409,7 +409,7 @@ Task package & Root module & Protocol family & Bounded \\
 \multicolumn{4}{@{}l@{}}{\texttt{Vanlightly/vsr-tlaplus}\hfill\textit{3 packages}} \\
 \quad \texttt{vsr-revisited} & \texttt{VSR.tla} & Consensus and SMR & --- \\
 \quad \texttt{vsr-view-change-assume-new-view-change} & \texttt{VR\_ASSUME\_NEWVIEWCHANGE.tla} & Consensus and SMR & --- \\
-\quad \texttt{vsr-view-change-incremental-resend} & \texttt{VR\_INC\_RESEND.tla} & Consensus and SMR & yes \\
+\quad \texttt{vsr-view-change-incremental-resend} & \texttt{VR\_INC\_RESEND.tla} & Consensus and SMR & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{wallstop/fortress-rollback}\hfill\textit{1 package}} \\
 \quad \texttt{fortress-rollback-input-queue} & \texttt{InputQueue.tla} & Data structures & yes \\
 \bottomrule

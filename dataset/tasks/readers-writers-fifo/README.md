@@ -28,11 +28,7 @@ compatible requests would preserve mutual exclusion but violate FIFO behavior.
 
 **Scope and assumptions.**
 
-These configurations define machine-checking scopes. They do not change the protocol behavior.
-
-- `small`: `task-input/configurations/small.cfg` with a 120-second timeout and a 100000-state limit.
-- `medium`: `task-input/configurations/medium.cfg` with a 600-second timeout and a 1000000-state limit.
-- `edge`: `task-input/configurations/edge.cfg` with a 120-second timeout and a 10000-state limit.
+The small configuration is the source configuration with three actors.
 
 ## Records
 
@@ -54,10 +50,8 @@ These configurations define machine-checking scopes. They do not change the prot
 
 ## Source record
 
-The task is adapted from the MIT-licensed official TLA+ Examples dataset,
-specifically its FIFO readers-writers lineage. The benchmark prompt, observable
-API, bounded configurations, and hidden behavioral records are curated for
-this evaluation.
+The task uses the MIT-licensed official TLA+ Examples FIFO readers-writers
+module. It keeps the source API and finite configuration.
 
 **References.**
 

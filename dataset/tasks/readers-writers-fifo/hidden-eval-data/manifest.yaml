@@ -21,37 +21,40 @@ source_record:
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 constants:
-  Actor: finite_set
+  NumActors: positive_integer
 observable:
   type_definitions:
     Mode: '{"read", "write"}'
     Request: Mode \X Actor
   variables:
   - name: readers
-    tla_type: SUBSET Actor
+    tla_type: SUBSET Actors
     description: Actors currently reading.
   - name: writers
-    tla_type: SUBSET Actor
+    tla_type: SUBSET Actors
     description: Actors currently writing.
   - name: waiting
-    tla_type: Seq(Request)
+    tla_type: Seq({"read", "write"} \X Actors)
     description: FIFO queue of mode and actor request pairs.
   actions:
-  - name: RequestRead
+  - name: TryRead
     parameters:
     - a
     description: Append a read request if that actor has no queued read request.
-  - name: RequestWrite
+  - name: TryWrite
     parameters:
     - a
     description: Append a write request if that actor has no queued write request.
-  - name: Admit
+  - name: ReadOrWrite
     parameters: []
     description: Admit the request at the head when its mode is compatible.
-  - name: Finish
+  - name: StopActivity
     parameters:
     - a
     description: Remove an active reader or writer.
+  - name: Stop
+    parameters: []
+    description: Select and stop one active actor.
   required_operators:
   - Init
   - Next
@@ -65,16 +68,6 @@ configurations:
   kind: small
   timeout_seconds: 120
   max_states: 100000
-- id: medium
-  config: task-input/configurations/medium.cfg
-  kind: medium
-  timeout_seconds: 600
-  max_states: 1000000
-- id: edge
-  config: task-input/configurations/edge.cfg
-  kind: edge
-  timeout_seconds: 120
-  max_states: 10000
 allowed_modules:
 - FiniteSets
 - Naturals
@@ -83,7 +76,7 @@ allowed_modules:
 has_liveness: true
 has_fault_model: false
 multiphase: true
-curator_status: audited
+curator_status: prompt_ready
 local_files:
 - role: license
   source_path: LICENSE.md

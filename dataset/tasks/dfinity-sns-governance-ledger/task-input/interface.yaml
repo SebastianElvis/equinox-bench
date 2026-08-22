@@ -51,7 +51,33 @@ interface:
   - to_account
   - to_account_
   - total_rewards
-  actions: []
+  actions:
+  - Change_Neuron_Fee(self)
+  - ClaimNeuron1(self)
+  - ClaimNeuron2(self)
+  - Claim_Neuron(self)
+  - DisburseMaturityEnd(self)
+  - DisburseMaturityStart(self)
+  - DisburseNeuron1(self)
+  - DisburseNeuron2(self)
+  - DisburseNeuron3(self)
+  - DisburseNeuronEnd(self)
+  - Disburse_Maturity(self)
+  - Disburse_Neuron(self)
+  - Idle
+  - Increase_Neuron_Maturity(self)
+  - Ledger
+  - MergeMaturity1(self)
+  - MergeMaturity2(self)
+  - Merge_Maturity(self)
+  - RefreshNeuron1(self)
+  - RefreshNeuron2(self)
+  - Refresh_Neuron(self)
+  - SplitNeuron1(self)
+  - SplitNeuron2(self)
+  - Split_Neuron(self)
   operators:
-  - Symmetry_Sets
-  - symmetry_permutations
+  - Full_Invariant
+  - Init
+  - Next
+  - Spec

@@ -1,0 +1,32 @@
+schema_version: '1.0'
+source_module: MC_HDiskSynod
+wrapper_module: Solution
+constants:
+- Ballot
+- BallotCountPerProcess
+- Disk
+- Inputs
+- IsMajority
+- N
+parameterized_constant_arities:
+  Ballot: 1
+  IsMajority: 1
+variables:
+- allInput
+- blocksRead
+- chosen
+- dblock
+- disk
+- disksWritten
+- input
+- output
+- phase
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+source_init_operator_path:
+- HInit
+source_next_operator_path:
+- HNext
+nullary_operator_overrides:
+  NotAnInput: NotAnInput

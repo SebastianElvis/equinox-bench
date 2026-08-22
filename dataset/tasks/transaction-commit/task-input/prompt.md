@@ -67,16 +67,13 @@ timeouts, or retries.
 
 ## Properties
 
-`Safety` must include type correctness and transaction consistency: no
-reachable state has one resource manager committed and another aborted. It
-must also capture the message/provenance facts needed to justify that result,
-including that the manager commits only after all Prepared messages have been
-sent.
+`TypeOK` must check the state types. The behavior must preserve transaction
+consistency: no reachable state has one resource manager committed and another
+aborted. A manager commits only after all Prepared messages have been sent.
 
 `Spec` is `Init` followed by the stuttering closure of `Next`. The source
-module specifies safety only. Consequently `Liveness` must not promise
-termination, nonblocking progress, or eventual message handling; define it as
-the trivial temporal property.
+module specifies safety only. Do not promise termination, nonblocking
+progress, or eventual message handling.
 
 ### Abstract contract versus operational protocol
 

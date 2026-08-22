@@ -22,19 +22,14 @@ source_record:
     source_path: LICENSE.md
 constants:
   N: positive_integer
-  Id1: natural_identifier_of_node_1
-  Id2: natural_identifier_of_node_2_when_present
-  Id3: natural_identifier_of_node_3_when_present
-  Id4: natural_identifier_of_node_4_when_present
 observable:
   variables:
   - name: msgs
     tla_type: '[1..N -> SUBSET {Id[i] : i \in 1..N}]'
     description: Set of identifier messages waiting at each ring node.
   - name: pc
-    tla_type: '[1..N -> {"Start", "Receive"}]'
-    description: Per-node control location before startup or in the receive loop,
-      using the exact quoted string literals shown.
+    tla_type: '[1..N -> {"n0", "n1", "Done"}]'
+    description: Per-node control location from the source translation.
   - name: initiator
     tla_type: '[1..N -> BOOLEAN]'
     description: Immutable choice of which nodes initiate the election.
@@ -43,41 +38,36 @@ observable:
     description: Election status of each node, using the exact quoted string literals
       shown.
   actions:
-  - name: Start
+  - name: n0
     parameters:
-    - n
-    description: Node n performs its one-time startup and sends its own identifier
+    - self
+    description: A node performs its one-time startup and sends its own identifier
       iff it is an initiator.
-  - name: Handle
+  - name: n1
     parameters:
-    - n
-    - id
-    description: Node n removes and handles identifier id from its incoming set.
+    - self
+    description: A node removes and handles one identifier from its incoming set.
+  - name: node
+    parameters:
+    - self
+    description: A node selects its startup or receive action.
+  - name: Terminating
+    parameters: []
+    description: The system stutters when all control locations are Done.
   required_operators:
   - Id
   - Init
   - Next
   - Spec
   - TypeOK
-  - Safety
+  - Correctness
   - Liveness
-  - StateConstraint
 configurations:
 - id: small
   config: task-input/configurations/small.cfg
   kind: small
   timeout_seconds: 120
   max_states: 100000
-- id: medium
-  config: task-input/configurations/medium.cfg
-  kind: medium
-  timeout_seconds: 600
-  max_states: 1000000
-- id: edge
-  config: task-input/configurations/edge.cfg
-  kind: edge
-  timeout_seconds: 120
-  max_states: 50000
 allowed_modules:
 - Naturals
 - Sequences
@@ -86,7 +76,7 @@ allowed_modules:
 has_liveness: true
 has_fault_model: false
 multiphase: true
-curator_status: audited
+curator_status: prompt_ready
 local_files:
 - role: license
   source_path: LICENSE.md

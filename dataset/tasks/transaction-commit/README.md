@@ -44,14 +44,8 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 
 **Scope and assumptions.**
 
-- Edge: one RM, isolating local transition and repeated-receipt behavior.
-- Small: two RMs, the minimum scope that can expose a mixed commit/abort
-  consistency violation.
-- Medium: three RMs, adding independent preparation/processing interleavings
-  and partial manager knowledge.
-
-These are genuinely different participant scopes, not renamed constants.
-All are exhaustive and comfortably below the published resource limits.
+The small configuration uses the source configuration with three resource
+managers. It adds no curator-defined bound.
 
 ## Records
 

@@ -30,10 +30,7 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 
 **Scope and assumptions.**
 
-- Edge: one node, isolating startup and self-return election.
-- Small: three nodes with identifiers `<<3,1,2>>`, the official model order.
-- Medium: four nodes with identifiers `<<4,1,3,2>>`, adding another forwarding
-  and extinction interleaving.
+The small configuration uses the source configuration with three nodes.
 
 ## Records
 
@@ -55,14 +52,9 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 
 ## Source record
 
-The source module follows `ChangRoberts.tla` in the official TLA+ Examples repository
-at revision `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`. We rename generated
-PlusCal labels `n0`/`n1` to behavior startup/receive control and exposes the
-handled message as an action parameter; this does not change behavior.
-Because TLC configuration files cannot directly assign a sequence literal,
-the finite TLC configuration supplies four scalar identifier constants and requires the
-public `Id` operator to assemble the active prefix. This is a configuration
-encoding only; every observable transition still uses the source's `Id[n]`.
+The source module follows `ChangRoberts.tla` in the official TLA+ Examples
+repository at revision `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`. The task
+keeps the source labels, identifier operator, and source configuration.
 
 The primary paper describes highest-ID election. The pinned module
 deliberately uses the dual comparison and elects the smallest initiating ID.

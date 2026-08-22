@@ -66,11 +66,13 @@ interface:
   - CleanShutdown(b)
   - CommitPartitionChange(b, part_state)
   - CompletePartitionChange(b, m)
+  - Converged(leader, follower)
   - DeletePartition(b, new_part_md)
   - DoSendAlterPartitionRequest(b, timed_out_isr)
   - EnsureLeadershipRenounced(b, new_part_md)
   - FenceBroker(b)
   - FollowerIsCaughtUp(b, follower, follower_leo, curr_isr, timed_out_isr)
+  - IsNonStaleLeader(b)
   - PerformPartitionReassignment
   - ReceiveAlterPartitionRequest(b)
   - ReceiveAlterPartitionResponse(b)
@@ -85,28 +87,19 @@ interface:
   - SendFetchRequest(from)
   - UncleanShutdown(b)
   - UnfenceBroker(b)
+  - ValidControllerState
   - ValidReassignment(adding, removing)
   - WaitForLeaderChange(b, new_part_md)
   - WriteRecordToLeader(b)
   operators:
-  - AddPartitionToFetcher(b, leader, leader_epoch)
-  - FailPendingWritesIfLeader(b)
-  - FetcherHasPartition(b, leader)
-  - FindTruncatePoint(b, diverging_epoch)
+  - ConsistentReadProperty
   - Init
-  - IsrAndEpochs(b, proposed_isr, curr_isr)
-  - Liveness
-  - LivenessSpec
-  - MaybeIncrementShrinkCtr(curr_isr, proposed_isr)
-  - MetadataNoOp
+  - LeaderCandidateCompletenessProperty
+  - LeaderCompletenessProperty
+  - LogMatchingProperty
+  - MetadataLogMatchingProperty
   - Next
-  - NoFetcherChanges
-  - ProposeNewISR(b, curr_isr, timed_out_isr)
-  - RemainFollower
-  - RemovePartitionFromFetchers(b)
-  - RollbackPartitionChange(b)
+  - NoCommittedRecordLostGlobally
+  - ReplicationQuorumSupersetProperty
   - Spec
-  - TruncateToSafePoint(b, diverging_epoch)
-  - __AvoidCycle(ap_request)
-  - __CatchUpBarOne(b, m)
-  - view
+  - TypeOK

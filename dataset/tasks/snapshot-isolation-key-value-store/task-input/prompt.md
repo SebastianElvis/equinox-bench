@@ -54,18 +54,21 @@ not guarantee that an open transaction eventually closes.
 
 ## Properties
 
+`NoVal` is the absence value. `Store` is the shared-store type.
 `TypeInvariant` constrains every state component to its declared finite type.
 `TxLifecycle` requires each open transaction to record every externally
 changed, locally unwritten key as missed; every closed transaction must have a
 blank snapshot and empty private sets. The specification maintains both
-properties. It intentionally permits histories that are snapshot isolated but
-not serializable.
+properties. `TxIdSymmetric` gives the transaction-identifier symmetry set.
+The model intentionally permits histories that are snapshot isolated but not
+serializable.
 
 ## Observable Interface
 
 - Constants: `Key, Val, TxId`
 - Variables: `store, tx, snapshotStore, written, missed`
-- Required operators: `Init, Next, Spec, TypeInvariant, TxLifecycle`
+- Required operators: `Init, Next, NoVal, Spec, Store, TxIdSymmetric,
+  TypeInvariant, TxLifecycle`
 - Required parameterized actions: `OpenTx(t), Add(t,k,v), Update(t,k,v),
   Remove(t,k), RollbackTx(t), CloseTx(t)`
 

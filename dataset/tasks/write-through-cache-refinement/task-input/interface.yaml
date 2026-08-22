@@ -16,20 +16,21 @@ interface:
   - memInt
   - memQ
   - wmem
-  actions: []
+  actions:
+  - DoRd(p)
+  - DoWr(p)
+  - Evict(p, a)
+  - MemQRd
+  - MemQWr
+  - RdMiss(p)
+  - Req(p)
+  - Rsp(p)
   operators:
+  - Coherence
   - Init
-  - LM_Inner_Do(p)
-  - LM_Inner_IInit
-  - LM_Inner_INext
   - LM_Inner_ISpec
-  - LM_Inner_Req(p)
-  - LM_Inner_Rsp(p)
   - LM_Inner_TypeInvariant
-  - MCInitMemInt
-  - MCReply(p, d, oldMemInt, newMemInt)
-  - MCSend(p, d, oldMemInt, newMemInt)
   - Next
-  - obuf
-  - octl
-  - omem
+  - NoVal
+  - Spec
+  - TypeInvariant
