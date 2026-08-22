@@ -46,9 +46,8 @@ choice among these actions for an enabled worker or thread.
 
 ## Faults
 
-There are no crashes, lost queue items, lock reentrancy steps, cancellation, or
-worker-to-worker lock acquisition. Blocking is represented only by an action
-being disabled while its required lock is owned by another thread.
+Workers do not acquire other workers' locks. The handler does not acquire a
+lock. An output action is disabled while another thread owns its required lock.
 
 ## Fairness
 

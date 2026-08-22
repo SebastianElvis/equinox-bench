@@ -1,0 +1,50 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: split-waitset-blocking-queue
+verdict: satisfied
+reason: prompt_matches_source
+explanation: >-
+  The source design document defines the bounded queue operations. The source
+  history defines the split wait sets and the refinement mapping. The source
+  adapter maps each public alias to the reviewed source declaration.
+mappings:
+- prompt: bounded first-in-first-out blocking queue with nonempty disjoint sets
+  source_document: upstream/BlockingQueue.swud.md
+  source: a thread-safe, bounded FIFO queue supporting multiple producers and consumers.
+- prompt: separate producer and consumer wait sets
+  source_document: upstream/README.md
+  source: two (disjoint) sets; one for waiting ```Producers``` and one for waiting ```Consumers```
+- prompt: an abstract queue with one combined wait set.
+  source_document: upstream/README.md
+  source: spec ```BlockingQueueSplit``` can be considered an implementation of ```BlockingQueue```.
+- prompt: Initially the buffer and both wait sets are empty.
+  source_document: upstream/BlockingQueue.swud.md
+  source: The queue is empty and no threads are waiting.
+- prompt: appends its data when the buffer has
+  source_document: upstream/BlockingQueue.swud.md
+  source: If the queue is not full, a producer appends data to the queue and notifies a waiting thread (if any).
+- prompt: removes the buffer head when nonempty
+  source_document: upstream/BlockingQueue.swud.md
+  source: If the queue is not empty, a consumer removes the head of the queue and notifies a waiting thread (if any).
+- prompt: Each wait set is unordered.
+  source_document: upstream/README.md
+  source: two (disjoint) sets; one for waiting ```Producers``` and one for waiting ```Consumers```
+- prompt: maps its
+  source_document: upstream/README.md
+  source: the union of ```waitC``` and ```waitP``` maps to ```waitSet```.
+- prompt: behavior must satisfy that abstract blocking-queue specification.
+  source_document: upstream/README.md
+  source: TLC checked the refinement mapping for a finite model/particular configuration
+inputs:
+  source_record_sha256: 9d43e6d9ebf33f9971796e7205e8eb627a952aec88d034c3d4727fab83e5fba2
+  prompt_sha256: be974cc16cac3219328a8e1c65139ec88360c84c076711ec12cd5b7878c2d61c
+  interface_sha256: 66048041586262fe523b572598ee94ddd0fc975811bfe91bdf648ce4e2555a01
+  source_adapter_sha256: bdb66ea9ac602f009b433fe22ef82f73ecc24d8134bb29d5492130ba2fb80293
+  behavior_config_sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
+  source_documents:
+  - path: upstream/.github/notes.md
+    sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
+  - path: upstream/BlockingQueue.swud.md
+    sha256: 6487c3e1ce9330ce4d929a22d81706bebeb4c2b50bd9d3f723be5add8651d4fe
+  - path: upstream/README.md
+    sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489

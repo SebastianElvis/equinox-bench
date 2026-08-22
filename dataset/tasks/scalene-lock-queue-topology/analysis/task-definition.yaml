@@ -1,0 +1,49 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: scalene-lock-queue-topology
+verdict: satisfied
+reason: prompt_matches_source
+explanation: >-
+  The formal source documentation defines the worker, output, and handler
+  topology. It defines the lock rules, finite bounds, fairness, and checked
+  properties. The source adapter maps each public alias to the reviewed source
+  declaration.
+mappings:
+- prompt: a positive number `N` of background signal-queue workers
+  source_document: upstream/formal/README.md
+  source: lock/queue topology
+- prompt: Each worker uses only its same-indexed lock.
+  source_document: upstream/formal/README.md
+  source: each holding **only its own** `RLock`
+- prompt: acquires every worker lock in increasing index order.
+  source_document: upstream/formal/README.md
+  source: acquiring **all** locks in a fixed global order
+- prompt: performs a lock-free insertion and never acquires these locks.
+  source_document: upstream/formal/README.md
+  source: lock-free `queue.put`.
+- prompt: '`N` to three and'
+  source_document: upstream/formal/README.md
+  source: '`N=3`, `MaxHandler=2`'
+- prompt: Workers do not acquire other workers' locks.
+  source_document: upstream/formal/README.md
+  source: no circular wait.
+- prompt: output thread eventually to enter
+  source_document: upstream/formal/README.md
+  source: output makes progress under fairness
+- prompt: '`O2` requires `A1` to be'
+  source_document: upstream/formal/README.md
+  source: the handler never blocks on a lock
+- prompt: finite configuration also enables TLC deadlock
+  source_document: upstream/formal/README.md
+  source: '**No deadlock** (TLC `CHECK_DEADLOCK`)'
+inputs:
+  source_record_sha256: 66d7e1be441899f64bd087486a1a3b423b87d5dd1c84212fb6dda7bb643497c2
+  prompt_sha256: 48739003f17316f8234448cc002f813b9132c443f983b75f6252b6208428be17
+  interface_sha256: 72d2c40a5bd62ec10a5fba3296109847468200ac518e5e96c5915bdac744f373
+  source_adapter_sha256: f079a835eb93c0ef9c4d72c0bcfd7043a864506b754ecd2a2799fa285350a41c
+  behavior_config_sha256: 1d5d41175dea4eb417e40e4cb671105178cb9f5db760a5e6c53913e3088aae5c
+  source_documents:
+  - path: upstream/formal/README.md
+    sha256: ca457f36983495224851d82dc5c2a65ad32823fb0d132462d721b998c4628f9f
+  - path: upstream/formal/STATUS.md
+    sha256: bc3bb32e1d82431fb0ad6019bb06ffb1af4e4cfb65001484e7c57c825430fede
