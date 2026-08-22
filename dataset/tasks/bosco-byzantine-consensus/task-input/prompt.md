@@ -78,5 +78,5 @@ Names and parameter order are exact. Auxiliary state and helpers are allowed.
 
 ## Deliverables
 
-Write an executable `Solution.tla` module in direct TLA+. Implement this state
-machine and observable interface.
+Write an executable `Solution.tla` module, directly in TLA+ or as translatable
+PlusCal, implementing the protocol and observable interface.

@@ -34,7 +34,7 @@ uv run tlabench run-evaluation results/rq3-repeat \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 \
+  --k 10 --require-behavior-suitability \
   --evaluator-image tla-agent-bench:rq3-strict \
   --through plan
 ```
@@ -46,7 +46,7 @@ uv run tlabench run-evaluation results/rq3-repeat \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 \
+  --k 10 --require-behavior-suitability \
   --evaluator-image tla-agent-bench:rq3-strict \
   --preserve-existing-plan --from generate
 ```

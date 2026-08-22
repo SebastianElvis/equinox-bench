@@ -33,8 +33,8 @@ uses epoch -1 and removes the member. Crash, session expiry, and reconnect
 actions perturb convergence. `Next` combines client, coordinator, expiry,
 network, and reconciliation actions.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
 
 ## Faults
 

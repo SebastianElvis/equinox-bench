@@ -56,28 +56,8 @@ def _plan(seeds: tuple[int, ...] = (1, 2)) -> ScoredPlan:
         model="claude-opus-5",
         reasoning_effort="high",
         seeds=list(seeds),
-        evaluator_profile_sha256=scored_profile_sha256(),
-        evaluator_rootfs_sha256="b" * 64,
-        evaluator_runtime_sha256="c" * 64,
         task_ids=["alpha"],
         runs=runs,
-    )
-
-
-@pytest.fixture
-def _score_image(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(
-        "tla_agent_bench.run.stages.evaluator_code_sha256",
-        lambda repository: "a" * 64,
-    )
-    monkeypatch.setattr(
-        "tla_agent_bench.run.stages.resolve_control_image",
-        lambda image: (
-            "image@sha256:" + "d" * 64,
-            "a" * 64,
-            "b" * 64,
-            "c" * 64,
-        ),
     )
 
 
@@ -149,7 +129,7 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
 
     assert len(plan.task_ids) == SCORED_TASK_COUNT
-    assert plan.schema_version == "5.0"
+    assert plan.schema_version == "4.0"
     assert plan.reasoning_effort == "max"
     assert {run.reasoning_effort for run in plan.runs} == {"max"}
     for run in plan.runs:
@@ -198,8 +178,10 @@ def test_prospective_plan_requires_behavior_suitability(
         metadata_path=metadata_path,
         agent=AgentKind.CODEX,
         seeds=[1],
+        require_behavior_suitability=True,
     )
 
+    assert plan.behavior_suitability_required
     assert plan.task_ids == [selected]
     assert plan.evaluator_profile_sha256 == profile
     assert plan.evaluator_rootfs_sha256 == rootfs
@@ -239,6 +221,33 @@ def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
     assert plan_path.read_bytes() == original
 
 
+def test_frozen_plan_must_match_the_requested_suitability_policy(
+    tmp_path: Path,
+) -> None:
+    plan = plan_scored_evaluation(
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+    )
+    result_root = tmp_path / "results"
+    result_root.mkdir()
+    (result_root / "plan.json").write_text(
+        plan.model_dump_json(indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="different behavior-suitability policy"):
+        run_evaluation(
+            result_root=result_root,
+            agent=AgentKind.CODEX,
+            seeds=[1],
+            start=Stage.PLAN,
+            through=Stage.PLAN,
+            preserve_existing_plan=True,
+            require_behavior_suitability=True,
+        )
+
+
 def test_prospective_plan_requires_the_scored_resource_profile(
     tmp_path: Path,
 ) -> None:
@@ -247,10 +256,51 @@ def test_prospective_plan_requires_the_scored_resource_profile(
             result_root=tmp_path / "results",
             agent=AgentKind.CODEX,
             seeds=[1],
-            start=Stage.SCORE,
-            through=Stage.SCORE,
+            start=Stage.PLAN,
+            through=Stage.PLAN,
+            require_behavior_suitability=True,
             workers=1,
         )
+
+
+@pytest.mark.parametrize(
+    "binding",
+    [
+        {"evaluator_profile_sha256": "a" * 64},
+        {"evaluator_rootfs_sha256": "b" * 64},
+        {"evaluator_runtime_sha256": "c" * 64},
+    ],
+)
+def test_plan_rejects_an_incomplete_evaluator_binding(
+    binding: dict[str, str],
+) -> None:
+    with pytest.raises(ValidationError, match="must include"):
+        ScoredPlan.model_validate(
+            {
+                **_plan().model_dump(mode="json"),
+                **binding,
+            }
+        )
+
+
+def test_bound_legacy_plan_enforces_the_scored_resource_profile(
+    tmp_path: Path,
+) -> None:
+    plan = ScoredPlan.model_validate(
+        {
+            **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": False,
+            "evaluator_profile_sha256": scored_profile_sha256(),
+            "evaluator_rootfs_sha256": "b" * 64,
+            "evaluator_runtime_sha256": "c" * 64,
+            "task_ids": [],
+            "runs": [],
+        }
+    )
+
+    assert not plan.behavior_suitability_required
+    with pytest.raises(ValueError, match="scored resource profile"):
+        run_score_stage(plan, result_root=tmp_path, workers=1)
 
 
 def test_bound_plan_rejects_a_different_evaluator_profile(
@@ -259,6 +309,7 @@ def test_bound_plan_rejects_a_different_evaluator_profile(
     plan = ScoredPlan.model_validate(
         {
             **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": False,
             "evaluator_profile_sha256": "a" * 64,
             "evaluator_rootfs_sha256": "b" * 64,
             "evaluator_runtime_sha256": "c" * 64,
@@ -281,6 +332,7 @@ def test_strict_score_stage_attests_image_code_and_rootfs(
     plan = ScoredPlan.model_validate(
         {
             **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_rootfs_sha256": rootfs_digest,
             "evaluator_runtime_sha256": runtime_digest,
@@ -314,6 +366,7 @@ def test_strict_score_stage_rejects_a_different_image_rootfs(
     plan = ScoredPlan.model_validate(
         {
             **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_rootfs_sha256": "c" * 64,
             "evaluator_runtime_sha256": "f" * 64,
@@ -343,6 +396,7 @@ def test_strict_score_stage_rejects_nonprofile_workers(tmp_path: Path) -> None:
     plan = ScoredPlan.model_validate(
         {
             **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_rootfs_sha256": "c" * 64,
             "evaluator_runtime_sha256": "d" * 64,
@@ -362,6 +416,7 @@ def test_strict_score_stage_rejects_a_different_image_runtime(
     plan = ScoredPlan.model_validate(
         {
             **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_rootfs_sha256": "c" * 64,
             "evaluator_runtime_sha256": "d" * 64,
@@ -385,6 +440,59 @@ def test_strict_score_stage_rejects_a_different_image_runtime(
 
     with pytest.raises(ValueError, match="runtime differs"):
         run_score_stage(plan, result_root=tmp_path)
+
+
+def test_legacy_plan_file_omits_the_optional_policy_field(tmp_path: Path) -> None:
+    result_root = tmp_path / "results"
+    run_evaluation(
+        result_root=result_root,
+        agent=AgentKind.CODEX,
+        seeds=[1],
+        task_ids=["abstract-thread-barrier"],
+        start=Stage.PLAN,
+        through=Stage.PLAN,
+    )
+
+    payload = json.loads((result_root / "plan.json").read_text(encoding="utf-8"))
+    assert "behavior_suitability_required" not in payload
+
+
+def test_bound_legacy_plan_file_keeps_the_score_binding(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    plan = ScoredPlan.model_validate(
+        {
+            **_plan().model_dump(mode="json"),
+            "behavior_suitability_required": False,
+            "evaluator_profile_sha256": scored_profile_sha256(),
+            "evaluator_rootfs_sha256": "b" * 64,
+            "evaluator_runtime_sha256": "c" * 64,
+        }
+    )
+    monkeypatch.setattr(
+        "tla_agent_bench.run.stages.plan_scored_evaluation",
+        lambda **kwargs: plan,
+    )
+    result_root = tmp_path / "results"
+
+    run_evaluation(
+        result_root=result_root,
+        agent=AgentKind.CLAUDE,
+        model="claude-opus-5",
+        seeds=[1, 2],
+        task_ids=["alpha"],
+        start=Stage.PLAN,
+        through=Stage.PLAN,
+    )
+
+    saved = ScoredPlan.model_validate_json(
+        (result_root / "plan.json").read_text(encoding="utf-8")
+    )
+    assert not saved.behavior_suitability_required
+    assert saved.evaluator_profile_sha256 == scored_profile_sha256()
+    assert saved.evaluator_rootfs_sha256 == "b" * 64
+    assert saved.evaluator_runtime_sha256 == "c" * 64
 
 
 def test_run_evaluation_rejects_a_changed_dataset_digest(
@@ -527,18 +635,14 @@ def test_generate_refuses_a_record_that_never_terminated(tmp_path: Path) -> None
         )
 
 
-def test_score_skips_records_that_already_carry_a_score(
-    tmp_path: Path, _score_image: None
-) -> None:
+def test_score_skips_records_that_already_carry_a_score(tmp_path: Path) -> None:
     plan = _plan(seeds=(1,))
     _write_record(tmp_path, plan.runs[0], score={"passed": True})
     outcome = run_score_stage(plan, result_root=tmp_path)
     assert (outcome.ran, outcome.reused, outcome.failed) == (0, 1, 0)
 
 
-def test_score_refuses_a_record_with_a_different_effort(
-    tmp_path: Path, _score_image: None
-) -> None:
+def test_score_refuses_a_record_with_a_different_effort(tmp_path: Path) -> None:
     plan = _plan(seeds=(1,))
     _write_record(
         tmp_path,
@@ -551,9 +655,7 @@ def test_score_refuses_a_record_with_a_different_effort(
         run_score_stage(plan, result_root=tmp_path)
 
 
-def test_score_counts_a_run_with_no_generated_record(
-    tmp_path: Path, _score_image: None
-) -> None:
+def test_score_counts_a_run_with_no_generated_record(tmp_path: Path) -> None:
     """Starting at the score stage must report gaps, not invent runs."""
 
     outcome = run_score_stage(_plan(seeds=(1,)), result_root=tmp_path)

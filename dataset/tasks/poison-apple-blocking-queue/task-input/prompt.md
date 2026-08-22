@@ -30,8 +30,9 @@ work leaves its slice count unchanged, while poison decrements it. An empty
 queue blocks it. Threads with zero remaining counts take no further queue
 steps. `Next` interleaves producer and consumer actions.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
 
 ## Faults
 

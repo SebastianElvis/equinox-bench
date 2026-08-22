@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: evolv-bft-byzantine-core
-prompt_version: '1.2'
+prompt_version: '1.1'
 split: unassigned
 domain: distributed
 category: byzantine_agreement_broadcast
@@ -42,8 +42,8 @@ local_files:
   local_path: upstream/tla/EvolvbftByzantine_mini.cfg
   sha256: 7f10c8e971f5de2d0286f11646d5f3e976f483a0eef8b7e4d5609c84fc30489d
 curator_status: prompt_ready
-notes: Pinned Byzantine Evolv-BFT safety model with its original finite mini configuration; admitted by
-  the GitHub Byzantine/weak-memory audit.
+notes: Pinned Byzantine Evolv-BFT safety model with its original finite mini configuration;
+  admitted by the GitHub Byzantine/weak-memory audit.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

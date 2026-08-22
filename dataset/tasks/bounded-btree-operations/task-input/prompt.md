@@ -61,7 +61,7 @@ The finite node pool must retain at least one free node.
 ## Fairness
 
 Require weak fairness of the operation variable for the existentially
-quantified get-request action, as described above.
+quantified get-request action, matching the source behavior.
 
 ## Properties
 

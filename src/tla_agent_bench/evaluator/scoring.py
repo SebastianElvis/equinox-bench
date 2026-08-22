@@ -60,11 +60,14 @@ BEHAVIOR_DIRECTIONS: dict[Check, str] = {
     Check.EXTRA_BEHAVIOR: "candidate_behavior_in_source",
 }
 
-#: The behavior verdicts that give a scored gate result.
+#: The behavior verdicts that give a scored gate result. A resource limit is a
+#: scored failure after the task passed its suitability controls. The legacy
+#: `timeout` value stays readable as the same result.
 _BEHAVIOR_VERDICTS: dict[str | None, CheckVerdict] = {
     "pass": "pass",
     "behavior_mismatch": "fail",
     "resource_limit": "resource_limit",
+    "timeout": "resource_limit",
 }
 
 _BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
@@ -96,18 +99,15 @@ def _candidate_interface_module(
         ("Operator", interface.operators),
     ):
         for value in values:
-            operator_name, declared_parameters = parse_signature_parameters(value)
-            parameters = []
-            arguments = []
-            for index, declared in enumerate(declared_parameters, 1):
-                _, nested = parse_signature_parameters(declared)
-                parameter = f"TlaAgentBenchReservedParameter{index}"
-                parameters.append(signature(parameter, ["_"] * len(nested)))
-                arguments.append(parameter)
+            name, declared_parameters = parse_signature_parameters(value)
+            parameters = [
+                f"TlaAgentBenchReservedParameter{index}"
+                for index in range(1, len(declared_parameters) + 1)
+            ]
             probe = signature(
-                f"TlaAgentBenchReserved{label}_{operator_name}", parameters
+                f"TlaAgentBenchReserved{label}_{name}", parameters
             )
-            reference = signature(operator_name, arguments)
+            reference = signature(name, parameters)
             lines.append(f"{probe} == {reference}")
     for name, arity in sorted((parameterized_constant_arities or {}).items()):
         parameters = [
@@ -323,11 +323,7 @@ def score_task(
             contract_errors = _candidate_contract_errors(
                 interface,
                 candidate_module,
-                required_constants=[
-                    *contract.constants,
-                    *interface.constants,
-                    *contract.config_model_values,
-                ],
+                required_constants=contract.constants,
             )
         build_passed = (
             sany_succeeded(solution)

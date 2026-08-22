@@ -109,4 +109,4 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+. It must
-support the public finite configuration and the four invariants above.
+support the exact source finite config and its four configured invariants.

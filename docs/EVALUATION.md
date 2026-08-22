@@ -122,12 +122,19 @@ official tier until the alias-aware projection supports that state.
 The campaign task-set migration also requires `task_definition: satisfied`.
 A current negative task-definition review therefore excludes the task before
 the migration freezes the new identities. A stale review gives `unknown` and
-also stays outside the migrated task set. The task-definition filter and the
-private-reference check define the scored task set.
+also stays outside the migrated task set. A frozen legacy plan keeps its
+fail-closed identity check. The task-definition filter, the private-reference
+check, and the negative-evidence check produce the current 115-task set.
 
-The scored planner requires `bounded_behavior_comparison: satisfied`.
-It binds the evaluator profile, image root file system, and runtime digests.
-Plan schema 5.0 rejects plans that do not contain these bindings.
+The default planner excludes explicit
+`not_satisfied` evidence and admits `unknown` evidence. This rule produces the
+current 115-task set. An explicit task list can preserve an older frozen plan.
+A new strict experiment must use `--require-behavior-suitability`. This option
+selects only tasks whose property is `satisfied`. The plan records this
+requirement.
+The schema 4.0 field is optional in old plans. A missing field means `false`.
+A legacy plan file omits the field, so an old strict reader can still read it.
+A preserved plan must use the same policy as the command.
 
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
@@ -201,6 +208,10 @@ label changes. Its runtime-image digest stays equal. Scoring requires the
 current evaluator-code label and all three plan digests. Reconciliation applies
 the same checks. It also rejects a worker count or timeout outside the scored
 profile.
+
+The score binding is independent of behavior-suitability selection. A migrated
+legacy subset can bind exact scoring without claiming that unknown tasks passed
+the controls. A behavior-suitability plan must carry the score binding.
 
 The host `--workers` setting is forwarded into the container. The execution
 check and each behavior-comparison TLC process use this setting. The behavior

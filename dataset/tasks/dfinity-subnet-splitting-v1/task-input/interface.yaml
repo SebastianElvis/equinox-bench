@@ -83,7 +83,7 @@ interface:
   - MAX_RESCHEDULINGS
   - MIG_STARTED(registry_version)
   - MIG_SWITCHED(data)
-  - Map_Seq(s, f(_))
+  - Map_Seq(s, f)
   - Migration_List(routing, canister_id)
   - Move_State(s, canister_ids, from_subnet_id, to_subnet_id)
   - Next
@@ -121,7 +121,7 @@ interface:
   - Unhalt_Subnet_In_Registry(reg, subnet_id)
   - Unhalting_Done
   - Update_Canister_State(s, subnet_id, canister_id, state)
-  - Update_Pending(s, subnet_id, canister_id, upd_f(_))
+  - Update_Pending(s, subnet_id, canister_id, upd_f)
   - Watching_Indices_From_Parent(migration_state)
   - Watching_Indices_To_Parent(migration_state)
   - _dummy_alias_constant

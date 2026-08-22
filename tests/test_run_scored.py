@@ -187,10 +187,9 @@ def test_promised_public_json_module_reaches_the_agent(tmp_path: Path) -> None:
     assert (tmp_path / "task/files/Json.tla").read_bytes() == public_json.read_bytes()
     interface = yaml.safe_load((tmp_path / "task/interface.yaml").read_text())
     assert interface["allowed_modules"] == ["Json"]
-    prompt = " ".join(
-        (tmp_path / "task/prompt.md").read_text(encoding="utf-8").split()
-    )
-    assert 'local module named "Json" is available' in prompt
+    assert 'local module named\n"Json" is available' in (
+        tmp_path / "task/prompt.md"
+    ).read_text(encoding="utf-8")
 
 
 def test_a_task_without_any_declared_interface_fails_closed(tmp_path: Path) -> None:

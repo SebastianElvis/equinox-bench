@@ -208,12 +208,34 @@ The required property operators have these pinned-source meanings:
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly the constants `OrderedNoDup`, `Ordered`, `ReorderedNoDup`,
+`Reordered`, `Guarantee`, `Follower`, `PreVoteCandidate`, `Candidate`,
+`Leader`, `None`, `Active`, `RetirementOrdered`, `RetirementSigned`,
+`RetirementCompleted`, `RetiredCommitted`, `RequestVoteRequest`,
+`RequestVoteResponse`, `AppendEntriesRequest`, `AppendEntriesResponse`,
+`ProposeVoteRequest`, `TypeEntry`, `TypeSignature`, `TypeReconfiguration`,
+`TypeRetired`, `Servers`, `PreVoteDisabled`, `PreVoteCapable`,
+`PreVoteEnabled`, `NodeOne`, `NodeTwo`, and `NodeThree`, and exactly the
+variables listed in State.
 
-- Constants: `Active`, `AppendEntriesRequest`, `AppendEntriesResponse`, `Candidate`, `Follower`, `Guarantee`, `Leader`, `NodeOne`, `NodeThree`, `NodeTwo`, `None`, `Ordered`, `OrderedNoDup`, `PreVoteCandidate`, `PreVoteCapable`, `PreVoteDisabled`, `PreVoteEnabled`, `ProposeVoteRequest`, `Reordered`, `ReorderedNoDup`, `RequestVoteRequest`, `RequestVoteResponse`, `RetiredCommitted`, `RetirementCompleted`, `RetirementOrdered`, `RetirementSigned`, `Servers`, `TypeEntry`, `TypeReconfiguration`, `TypeRetired`, `TypeSignature`
-- Variables: `commitIndex`, `configurations`, `currentTerm`, `hasJoined`, `isNewFollower`, `leadershipState`, `log`, `matchIndex`, `membershipState`, `messages`, `preVoteStatus`, `retirementCompleted`, `sentIndex`, `votedFor`, `votesGranted`
-- Actions: none
-- Operators: `ABSCopyMaxAndExtend(i)`, `ABSExtend(i)`, `AllReconfigurationsCommitted`, `AreAllCovered`, `Configurations`, `CoverageExpressions`, `DebugAllReconfigurationsReachableInv`, `DebugNotTooManySigsInv`, `Init`, `MCChangeConfigurationInt(i, newConfiguration)`, `MCCheckQuorum(i)`, `MCClientRequest(i)`, `MCInit`, `MCInitPreVoteStatus`, `MCRcvProposeVoteRequest(i, j)`, `MCSend(msg)`, `MCSignCommittableMessages(i)`, `MCTimeout(i)`, `Next`, `PostConditions`, `RequestCount`, `Symmetry`, `TermCount`, `ToServers`, `View`
+Required action signatures are `BecomePreVoteCandidate(i)`,
+`BecomeCandidate(i)`, `BecomeCandidateFromPreVoteCandidate(i)`, `Timeout(i)`,
+`RequestVote(i,j)`, `AppendEntries(i,j)`, `BecomeLeader(i)`,
+`ClientRequest(i)`, `SignCommittableMessages(i)`,
+`ChangeConfigurationInt(i,newConfiguration)`, `ChangeConfiguration(i)`,
+`AppendRetiredCommitted(i)`, `AdvanceCommitIndex(i)`, `CheckQuorum(i)`,
+`SigTermProposeVote(i)`, `HandleRequestVoteRequest(i,j,m)`,
+`HandleRequestVoteResponse(i,j,m)`, `HandleAppendEntriesRequest(i,j,m)`,
+`HandleAppendEntriesResponse(i,j,m)`, `UpdateTerm(i,j,m)`,
+`DropStaleResponse(i,j,m)`, `DropResponseWhenNotInState(i,j,m)`,
+`DropIgnoredMessage(i,j,m)`, `RcvDropIgnoredMessage(i,j)`,
+`RcvUpdateTerm(i,j)`, `RcvRequestVoteRequest(i,j)`,
+`RcvRequestVoteResponse(i,j)`, `RcvAppendEntriesRequest(i,j)`,
+`RcvAppendEntriesResponse(i,j)`, `RcvProposeVoteRequest(i,j)`,
+`Receive(i,j)`, and `NextInt(i)`.
+
+Required operators are `StartTerm`, `Nil`, `Init`, `Next`, `Fairness`,
+`Spec`, and every property operator whose behavior are specified above.
 
 ## Deliverables
 

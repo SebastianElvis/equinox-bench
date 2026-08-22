@@ -43,12 +43,12 @@ permanent `UniqueToken`.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `M`, `N`
-- Variables: `c`
+- Constants: `N`, `M`
+- Variable: `c`
 - Actions: `CreateToken`, `PassToken(i)`
-- Operators: `Alias`, `Init`, `Next`, `Node`, `Spec`, `Stab`, `TypeOK`, `UniqueToken`
+- Operators: `Node`, `TypeOK`, `Init`, `Next`, `Spec`, `UniqueToken`, `Stab`
 
 ## Deliverables
 

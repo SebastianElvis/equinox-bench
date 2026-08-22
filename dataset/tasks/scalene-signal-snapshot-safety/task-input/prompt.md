@@ -68,12 +68,16 @@ sets `UseSnapshot` to false. It is intentionally expected to violate
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly these source names and arities:
 
 - Constants: `Keys`, `UseSnapshot`
 - Variables: `live`, `outPC`, `snap`, `visited`
-- Actions: `HandlerFire(k)`, `IterStepLive`, `IterStepSnapshot`, `OutputStart`
-- Operators: `Init`, `Next`, `NoIterationFault`, `SnapshotComplete`, `SnapshotSound`, `Spec`, `TypeOK`
+- Actions: `HandlerFire(k)`, `OutputStart`, `IterStepSnapshot`, `IterStepLive`
+- Operators: `vars`, `Init`, `Next`, `Spec`, `NoIterationFault`,
+  `SnapshotComplete`, `SnapshotSound`, `TypeOK`
+
+Auxiliary state and helper operators are allowed, but they must not change the
+projected behavior of the required state and actions.
 
 ## Deliverables
 

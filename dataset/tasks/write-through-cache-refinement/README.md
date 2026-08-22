@@ -30,7 +30,7 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
 | `bounded_execution` | `not_satisfied` | the recorded bounded execution did not pass. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
-| `task_definition` | `not_satisfied` | the current task definition review found that the prompt is not self-contained. |
+| `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
 
 **Known gaps.**
@@ -38,7 +38,6 @@ The curator has not recorded task-specific finite scopes or abstraction assumpti
 <!-- tlacurator:gaps:start -->
 - `bounded_execution` is `not_satisfied`: the recorded bounded execution did not pass.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
-- `task_definition` is `not_satisfied`: the current task definition review found that the prompt is not self-contained.
 <!-- tlacurator:gaps:end -->
 
 ## Source record

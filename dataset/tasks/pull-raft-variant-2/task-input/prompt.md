@@ -27,8 +27,9 @@ bound, or rejects. Success truncates conflicts, appends entries, and advances
 commit; failure uses `LastCommonEntry` to retry earlier. Leaders append client
 values; restart preserves logs.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
 
 ## Faults
 

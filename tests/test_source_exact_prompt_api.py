@@ -37,8 +37,8 @@ def test_source_exact_prompts_require_candidate_init_and_next() -> None:
         assert validation["prompt_verified"] is True
         assert "candidate `Init`" in transitions
         assert "candidate `Next`" in transitions
-        assert "source `Init`" not in transitions
-        assert "source `Next`" not in transitions
+        assert "source `Init`" in transitions
+        assert "source `Next`" in transitions
         assert re.search(r"\bInit\b", observable)
         assert re.search(r"\bNext\b", observable)
         assert re.search(r"^Init\s*==", source, re.MULTILINE)

@@ -34,8 +34,9 @@ essential behavior change from the buggy variant is that an empty sequence is
 not required for immediate acquisition: a sequence whose entire range is
 canceled is also admissible.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source
+instance's inherited `Init` operator, and the candidate `Next` must implement
+the same transition relation as the source `Next`.
 
 ## Faults
 

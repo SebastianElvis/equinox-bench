@@ -11,7 +11,9 @@ from pydantic import Field, StrictInt, model_validator
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from .modules import (
     dependency_closure,
+    extends_references,
     module_references,
+    strip_comments_and_strings,
 )
 from .probe import (
     DEFAULT_TIMEOUT_SECONDS,
@@ -39,11 +41,7 @@ from tla.trace_basis import (
     parse_dot_graph,
 )
 from tla.semantics import Module, read_module
-from tla.signatures import (
-    parse_module_interface,
-    parse_signature_parameters,
-    strip_comments,
-)
+from tla.signatures import parse_module_interface, strip_comments
 from tla.toolchain import sany_succeeded
 from tla.trace_inclusion import observable_trace_inclusion
 
@@ -1410,21 +1408,8 @@ def _instance(
     *,
     state_variables: Sequence[str] | None = None,
     module_names: Mapping[str, ModuleNames] | None = None,
-    identity_constants: Sequence[str] | None = None,
 ) -> str:
-    identity_substitutions = (
-        [
-            *contract.constants,
-            *(
-                name
-                for name in contract.config_model_values
-                if module_names is not None
-                and name in module_names.get(module, ModuleNames()).constants
-            ),
-        ]
-        if identity_constants is None
-        else identity_constants
-    )
+    identity_substitutions = [*contract.constants]
     variable_substitutions: list[tuple[str, str]]
     if state_variables is not None:
         variable_substitutions = [
@@ -1462,33 +1447,16 @@ def _instance(
     return f"{alias} == INSTANCE {module}\n    WITH {rendered}"
 
 
-def render_source_candidate(
-    contract: ObservableBehaviorContract,
-    *,
-    operator_arities: Mapping[str, int] | None = None,
-    operator_parameters: Mapping[str, Sequence[str]] | None = None,
-    public_constants: Sequence[str] = (),
-    public_operators: Mapping[str, int] | None = None,
-    source_state_variables: Sequence[str] | None = None,
-    source_names: ModuleNames | None = None,
-) -> str:
+def render_source_candidate(contract: ObservableBehaviorContract) -> str:
     """Render a candidate adapter that exposes the exact source behavior.
 
     Curators use this adapter as a positive evaluator control. The runner never
     gives it to an agent.
     """
 
-    arities = dict(contract.parameterized_constant_arities)
-    arities.update(
-        {
-            name: len(contract.config_scope_operator_parameters[target])
-            for name, target in contract.exported_constant_substitutions.items()
-            if target in contract.config_scope_operator_parameters
-        }
-    )
     rendered_constants = []
-    for name in dict.fromkeys([*contract.constants, *public_constants]):
-        arity = arities.get(name)
+    for name in contract.constants:
+        arity = contract.parameterized_constant_arities.get(name)
         rendered_constants.append(
             f"{name}({', '.join('_' for _ in range(arity))})"
             if arity is not None
@@ -1499,42 +1467,7 @@ def render_source_candidate(
         if rendered_constants
         else ""
     )
-    variables = ", ".join(
-        dict.fromkeys(
-            [
-                *contract.variables,
-                *(
-                    contract.source_variables.get(name, name)
-                    for name in source_state_variables or ()
-                ),
-            ]
-        )
-    )
-    module_names = (
-        {contract.source_module: source_names}
-        if source_names is not None
-        else None
-    )
-    source_instance = _instance(
-        "Source",
-        contract.source_module,
-        contract,
-        state_variables=source_state_variables,
-        module_names=module_names,
-        identity_constants=list(
-            dict.fromkeys(
-                [
-                    *contract.constants,
-                    *(
-                        name
-                        for name in contract.config_model_values
-                        if source_names is not None
-                        and name in source_names.constants
-                    ),
-                ]
-            )
-        ),
-    )
+    variables = ", ".join(contract.variables)
     init_path = contract.source_init_operator_path or [contract.init_operator]
     next_path = contract.source_next_operator_path or [contract.next_operator]
     init_terms = [
@@ -1548,81 +1481,270 @@ def render_source_candidate(
     ]
     init = " /\\ ".join(init_terms)
     next_action = " /\\ ".join(next_terms)
-    source_by_alias = {
-        alias: source
-        for source, alias in [
-            *contract.source_actions.items(),
-            *contract.source_operators.items(),
-        ]
-    }
-    exports = (
-        [
-            (source, alias, (operator_arities or {}).get(source))
-            for source, alias in [
-                *contract.source_actions.items(),
-                *contract.source_operators.items(),
-            ]
-        ]
-        if public_operators is None
-        else [
-            (source_by_alias.get(alias, alias), alias, arity)
-            for alias, arity in public_operators.items()
-            if alias not in {contract.init_operator, contract.next_operator}
-            and alias not in contract.config_scope_operators
-        ]
-    )
-    aliases = []
-    for source_name, alias, arity in exports:
-        source_arity = (operator_arities or {}).get(source_name)
-        if source_arity is None:
-            raise ValueError(
-                f"source candidate cannot find operator {source_name}"
-            )
-        if arity != source_arity:
-            raise ValueError(
-                f"source candidate operator {source_name} has arity "
-                f"{source_arity}, not {arity}"
-            )
-        source_parameters = list(
-            (operator_parameters or {}).get(
-                source_name,
-                [f"p{index}" for index in range(1, arity + 1)],
-            )
-        )
-        if len(source_parameters) != arity:
-            raise ValueError(
-                f"source candidate operator {source_name} has an invalid signature"
-            )
-        parameters = []
-        arguments = []
-        for index, item in enumerate(source_parameters, 1):
-            _, nested = parse_signature_parameters(item)
-            name = f"p{index}"
-            parameters.append(
-                f"{name}({', '.join('_' for _ in nested)})" if nested else name
-            )
-            arguments.append(name)
-        signature = (
-            f"{alias}({', '.join(parameters)})" if parameters else alias
-        )
-        reference = (
-            f"Source!{source_name}({', '.join(arguments)})"
-            if parameters
-            else f"Source!{source_name}"
-        )
-        aliases.append(f"{signature} == {reference}")
-    exports = "\n\n".join(aliases)
-    if exports:
-        exports = "\n\n" + exports
     return (
         "---- MODULE Solution ----\n"
         f"{constants}"
         f"VARIABLES {variables}\n\n"
-        f"{source_instance}\n\n"
+        f"{_instance('Source', contract.source_module, contract)}\n\n"
         f"Init == {init}\n\n"
-        f"Next == {next_action}{exports}\n"
+        f"Next == {next_action}\n"
         "====\n"
     )
+
+
+def source_closure_module_texts(
+    task: TaskSpec, package_root: Path
+) -> list[str]:
+    """Return the text of every module the pinned source root reaches.
+
+    The rewriter reads operator arities and instantiated declarations from
+    these, because a source root reaches an operator through EXTENDS or through
+    an unnamed INSTANCE as readily as it defines one. The pinned source record
+    states the module search paths, so the walk resolves each name the way the
+    import did.
+    """
+
+    checkout = package_root / "upstream"
+    root = (checkout / task.source_record.root).resolve()
+    return [
+        path.read_text(encoding="utf-8")
+        for path in dependency_closure(
+            checkout,
+            task.source_record.root,
+            module_search_paths=task.source_record.module_search_paths,
+        )
+        if path.resolve() != root
+    ]
+
+
+_INSTANCE_REFERENCE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
+_WITH_KEYWORD = re.compile(r"\s*WITH\b")
+_SUBSTITUTION_ARROW = re.compile(r"<-")
+_TRAILING_IDENTIFIER = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\s*$")
+
+
+def _instantiable_declarations(
+    inherited_modules: Sequence[str],
+) -> dict[str, set[str]]:
+    """Return the names an instance of each module must substitute.
+
+    An instance substitutes every constant and variable the module declares,
+    and a module inherits a declaration through EXTENDS. So this reads the
+    EXTENDS closure and not the module text alone. An instantiated module does
+    not hand on its own declarations, so the closure follows EXTENDS only.
+    """
+
+    own: dict[str, set[str]] = {}
+    extended: dict[str, set[str]] = {}
+    for inherited in inherited_modules:
+        interface = parse_module_interface(inherited.encode("utf-8"))
+        name = interface["module_name"]
+        if name is None:
+            continue
+        own.setdefault(name, set()).update(
+            interface["constants"], interface["variables"]
+        )
+        extended.setdefault(name, set()).update(extends_references(inherited))
+    declarations: dict[str, set[str]] = {}
+    for name in own:
+        pending = [name]
+        visited: set[str] = set()
+        reached: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            reached.update(own.get(current, set()))
+            pending.extend(extended.get(current, set()))
+        declarations[name] = reached
+    return declarations
+
+
+def _substitute_nested_instances(
+    module_text: str,
+    aliases: dict[str, str],
+    inherited_modules: Sequence[str],
+) -> str:
+    """Carry a variable rename through a nested INSTANCE that declares it.
+
+    A source module can instantiate a second module that declares the same
+    state variable. TLA+ substitutes a declaration the WITH clause leaves out
+    by its own name, which the enclosing module has in scope. Renaming that
+    variable takes the name away, so the implicit substitution no longer
+    resolves and SANY rejects the module. This writes the substitution the
+    source left implicit.
+
+    The left side of a WITH item names a declaration of the instantiated
+    module, so the rename must not reach it. This restores every such name that
+    the rename changed. An instance whose module declares no renamed name keeps
+    the exact text the source wrote.
+    """
+
+    renamed = {name: alias for name, alias in aliases.items() if name != alias}
+    if not renamed:
+        return module_text
+    restore = {alias: name for name, alias in renamed.items()}
+    declarations = _instantiable_declarations(inherited_modules)
+    if not declarations:
+        return module_text
+    # `strip_comments_and_strings` keeps every offset, so a match in the
+    # blanked copy points at the same character in the module text. No INSTANCE
+    # inside a comment or a string is found.
+    blanked = strip_comments_and_strings(module_text)
+    instances = list(_INSTANCE_REFERENCE.finditer(blanked))
+    if not instances:
+        return module_text
+    # TLA+ writes `<-` only in an instance substitution, so every arrow belongs
+    # to the instance that precedes it.
+    arrows = [match.start() for match in _SUBSTITUTION_ARROW.finditer(blanked)]
+    edits: list[tuple[int, int, str]] = []
+    for index, instance in enumerate(instances):
+        following = (
+            instances[index + 1].start()
+            if index + 1 < len(instances)
+            else len(blanked)
+        )
+        declared = declarations.get(instance.group(1), set())
+        wanted = {name for name in renamed if name in declared}
+        if not wanted:
+            continue
+        with_clause = _WITH_KEYWORD.match(blanked, instance.end())
+        if with_clause is None:
+            rendered = ", ".join(
+                f"{name} <- {renamed[name]}" for name in sorted(wanted)
+            )
+            edits.append((instance.end(), instance.end(), f" WITH {rendered}"))
+            continue
+        stated: set[str] = set()
+        for arrow in arrows:
+            if not instance.end() <= arrow < following:
+                continue
+            left = _TRAILING_IDENTIFIER.search(blanked[:arrow])
+            if left is None:
+                continue
+            source_name = restore.get(left.group(1))
+            if source_name is not None and source_name in declared:
+                edits.append((left.start(1), left.end(1), source_name))
+                stated.add(source_name)
+            elif left.group(1) in declared:
+                stated.add(left.group(1))
+        missing = sorted(wanted.difference(stated))
+        if missing:
+            rendered = ", ".join(f"{name} <- {renamed[name]}" for name in missing)
+            edits.append((with_clause.end(), with_clause.end(), f" {rendered},"))
+    for start, end, text in sorted(edits, reverse=True):
+        module_text = module_text[:start] + text + module_text[end:]
+    return module_text
+
+
+def rewrite_source_as_candidate(
+    source: str,
+    contract: ObservableBehaviorContract,
+    *,
+    inherited_modules: Sequence[str] = (),
+) -> str:
+    """Rename one exact-state source root into a positive-control candidate.
+
+    A source root reaches an operator through EXTENDS or through an unnamed
+    INSTANCE as readily as it defines one. `inherited_modules` carries the text
+    of every module the root reaches that way, so the rewriter can read the
+    arity of an inherited operator and the declarations of an instantiated
+    module. The root wins on a name that two modules declare, because that is
+    the name TLA+ resolves.
+    """
+
+    operator_arities: dict[str, int] = {}
+    for inherited in inherited_modules:
+        operator_arities.update(
+            parse_module_interface(inherited.encode("utf-8"))["operators"]
+        )
+    interface = parse_module_interface(source.encode("utf-8"))
+    operator_arities.update(interface["operators"])
+    header = re.compile(
+        rf"(----\s+MODULE\s+){re.escape(contract.source_module)}(\s+----)"
+    )
+    rewritten, count = header.subn(r"\1Solution\2", source, count=1)
+    if count != 1:
+        raise ValueError("source candidate rewrite cannot find the module header")
+    substitutions = sorted(
+        contract.source_variables.items(),
+        key=lambda item: (-len(item[0]), item[0]),
+    )
+    if substitutions:
+        aliases = dict(substitutions)
+        # A record label is not a variable. `[value |-> value]` names a field
+        # on the left and reads a variable on the right, and `record.value`
+        # reads a field. Renaming either one changes the shape of the record,
+        # which makes the control disagree with the source it came from.
+        # Exclude a name that a `.` precedes or a `|->` follows.
+        identifier = re.compile(
+            r"(?<![.\w])(?:"
+            + "|".join(re.escape(name) for name, _ in substitutions)
+            + r")\b(?!\s*\|->)"
+        )
+        string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
+        pieces = string_literal.split(rewritten)
+        literals = string_literal.findall(rewritten)
+        rendered: list[str] = []
+        for index, piece in enumerate(pieces):
+            rendered.append(
+                identifier.sub(lambda match: aliases[match.group(0)], piece)
+            )
+            if index < len(literals):
+                rendered.append(literals[index])
+        rewritten = "".join(rendered)
+        rewritten = _substitute_nested_instances(
+            rewritten, aliases, inherited_modules
+        )
+    endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
+    if not endings:
+        raise ValueError("source candidate rewrite cannot find the module end")
+    end = endings[-1].start()
+    additions = []
+    init_path = contract.source_init_operator_path
+    next_path = contract.source_next_operator_path
+    if init_path and init_path != [contract.init_operator]:
+        additions.append(
+            f"{contract.init_operator} == {'!'.join(init_path)}"
+        )
+    if next_path and next_path != [contract.next_operator]:
+        additions.append(
+            f"{contract.next_operator} == {'!'.join(next_path)}"
+        )
+    public_aliases = dict(
+        [
+            *contract.source_operators.items(),
+            *contract.source_actions.items(),
+        ]
+    )
+    for source_name, alias in public_aliases.items():
+        if source_name == alias:
+            continue
+        arity = operator_arities.get(source_name)
+        if arity is None:
+            raise ValueError(
+                f"source candidate rewrite cannot find operator {source_name}"
+            )
+        parameters = [f"p{index}" for index in range(1, arity + 1)]
+        signature = (
+            f"{alias}({', '.join(parameters)})" if parameters else alias
+        )
+        reference = (
+            f"{source_name}({', '.join(parameters)})"
+            if parameters
+            else source_name
+        )
+        additions.append(f"{signature} == {reference}")
+    if additions:
+        rewritten = (
+            rewritten[:end].rstrip()
+            + "\n\n"
+            + "\n\n".join(additions)
+            + "\n"
+            + rewritten[end:]
+        )
+    return rewritten
 
 
 def _symmetry_operator(
@@ -1652,7 +1774,6 @@ def render_refinement_wrapper(
     wrapper_constants = [
         *contract.constants,
         *contract.config_scope_constants,
-        *contract.config_model_values,
         *contract.config_model_value_substitutions.values(),
         *(
             _operator_override_binding(name)
@@ -1931,7 +2052,6 @@ def render_graph_wrapper(
     wrapper_constants = [
         *contract.constants,
         *contract.config_scope_constants,
-        *contract.config_model_values,
         *contract.config_model_value_substitutions.values(),
         *(
             _operator_override_binding(name)

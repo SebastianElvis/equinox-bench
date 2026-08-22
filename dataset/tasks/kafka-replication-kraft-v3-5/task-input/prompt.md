@@ -52,8 +52,8 @@ partition epochs to reject messages from obsolete incarnations or leadership.
   and preserves a clean replica state. Reassignment changes adding/removing
   replicas through controller metadata.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
 
 ## Faults
 

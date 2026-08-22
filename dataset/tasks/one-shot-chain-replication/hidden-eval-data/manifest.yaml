@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: one-shot-chain-replication
-prompt_version: '1.2'
+prompt_version: '1.1'
 split: unassigned
 domain: distributed
 category: transactions_storage_replication_consistency
@@ -42,7 +42,8 @@ local_files:
   local_path: upstream/spec.tla
   sha256: 1f31d9ec9366c3712e09f395fe114ee5e1e5c29f3c9bc15d942012aa5345df0c
 curator_status: prompt_ready
-notes: The prompt describes the exact one-shot crash-stop chain model and its source agreement invariant.
+notes: The prompt describes the exact one-shot crash-stop chain model and its source
+  agreement invariant.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

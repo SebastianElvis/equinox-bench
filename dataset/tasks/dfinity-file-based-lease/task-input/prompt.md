@@ -30,8 +30,9 @@ enters `critical`, later releases and removes its file. The expiry process
 nondeterministically marks an eligible file expired. The killing/idling
 variant may mark clients dead or suppress their progress.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
 
 ## Faults
 
@@ -51,13 +52,22 @@ Require `Only_One_Alive_Critical`, `No_Two_Files_With_Same_Id`,
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
 - Constants: `MARK_EXPIRED_ID`, `PROCESSES`
-- Variables: `critical`, `dead`, `files`, `idx`, `pc`, `result_buffer`
-- Actions: `Check_Stale(self)`, `Client(self)`, `Lease_Begin(self)`, `Mark_Expired`, `Release(self)`, `Rename_Loop(self)`, `Wait_For_Lock_0(self)`, `Wait_For_Lock_1(self)`, `Wait_For_Stale(self)`, `Wait_For_Stale_1(self)`
-- Operators: `Already_Exists(files, n)`, `Cant_Reach_P_Processes`, `Everyone_Eventually_Gets_Lease_Or_Dies`, `Fairness`, `Init`, `Is_Expired(fs, idx)`, `Loop_Expiry`, `Move(fs, from, to)`, `Next`, `Next_With_Killing_And_Idling`, `No_Two_Files_With_Same_Id`, `Only_One_Alive_Critical`, `ProcSet`, `Remove_File(fs, id)`, `Someone_Always_Eventually_Gets_Lease_Or_All_Dead`, `Spec`, `Spec_With_Fairness`, `Symmetry_Permutations`, `Symmetry_Sets`
+- Variables: `pc`, `files`, `result_buffer`, `critical`, `dead`, `idx`
+- Actions: `Lease_Begin(self)`, `Wait_For_Lock_0(self)`,
+  `Check_Stale(self)`, `Wait_For_Stale(self)`, `Wait_For_Lock_1(self)`,
+  `Wait_For_Stale_1(self)`, `Rename_Loop(self)`, `Release(self)`,
+  `Loop_Expiry`, `Mark_Expired`
+- Operators: `Remove_File(fs, id)`, `Is_Expired(fs, idx)`,
+  `Already_Exists(files, n)`, `Move(fs, from, to)`, `Client(self)`, `Init`,
+  `Next`, `Next_With_Killing_And_Idling`, `Fairness`, `Spec`,
+  `Spec_With_Fairness`, `Cant_Reach_P_Processes`,
+  `Only_One_Alive_Critical`, `No_Two_Files_With_Same_Id`,
+  `Everyone_Eventually_Gets_Lease_Or_Dies`,
+  `Someone_Always_Eventually_Gets_Lease_Or_All_Dead`
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Preserve atomic rename.
+Write executable `Solution.tla` or PlusCal, preserving atomic rename.

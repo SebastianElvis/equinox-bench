@@ -14,11 +14,6 @@ The representations are exact: `Mode == {"read", "write"}` and
 `Request == Mode \X Actor`; therefore `waiting \in Seq(Request)`. The mode
 values are quoted strings with exactly those spellings.
 
-## Shared-memory interaction
-
-Actors coordinate through the active sets and the shared FIFO waiting
-sequence. The model has no messages.
-
 ## Transitions
 
 Every parameter `a` is required to belong to `Actor`.
@@ -36,11 +31,6 @@ Every parameter `a` is required to belong to `Actor`.
 
 Every action leaves unmentioned state unchanged.
 
-## Faults
-
-The model has no actor failures, request loss, cancellation, or spurious
-service.
-
 ## Fairness
 
 Every parameterized request action, `Admit`, and every enabled `Finish(a)` are
@@ -55,8 +45,8 @@ out of each active mode infinitely often under the stated fairness.
 ## Observable Interface
 
 Use all variables, action signatures, and required operators exactly as listed
-in `interface.yaml`. Auxiliary state is allowed.
+in the interface. Auxiliary state is allowed.
 
 ## Deliverables
 
-Submit `Solution.tla`, `Solution.cfg`, and `submission.json`. Use direct TLA+.
+Submit the standard direct-TLA+ package.

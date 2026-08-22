@@ -12,7 +12,7 @@ from tla_agent_bench.tla.controls import (
 )
 
 
-SOURCE = """---- MODULE Solution ----
+SOURCE = """---- MODULE Tiny ----
 VARIABLE value
 
 Init == value = 0

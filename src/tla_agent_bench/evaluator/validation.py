@@ -6,12 +6,15 @@ from pathlib import Path
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..interface import declared_interface
 from ..io import DIGEST_IGNORED_NAMES, load_model
-from ..models import InterfaceRecord, SubmissionManifest, TaskSpec
-from ..tla.modules import STANDARD_MODULES, declared_module_name, module_references
+from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
+from ..tla.modules import STANDARD_MODULES, declared_module_name
 from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
+from tla.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)
+EXTENDS_RE = re.compile(r"^[ \t]*EXTENDS[ \t]+([A-Za-z0-9_, \t]+)$", re.MULTILINE)
+INSTANCE_RE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
 MAX_SUBMISSION_FILES = 64
 MAX_SUBMISSION_BYTES = 2_000_000
 
@@ -149,6 +152,21 @@ def validate_task_package(task_root: Path) -> TaskSpec:
     return task
 
 
+def required_interface_names(interface: DeclaredInterface) -> list[str]:
+    """Return every public name a candidate module must define.
+
+    An action and an operator carry a signature, so read the bare name from it.
+    The order stays deterministic, because a failure message lists the names.
+    """
+
+    names = list(interface.constants) + list(interface.variables)
+    names += [
+        parse_signature_parameters(value)[0]
+        for value in list(interface.actions) + list(interface.operators)
+    ]
+    return names
+
+
 def validate_submission(task_root: Path, submission_root: Path) -> SubmissionManifest:
     """Check that one saved candidate is safe and declares the public names.
 
@@ -197,6 +215,10 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     match = MODULE_RE.search(text)
     if not match or match.group(1) != "Solution":
         raise ValidationFailure("Solution.tla must declare module Solution")
+    required_names = required_interface_names(interface)
+    missing = [name for name in required_names if not re.search(rf"\b{re.escape(name)}\b", text)]
+    if missing:
+        raise ValidationFailure(f"required interface identifiers missing: {', '.join(missing)}")
     declared = {"Solution.tla", "submission.json", *manifest.configurations, *manifest.auxiliary_files}
     actual = {path.relative_to(submission_root).as_posix() for path in files}
     undeclared = sorted(actual - declared)
@@ -258,7 +280,10 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     for path in files:
         if path.suffix.lower() != ".tla":
             continue
-        imported.update(module_references(path.read_text(encoding="utf-8")))
+        module_text = path.read_text(encoding="utf-8")
+        for block in EXTENDS_RE.findall(module_text):
+            imported.update(name for name in re.split(r"[,\s]+", block) if name)
+        imported.update(INSTANCE_RE.findall(module_text))
     forbidden_imports = sorted(imported - permitted_imports)
     if forbidden_imports:
         raise ValidationFailure(

@@ -62,7 +62,7 @@ interface:
   - MIG_COPIED
   - MIG_STARTED
   - MIG_SWITCHED
-  - Map_Seq(s, f(_))
+  - Map_Seq(s, f)
   - Migration_Universally_Observed(c)
   - Next
   - Next_Signal(sending_subnet_id, receiving_subnet_id)
@@ -91,4 +91,4 @@ interface:
   - To_Set(seq)
   - Unconsumed_Messages_Exist(sending_subnet_id, receiving_subnet_id)
   - Unconsumed_Signals_Exist(sending_subnet_id, receiving_subnet_id)
-  - Update_Pending(s, subnet_id, canister_id, upd_f(_))
+  - Update_Pending(s, subnet_id, canister_id, upd_f)

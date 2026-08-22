@@ -11,12 +11,16 @@ A single control token circulates from worker `N-1` down to worker `0`.
 Worker `0` starts a new probe round. The protocol detects global termination
 only after a complete, conclusive circulation.
 
-Use `Worker` as the public type alias for the integers from zero through
-`N-1`. Use `Color` as the public type alias for `"white"` and `"black"`.
+Use these exact public type aliases:
+
+```tla
+Worker == 0..(N - 1)
+Color == {"white", "black"}
+```
 
 The values `"white"` and `"black"` are exact quoted TLA+ strings, not unquoted
 model values. Use the observable variables and parameterized action names
-declared in `interface.yaml` without renaming them.
+declared in the task manifest without renaming them.
 
 ## State
 
@@ -34,13 +38,7 @@ Initially, each worker's activity and color are chosen nondeterministically.
 Every counter and pending-message count is zero. The token is at worker zero,
 has sum zero, and is black.
 
-## Communication
-
-Application messages use one pending-message count for each receiver. The
-control token moves through the logical ring. Message and token payloads do
-not use a separate queue.
-
-## Transitions
+## Communication and transitions
 
 - `Send(i,j)` is enabled exactly when `i` is active and `i # j`. It increments
   `counter[i]` and `pending[j]`, changing no other observable state.
@@ -60,18 +58,11 @@ not use a separate queue.
 `Next` is precisely the disjunction of these actions over their declared
 domains. Stuttering is supplied by `Spec`, not by `Next`.
 
-## Faults
-
-Workers do not fail. Application messages are not lost. The model permits
-arbitrary message delay.
-
-## Fairness
+## Fairness and properties
 
 Let the system-token action be `StartRound` or any `PassToken(i)`. `Spec` is
 `Init /\ [][Next]_vars` with weak fairness for that disjunction as a whole.
 Application actions have no fairness assumption.
-
-## Properties
 
 The system has terminated when every worker is passive and every `pending`
 count is zero. Termination is detected when the token is white at worker zero,
@@ -85,12 +76,9 @@ For finite TLC evaluation, define `StateConstraint` to require every pending
 count to be at most one, every counter to lie in `-1..1`, and `tokenSum` to lie
 in `-N..N`. This constraint bounds exploration only; it is not part of `Spec`.
 
-## Observable Interface
+## Observable interface and deliverables
 
 Define `Init`, `Next`, `Spec`, `TypeOK`, `Safety`, `Liveness`, and
 `StateConstraint`. You may add helpers or auxiliary state, but the required
 observable variables and actions must keep their exact names and signatures.
-
-## Deliverables
-
 Submit `Solution.tla`, `Solution.cfg`, and `submission.json`.

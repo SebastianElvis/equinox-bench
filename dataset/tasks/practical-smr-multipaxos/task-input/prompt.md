@@ -5,7 +5,6 @@
 Model finite `Replicas` implementing state-machine replication for distinct
 write commands `Writes` and read commands `Reads`, using ballots bounded by
 `MaxBallot`, majority quorums, and numbered command slots.
-For the supplied small configuration, define `ConstMaxBallot` as 2.
 
 ## State
 

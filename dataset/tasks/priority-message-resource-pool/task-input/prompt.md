@@ -11,8 +11,13 @@ not duplicated.
 One client identity represents at most one logical request at a time. There
 are no crashes, timeouts, request cancellation, or resource failures.
 
-Use `Message` as the public type alias for the message records described in
-the State section.
+Use this exact public type alias:
+
+```tla
+Message == [kind : {"request", "allocate", "return"},
+            client : Client,
+            resources : SUBSET Resource]
+```
 
 ## State
 
@@ -129,10 +134,10 @@ execution-history or message-count restriction that removes source behavior.
 
 ## Observable Interface
 
-Declare exactly the six observable variables and seven actions listed in
-`interface.yaml`. Auxiliary variables and operators are allowed.
+Declare exactly the six observable variables and seven actions listed in the
+task manifest. Auxiliary variables and operators are allowed.
 
 ## Deliverables
 
 Provide `Solution.tla`, `Solution.cfg`, and `submission.json`, defining every
-required operator in `interface.yaml`.
+required operator in the task manifest.

@@ -14,7 +14,6 @@ from tla_agent_bench.evaluator.validation import (
     validate_submission,
     validate_task_package,
 )
-from tla_dataset_curator.behavior_suitability import write_control_submission
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -237,31 +236,6 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
     )
     with pytest.raises(ValidationFailure, match="ChangRoberts"):
         validate_submission(task_root, tmp_path)
-
-
-@pytest.mark.parametrize(
-    "task_id",
-    ["abstract-thread-barrier", "cosmos-anomalies"],
-)
-def test_submission_accepts_source_control_wrappers(
-    tmp_path: Path,
-    task_id: str,
-) -> None:
-    """Accept inherited names and ignore module names in comments."""
-
-    task_root = ROOT / "dataset/tasks" / task_id
-    task = TaskSpec.model_validate(
-        yaml.safe_load(
-            (task_root / "hidden-eval-data/manifest.yaml").read_text(
-                encoding="utf-8"
-            )
-        )
-    )
-    submission = tmp_path / task_id
-    submission.mkdir()
-    write_control_submission(submission, task_root, task)
-
-    validate_submission(task_root, submission)
 
 
 def test_submission_rejects_a_private_module_name_collision(

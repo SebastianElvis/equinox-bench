@@ -100,12 +100,19 @@ takeover, or omitting the wedged behavior is not faithful.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
+Expose exactly:
 
-- Constants: `Keys`, `MaxCancels`, `NONE`, `P`, `PreserveOnCancel`, `ReleaseBeforeWake`, `StripePages`, `Tasks`
-- Variables: `cancels`, `freeCount`, `holds`, `ldr`, `orphanPage`, `parked`, `slotPage`, `ss`, `st`, `teePending`, `tkey`, `waitQ`
-- Actions: `BecomeLeader(t)`, `Done`, `DrainOrphan(k)`, `LeaderAcquire(t)`, `LeaderCancel(t)`, `LeaderFault(t)`, `LeaderOk(t)`, `NeedPgGrab(t)`, `ParkSub(t)`, `ReadDone(t)`, `ReadError(t)`, `ReadStart(t)`, `RecycleIdle(k)`, `RecycleSlot(k)`, `Start(t)`, `TeeWrite(k)`
-- Operators: `Fairness`, `Finished`, `HoldsConsistent`, `Init`, `IsTerminal(k)`, `LeaderConsistency`, `Next`, `OrphanedPages`, `OwnedPages`, `PageConservation`, `SingleFlight`, `Spec`, `StateConstraint`, `Symmetry`, `TasksLeading(k)`, `TeeSafety`, `WaitQConsistent`, `WaiterLiveness`
+- Constants: `Tasks`, `Keys`, `P`, `StripePages`, `MaxCancels`,
+  `ReleaseBeforeWake`, `PreserveOnCancel`, `NONE`
+- Variables: `st`, `tkey`, `ss`, `ldr`, `slotPage`, `orphanPage`, `parked`,
+  `freeCount`, `waitQ`, `holds`, `teePending`, `cancels`
+- Actions: `Start(t)`, `BecomeLeader(t)`, `LeaderAcquire(t)`,
+  `NeedPgGrab(t)`, `ParkSub(t)`, `ReadStart(t)`, `ReadDone(t)`,
+  `ReadError(t)`, `LeaderOk(t)`, `LeaderFault(t)`, `LeaderCancel(t)`,
+  `RecycleSlot(k)`, `TeeWrite(k)`, `RecycleIdle(k)`, `DrainOrphan(k)`, `Done`
+- Operators: `Init`, `Next`, `Fairness`, `Spec`, `WaiterLiveness`,
+  `SingleFlight`, `LeaderConsistency`, `PageConservation`,
+  `WaitQConsistent`, `HoldsConsistent`, `TeeSafety`, `StateConstraint`
 
 ## Deliverables
 

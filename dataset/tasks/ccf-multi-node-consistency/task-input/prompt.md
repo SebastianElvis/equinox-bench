@@ -39,8 +39,9 @@ Later status replies report that ID committed or invalid.
   committed view, or belongs to a future position already ruled out.
 - The bounded checker actions additionally enforce history and view limits.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the
+source checker action `O1`.
 
 ## Faults
 

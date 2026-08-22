@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: azure-bufferpool-wake-before-release-wedge
-prompt_version: '1.2'
+prompt_version: '1.1'
 split: unassigned
 domain: concurrent
 category: persistent_recoverable_concurrency
@@ -48,9 +48,10 @@ local_files:
   local_path: upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
   sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
 curator_status: prompt_ready
-notes: The prompt fixes both source Boolean cleanup constants to FALSE, selecting the source-defined wake-before-release
-  wedge. The imported configuration remains byte-identical to source and therefore documents the source's
-  TRUE/TRUE reference run rather than serving as a task-specific FALSE/FALSE evaluation configuration.
+notes: The prompt fixes both source Boolean cleanup constants to FALSE, selecting
+  the source-defined wake-before-release wedge. The imported configuration remains
+  byte-identical to source and therefore documents the source's TRUE/TRUE reference
+  run rather than serving as a task-specific FALSE/FALSE evaluation configuration.
 dataset_properties:
   source_record: satisfied
   bounded_execution: not_satisfied

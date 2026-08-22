@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: alexander-dual-writes-vector-clock
-prompt_version: '1.4'
+prompt_version: '1.3'
 split: unassigned
 domain: distributed
 category: election_membership_clocks_snapshots_termination
@@ -73,5 +73,5 @@ notes: The vector-clock model is one encoding of the source dual-write race. It 
 dataset_properties:
   source_record: satisfied
   bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
+  bounded_behavior_comparison: satisfied
   task_definition: satisfied

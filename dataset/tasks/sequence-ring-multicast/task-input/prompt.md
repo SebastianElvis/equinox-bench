@@ -82,7 +82,7 @@ by one, and returns the consumer to `"advance"`.
 `Next` existentially selects one instance of these four actions. Stuttering is
 provided only by the temporal specification.
 
-## Shared-memory interaction
+## Concurrency and ordering
 
 Claims are globally unique because `BeginWrite` atomically increments
 `nextSeq`. Producers may complete publications out of claim order. Consumers
@@ -90,10 +90,6 @@ read only their next sequence, so a published later sequence cannot bypass an
 unpublished gap. A slot cannot be overwritten until every consumer has
 advanced through the sequence one full ring behind. Active readers and writers
 of the same slot never overlap.
-
-## Faults
-
-The model has no participant failures, message loss, or slot corruption.
 
 ## Fairness
 
@@ -120,12 +116,12 @@ The evaluator executes candidate-authored `Safety` and `Liveness` directly as
 diagnostic properties. Independent hidden safety and liveness properties
 remain authoritative.
 
-## Observable Interface
+## Observable interface
 
-Declare exactly the ten observable variables and four actions in
-`interface.yaml`. Auxiliary state and helper operators are allowed.
+Declare exactly the ten observable variables and four actions in the task
+manifest. Auxiliary state and helper operators are allowed.
 
 ## Deliverables
 
 Provide `Solution.tla`, `Solution.cfg`, and `submission.json`, defining all
-required operators from `interface.yaml`.
+required operators from the task manifest.

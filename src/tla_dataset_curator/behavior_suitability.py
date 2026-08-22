@@ -10,10 +10,7 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, model_validator
-from tla.semantics import read_module
-from tla.signatures import parse_signature_parameters
 
-from tla_agent_bench.interface import declared_interface
 from tla_agent_bench.io import (
     directory_digest,
     load_model,
@@ -37,9 +34,9 @@ from tla_agent_bench.task_package import (
     TASK_MANIFEST,
 )
 from tla_agent_bench.tla.behavior import (
-    ModuleNames,
     ObservableBehaviorContract,
-    render_source_candidate,
+    rewrite_source_as_candidate,
+    source_closure_module_texts,
 )
 from tla_agent_bench.tla.modules import (
     declared_module_name,
@@ -173,84 +170,11 @@ def source_control_text(package: Path, task: TaskSpec) -> str:
 
     contract = load_model(package / SOURCE_ADAPTER, ObservableBehaviorContract)
     source = package / "upstream" / task.source_record.root
-    dependencies = dependency_closure(
-        package / "upstream",
-        task.source_record.root,
-        module_search_paths=task.source_record.module_search_paths,
-    )
-    semantics = read_module(
-        source,
-        search_paths=tuple(dict.fromkeys(path.parent for path in dependencies)),
-    )
-    root = semantics.root_module()
-    definitions = {item.name: item for item in root.definitions}
-    definitions.update({item.name: item for item in root.own_definitions()})
-    public = declared_interface(package)
-    if public is None:
-        raise ValueError("the source control requires a public interface")
-    public_operators = {
-        parse_signature_parameters(value)[0]: len(
-            parse_signature_parameters(value)[1]
-        )
-        for value in [*public.actions, *public.operators]
-    }
-    candidate = render_source_candidate(
+    return rewrite_source_as_candidate(
+        source.read_text(encoding="utf-8"),
         contract,
-        operator_arities={name: item.arity for name, item in definitions.items()},
-        operator_parameters={
-            name: item.parameters for name, item in definitions.items()
-        },
-        public_constants=public.constants,
-        public_operators=public_operators,
-        source_state_variables=root.variables,
-        source_names=ModuleNames(
-            constants=frozenset(root.constants),
-            definitions=frozenset(definitions),
-            nullary_definitions=frozenset(
-                name for name, item in definitions.items() if item.arity == 0
-            ),
-        ),
+        inherited_modules=source_closure_module_texts(task, package),
     )
-    extended = (
-        list(dict.fromkeys(["TLC", "Naturals", *contract.config_scope_extends]))
-        if contract.config_scope_operators
-        or contract.config_scope_exported_operators
-        else contract.config_scope_extends
-    )
-    if extended:
-        header_end = candidate.index("\n") + 1
-        candidate = (
-            candidate[:header_end]
-            + "EXTENDS "
-            + ", ".join(extended)
-            + "\n"
-            + candidate[header_end:]
-        )
-    missing_constants = sorted(
-        set(contract.config_scope_constants).union(contract.config_model_values)
-        - set(contract.constants)
-        - set(public.constants)
-    )
-    scope = [f"CONSTANTS {', '.join(missing_constants)}"] if missing_constants else []
-    scope.extend(
-        f"{name}"
-        + (
-            f"({', '.join(contract.config_scope_operator_parameters[name])})"
-            if name in contract.config_scope_operator_parameters
-            else ""
-        )
-        + f" == {expression}"
-        for name, expression in contract.config_scope_operators.items()
-    )
-    if scope:
-        start = candidate.index("Source == INSTANCE")
-        candidate = (
-            candidate[:start]
-            + "\n\n".join(scope)
-            + "\n\n"
-            + candidate[start:]
-        )
-    return candidate
 
 
 def control_candidate_sha256(package: Path, task: TaskSpec) -> str:
@@ -265,7 +189,7 @@ def source_control_dependencies(
     package: Path,
     task: TaskSpec,
 ) -> dict[str, bytes]:
-    """Return each source module that the positive control imports.
+    """Return each exact non-root module in the pinned source closure.
 
     The Docker submission is flat because SANY resolves a module by its file
     name. Reject a missing or repeated declared name. Such a closure cannot
@@ -273,12 +197,15 @@ def source_control_dependencies(
     """
 
     checkout = package / "upstream"
+    root = (checkout / task.source_record.root).resolve()
     dependencies: dict[str, bytes] = {}
     for path in dependency_closure(
         checkout,
         task.source_record.root,
         module_search_paths=task.source_record.module_search_paths,
     ):
+        if path.resolve() == root:
+            continue
         content = path.read_bytes()
         module_name = declared_module_name(content.decode("utf-8"))
         if module_name is None:

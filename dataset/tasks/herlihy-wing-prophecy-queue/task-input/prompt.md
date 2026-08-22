@@ -12,7 +12,7 @@ The queue record `q` has a one-based `back` counter and an array `items`
 initially filled with null. Public per-thread maps `op`, `arg`, `rval`, and
 `done` expose invocation and response state. `p` is the prophecy sequence.
 `pc`, `stack`, and procedure locals `x`, `i`, `j`, `y`, and `range` record the
-interleaved algorithm control state.
+interleaved PlusCal control state.
 
 Initially public operations are empty and done, the back counter is 1, every
 slot is null, the prophecy is empty, and producers and consumers begin at their

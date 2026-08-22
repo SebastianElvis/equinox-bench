@@ -51,8 +51,10 @@ config would catch this whole defect family without running TLC.
 
 ## Six tasks exceed the behavior comparison budget
 
-The dataset records the `bounded_behavior_comparison` property.
-Every scored plan requires a passing strict control.
+Open until strict controls replace the six legacy records. The dataset now
+records the `bounded_behavior_comparison` property. A new scored plan uses
+`--require-behavior-suitability`. The first frozen plan keeps its historical
+task identities. It does not change after scoring.
 
 The behavior comparison enumerates the whole state graph of the source and of
 the candidate, then compares the observable traces. Six tasks declare a finite

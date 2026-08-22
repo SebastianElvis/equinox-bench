@@ -5,7 +5,6 @@ import json
 import threading
 import time
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -14,29 +13,6 @@ from tla_agent_bench.executor import AgentKind
 from tla_agent_bench.run import reconcile
 from tla_agent_bench.run.stages import Stage
 from tla_agent_bench.scored_profile import scored_profile_sha256
-
-
-@pytest.fixture
-def score_binding(monkeypatch: pytest.MonkeyPatch) -> str:
-    resolved = "image@sha256:" + "a" * 64
-    monkeypatch.setattr(
-        reconcile,
-        "plan_scored_evaluation",
-        lambda **kwargs: SimpleNamespace(
-            evaluator_profile_sha256=scored_profile_sha256(),
-            evaluator_rootfs_sha256="b" * 64,
-            evaluator_runtime_sha256="c" * 64,
-        ),
-    )
-    monkeypatch.setattr(
-        reconcile, "evaluator_code_sha256", lambda repository: "d" * 64
-    )
-    monkeypatch.setattr(
-        reconcile,
-        "resolve_control_image",
-        lambda image: (resolved, "d" * 64, "b" * 64, "c" * 64),
-    )
-    return resolved
 
 
 def test_reconciliation_keeps_agent_limit_outcomes() -> None:
@@ -302,14 +278,13 @@ def test_retry_limit_arguments_have_finite_defaults() -> None:
         )
 
 
-def test_score_reconciliation_stops_at_the_retry_limit(
-    monkeypatch, score_binding: str
-) -> None:
+def test_score_reconciliation_stops_at_the_retry_limit(monkeypatch) -> None:
     configuration = reconcile.Configuration(
         Path("results/model-a"), "codex", "model-a", "high"
     )
     planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
     attempts: list[str] = []
+    monkeypatch.setattr(reconcile, "resolve_evaluator_image", lambda image: image)
     monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
     monkeypatch.setattr(
         reconcile,
@@ -328,7 +303,7 @@ def test_score_reconciliation_stops_at_the_retry_limit(
             [configuration],
             seeds=[1],
             evaluator_image="image",
-            workers=8,
+            workers=1,
             retry_limit=2,
         )
 
@@ -338,7 +313,7 @@ def test_score_reconciliation_stops_at_the_retry_limit(
 
 
 def test_score_reconciliation_stops_after_a_success(
-    tmp_path: Path, monkeypatch, score_binding: str
+    tmp_path: Path, monkeypatch
 ) -> None:
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
@@ -349,15 +324,14 @@ def test_score_reconciliation_stops_after_a_success(
     run_root.mkdir(parents=True)
     record = run_root / "run.json"
     record.write_text('{"score": null, "evaluator_error": null}\n', encoding="utf-8")
+    monkeypatch.setattr(reconcile, "resolve_evaluator_image", lambda image: image)
     monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
     monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
 
     def succeed(*args: Any, **kwargs: Any) -> None:
         attempts.append(str(args[1]["run_id"]))
         record.write_text(
-            json.dumps(
-                {"score": {"verdict": "pass"}, "evaluator_image": score_binding}
-            ),
+            '{"score": {"verdict": "pass"}, "evaluator_image": "image"}\n',
             encoding="utf-8",
         )
 
@@ -367,7 +341,7 @@ def test_score_reconciliation_stops_after_a_success(
         [configuration],
         seeds=[1],
         evaluator_image="image",
-        workers=8,
+        workers=1,
         retry_limit=2,
     )
 
@@ -375,13 +349,13 @@ def test_score_reconciliation_stops_after_a_success(
 
 
 def test_score_reconciliation_replaces_a_score_from_another_image(
-    tmp_path: Path, monkeypatch, score_binding: str
+    tmp_path: Path, monkeypatch
 ) -> None:
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
     )
     planned = {"run_seed": 1, "task_id": "task-a", "run_id": "task-a-seed1"}
-    pinned = score_binding
+    pinned = "bench:local@sha256:" + "a" * 64
     run_root = configuration.root / "task-a-seed1"
     run_root.mkdir(parents=True)
     record = run_root / "run.json"
@@ -397,6 +371,9 @@ def test_score_reconciliation_replaces_a_score_from_another_image(
     )
     calls: list[dict[str, Any]] = []
     monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [planned])
+    monkeypatch.setattr(
+        reconcile, "resolve_evaluator_image", lambda image: pinned
+    )
     monkeypatch.setattr(reconcile, "_sleep", lambda delay: delay)
 
     def rescore(*args: Any, **kwargs: Any) -> None:
@@ -411,7 +388,7 @@ def test_score_reconciliation_replaces_a_score_from_another_image(
         [configuration],
         seeds=[1],
         evaluator_image="bench:local",
-        workers=8,
+        workers=1,
         retry_limit=2,
     )
 
@@ -425,13 +402,14 @@ def _write_strict_plan(
     rootfs: str,
     runtime: str = "e" * 64,
     *,
+    behavior_suitability_required: bool = True,
     profile: str | None = None,
 ) -> None:
     root.mkdir(parents=True, exist_ok=True)
     (root / "plan.json").write_text(
         json.dumps(
             {
-                "schema_version": "5.0",
+                "schema_version": "4.0",
                 "kind": "scored_evaluation_plan",
                 "dataset_metadata_path": "dataset/metadata.yaml",
                 "dataset_metadata_sha256": "a" * 64,
@@ -439,6 +417,9 @@ def _write_strict_plan(
                 "model": "model-a",
                 "reasoning_effort": "high",
                 "seeds": [1],
+                "behavior_suitability_required": (
+                    behavior_suitability_required
+                ),
                 "evaluator_profile_sha256": (
                     profile or scored_profile_sha256()
                 ),
@@ -502,6 +483,30 @@ def test_strict_reconciliation_rejects_a_nonprofile_worker_count(
             seeds=[1],
             evaluator_image="image",
             workers=1,
+            behavior_timeout_seconds=600,
+            preserve_existing_plans=True,
+        )
+
+
+def test_bound_legacy_reconciliation_enforces_the_profile(
+    tmp_path: Path,
+) -> None:
+    configuration = reconcile.Configuration(
+        tmp_path / "model-a", "codex", "model-a", "high"
+    )
+    _write_strict_plan(
+        configuration.root,
+        "b" * 64,
+        behavior_suitability_required=False,
+        profile="a" * 64,
+    )
+
+    with pytest.raises(ValueError, match="profile differs"):
+        reconcile.reconcile_scores(
+            [configuration],
+            seeds=[1],
+            evaluator_image="image",
+            workers=8,
             behavior_timeout_seconds=600,
             preserve_existing_plans=True,
         )

@@ -167,14 +167,6 @@ legal release, executable behavior, task scope, and source integrity.
 Appendix~\ref{sec:appendix-admission} lists the checks and gives the admission
 results.
 
-The strict source-derived run is a task sanity check. It checks that the
-source builds, executes, reaches multiple states, passes the positive behavior
-comparison, and rejects the negative controls under one fixed resource
-profile. It does not prove that the prompt matches the source. A separate
-task-definition audit checks the prompt and the observable interface against
-the source records. Both checks must pass before EQUINOX calls a task
-solvable.
-
 \paragraph{Instructions and evaluator data.}
 Task construction produces the public instructions and the private evaluator
 data from separate source records. The source project supplies the transition

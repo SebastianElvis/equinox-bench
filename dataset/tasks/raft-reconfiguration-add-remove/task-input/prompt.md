@@ -33,8 +33,8 @@ with ordinary append. `ResetWithSameIdentity(i)` is allowed only by the
 source guard `IsSafeToWipe(i)`; toggling the thesis-bug rule exercises the
 documented split-brain history.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
 
 ## Faults
 

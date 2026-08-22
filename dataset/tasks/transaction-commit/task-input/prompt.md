@@ -6,18 +6,10 @@ transaction-commit protocol.
 ## Model
 
 A nonempty finite set `RM` contains resource managers. One transaction
-manager coordinates one transaction.
-
-## State
-
-`rmState` maps each resource manager to `"working"`, `"prepared"`,
-`"committed"`, or `"aborted"`. `tmState` is `"init"`, `"committed"`, or
-`"aborted"`. `tmPrepared` is the set of resource managers whose Prepared
-messages the transaction manager processed. `msgs` is the set of all messages
-ever sent. Initially every resource manager is working, the transaction
-manager is in init, and both sets are empty.
-
-## Communication
+manager coordinates one transaction. Each resource manager is in exactly one
+of the exact quoted TLA+ string values `"working"`, `"prepared"`,
+`"committed"`, or `"aborted"`; the manager is in `"init"`, `"committed"`, or
+`"aborted"`.
 
 This is a safety abstraction of message passing. `msgs` is the set of all
 messages ever sent, and messages are never removed. Its exact heterogeneous
@@ -56,15 +48,6 @@ message loss, failures, stable storage, recovery, timeouts, or retries.
 The last two receive actions intentionally have no explicit local-state
 guard. Reachable-state invariants make contradictory updates impossible.
 
-## Faults
-
-The model has no message loss, process failures, stable storage, recovery,
-timeouts, or retries.
-
-## Fairness
-
-`Spec` has no fairness requirement. It permits ordinary stuttering.
-
 ## Properties
 
 `Safety` must include type correctness and transaction consistency: no
@@ -78,7 +61,7 @@ module specifies safety only. Consequently `Liveness` must not promise
 termination, nonblocking progress, or eventual message handling; define it as
 the trivial temporal property.
 
-### Abstract contract versus operational protocol
+## Abstract contract versus operational protocol
 
 The abstract transaction-commit contract mentions only resource-manager
 states and allows a resource manager to decide commit exactly when all have
@@ -87,13 +70,9 @@ alone: it asks for its operational two-phase implementation, with the manager,
 its processed-Prepared set, and persistent sent messages observable. It is
 also not a crash-recovery version of 2PC.
 
-## Observable Interface
+## Observable interface and deliverables
 
 Keep every variable, action signature, and required operator named in
-`interface.yaml`. Auxiliary variables and helpers are allowed and projected
-away.
-
-## Deliverables
-
+`interface.yaml`. Auxiliary variables and helpers are allowed and projected away.
 Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and optional local
 helper modules. Use direct TLA+.

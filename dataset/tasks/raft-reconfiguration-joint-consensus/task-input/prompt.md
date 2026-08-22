@@ -30,8 +30,8 @@ the new set. At most one change is pending. Restart and guarded
 same-identity blank reset actions expose the source's documented stale
 configuration hazard. Snapshot actions repair servers outside append range.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
 
 ## Faults
 

@@ -96,12 +96,13 @@ ever outputs.
 
 ## Observable Interface
 
-Expose exactly these required names and signatures.
-
-- Constants: `Dealer`, `Faulty`, `Nodes`
-- Variables: `msgs`
-- Actions: `Fairness`, `HandleDeal(n)`, `HandleImplicate(n)`, `HandleOK(n)`, `HandleReadyQuorum(n)`, `HandleReadySupport(n)`, `HandleRecover(n)`, `Input`, `NodeActions(n)`, `RBC`
-- Operators: `AllFairNodesOutput`, `Deal`, `F`, `Fair`, `FairDealerAlwaysOK`, `FairNodeOutputImpliesAllFair`, `FairNodesWillReceiveDeals`, `Init`, `Msgs`, `N`, `Next`, `QF1`, `QNF`, `Spec`, `ToMuchFaultyDealsMeansNoOutput`, `TypeOK`
+Expose constants `Nodes`, `Dealer`, and `Faulty`; variable `msgs`; and
+operators `vars`, `N`, `F`, `QNF`, `QF1`, `Fair`, `Deal`, `Msgs`, `TypeOK`,
+`Init`, `Input`, `RBC`, `HandleDeal(n)`, `HandleOK(n)`,
+`HandleReadySupport(n)`, `HandleReadyQuorum(n)`, `HandleImplicate(n)`,
+`HandleRecover(n)`, `NodeActions(n)`, `Next`, `Fairness`, `Spec`,
+`AllFairNodesOutput`, `FairDealerAlwaysOK`, `FairNodesWillReceiveDeals`,
+`FairNodeOutputImpliesAllFair`, and `ToMuchFaultyDealsMeansNoOutput`.
 
 ## Deliverables
 

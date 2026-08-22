@@ -29,8 +29,9 @@ follower policy. `Restart(i)` truncates `log[i]` to `fsyncIndex[i]`, resets
 volatile role state, and preserves durable contents. Commitment and client
 acknowledgment remain separate from fsync.
 
-The candidate `Init` must admit the initial states described above. The
-candidate `Next` must implement the transition relation described above.
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
 
 ## Faults
 

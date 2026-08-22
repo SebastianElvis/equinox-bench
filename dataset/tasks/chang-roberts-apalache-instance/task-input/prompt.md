@@ -32,9 +32,7 @@ Require per-node weak fairness as in the source `Spec`.
 
 ## Properties
 
-`O8` states type correctness. `O1` states that a winner is the initiating node
-with the smallest identity. `O3` states that an initiating node eventually
-wins when at least one node initiates the election.
+`O8`, `O1`, and `O3` retain source meanings.
 
 ## Observable Interface
 

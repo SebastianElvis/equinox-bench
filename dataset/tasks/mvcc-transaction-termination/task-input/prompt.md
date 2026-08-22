@@ -100,4 +100,4 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+. It must
-support the public finite configuration and configured termination property.
+support the exact source finite config and configured termination property.

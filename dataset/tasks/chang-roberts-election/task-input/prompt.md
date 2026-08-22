@@ -13,20 +13,15 @@ entries are those constants, so `Id[n]` is node `n`'s identifier. Identifiers
 of present nodes are pairwise distinct. The exact configured sequences are
 `<<7>>`, `<<3,1,2>>`, and `<<4,1,3,2>>`.
 
-## State
-
 Each node nondeterministically starts either as an initiator (`cand`) or a
-non-initiator (`lost`). `initiator` never changes.
+non-initiator (`lost`). `initiator` never changes. Incoming channels are
+unordered sets: `msgs[n]` contains identifiers waiting at node `n`, so
+duplicate copies of the same identifier at one node collapse.
 
 The exact observable string literals are:
 
 - `pc[n]` is `"Start"` or `"Receive"`;
 - `state[n]` is `"cand"`, `"lost"`, or `"won"`.
-
-## Communication
-
-Incoming channels are unordered sets. `msgs[n]` contains identifiers waiting
-at node `n`, so duplicate copies of the same identifier at one node collapse.
 
 ## Transitions
 
@@ -42,35 +37,24 @@ removes that identifier from `msgs[n]`.
 - A candidate receiving `id > Id[n]` discards it.
 - A candidate receiving its own identifier discards it and becomes `"won"`.
 
-The receive control location loops.
+The receive control location loops. Nodes do not fail, channels do not lose
+messages, and membership and identifiers do not change.
 
-## Faults
-
-Nodes do not fail. Channels do not lose messages. Membership and identifiers
-do not change.
-
-## Fairness
-
-`Spec` is stuttering-closed and weakly fair for each individual node's whole
-step relation (`Start(n)` or some enabled `Handle(n,id)`). Do not add strong
-fairness.
-
-## Properties
+## Properties and fairness
 
 `Safety` includes types and states that any winner is an initiator with the
 smallest identifier among all initiators, while every other node is lost.
 There is at most one winner.
 
-The liveness claim is conditional. If at least one node starts as a candidate,
-eventually some node wins. Do not claim progress without an initiator.
+`Spec` is stuttering-closed and weakly fair for each individual node's whole
+step relation (`Start(n)` or some enabled `Handle(n,id)`). The source liveness
+claim is conditional: if at least one node starts as a candidate, eventually
+some node wins. Do not claim progress without an initiator or add strong
+fairness.
 
-## Observable Interface
+## Observable interface and deliverables
 
 Keep every variable, literal, action signature, and required operator exactly
-as declared in `interface.yaml`. Helpers and auxiliary variables are allowed
-and projected away.
-
-## Deliverables
-
-Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and optional local
-helpers. Use direct TLA+.
+as declared in `interface.yaml`. Helpers and auxiliary variables are allowed and
+projected away. Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and
+optional local helpers. Use direct TLA+.

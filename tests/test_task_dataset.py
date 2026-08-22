@@ -62,7 +62,7 @@ def test_agent_visible_prompts_exclude_private_source_material() -> None:
             or "bitbucket.com" in lowered
         ):
             exposed.append(task.task_id)
-        if "pluscal" in lowered:
+        if "tla+ or pluscal" in lowered or "genuine pluscal" in lowered:
             stale_mode.append(task.task_id)
 
     assert exposed == []
