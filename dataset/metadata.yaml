@@ -15,9 +15,9 @@ summary:
     not_satisfied: 81
     unknown: 8
   bounded_behavior_comparison:
-    satisfied: 1
+    satisfied: 0
     not_satisfied: 2
-    unknown: 204
+    unknown: 205
   task_definition:
     satisfied: 205
     not_satisfied: 1
@@ -1102,7 +1102,7 @@ tasks:
         sha256: f8ef0a0796acff8d84a1953b11a41ebc7ea49eb2065ebd988b5fec0e414184e5
 - task_id: azure-engine-reclamation-recovery
   manifest_path: dataset/tasks/azure-engine-reclamation-recovery/hidden-eval-data/manifest.yaml
-  manifest_sha256: b17a0fca831d9e2e26fe8c0dce64fd8b9f3d7f913fda36d6288d4f7cb30976a3
+  manifest_sha256: 68f06314f8f5e6f5e29525aa9f5aefbc8ec3be26e2c5bd4c65cbf18df143bcfd
   domain: concurrent
   category: persistent_recoverable_concurrency
   split: unassigned
@@ -1113,7 +1113,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/azure-engine-reclamation-recovery/hidden-eval-data/manifest.yaml
-        sha256: b17a0fca831d9e2e26fe8c0dce64fd8b9f3d7f913fda36d6288d4f7cb30976a3
+        sha256: 68f06314f8f5e6f5e29525aa9f5aefbc8ec3be26e2c5bd4c65cbf18df143bcfd
       - path: dataset/tasks/azure-engine-reclamation-recovery/upstream/LICENSE
         sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
       - path: dataset/tasks/azure-engine-reclamation-recovery/upstream/README.md
@@ -1139,9 +1139,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/azure-engine-reclamation-recovery/hidden-eval-data/manifest.yaml
-        sha256: b17a0fca831d9e2e26fe8c0dce64fd8b9f3d7f913fda36d6288d4f7cb30976a3
+        sha256: 68f06314f8f5e6f5e29525aa9f5aefbc8ec3be26e2c5bd4c65cbf18df143bcfd
       - path: dataset/tasks/azure-engine-reclamation-recovery/task-input/prompt.md
-        sha256: 5113005f5a4ba3af9f8d0081960ba2676acbf74059628d5a2fdc74b8784b5ac8
+        sha256: e65e56adf4411145b4ea1206331e8feadf5e89b7659e323f5089830eb6d23f3d
       - path: dataset/tasks/azure-engine-reclamation-recovery/task-input/interface.yaml
         sha256: 04890ac01151dd514b6c70fd099de5514b28b578f2a990bd3c50371766638fb0
 - task_id: azure-fabric-completion-recovery
@@ -4366,7 +4366,7 @@ tasks:
         sha256: 4794e3abb363d0a428d7adda6a8bbe6feb2832ca0794395e8dc8f91641c3e458
 - task_id: hazmat-secret-store-recovery
   manifest_path: dataset/tasks/hazmat-secret-store-recovery/hidden-eval-data/manifest.yaml
-  manifest_sha256: e967cafb73b96535232cf4dd45af014cfe972669fb732cc1a5cddfd91d3274e4
+  manifest_sha256: fea2b636c7a9dde62a021fb43a6dd576816f091380539132329aa11f4c560cbc
   domain: concurrent
   category: concurrent_transactions_misc
   split: unassigned
@@ -4377,7 +4377,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/hazmat-secret-store-recovery/hidden-eval-data/manifest.yaml
-        sha256: e967cafb73b96535232cf4dd45af014cfe972669fb732cc1a5cddfd91d3274e4
+        sha256: fea2b636c7a9dde62a021fb43a6dd576816f091380539132329aa11f4c560cbc
       - path: dataset/tasks/hazmat-secret-store-recovery/upstream/LICENSE
         sha256: e7a9a3c2f46642113f8889d8c80cee9b7e48cec8260a757cb5417214e95e426e
       - path: dataset/tasks/hazmat-secret-store-recovery/upstream/README.md
@@ -4395,8 +4395,8 @@ tasks:
       - path: dataset/tasks/hazmat-secret-store-recovery/analysis/bounded-execution.yaml
         sha256: c14e040910746f9bdfaa6b3b9ecb379bc9f849503e812e0687f26a8320be06cd
     bounded_behavior_comparison:
-      state: satisfied
-      reason: the source-derived control passed both behavior directions
+      state: unknown
+      reason: the bounded behavior comparison record is stale
       records:
       - path: dataset/tasks/hazmat-secret-store-recovery/analysis/bounded-behavior-comparison.yaml
         sha256: 0292eeef6403f873f06573584e4ef27015831f708019ab10de89746514678bf3
@@ -4405,9 +4405,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/hazmat-secret-store-recovery/hidden-eval-data/manifest.yaml
-        sha256: e967cafb73b96535232cf4dd45af014cfe972669fb732cc1a5cddfd91d3274e4
+        sha256: fea2b636c7a9dde62a021fb43a6dd576816f091380539132329aa11f4c560cbc
       - path: dataset/tasks/hazmat-secret-store-recovery/task-input/prompt.md
-        sha256: f097e557b0dadb28024c1ccdb55eb86fbb8ae1b0d56ddbc185db0df2de99c836
+        sha256: c8bbc17eadb508b356d3282bf3318cecfdda9b9a7924662fc672998ac1027d71
       - path: dataset/tasks/hazmat-secret-store-recovery/task-input/interface.yaml
         sha256: 947b5c06d1d3866606343bbac37d2882c3f3c0db00ee53c8b34f76b60eb4e4e4
 - task_id: herlihy-wing-prophecy-queue
@@ -5496,7 +5496,7 @@ tasks:
         sha256: a2cd22e45867af42e3a2c3eb9bce57b469e9ceb43aabcdf56a6502172e808b18
 - task_id: minimalstdlib-lockfree-skiplist-reclamation
   manifest_path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/hidden-eval-data/manifest.yaml
-  manifest_sha256: 93ad655f468cb2f63512851a9a3c5f319c5a9cbd5614b6439058348950d38249
+  manifest_sha256: f475a6dc1c834e939efb0e2dc5dca95b4549aa108d232d2b478e3384201fa633
   domain: concurrent
   category: memory_reclamation
   split: unassigned
@@ -5507,7 +5507,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/hidden-eval-data/manifest.yaml
-        sha256: 93ad655f468cb2f63512851a9a3c5f319c5a9cbd5614b6439058348950d38249
+        sha256: f475a6dc1c834e939efb0e2dc5dca95b4549aa108d232d2b478e3384201fa633
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/LICENSE
         sha256: 883e44b1aecd3acededfc713102bc63785b67949b4cc94fd4c13a55138b9c340
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
@@ -5539,9 +5539,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/hidden-eval-data/manifest.yaml
-        sha256: 93ad655f468cb2f63512851a9a3c5f319c5a9cbd5614b6439058348950d38249
+        sha256: f475a6dc1c834e939efb0e2dc5dca95b4549aa108d232d2b478e3384201fa633
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task-input/prompt.md
-        sha256: ad1f5c04e2dac76ba5932556d6c73fafc9b7147d8e42855645c9a6899b2dfd3b
+        sha256: ac136522a4685bb8402e58a9de454902ce6db609a337096dd7f3d34baf0ea4c7
       - path: dataset/tasks/minimalstdlib-lockfree-skiplist-reclamation/task-input/interface.yaml
         sha256: 1627ade1dac907a27b3a34a92044e11dfe75b66c65f8ff7fada7059161bab9f5
 - task_id: mongodb-range-deletion-secondary-safety
@@ -7302,7 +7302,7 @@ tasks:
         sha256: b3add9332eda35d7e6d68b548d23d8955fe0214435ec25ffb09fec30d8fcf326
 - task_id: ringmaster-checkpoint-coordination
   manifest_path: dataset/tasks/ringmaster-checkpoint-coordination/hidden-eval-data/manifest.yaml
-  manifest_sha256: c565f03242eff7a26ebf2bee64b2ecd886f8a108e24b8f3f6ae707e767c0f677
+  manifest_sha256: dd58eb7314c997538dc5eaac7a907cbbe779b8bb8a3ddc81de76806fab1032de
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   split: unassigned
@@ -7313,7 +7313,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/ringmaster-checkpoint-coordination/hidden-eval-data/manifest.yaml
-        sha256: c565f03242eff7a26ebf2bee64b2ecd886f8a108e24b8f3f6ae707e767c0f677
+        sha256: dd58eb7314c997538dc5eaac7a907cbbe779b8bb8a3ddc81de76806fab1032de
       - path: dataset/tasks/ringmaster-checkpoint-coordination/upstream/LICENSE.md
         sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
       - path: dataset/tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla
@@ -7341,9 +7341,9 @@ tasks:
       reason: the prompt and observable interface are present
       records:
       - path: dataset/tasks/ringmaster-checkpoint-coordination/hidden-eval-data/manifest.yaml
-        sha256: c565f03242eff7a26ebf2bee64b2ecd886f8a108e24b8f3f6ae707e767c0f677
+        sha256: dd58eb7314c997538dc5eaac7a907cbbe779b8bb8a3ddc81de76806fab1032de
       - path: dataset/tasks/ringmaster-checkpoint-coordination/task-input/prompt.md
-        sha256: e94b6f113bbf7387f7afdb3fad822efdabddf092adc13782fe47951131bd2620
+        sha256: 3d788fa898d620f0e191fdd434dd01da5ade24aba0058d862d342e3afe82ac0f
       - path: dataset/tasks/ringmaster-checkpoint-coordination/task-input/interface.yaml
         sha256: c67eed9c5a06433f6a6e54f8f9a3581054f2f969537ea38d91348e4eace62b29
 - task_id: safeatomic-atomic-visibility

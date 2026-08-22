@@ -83,7 +83,9 @@ successful bottom link, finish the bounded upper-level work and return.
 A remove enters a read section and scans for its key. It fails if the key is
 not logically present. For a found key, mark upper levels from the configured
 maximum down toward the bottom. Marking makes the key soft-deleted. A bounded
-marking failure restarts the whole remove scan.
+marking-failure branch restarts the whole remove scan only when its retry
+counter is already at `MaxRetryTicks`; no marking action increments that
+counter.
 
 At the bottom link, model three cases:
 
@@ -126,6 +128,26 @@ captured epoch. Under fairness, every active operation eventually returns to
 idle. The remove-only checks require bottom removal and all remove operations
 to finish, and reject an execution that remains forever in the remove-mark
 phase.
+
+`O23` is `{"none", "insert", "remove", "find", "gc"}`. `O24` is
+`{"idle", "insert_find", "insert_link0", "insert_link_upper",
+"remove_find", "remove_mark", "remove_bottom", "find_scan", "gc_scan"}`.
+`O50` is the complete type invariant. `O51(t)` selects the CPU of `t` as
+described above. `O5(t)` and `O8(t)` enter and exit its read section.
+`O12(t)` clears its operation, phase, level, and retry state;
+`O11(t)` also exits its read section. `O38(t)` resets one retry counter, and
+`O48(t)` increments it up to the bound.
+
+`O3(callerCpu)` tests epoch advance. `O4(callerCpu, epoch)` tests reclamation.
+`O25(epoch)` returns fully unlinked keys old enough to reclaim.
+`O2(callerCpu)` performs bounded epoch advance and removes that set when safe.
+`O39(k)` retires and fully unlinks `k`. `O15` is the remove-only initial
+state. `O40` is the fair general behavior, and `O41` is the fair remove-only
+behavior. `O46`, `O13`, `O22`, and `O49` state present/tomb disjointness,
+fully-unlinked inclusion, reader-epoch safety, and tomb/retired disjointness.
+The configs do not check `O49`. `O6`, `O7`, `O1`, `O26`, `O36`, and `O35` are
+the epoch-bound, eventual-idle, active-operation, bottom-remove,
+remove-operation, and no-mark-livelock temporal properties.
 
 ## Observable Interface
 
