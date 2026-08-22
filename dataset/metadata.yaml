@@ -20,8 +20,8 @@ summary:
     unknown: 207
   task_definition:
     satisfied: 12
-    not_satisfied: 22
-    unknown: 173
+    not_satisfied: 25
+    unknown: 170
 tasks:
 - task_id: abstract-thread-barrier
   manifest_path: dataset/tasks/abstract-thread-barrier/hidden-eval-data/manifest.yaml
@@ -331,7 +331,7 @@ tasks:
         sha256: 5d4d53f1085b0ae37824fbe3aec1cf8bb0778765466aff36faa218f795f13d49
 - task_id: armonik-object-processing-1
   manifest_path: dataset/tasks/armonik-object-processing-1/hidden-eval-data/manifest.yaml
-  manifest_sha256: 8208251e67c3f6653ef61a000ed1e0be8eec4bd41ee0b60854fac2e2dcf38f6e
+  manifest_sha256: 87f3d9ea8daf8e07beb69ddc406e2261f183021c74c46f92596ad1da9c0463f8
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -342,7 +342,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-object-processing-1/hidden-eval-data/manifest.yaml
-        sha256: 8208251e67c3f6653ef61a000ed1e0be8eec4bd41ee0b60854fac2e2dcf38f6e
+        sha256: 87f3d9ea8daf8e07beb69ddc406e2261f183021c74c46f92596ad1da9c0463f8
       - path: dataset/tasks/armonik-object-processing-1/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-object-processing-1/upstream/external/community-modules/modules/Folds.tla
@@ -376,15 +376,17 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: not_satisfied
+      reason: the current prompt-to-source audit is not_satisfied
       records:
       - path: dataset/tasks/armonik-object-processing-1/hidden-eval-data/manifest.yaml
-        sha256: 8208251e67c3f6653ef61a000ed1e0be8eec4bd41ee0b60854fac2e2dcf38f6e
+        sha256: 87f3d9ea8daf8e07beb69ddc406e2261f183021c74c46f92596ad1da9c0463f8
       - path: dataset/tasks/armonik-object-processing-1/task-input/prompt.md
         sha256: cfe0c4094d5cd3279d8eef5d21dd3426cfbc88049221dc413926c10330ff9b03
       - path: dataset/tasks/armonik-object-processing-1/task-input/interface.yaml
         sha256: 6afacd6a8dfa19f57d9fffd6fd6aef8a2e9240832ad41e399315227d51f0f001
+      - path: dataset/tasks/armonik-object-processing-1/analysis/task-definition.yaml
+        sha256: e097fbdeebe5b53768ee3b7791ee33bc317d8bf6bf773c53e1073226cab3eab2
 - task_id: armonik-object-processing-2
   manifest_path: dataset/tasks/armonik-object-processing-2/hidden-eval-data/manifest.yaml
   manifest_sha256: e598ea3f8e56aff5cb5050b4708af6cb100dd8c40d31f260aabab426a221e350
@@ -451,7 +453,7 @@ tasks:
         sha256: 9f6aad13a90499c0f585b913584e837617b953f501d6cc43bc41a8f11c1c0fb0
 - task_id: armonik-object-processing-3
   manifest_path: dataset/tasks/armonik-object-processing-3/hidden-eval-data/manifest.yaml
-  manifest_sha256: f69deba77ea1d2926ef8a8c3517f3ce51095617eb66869a22ccf1f9e94a9de3b
+  manifest_sha256: 7006e18fbba4390f03a36ca26ed122802423fe5eb78b8153152877cb9eb1df7b
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -462,7 +464,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-object-processing-3/hidden-eval-data/manifest.yaml
-        sha256: f69deba77ea1d2926ef8a8c3517f3ce51095617eb66869a22ccf1f9e94a9de3b
+        sha256: 7006e18fbba4390f03a36ca26ed122802423fe5eb78b8153152877cb9eb1df7b
       - path: dataset/tasks/armonik-object-processing-3/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-object-processing-3/upstream/external/community-modules/modules/Folds.tla
@@ -504,15 +506,17 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: not_satisfied
+      reason: the current prompt-to-source audit is not_satisfied
       records:
       - path: dataset/tasks/armonik-object-processing-3/hidden-eval-data/manifest.yaml
-        sha256: f69deba77ea1d2926ef8a8c3517f3ce51095617eb66869a22ccf1f9e94a9de3b
+        sha256: 7006e18fbba4390f03a36ca26ed122802423fe5eb78b8153152877cb9eb1df7b
       - path: dataset/tasks/armonik-object-processing-3/task-input/prompt.md
         sha256: dc177411dfffc7a0aef1ad5f137573a14a35b1dec0ad4c3fe2501f0b9a2cce3d
       - path: dataset/tasks/armonik-object-processing-3/task-input/interface.yaml
         sha256: ac4c1feaafef0c13aab8105169e5937983ee45a3ab66ebc8acf410688db00309
+      - path: dataset/tasks/armonik-object-processing-3/analysis/task-definition.yaml
+        sha256: dff073f815d83453ad1cd566e73d2432a05ea2823b6f83c478c0f0c03a279386
 - task_id: armonik-session-processing-1
   manifest_path: dataset/tasks/armonik-session-processing-1/hidden-eval-data/manifest.yaml
   manifest_sha256: b69185596c62d6d1abb80ad055ac758451d0db3c14a66af35930c4eeef8847e6
@@ -575,7 +579,7 @@ tasks:
         sha256: 66f009dcca043e8781bdd860973bfda1f5991826ffac5ffe4c177bf5b05a6f76
 - task_id: armonik-task-processing-1
   manifest_path: dataset/tasks/armonik-task-processing-1/hidden-eval-data/manifest.yaml
-  manifest_sha256: cef1440222344147c8a7e8cfabac5804ddeb0c78e49b7574c7735cee40184970
+  manifest_sha256: d46543985c44cde0db07b51e29a56804eecbea9e069a8ccaa02eeaa504637e16
   domain: distributed
   category: reconfiguration_topology_coordination
   split: unassigned
@@ -586,7 +590,7 @@ tasks:
       reason: the pinned source, license, and imported file hashes are present
       records:
       - path: dataset/tasks/armonik-task-processing-1/hidden-eval-data/manifest.yaml
-        sha256: cef1440222344147c8a7e8cfabac5804ddeb0c78e49b7574c7735cee40184970
+        sha256: d46543985c44cde0db07b51e29a56804eecbea9e069a8ccaa02eeaa504637e16
       - path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/LICENSE
         sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
       - path: dataset/tasks/armonik-task-processing-1/upstream/external/community-modules/modules/Folds.tla
@@ -620,15 +624,17 @@ tasks:
       reason: a bounded behavior comparison is not recorded
       records: []
     task_definition:
-      state: unknown
-      reason: the task definition has no prompt-to-source audit
+      state: not_satisfied
+      reason: the current prompt-to-source audit is not_satisfied
       records:
       - path: dataset/tasks/armonik-task-processing-1/hidden-eval-data/manifest.yaml
-        sha256: cef1440222344147c8a7e8cfabac5804ddeb0c78e49b7574c7735cee40184970
+        sha256: d46543985c44cde0db07b51e29a56804eecbea9e069a8ccaa02eeaa504637e16
       - path: dataset/tasks/armonik-task-processing-1/task-input/prompt.md
         sha256: 469b628182ad9b51003c79e2842bcc2ef1057eede309ceaaf860c6fad7ae936b
       - path: dataset/tasks/armonik-task-processing-1/task-input/interface.yaml
         sha256: 2b83342d19868166fe2e6e041b15069f01e358a6345f353a26cb773546ae4d33
+      - path: dataset/tasks/armonik-task-processing-1/analysis/task-definition.yaml
+        sha256: 39733bfaf548ed71006b85ea0e690867aa5b2693b4cc72f37cb7c917b4eed587
 - task_id: asynchronous-byzantine-agreement
   manifest_path: dataset/tasks/asynchronous-byzantine-agreement/hidden-eval-data/manifest.yaml
   manifest_sha256: e4ff7b8c890bbd32ecb7425b79c7eda4c815b0dc3fbf132708edd6fa79ccc978

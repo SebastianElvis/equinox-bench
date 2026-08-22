@@ -1,0 +1,24 @@
+schema_version: '1.0'
+kind: task_definition_review
+task_id: armonik-object-processing-3
+verdict: not_satisfied
+reason: missing_protocol_docs
+explanation: >-
+  The source documents describe the repository and list model-checking
+  results. They do not define the object states, actions, fairness, purge,
+  deletion, or refinement mapping in the prompt. The prompt cannot be derived
+  from these documents without reading the source TLA+ modules.
+mappings: []
+inputs:
+  source_record_sha256: 18e39bb113268b69d2415acc38275b8fda5d7f36e1ccd253d95951e320cd3f5e
+  prompt_sha256: dc177411dfffc7a0aef1ad5f137573a14a35b1dec0ad4c3fe2501f0b9a2cce3d
+  interface_sha256: ac4c1feaafef0c13aab8105169e5937983ee45a3ab66ebc8acf410688db00309
+  source_adapter_sha256: 9f964d048ccf77ba61efa4eebcb1b53e21c3183f3d642299af760aecdd0d4741
+  behavior_config_sha256: 733bb421360ea8c5d05af3d061000140698accd00bd89796fcb956e46d688005
+  source_documents:
+  - path: upstream/README.md
+    sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+  - path: upstream/manifest.yaml
+    sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+  - path: upstream/scripts/install-tools.sh
+    sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d
