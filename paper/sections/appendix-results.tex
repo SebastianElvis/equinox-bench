@@ -2,16 +2,16 @@
 \label{sec:appendix-results}
 
 This section follows the three research questions in Section~\ref{sec:setup}.
-It first reports configuration outcomes, then task characteristics, and then
-repeated-attempt outcomes. Every pass@3 rate uses \TaskCount{} planned tasks.
+It first reports configuration outcomes, then task characteristics, and then repeated-attempt outcomes.
+Every pass@3 rate uses \TaskCount{} planned tasks.
 
 \subsection{RQ1: End-to-end capability}
 \label{sec:appendix-rq1}
 
 \paragraph{Configuration outcomes.}
-Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each
-configuration. Each configuration makes three attempts on each task. The
-``Solved'' column therefore has the fixed denominator \TaskCount{}.
+Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each configuration.
+Each configuration makes three attempts on each task.
+The ``Solved'' column therefore has the fixed denominator \TaskCount{}.
 
 \begin{table}[H]
 \centering
@@ -40,15 +40,16 @@ Configuration & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCo
 }
 \end{table}
 
-The four configurations record \OfficialPasses{} official passes from
-\CampaignRuns{} attempts. Sol produces \SolEfficiency{} such passes per
-million recorded tokens. Terra produces \TerraEfficiency{}. Opus
-produces \OpusEfficiency{}. Sonnet produces \SonnetEfficiency{}. Provider
-token records can differ.
+The four configurations record \OfficialPasses{} official passes from \CampaignRuns{} attempts.
+Sol produces \SolEfficiency{} such passes per million recorded tokens.
+Terra produces \TerraEfficiency{}.
+Opus produces \OpusEfficiency{}.
+Sonnet produces \SonnetEfficiency{}.
+Provider token records can differ.
 
 \paragraph{Check survival.}
-Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main
-evaluation stages. The behavior checks cause the largest measured loss.
+Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main evaluation stages.
+The behaviour checks cause the largest measured loss.
 
 \begin{table}[H]
 \centering
@@ -74,15 +75,13 @@ G1--G5 (official pass) & \SolEquivalencePasses &
 \subsection{RQ2: Task characteristics}
 \label{sec:appendix-rq2}
 
-The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families. It
-contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{}
-distributed tasks. The following tables move from shared difficulty to
-observable task properties. Figure~\ref{fig:protocol-families} gives the
-secondary protocol-family view.
+The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
+It contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{} distributed tasks.
+The following tables move from shared difficulty to observable task properties.
+Figure~\ref{fig:protocol-families} gives the secondary protocol-family view.
 
 \paragraph{Success concentration.}
-Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the
-number of configurations that solve it.
+Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of configurations that solve it.
 
 \begin{table}[H]
 \centering
@@ -101,13 +100,12 @@ Tasks & \TasksSolvedByZeroConfigurations & \TasksSolvedByOneConfiguration &
 \end{table}
 
 \paragraph{Pairwise overlap.}
-Table~\ref{tab:rq2-pairwise-overlap} gives the intersection and Jaccard
-similarity for every pair of solved task sets.
+Table~\ref{tab:rq2-pairwise-overlap} gives the intersection and Jaccard similarity for every pair of solved task sets.
 
 \begin{table}[H]
 \centering
-\caption{Solved-set overlap. Each cell gives the intersection and Jaccard
-similarity.}
+\caption{Solved-set overlap.
+Each cell gives the intersection and Jaccard similarity.}
 \label{tab:rq2-pairwise-overlap}
 \scriptsize
 \begin{tabular}{lrrrr}
@@ -128,13 +126,12 @@ Sonnet & & & & \SonnetSolved{} (100\%) \\
 \end{table}
 
 \paragraph{Observable properties.}
-Table~\ref{tab:rq2-observable-properties} compares tasks that at least one
-configuration solves with tasks that no configuration solves.
+Table~\ref{tab:rq2-observable-properties} compares tasks that at least one configuration solves with tasks that no configuration solves.
 
 \begin{table}[H]
 \centering
-\caption{Properties of ever-solved and never-solved tasks. Values are medians
-unless shown as a count and rate.}
+\caption{Properties of ever-solved and never-solved tasks.
+Values are medians unless shown as a count and rate.}
 \label{tab:rq2-observable-properties}
 \scriptsize
 \begin{tabular}{lrr}
@@ -153,18 +150,17 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 \end{table}
 
 \paragraph{Protocol-family context.}
-The complete collection has 207 packages in 12 protocol families. The
-evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families. The
-family inventory keeps collection counts, bounded-execution counts, and the
-evaluation set distinct. Each family rate in Figure~\ref{fig:protocol-families}
-uses all planned tasks in that family for one configuration.
+The complete collection has 207 packages in 12 protocol families.
+The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
+The family inventory keeps collection counts, bounded-execution counts, and the evaluation set distinct.
+Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one configuration.
 
 \input{tables/task-families}
 \subsection{RQ3: Repeated-attempt outcomes}
 \label{sec:appendix-rq3}
 
-Table~\ref{tab:pass3-multiplicity} counts configuration--task groups by the
-number of successful attempts. Each row sums to \TaskCount{}.
+Table~\ref{tab:pass3-multiplicity} counts configuration--task groups by the number of successful attempts.
+Each row sums to \TaskCount{}.
 
 \begin{table}[H]
 \centering
@@ -188,23 +184,17 @@ Configuration & 0 & 1 & 2 & 3 \\
 \end{tabular}
 \end{table}
 
-The first rejection is stable in \SolStableZeroPassGroups{} of the
-\SolZeroPassGroups{} zero-pass Sol groups. It is stable in
-\TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra
-groups. The corresponding counts are \OpusStableZeroPassGroups{} of
-\OpusZeroPassGroups{} for Opus and \SonnetStableZeroPassGroups{} of
-\SonnetZeroPassGroups{} for Sonnet. These counts use all \TaskCount{} planned
-task groups for each configuration. The record reports evaluator errors
-separately.
+The first rejection is stable in \SolStableZeroPassGroups{} of the \SolZeroPassGroups{} zero-pass Sol groups.
+It is stable in \TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra groups.
+The corresponding counts are \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus and \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Sonnet.
+These counts use all \TaskCount{} planned task groups for each configuration.
+The record reports evaluator errors separately.
 
 \paragraph{Confirmation experiment.}
-A task passes the strict behavior-suitability control when a current record
-shows its bounded behavior comparison satisfied under the strict evaluator
-image. Table~\ref{tab:rq3-repeat} reports the two baseline strata of the
-confirmation experiment. The stable-check stratum contains
-\RQThreeStableGateTasks{} tasks with one baseline rejecting check. The
-mixed-check stratum contains \RQThreeMixedGateTasks{} tasks with different
-baseline rejecting checks.
+A task passes the strict behaviour-suitability control when a current record shows its bounded behaviour comparison satisfied under the strict evaluator image.
+Table~\ref{tab:rq3-repeat} reports the two baseline strata of the confirmation experiment.
+The stable-check stratum contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
+The mixed-check stratum contains \RQThreeMixedGateTasks{} tasks with different baseline rejecting checks.
 
 \begin{table}[H]
 \centering
@@ -223,26 +213,21 @@ Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
 \end{tabular}
 \end{table}
 
-The stable-check count requires every failed confirmation execution to stop at
-the original baseline check. The mixed-check count requires every failed
-confirmation execution to stop at the same check. Both counts require at least
-two failed confirmation executions. Across both strata,
-\RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{}
-tasks pass at least once.
+The stable-check count requires every failed confirmation execution to stop at the original baseline check.
+The mixed-check count requires every failed confirmation execution to stop at the same check.
+Both counts require at least two failed confirmation executions.
+Across both strata, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
 
-Across both strata, \RQThreeEquivalenceRuns{} executions reach both behavior
-checks. All fail the extra-behavior check, and
-\RQThreeRequiredBehaviorFailures{} also fail the required-behavior check.
+Across both strata, \RQThreeEquivalenceRuns{} executions reach both behaviour checks.
+All fail the extra-behaviour check, and \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check.
 
-The frozen plan binds each task package digest. The public confirmation rows
-lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts. The
-result record reports this count instead of assuming that each row contains a
-digest.
+The frozen plan binds each task package digest.
+The public confirmation rows lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts.
+The result record reports this count instead of assuming that each row contains a digest.
 
 \subsection{Record status}
 
 The released record binds the public source commit and the raw-result commit.
-It contains the complete process, retry, control, analysis, and audit records
-for all four configurations. The audit validates all four configuration roots
-together. The separate RQ3 result record binds the frozen plan, the baseline
-record, and the confirmation record by hash.
+It contains the complete process, retry, control, analysis, and audit records for all four configurations.
+The audit validates all four configuration roots together.
+The separate RQ3 result record binds the frozen plan, the baseline record, and the confirmation record by hash.
