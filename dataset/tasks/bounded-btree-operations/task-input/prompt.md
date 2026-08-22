@@ -13,9 +13,9 @@ integers through `MaxNode`, values come from `Vals`, and each node holds at most
 `V9` names the root. `V4` classifies nodes. `V5` gives each node's
 key set; an empty leaf is a free node. `V2` maps an inner-node separator
 key to its left child, `V6` gives its rightmost child, and `V12` stores
-leaf values. `V3` is the leaf being changed, `V11` is the ordered
-bottom-up split worklist, and `V7`, `V1`, `V8`, and `V10` describe the
-single outstanding request.
+leaf values. `V3` is the leaf being changed, and `V11` is the ordered
+bottom-up split worklist. `V7` is the operation name, `V1` is its argument
+sequence, `V8` is its return value, and `V10` is its control state.
 
 Initially all nodes are empty leaves, one free node is chosen as root, all
 links and values are absent, no operation is active, and state is `READY`.
@@ -65,10 +65,17 @@ quantified get-request action, matching the source behavior.
 
 ## Properties
 
-`O23` checks domains. `O22` projects leaf contents to the abstract
-key-value-store behavior. Inner nodes have a rightmost child, leaves do not,
-child key ordering is preserved, leaf keys are unique across nodes, and some
-free node remains.
+`O11` and `O18` are the key and node ranges. `O16(xs)` chooses the maximum
+member, and `O21(keys)` chooses the lower-biased median. `O1(node)` tests full
+occupancy. `O8(node)` tests a free node, and `O3` chooses one. `O2(node, key)`
+routes through an inner node, and `O4(node, key)` recursively finds its leaf.
+`O20(n)` chooses a parent. `O19(node)` chooses the parent's separator for a
+non-rightmost child, and `O9(node)` tests whether it is the rightmost child.
+`O6` and `O13` are the inner-node and leaf-node sets. `O23` checks domains.
+`O22` projects leaf contents to the abstract key-value-store behavior. `O7`
+requires inner nodes to have a rightmost child. `O14` forbids one for leaves.
+`O10` preserves child key order. `O12` makes leaf keys unique. `O5` requires a
+free node.
 
 ## Observable Interface
 

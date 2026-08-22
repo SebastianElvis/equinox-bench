@@ -11,10 +11,10 @@ believes itself leader may occur.
 
 ## State
 
-For each resource manager, record working, prepared, committed, or aborted.
-For each instance and acceptor, record the highest ballot promised, the
-accepted ballot (or -1), and the accepted value (prepared, aborted, or none).
-Record the append-only set of all protocol and decision messages. Initially
+`V3` maps each resource manager to working, prepared, committed, or aborted.
+`V1` maps each instance and acceptor to the highest ballot promised, the
+accepted ballot or -1, and the accepted value: prepared, aborted, or none.
+`V2` is the append-only set of all protocol and decision messages. Initially
 resource managers are working; every promise is ballot 0; every accepted
 ballot is -1 with value none; and no message has been sent.
 
@@ -28,28 +28,30 @@ and explicit destinations are not modeled.
 
 ## Transitions
 
-- A working resource manager may prepare, send ballot-0 phase 2a with value
+- `O13(rm)` lets a working resource manager prepare, send ballot-0 phase 2a with value
   prepared, and become prepared; or abort, send ballot-0 phase 2a with value
-  aborted, and become aborted.
-- A resource manager adopts committed or aborted after the corresponding
-  global announcement exists.
-- For any nonzero ballot and instance, a leader may send a phase-1 request.
-- An acceptor receiving a phase-1 request above its current promise raises
+  aborted, and become aborted through `O12(rm)`.
+- `O15(rm)` and `O14(rm)` apply existing commit and abort announcements.
+- `O8(bal, rm)` sends a phase-1 request. `O5` calls it only for a nonzero
+  ballot in `Ballot`.
+- In `O9(acc)`, an acceptor receiving a phase-1 request above its current promise raises
   its promise and responds with its previously accepted ballot and value.
-- A leader may send at most one phase-2 request for a given ballot and
+- In `O10(bal, rm)`, a leader may send at most one phase-2 request for a given ballot and
   instance after collecting phase-1 responses for that ballot from every
   member of some majority. It must use the value associated with the highest
   accepted ballot in those responses; if none reports an accepted ballot, it
   proposes aborted.
-- An acceptor may process a phase-2 request whose ballot is at least its
+- In `O11(acc)`, an acceptor may process a phase-2 request whose ballot is at least its
   promise, updating both promise and accepted ballot/value and sending a
   phase-2 response.
-- A leader announces commit when every resource-manager instance has a
+- `O1` lets a leader announce commit when every resource-manager instance has a
   majority of matching phase-2 responses choosing prepared. It announces
   abort when at least one instance has a majority choosing aborted.
 
-`O5` is exactly the disjunction of these actions, and the behavior permits
-stuttering.
+`O2(S)` returns -1 for an empty set and its maximum otherwise. `O3` is the set
+of valid messages. `O16(m)` adds `m` to `V2`. `O4` is the initial predicate.
+`O5` is exactly the disjunction of these actions. `O6` starts in `O4`, permits
+`O5`, and permits stuttering.
 
 ## Faults
 

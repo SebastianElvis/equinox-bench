@@ -51,10 +51,13 @@ Producer actions are not fair.
 
 ## Properties
 
-`O8` bounds publication. `O10` checks the ring and cursor
-domains. `O6` forbids simultaneous reader/writer access and multiple
-writers per slot. `O4` requires every consumer eventually to have read
-every published sequence in order.
+`O1` and `O2` are the strings `"Access"` and `"Advance"`. `O5` chooses
+the minimum value in the range of `V4`, and `O7(f)` returns the range of
+`f`. `O9(t, from, to)` requires `V2[t] = from` and changes it to `to`.
+`O3` is the reader-action fairness formula. `O8` bounds publication. `O10`
+checks the ring and cursor domains. `O6` forbids simultaneous reader/writer
+access and multiple writers per slot. `O4` requires every consumer eventually
+to have read every published sequence in order.
 
 ## Observable Interface
 

@@ -84,7 +84,7 @@ Expose the exact source properties.
 - `O6` requires every connection's snapshot, including an idle
   connection's snapshot, to be no newer than the committed version.
 
-The supplied finite configuration checks all five properties as invariants.
+The pinned source configuration checks all five properties as invariants.
 
 ## Observable Interface
 

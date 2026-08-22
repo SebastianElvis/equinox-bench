@@ -2,8 +2,8 @@
 
 ## Model
 
-Model two or more clients that each write the same client-specific value to
-two independent storage services. The constants are the finite set `Clients`,
+Model a finite set of clients that each write the same client-specific value
+to two independent storage services. The constants are the finite set `Clients`,
 the distinct storage identifiers `Database` and `Cache`, and the distinguished
 values `Null` and `Ack`. Let `O4` contain the database and cache.
 
@@ -22,23 +22,24 @@ Use the exact variables `V3`, `V4`, `V2`, `V1`, `V7`,
 message records its destination, source, vector clock, and value.
 
 Every client and storage has a local vector clock whose domain is all clients
-and storages. All clock entries start at zero. `V4`, `V2`, and
-`V1` are trace-visualization variables. Initially `V4` is the
-all-zero host clock and `V2` and `V1` are `Null`. After a send or receive,
-they record the acting host, its current control label, and the JSON form of
-its updated local clock.
+and storages. All clock entries start at zero. `V2` is the acting host, `V1`
+is its source action label, and `V4` is the JSON form of its updated local
+clock. Initially `V4` is the all-zero host clock, and `V2` and `V1` are
+`Null`.
 
-Each client has a received-message slot and a local clock. Each storage has a
-single current `V11`, a receive count, a received-message slot, and a local
-clock. Storage values and received messages start at `Null`; receive counts
-start at zero.
+`V10` and `V6` map each client to its received-message slot and local clock.
+`V11`, `V8`, `V9`, and `V5` map each storage to its current value, receive
+count, received-message slot, and local clock. Storage values and received
+messages start at `Null`; receive counts start at zero.
 
 ## Communication
 
-Sending increments the source component of the sender's local vector clock,
+`O3` is the union of clients and storages. `O6(clock, host)` increments the
+host component. `O7(a, b)` returns the larger value. `O8(clockA, clockB)`
+merges clocks pointwise with `O7`. Sending increments the source component of the sender's local vector clock,
 then appends a message to the destination queue. Receiving requires a nonempty
 queue, removes its head, increments the receiver component of the local clock,
-and merges that clock pointwise with the message clock by taking maxima.
+and merges that clock with the message clock.
 
 Preserve FIFO order independently at each destination. There is no shared
 ordering between the database queue and cache queue.
