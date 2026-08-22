@@ -54,7 +54,7 @@ Expose exactly these required names and signatures.
 - Constants: `Ingredients`, `Offers`
 - Variables: `V1`, `V2`
 - Actions: `A1`, `A2`
-- Operators: `Init`, `Next`, `O1`, `O2(S, P)`, `O3`, `O4`, `O5`, `O6`, `Spec`
+- Operators: `Init`, `Next`, `O1`, `O2(S, P(_))`, `O3`, `O4`, `O5`, `O6`, `Spec`
 
 ## Deliverables
 

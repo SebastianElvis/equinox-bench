@@ -24,15 +24,16 @@ argument.
 
 ## Transitions
 
-Entry starts by setting the choosing flag and scanning for the maximum ticket.
-The next step allows arbitrary ticket writes before it settles on `V2 + 1`.
-The process then clears the choosing flag. It initializes the peer set based on
-whether its ticket is 1. A wait step selects a peer, waits for the peer's flag
-to clear, and resets `V6`. The next wait step either dismisses the peer under
-one of the three conditions or saves its current ticket and reads it again.
-An empty peer set enters the critical section. The critical step advances to
-exit. The exit step allows arbitrary ticket writes before it settles on zero.
-One per-process action combines all these steps.
+Entry starts with arbitrary Boolean choosing-flag writes before the flag
+settles on true and the process scans for the maximum ticket. The next step
+allows arbitrary ticket writes before it settles on `V2 + 1`. A second
+choosing-flag write phase settles on false. It initializes the peer set based
+on whether its ticket is 1. A wait step selects a peer, waits for the peer's
+flag to clear, and resets `V6`. The next wait step either dismisses the peer
+under one of the three conditions or saves its current ticket and reads it
+again. An empty peer set enters the critical section. The critical step
+advances to exit. The exit step allows arbitrary ticket writes before it
+settles on zero. One per-process action combines all these steps.
 
 ## Faults
 

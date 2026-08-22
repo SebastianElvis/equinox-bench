@@ -11,7 +11,7 @@ diagnostic_passed: true
 execution_attempted: true
 inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 966d7cd49d62619ab5c429c717d5f63e0c2605f0a1fbff249f5d1d98ca9a1f55
+  interface_sha256: e8c0ac541348b48aa150c4f1c6f497892bbe72652a8a39724cabfa91e30ce68c
   source_record_sha256: 3535f806da0021fe32ed3601ff79ac45fcc55e39e7280d4fe70e3c445476ba31
 kind: source_module_build_probe
 limitations:
@@ -22,10 +22,10 @@ limits:
   check_deadlocks: true
   configs:
   - specifications/CigaretteSmokers/APCigaretteSmokers.cfg
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 1
 required_action_reachability:
   available: true
   missing_actions: []
@@ -62,7 +62,7 @@ required_api:
 sany:
   action_counts: &id002 {}
   distinct_states: null
-  duration_seconds: 0.3372924169525504
+  duration_seconds: 0.17537029180675745
   exhaustive: true
   exit_code: 0
   passed: true
@@ -103,7 +103,7 @@ sany:
 sany_entries:
 - action_counts: *id002
   distinct_states: null
-  duration_seconds: 0.3372924169525504
+  duration_seconds: 0.17537029180675745
   entry_module: APCigaretteSmokers.tla
   exhaustive: true
   exit_code: 0
@@ -157,7 +157,7 @@ tlc:
   attempted: true
   config: specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   distinct_states: 6
-  duration_seconds: 0.9829539589118212
+  duration_seconds: 0.6967945005744696
   entry_module: specifications/CigaretteSmokers/APCigaretteSmokers.tla
   exhaustive: true
   exit_code: 0
@@ -165,7 +165,7 @@ tlc:
   states_found: 15
   stderr_tail: ''
   stdout_tail: "ad the same fingerprint:\n  calculated (optimistic):  val = 2.9E-18\n\
-    The coverage statistics at 2026-08-02 08:58:04\n<Init line 34, col 1 to line 34,\
+    The coverage statistics at 2026-08-22 22:27:31\n<Init line 34, col 1 to line 34,\
     \ col 4 of module CigaretteSmokers (19 1 19 25)>: 3:3\n  line 34, col 12 to line\
     \ 34, col 64 of module CigaretteSmokers: 1\n  line 35, col 12 to line 35, col\
     \ 28 of module CigaretteSmokers: 3\n  |line 35, col 23 to line 35, col 28 of module\
@@ -215,7 +215,7 @@ tlc:
     15 states generated, 6 distinct states found, 0 states left on queue.\nThe depth\
     \ of the complete state graph search is 2.\nThe average outdegree of the complete\
     \ state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).\n\
-    Finished in 00s at (2026-08-02 08:58:04)\n"
+    Finished in 00s at (2026-08-22 22:27:31)\n"
   timed_out: false
   violation: null
 toolchain:
