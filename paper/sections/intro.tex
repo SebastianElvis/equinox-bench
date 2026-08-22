@@ -1,6 +1,6 @@
 % Result counts come from records/results-macros.tex and its audited inputs.
-% The introduction follows one arc: background, why it matters, the problem,
-% proposal, results, and take-home message.
+% The introduction follows one arc: background, why AI agents suit this domain,
+% the problem, proposal, results, and findings.
 \section{Introduction}
 \label{sec:intro}
 
@@ -8,20 +8,14 @@
 The distributed computing community writes TLA+ specifications to state what a protocol may do, and TLC explores the finite reachable state space to check them \citep{lamport1994tla,lamport2002specifying,yu1999tlc}.
 PlusCal adds an algorithm-like syntax \citep{lamport2009pluscal}.
 Engineering teams use this method to find concurrency defects that testing and design review miss \citep{newcombe2015amazon}.
-Writing the specification is the expensive step, and it needs a scarce skill.
-This paper asks whether an AI agent can write one, and how we would know that it did.
+However, writing specifications is the costly step, and it requires expertise.
 
-\paragraph{Why an AI agent for formal verification matters.}
-The second question decides the first.
-An AI agent helps here only if a machine can check what the agent produces.
-A test suite reports one execution.
-A model checker decides every execution at a finite scope, and it returns a counterexample when the module is wrong.
-The AI agent therefore receives a verdict that it did not write itself.
-That verdict must come from outside: an AI agent that reviews its own reasoning does not reliably improve it, and it can degrade it \citep{huang2024selfcorrect}.
-Formal mathematics already shows the payoff.
+An AI agent that writes these specifications can accelerate this method and open it to more protocol designs.
+The domain also suits an AI agent, because a machine can check the result.
+Formal mathematics already demonstrates the power of agentic formal verification.
 A machine checks every step there, so a system can train against the checker and not against human labels, and such systems now reach olympiad level \citep{trinh2024alphageometry,hubert2025alphaproof}.
 \citet{spencer2026tlaprover} run the same loop for TLA+, with TLC as the reward signal and no learned reward model.
-Formal verification is therefore the first place where an AI agent can improve on protocol work and not only produce it.
+An AI agent is therefore useful in this domain only when the checker accepts the right specifications.
 
 \paragraph{The problem.}
 A specification denotes a set of behaviours, so it must contain the complete transition relation.
@@ -31,7 +25,7 @@ Any single run can miss either fault.
 An acceptance criterion must therefore decide the transition relation, and not a sample of it.
 Current natural-language-to-TLA+ benchmarks check syntax, execution, or selected properties~\citep{bisharat2026tlaplus,spencer2026tlaprover,
 bisharat2026tlabench,cao2025informal}, so their criteria can accept a nontrivial module for a different protocol (Table~\ref{tab:benchmark-comparison}).
-This mismatch reaches beyond one score: a leaderboard or a training loop that rewards execution can reward a wrong specification.
+This mismatch extends beyond a single score: a leaderboard or a training loop that rewards execution can reward a wrong specification.
 The limited pool of public TLA+ modules creates a second concern: a model can have seen a reference during training.
 An evaluation must report how it handles that risk.
 
@@ -51,22 +45,22 @@ The published module and all source-name mappings remain hidden.
 The construction records source provenance and reports a contamination proxy instead of claiming that public sources are unseen.
 
 \paragraph{Evaluation (\S\ref{sec:setup}).}
-We run a controlled study of four model-and-harness configurations with three attempts on each of the \TaskCount{} tasks.
-The study measures complete configurations, not isolated models.
-Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\% across the four configurations.
+We run a controlled study of four agents with three attempts on each of the \TaskCount{} tasks.
+Each agent combines a model, an effort setting, and a harness, so the study measures complete agents and not isolated models.
+Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\% across the four agents.
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded equivalence accepts only \EquivalenceRate\%.
-Success also concentrates: at least one configuration solves \UnionPassTasks{} tasks, all four solve \TasksSolvedByFourConfigurations{}, and no configuration solves the other \NeverPassTasks{}.
-Retry does not recover the failures.
-The \RQThreeTasks{} selected baseline failures produce zero passes in \RQThreeConfirmationRuns{} new executions, and the extra-behaviour check rejects all \RQThreeEquivalenceRuns{} executions that reach the behaviour checks.
-These values describe the tested configurations on this fixed benchmark and do not rank model families.
+Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all four solve \TasksSolvedByFourAgents{}, and no agent solves the other \NeverPassTasks{}.
+Repeated attempts do not recover the failures.
+Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirmationAttempts{} new executions, and no task recovers in the \RQThreeConfirmationRuns{} executions.
+These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other work can reproduce and extend the study.
 
 \begin{minipage}{\textwidth}
-\paragraph{What we learn.}
-The numbers give three lessons.
-First, execution is the wrong reward: an executable, nontrivial module is weak evidence of a correct formalisation.
-Second, the difficulty is shared: the configurations succeed and fail on substantially overlapping task sets.
-The never-solved tasks mark a shared capability boundary.
-Third, retry needs a signal: independent executions repeat the same extra-behaviour failure.
-The two inclusion directions provide that signal by showing whether a submission omits required behaviour, admits extra behaviour, or does both.
+\paragraph{Findings.}
+The results support three conclusions.
+First, execution is an inadequate acceptance criterion: an executable, nontrivial module is weak evidence of a correct formalisation.
+Second, the difficulty is shared: the agents succeed and fail on substantially overlapping task sets.
+The never-solved tasks mark a boundary that all four agents share.
+Third, the remaining failures mark a capability gap: \RQThreeConfirmationAttempts{} further executions of each selected failure recover no task.
+More attempts alone therefore do not close the gap, because the agents repeat the same modelling error rather than sample around it.
 \end{minipage}

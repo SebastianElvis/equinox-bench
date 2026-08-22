@@ -1,14 +1,15 @@
 The distributed computing community writes TLA+ specifications to state what a protocol may do.
-Writing one is expensive and needs a scarce skill, so an AI agent could help.
-An AI agent helps only if a machine can check what it writes.
+Writing a specification is costly and requires rare expertise, which motivates the use of AI agents.
+Such automation is useful only when a machine can verify what an AI agent produces.
 Current natural-language-to-TLA+ benchmarks accept a module that parses, runs, and satisfies its declared properties.
 A module can pass all three checks and still describe a different protocol.
 It can omit required behaviour, admit forbidden behaviour, or both.
 We present EQUINOX, \TaskCount{} protocol formalisation tasks scored by bounded trace equivalence.
 Each task uses a published module as a hidden reference.
 A private, network-isolated evaluator compares the agent output and the reference in both directions at one finite scope, and it passes no mutated reference.
-Four AI agents, two command-line interfaces with two models each, pass \EquivalenceRate\% of \EligibleRuns{} eligible attempts.
-No AI agent passes \NeverPassTasks{} of the \TaskCount{} tasks.
-A check that stops at execution would report \MultipleStateRate\%, while the equivalence check reports \EquivalenceRate\%.
-Of \BehaviorDisagreements{} behaviour disagreements, \BidirectionalMismatch{} omit required behaviour and admit forbidden behaviour at the same time.
-We release all tasks and run records.
+We benchmark four AI agents: Codex with \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}, and Claude Code with \texttt{claude-opus-5} and \texttt{claude-sonnet-5}, and get the following results.
+First, out of \EligibleRuns{} attempts, \MultipleStateRate\% produce executable TLA+ code, but only \EquivalenceRate\% pass bounded equivalence checks.
+This shows a major gap between generating executable specifications and specifications corresponding to the protocols.
+Second, the four agents have big overlap in terms of solved and unsolved tasks.
+Third, the agents recover no failed task after \RQThreeConfirmationAttempts{} further attempts on each one.
+This persistence suggests a capability gap in agentic formal verification.

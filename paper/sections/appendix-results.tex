@@ -2,26 +2,26 @@
 \label{sec:appendix-results}
 
 This section follows the three research questions in Section~\ref{sec:setup}.
-It first reports configuration outcomes, then task characteristics, and then repeated-attempt outcomes.
+It first reports agent outcomes, then task characteristics, and then repeated-attempt outcomes.
 Every pass@3 rate uses \TaskCount{} planned tasks.
 
 \subsection{RQ1: End-to-end capability}
 \label{sec:appendix-rq1}
 
-\paragraph{Configuration outcomes.}
-Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each configuration.
-Each configuration makes three attempts on each task.
+\paragraph{Agent outcomes.}
+Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each agent.
+Each agent makes three attempts on each task.
 The ``Solved'' column therefore has the fixed denominator \TaskCount{}.
 
 \begin{table}[H]
 \centering
-\caption{Pass@3 and attempt outcomes for the four configurations.}
+\caption{Pass@3 and attempt outcomes for the four agents.}
 \label{tab:pass3}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
-Configuration & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCount & Pass@3 \\
+Agent & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCount & Pass@3 \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
@@ -40,7 +40,7 @@ Configuration & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCo
 }
 \end{table}
 
-The four configurations record \OfficialPasses{} official passes from \CampaignRuns{} attempts.
+The four agents record \OfficialPasses{} official passes from \CampaignRuns{} attempts.
 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Terra produces \TerraEfficiency{}.
 Opus produces \OpusEfficiency{}.
@@ -53,7 +53,7 @@ The behaviour checks cause the largest measured loss.
 
 \begin{table}[H]
 \centering
-\caption{Attempt-level check survival for the four configurations.}
+\caption{Attempt-level check survival for the four agents.}
 \label{tab:pass3-survival}
 \scriptsize
 \begin{tabular}{lrrrr}
@@ -81,20 +81,20 @@ The following tables move from shared difficulty to observable task properties.
 Figure~\ref{fig:protocol-families} gives the secondary protocol-family view.
 
 \paragraph{Success concentration.}
-Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of configurations that solve it.
+Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of agents that solve it.
 
 \begin{table}[H]
 \centering
-\caption{Tasks by number of solving configurations.}
+\caption{Tasks by number of solving agents.}
 \label{tab:rq2-success-multiplicity}
 \scriptsize
 \begin{tabular}{lrrrrr}
 \toprule
-Successful configurations & 0 & 1 & 2 & 3 & 4 \\
+Successful agents & 0 & 1 & 2 & 3 & 4 \\
 \midrule
-Tasks & \TasksSolvedByZeroConfigurations & \TasksSolvedByOneConfiguration &
-  \TasksSolvedByTwoConfigurations & \TasksSolvedByThreeConfigurations &
-  \TasksSolvedByFourConfigurations \\
+Tasks & \TasksSolvedByZeroAgents & \TasksSolvedByOneAgent &
+  \TasksSolvedByTwoAgents & \TasksSolvedByThreeAgents &
+  \TasksSolvedByFourAgents \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -126,7 +126,7 @@ Sonnet & & & & \SonnetSolved{} (100\%) \\
 \end{table}
 
 \paragraph{Observable properties.}
-Table~\ref{tab:rq2-observable-properties} compares tasks that at least one configuration solves with tasks that no configuration solves.
+Table~\ref{tab:rq2-observable-properties} compares tasks that at least one agent solves with tasks that no agent solves.
 
 \begin{table}[H]
 \centering
@@ -153,23 +153,23 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 The complete collection has 207 packages in 12 protocol families.
 The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
 The family inventory keeps collection counts, bounded-execution counts, and the evaluation set distinct.
-Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one configuration.
+Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one agent.
 
 \input{tables/task-families}
 \subsection{RQ3: Repeated-attempt outcomes}
 \label{sec:appendix-rq3}
 
-Table~\ref{tab:pass3-multiplicity} counts configuration--task groups by the number of successful attempts.
+Table~\ref{tab:pass3-multiplicity} counts agent--task groups by the number of successful attempts.
 Each row sums to \TaskCount{}.
 
 \begin{table}[H]
 \centering
-\caption{Configuration--task groups by number of successful attempts.}
+\caption{Agent--task groups by number of successful attempts.}
 \label{tab:pass3-multiplicity}
 \scriptsize
 \begin{tabular}{lrrrr}
 \toprule
-Configuration & 0 & 1 & 2 & 3 \\
+Agent & 0 & 1 & 2 & 3 \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolZeroPassGroups & \SolOnePassGroups &
 \SolTwoPassGroups & \SolThreePassGroups \\
@@ -187,7 +187,7 @@ Configuration & 0 & 1 & 2 & 3 \\
 The first rejection is stable in \SolStableZeroPassGroups{} of the \SolZeroPassGroups{} zero-pass Sol groups.
 It is stable in \TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra groups.
 The corresponding counts are \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus and \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Sonnet.
-These counts use all \TaskCount{} planned task groups for each configuration.
+These counts use all \TaskCount{} planned task groups for each agent.
 The record reports evaluator errors separately.
 
 \paragraph{Confirmation experiment.}
@@ -228,6 +228,6 @@ The result record reports this count instead of assuming that each row contains 
 \subsection{Record status}
 
 The released record binds the public source commit and the raw-result commit.
-It contains the complete process, retry, control, analysis, and audit records for all four configurations.
-The audit validates all four configuration roots together.
+It contains the complete process, retry, control, analysis, and audit records for all four agents.
+The audit validates all four agent roots together.
 The separate RQ3 result record binds the frozen plan, the baseline record, and the confirmation record by hash.

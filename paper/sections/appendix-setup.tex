@@ -1,7 +1,7 @@
 \section{Reproducibility details}
 \label{sec:appendix-setup}
 
-% This section supports Section~\ref{sec:setup}. Run configuration and usage
+% This section supports Section~\ref{sec:setup}. Run settings and usage
 % values come from the audited records in paper/records/ and from
 % docs/EVALUATION.md.
 
@@ -43,15 +43,15 @@ The attempt-level analysis uses the \EligibleRuns{} attempts that return an eval
 An evaluator infrastructure error gives no attempt-level verdict.
 The record keeps each error and its attempt identity.
 
-Pass@3 uses one planned configuration--task group as its unit.
-It retains all \TaskCount{} groups for each configuration.
+Pass@3 uses one planned agent--task group as its unit.
+It retains all \TaskCount{} groups for each agent.
 A group is solved when any of its three attempts records an official pass.
 An errored attempt records no success, but it does not remove its group.
-Thus, every configuration rate has the same denominator of \TaskCount{}.
+Thus, every agent rate has the same denominator of \TaskCount{}.
 
 \subsection{Token-efficiency measure}
 
-For configuration \(a\), let \(S_a\) be its official passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
+For agent \(a\), let \(S_a\) be its official passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
 Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
@@ -59,7 +59,7 @@ Token efficiency is
 The total includes fresh input, cache creation, and output.
 It excludes cache reads.
 Failed and invalid eligible attempts remain in \(T_a\).
-We report this measure for each configuration.
+We report this measure for each agent.
 We do not combine token efficiency across providers.
 % source: paper/records/; src/data_analysis; docs/EVALUATION.md
 
