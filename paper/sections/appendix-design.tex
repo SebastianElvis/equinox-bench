@@ -31,10 +31,11 @@ The 13 source checks group into four families:
 \begin{description}
 \item[Legal.] The exact revision has an explicit license record with its
 identifier, path, URL, and file hash.
-\item[Execution.] The package has a complete TLA+ or PlusCal root, a complete
-dependency graph with unique module names, a source-selected finite scope, a
-meaningful property beyond \texttt{TypeOK}, an immutable revision, and a
-successful bounded source run.
+\item[Execution.] The package has a complete executable TLA+ root. The root can
+contain a PlusCal algorithm and its TLA+ translation. The package also has a
+complete dependency graph with unique module names, a source-selected finite
+scope, a meaningful property beyond \texttt{TypeOK}, an immutable revision,
+and a successful bounded source run.
 \item[Scope.] The source models concurrent or distributed behavior, has an
 independent history, and has enough documentation for a standalone prompt that
 contains no TLA+ fragment or hidden assumption.

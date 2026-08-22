@@ -78,16 +78,11 @@ rank model families. We release all artifacts so that other work can
 reproduce and extend the study.
 
 \paragraph{What we learn.}
-The numbers support three take-home messages:
-\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-\item \textbf{Execution is the wrong reward.} An executable, nontrivial
-  module is weak evidence of a correct formalization. A benchmark or a
-  training loop that stops at execution optimizes the wrong target.
-\item \textbf{The difficulty is shared.} The configurations succeed and fail
-  on substantially overlapping task sets. The never-solved tasks mark a
-  shared capability boundary, not one model's weakness.
-\item \textbf{Retry needs a signal.} Independent executions repeat the same
-  extra-behavior failure, so more samples do not help. The two inclusion
-  directions supply the missing feedback: whether a submission omits required
-  behavior, admits extra behavior, or does both.
-\end{itemize}
+The numbers give three lessons. First, execution is the wrong reward: an
+executable, nontrivial module is weak evidence of a correct formalization.
+Second, the difficulty is shared: the configurations succeed and fail on
+substantially overlapping task sets. The never-solved tasks mark a shared
+capability boundary. Third, retry needs a signal: independent executions
+repeat the same extra-behavior failure. The two inclusion directions provide
+that signal by showing whether a submission omits required behavior, admits
+extra behavior, or does both.

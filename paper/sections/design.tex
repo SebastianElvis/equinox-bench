@@ -149,13 +149,14 @@ does not write a new transition system from a prose description.
 
 \paragraph{Published source and validation.}
 The repository contains 207 task packages from 52 public repositories. The
-evaluation set contains \TaskCount{} tasks from executable TLA+ or PlusCal
-modules. The importer pins one revision, copies each source and its
-dependencies without changes, and records a hash for every file. The evaluator
-reads those same bytes as the reference. EQUINOX therefore measures agreement
-with a published transition system, not with a reference that a curator wrote
-from the prompt. A hash proves file identity; it does not prove that the
-source model is correct.
+evaluation set contains \TaskCount{} tasks from executable TLA+ modules. Some
+source modules contain a PlusCal algorithm and its TLA+ translation. Every
+agent output is TLA+. The importer pins one revision, copies each source and
+its dependencies without changes, and records a hash for every file. The
+evaluator reads those same bytes as the reference. EQUINOX therefore measures
+agreement with a published transition system, not with a reference that a
+curator wrote from the prompt. A hash proves file identity; it does not prove
+that the source model is correct.
 
 A task enters the benchmark only after a bounded TLC run finishes within the
 curator budget and reaches every declared action. This decision occurs before
