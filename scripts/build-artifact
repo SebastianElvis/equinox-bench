@@ -1,0 +1,54 @@
+#!/bin/sh
+# Build the paper submission archive.
+#
+# The archive holds the paper, the dataset, the analysis code, and the
+# public records. It omits files that a reviewer can rebuild or refetch.
+set -eu
+
+destination="${1:-artifact.zip}"
+limit_mb="${ARTIFACT_LIMIT_MB:-50}"
+
+root="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+cd "$root"
+
+if ! command -v zip >/dev/null 2>&1; then
+  echo "build-artifact: zip is not installed" >&2
+  exit 1
+fi
+
+case "$destination" in
+  /*) output="$destination" ;;
+  *) output="$root/$destination" ;;
+esac
+
+rm -f "$output"
+
+# Each exclusion drops a file that the archive does not need:
+#   .git, */.git  the top-level repository and the imported source clones.
+#                 The manifest pins every source revision.
+#   .venv         "uv sync --extra dev" rebuilds the environment.
+#   *.jar         the pinned TLA+ Tools. "scripts/fetch-tools" refetches it.
+#   *.gif, *.pptx upstream illustrations. No analysis reads them.
+#   caches        Python and test caches.
+#   paper/main.*  LaTeX build files. The archive keeps main.pdf and main.bbl.
+zip -qr "$output" . \
+  -x '.git/*' '*/.git/*' '.venv/*' '*.jar' \
+     '*__pycache__/*' '.pytest_cache/*' '.ruff_cache/*' \
+     '*.gif' '*.pptx' \
+     'paper/main.log' 'paper/main.aux' 'paper/main.fls' \
+     'paper/main.fdb_latexmk' 'paper/main.out' 'paper/main.blg' \
+     "$(basename "$output")"
+
+unzip -tqq "$output"
+
+size_bytes="$(wc -c <"$output" | tr -d ' ')"
+limit_bytes="$((limit_mb * 1024 * 1024))"
+size_mb="$((size_bytes / 1048576))"
+
+if [ "$size_bytes" -gt "$limit_bytes" ]; then
+  echo "build-artifact: $output is ${size_mb} MB. The limit is ${limit_mb} MB." >&2
+  echo "build-artifact: remove more files, or raise ARTIFACT_LIMIT_MB." >&2
+  exit 1
+fi
+
+echo "build-artifact: wrote $output (${size_mb} MB)"
