@@ -9,9 +9,9 @@ must win.
 ## State
 
 `V2` maps each node to a set inbox. `V3` maps each node to control label
-`n0`, `n1`, or `Done`. `V1` selects initiators. `V4` maps each node to
+"n0", "n1", or "Done". `V1` selects initiators. `V4` maps each node to
 `cand`, `lost`, or `won`. Initially, inboxes are empty, all control labels
-are `n0`, initiators are candidates, and other nodes have lost.
+are "n0", initiators are candidates, and other nodes have lost.
 
 ## Communication
 

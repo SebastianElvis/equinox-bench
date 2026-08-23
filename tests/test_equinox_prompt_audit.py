@@ -13,7 +13,6 @@ from tla_agent_bench.tla.modules import stage1_input_digests
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "dataset/equinox-prompt-audit.yaml"
-DELIVERABLE = "Write an executable module named `Solution` in direct TLA+.\n"
 
 
 def test_fixed_task_set_has_current_satisfied_prompt_audits() -> None:
@@ -33,4 +32,3 @@ def test_fixed_task_set_has_current_satisfied_prompt_audits() -> None:
             "source_record_sha256"
         ]
         assert prompt_digest == hashlib.sha256(prompt).hexdigest()
-        assert prompt.decode().split("## Deliverables\n\n", 1)[1] == DELIVERABLE

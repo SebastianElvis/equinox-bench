@@ -59,4 +59,6 @@ Expose the following names exactly:
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+.
+Write an executable module named `Solution` in direct TLA+. It may
+introduce helpers and auxiliary state, but the required observable state and
+operators must retain the behavior above.

@@ -20,7 +20,7 @@ object, or an object-value pair. `V5[t]` is a value or the exact result atom
 `Ok`, `Busy`, or `Err`. `V7` identifies the transaction of the most recent
 visible operation.
 
-`V2[obj]` is a set of version records with fields `val` and `tr`. `V9[t]` is
+`V2[obj]` is a set of version records with fields `val` and "tr". `V9[t]` is
 the set of transactions visible to transaction `t`. `V8[t]` is one of
 `Unstarted`, `Open`, `Committed`, or `Aborted`. `V6[t]` is a natural logical
 identifier or a distinguished absent-identifier value. `V3` records
@@ -89,8 +89,9 @@ transaction `t` wrote a version of `obj`. `O2` detects two committed,
 concurrent writers of one object whose visible values differ. `O4` is the
 negation of `O2`.
 
-`O1` is `[Deps |-> dependency relation, TCD |-> its transitive closure,
-stuck |-> its cycle members]`. `O3` preserves the source's unusual check.
+`O1` is a record. Its fields "Deps", "TCD", and "stuck" hold the dependency
+relation, its transitive closure, and its cycle members. `O3` preserves the
+source's unusual check.
 Let `S` be the members of `Tr` that are themselves equal to `Open`,
 `Committed`, or `Aborted`. For each transaction `t` at operation `"s"` and
 each `tt` in `S` other than `t`, require `V6[t] > V6[tt]` or

@@ -48,7 +48,7 @@ worker is done and is `"a"` otherwise. `O9` applies these two mappings to the
 sequential reachability behavior. At termination, `V1` equals `O7`. The
 pinned config checks only `O2`.
 
-`O3(p, m, n)` tests whether sequence `p` is a nonempty path from `m` to `n`.
+`O3` tests whether a sequence is a nonempty path between two nodes.
 `O1(m, n)` states that such a path exists. `O8(S)` returns all nodes reachable
 from set `S`, and `O7` is `O8({Root})`. `O5` is `Procs`. The finite wrapper
 sets `O4` to `{"n1_OF_NODE", "n2_OF_NODE", "n3_OF_NODE"}`, `O6` to

@@ -66,4 +66,6 @@ Expose constants `Old`, `New`, `Partial`, and `NoneVal`; variables `V3`,
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+.
+Write an executable `Solution.tla` module in direct TLA+. Preserve
+all observable names above. Auxiliary state is allowed only if it does not
+change the visible behavior.

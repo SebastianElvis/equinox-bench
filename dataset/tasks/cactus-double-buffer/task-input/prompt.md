@@ -114,3 +114,5 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+.
+Preserve the exact observable names and action parameters. Auxiliary helpers
+are allowed.

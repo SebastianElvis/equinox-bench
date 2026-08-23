@@ -14,7 +14,7 @@ a record identifying an `"l1"` acquisition, its process context, and a
 remaining value of 1 or 2.
 
 Initially the abstract lock is initialized, `V1` is 1, and `V4` is `O20`.
-`O20` is the record `[top |-> "top"]`.
+`O20` is a record with one field named "top" and value "top".
 
 ## Shared-memory interaction
 

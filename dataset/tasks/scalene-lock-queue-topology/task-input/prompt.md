@@ -78,4 +78,6 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+.
+Write an executable module named `Solution` in direct TLA+. Keep the
+required observable names and action parameters. The module must load under
+SANY and run with the supplied finite constants and properties.
