@@ -138,17 +138,23 @@ This artefact-derived method follows executable software benchmarks~\citep{just2
 The benchmark never writes a new transition system from prose.
 
 \paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
-EQUINOX imports 207 task packages from 52 public projects.
-The evaluation set contains \TaskCount{} tasks from these packages.
+EQUINOX finds candidate repositories through a curated catalogue and the GitHub API.
+It rejects forks, mirrors, model-generated specifications, sources without a reusable licence, and isolated snippets without stable documentation.
+Within each repository, curators select executable protocol roots rather than helper, model-check, or refinement modules.
 The importer pins one revision, copies the source and its dependencies without changes, and records each file hash.
-The evaluator uses the same files as the hidden reference.
-EQUINOX therefore tests agreement with a published transition system, not one that a curator wrote from the prompt.
-A hash proves file identity.
-It does not prove that the source model is correct.
 Before any agent runs, the TLC model checker must finish a bounded run within the curator budget and reach every declared protocol action.
 If a source fails, the benchmark keeps its curation record but excludes the task from evaluation.
 Curators may add adapters and finite settings, but they may not add or repair protocol transitions.
+The evaluator uses the imported files as the hidden reference.
+EQUINOX therefore tests agreement with a published transition system, not one that a curator wrote from the prompt.
+A hash proves file identity, not source correctness.
 Thirteen source checks cover legal release, executable behaviour, task scope, and source integrity (Appendix~\ref{sec:appendix-admission}).
+
+The collection starts with 207 task packages from 52 repositories.
+Of these, 118 satisfy bounded execution.
+The other 89 do not enter evaluation: 81 have a measured failure and eight remain unknown.
+The evaluator then excludes one package without a complete private name map and two whose bounded behaviour comparisons fail.
+This leaves \TaskCount{} evaluation tasks from 36 repositories.
 
 \paragraph{Public instructions and hidden evaluator data.}
 Each task package separates the files that the agent reads from the files that the evaluator reads (Figure~\ref{fig:package}).
