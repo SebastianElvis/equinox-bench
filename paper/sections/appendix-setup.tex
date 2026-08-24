@@ -45,13 +45,13 @@ The record keeps each error and its attempt identity.
 
 Pass@3 uses one planned agent--task group as its unit.
 It retains all \TaskCount{} groups for each agent.
-A group is solved when any of its three attempts records an official pass.
+A group is solved when any of its three attempts records an equivalence pass.
 An errored attempt records no success, but it does not remove its group.
 Thus, every agent rate has the same denominator of \TaskCount{}.
 
 \subsection{Token-efficiency measure}
 
-For agent \(a\), let \(S_a\) be its official passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
+For agent \(a\), let \(S_a\) be its equivalence passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
 Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.

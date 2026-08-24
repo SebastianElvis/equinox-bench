@@ -58,8 +58,8 @@ Passing selected properties alone does not guarantee equivalence.
 After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).
 Public records omit private paths, hidden source names, and TLC traces.
 Positive and negative controls test both behaviour checks, and Appendix~\ref{sec:limitations} reports their coverage.
-A submission earns an official pass only when all five checks pass.
-We report the official-pass rate and official passes per million recorded tokens.
+A submission earns an equivalence pass only when all five checks pass.
+We report the equivalence-pass rate and equivalence passes per million recorded tokens.
 Check survival remains a diagnostic and does not measure correctness.
 
 \begin{figure}[t]
@@ -133,50 +133,39 @@ Hidden data points to the byte-identical source; aliases hide source names.}
 \subsection{Constructing benchmark tasks}
 \label{sec:design-curation}
 
-Task construction follows the artefact-derived method used by executable software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava}.
-EQUINOX starts from an existing executable artefact and builds task input and hidden evaluation data around it.
-The benchmark does not write a new transition system from a prose description.
+EQUINOX builds each task around an existing executable specification.
+This artefact-derived method follows executable software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava}.
+The benchmark never writes a new transition system from prose.
 
 \paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
-The collection contains 207 task packages imported from 52 public projects.
-The evaluation set contains \TaskCount{} tasks from executable TLA+ modules.
-Some source modules contain a PlusCal algorithm and its TLA+ translation.
-Every agent output is TLA+.
-The importer pins one revision, copies each source and its dependencies without changes, and records a hash for every file.
-The evaluator reads those same bytes as the reference.
-EQUINOX therefore measures agreement with a published transition system, not with a reference that a curator wrote from the prompt.
+EQUINOX imports 207 task packages from 52 public projects.
+The evaluation set contains \TaskCount{} tasks from these packages.
+The importer pins one revision, copies the source and its dependencies without changes, and records each file hash.
+The evaluator uses the same files as the hidden reference.
+EQUINOX therefore tests agreement with a published transition system, not one that a curator wrote from the prompt.
 A hash proves file identity.
 It does not prove that the source model is correct.
+Before any agent runs, the TLC model checker must finish a bounded run within the curator budget and reach every declared protocol action.
+If a source fails, the benchmark keeps its curation record but excludes the task from evaluation.
+Curators may add adapters and finite settings, but they may not add or repair protocol transitions.
+Thirteen source checks cover legal release, executable behaviour, task scope, and source integrity (Appendix~\ref{sec:appendix-admission}).
 
-A task enters the benchmark only after a bounded TLC run finishes within the curator budget and reaches every declared action.
-This decision occurs before any AI agent run and cannot depend on AI agent performance.
-A failed source stays a recorded curation result rather than becoming an easier task.
-Curators may add namespaces, adapters, and finite configurations, but they may not add or repair protocol transitions.
-The 13 source checks cover four concerns: legal release, executable behaviour, task scope, and source integrity.
-Appendix~\ref{sec:appendix-admission} lists the checks and gives the admission results.
-
-\paragraph{Instructions and evaluator data.}
-Task construction produces the public instructions and the private evaluator data from separate source records.
-The source project supplies the transition system.
-Scripts generate namespaces, aliases, interfaces, hashes, and metadata.
-Curators derive the prompt, source adapter, and finite configuration from source records.
+\paragraph{Public instructions and hidden evaluator data.}
+Each task package separates the files that the agent reads from the files that the evaluator reads (Figure~\ref{fig:package}).
+The public files describe the protocol and define what the evaluator can observe.
+They also state which names the output must expose.
+Scripts replace source names with neutral aliases and keep the reverse map hidden.
+The agent sees the required interface but not the source vocabulary or implementation.
+The hidden files contain the published source, reverse map, and finite comparison settings.
+Curators derive the prompt and comparison settings from source records.
 No model-generated transition system becomes a scoring reference.
+The evaluator returns no verdict when a required hidden record is missing or invalid.
 
-Behaviour comparison still requires shared names.
-The observable interface therefore lists the constants, variables, actions, and operators that a submission must declare.
-Scripts derive this interface from the parsed source graph and replace source names with generated aliases; the reverse map stays with the hidden reference.
-The AI agent learns the required interface but not the source vocabulary or implementation.
-The same interface defines the projection used by the behaviour checks.
-
-\paragraph{Hidden evaluation data and release control.}
-The split between task input and hidden evaluation data follows benchmark practice.
-EQUINOX adapts the split to TLA+ by storing the published source, source adapter, reverse name map, and finite behaviour configuration as hidden evaluation data (Figure~\ref{fig:package}).
-Without the adapter or configuration, the evaluator returns no verdict instead of inventing a comparison target.
+\paragraph{Release controls.}
 All sources are public, so a model can have seen them during training.
-We report the TLA+ example repository and other sources separately, but this split is only a contamination proxy.
-
-Every package also declares one protocol family from a closed taxonomy, and the family fixes the domain.
+We report tasks from the TLA+ example repository separately from other tasks.
+This split is a contamination proxy, not proof that a model has or has not seen a source.
+Each package also declares one protocol family from a fixed taxonomy.
 The 207 committed packages cover 12 families.
-The \TaskCount{} evaluation tasks cover 11 families, because the 6 weak-memory packages all fail bounded execution.
-The largest evaluation-set family holds 19 tasks and the smallest 5, so a rate from 5 tasks carries wide uncertainty.
+The \TaskCount{} evaluation tasks cover 11 families.
 Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the family inventory.

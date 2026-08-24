@@ -22,7 +22,7 @@ The interval is a 95\% Wilson interval over the \TaskCount{} planned task groups
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrc}
 \toprule
-Agent & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
+Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
@@ -42,7 +42,7 @@ Agent & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCount & Pa
 \end{table}
 
 The four intervals overlap, so this sample does not separate the agents.
-The four agents record \OfficialPasses{} official passes from \CampaignRuns{} attempts.
+The four agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Terra produces \TerraEfficiency{}.
 Opus produces \OpusEfficiency{}.
@@ -67,7 +67,7 @@ G1 (package builds) & \SolBuildSurvivors & \TerraBuildSurvivors &
 G1--G3 (executes, multiple states) & \SolMultipleStateSurvivors &
 \TerraMultipleStateSurvivors &
 \OpusMultipleStateSurvivors & \SonnetMultipleStateSurvivors \\
-G1--G5 (official pass) & \SolEquivalencePasses &
+G1--G5 (equivalence pass) & \SolEquivalencePasses &
 \TerraEquivalencePasses &
 \OpusEquivalencePasses & \SonnetEquivalencePasses \\
 \bottomrule

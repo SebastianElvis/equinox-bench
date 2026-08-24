@@ -453,7 +453,7 @@ def render_effectiveness(
     axis.set_xlabel(
         f"Pass@{points[0].reported_k} over {points[0].task_count} planned tasks"
     )
-    axis.set_ylabel("Official passes per million tokens")
+    axis.set_ylabel("Equivalence passes per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner
     # gives the reading direction and the caption does not have to state it.

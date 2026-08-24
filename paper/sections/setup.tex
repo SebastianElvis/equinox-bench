@@ -8,7 +8,7 @@ It also reports one focused confirmation experiment.
 
 \paragraph{RQ1 (Capability).}
 \emph{How capable are current AI agents at natural-language-to-TLA+ formalisation under semantic evaluation?}
-Pass@3 measures whether one of three attempts records an official pass.
+Pass@3 measures whether one of three attempts records an equivalence pass.
 Attempt-level check survival shows where the evidence for correctness decreases.
 
 \paragraph{RQ2 (Task characteristics).}
@@ -32,7 +32,7 @@ Each agent combines a model, an effort setting, and a harness.
 Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
 Pass@3 uses all \TaskCount{} planned groups for each agent.
-A group is solved when at least one attempt records an official pass.
+A group is solved when at least one attempt records an equivalence pass.
 An attempt with an evaluator verdict is eligible; the attempt-level analysis excludes the \EvaluatorErrors{} attempts that report an evaluator infrastructure error.
 The task-group analysis retains their \GroupsWithEvaluatorErrors{} planned groups and records no success for an errored attempt.
 Thus, an infrastructure error is not a protocol failure and does not silently remove a task.
@@ -50,7 +50,7 @@ Each TLA+ tool and scoring container receives 8 CPUs and 16\,GB of memory.
 A generation timeout, tool limit, or invalid submission remains a failed attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy).
 
 \paragraph{Measures.}
-An official pass satisfies all five benchmark checks.
+An equivalence pass satisfies all five benchmark checks.
 We report each agent separately and do not pool them into one capability rate.
 Attempt-level check survival uses eligible attempts.
 All point estimates are descriptive statistics for this fixed benchmark.
