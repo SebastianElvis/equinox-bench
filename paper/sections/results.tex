@@ -51,7 +51,7 @@ The ever-solved and never-solved tasks also differ in observable features.
 The median ever-solved task has \EverSolvedMedianVariables{} observable variables, \EverSolvedMedianActions{} observable actions, and \EverSolvedMedianOperators{} required operators.
 The corresponding medians for the never-solved tasks are \NeverSolvedMedianVariables{}, \NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
 
-\textbf{Tasks from the TLA+ example repository pass more often.}
+\textbf{Contamination of TLA+ example repository.}
 Public sources create a risk of training-data contamination.
 Tasks from the TLA+ example repository form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
 Their pooled pass@3 rate is about twice the rate for other tasks.
@@ -77,9 +77,9 @@ The others are \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFa
 All executions that reach the behaviour checks fail the no-extra-behaviour check.
 Of these, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
-Appendix~\ref{sec:appendix-rq3} splits the cohort into a stable-check and a mixed-check stratum and reports outcome stability.
+Appendix~\ref{sec:appendix-rq3} separates the experiment by baseline check stability and reports the results.
 
 \textbf{RQ3 answer.}
 Repeated attempts do not recover the failed tasks: \RQThreeConfirmationAttempts{} new executions of each selected task recover \RQThreeRecoveredTasks{} of \RQThreeTasks{}.
-Sampling variance within this cohort therefore does not explain the measured limit.
-This result applies to the selected cohort and one agent.
+Sampling variance in this experiment therefore does not explain the measured limit.
+This result applies only to this experiment and one agent.
