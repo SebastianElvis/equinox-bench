@@ -17,8 +17,10 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new executions, and which behaviour check rejects the outputs?}
-We run a focused confirmation experiment with one agent, Sol (\S\ref{sec:experiment-shared}).
-The frozen cohort contains \RQThreeTasks{} tasks that have no baseline pass and that pass the strict behaviour-suitability control (Appendix~\ref{sec:appendix-rq3}).
+We run a focused experiment with one agent, Sol (\S\ref{sec:experiment-shared}).
+The experiment contains \RQThreeTasks{} tasks.
+Sol did not pass any of its three initial attempts on these tasks.
+For each task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new executions for each task and measure task recovery, outcome stability, and behaviour-check failures.
 
 \subsection{Shared experimental setup}
@@ -31,8 +33,7 @@ Each agent combines a model, an effort setting, and a harness.
 
 Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
-Pass@3 uses all \TaskCount{} planned groups for each agent.
-A group is solved when at least one attempt records an equivalence pass.
+We measure pass@3 i.e., a task passes a given gate when at least one attempt passes that gate.
 An attempt with an evaluator verdict is eligible; the attempt-level analysis excludes the \EvaluatorErrors{} attempts that report an evaluator infrastructure error.
 The task-group analysis retains their \GroupsWithEvaluatorErrors{} planned groups and records no success for an errored attempt.
 Thus, an infrastructure error is not a protocol failure and does not silently remove a task.

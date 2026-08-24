@@ -228,7 +228,8 @@ These counts use all \TaskCount{} planned task groups for each agent.
 The record reports evaluator errors separately.
 
 \paragraph{Confirmation experiment.}
-A task passes the strict behaviour-suitability control when a current record shows its bounded behaviour comparison satisfied under the strict evaluator image.
+Before the confirmation experiment, we build a submission directly from each published specification.
+We include a task only if the evaluator accepts this submission with the fixed evaluator image and limits.
 Table~\ref{tab:rq3-repeat} reports the two baseline strata of the confirmation experiment.
 The stable-check stratum contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
 The mixed-check stratum contains \RQThreeMixedGateTasks{} tasks with different baseline rejecting checks.

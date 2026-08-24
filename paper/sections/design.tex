@@ -150,14 +150,6 @@ Among these, 118 satisfy bounded execution.
 The evaluator then excludes one package without a complete private name map and two whose bounded behaviour comparisons fail.
 This leaves \TaskCount{} evaluation tasks from 36 repositories.
 
-\paragraph{Public and hidden task data.}
-Each task package has public files for the agent and hidden files only visible to the evaluator (Figure~\ref{fig:package}).
-The public files describe the protocol, the observable variables, and the names that the submission must define.
-The benchmark replaces source-specific names with neutral names.
-The agent therefore receives the required interface but not the original names or source implementation.
-The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
-Curators derive the prompt and the comparison settings from the source records.
-
 \paragraph{Contamination control (Appendix~\ref{sec:appendix-sources}).}
 All source specifications are public.
 A model might have seen them during training.
@@ -170,3 +162,11 @@ Curators assign each task to one protocol family from a fixed taxonomy.
 The full collection of 207 packages covers 12 families.
 The \TaskCount{} evaluation tasks cover 11 families.
 Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the number of tasks in each family.
+
+\paragraph{Public and hidden task data.}
+Each task package has public files for the agent and hidden files only visible to the evaluator (Figure~\ref{fig:package}).
+The public files describe the protocol, the observable variables, and the names that the submission must define.
+The benchmark replaces source-specific names with neutral names.
+The agent therefore receives the required interface but not the original names or source implementation.
+The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
+Curators derive the prompt and the comparison settings from the source records.
