@@ -30,8 +30,8 @@ The limited pool of public TLA+ modules creates a second concern: a model can ha
 An evaluation must report how it handles that risk.
 
 \paragraph{The EQUINOX benchmark (\S\ref{sec:design-evaluation}).}
-EQUINOX closes the criterion gap with bounded trace equivalence, an established two-way idea in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}, applied to executable transition systems (Figure~\ref{fig:architecture}).
+EQUINOX closes the criterion gap by applying bounded trace equivalence, an established technique in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,
+thakur2025clever}, to executable transition systems (Figure~\ref{fig:architecture}).
 Let \Ssrc{} and \Sout{} be the behaviours of a hidden source module and an agent output over the declared observable variables at one finite scope.
 The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted behaviour and \(\Sout\subseteq\Ssrc\) for extra behaviour.
 It accepts only when both inclusions hold.
@@ -58,12 +58,11 @@ Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirma
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other work can reproduce and extend the study.
 
-\begin{minipage}{\textwidth}
 \paragraph{Findings.}
 The results support three conclusions.
-First, execution is an inadequate acceptance criterion: an executable, nontrivial module is weak evidence of a correct formalisation.
-Second, the difficulty is shared: the agents succeed and fail on substantially overlapping task sets.
-The never-solved tasks mark a boundary that all four agents share.
-Third, the remaining failures mark a capability gap: \RQThreeConfirmationAttempts{} further Sol executions of each selected failure recover no task.
-More attempts alone therefore do not close the gap, because the agents repeat the same modelling error rather than sample around it.
-\end{minipage}
+First, execution is necessary but not sufficient for successful formalisation.
+An executable, nontrivial module is weak evidence of a correct formalisation.
+Second, different agents reach a similar capability boundary.
+They succeed and fail on substantially overlapping task sets.
+Third, more attempts do not resolve modelling errors.
+Sol recovers no selected task in \RQThreeConfirmationAttempts{} further executions per task, which shows a capability gap for frontier AI agents on formalising protocols.
