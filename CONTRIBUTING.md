@@ -15,10 +15,10 @@ together.
 - Run tools and tests through `uv run`, e.g. `uv run pytest tests/test_intake.py`.
 - Fetch the pinned TLA+ Tools 1.7.4 JAR with `./scripts/fetch-tools` when a
   test or command needs TLC (or point `TLAPLUS_JAR` at an existing copy).
-- Build the SANY semantic exporter with `./scripts/build-sany-shim` when you
-  change how this project reads TLA+. It needs a JDK and the pinned JAR.
+- Build the SANY semantic exporter with `./scripts/build-sany-shim`. It needs
+  a JDK and the pinned JAR. Many tests fail without it.
 - Read TLA+ declarations, operator arities, and the instantiation graph through
-  `tla_agent_bench.tla.semantics`. Do not match module text with a regular
+  `tla_toolkit.semantics`. Do not match module text with a regular
   expression. SANY resolves EXTENDS, INSTANCE substitution, and definition
   scope, and a text reader gets all three wrong.
 
@@ -27,7 +27,7 @@ together.
 - Run the narrowest relevant test while iterating, then run `uv run pytest`
   before finishing a broad Python change.
 - Validate any task package you touched:
-  `uv run tlabench validate-task dataset/tasks/<task>`.
+  `uv run tlabench validate dataset/tasks/<task>`.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.

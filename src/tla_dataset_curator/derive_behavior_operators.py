@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from tla.signatures import strip_comments
+from tla_toolkit.signatures import strip_comments
 from tla_agent_bench.task_package import TASK_MANIFEST
 
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.models import ProcessResult
-from tla.toolchain import (
+from tla_toolkit.toolchain import (
     DISTINCT_RE,
     GENERATED_RE,
     TlaToolchain,

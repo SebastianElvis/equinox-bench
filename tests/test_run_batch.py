@@ -23,12 +23,9 @@ from tla_agent_bench.run.batch import (
     plan_task_batch,
 )
 from tla_agent_bench.dataset import PropertyName
-from tla_agent_bench.cli import (
-    _parser,
-    parse_property_requirements,
-    parse_seeds,
-    read_task_set,
-)
+from tla_agent_bench.cli import _parser, read_task_set
+from tla_dataset_curator.cli import _parser as _curator_parser
+from tla_agent_bench.run.batch import parse_property_requirements, parse_seeds
 
 
 def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentRunResult:
@@ -61,9 +58,9 @@ def _result(task_id: str, agent: AgentKind, model: str, seed: int) -> TaskAgentR
 
 def test_report_k_defaults_to_three_and_accepts_twenty() -> None:
     parser = _parser()
-    default = parser.parse_args(["summarize-evaluation", "results"])
+    default = parser.parse_args(["summarize", "results"])
     follow_up = parser.parse_args(
-        ["summarize-evaluation", "results", "--k", "20"]
+        ["summarize", "results", "--k", "20"]
     )
 
     assert default.k == 3
@@ -512,9 +509,9 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
     with pytest.raises(ValueError, match="positive"):
         parse_seeds("0")
 
-    args = _parser().parse_args(
+    args = _curator_parser().parse_args(
         [
-            "run-task-batch",
+            "run-batch",
             "--agent",
             "codex",
             "--seeds",
@@ -530,7 +527,7 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
             "behavior",
         ]
     )
-    assert args.command == "run-task-batch"
+    assert args.command == "run-batch"
     assert args.metadata == REPOSITORY / "dataset/metadata.yaml"
     assert args.require == ["source_record=satisfied"]
     assert args.dry_run is True
@@ -541,9 +538,9 @@ def test_seed_parser_and_cli_dry_run_interface() -> None:
     assert args.token_limit == 20_000_000
     assert args.tool_call_limit == 300
 
-    named = _parser().parse_args(
+    named = _curator_parser().parse_args(
         [
-            "run-task-batch",
+            "run-batch",
             "--agent",
             "codex",
             "--evaluator",
@@ -569,7 +566,7 @@ def test_scored_evaluation_reads_an_experiment_task_set(tmp_path: Path) -> None:
     assert read_task_set(task_set) == ["task-b", "task-a"]
     args = _parser().parse_args(
         [
-            "run-evaluation",
+            "run",
             "results/rq3-repeat",
             "--agent",
             "codex",

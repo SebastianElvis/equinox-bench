@@ -215,6 +215,51 @@ def _terminal_run(path: Path, run: PlannedRun) -> dict[str, Any] | None:
     return validated.model_dump(mode="json")
 
 
+def parse_seeds(value: str) -> list[int]:
+    """Parse a deterministic, de-duplicated comma-separated seed schedule."""
+
+    seeds: list[int] = []
+    for raw in value.split(","):
+        raw = raw.strip()
+        if not raw:
+            raise ValueError("--seeds must be a comma-separated list of integers")
+        try:
+            seed = int(raw)
+        except ValueError as exc:
+            raise ValueError(f"invalid run seed: {raw}") from exc
+        if seed < 1:
+            raise ValueError("run seeds must be positive integers")
+        if seed not in seeds:
+            seeds.append(seed)
+    if not seeds:
+        raise ValueError("at least one run seed is required")
+    return seeds
+
+
+def parse_property_requirements(
+    values: list[str],
+) -> dict[PropertyName, DatasetPropertyState]:
+    """Parse repeated PROPERTY=STATE filters."""
+
+    requirements: dict[PropertyName, DatasetPropertyState] = {}
+    for value in values:
+        name_text, separator, state_text = value.partition("=")
+        if not separator:
+            raise ValueError("--require must use PROPERTY=STATE")
+        try:
+            name = PropertyName(name_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property: {name_text}") from exc
+        try:
+            state = DatasetPropertyState(state_text)
+        except ValueError as exc:
+            raise ValueError(f"unknown dataset property state: {state_text}") from exc
+        if name in requirements and requirements[name] is not state:
+            raise ValueError(f"conflicting --require values for {name.value}")
+        requirements[name] = state
+    return requirements
+
+
 def plan_task_batch(
     *,
     metadata_path: Path = REPOSITORY / DEFAULT_DATASET_METADATA,

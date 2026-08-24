@@ -13,8 +13,8 @@ from ..io import resolve_inside
 from ..models import InterfaceRecord, ProcessResult, TaskSpec, SourceFileRole
 from ..task_package import SOURCE_ADAPTER, TASK_INTERFACE, package_root_from_manifest
 from .modules import config_entry_module, stage1_input_digests
-from tla.signatures import parse_signature, parse_module_interface
-from tla.toolchain import TlaToolchain, sany_succeeded
+from tla_toolkit.signatures import parse_signature, parse_module_interface
+from tla_toolkit.toolchain import TlaToolchain, sany_succeeded
 
 
 TLAPLUS_TOOLS_VERSION = "1.7.4"

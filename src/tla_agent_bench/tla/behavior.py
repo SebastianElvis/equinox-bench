@@ -36,14 +36,14 @@ from ..models import (
 )
 from ..task_package import package_root_from_manifest
 from ..scored_profile import SCORED_EVALUATOR_PROFILE
-from tla.trace_basis import (
+from tla_toolkit.trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from tla.semantics import Module, read_module
-from tla.signatures import parse_module_interface, strip_comments
-from tla.toolchain import sany_succeeded
-from tla.trace_inclusion import observable_trace_inclusion
+from tla_toolkit.semantics import Module, read_module
+from tla_toolkit.signatures import parse_module_interface, strip_comments
+from tla_toolkit.toolchain import sany_succeeded
+from tla_toolkit.trace_inclusion import observable_trace_inclusion
 
 
 _CFG_DIRECTIVE = re.compile(

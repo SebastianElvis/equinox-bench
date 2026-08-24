@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from tla.semantics import SemanticsUnavailable
+from tla_toolkit.semantics import SemanticsUnavailable
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.task_package import TASK_INTERFACE, TASK_MANIFEST
 from tla_dataset_curator.interfaces import derive_interface

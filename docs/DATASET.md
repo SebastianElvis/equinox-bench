@@ -315,7 +315,7 @@ generated record, not only the first one.
 An experiment selects tasks with one `--require` option per required property:
 
 ```sh
-uv run tlabench run-task-batch \
+uv run tlacurator run-batch \
   --require source_record=satisfied \
   --require bounded_execution=satisfied \
   --require bounded_behavior_comparison=satisfied \
@@ -557,7 +557,7 @@ longer encodes maturity or visibility; the manifest's `split` and
 Validate any package with:
 
 ```console
-uv run tlabench validate-task dataset/tasks/<task_id>
+uv run tlabench validate dataset/tasks/<task_id>
 ```
 
 The command takes one task path and no other option. It validates the whole

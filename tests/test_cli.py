@@ -1,4 +1,4 @@
-"""Dispatch tests for the `tlabench` command line.
+"""Dispatch tests for the `tlacurator` build-probe commands.
 
 The other CLI tests only build a parser and read the parsed namespace. These
 tests call `main` so that a wrong argument name in the dispatch chain fails
@@ -12,7 +12,8 @@ from typing import Any
 
 import pytest
 
-from tla_agent_bench import cli
+from tla_dataset_curator import build_probe
+from tla_dataset_curator.cli import main
 
 
 def test_diagnose_task_candidate_forwards_the_candidate_path(
@@ -25,10 +26,10 @@ def test_diagnose_task_candidate_forwards_the_candidate_path(
         seen["candidate"] = candidate
         return {"diagnostic_passed": True}
 
-    monkeypatch.setattr(cli, "diagnose_task_candidate", fake_diagnose)
-    monkeypatch.setattr(cli, "pinned_toolchain", lambda jar: object())
+    monkeypatch.setattr(build_probe, "diagnose_task_candidate", fake_diagnose)
+    monkeypatch.setattr(build_probe, "pinned_toolchain", lambda jar: object())
 
-    assert cli.main(["diagnose-task-candidate", "hidden-eval-data/manifest.yaml", "cand"]) == 0
+    assert main(["diagnose-candidate", "hidden-eval-data/manifest.yaml", "cand"]) == 0
     assert seen["manifest"] == Path("hidden-eval-data/manifest.yaml")
     assert seen["candidate"] == Path("cand")
 
@@ -52,11 +53,11 @@ def test_evaluate_task_behavior_forwards_the_wrapper_path(
         seen["config"] = config
         return {"behavior_pass": True}
 
-    monkeypatch.setattr(cli, "evaluate_task_behavior", fake_evaluate)
-    monkeypatch.setattr(cli, "pinned_toolchain", lambda jar: object())
+    monkeypatch.setattr(build_probe, "evaluate_task_behavior", fake_evaluate)
+    monkeypatch.setattr(build_probe, "pinned_toolchain", lambda jar: object())
 
-    exit_code = cli.main(
-        ["evaluate-task-behavior", "hidden-eval-data/manifest.yaml", "wrap", "contract.yaml", "small.cfg"]
+    exit_code = main(
+        ["check-behavior", "hidden-eval-data/manifest.yaml", "wrap", "contract.yaml", "small.cfg"]
     )
     assert exit_code == 0
     assert seen["manifest"] == Path("hidden-eval-data/manifest.yaml")

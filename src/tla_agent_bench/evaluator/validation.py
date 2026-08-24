@@ -9,7 +9,7 @@ from ..io import DIGEST_IGNORED_NAMES, load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES, declared_module_name
 from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
-from tla.signatures import parse_signature_parameters
+from tla_toolkit.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)

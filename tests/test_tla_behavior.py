@@ -28,7 +28,7 @@ from tla_agent_bench.tla.behavior import (
     rewrite_source_as_candidate,
     validate_nullary_operator_overrides,
 )
-from tla_agent_bench.cli import _parser
+from tla_dataset_curator.cli import _parser
 from tla_agent_bench.models import ProcessResult
 
 
@@ -1919,7 +1919,7 @@ def test_end_to_end_behavior_pass_is_not_an_official_pass(
 def test_cli_exposes_bounded_behavior_evaluator() -> None:
     args = _parser().parse_args(
         [
-            "evaluate-task-behavior",
+            "check-behavior",
             "task/hidden-eval-data/manifest.yaml",
             "wrapper",
             "task/behavior-contract.yaml",
@@ -1929,5 +1929,5 @@ def test_cli_exposes_bounded_behavior_evaluator() -> None:
         ]
     )
 
-    assert args.command == "evaluate-task-behavior"
+    assert args.command == "check-behavior"
     assert args.timeout_seconds == 45

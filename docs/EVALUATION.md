@@ -30,7 +30,7 @@ Runs therefore overlap in time, but the batch record always follows plan
 order, so a concurrent batch and a serial batch produce the same record. Read
 [Section 4](#4-run-stages-and-concurrency) for the resource rules.
 
-The evaluation system can also defer step 3. `tlabench evaluate` applies the evaluators
+The evaluation system can also defer step 3. `tlacurator evaluate` applies the evaluators
 to saved candidates later, at its own concurrency, and reports the result.
 Section 4 describes when to use each shape.
 
@@ -57,6 +57,23 @@ diagnostic input, never a bypass.
 
 The contract holds five gates. Each gate names the check that it runs. Gates 1
 to 3 form a chain: a module that does not build cannot run.
+
+The paper calls these gates G1 to G5. The table below maps each paper name to
+the record value and to the enum member in
+`tla_agent_bench.evaluator.schema.Check`. `Check.label` returns the paper
+name.
+
+| Paper | Record value | Enum member |
+|-------|--------------|-------------|
+| G1 | `package_build` | `Check.PACKAGE_BUILD` |
+| G2 | `execution` | `Check.EXECUTION` |
+| G3 | `multiple_state` | `Check.MULTIPLE_STATE` |
+| G4 | `required_behavior` | `Check.REQUIRED_BEHAVIOR` |
+| G5 | `extra_behavior` | `Check.EXTRA_BEHAVIOR` |
+
+Do not confuse these five with the build-probe checks in
+`report/checks.py`. Those belong to `tlacurator` and decide no benchmark
+score.
 
 1. Static check: the package is safe and SANY accepts `Solution`.
 2. Execution check: TLC runs the candidate under its declared finite
@@ -246,7 +263,7 @@ The archived two-seed pilot predates this rule. Its repeated-run agreement is a
 historical diagnostic. Do not report it as pass@3 or as reliability.
 
 One reader settles eligibility for every aggregation, and one command reports
-every rate that follows from it. `tlabench summarize-evaluation <source>` accepts
+every rate that follows from it. `tlabench summarize <source>` accepts
 either a result root of `run.json` records or one consolidated record file. It
 normalizes both shapes to the same fields, applies the eligibility rule in
 `report/runs.py` to each, and reports the rate by cohort, by agent, by task, the
@@ -255,7 +272,7 @@ write a separate aggregation script. Two such scripts once disagreed about
 whether a run that reached no score belonged in the denominator, and the
 published rates followed the wrong one.
 
-Run `tlabench analyze-evaluation <source> --task-root dataset/tasks` to report
+Run `tlabench summarize --kind task-mix <source> --task-root dataset/tasks` to report
 task concentration, canonical-source exposure, observable-variable groups,
 domain groups, and the domain groups after canonical examples are removed.
 Treat these groups as descriptive. They are not controlled causal effects.
@@ -284,28 +301,27 @@ results nondeterministic.
 The evaluation system has two run modes. They make different claims, so read this before
 you pick one.
 
-`run-agent` is the scored mode. It takes a released task package, applies the
-official submission validation and the evaluator, and writes `official_pass`. Use
-it for every official run log:
+`tlabench run` is the scored mode. It applies the official submission
+validation and the evaluator, and it writes `official_pass`. Use it for every
+official run log. Name one task to score one task:
 
 ```sh
-uv run tlabench run-agent dataset/tasks/anonymous-001 \
-  --agent codex --model gpt-5.6-sol --run-seed 1
+uv run tlabench run results/one-task --task-id anonymous-001 --seed 1 \
+  --agent codex --model gpt-5.6-sol
 
-uv run tlabench run-agent dataset/tasks/anonymous-001 \
-  --agent claude --model claude-fable-5 --effort high --run-seed 1
+uv run tlabench run results/one-task --task-id anonymous-001 --seed 1 \
+  --agent claude --model claude-fable-5 --effort high
 
-uv run tlabench run-agent dataset/tasks/anonymous-001 \
-  --agent opencode --model zai-coding-plan/glm-5.3 \
-  --effort high --run-seed 1
+uv run tlabench run results/one-task --task-id anonymous-001 --seed 1 \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high
 ```
 
-`run-task-agent` and `run-task-batch` are the diagnostic mode. They take an
-intake task and apply the build probe only. Their records pin `official_pass`
-to `None`, because a bounded execution is not behavior validation. The batch
-may run a separate behavior evaluator process; that evaluator process result is also not an
-official score. `README.md` and `ARCHITECTURE.md` show the batch command
-because it drives the current dataset work, not because it scores a run.
+`tlacurator run-batch` is the diagnostic mode. It takes an intake task and
+applies the build probe only. Its records pin `official_pass` to `None`,
+because a bounded execution is not behavior validation. The batch may run a
+separate behavior evaluator process; that result is also not an official
+score. The batch belongs to `tlacurator` because it drives the dataset work,
+not because it scores a run.
 
 An agent combines one language-model configuration, one reasoning effort, and
 one harness. The agent executor invokes and supervises that agent. The
@@ -361,11 +377,11 @@ without, so the accounting rule decides eligibility more than the agent
 does. Report the rule with any token number.
 
 To score only selected agent configurations, pass only their result roots to
-`reconcile-evaluation` and start at the score stage. This command does not
+`tlabench resume` and start at the score stage. This command does not
 start an agent and does not read another result root:
 
 ```sh
-uv run tlabench reconcile-evaluation \
+uv run tlabench resume \
   results/k3-sol=codex,gpt-5.6-sol,max \
   results/k3-terra=codex,gpt-5.6-terra,max \
   --seed 1 --seed 2 --seed 3 \
@@ -417,7 +433,7 @@ malformed packages, and behavior failures are eligible failed attempts and
 remain in the denominator. No failure is silently replaced by a fallback
 model.
 
-Use `tlabench summarize-agent-runs RESULTS` to audit generation eligibility.
+Use `tlabench summarize --kind agents RESULTS` to audit generation eligibility.
 Store run records under `results/`. Every batch result records the dataset
 metadata hash and the exact property filter from its plan. A repeated-run
 aggregate uses only complete seed groups. An evaluator infrastructure error
@@ -579,14 +595,14 @@ clock, so a starved container fails a correct candidate.
 The evaluation system therefore keeps the stages separate:
 
 ```sh
-tlabench run-task-batch --agent claude --jobs 8
-tlabench evaluate results/task-agents
+tlacurator run-batch --agent claude --jobs 8
+tlacurator evaluate results/task-agents
 ```
 
 `evaluate` applies the evaluators and then reports what the result directory
 says. It needs no second command to produce the answer.
 
-`run-task-batch` applies no evaluator. It generates candidates and saves
+`tlacurator run-batch` applies no evaluator. It generates candidates and saves
 them. `evaluate` scores them afterwards, so an operator can re-score a fixed
 result directory without paying for generation again.
 
@@ -594,10 +610,10 @@ The pair above is the diagnostic mode. The scored mode keeps the same split
 under one command:
 
 ```sh
-tlabench run-evaluation results/scored --agent claude --from score
+tlabench run results/scored --agent claude --from score
 ```
 
-`tlabench run-evaluation RESULTS --agent AGENT` runs a scored evaluation as
+`tlabench run RESULTS --agent AGENT` runs a scored evaluation as
 four resumable stages: `plan`, `generate`, `score`, `report`. Use `--from` and
 `--through` to run any contiguous range. Every stage is idempotent and reads
 its input from the result root, so `--from score` applies the evaluator to
@@ -619,16 +635,16 @@ three attempt identities. Its migration removed three known unsuitable tasks
 from the old 118-task plan. One result root holds one configuration:
 
 ```sh
-tlabench run-evaluation results/k3-opus \
+tlabench run results/k3-opus \
   --agent claude --model claude-opus-5 --effort high \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
-tlabench run-evaluation results/k3-sonnet \
+tlabench run results/k3-sonnet \
   --agent claude --model claude-sonnet-5 --effort high \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
-tlabench run-evaluation results/k3-sol \
+tlabench run results/k3-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
-tlabench run-evaluation results/k3-terra \
+tlabench run results/k3-terra \
   --agent codex --model gpt-5.6-terra --effort max \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600
 ```
@@ -637,12 +653,12 @@ Run the OpenCode and GLM-5.3 experiment in a separate result root. Freeze the
 current default 115-task set before generation:
 
 ```sh
-tlabench run-evaluation results/k3-glm53 \
+tlabench run results/k3-glm53 \
   --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
   --through plan
 
-tlabench run-evaluation results/k3-glm53 \
+tlabench run results/k3-glm53 \
   --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
   --preserve-existing-plan --from generate --through generate
@@ -651,7 +667,7 @@ tlabench run-evaluation results/k3-glm53 \
 After generation finishes, score the saved candidates:
 
 ```sh
-tlabench run-evaluation results/k3-glm53 \
+tlabench run results/k3-glm53 \
   --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
   --seed 1 --seed 2 --seed 3 --behavior-timeout-seconds 600 \
   --preserve-existing-plan --from score
@@ -691,7 +707,7 @@ Reconcile provider failures and evaluator failures with the same comparison
 budget as the campaign:
 
 ```sh
-tlabench reconcile-evaluation \
+tlabench resume \
   results/k3-opus=claude,claude-opus-5,high \
   results/k3-sonnet=claude,claude-sonnet-5,high \
   results/k3-sol=codex,gpt-5.6-sol,max \
@@ -736,13 +752,13 @@ without this option to settle the evaluator records.
 Finalize the four roots together:
 
 ```sh
-tlabench snapshot-generation results/k3-opus results/k3-sonnet \
+tlabench release --through generation results/k3-opus results/k3-sonnet \
   results/k3-sol results/k3-terra
-tlabench finalize-campaign results/k3-opus results/k3-sonnet \
+tlabench release results/k3-opus results/k3-sonnet \
   results/k3-sol results/k3-terra
 ```
 
-`finalize-campaign` reads the task set, the run count, and the attempt count
+`tlabench release` reads the task set, the run count, and the attempt count
 from the four plans. It refuses a campaign whose roots do not share one task
 set and one seed set, so a partial rerun cannot reach the reported numbers.
 
@@ -796,7 +812,7 @@ verdict for a new candidate would be a silent wrong result.
 Export a completed scored matrix as one public record:
 
 ```sh
-tlabench export-evaluation paper/records/clean-evaluation-runs.json \
+tlabench export paper/records/clean-evaluation-runs.json \
   results/scored-model-a results/scored-model-b
 ```
 
@@ -808,7 +824,7 @@ be published as a completed evaluation.
 Create a public checkpoint while generation or scoring is in progress:
 
 ```sh
-uv run tlabench snapshot-generation results/<campaign>/*
+uv run tlabench release --through generation results/<campaign>/*
 ```
 
 This command writes the current generation records, public-safe declared
@@ -824,7 +840,7 @@ evaluator infrastructure error does not change that field.
 Preserve public-safe declared agent submission files in a separate public record:
 
 ```sh
-uv run tlabench export-agent-submissions \
+uv run tlabench release \
   results/scored-model-a results/scored-model-b \
   --output paper/records/clean-agent-submissions.json
 ```
@@ -862,7 +878,7 @@ the planned count and the excluded count.
 Preserve a privacy-safe record for each replaced generation attempt:
 
 ```sh
-uv run tlabench export-generation-retries \
+uv run tlabench release \
   --quarantine .context/quarantine-clean-evaluation \
   --output paper/records/clean-generation-retries.json \
   results/scored-model-a results/scored-model-b

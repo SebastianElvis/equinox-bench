@@ -11,7 +11,7 @@ from tla_agent_bench.tla.behavior import (
 )
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import ProcessResult
-from tla.toolchain import sany_succeeded
+from tla_toolkit.toolchain import sany_succeeded
 
 
 ROOT = Path(__file__).resolve().parents[1]

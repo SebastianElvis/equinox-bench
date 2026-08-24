@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from tla.semantics import SemanticsUnavailable
+from tla_toolkit.semantics import SemanticsUnavailable
 from tla_agent_bench.task_package import TASK_INTERFACE
 from tla_dataset_curator.interfaces import derive_interface
 
