@@ -47,20 +47,20 @@ These checks establish nontrivial execution, not semantic agreement.
 The required-behaviour check G4 requires \(\Ssrc\subseteq\Sout\), and the no-extra-behaviour check G5 requires \(\Sout\subseteq\Ssrc\).
 G4 and G5 use the same G1--G3 survivors, so they are not a chain.
 
-The generated wrapper in Figure~\ref{fig:wrapper} lets one module drive while the other matches each observable step.
-Swapping the instances checks the other direction.
-When the source or the submission declares state outside the observable contract, the evaluator instead checks inclusion between projected finite state graphs.
-An incomplete comparison cannot pass.
-Equivalence also entails agreement on every stutter-insensitive property over the observable variables at this scope.
-Selected properties do not entail equivalence.
+Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
+First, the source takes a step, and the output must match what an observer can see.
+The evaluator then swaps their roles to find extra output behaviour.
+For modules with internal state, it compares finite graphs that contain only visible state.
+A submission passes only if both comparisons finish and match.
+Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
+Passing selected properties alone does not guarantee equivalence.
 
-After the agent session ends, the private evaluator mounts the hidden source and scores the saved submission in an isolated container.
-Public records remove private paths, hidden names, and TLC traces.
-Positive and negative controls test both behaviour directions, and Appendix~\ref{sec:limitations} reports their coverage.
-Appendix~\ref{sec:appendix-isolation} gives the isolation and record details.
-A submission that passes all five checks records an official pass.
-The evaluator reports the official-pass rate and official passes per million recorded tokens.
-Check survival is a diagnostic, not a correctness metric.
+After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).
+Public records omit private paths, hidden source names, and TLC traces.
+Positive and negative controls test both behaviour checks, and Appendix~\ref{sec:limitations} reports their coverage.
+A submission earns an official pass only when all five checks pass.
+We report the official-pass rate and official passes per million recorded tokens.
+Check survival remains a diagnostic and does not measure correctness.
 
 \begin{figure}[t]
 \centering
@@ -137,7 +137,7 @@ Task construction follows the artefact-derived method used by executable softwar
 EQUINOX starts from an existing executable artefact and builds task input and hidden evaluation data around it.
 The benchmark does not write a new transition system from a prose description.
 
-\paragraph{Published source and validation.}
+\paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
 The collection contains 207 task packages imported from 52 public projects.
 The evaluation set contains \TaskCount{} tasks from executable TLA+ modules.
 Some source modules contain a PlusCal algorithm and its TLA+ translation.
