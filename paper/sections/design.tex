@@ -138,21 +138,18 @@ This artefact-derived method follows executable software benchmarks~\citep{just2
 The benchmark never writes a new transition system from prose.
 
 \paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
-EQUINOX finds candidate repositories through a curated catalogue and the GitHub API.
-It rejects forks, mirrors, model-generated specifications, sources without a reusable licence, and isolated snippets without stable documentation.
-Within each repository, curators select executable protocol roots rather than helper, model-check, or refinement modules.
-The importer pins one revision, copies the source and its dependencies without changes, and records each file hash.
-Before any agent runs, the TLC model checker must finish a bounded run within the curator budget and reach every declared protocol action.
-If a source fails, the benchmark keeps its curation record but excludes the task from evaluation.
-Curators may add adapters and finite settings, but they may not add or repair protocol transitions.
-The evaluator uses the imported files as the hidden reference.
-EQUINOX therefore tests agreement with a published transition system, not one that a curator wrote from the prompt.
-A hash proves file identity, not source correctness.
-Thirteen source checks cover legal release, executable behaviour, task scope, and source integrity (Appendix~\ref{sec:appendix-admission}).
+EQUINOX selects tasks from public repositories that maintain TLA+ specifications.
+For each task, we execute a bounded run using the model checker and reach every declared protocol action.
+We admit only tasks that pass this run.
+We may add adapters and finite settings, but we do not add or repair protocol transitions.
+The evaluator checks whether each submission has the same behaviour as the imported specification.
+Curators do not write this reference from the task prompt.
+File hashes confirm that the evaluator uses the same files that the curator imported.
+They do not prove that the published specification is correct.
+Thirteen checks verify licence records, execution, task scope, and source history (Appendix~\ref{sec:appendix-admission}).
 
 The collection starts with 207 task packages from 52 repositories.
-Of these, 118 satisfy bounded execution.
-The other 89 do not enter evaluation: 81 have a measured failure and eight remain unknown.
+Among these, 118 satisfy bounded execution.
 The evaluator then excludes one package without a complete private name map and two whose bounded behaviour comparisons fail.
 This leaves \TaskCount{} evaluation tasks from 36 repositories.
 
