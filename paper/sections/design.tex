@@ -143,32 +143,32 @@ For each task, we execute a bounded run using the model checker and reach every 
 We admit only tasks that pass this run.
 We may add adapters and finite settings, but we do not add or repair protocol transitions.
 The evaluator checks whether each submission has the same behaviour as the imported specification.
-Curators do not write this reference from the task prompt.
-File hashes confirm that the evaluator uses the same files that the curator imported.
-They do not prove that the published specification is correct.
-Thirteen checks verify licence records, execution, task scope, and source history (Appendix~\ref{sec:appendix-admission}).
+Appendix~\ref{sec:appendix-admission} describes the full task curation process.
 
-The collection starts with 207 task packages from 52 repositories.
+We collected 207 task packages from 52 repositories.
 Among these, 118 satisfy bounded execution.
 The evaluator then excludes one package without a complete private name map and two whose bounded behaviour comparisons fail.
 This leaves \TaskCount{} evaluation tasks from 36 repositories.
 
-\paragraph{Public instructions and hidden evaluator data.}
-Each task package separates the files that the agent reads from the files that the evaluator reads (Figure~\ref{fig:package}).
-The public files describe the protocol and define what the evaluator can observe.
-They also state which names the output must expose.
-Scripts replace source names with neutral aliases and keep the reverse map hidden.
-The agent sees the required interface but not the source vocabulary or implementation.
-The hidden files contain the published source, reverse map, and finite comparison settings.
-Curators derive the prompt and comparison settings from source records.
-No model-generated transition system becomes a scoring reference.
-The evaluator returns no verdict when a required hidden record is missing or invalid.
+\paragraph{Public and hidden task data.}
+Each task package has public files for the agent and hidden files only visible to the evaluator (Figure~\ref{fig:package}).
+The public files describe the protocol, the observable variables, and the names that the submission must define.
+The benchmark replaces source-specific names with neutral names.
+The agent therefore receives the required interface but not the original names or source implementation.
+The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
+Curators derive the prompt and the comparison settings from the source records.
+The evaluator never uses a model-generated transition system as a reference.
+It does not produce a result if a required hidden record is missing or invalid.
 
-\paragraph{Release controls.}
-All sources are public, so a model can have seen them during training.
-We report tasks from the TLA+ example repository separately from other tasks.
-This split is a contamination proxy, not proof that a model has or has not seen a source.
-Each package also declares one protocol family from a fixed taxonomy.
-The 207 committed packages cover 12 families.
+\paragraph{Source exposure.}
+All source specifications are public.
+A model might have seen them during training.
+We report tasks from the TLA+ example repository separately from all other tasks.
+This comparison indicates possible source exposure.
+It cannot show whether a model saw a specific source.
+
+\paragraph{Protocol coverage.}
+Curators assign each task to one protocol family from a fixed taxonomy.
+The full collection of 207 packages covers 12 families.
 The \TaskCount{} evaluation tasks cover 11 families.
-Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the family inventory.
+Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the number of tasks in each family.
