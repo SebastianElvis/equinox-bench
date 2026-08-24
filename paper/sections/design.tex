@@ -157,10 +157,8 @@ The benchmark replaces source-specific names with neutral names.
 The agent therefore receives the required interface but not the original names or source implementation.
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
 Curators derive the prompt and the comparison settings from the source records.
-The evaluator never uses a model-generated transition system as a reference.
-It does not produce a result if a required hidden record is missing or invalid.
 
-\paragraph{Source exposure.}
+\paragraph{Contamination control (Appendix~\ref{sec:appendix-sources}).}
 All source specifications are public.
 A model might have seen them during training.
 We report tasks from the TLA+ example repository separately from all other tasks.
