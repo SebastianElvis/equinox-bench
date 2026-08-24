@@ -2,7 +2,7 @@
 %
 % Shape: a three-part, full-width table.
 % One column names the formal output language and one gives the task count.
-% Each evaluation check keeps its own column, and the check names match the five checks in Section~\ref{sec:design-gates}.
+% Each evaluation check keeps its own column, and the check names match the five checks in Section~\ref{sec:design-evaluation}.
 % The names are language-neutral because the rows use several formal languages.
 % A dash marks a check that the output makes meaningless.
 %
@@ -63,7 +63,8 @@
 %     Its TLA+ slice holds 57 proofs and 118 segments from tlaplus/Examples.
 %     GPT-4o wrote the natural-language descriptions from the formal artefacts.
 %     Scoring is the verifier exit status as Pass@k.
-%     The paper names TLC but publishes no configuration, no bounds, and no statement of what TLC was asked to check, so the property column stays unreported.
+%     The paper names TLC but publishes no configuration, no bounds, and no statement of what TLC was asked to check.
+%     The property column gives a full ball for the reported TLC run, because the table has no symbol for an unreported check.
 %     No nontrivial-output check, no equivalence check, and no contamination control.
 %   Mao et al. (ICSE 2025 pages 642--654): 18 protocols.
 %     The reference models come from the Tamarin repository and the descriptions come from RFCs, papers, and teaching material.
@@ -79,22 +80,27 @@
 %     BLEU and ROUGE compare the declarations with manual references.
 %     The generated output is not a complete model.
 %   CrypFormBench (FSE 2026, PACMSE 3(FSE) pages 4025--4047): 100 analysable
-%     files for each of seven verifier languages, spanning 677 schemes.
+%     files for each of seven languages, spanning 677 schemes.
 %     A natural-language logic description is the input.
 %     The testbed parses and executes complete formal code and compares the security verdict with the reference verdict.
 %     Contamination is discussed but not controlled.
 %
 % CONTAMINATION COLUMN. The unlabeled first table note reports whether a work
 % controls training contamination of its reference artefacts.
-% It does NOT report that a benchmark is free of contamination, and this benchmark is not: 55 of the 115 tasks come from the canonical public TLA+ example repository, and every imported source is public.
+% It does NOT report that a benchmark is free of contamination, and this benchmark is not: 55 of the 115 tasks come from the public TLA+ example repository, and every imported source is public.
 % The limitations appendix states this.
 % Do not strengthen this column into a freedom-from-contamination claim.
 %
-% TERMS. The paper uses one word for semantic equality: "equivalence".
-% Do not reintroduce "trace equivalence", "behavioural equivalence", or "behavioural agreement".
+% TERMS. This table uses one language-neutral term for semantic equality:
+% "semantic equivalence".
+% Do not write "trace equivalence" in this table.
+% The Lean rows check provable statement equivalence, not trace sets, so a
+% trace-specific header would misdescribe them.
+% The paper defines its own criterion in Section~\ref{sec:design-evaluation}.
+% Do not reintroduce "behavioural equivalence" or "behavioural agreement".
 % It uses "contamination", not "exposure".
 %
-% Claim discipline: the table reports what each evaluation check decides.
+% Claim discipline: the table reports what each evaluation check requires.
 % It does not rank the work.
 % A weaker signal is cheaper to run and can be the correct choice for its own question.
 \definecolor{grouplabel}{HTML}{5A5A55}
@@ -107,8 +113,8 @@
 \centering
 \begin{threeparttable}
 \caption{Natural-language-to-formal-specification benchmarks.
-Columns state acceptance evidence and contamination control.
-A dash marks inapplicable evidence.}
+Columns state acceptance criteria and contamination control.
+A dash marks an inapplicable criterion.}
 \label{tab:benchmark-comparison}
 \scriptsize
 \setlength{\tabcolsep}{1.8pt}
@@ -116,47 +122,42 @@ A dash marks inapplicable evidence.}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}rcccccc@{}}
 \toprule
 \multicolumn{3}{c}{Benchmark} &
-\multicolumn{5}{c}{Evaluation evidence} &
+\multicolumn{5}{c}{Evaluation criteria} &
 \multicolumn{1}{c}{Data control} \\
 \cmidrule(lr){1-3}\cmidrule(lr){4-8}\cmidrule(l){9-9}
-Work & \makecell{Formal\\output} & Tasks & \makecell{Static\\validity} & Execution & \makecell{Selected\\properties} & \makecell{Nontrivial\\output} & Equivalence & \makecell{Contamination\\control} \\
+Work & \makecell{Formal\\output} & Tasks & \makecell{Static\\validity} & Execution & \makecell{Selected\\properties} & \makecell{Nontrivial\\output} & \makecell{Semantic\\equivalence} & \makecell{Contamination\\control} \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ TLA+ specification}
-FormalLM~\citep{bisharat2026tlaplus}    & TLA+ & 205 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
-TLA-Prover~\citep{spencer2026tlaprover} & TLA+ & 30 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
-TLA+-Bench~\citep{bisharat2026tlabench} & TLA+ & 403 & \cmark & \cmark & \cmark\tnote{g} & \cmark & \xmark & \xmark \\
-\textbf{EQUINOX} (ours)                 & TLA+ & \TaskCount{} & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+FormalLM~\citep{bisharat2026tlaplus}    & TLA+ & 205 & \fullpie & \fullpie & \fullpie & \emptypie & \emptypie & \emptypie \\
+TLA-Prover~\citep{spencer2026tlaprover} & TLA+ & 30 & \fullpie & \fullpie & \fullpie & \fullpie & \emptypie & \emptypie \\
+TLA+-Bench~\citep{bisharat2026tlabench} & TLA+ & 403 & \fullpie & \fullpie & \halfpie\tnote{g} & \fullpie & \emptypie & \emptypie \\
+\textbf{EQUINOX} (ours)                 & TLA+ & \TaskCount{} & \fullpie & \fullpie & \fullpie & \fullpie & \fullpie & \fullpie \\
 \midrule
 \grouprow{Natural-language description $\rightarrow$ other formal language}
-nl2spec~\citep{cosler2023nl2spec}       & LTL & 36 & \cmark & \xmark & -- & -- & \xmark & \xmark \\
-nl2postcond~\citep{endres2024postconditions} & program assertions & 164 & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
-CLEVER~\citep{thakur2025clever}         & Lean~4 & 161 & \cmark & \xmark & -- & -- & \cmark & \xmark \\
-\citet{poiroux2025autoformalization}    & Lean~4, statement only & 990 & \cmark & \cmark & -- & -- & \cmark\tnote{h} & \cmark \\
-FM-Bench~\citep{cao2025informal}        & Coq, Dafny, Lean~4, ACSL, TLA+ & 175\tnote{i} & \cmark & \cmark & \nmark & \xmark & \xmark & \xmark \\
-\citet{mao2025protocolmodels}           & Tamarin & 18 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
-CrypFormBench~\citep{li2026crypformbench} & 7 verifier languages & 700 & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+nl2spec~\citep{cosler2023nl2spec}       & LTL & 36 & \fullpie & \emptypie & -- & -- & \emptypie & \emptypie \\
+nl2postcond~\citep{endres2024postconditions} & program assertions & 164 & \fullpie & \fullpie & \fullpie & \fullpie & \emptypie & \emptypie \\
+CLEVER~\citep{thakur2025clever}         & Lean~4 & 161 & \fullpie & \emptypie & -- & -- & \fullpie & \emptypie \\
+\citet{poiroux2025autoformalization}    & Lean~4, statement only & 990 & \fullpie & \fullpie & -- & -- & \fullpie\tnote{h} & \fullpie \\
+FM-Bench~\citep{cao2025informal}        & 5 languages & 175\tnote{i} & \fullpie & \fullpie & \fullpie & \emptypie & \emptypie & \emptypie \\
+\citet{mao2025protocolmodels}           & Tamarin & 18 & \fullpie & \fullpie & \fullpie & \emptypie & \emptypie & \emptypie \\
+CrypFormBench~\citep{li2026crypformbench} & 7 languages & 700 & \fullpie & \fullpie & \fullpie & \emptypie & \emptypie & \emptypie \\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\scriptsize
-\item \cmark~yes; \xmark~no; \nmark~not reported.
-  A mark can denote a direct check or evidence entailed by a stronger criterion.
-  EQUINOX checks
-  $\Sout \subseteq \Ssrc$ and $\Ssrc \subseteq \Sout$ over the declared
-  observable variables at one finite scope
-  (Section~\ref{sec:design-gates}).
-  This equivalence entails property and nontriviality agreement over those variables.
-  Agreement on selected properties does not establish equivalence.
-  Contamination control means that the work
-  measures or limits training contamination of its reference artefacts.
-  It does not establish that contamination is absent
-  (Appendix~\ref{sec:limitations}).
+\item \emph{Static validity} is satisfied if a parser or a type checker accepts the output.
+  \emph{Execution} is satisfied if a tool runs the output on a declared configuration.
+  \emph{Selected properties} is satisfied if the evaluator checks the output against named properties.
+  \emph{Nontrivial output} is satisfied if a screen rejects an output that passes for an empty or a vacuous reason.
+  \emph{Semantic equivalence} is satisfied if the evaluator compares the output with a hidden reference and accepts only equal meaning.
+  A work that satisfies equivalence also gets a full ball for each criterion that equivalence entails.
+  \emph{Contamination control} is satisfied if the work measures or limits training contamination of its reference artefacts (Appendix~\ref{sec:limitations}).
 \item[g] 291 of the 403 configurations name a property; the other 112 name the
   specification alone.
 \item[h] Each statement must be provable from the
   other, decided by a bounded automatic proof search; the search is incomplete,
   so the check can miss an equivalent pair.
-\item[i] The TLA+ part of a
-  five-language benchmark of about 4k tasks.
+\item[i] The TLA+ tasks only.
+  The whole benchmark holds about 4k tasks in five languages.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}

@@ -10,9 +10,10 @@ Both are derivable from records the package already carries:
 - the finite configuration keeps the CONSTANT block of a declared source
   configuration, so it binds the same values the curator already pinned.
 
-The tool proposes. The reference candidate check decides: a wrong operator
-path makes the source-derived positive control fail behavior comparison, so no
-proposal enters the scored set without `tlacurator calibrate-references`.
+The tool proposes. The reference candidate check accepts or rejects the proposal.
+A wrong operator path makes the source-derived positive control fail behavior
+comparison, so no proposal enters the scored set without
+`tlacurator calibrate-references`.
 
 This tool writes no alias map. Run `tlacurator anonymize-interface`
 afterwards, which writes the map and hides the source names.

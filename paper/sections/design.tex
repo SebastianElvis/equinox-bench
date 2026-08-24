@@ -33,33 +33,34 @@ After the agent exits, the executor saves the workspace and identifies the submi
 The execution record describes the attempt but makes no correctness claim.
 
 \paragraph{Evaluator.}
-\label{sec:design-gates}
-The evaluator applies two-way equivalence to transition systems at a declared finite scope.
+The evaluator applies bounded trace equivalence to transition systems at a declared finite scope.
 Let \Ssrc{} and \Sout{} be the hidden source and output behaviours after projection on the observable variables.
-Acceptance requires \(\Ssrc=\Sout\), which combines \(\Ssrc\subseteq\Sout\) for omitted behaviour and \(\Sout\subseteq\Ssrc\) for extra behaviour.
+Acceptance requires \(\Ssrc=\Sout\).
+The inclusion \(\Ssrc\subseteq\Sout\) fails when the output omits required behaviour.
+The inclusion \(\Sout\subseteq\Ssrc\) fails when the output admits extra behaviour.
 One direction alone can accept a system that allows too much or too little behaviour.
 
 Five checks implement this criterion.
 G1 validates the package and interface.
-G2 executes the output with TLC, and G3 requires at least two states.
+G2 executes the output with TLC, and G3 requires at least two distinct reachable states.
 These checks establish nontrivial execution, not semantic agreement.
-The required-behaviour check G4 decides \(\Ssrc\subseteq\Sout\), and the extra-behaviour check G5 decides \(\Sout\subseteq\Ssrc\).
+The required-behaviour check G4 requires \(\Ssrc\subseteq\Sout\), and the no-extra-behaviour check G5 requires \(\Sout\subseteq\Ssrc\).
 G4 and G5 use the same G1--G3 survivors, so they are not a chain.
 
-The generated wrapper in Figure~\ref{fig:wrapper} lets one module drive while the other matches each observable step.
-Swapping the instances checks the other direction.
-The comparison permits stuttering.
-When the source or the submission declares state outside the observable contract, the evaluator instead checks inclusion between projected finite state graphs.
-An incomplete comparison cannot pass.
-Equivalence also entails agreement on every stutter-insensitive property over the observable variables at this scope; selected properties do not entail equivalence.
+Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
+First, the source takes a step, and the output must match what an observer can see.
+The evaluator then swaps their roles to find extra output behaviour.
+For modules with internal state, it compares finite graphs that contain only visible state.
+A submission passes only if both comparisons finish and match.
+Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
+Passing selected properties alone does not guarantee equivalence.
 
-After the agent session ends, the private evaluator mounts the hidden source and scores the saved submission in an isolated container.
-Public records remove private paths, hidden names, and TLC traces.
-Positive and negative controls test both behaviour directions (Appendix~\ref{sec:limitations}).
-Appendix~\ref{sec:appendix-isolation} gives the isolation and record details.
-A submission that passes all five checks records an official pass.
-The evaluator reports the official-pass rate and official passes per million recorded tokens.
-Check survival is a diagnostic, not a correctness metric.
+After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).
+Public records omit private paths, hidden source names, and TLC traces.
+Positive and negative controls test both behaviour checks, and Appendix~\ref{sec:limitations} reports their coverage.
+A submission earns an equivalence pass only when all five checks pass.
+We report the equivalence-pass rate and equivalence passes per million recorded tokens.
+Check survival remains a diagnostic and does not measure correctness.
 
 \begin{figure}[t]
 \centering
@@ -132,49 +133,40 @@ Hidden data points to the byte-identical source; aliases hide source names.}
 \subsection{Constructing benchmark tasks}
 \label{sec:design-curation}
 
-Task construction follows the artefact-derived method used by executable software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava}.
-EQUINOX starts from an existing executable artefact and builds task input and hidden evaluation data around it.
-The benchmark does not write a new transition system from a prose description.
+EQUINOX builds each task around an existing executable specification.
+This artefact-derived method follows executable software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava}.
+The benchmark never writes a new transition system from prose.
 
-\paragraph{Published source and validation.}
-The repository contains 207 task packages from 52 public repositories.
-The evaluation set contains \TaskCount{} tasks from executable TLA+ modules.
-Some source modules contain a PlusCal algorithm and its TLA+ translation.
-Every agent output is TLA+.
-The importer pins one revision, copies each source and its dependencies without changes, and records a hash for every file.
-The evaluator reads those same bytes as the reference.
-EQUINOX therefore measures agreement with a published transition system, not with a reference that a curator wrote from the prompt.
-A hash proves file identity; it does not prove that the source model is correct.
+\paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
+EQUINOX selects tasks from public repositories that maintain TLA+ specifications.
+For each task, we execute a bounded run using the model checker and reach every declared protocol action.
+We admit only tasks that pass this run.
+We may add adapters and finite settings, but we do not add or repair protocol transitions.
+The evaluator checks whether each submission has the same behaviour as the imported specification.
+Appendix~\ref{sec:appendix-admission} describes the full task curation process.
 
-A task enters the benchmark only after a bounded TLC run finishes within the curator budget and reaches every declared action.
-This decision occurs before any AI agent run and cannot depend on AI agent performance.
-A failed source stays a recorded curation result rather than becoming an easier task.
-Curators may add namespaces, adapters, and finite configurations, but they may not add or repair protocol transitions.
-The 13 source checks cover four concerns: legal release, executable behaviour, task scope, and source integrity.
-Appendix~\ref{sec:appendix-admission} lists the checks and gives the admission results.
+We collected 207 task packages from 52 repositories.
+Among these, 118 satisfy bounded execution.
+The evaluator then excludes one package without a complete private name map and two whose bounded behaviour comparisons fail.
+This leaves \TaskCount{} evaluation tasks from 36 repositories.
 
-\paragraph{Instructions and evaluator data.}
-Task construction produces the public instructions and the private evaluator data from separate source records.
-The source project supplies the transition system.
-Scripts generate namespaces, aliases, interfaces, hashes, and metadata.
-Curators derive the prompt, source adapter, and finite configuration from source records.
-No model-generated transition system becomes a scoring reference.
+\paragraph{Contamination control (Appendix~\ref{sec:appendix-sources}).}
+All source specifications are public.
+A model might have seen them during training.
+We report tasks from the TLA+ example repository separately from all other tasks.
+This comparison indicates possible source exposure.
+It cannot show whether a model saw a specific source.
 
-Behaviour comparison still requires shared names.
-The observable interface therefore lists the constants, variables, actions, and operators that a submission must declare.
-Scripts derive this interface from the parsed source graph and replace source names with generated aliases; the reverse map stays with the hidden reference.
-The AI agent learns the required interface but not the source vocabulary or implementation.
-The same interface defines the projection used by the behaviour checks.
+\paragraph{Protocol coverage.}
+Curators assign each task to one protocol family from a fixed taxonomy.
+The full collection of 207 packages covers 12 families.
+The \TaskCount{} evaluation tasks cover 11 families.
+Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the number of tasks in each family.
 
-\paragraph{Hidden evaluation data and release control.}
-The split between task input and hidden evaluation data follows benchmark practice.
-EQUINOX adapts the split to TLA+ by storing the published source, source adapter, reverse name map, and finite behaviour configuration as hidden evaluation data (Figure~\ref{fig:package}).
-Without the adapter or configuration, the evaluator returns no verdict instead of inventing a comparison target.
-All sources are public, so a model can have seen them during training.
-We report the canonical TLA+ example repository and other sources separately, but this split is only a contamination proxy.
-
-Every package also declares one protocol family from a closed taxonomy, and the family fixes the domain.
-The 207 committed packages cover 12 families.
-The \TaskCount{} evaluation tasks cover 11 because the 6 weak-memory packages all fail bounded execution.
-The largest evaluation-set family holds 19 tasks and the smallest 5, so one family rate carries a wide sampling range.
-Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the family inventory.
+\paragraph{Public and hidden task data.}
+Each task package has public files for the agent and hidden files only visible to the evaluator (Figure~\ref{fig:package}).
+The public files describe the protocol, the observable variables, and the names that the submission must define.
+The benchmark replaces source-specific names with neutral names.
+The agent therefore receives the required interface but not the original names or source implementation.
+The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
+Curators derive the prompt and the comparison settings from the source records.

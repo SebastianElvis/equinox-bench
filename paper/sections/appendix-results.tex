@@ -1,7 +1,7 @@
 \section{Supporting results}
 \label{sec:appendix-results}
 
-This section follows the three research questions in Section~\ref{sec:setup}.
+This section follows the three research questions in \S\ref{sec:setup}.
 It first reports agent outcomes, then task characteristics, and then repeated-attempt outcomes.
 Every pass@3 rate uses \TaskCount{} planned tasks.
 
@@ -15,32 +15,34 @@ The ``Solved'' column therefore has the fixed denominator \TaskCount{}.
 
 \begin{table}[H]
 \centering
-\caption{Pass@3 and attempt outcomes for the four agents.}
+\caption{Pass@3 and attempt outcomes for the four agents.
+The interval is a 95\% Wilson interval over the \TaskCount{} planned task groups.}
 \label{tab:pass3}
 \scriptsize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrc}
 \toprule
-Agent & Runs & Invalid & Eval. errors & Official passes & Solved/\TaskCount & Pass@3 \\
+Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
-  \SolSolved/\TaskCount & \SolPassAtK\% \\
+  \SolSolved/\TaskCount & \SolPassAtK\% & [\SolPassAtKLow, \SolPassAtKHigh] \\
 \texttt{gpt-5.6-terra} & \TerraRuns & \TerraInvalid &
   \TerraEvaluatorErrors & \TerraEquivalencePasses &
-  \TerraSolved/\TaskCount & \TerraPassAtK\% \\
+  \TerraSolved/\TaskCount & \TerraPassAtK\% & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
 \texttt{claude-opus-5} & \OpusRuns & \OpusInvalid &
   \OpusEvaluatorErrors & \OpusEquivalencePasses &
-  \OpusSolved/\TaskCount & \OpusPassAtK\% \\
+  \OpusSolved/\TaskCount & \OpusPassAtK\% & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
 \texttt{claude-sonnet-5} & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
-  \SonnetSolved/\TaskCount & \SonnetPassAtK\% \\
+  \SonnetSolved/\TaskCount & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-The four agents record \OfficialPasses{} official passes from \CampaignRuns{} attempts.
+The four intervals overlap, so this sample does not separate the agents.
+The four agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Terra produces \TerraEfficiency{}.
 Opus produces \OpusEfficiency{}.
@@ -65,7 +67,7 @@ G1 (package builds) & \SolBuildSurvivors & \TerraBuildSurvivors &
 G1--G3 (executes, multiple states) & \SolMultipleStateSurvivors &
 \TerraMultipleStateSurvivors &
 \OpusMultipleStateSurvivors & \SonnetMultipleStateSurvivors \\
-G1--G5 (official pass) & \SolEquivalencePasses &
+G1--G5 (equivalence pass) & \SolEquivalencePasses &
 \TerraEquivalencePasses &
 \OpusEquivalencePasses & \SonnetEquivalencePasses \\
 \bottomrule
@@ -141,10 +143,45 @@ Property & Ever solved (\UnionPassTasks{}) & Never solved (\NeverPassTasks{}) \\
 Observable variables & \EverSolvedMedianVariables & \NeverSolvedMedianVariables \\
 Observable actions & \EverSolvedMedianActions & \NeverSolvedMedianActions \\
 Required operators & \EverSolvedMedianOperators & \NeverSolvedMedianOperators \\
-Canonical example & \EverSolvedCanonicalTasks{} (\EverSolvedCanonicalRate\%) &
+From the example repository & \EverSolvedCanonicalTasks{} (\EverSolvedCanonicalRate\%) &
   \NeverSolvedCanonicalTasks{} (\NeverSolvedCanonicalRate\%) \\
 Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
   \NeverSolvedConcurrentTasks{} (\NeverSolvedConcurrentRate\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Contamination proxy.}
+Every source is public, so the benchmark reports a proxy instead of a contamination-free claim.
+Table~\ref{tab:rq2-exposure} splits the tasks by source group and by interface size.
+Pass@3 pooled over the four agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a gap of \SourceExposureGap{} points.
+Interface size gives a larger gap of \InterfaceSizeGap{} points.
+The two features move together, because the example-repository tasks are also the smaller tasks.
+The last four rows hold interface size fixed.
+The source gap then falls from \SmallExposureGap{} points on the small tasks to \LargeExposureGap{} points on the large tasks.
+Interface size therefore accounts for more of the difference than source exposure does, and this task set cannot separate the two.
+% source: paper/records/clean-evaluation-runs.json; src/data_analysis/macros.py
+
+\begin{table}[H]
+\centering
+\caption{Pass@3 by source group and interface size, pooled over the four agents.
+A small interface declares at most four observable variables.
+The last four rows hold interface size fixed.}
+\label{tab:rq2-exposure}
+\scriptsize
+\begin{tabular}{lrr}
+\toprule
+Task group & Tasks & Pass@3 \\
+\midrule
+Example repository       & \CanonicalTasks      & \CanonicalRate\% \\
+Other source             & \OtherSourceTasks    & \OtherSourceRate\% \\
+Small interface          & \SmallInterfaceTasks & \SmallInterfaceRate\% \\
+Large interface          & \LargeInterfaceTasks & \LargeInterfaceRate\% \\
+\midrule
+Small, example repository & \SmallCanonicalTasks & \SmallCanonicalRate\% \\
+Small, other source      & \SmallOtherTasks     & \SmallOtherRate\% \\
+Large, example repository & \LargeCanonicalTasks & \LargeCanonicalRate\% \\
+Large, other source      & \LargeOtherTasks     & \LargeOtherRate\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -191,7 +228,8 @@ These counts use all \TaskCount{} planned task groups for each agent.
 The record reports evaluator errors separately.
 
 \paragraph{Confirmation experiment.}
-A task passes the strict behaviour-suitability control when a current record shows its bounded behaviour comparison satisfied under the strict evaluator image.
+Before the confirmation experiment, we build a submission directly from each published specification.
+We include a task only if the evaluator accepts this submission with the fixed evaluator image and limits.
 Table~\ref{tab:rq3-repeat} reports the two baseline strata of the confirmation experiment.
 The stable-check stratum contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
 The mixed-check stratum contains \RQThreeMixedGateTasks{} tasks with different baseline rejecting checks.
@@ -219,7 +257,7 @@ Both counts require at least two failed confirmation executions.
 Across both strata, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
 
 Across both strata, \RQThreeEquivalenceRuns{} executions reach both behaviour checks.
-All fail the extra-behaviour check, and \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check.
+All fail the no-extra-behaviour check, and \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check.
 
 The frozen plan binds each task package digest.
 The public confirmation rows lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts.

@@ -19,7 +19,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Callable
 
-from tla_agent_bench.report.statistics import phi_coefficient
+from tla_agent_bench.report.statistics import phi_coefficient, wilson_interval
 
 from .families import protocol_families
 from .outcomes import five_check_pass
@@ -40,7 +40,7 @@ CHECK_ORDER = (
     ("extra_behavior", "ExtraBehavior"),
 )
 
-#: The three gates that a candidate passes before a behavior gate decides
+#: The three gates that a candidate passes before a behavior gate tests
 #: acceptance. `CHECK_ORDER` reads the five checks as one ladder, which counts
 #: the second behavior direction only over the runs that passed the first one.
 #: The gate macros below instead apply each direction to the runs that pass
@@ -365,8 +365,8 @@ def _behavior_gates(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-#: The two verdicts that a behavior direction returns when it decides the
-#: comparison. Any other value means that the direction produced no decision.
+#: The two verdicts that a behavior direction returns when it completes the
+#: comparison. Any other value means that the direction produced no verdict.
 BEHAVIOR_VERDICTS = ("pass", "behavior_mismatch")
 
 
@@ -380,7 +380,7 @@ def _control_verdicts(record: dict[str, Any]) -> dict[str, Any]:
 
 
 def _control_decided(record: dict[str, Any]) -> bool:
-    """True when at least one direction decided the comparison."""
+    """True when at least one direction returned a verdict."""
 
     return any(
         verdict in BEHAVIOR_VERDICTS
@@ -1374,6 +1374,9 @@ def generate(
             row.get("evaluator_error") is not None for row in model_rows
         )
         model_efficiency = 1_000_000 * model_passes / model_tokens
+        # Pass@k is one binary outcome for each planned task group, so the
+        # interval states how far this sample can settle a reported rate.
+        model_interval = wilson_interval(model_solved, len(model_task_rates))
         model_median_tokens = round(_median(eligible_model_rows, "tokens_used"))
         lines.extend(
             [
@@ -1385,6 +1388,8 @@ def generate(
                     f"{prefix}PassAtK",
                     f"{100 * model_solved / len(model_task_rates):.1f}",
                 ),
+                _macro(f"{prefix}PassAtKLow", f"{100 * model_interval[0]:.1f}"),
+                _macro(f"{prefix}PassAtKHigh", f"{100 * model_interval[1]:.1f}"),
                 _macro(f"{prefix}Efficiency", f"{model_efficiency:.2f}"),
                 _macro(f"{prefix}Invalid", model_invalid),
                 _macro(f"{prefix}EvaluatorErrors", model_evaluator_errors),

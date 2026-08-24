@@ -5,9 +5,9 @@ the operator that steps it. A curator reads both from the declared finite
 configuration. This tool reads the same two names and proposes them, so that a
 curator reviews one derivation instead of transcribing it.
 
-The tool proposes. The reference candidate check decides: a wrong name makes the
-source-derived positive control fail the behavior comparison, so no proposal
-enters a contract without that check.
+The tool proposes. The reference candidate check accepts or rejects the proposal.
+A wrong name makes the source-derived positive control fail the behavior
+comparison, so no proposal enters a contract without that check.
 
 The tool refuses to guess. It reports the reason when a specification does not
 reduce to one initial operator and one next-state operator.
