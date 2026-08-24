@@ -17,7 +17,7 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new executions, and which behaviour check rejects the outputs?}
-We run a focused confirmation experiment with one agent, Sol (Section~\ref{sec:experiment-shared}).
+We run a focused confirmation experiment with one agent, Sol (\S\ref{sec:experiment-shared}).
 The frozen cohort contains \RQThreeTasks{} tasks that have no baseline pass and that pass the strict behaviour-suitability control (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new executions for each task and measure task recovery, outcome stability, and behaviour-check failures.
 
@@ -44,7 +44,7 @@ The confirmation experiment uses \texttt{gpt-5.6-sol} at \texttt{max} effort, th
 The frozen plan binds the task set, task packages, dataset metadata, evaluator image, and execution limits.
 
 \paragraph{Dataset construction.}
-Of the 118 packages that satisfy bounded execution (Section~\ref{sec:design-curation}), the evaluator construction excludes three (Appendix~\ref{sec:appendix-admission}).
+Of the 118 packages that satisfy bounded execution (\S\ref{sec:design-curation}), the evaluator construction excludes three (Appendix~\ref{sec:appendix-admission}).
 This yields the \TaskCount{} evaluation tasks.
 Every selection decision occurs before an agent run.
 
@@ -60,4 +60,6 @@ An official pass satisfies all five benchmark checks.
 We report each agent separately and do not pool them into one capability rate.
 Attempt-level check survival uses eligible attempts.
 All point estimates are descriptive statistics for this fixed benchmark.
-We report no confidence interval or significance test.
+Each pass@3 value carries a 95\% Wilson interval over the \TaskCount{} planned task groups.
+The interval states the sampling uncertainty of one rate.
+We run no significance test between agents.

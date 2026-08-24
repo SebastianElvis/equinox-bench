@@ -3,7 +3,7 @@
 \section{Related work}
 \label{sec:related}
 
-This section compares EQUINOX with other natural language to formal specification benchmarks, and summarises other benchmarks with external verification.
+This section compares EQUINOX with other natural-language-to-formal-specification benchmarks, and summarises other benchmarks with external verification.
 
 \subsection{Natural language to TLA+}
 
@@ -15,9 +15,9 @@ It explores the reachable state space, rejects weak properties, and tests whethe
 
 EQUINOX changes the meaning of success from property satisfaction to equivalence with a hidden reference.
 A property set constrains behaviour but does not define the full transition relation.
-TLA+-Bench states this boundary: its decision rule tests property satisfaction for one configuration, not equivalence.
+TLA+-Bench acknowledges this boundary: its decision rule tests property satisfaction for one configuration, not equivalence.
 EQUINOX checks both inclusions between the generated and reference behaviour sets.
-Thus, the progression is from execution to selected properties to bounded equivalence.
+Thus, the progression is from execution to selected properties to bounded trace equivalence.
 Table~\ref{tab:benchmark-comparison} compares these criteria without ranking the systems that use them.
 
 \subsection{Natural language to other formal languages}
@@ -43,5 +43,5 @@ This method is stronger than a model judging its own output, but only when the c
 
 EQUINOX applies this principle to protocol specifications.
 The relevant meaning is the allowed set of observable behaviours, so syntax or selected properties are incomplete evaluation targets.
-Bounded equivalence aligns the acceptance criterion with that meaning.
+Bounded trace equivalence aligns the acceptance criterion with that meaning.
 EQUINOX is therefore a domain-specific example of evaluation through artefact semantics.

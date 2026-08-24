@@ -19,7 +19,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Callable
 
-from tla_agent_bench.report.statistics import phi_coefficient
+from tla_agent_bench.report.statistics import phi_coefficient, wilson_interval
 
 from .families import protocol_families
 from .outcomes import five_check_pass
@@ -1374,6 +1374,9 @@ def generate(
             row.get("evaluator_error") is not None for row in model_rows
         )
         model_efficiency = 1_000_000 * model_passes / model_tokens
+        # Pass@k is one binary outcome for each planned task group, so the
+        # interval states how far this sample can settle a reported rate.
+        model_interval = wilson_interval(model_solved, len(model_task_rates))
         model_median_tokens = round(_median(eligible_model_rows, "tokens_used"))
         lines.extend(
             [
@@ -1385,6 +1388,8 @@ def generate(
                     f"{prefix}PassAtK",
                     f"{100 * model_solved / len(model_task_rates):.1f}",
                 ),
+                _macro(f"{prefix}PassAtKLow", f"{100 * model_interval[0]:.1f}"),
+                _macro(f"{prefix}PassAtKHigh", f"{100 * model_interval[1]:.1f}"),
                 _macro(f"{prefix}Efficiency", f"{model_efficiency:.2f}"),
                 _macro(f"{prefix}Invalid", model_invalid),
                 _macro(f"{prefix}EvaluatorErrors", model_evaluator_errors),

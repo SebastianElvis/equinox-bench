@@ -14,18 +14,24 @@ Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all fou
 \input{figures/rq1-results}
 
 Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%), Terra \TerraSolved{} (\TerraPassAtK\%), Opus \OpusSolved{} (\OpusPassAtK\%), and Sonnet \SonnetSolved{} (\SonnetPassAtK\%).
+The four 95\% Wilson intervals overlap, so this sample does not separate the agents (Table~\ref{tab:pass3}).
 Figure~\ref{fig:effectiveness-efficiency} also reports official passes per million recorded tokens for each agent over \TotalTokens{} recorded tokens (Appendix~\ref{sec:appendix-rq1} gives the values).
 
 \textbf{The behaviour checks cause the largest measured loss.}
 G1 accepts \BuildSurvivors{} attempts.
 G2 and G3 leave \MultipleStateSurvivors{} executable, nontrivial outputs.
+G3 rejects \MultipleStateFailures{} attempts: every output that runs already reaches two or more states.
 The two behaviour directions accept \EquivalencePasses{} attempts.
 Among the G1--G3 survivors, \BidirectionalMismatch{} attempts both omit required behaviour and admit extra behaviour.
 Another \ExtraBehaviorOnly{} admit extra behaviour only, and \RequiredBehaviorOnly{} omit required behaviour only.
-Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while equivalence accepts \EquivalenceRate\%.
+Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
+Most failures break both directions at once.
+If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismatch{} attempts would fail both.
+\BidirectionalMismatch{} attempts do.
+A failing output therefore describes a different protocol, and not one small slip in one direction.
 
 \textbf{RQ1 answer.}
-Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\%.
+Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\%, with overlapping intervals.
 Most outputs that reach the behaviour checks do not match the hidden reference.
 A criterion that stops after nontrivial execution substantially overstates semantic success.
 
@@ -38,18 +44,20 @@ Appendix~\ref{sec:appendix-rq2} reports success multiplicity, pairwise solved-se
 
 \input{figures/rq2-results}
 
-Exactly \TasksSolvedByZeroAgents{} tasks are solved by no agent, \TasksSolvedByOneAgent{} by exactly one, \TasksSolvedByTwoAgents{} by two, \TasksSolvedByThreeAgents{} by three, and \TasksSolvedByFourAgents{} by all four.
+\TasksSolvedByZeroAgents{} tasks are solved by no agent, \TasksSolvedByOneAgent{} by exactly one, \TasksSolvedByTwoAgents{} by two, \TasksSolvedByThreeAgents{} by three, and \TasksSolvedByFourAgents{} by all four.
 Thus, the agents solve \UnionPassTasks{} distinct tasks in total, with a mean of \MeanAgentsPerSolvedTask{} successful agents for each solved task.
 Pairwise Jaccard similarity ranges from \LowestOverlapJaccard\% for \LowestOverlapPair{} to \HighestOverlapJaccard\% for \HighestOverlapPair{}.
 
 The ever-solved and never-solved tasks also differ in observable features.
 The median ever-solved task has \EverSolvedMedianVariables{} observable variables, \EverSolvedMedianActions{} observable actions, and \EverSolvedMedianOperators{} required operators.
 The corresponding medians for the never-solved tasks are \NeverSolvedMedianVariables{}, \NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
-Canonical examples form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
-The features vary together, so these differences do not establish a cause.
+
+Tasks from the TLA+ example repository form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
+The pass rate is about twice as often as the other tasks, suggeting contamination where the TLA+ example repository is used in training for the AI models.
+Appendix~\ref{sec:appendix-rq2} details the contamination analysis.
 
 \textbf{RQ2 answer.}
-The agents differ in pass@3, but they succeed and fail on substantially overlapping task sets.
+The agents succeed and fail on substantially overlapping task sets, and their pass@3 intervals overlap.
 Most tasks are never solved, and almost half of the solved tasks are solved by all four agents.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
@@ -64,12 +72,12 @@ Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution:
 
 Of these executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
 The others are \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
-All executions that reach the behaviour checks fail the extra-behaviour check.
-Of these, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the extra-behaviour check.
+All executions that reach the behaviour checks fail the no-extra-behaviour check.
+Of these, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
 Appendix~\ref{sec:appendix-rq3} splits the cohort into a stable-check and a mixed-check stratum and reports outcome stability.
 
 \textbf{RQ3 answer.}
 Repeated attempts do not recover the failed tasks: \RQThreeConfirmationAttempts{} new executions of each selected task recover \RQThreeRecoveredTasks{} of \RQThreeTasks{}.
-The measured limit is therefore a capability gap in agentic formalisation, and not an artefact of one unlucky sample.
+Sampling variance within this cohort therefore does not explain the measured limit.
 This result applies to the selected cohort and one agent.

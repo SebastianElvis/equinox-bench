@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import random
 from math import comb, sqrt
+from statistics import NormalDist
 
 
 def pass_at_k(successes: int, attempts: int, k: int) -> float:
@@ -65,6 +66,35 @@ def task_cluster_bootstrap_ci(
         samples[int(alpha * (replicates - 1))],
         samples[int((1.0 - alpha) * (replicates - 1))],
     )
+
+
+def wilson_interval(
+    successes: int, trials: int, *, confidence: float = 0.95
+) -> tuple[float, float]:
+    """Report the interval of one binary rate by the Wilson score method.
+
+    Pass@k over planned task groups is one Bernoulli trial for each task, so
+    this interval states the sampling uncertainty of a reported rate. The
+    Wilson method stays inside 0 and 1 and keeps its coverage near the nominal
+    level at a small trial count, which the normal approximation does not.
+    """
+
+    if trials <= 0:
+        raise ValueError("trials must be positive")
+    if not 0 <= successes <= trials:
+        raise ValueError("successes must lie between 0 and trials")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError("confidence must lie between 0 and 1")
+    z = NormalDist().inv_cdf(1.0 - (1.0 - confidence) / 2.0)
+    rate = successes / trials
+    shift = z * z / trials
+    centre = (rate + shift / 2.0) / (1.0 + shift)
+    half = (
+        z
+        / (1.0 + shift)
+        * sqrt(rate * (1.0 - rate) / trials + shift / (4.0 * trials))
+    )
+    return (max(0.0, centre - half), min(1.0, centre + half))
 
 
 def phi_coefficient(
