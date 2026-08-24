@@ -18,8 +18,7 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new executions, and which behaviour check rejects the outputs?}
 We run a focused experiment with one agent, Sol (\S\ref{sec:experiment-shared}).
-The experiment contains \RQThreeTasks{} tasks.
-Sol did not pass any of its three initial attempts on these tasks.
+The experiment contains \RQThreeTasks{} tasks which Sol did not solve for prior experiments.
 For each task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new executions for each task and measure task recovery, outcome stability, and behaviour-check failures.
 
@@ -36,9 +35,7 @@ This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned 
 We measure pass@3 i.e., a task passes a given gate when at least one attempt passes that gate.
 The executors set no temperature and expose no controlled sampling seed.
 
-\paragraph{Confirmation-experiment setup.}
-The confirmation experiment uses \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the strict evaluator.
-The frozen plan binds the task set, task packages, dataset metadata, evaluator image, and execution limits.
+For RQ3, we use \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the strict evaluator for the experiment, to stress test the capability for formalisation driven by AI agents.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).

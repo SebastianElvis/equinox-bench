@@ -46,13 +46,15 @@ The agents solve \UnionPassTasks{} distinct tasks in total.
 
 \input{figures/rq2-results}
 
+\textbf{Solved tasks have smaller observable interfaces.}
 The ever-solved and never-solved tasks also differ in observable features.
 The median ever-solved task has \EverSolvedMedianVariables{} observable variables, \EverSolvedMedianActions{} observable actions, and \EverSolvedMedianOperators{} required operators.
 The corresponding medians for the never-solved tasks are \NeverSolvedMedianVariables{}, \NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
 
-We also identify potential contamination where the TLA+ example repository is used in training for the AI models.
+\textbf{Tasks from the TLA+ example repository pass more often.}
+Public sources create a risk of training-data contamination.
 Tasks from the TLA+ example repository form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
-The pass rate is about twice as often as the other tasks.
+Their pooled pass@3 rate is about twice the rate for other tasks.
 Appendix~\ref{sec:appendix-rq2} provides details.
 
 \textbf{RQ2 answer.}
@@ -69,6 +71,7 @@ Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful att
 The confirmation experiment tests this stability with new executions.
 Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution: none of the \RQThreeTasks{} selected tasks passes in \RQThreeConfirmationRuns{} new executions.
 
+\textbf{Every output that reaches the behaviour checks admits extra behaviour.}
 Of these executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
 The others are \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
 All executions that reach the behaviour checks fail the no-extra-behaviour check.
