@@ -7,7 +7,7 @@ Three conclusions follow from the study.
 \paragraph{An executable module is weak evidence of a correct formalisation.}
 Most outputs that reach the behaviour checks describe a different transition system: \BidirectionalMismatch{} of the \MultipleStateSurvivors{} executable, nontrivial outputs both omit required behaviour and admit extra behaviour.
 The gap from \MultipleStateRate\% executable to \EquivalenceRate\% equivalent measures how much an execution-only criterion overstates success.
-A benchmark or a training loop that rewards execution therefore optimises the wrong target.
+For semantic equivalence, execution alone is therefore not a strong enough success criterion for a benchmark or training loop.
 Future work can extend the criterion with a larger finite scope, refinement mappings for hidden state, or fairness and termination properties.
 
 \paragraph{The agents solve substantially overlapping task sets.}
