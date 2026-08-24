@@ -6,13 +6,15 @@ Three conclusions follow from the study.
 
 \paragraph{Execution is necessary but not sufficient for successful formalisation.}
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% reach semantic equivalence.
-Most failures omit required behaviour and admit extra behaviour.
+Most executable, nontrivial outputs still omit required behaviour and admit extra behaviour.
+Execution-only checks therefore overstate semantic success.
 A benchmark or training loop needs a direct behaviour comparison to measure semantic equivalence.
 Future evaluations can add larger finite scopes, refinement mappings for hidden state, and liveness checks.
 
 \paragraph{Different agents reach a similar task boundary.}
-All four agents solve \TasksSolvedByFourAgents{} of the \UnionPassTasks{} tasks solved by any agent.
-Their pass@3 intervals also overlap, so these results do not support a clear capability ranking.
+At least one agent solves \UnionPassTasks{} tasks, and all four agents solve \TasksSolvedByFourAgents{} of these tasks.
+The agents have overlapping pass@3 intervals and solve largely the same tasks.
+These results do not support a clear capability ranking between the agents.
 Never-solved tasks expose more state and actions, but the observed task features vary together.
 Controlled task variants must change one feature at a time before they can identify causes.
 
