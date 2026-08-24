@@ -1,23 +1,22 @@
 \section{Discussion and conclusion}
 \label{sec:discussion}
 
-This paper presents EQUINOX, a benchmark of \TaskCount{} natural-language-to-TLA+ tasks that come from published executable modules, scored by a private evaluator that accepts only bounded trace equivalence with a hidden reference.
-Three conclusions follow from the study.
+The results support three conclusions.
 
-\paragraph{An executable module is weak evidence of a correct formalisation.}
-Most outputs that reach the behaviour checks describe a different transition system: \BidirectionalMismatch{} of the \MultipleStateSurvivors{} executable, nontrivial outputs both omit required behaviour and admit extra behaviour.
-The gap from \MultipleStateRate\% executable to \EquivalenceRate\% equivalent measures how much an execution-only criterion overstates success.
-For semantic equivalence, execution alone is therefore not a strong enough success criterion for a benchmark or training loop.
-Future work can extend the criterion with a larger finite scope, refinement mappings for hidden state, or fairness and termination properties.
+\paragraph{Execution is necessary but not sufficient for successful formalisation.}
+Most executable, nontrivial outputs still omit required behaviour and admit extra behaviour.
+Execution-only checks therefore overstate semantic success.
+A benchmark or training loop needs a direct behaviour comparison to measure semantic equivalence.
+Future evaluations can add larger finite scopes, refinement mappings for hidden state, and liveness checks.
 
-\paragraph{The agents solve substantially overlapping task sets.}
-The four agents record different pass@3 values with overlapping intervals, and their successes fall largely on the same tasks.
-All four agents solve \TasksSolvedByFourAgents{} of the \UnionPassTasks{} solved tasks, and no agent solves the other \NeverPassTasks{}.
-The never-solved tasks also carry more observable structure: median variables move from \EverSolvedMedianVariables{} to \NeverSolvedMedianVariables{} and median actions from \EverSolvedMedianActions{} to \NeverSolvedMedianActions{}.
-Controlled task variants that change one feature at a time can test a cause.
+\paragraph{Different agents reach a similar task boundary.}
+The agents have overlapping pass@3 intervals and solve largely the same tasks.
+These results do not support a clear capability ranking between the agents.
+Never-solved tasks expose more state and actions, but the observed task features vary together.
+Controlled task variants must change one feature at a time before they can identify causes.
 
-\paragraph{Repeated attempts do not recover the failed tasks.}
-The confirmation experiment gives each selected baseline failure \RQThreeConfirmationAttempts{} new Sol executions, and no task recovers (\S\ref{sec:results-rq3}).
-Sol therefore meets a capability gap on these tasks, and more attempts alone do not close it.
-The agent repeats one modelling error instead of sampling around it: every execution that reaches the behaviour checks fails the same no-extra-behaviour check.
-Future work can attack this gap with directional feedback between attempts, which names the failed inclusion direction.
+\paragraph{More attempts do not correct persistent modelling errors.}
+The confirmation experiment does not recover any selected task in \RQThreeConfirmationRuns{} new executions (\S\ref{sec:results-rq3}).
+Every output that reaches the behaviour checks admits extra behaviour.
+Within this experiment, more attempts alone do not close the capability gap.
+Directional feedback can tell the agent whether it omitted required behaviour or added extra behaviour before the next attempt.
