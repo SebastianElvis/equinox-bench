@@ -44,14 +44,12 @@ Five checks implement this criterion.
 G1 validates the package and interface.
 G2 executes the output with TLC, and G3 requires at least two distinct reachable states.
 These checks establish nontrivial execution, not semantic agreement.
-The required-behaviour check G4 decides \(\Ssrc\subseteq\Sout\), and the no-extra-behaviour check G5 decides \(\Sout\subseteq\Ssrc\).
+The required-behaviour check G4 requires \(\Ssrc\subseteq\Sout\), and the no-extra-behaviour check G5 requires \(\Sout\subseteq\Ssrc\).
 G4 and G5 use the same G1--G3 survivors, so they are not a chain.
 
 The generated wrapper in Figure~\ref{fig:wrapper} lets one module drive while the other matches each observable step.
 Swapping the instances checks the other direction.
-The comparison permits stuttering.
 When the source or the submission declares state outside the observable contract, the evaluator instead checks inclusion between projected finite state graphs.
-This path decides \AuxiliaryStateRuns{} of the \StructureMeasuredRuns{} measured attempts.
 An incomplete comparison cannot pass.
 Equivalence also entails agreement on every stutter-insensitive property over the observable variables at this scope.
 Selected properties do not entail equivalence.

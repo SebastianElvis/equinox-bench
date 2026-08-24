@@ -72,7 +72,7 @@ name.
 | G5 | `extra_behavior` | `Check.EXTRA_BEHAVIOR` |
 
 Do not confuse these five with the build-probe checks in
-`report/checks.py`. Those belong to `tlacurator` and decide no benchmark
+`report/checks.py`. Those belong to `tlacurator` and produce no benchmark
 score.
 
 1. Static check: the package is safe and SANY accepts `Solution`.
@@ -91,7 +91,7 @@ the other one.
 
 There is no separate property check, because equivalence subsumes it.
 
-A task passes only when all five gates pass. Gate 4 and gate 5 together decide
+A task passes only when all five gates pass. Gate 4 and gate 5 together require
 equivalence at the declared finite scope. Report the two markers
 separately. A cumulative order over the five gates counts gate 5 only over the
 runs that gate 4 accepted, which understates gate 5. Use

@@ -40,7 +40,7 @@ CHECK_ORDER = (
     ("extra_behavior", "ExtraBehavior"),
 )
 
-#: The three gates that a candidate passes before a behavior gate decides
+#: The three gates that a candidate passes before a behavior gate tests
 #: acceptance. `CHECK_ORDER` reads the five checks as one ladder, which counts
 #: the second behavior direction only over the runs that passed the first one.
 #: The gate macros below instead apply each direction to the runs that pass
@@ -365,8 +365,8 @@ def _behavior_gates(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-#: The two verdicts that a behavior direction returns when it decides the
-#: comparison. Any other value means that the direction produced no decision.
+#: The two verdicts that a behavior direction returns when it completes the
+#: comparison. Any other value means that the direction produced no verdict.
 BEHAVIOR_VERDICTS = ("pass", "behavior_mismatch")
 
 
@@ -380,7 +380,7 @@ def _control_verdicts(record: dict[str, Any]) -> dict[str, Any]:
 
 
 def _control_decided(record: dict[str, Any]) -> bool:
-    """True when at least one direction decided the comparison."""
+    """True when at least one direction returned a verdict."""
 
     return any(
         verdict in BEHAVIOR_VERDICTS

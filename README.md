@@ -9,7 +9,7 @@ The evaluator does **not** use source similarity or a language-model judge.
 Instead, a private evaluator applies five mandatory checks. It builds the
 package, executes the declared finite model, and rejects a one-state model.
 It then checks both directions of bounded trace inclusion. The two directions
-together decide bounded trace equivalence. A task passes only when the
+together require bounded trace equivalence. A task passes only when the
 submission passes all five checks. See
 [`docs/EVALUATION.md`](docs/EVALUATION.md) for the full check list.
 

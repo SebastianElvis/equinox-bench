@@ -22,7 +22,7 @@ A specification denotes a set of behaviours, so it must contain the complete tra
 One omitted action removes a required execution.
 One extra action admits behaviour that the protocol forbids.
 Any single run can miss either fault.
-An acceptance criterion must therefore decide the transition relation, and not a sample of it.
+An acceptance criterion must therefore check the complete transition relation and not a sample of it.
 Current natural-language-to-TLA+ benchmarks check syntax, execution, or selected properties~\citep{bisharat2026tlaplus,spencer2026tlaprover,
 bisharat2026tlabench,cao2025informal}, so their criteria can accept a nontrivial module for a different protocol (Table~\ref{tab:benchmark-comparison}).
 This mismatch extends beyond a single score: a leaderboard or a training loop that rewards execution can reward a wrong specification.
