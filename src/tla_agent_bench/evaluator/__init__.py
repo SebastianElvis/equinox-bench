@@ -16,7 +16,7 @@ from .sandbox import (
     redact_result,
     score_in_docker,
 )
-from .schema import Check
+from .schema import PAPER_LABELS, Check
 from .scoring import score_task
 from .validation import (
     MAX_SUBMISSION_BYTES,
@@ -28,6 +28,7 @@ from .validation import (
 
 __all__ = [
     "Check",
+    "PAPER_LABELS",
     "MAX_SUBMISSION_BYTES",
     "MAX_SUBMISSION_FILES",
     "SandboxFailure",

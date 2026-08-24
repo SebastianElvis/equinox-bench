@@ -8,7 +8,7 @@ keyword and the name it introduces.
 
 from __future__ import annotations
 
-from tla.signatures import strip_comments, strip_comments_and_strings
+from tla_toolkit.signatures import strip_comments, strip_comments_and_strings
 
 
 def test_a_comment_may_sit_between_a_keyword_and_its_name() -> None:

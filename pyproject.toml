@@ -18,9 +18,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# `dev` installs everything that `uv run pytest` needs. The figure tests
+# import matplotlib, so it belongs here and not only in `paper`.
 dev = [
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",
+  "matplotlib>=3.10,<4",
 ]
 paper = [
   "matplotlib>=3.10,<4",
@@ -34,7 +37,7 @@ tlaanalysis = "data_analysis.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = [
   "src/data_analysis",
-  "src/tla",
+  "src/tla_toolkit",
   "src/tla_agent_bench",
   "src/tla_dataset_curator",
 ]

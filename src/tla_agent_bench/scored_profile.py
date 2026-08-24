@@ -50,7 +50,7 @@ def evaluator_code_sha256(repository: Path) -> str:
     """Digest the Python code that builds and evaluates behavior graphs."""
 
     repository = repository.resolve()
-    roots = (repository / "src/tla", repository / "src/tla_agent_bench")
+    roots = (repository / "src/tla_toolkit", repository / "src/tla_agent_bench")
     files = sorted(
         [
             path

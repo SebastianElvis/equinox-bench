@@ -210,7 +210,7 @@ run that names an infrastructure error leaves the official denominator. A
 `fail` or `resource_limit` verdict counts against the candidate. Read
 `docs/EVALUATION.md` for the check list and the exact rule.
 
-An evaluator can also run as a separate stage. `tlabench evaluate` reads a
+An evaluator can also run as a separate stage. `tlacurator evaluate` reads a
 result directory instead of a dataset plan, applies the evaluators to the
 saved candidates, writes one record for each evaluator under
 `results/<run>/eval/`, and then reports what the directory says. Each record
@@ -236,7 +236,7 @@ status. It reports pass@3 for each group. The scored run record states these
 four facets, so the report needs no join against the dataset.
 
 ```sh
-uv run tlabench run-task-batch \
+uv run tlacurator run-batch \
   --metadata dataset/metadata.yaml \
   --require source_record=satisfied \
   --require task_definition=satisfied \
@@ -272,13 +272,15 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 
 | Location | Purpose |
 |---|---|
+| `src/tla_toolkit/` | Parse TLA+ through SANY, and run the pinned TLA+ Tools. |
 | `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate source repositories. |
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
+| `src/tla_dataset_curator/build_probe.py` | Report whether a task builds, executes, and covers its actions. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
 | `src/tla_agent_bench/run/` | Turn one task into one supervised agent run, and apply evaluators to saved candidates. |
 | `src/tla_agent_bench/executor/` | Invoke one agent CLI, stage its workspace, and supervise its budgets. |
 | `src/tla_agent_bench/report/` | Aggregate finished runs into reportable numbers. |
-| `src/tla_agent_bench/tla/` | Parse TLA+, resolve modules, and run the pinned TLA+ Tools. |
+| `src/tla_agent_bench/tla/` | Build and probe behavior graphs for one task. |
 | `src/tla_agent_bench/interface.py` | Resolve the declared observable interface of one task package. |
 | `src/tla_agent_bench/evaluator/` | Score a saved candidate against the pinned source module, and contain the evaluator result schema. |
 | `dataset/tasks/<task_id>/upstream/` | Store the immutable imported source. |
@@ -287,7 +289,11 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `dataset/tasks/<task_id>/hidden-eval-data/` | Store the private manifest and evaluator inputs. |
 | `dataset/tasks/<task_id>/README.md` | Explain the task and its source record to curators. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
-| `results/` | Store run and evaluation records. |
+| `src/data_analysis/` | Turn the audited records into the paper artifacts. |
+| `java/SanySemantics.java` | Export the SANY semantic graph of one module as JSON. |
+| `docker/` | Build the network-disabled evaluator image. |
+| `examples/submissions/` | Store local evaluator fixtures. |
+| `results/` | Store run and evaluation records. A private symlink; absent in a fresh clone. |
 | `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
 
 ## Figure design basis
@@ -299,8 +305,8 @@ agent-environment loop and the post-run evaluator. Tau-bench marks the data
 that the agent can and cannot see. CORE-Bench uses the candidate as the
 handoff from execution to evaluation.
 
-Read the [literature review](../reaper-workspace/notes/literature.md) for the
-paper list and the figure analysis.
+`paper/sections/related.tex` and `paper/refs.bib` hold the paper list and the
+comparison.
 
 ## Update the diagram
 

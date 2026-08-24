@@ -26,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from tla.semantics import SemanticsUnavailable, read_module
+from tla_toolkit.semantics import SemanticsUnavailable, read_module
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
     extract_config_model_values,

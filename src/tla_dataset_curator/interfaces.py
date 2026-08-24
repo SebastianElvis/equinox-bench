@@ -23,7 +23,7 @@ from typing import Any
 
 import yaml
 
-from tla.semantics import SemanticsUnavailable, read_module
+from tla_toolkit.semantics import SemanticsUnavailable, read_module
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.models import InterfaceRecord
 from tla_agent_bench.task_package import SOURCE_ADAPTER, TASK_MANIFEST

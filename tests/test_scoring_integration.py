@@ -25,8 +25,8 @@ from tla_agent_bench.evaluator.scoring import (
 )
 from tla_agent_bench.interface import declared_interface
 from tla_agent_bench.models import DeclaredInterface
-from tla.toolchain import TlaToolchain
-from tla.semantics import Module
+from tla_toolkit.toolchain import TlaToolchain
+from tla_toolkit.semantics import Module
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     rewrite_source_as_candidate,

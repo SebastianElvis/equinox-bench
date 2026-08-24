@@ -47,39 +47,74 @@ update commands.
 
 ## Quick start
 
+Install the toolchain. `scripts/build-sany-shim` needs a JDK, because it
+compiles the SANY exporter against the pinned JAR.
+
 ```sh
 uv sync --extra dev
 ./scripts/fetch-tools
-uv run tlabench validate-task dataset/tasks/chang-roberts-election
-uv run tlabench lint-contract dataset/tasks/chang-roberts-election
-uv run tlabench validate-submission \
-  dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
-uv run tlabench score \
-  dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
-uv run tlabench run-task-batch \
-  --require source_record=satisfied \
-  --require task_definition=satisfied \
-  --agent codex \
-  --dry-run
-uv run tlabench run-evaluation results/glm53-smoke \
-  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
-  --seed 1 --task-id abstract-thread-barrier --through plan
+./scripts/build-sany-shim
 uv run pytest
 ```
 
 `scripts/fetch-tools` downloads TLA+ Tools 1.7.4 and checks its SHA-256
 digest. Set `TLAPLUS_JAR` to point to another local copy of that pinned JAR
 file.
+
+Validate one task, then score the example submission against it:
+
+```sh
+uv run tlabench validate dataset/tasks/chang-roberts-election
+uv run tlabench validate \
+  dataset/tasks/chang-roberts-election \
+  examples/submissions/chang-roberts-election/direct
+uv run tlabench score \
+  dataset/tasks/chang-roberts-election \
+  examples/submissions/chang-roberts-election/direct
+```
+
+Plan one experiment without running an agent:
+
+```sh
+uv run tlabench run results/glm53-smoke \
+  --agent opencode --model zai-coding-plan/glm-5.3 --effort high \
+  --seed 1 --task-id abstract-thread-barrier --through plan
+```
+
+To reproduce the paper from the released records, read
+[`REPRODUCE.md`](REPRODUCE.md). It needs no agent credentials.
 [`docs/EVALUATION.md`](docs/EVALUATION.md) records the current
 fixed evaluator image digest, the toolchain pins, and the exact
 reproduction command.
 
-The repository has two Python packages and two CLIs:
+## Commands
 
-- `tla_agent_bench` and `tlabench` run agents and evaluate submissions.
-- `tla_dataset_curator` and `tlacurator` import sources and build the dataset.
+The repository has four Python packages and three commands. Each command owns
+one stage of the paper.
+
+| Command | Package | Owns |
+|---------|---------|------|
+| `tlacurator` | `tla_dataset_curator` | Import a source and build a task. |
+| `tlabench` | `tla_agent_bench` | Run an experiment and score its output. |
+| `tlaanalysis` | `data_analysis` | Turn the records into the paper artifacts. |
+| — | `tla_toolkit` | Parse TLA+ and run the pinned TLA+ Tools. |
+
+`tlabench` has seven commands, in the order the paper runs them:
+
+| Command | Step |
+|---------|------|
+| `validate` | Check a task package, and a submission against it. |
+| `score` | Apply the five checks G1 to G5 to one submission. |
+| `run` | Run one experiment as four stages: plan, generate, score, report. |
+| `resume` | Settle every planned run that no record settles yet. |
+| `summarize` | Report the measures of a finished experiment. |
+| `export` | Write the result roots as one privacy-safe record. |
+| `release` | Build and audit the public evidence that the paper reads. |
+
+The build probe belongs to `tlacurator`, not to `tlabench`. It reports whether
+a task builds and executes, which is a curation question. It derives no
+benchmark score. Use `tlacurator run-batch`, `tlacurator evaluate`,
+`tlacurator diagnose-candidate`, and `tlacurator check-behavior`.
 
 The evaluation system does not import the curator package. The curator can reuse
 read-only parsing and validation code from the evaluation system.
@@ -88,15 +123,23 @@ the trust-boundary overview.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: the Python package. Contains the CLI, runners, and
-  statistics. Its `executor/` subpackage invokes one agent CLI, stages its
-  workspace, and supervises its budgets. Its `tla/` subpackage parses TLA+ and
-  runs the pinned TLA+ Tools. Its `evaluator/` subpackage scores a fixed
-  candidate against private data and exports one narrow interface to the rest
-  of the evaluation system.
+- `src/tla_toolkit/`: the shared TLA+ reader. Parses TLA+ through SANY and
+  runs the pinned TLA+ Tools. It holds no benchmark policy, so both other
+  packages import it.
+- `src/tla_agent_bench/`: the benchmark package. Contains the `tlabench` CLI,
+  the run stages, and the statistics. Its `executor/` subpackage invokes one
+  agent CLI, stages its workspace, and supervises its budgets. Its `tla/`
+  subpackage builds and probes behavior graphs. Its `evaluator/` subpackage
+  scores a fixed candidate against private data and exports one narrow
+  interface to the rest of the evaluation system.
 - `src/tla_dataset_curator/`: the dataset construction package. Contains
-  source import, source record checks, property derivation, and audit records.
-  Its `sources/catalog.yaml` file lists the main source repositories.
+  source import, source record checks, property derivation, the build probe,
+  and audit records. Its `sources/catalog.yaml` file lists the main source
+  repositories.
+- `src/data_analysis/`: the paper analysis. Turns the audited records into the
+  macros, tables, and figures under `paper/`. No product code depends on it.
+- `java/`: the SANY semantic exporter. `scripts/build-sany-shim` compiles it
+  against the pinned JAR.
 - `tests/`: the pytest suite. Keep tests focused and deterministic.
 - `dataset/`: the complete dataset. It contains `metadata.yaml` and
   `tasks/<task>/`.
@@ -106,9 +149,12 @@ the trust-boundary overview.
 - `docker/`: the network-disabled evaluator image and sandbox
   configuration.
 - `examples/submissions/`: local evaluator fixtures.
-- `results/`: generated local evaluation records. Campaign commands populate
-  these ignored result roots. The public finalizer writes redacted records to
-  `paper/records/`.
+- `results/`: the raw evaluation records. This path is a symlink to a private
+  repository that holds the campaign evidence with Git LFS. A fresh clone has
+  no `results/`, and every command that writes there creates it. The public
+  evidence lives in `paper/records/`, which every reader can read.
+- `paper/records/`: the released public evidence. `tlabench release` writes
+  it, and `tlaanalysis` reads it.
 
 ## Trust boundary
 
@@ -129,7 +175,13 @@ rubric and the independent-construction workflow.
 
 ## License
 
-The evaluation system and newly authored reference code use the Apache-2.0
-license.
-Newly authored prompts and dataset documentation use the CC BY 4.0 license.
-Imported files keep their original licenses.
+`pyproject.toml` records the license of the evaluation system and the newly
+authored reference code: Apache-2.0. Imported files under
+`dataset/tasks/<task>/upstream/` keep their original licenses. Each task
+manifest records the license of its source.
+
+## Limitations
+
+`paper/sections/limitations.tex` states the limitations of the evaluation.
+Contributors also keep `docs/LIMITATIONS.md`, an open-work list that the
+submission archive does not carry.

@@ -16,7 +16,7 @@ from tla_agent_bench.tla.probe import (
 )
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import ProcessResult, TaskSpec
-from tla.toolchain import ACTION_COVERAGE_RE, parse_action_counts
+from tla_toolkit.toolchain import ACTION_COVERAGE_RE, parse_action_counts
 
 
 class FakeToolchain:

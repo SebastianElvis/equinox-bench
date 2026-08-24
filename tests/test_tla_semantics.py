@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tla.semantics import (
+from tla_toolkit.semantics import (
     SemanticsUnavailable,
     read_module,
 )

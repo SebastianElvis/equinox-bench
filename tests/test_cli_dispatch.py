@@ -12,7 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from tla_agent_bench import cli
+from tla_dataset_curator import build_probe
+from tla_dataset_curator.cli import main
 
 
 def _record(monkeypatch: pytest.MonkeyPatch, name: str) -> list[tuple[Path, ...]]:
@@ -22,8 +23,8 @@ def _record(monkeypatch: pytest.MonkeyPatch, name: str) -> list[tuple[Path, ...]
         calls.append(tuple(item for item in args if isinstance(item, Path)))
         return {"diagnostic_passed": True, "behavior_pass": True}
 
-    monkeypatch.setattr(cli, name, capture)
-    monkeypatch.setattr(cli, "pinned_toolchain", lambda *_, **__: None)
+    monkeypatch.setattr(build_probe, name, capture)
+    monkeypatch.setattr(build_probe, "pinned_toolchain", lambda *_, **__: None)
     return calls
 
 
@@ -32,7 +33,7 @@ def test_diagnose_task_candidate_passes_the_candidate(
 ) -> None:
     calls = _record(monkeypatch, "diagnose_task_candidate")
 
-    cli.main(["diagnose-task-candidate", "hidden-eval-data/manifest.yaml", "candidate"])
+    main(["diagnose-candidate", "hidden-eval-data/manifest.yaml", "candidate"])
 
     assert calls == [(Path("hidden-eval-data/manifest.yaml"), Path("candidate"))]
 
@@ -42,9 +43,9 @@ def test_evaluate_task_behavior_passes_the_wrapper(
 ) -> None:
     calls = _record(monkeypatch, "evaluate_task_behavior")
 
-    cli.main(
+    main(
         [
-            "evaluate-task-behavior",
+            "check-behavior",
             "hidden-eval-data/manifest.yaml",
             "Wrapper.tla",
             "contract.yaml",

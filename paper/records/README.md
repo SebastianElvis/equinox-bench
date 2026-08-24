@@ -29,7 +29,7 @@ bytes.
 Create and review the scored run plan before generation:
 
 ```sh
-uv run tlabench run-evaluation results/rq3-repeat \
+uv run tlabench run results/rq3-repeat \
   --agent codex --model gpt-5.6-sol --effort max \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
@@ -42,7 +42,7 @@ uv run tlabench run-evaluation results/rq3-repeat \
 Run the frozen plan. The score stage runs one candidate at a time.
 
 ```sh
-uv run tlabench run-evaluation results/rq3-repeat \
+uv run tlabench run results/rq3-repeat \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
@@ -54,7 +54,7 @@ uv run tlabench run-evaluation results/rq3-repeat \
 Export the safe run record. Then generate the RQ3 result record:
 
 ```sh
-uv run tlabench export-evaluation \
+uv run tlabench export \
   paper/records/rq3-repeat-runs.json results/rq3-repeat
 uv run tlaanalysis rq3-results \
   --plan paper/records/rq3-repeat-plan.json \

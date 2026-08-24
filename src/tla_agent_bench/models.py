@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tla.process import ProcessResult
+from tla_toolkit.process import ProcessResult
 
 from enum import StrEnum
 from pathlib import PurePosixPath

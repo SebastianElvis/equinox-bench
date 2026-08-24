@@ -12,7 +12,7 @@ from tla_agent_bench.run.diagnostic import (
     _stage_prompt,
     _task_agent_prompt,
 )
-from tla_agent_bench.cli import _parser
+from tla_dataset_curator.cli import _parser
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,8 +88,9 @@ def test_result_schema_cannot_claim_official_or_behavior_score() -> None:
 def test_cli_exposes_supervised_task_agent_path() -> None:
     args = _parser().parse_args(
         [
-            "run-task-agent",
-            str(MANIFEST),
+            "run-batch",
+            "--task-id",
+            "abstract-thread-barrier",
             "--agent",
             "claude",
             "--diagnostic-timeout-seconds",
@@ -97,6 +98,6 @@ def test_cli_exposes_supervised_task_agent_path() -> None:
         ]
     )
 
-    assert args.command == "run-task-agent"
+    assert args.command == "run-batch"
     assert args.agent == "claude"
     assert args.diagnostic_timeout_seconds == 33

@@ -12,7 +12,7 @@ The evaluator applies five mandatory checks in this order:
 5. ``extra_behavior`` checks that the source includes all candidate behavior.
 
 Checks 4 and 5 read the two comparison directions from
-``tla.behavior.evaluate_task_behavior``. That function compares the source
+``tla_agent_bench.tla.behavior.evaluate_task_behavior``. That function compares the source
 module with ``Solution``. It uses the behavior contract and finite
 configuration in the task package.
 
@@ -40,9 +40,9 @@ from ..task_package import (
     TASK_FILES,
     TASK_MANIFEST,
 )
-from tla.signatures import parse_signature_parameters
-from tla.semantics import Module, read_module
-from tla.toolchain import TlaToolchain, sany_succeeded
+from tla_toolkit.signatures import parse_signature_parameters
+from tla_toolkit.semantics import Module, read_module
+from tla_toolkit.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
