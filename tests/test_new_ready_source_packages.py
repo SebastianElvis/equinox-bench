@@ -45,18 +45,13 @@ def test_new_source_smoke_results_remain_diagnostic() -> None:
         ).read_text(encoding="utf-8")
     )
 
-    assert saswap["diagnostic_only"] is True
-    assert saswap["source_validation"]["valid"] is True
-    assert saswap["sany"]["passed"] is True
-    assert saswap["diagnostic_passed"] is True
-    assert saswap["checks"]["original_tlc"] is True
-    assert saswap["tlc"][0]["passed"] is True
-    assert skiplist["diagnostic_only"] is True
-    assert skiplist["source_validation"]["valid"] is True
-    assert skiplist["sany"]["passed"] is True
-    assert skiplist["diagnostic_passed"] is True
-    assert len(skiplist["tlc"]) == 5
-    assert all(config["passed"] for config in skiplist["tlc"])
+    assert saswap["parsing"][0]["passed"] is True
+    assert saswap["executions"][0]["passed"] is True
+    assert saswap["interface_result"] == "passed"
+    assert skiplist["parsing"][0]["passed"] is True
+    assert len(skiplist["executions"]) == 5
+    assert all(config["passed"] for config in skiplist["executions"])
+    assert skiplist["interface_result"] == "passed"
 
 
 def test_vector_clock_source_smoke_preserves_expected_counterexample() -> None:
@@ -70,13 +65,9 @@ def test_vector_clock_source_smoke_preserves_expected_counterexample() -> None:
     # TLC ran the model and reported a violated liveness property. The source
     # executed inside the budget, which is what a bounded execution states, so
     # the record keeps the counterexample without calling the source unusable.
-    assert report["diagnostic_only"] is True
-    assert report["source_validation"]["valid"] is True
-    assert report["sany"]["passed"] is True
-    assert report["diagnostic_passed"] is True
-    assert len(report["tlc"]) == 1
-    assert report["tlc"][0]["exit_code"] == 13
-    assert report["tlc"][0]["violation"] == "liveness"
-    assert report["tlc"][0]["exhaustive"] is False
-    assert report["tlc"][0]["states_found"] == 325
-    assert report["tlc"][0]["distinct_states"] == 201
+    assert report["parsing"][0]["passed"] is True
+    assert len(report["executions"]) == 1
+    assert report["executions"][0]["exit_code"] == 13
+    assert report["executions"][0]["violation"] == "liveness"
+    assert report["executions"][0]["states_found"] == 325
+    assert report["executions"][0]["distinct_states"] == 201

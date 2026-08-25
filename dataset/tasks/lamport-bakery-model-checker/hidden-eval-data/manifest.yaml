@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: lamport-bakery-model-checker
-prompt_version: '1.3'
 split: unassigned
-domain: concurrent
 category: mutual_exclusion_locks
 source_record:
-  source_id: imported-source
-  lineage: lamport-bakery-model-checker
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/Bakery-Boulangerie/MCBakery.tla
@@ -14,7 +9,6 @@ source_record:
   - specifications/Bakery-Boulangerie/MCBakery.cfg
   documents:
   - specifications/Bakery-Boulangerie/README.md
-  module_search_paths: []
   external_sources:
   - source_id: tlapm-library
     repository: https://github.com/tlaplus/tlapm
@@ -30,51 +24,22 @@ source_record:
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- source_id: primary
-  role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- source_id: primary
-  role: dependency
-  source_path: specifications/Bakery-Boulangerie/Bakery.tla
-  local_path: upstream/specifications/Bakery-Boulangerie/Bakery.tla
+- source_path: specifications/Bakery-Boulangerie/Bakery.tla
   sha256: 3b2a3f370e5f0fde8660b3ef09932d579c9bd2ccd249a5ce2304007bf24da8d5
-- source_id: primary
-  role: config
-  source_path: specifications/Bakery-Boulangerie/MCBakery.cfg
-  local_path: upstream/specifications/Bakery-Boulangerie/MCBakery.cfg
+- source_path: specifications/Bakery-Boulangerie/MCBakery.cfg
   sha256: 27204f5e0a0a6dc62748f1148d7aa65ed0a8d7e1cb0bf9daf59beee57246c8f5
-- source_id: primary
-  role: root
-  source_path: specifications/Bakery-Boulangerie/MCBakery.tla
-  local_path: upstream/specifications/Bakery-Boulangerie/MCBakery.tla
+- source_path: specifications/Bakery-Boulangerie/MCBakery.tla
   sha256: e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25
-- source_id: primary
-  role: document
-  source_path: specifications/Bakery-Boulangerie/README.md
-  local_path: upstream/specifications/Bakery-Boulangerie/README.md
+- source_path: specifications/Bakery-Boulangerie/README.md
   sha256: 0385ee1bb8d712b63a75ae1b0786fec5248a5ce3c7e10f725628b8cd01117e29
 - source_id: tlapm-library
-  role: external_license
   source_path: LICENSE
-  local_path: upstream/external/tlapm-library/LICENSE
   sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
 - source_id: tlapm-library
-  role: external_dependency
   source_path: library/TLAPS.tla
-  local_path: upstream/external/tlapm-library/library/TLAPS.tla
   sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative module providers
-  where required. The reconstruction prompt follows the safe-register PlusCal controls.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

@@ -6,6 +6,7 @@ import pytest
 
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     extract_constant_config,
 )
@@ -22,9 +23,7 @@ DEPENDENCY = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 
 def test_abstract_barrier_contract_covers_the_complete_root_state() -> None:
     task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    contract = load_behavior_contract(PACKAGE)
 
     assert task.task_id == "abstract-thread-barrier"
     assert result["prompt_verified"] is True
@@ -92,10 +91,7 @@ def test_source_actions_and_properties_remain_dependency_defined() -> None:
 def test_prompt_observable_api_matches_the_source_and_imported_checker() -> None:
     prompt = (PACKAGE / "task-input/prompt.md").read_text(encoding="utf-8")
 
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(PACKAGE)
 
     # A constant keeps its own name, because the finite configuration binds it.
     assert "- Constants: `N`" in prompt

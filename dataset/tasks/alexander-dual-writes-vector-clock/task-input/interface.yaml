@@ -1,43 +1,40 @@
-schema_version: '1.0'
-task_id: alexander-dual-writes-vector-clock
-interface:
-  constants:
-  - Ack
-  - Cache
-  - Clients
-  - Database
-  - 'Null'
-  variables:
-  - V1
-  - V10
-  - V11
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
-  - V9
-  actions:
-  - A1(self)
-  - A2(self)
-  - A3(self)
-  - A4(self)
-  - A5(self)
-  - A6(self)
-  - A7
-  - A8(self)
-  - A9(self)
-  operators:
-  - Init
-  - Next
-  - O1
-  - O2
-  - O3
-  - O4
-  - O5
-  - O6(clock, host)
-  - O7(a, b)
-  - O8(clockA, clockB)
-  - Spec
+constants:
+- Ack
+- Cache
+- Clients
+- Database
+- 'Null'
+variables:
+- V1
+- V10
+- V11
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+actions:
+- A1(self)
+- A2(self)
+- A3(self)
+- A4(self)
+- A5(self)
+- A6(self)
+- A7
+- A8(self)
+- A9(self)
+operators:
+- Init
+- Next
+- O1
+- O2
+- O3
+- O4
+- O5
+- O6(clock, host)
+- O7(a, b)
+- O8(clockA, clockB)
+- Spec

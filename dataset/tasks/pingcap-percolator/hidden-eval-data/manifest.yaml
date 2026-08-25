@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: pingcap-percolator
-prompt_version: '1.3'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: pingcap-percolator
   repository: https://github.com/pingcap/tla-plus
   commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
   root: Percolator/Percolator.tla
@@ -16,54 +11,27 @@ source_record:
   documents:
   - README.md
   - Percolator/README.md
-  module_search_paths: []
   license:
     identifier: Apache-2.0
     url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-- role: root
-  source_path: Percolator/Percolator.tla
-  local_path: upstream/Percolator/Percolator.tla
+- source_path: Percolator/Percolator.tla
   sha256: a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114
-- role: document
-  source_path: Percolator/README.md
-  local_path: upstream/Percolator/README.md
+- source_path: Percolator/README.md
   sha256: 042485fd2bc1bf70fd92780deeb7b2b73a73590ee33c7655b72c8b83bfc3a38e
-- role: config
-  source_path: Percolator/Test1.cfg
-  local_path: upstream/Percolator/Test1.cfg
+- source_path: Percolator/Test1.cfg
   sha256: 50bd414f342d5d27cb9ca135f63f6cf28494a3d0c666e2819746e39ba1137072
-- role: dependency
-  source_path: Percolator/Test1.tla
-  local_path: upstream/Percolator/Test1.tla
+- source_path: Percolator/Test1.tla
   sha256: 1899d20a457d829bb2c469d4e553e87d518f33f1e4475b994d51108b6490309c
-- role: config
-  source_path: Percolator/Test2.cfg
-  local_path: upstream/Percolator/Test2.cfg
+- source_path: Percolator/Test2.cfg
   sha256: 461c6d12bd933fd066afe29ce8f2c813e6637f7da4b20e614905883bc0a7effd
-- role: dependency
-  source_path: Percolator/Test2.tla
-  local_path: upstream/Percolator/Test2.tla
+- source_path: Percolator/Test2.tla
   sha256: 7a36da7e033ae125a5f1e7fc42d384a5319a6851551f1b816a1b8e2341d50e81
-- role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: d0c62e6a0aa6926b60bb0cf8f31092ad20308f5d5f662febe025c805dd1bb1d0
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Initial import from a pinned source module. Prompt remains unprepared pending a separate prose-sufficiency
-  audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

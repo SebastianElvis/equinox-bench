@@ -4,6 +4,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_behavior_config,
     render_refinement_wrapper,
@@ -21,10 +22,7 @@ FINITE_VALUES = {
 
 
 def test_saswap_wrapper_defines_each_finite_source_value() -> None:
-    contract = load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(TASK)
 
     assert contract.config_scope_operators == FINITE_VALUES
     wrapper = render_refinement_wrapper(
@@ -38,10 +36,7 @@ def test_saswap_wrapper_defines_each_finite_source_value() -> None:
 
 
 def test_saswap_config_binds_public_constants_to_wrapper_values() -> None:
-    contract = load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(TASK)
     finite_config = (
         TASK / "hidden-eval-data/behavior.cfg"
     ).read_text(encoding="utf-8")

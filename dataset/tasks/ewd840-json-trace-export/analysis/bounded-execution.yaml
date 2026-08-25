@@ -1,152 +1,19 @@
-checks:
-  action_coverage_observed: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: null
-  sany: false
-  state_reached: false
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: false
 inputs:
-  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  source_record_sha256: ad6fa467ce29cede18e0abec0f3c08e1a730ab643c523359ba5744b5bc80c830
   interface_sha256: null
-  source_record_sha256: e9ca186b80a1a751af0169a70185dbd676cb9b473b6549575d9666797d823638
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/ewd840/EWD840_json.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: false
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: observable_interface_missing
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: false
-  passed: null
-  reason: observable_interface_missing
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.36503570806235075
-  exhaustive: false
-  exit_code: 255
+parsing:
+- entry_module: EWD840_json.tla
   passed: false
-  states_found: null
-  stderr_tail: 'File does not exist: <work>/TLCExt.tla while looking in these directories:
-    jar:file:<home>/conductor/workspaces/fv-agent-bench/pretoria/tools/tla2tools.jar!/tla2sany/StandardModules/
-
-    '
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/EWD840_json.tla
-
-    Parsing file <work>/EWD840.tla
-
-    Parsing file <work>/TLC.tla
-
-
-    Fatal errors while parsing TLA+ spec in file EWD840_json.tla
-
-
-    tla2sany.semantic.AbortException
-
-    *** Abort messages: 1
-
-
-    Unknown location
-
-
-    Cannot find source file for module TLCExt imported in module EWD840_json.
-
-
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.36503570806235075
-  entry_module: EWD840_json.tla
-  exhaustive: false
   exit_code: 255
-  passed: false
-  states_found: null
-  stderr_tail: 'File does not exist: <work>/TLCExt.tla while looking in these directories:
-    jar:file:<home>/conductor/workspaces/fv-agent-bench/pretoria/tools/tla2tools.jar!/tla2sany/StandardModules/
-
-    '
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/EWD840_json.tla
-
-    Parsing file <work>/EWD840.tla
-
-    Parsing file <work>/TLC.tla
-
-
-    Fatal errors while parsing TLA+ spec in file EWD840_json.tla
-
-
-    tla2sany.semantic.AbortException
-
-    *** Abort messages: 1
-
-
-    Unknown location
-
-
-    Cannot find source file for module TLCExt imported in module EWD840_json.
-
-
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: ewd840-json-trace-export
-  valid: true
-task_id: ewd840-json-trace-export
-tlc:
-- action_counts: {}
-  attempted: false
+executions:
+- entry_module: specifications/ewd840/EWD840_json.tla
   config: specifications/ewd840/EWD840_json.cfg
-  distinct_states: null
-  duration_seconds: 0.0
-  entry_module: specifications/ewd840/EWD840_json.tla
-  exit_code: null
   passed: false
   reason: entry_module_sany_failed
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: ''
-  timed_out: false
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: unmeasured

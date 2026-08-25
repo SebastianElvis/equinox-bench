@@ -4,6 +4,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_refinement_wrapper,
 )
@@ -14,10 +15,7 @@ TASK = ROOT / "dataset/tasks/paxos-model-checker"
 
 
 def test_paxos_ballot_scope_does_not_use_a_module_local_name() -> None:
-    contract = load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(TASK)
 
     assert contract.config_scope_operators["MCBallot"] == "0..1"
     wrapper = render_refinement_wrapper(

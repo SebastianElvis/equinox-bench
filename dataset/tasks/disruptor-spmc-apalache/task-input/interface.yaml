@@ -1,36 +1,33 @@
-schema_version: '1.0'
-task_id: disruptor-spmc-apalache
-interface:
-  constants:
-  - MaxPublished
-  - 'NULL'
-  - Readers
-  - Size
-  - Writers
-  variables:
-  - consumed
-  - pc
-  - published
-  - read
-  - ringbuffer
-  actions:
-  - BeginRead(reader)
-  - BeginWrite(writer)
-  - EndRead(reader)
-  - EndWrite(writer)
-  operators:
-  - Access
-  - Advance
-  - Fairness
-  - Init
-  - Liveliness
-  - MinReadSequence
-  - Next
-  - NoDataRaces
-  - Range(f)
-  - ReadersVal
-  - Spec
-  - StateConstraint
-  - Transition(t, from, to)
-  - TypeOk
-  - WritersVal
+constants:
+- MaxPublished
+- 'NULL'
+- Readers
+- Size
+- Writers
+variables:
+- consumed
+- pc
+- published
+- read
+- ringbuffer
+actions:
+- BeginRead(reader)
+- BeginWrite(writer)
+- EndRead(reader)
+- EndWrite(writer)
+operators:
+- Access
+- Advance
+- Fairness
+- Init
+- Liveliness
+- MinReadSequence
+- Next
+- NoDataRaces
+- Range(f)
+- ReadersVal
+- Spec
+- StateConstraint
+- Transition(t, from, to)
+- TypeOk
+- WritersVal

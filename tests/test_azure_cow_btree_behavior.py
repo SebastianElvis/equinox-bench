@@ -4,6 +4,7 @@ from pathlib import Path
 
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     extract_constant_config,
 )
@@ -20,22 +21,20 @@ SOURCE = (
 
 def test_cow_btree_behavior_comparison_covers_the_complete_source_state() -> None:
     task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    contract = load_behavior_contract(PACKAGE)
 
     assert task.task_id == "azure-cow-btree-crash-consistency"
     assert result["prompt_verified"] is True
     assert contract.source_module == "CowBtreeCrash"
     assert contract.wrapper_module == "Solution"
-    assert contract.constants == [
+    assert set(contract.constants) == {
         "Key",
         "Data",
         "LBA",
         "MetaSlots",
         "MaxTxn",
         "NONE",
-    ]
+    }
     assert contract.variables == ["V1", "V2", "V3", "V4", "V5"]
     assert contract.source_variables == {
         "truth": "V1",

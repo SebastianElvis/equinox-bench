@@ -7,6 +7,7 @@ import pytest
 
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     extract_constant_config,
     render_refinement_wrapper,
@@ -22,9 +23,7 @@ IMPORTED_CONFIG = PACKAGE / "upstream/specifications/Chameneos/Chameneos.cfg"
 
 
 def _contract() -> ObservableBehaviorContract:
-    return load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    return load_behavior_contract(PACKAGE)
 
 
 def test_chameneos_contract_covers_complete_declared_state() -> None:

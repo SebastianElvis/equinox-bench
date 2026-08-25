@@ -1,21 +1,3 @@
-schema_version: '1.0'
-source_module: MCRangeDeletionsSecondaryNodes
-wrapper_module: Solution
-constants: []
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   opApplierState: V3
   batchState: V1
@@ -23,6 +5,5 @@ source_variables:
   querySnapshot: V4
   rangePreserverIsValid: V6
   lastAppliedSnapshot: V2
-source_actions: {}
 source_operators:
   BaitQueryOk: O1

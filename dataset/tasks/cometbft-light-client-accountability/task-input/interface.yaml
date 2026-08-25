@@ -1,75 +1,72 @@
-schema_version: '1.0'
-task_id: cometbft-light-client-accountability
-interface:
-  constants:
-  - Corr
-  - Faulty
-  - InvalidValues
-  - MaxRound
-  - N
-  - Proposer
-  - T
-  - ValidValues
-  variables:
-  - action
-  - decision
-  - evidencePrecommit
-  - evidencePrevote
-  - evidencePropose
-  - lockedRound
-  - lockedValue
-  - msgsPrecommit
-  - msgsPrevote
-  - msgsPropose
-  - round
-  - step
-  - validRound
-  - validValue
-  actions:
-  - AmnesiaBy(p)
-  - InsertProposal(p)
-  - OnQuorumOfNilPrevotes(p)
-  - OnTimeoutPropose(p)
-  - StartRound(p, r)
-  - UponProposalInPrecommitNoDecision(p)
-  - UponProposalInPrevoteOrCommitAndPrevote(p)
-  - UponProposalInPropose(p)
-  - UponProposalInProposeAndPrevote(p)
-  - UponQuorumOfPrecommitsAny(p)
-  - UponQuorumOfPrevotesAny(p)
-  operators:
-  - Accountability
-  - Agreement
-  - AgreementOrAmnesia
-  - AllFaultyPrecommits
-  - AllFaultyPrevotes
-  - AllFaultyProposals
-  - AllProcs
-  - AmnesiaImpliesEquivocation
-  - BenignRoundsInMessages(msgfun)
-  - BroadcastPrecommit(pSrc, pRound, pId)
-  - BroadcastPrevote(pSrc, pRound, pId)
-  - BroadcastProposal(pSrc, pRound, pProposal, pValidRound)
-  - EquivocationBy(p)
-  - FaultyPrecommits(r)
-  - FaultyPrevotes(r)
-  - FaultyProposals(r)
-  - Id(v)
-  - Init
-  - IsValid(v)
-  - NeverUndecidedInMaxRound
-  - Next
-  - NilRound
-  - NilValue
-  - NoAgreement
-  - NoAmnesia
-  - NoEquivocation
-  - OnRoundCatchup(p)
-  - Rounds
-  - RoundsOrNil
-  - ShowMeAmnesiaWithoutEquivocation
-  - THRESHOLD1
-  - THRESHOLD2
-  - Validity
-  - Values
-  - ValuesOrNil
+constants:
+- Corr
+- Faulty
+- InvalidValues
+- MaxRound
+- N
+- Proposer
+- T
+- ValidValues
+variables:
+- action
+- decision
+- evidencePrecommit
+- evidencePrevote
+- evidencePropose
+- lockedRound
+- lockedValue
+- msgsPrecommit
+- msgsPrevote
+- msgsPropose
+- round
+- step
+- validRound
+- validValue
+actions:
+- AmnesiaBy(p)
+- InsertProposal(p)
+- OnQuorumOfNilPrevotes(p)
+- OnTimeoutPropose(p)
+- StartRound(p, r)
+- UponProposalInPrecommitNoDecision(p)
+- UponProposalInPrevoteOrCommitAndPrevote(p)
+- UponProposalInPropose(p)
+- UponProposalInProposeAndPrevote(p)
+- UponQuorumOfPrecommitsAny(p)
+- UponQuorumOfPrevotesAny(p)
+operators:
+- Accountability
+- Agreement
+- AgreementOrAmnesia
+- AllFaultyPrecommits
+- AllFaultyPrevotes
+- AllFaultyProposals
+- AllProcs
+- AmnesiaImpliesEquivocation
+- BenignRoundsInMessages(msgfun)
+- BroadcastPrecommit(pSrc, pRound, pId)
+- BroadcastPrevote(pSrc, pRound, pId)
+- BroadcastProposal(pSrc, pRound, pProposal, pValidRound)
+- EquivocationBy(p)
+- FaultyPrecommits(r)
+- FaultyPrevotes(r)
+- FaultyProposals(r)
+- Id(v)
+- Init
+- IsValid(v)
+- NeverUndecidedInMaxRound
+- Next
+- NilRound
+- NilValue
+- NoAgreement
+- NoAmnesia
+- NoEquivocation
+- OnRoundCatchup(p)
+- Rounds
+- RoundsOrNil
+- ShowMeAmnesiaWithoutEquivocation
+- THRESHOLD1
+- THRESHOLD2
+- Validity
+- Values
+- ValuesOrNil

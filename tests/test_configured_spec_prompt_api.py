@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from tla_agent_bench.intake import validate_intake_task
-from tla_agent_bench.tla.behavior import ObservableBehaviorContract
+from tla_agent_bench.tla.behavior import load_behavior_contract
 from tla_agent_bench.io import load_model
 
 
@@ -27,9 +27,7 @@ def test_configured_spec_prompts_require_the_candidate_behavior_api() -> None:
     for task_id, source_operators in EXPECTED_SOURCE_OPERATORS.items():
         package = ROOT / "dataset" / "tasks" / task_id
         task, validation = validate_intake_task(package / "hidden-eval-data/manifest.yaml")
-        contract = load_model(
-            package / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-        )
+        contract = load_behavior_contract(package)
         prompt = (package / task.prompt_path).read_text(encoding="utf-8")
         transitions = _section(prompt, "## Transitions", "## Faults")
         observable = _section(

@@ -1,215 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 40b13da54363cc565d1ac825be0c887e07bb97408cdf3a25231ad7a2ea1c2d3c
+  interface_sha256: d887b5bccbf869f700a54aa419856d0a2833a1779564d5b5efb2c9d98a64d30b
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: daae640c65c228a1dc60daff32581fa35b649f38ac1812f916649190e41787a6
-  source_record_sha256: d5a60413410ca86c986c7b3b2b4de5c24f3481e27ab93678bc78a934a8354894
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/chang_roberts/APChangRoberts.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Terminating: 0
-    n0: 0
-    n1: 0
-    node: 0
-  passed: null
-  reason: required_actions_not_reported
-  required_actions: &id001
-  - Terminating
-  - n0
-  - n1
-  - node
-  unreported_actions:
-  - Terminating
-  - n0
-  - n1
-  - node
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: APChangRoberts.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 4
-    constants: 2
-    operators: 12
-    variables: 4
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3276810410898179
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/chang_roberts/APChangRoberts.tla
+  config: specifications/chang_roberts/APChangRoberts.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APChangRoberts.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/ChangRoberts.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module ChangRoberts
-
-    Semantic processing of module APChangRoberts
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3276810410898179
-  entry_module: APChangRoberts.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/APChangRoberts.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/ChangRoberts.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module ChangRoberts
-
-    Semantic processing of module APChangRoberts
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: chang-roberts-apalache-instance
-  valid: true
-task_id: chang-roberts-apalache-instance
-tlc:
-- action_counts:
+  states_found: 227
+  distinct_states: 137
+  action_counts:
     Init: 8
     Next: 219
-  attempted: true
-  config: specifications/chang_roberts/APChangRoberts.cfg
-  distinct_states: 137
-  duration_seconds: 0.9675376249942929
-  entry_module: specifications/chang_roberts/APChangRoberts.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 227
-  stderr_tail: ''
-  stdout_tail: "92, col 31 to line 92, col 44 of module ChangRoberts: 36\n  line 93,\
-    \ col 34 to line 93, col 46 of module ChangRoberts: 75\n  line 94, col 42 to line\
-    \ 94, col 81 of module ChangRoberts: 24\n  line 95, col 42 to line 95, col 91\
-    \ of module ChangRoberts: 24\n  |line 95, col 50 to line 95, col 91 of module\
-    \ ChangRoberts: 24\n  ||line 95, col 51 to line 95, col 55 of module ChangRoberts:\
-    \ 24\n  ||line 95, col 66 to line 95, col 75 of module ChangRoberts: 24\n  |||line\
-    \ 29, col 12 to line 29, col 33 of module ChangRoberts: 24\n  ||||line 29, col\
-    \ 15 to line 29, col 17 of module ChangRoberts: 24\n  ||||line 29, col 31 to line\
-    \ 29, col 33 of module ChangRoberts: 13\n  ||line 95, col 80 to line 95, col 90\
-    \ of module ChangRoberts: 24\n  line 96, col 42 to line 96, col 54 of module ChangRoberts:\
-    \ 51\n  line 97, col 45 to line 97, col 57 of module ChangRoberts: 51\n  line\
-    \ 98, col 50 to line 98, col 91 of module ChangRoberts: 17\n  line 99, col 50\
-    \ to line 100, col 66 of module ChangRoberts: 34\n  line 88, col 26 to line 88,\
-    \ col 35 of module ChangRoberts: 303\n  line 101, col 16 to line 101, col 47 of\
-    \ module ChangRoberts: 111\n  line 102, col 16 to line 102, col 34 of module ChangRoberts:\
-    \ 111\n  line 110, col 33 to line 110, col 36 of module ChangRoberts: 411\n  line\
-    \ 110, col 22 to line 110, col 25 of module ChangRoberts: 137\n  line 107, col\
-    \ 19 to line 107, col 56 of module ChangRoberts: 137\n  line 108, col 19 to line\
-    \ 108, col 32 of module ChangRoberts: 0\n<TypeOK line 23, col 1 to line 23, col\
-    \ 21 of module APChangRoberts>\n  line 122, col 3 to line 125, col 48 of module\
-    \ ChangRoberts: 137\n  |line 122, col 6 to line 122, col 42 of module ChangRoberts:\
-    \ 137\n  |line 123, col 6 to line 123, col 51 of module ChangRoberts: 137\n  ||line\
-    \ 123, col 6 to line 123, col 9 of module ChangRoberts: 137\n  ||line 123, col\
-    \ 15 to line 123, col 51 of module ChangRoberts: 137\n  |||line 123, col 16 to\
-    \ line 123, col 19 of module ChangRoberts: 137\n  |||line 123, col 24 to line\
-    \ 123, col 50 of module ChangRoberts: 137\n  ||||line 123, col 31 to line 123,\
-    \ col 50 of module ChangRoberts: 137\n  |||||line 123, col 32 to line 123, col\
-    \ 36 of module ChangRoberts: 411\n  |||||line 123, col 46 to line 123, col 49\
-    \ of module ChangRoberts: 137\n  |line 124, col 6 to line 124, col 36 of module\
-    \ ChangRoberts: 137\n  |line 125, col 6 to line 125, col 48 of module ChangRoberts:\
-    \ 137\n<Correctness line 23, col 1 to line 23, col 21 of module APChangRoberts>\n\
-    \  line 23, col 1 to line 23, col 21 of module APChangRoberts: 1315\n  line 23,\
-    \ col 1 to line 23, col 21 of module APChangRoberts: 286\n  line 23, col 1 to\
-    \ line 23, col 21 of module APChangRoberts: 680\n  line 23, col 1 to line 23,\
-    \ col 21 of module APChangRoberts: 331\n  line 23, col 1 to line 23, col 21 of\
-    \ module APChangRoberts: 659\n  line 23, col 1 to line 23, col 21 of module APChangRoberts:\
-    \ 496\n  line 132, col 3 to line 136, col 43 of module ChangRoberts: 137\n  |line\
-    \ 132, col 19 to line 136, col 43 of module ChangRoberts: 411\n  ||line 132, col\
-    \ 19 to line 132, col 34 of module ChangRoberts: 411\n  ||line 133, col 6 to line\
-    \ 136, col 43 of module ChangRoberts: 17\n  |||line 133, col 9 to line 133, col\
-    \ 20 of module ChangRoberts: 17\n  |||line 134, col 9 to line 136, col 43 of module\
-    \ ChangRoberts: 17\n  ||||line 135, col 12 to line 136, col 43 of module ChangRoberts:\
-    \ 34\n  |||||line 135, col 15 to line 135, col 31 of module ChangRoberts: 34\n\
-    \  |||||line 136, col 15 to line 136, col 43 of module ChangRoberts: 34\n  ||||||line\
-    \ 136, col 15 to line 136, col 26 of module ChangRoberts: 34\n  ||||||line 136,\
-    \ col 31 to line 136, col 43 of module ChangRoberts: 20\n  ||||line 134, col 18\
-    \ to line 134, col 27 of module ChangRoberts: 17\n  |line 132, col 12 to line\
-    \ 132, col 15 of module ChangRoberts: 137\nEnd of statistics.\n227 states generated,\
-    \ 137 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 10.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).\nFinished in\
-    \ 00s at (2026-08-02 08:58:00)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

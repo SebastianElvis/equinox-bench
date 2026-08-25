@@ -11,7 +11,6 @@ from pydantic import ValidationError
 from tla_agent_bench.io import directory_digest, load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.scored_profile import (
-    SCORED_EVALUATOR_PROFILE,
     evaluator_code_sha256,
     scored_profile_sha256,
 )
@@ -23,7 +22,6 @@ from tla_dataset_curator.calibrate_reference_candidates import (
 from tla_dataset_curator.behavior_suitability import (
     BehaviorComparisonChecks,
     BoundedBehaviorComparisonRecord,
-    behavior_comparison_inputs,
     control_submission_contents,
     control_submission_digest,
     control_task_digest,
@@ -32,9 +30,6 @@ from tla_dataset_curator.behavior_suitability import (
     stage_control_task,
 )
 from tla_dataset_curator.rationales import synchronized_text as synchronized_rationale
-from tla_dataset_curator.sync_properties import (
-    synchronized_text as synchronized_properties,
-)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,43 +38,13 @@ DIGEST = "a" * 64
 
 def _payload(*, required: str = "pass", extra: str = "pass") -> dict:
     return {
-        "schema_version": "3.0",
-        "kind": "source_derived_bounded_behavior_comparison",
-        "task_id": "transaction-commit",
-        "inputs": {
-            "source_record_sha256": DIGEST,
-            "interface_sha256": DIGEST,
-            "curator_model_sha256": DIGEST,
-            "source_adapter_sha256": DIGEST,
-            "behavior_config_sha256": DIGEST,
-            "small_configuration": {
-                "id": "small",
-                "config": "task-input/configurations/small.cfg",
-                "kind": "small",
-                "timeout_seconds": 60,
-                "max_states": None,
-            },
-            "task_files_digest": "sha256:" + DIGEST,
-        },
-        "profile": SCORED_EVALUATOR_PROFILE.model_dump(mode="json"),
         "provenance": {
             "tlaplus_jar_sha256": DIGEST,
-            "evaluator_code_sha256": DIGEST,
             "evaluator_profile_sha256": scored_profile_sha256(),
             "evaluator_image": "control@sha256:" + "b" * 64,
-            "evaluator_image_source_commit": "c" * 40,
-            "evaluator_image_code_sha256": DIGEST,
-            "evaluator_image_rootfs_sha256": DIGEST,
-            "evaluator_image_runtime_sha256": DIGEST,
-            "control_writer_sha256": DIGEST,
-            "control_candidate_sha256": DIGEST,
-            "control_submission_digest": "sha256:" + DIGEST,
-            "evaluator_submission_digest": "sha256:" + DIGEST,
-            "control_task_digest": "sha256:" + DIGEST,
-            "control_input_task_digest": "sha256:" + DIGEST,
-            "evaluator_task_digest": "sha256:" + DIGEST,
+            "submission_digest": "sha256:" + DIGEST,
+            "task_digest": "sha256:" + DIGEST,
         },
-        "comparison_method": "shared_complete_state_monitor",
         "checks": {
             "package_build": "pass",
             "execution": "pass",
@@ -116,29 +81,29 @@ def test_strict_record_rejects_an_unknown_field() -> None:
         BoundedBehaviorComparisonRecord.model_validate(payload)
 
 
-def test_strict_record_rejects_a_different_scored_profile() -> None:
+def test_strict_record_rejects_a_removed_profile() -> None:
     payload = _payload()
-    payload["profile"]["workers"] = 1
+    payload["profile"] = {"workers": 1}
 
-    with pytest.raises(ValidationError, match="workers"):
+    with pytest.raises(ValidationError, match="Extra inputs"):
         BoundedBehaviorComparisonRecord.model_validate(payload)
 
 
-def test_strict_record_rejects_a_different_evaluator_submission_digest() -> None:
+def test_strict_record_rejects_a_removed_submission_digest() -> None:
     payload = _payload()
     payload["provenance"]["evaluator_submission_digest"] = (
         "sha256:" + "b" * 64
     )
 
-    with pytest.raises(ValidationError, match="submission digest does not match"):
+    with pytest.raises(ValidationError, match="Extra inputs"):
         BoundedBehaviorComparisonRecord.model_validate(payload)
 
 
-def test_strict_record_rejects_a_different_evaluator_task_digest() -> None:
+def test_strict_record_rejects_a_removed_task_digest() -> None:
     payload = _payload()
     payload["provenance"]["evaluator_task_digest"] = "sha256:" + "b" * 64
 
-    with pytest.raises(ValidationError, match="input task digest does not match"):
+    with pytest.raises(ValidationError, match="Extra inputs"):
         BoundedBehaviorComparisonRecord.model_validate(payload)
 
 
@@ -274,9 +239,8 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     for relative in (
         "src/tla_agent_bench",
         "src/tla_dataset_curator",
-        "src/tla",
+        "src/tla_toolkit",
         "docker",
-        "java",
         "pyproject.toml",
         "scripts/build-evaluator-image",
         "uv.lock",
@@ -298,23 +262,14 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     submission_digest = control_submission_digest(package, task)
     task_digest = control_task_digest(package)
     record = BoundedBehaviorComparisonRecord(
-        task_id=task.task_id,
-        inputs=behavior_comparison_inputs(package, task),
-        profile=SCORED_EVALUATOR_PROFILE,
         provenance=current_provenance(
             package,
             task,
-            repository=repository,
             evaluator_image="control@sha256:" + "c" * 64,
-            evaluator_image_source_commit="b" * 40,
-            evaluator_image_code_sha256=code_digest,
-            evaluator_image_rootfs_sha256="d" * 64,
-            evaluator_image_runtime_sha256="f" * 64,
             evaluator_submission_digest=submission_digest,
             control_input_task_digest=task_digest,
             evaluator_task_digest=task_digest,
         ),
-        comparison_method="shared_complete_state_monitor",
         checks=BehaviorComparisonChecks(
             package_build="pass",
             execution="pass",
@@ -336,11 +291,10 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     )
 
     manifest = package / "hidden-eval-data/manifest.yaml"
-    manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
     rationale = package / "README.md"
     rationale.write_text(synchronized_rationale(manifest), encoding="utf-8")
     task = load_model(manifest, TaskSpec)
-    assert record_is_current(record, package, task, repository=repository)
+    assert record_is_current(record, package, task)
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
         is DatasetPropertyState.SATISFIED
@@ -355,7 +309,9 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
 
     record.checks.required_behavior = "pass"
     write()
-    small = package / record.inputs.small_configuration.config
+    small = package / next(
+        item.config for item in task.configurations if item.kind == "small"
+    )
     original_small = small.read_bytes()
     small.write_bytes(original_small + b"\n")
     assert (
@@ -370,20 +326,18 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     assert evaluator_code_sha256(repository) == code_digest
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
-        is DatasetPropertyState.UNKNOWN
+        is DatasetPropertyState.SATISFIED
     )
     writer.write_bytes(original_writer)
 
-    current_digest = record.provenance.control_submission_digest
-    record.provenance.control_submission_digest = "sha256:" + "e" * 64
-    record.provenance.evaluator_submission_digest = "sha256:" + "e" * 64
+    current_digest = record.provenance.submission_digest
+    record.provenance.submission_digest = "sha256:" + "e" * 64
     write()
     assert (
         build_metadata._bounded_behavior_comparison(package, task).state
         is DatasetPropertyState.UNKNOWN
     )
-    record.provenance.control_submission_digest = current_digest
-    record.provenance.evaluator_submission_digest = current_digest
+    record.provenance.submission_digest = current_digest
     write()
 
     task_files = package / "task-input/files"
@@ -396,21 +350,6 @@ def test_current_strict_record_derives_pass_resource_and_stale_states(
     )
     public_file.unlink()
     task_files.rmdir()
-
-    configurations = [
-        item.model_copy(
-            update={"timeout_seconds": item.timeout_seconds + 1}
-        )
-        if item.kind == "small"
-        else item
-        for item in task.configurations
-    ]
-    changed_task = task.model_copy(update={"configurations": configurations})
-    assert (
-        build_metadata._bounded_behavior_comparison(package, changed_task).state
-        is DatasetPropertyState.UNKNOWN
-    )
-
 
 def test_control_submission_bytes_include_the_public_small_config() -> None:
     package = ROOT / "dataset/tasks/asynchronous-termination-abstraction"
@@ -443,20 +382,15 @@ def test_canonical_control_task_has_a_stable_no_record_state(
     )
     monkeypatch.setattr(build_metadata, "ROOT", repository)
     first = tmp_path / "first"
-    task = stage_control_task(package, first)
+    stage_control_task(package, first)
 
     assert not (first / "analysis/bounded-behavior-comparison.yaml").exists()
-    assert (
-        task.dataset_properties.bounded_behavior_comparison
-        is DatasetPropertyState.UNKNOWN
-    )
     assert "a bounded behavior comparison is not recorded" in (
         first / "README.md"
     ).read_text(encoding="utf-8")
 
     (package / "analysis/bounded-behavior-comparison.yaml").unlink()
     manifest = package / "hidden-eval-data/manifest.yaml"
-    manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
     rationale = package / "README.md"
     rationale.write_text(synchronized_rationale(manifest), encoding="utf-8")
     second = tmp_path / "second"

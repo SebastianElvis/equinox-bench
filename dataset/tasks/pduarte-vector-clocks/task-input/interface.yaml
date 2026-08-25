@@ -1,27 +1,24 @@
-schema_version: '1.0'
-task_id: pduarte-vector-clocks
-interface:
-  constants:
-  - MaxClock
-  - MaxNet
-  - Node
-  variables:
-  - V1
-  - V2
-  - V3
-  actions:
-  - A1(n)
-  - A2(m)
-  - A3(f, t)
-  operators:
-  - Init
-  - Next
-  - O1
-  - O2(v1, v2)
-  - O3(v1, v2)
-  - O4(v1, v2)
-  - O5
-  - O6
-  - O7
-  - O8
-  - Spec
+constants:
+- MaxClock
+- MaxNet
+- Node
+variables:
+- V1
+- V2
+- V3
+actions:
+- A1(n)
+- A2(m)
+- A3(f, t)
+operators:
+- Init
+- Next
+- O1
+- O2(v1, v2)
+- O3(v1, v2)
+- O4(v1, v2)
+- O5
+- O6
+- O7
+- O8
+- Spec

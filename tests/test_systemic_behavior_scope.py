@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_refinement_wrapper,
 )
@@ -16,10 +17,7 @@ TASKS = ROOT / "dataset/tasks"
 
 
 def _contract(task: str) -> ObservableBehaviorContract:
-    return load_model(
-        TASKS / task / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    return load_behavior_contract(TASKS / task)
 
 
 def _wrapper(contract: ObservableBehaviorContract) -> str:

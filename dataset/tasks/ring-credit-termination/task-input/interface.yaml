@@ -1,26 +1,22 @@
-schema_version: '1.0'
-task_id: ring-credit-termination
-interface:
-  constants: []
-  variables:
-  - active
-  - color
-  - counter
-  - pending
-  - tokenPos
-  - tokenSum
-  - tokenColor
-  actions:
-  - StartRound
-  - PassToken(i)
-  - Send(i, j)
-  - Receive(i)
-  - Deactivate(i)
-  operators:
-  - Init
-  - Next
-  - Spec
-  - TypeOK
-  - Safety
-  - Liveness
-  - StateConstraint
+variables:
+- active
+- color
+- counter
+- pending
+- tokenPos
+- tokenSum
+- tokenColor
+actions:
+- StartRound
+- PassToken(i)
+- Send(i, j)
+- Receive(i)
+- Deactivate(i)
+operators:
+- Init
+- Next
+- Spec
+- TypeOK
+- Safety
+- Liveness
+- StateConstraint

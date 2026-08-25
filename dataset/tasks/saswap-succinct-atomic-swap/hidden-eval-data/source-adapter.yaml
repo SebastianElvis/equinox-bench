@@ -1,18 +1,3 @@
-schema_version: '1.0'
-source_module: MC
-wrapper_module: Solution
-constants:
-- BLOCKS_PER_DAY
-- MAX_DAYS_STALLING
-- PARTICIPANTS_IRRATIONAL
-- STEALTHY_SEND_POSSIBLE
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
 config_scope_operators:
   const_BLOCKS_PER_DAY: '1'
   const_MAX_DAYS_STALLING: '1'
@@ -23,13 +8,6 @@ config_scope_substitutions:
   MAX_DAYS_STALLING: const_MAX_DAYS_STALLING
   PARTICIPANTS_IRRATIONAL: const_PARTICIPANTS_IRRATIONAL
   STEALTHY_SEND_POSSIBLE: const_STEALTHY_SEND_POSSIBLE
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   blocks: V1
   mempool: V2
@@ -37,7 +15,6 @@ source_variables:
   per_block_enabled: V4
   shared_knowledge: V5
   signers_map: V6
-source_actions: {}
 source_operators:
   const_BLOCKS_PER_DAY: O1
   const_MAX_DAYS_STALLING: O2

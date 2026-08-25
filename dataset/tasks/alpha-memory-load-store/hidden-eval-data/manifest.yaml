@@ -1,50 +1,25 @@
-schema_version: '1.0'
 task_id: alpha-memory-load-store
-prompt_version: '1.1'
 split: unassigned
-domain: concurrent
 category: weak_memory
 source_record:
-  source_id: imported-source
-  lineage: alpha-memory-load-store
   repository: https://lamport.org/tla/wildfire-challenge.zip
   commit: d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a
   root: InnerAlpha.tla
-  configs: []
   documents:
   - README
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: license_pending_private_only
     url: https://lamport.org/tla/wildfire-challenge.html
     source_path: PROVISIONAL_LICENSE_STATUS.md
 local_files:
-- role: root
-  source_path: InnerAlpha.tla
-  local_path: upstream/InnerAlpha.tla
+- source_path: InnerAlpha.tla
   sha256: b6530fdf447b8d8d6b29d6a45b4231de7ad75bbdae6db5551417a3b3ec6f0277
-- role: dependency
-  source_path: AlphaInterface.tla
-  local_path: upstream/AlphaInterface.tla
+- source_path: AlphaInterface.tla
   sha256: bde3af7b5ef89b6a8af75a2561bd9b45e0a86e0835a80189dc388f3ee8b549ad
-- role: dependency
-  source_path: AlphaConstants.tla
-  local_path: upstream/AlphaConstants.tla
+- source_path: AlphaConstants.tla
   sha256: 9c243be7a1b1e20dbabc53d65e1e0d7985dadaa801a8dbb581173d995ca1c555
-- role: document
-  source_path: README
-  local_path: upstream/README
+- source_path: README
   sha256: 90373b4c17e6a9fc24b70fcdcc54c80b45a11a5d07e0da2deeb5de523a2fd562
-- role: license
-  source_path: PROVISIONAL_LICENSE_STATUS.md
-  local_path: upstream/PROVISIONAL_LICENSE_STATUS.md
+- source_path: PROVISIONAL_LICENSE_STATUS.md
   sha256: 32ba35288643d2b3f3a35c4ac668fccc3464933625107ba334ea1556a3a542ba
 curator_status: prompt_ready
-notes: Exact archive bytes. Provisional private-only task; the archive has no redistribution
-  license and no finite environment configuration.
-dataset_properties:
-  source_record: unknown
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

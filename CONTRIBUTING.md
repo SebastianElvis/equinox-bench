@@ -31,14 +31,14 @@ together.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Synchronize the observable interfaces, the task properties, the task
-  rationales, and `dataset/metadata.yaml` with `uv run tlacurator sync`.
+- Synchronize the observable interfaces, the task rationales, and
+  `dataset/metadata.yaml` with `uv run tlacurator sync`.
   Regenerate the paper source tables with `uv run tlaanalysis tables`. Never
   hand-edit the generated metadata or the generated tables.
-- Treat `dataset/tasks/<task>/task-input/interface.yaml` as a generated record. The
-  curator derives it from the semantic graph that SANY builds, so it states
-  what the pinned source declares. Never hand-edit it. Change the source
-  record or the generator instead, then run `uv run tlacurator sync`.
+- Treat `dataset/tasks/<task>/task-input/interface.yaml` as the canonical public
+  contract. Keep only public names and signatures. Use `derive-interface` to
+  make a source-based proposal. Review aliases against the prompt. Then run
+  `uv run tlacurator sync` to validate and normalize the record.
 - Update the figures if you made an architecture-level change. See
   [Architecture-level changes](#architecture-level-changes).
 

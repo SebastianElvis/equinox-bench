@@ -79,18 +79,15 @@ def _task_package(root: Path, task: str = "task-a") -> Path:
     package = root / task / "task-input"
     package.mkdir(parents=True)
     (package / "interface.yaml").write_text(
-        "schema_version: '1.0'\n"
-        f"task_id: {task}\n"
-        "interface:\n"
-        "  constants: []\n"
-        "  variables:\n"
-        "  - queue\n"
-        "  - pending\n"
-        "  actions:\n"
-        "  - Send\n"
-        "  operators:\n"
-        "  - Init\n"
-        "  - Next\n",
+        "constants: []\n"
+        "variables:\n"
+        "- queue\n"
+        "- pending\n"
+        "actions:\n"
+        "- Send\n"
+        "operators:\n"
+        "- Init\n"
+        "- Next\n",
         encoding="utf-8",
     )
     return root

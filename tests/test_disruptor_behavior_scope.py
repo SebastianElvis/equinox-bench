@@ -6,6 +6,7 @@ import pytest
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_graph_config,
     render_graph_wrapper,
@@ -29,10 +30,7 @@ def test_small_config_uses_the_public_source_constraint_alias(
     public_constraint: str,
 ) -> None:
     package = TASKS / task_id
-    contract = load_model(
-        package / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(package)
     source_config = (
         package / "upstream/specifications/Disruptor" / source_config_name
     ).read_text(encoding="utf-8")

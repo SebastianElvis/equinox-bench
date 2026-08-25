@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: azure-bufferpool-wake-before-release-wedge
-prompt_version: '1.1'
 split: unassigned
-domain: concurrent
 category: persistent_recoverable_concurrency
 source_record:
-  source_id: imported-source
-  lineage: azure-bufferpool-wake-before-release-wedge
   repository: https://github.com/Azure/unbounded
   commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
   root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
@@ -15,45 +10,19 @@ source_record:
   documents:
   - README.md
   - cmd/unbounded-storage/README.md
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: MIT
     url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
     source_path: LICENSE
 local_files:
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
-- source_id: primary
-  role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
-- source_id: primary
-  role: document
-  source_path: cmd/unbounded-storage/README.md
-  local_path: upstream/cmd/unbounded-storage/README.md
+- source_path: cmd/unbounded-storage/README.md
   sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a
-- source_id: primary
-  role: config
-  source_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
-  local_path: upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+- source_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
   sha256: 0e0cc444bd53f8dc7a52d9f244172e52148bfd6c5b3abe84dd39a28e3fadf6d6
-- source_id: primary
-  role: root
-  source_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
-  local_path: upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+- source_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
   sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
 curator_status: prompt_ready
-notes: The prompt fixes both source Boolean cleanup constants to FALSE, selecting
-  the source-defined wake-before-release wedge. The imported configuration remains
-  byte-identical to source and therefore documents the source's TRUE/TRUE reference
-  run rather than serving as a task-specific FALSE/FALSE evaluation configuration.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

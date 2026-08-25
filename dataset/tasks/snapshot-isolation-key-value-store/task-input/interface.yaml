@@ -1,16 +1,12 @@
-schema_version: '1.0'
-task_id: snapshot-isolation-key-value-store
-interface:
-  constants:
-  - Key
-  - TxId
-  - Val
-  variables:
-  - missed
-  - snapshotStore
-  - store
-  - tx
-  - written
-  actions: []
-  operators:
-  - TxIdSymmetric
+constants:
+- Key
+- TxId
+- Val
+variables:
+- missed
+- snapshotStore
+- store
+- tx
+- written
+operators:
+- TxIdSymmetric

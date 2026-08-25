@@ -1,13 +1,6 @@
-schema_version: '1.0'
-source_module: MCtcp
-wrapper_module: Solution
 constants:
 - A
 - B
-variables:
-- V1
-- V2
-- V3
 config_scope_extends:
 - Bags
 - FiniteSets
@@ -19,13 +12,8 @@ configured_behavior_substitutions:
   Init: MCInit
 exported_constant_substitutions:
   Peers: peers
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_init_operator_path:
 - MCInit
-source_next_operator_path:
-- Next
 source_state_constraints:
 - NoRetransmission
 source_action_constraints:
@@ -34,7 +22,6 @@ source_variables:
   tcb: V3
   connstate: V1
   network: V2
-source_actions: {}
 source_operators:
   MCInit: O1
   NoRetransmission: O2

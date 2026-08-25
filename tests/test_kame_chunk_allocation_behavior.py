@@ -5,6 +5,7 @@ from pathlib import Path
 
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     extract_constant_config,
 )
@@ -21,22 +22,20 @@ SOURCE = (
 
 def test_chunk_allocation_behavior_comparison_covers_complete_source_state() -> None:
     task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    contract = load_behavior_contract(PACKAGE)
 
     assert task.task_id == "kame-chunk-allocation"
     assert result["prompt_verified"] is True
     assert contract.source_module == "ChunkAlloc_microscopic"
     assert contract.wrapper_module == "Solution"
-    assert contract.constants == [
+    assert set(contract.constants) == {
         "Threads",
         "OwnerThread",
         "NumWords",
         "BitsPerWord",
         "MaxOps",
         "Null",
-    ]
+    }
     # A scored task hides its source names. The contract maps every source
     # variable to a public alias, so the map keys state the source state.
     assert sorted(contract.source_variables) == sorted(
@@ -125,10 +124,7 @@ def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
     # back through the contract and check the pinned source declares the
     # source name. The property is unchanged: the prompt promises nothing that
     # the source does not define.
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(PACKAGE)
     to_source = {
         alias: source
         for mapping in (

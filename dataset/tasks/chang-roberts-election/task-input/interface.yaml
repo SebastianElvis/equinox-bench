@@ -1,21 +1,17 @@
-schema_version: '1.0'
-task_id: chang-roberts-election
-interface:
-  constants: []
-  variables:
-  - msgs
-  - pc
-  - initiator
-  - state
-  actions:
-  - Start(n)
-  - Handle(n, id)
-  operators:
-  - Id
-  - Init
-  - Next
-  - Spec
-  - TypeOK
-  - Safety
-  - Liveness
-  - StateConstraint
+variables:
+- msgs
+- pc
+- initiator
+- state
+actions:
+- Start(n)
+- Handle(n, id)
+operators:
+- Id
+- Init
+- Next
+- Spec
+- TypeOK
+- Safety
+- Liveness
+- StateConstraint

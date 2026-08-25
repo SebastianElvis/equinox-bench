@@ -1,192 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 204ac3ad55710023d2a17f2fd7862f7a3632ddb549b6239576a7c93bf5782902
+  interface_sha256: 91b28b0ab2bd5a6d0e203cc2b01f50e732073997b1271504d49bcce97e4c3d48
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 2b83342d19868166fe2e6e041b15069f01e358a6345f353a26cb773546ae4d33
-  source_record_sha256: 125d490a0e0dd5469642524d5d00e4da13c1ee99185328f6699c169780062c33
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specs/TaskProcessing1.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    AssignTasks: 127
-    DiscardTasks: 355
-    FinalizeTasks: 136
-    ProcessTasks: 130
-    RegisterTasks: 301
-    ReleaseTasks: 130
-    StageTasks: 186
-    Terminating: 118
+parsing:
+- entry_module: TaskProcessing1.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - AssignTasks
-  - DiscardTasks
-  - FinalizeTasks
-  - ProcessTasks
-  - RegisterTasks
-  - ReleaseTasks
-  - StageTasks
-  - Terminating
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 8
-    constants: 1
-    operators: 42
-    variables: 1
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3644255001563579
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specs/TaskProcessing1.tla
+  config: specs/TaskProcessing1.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/TaskProcessing1.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/TaskStates.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TaskStates
-
-    Semantic processing of module TaskProcessing1
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3644255001563579
-  entry_module: TaskProcessing1.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/TaskProcessing1.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/TaskStates.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TaskStates
-
-    Semantic processing of module TaskProcessing1
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 11
-  has_source_config: true
-  prompt_verified: true
-  task_id: armonik-task-processing-1
-  valid: true
-task_id: armonik-task-processing-1
-tlc:
-- action_counts:
+  states_found: 1123
+  distinct_states: 216
+  action_counts:
     AssignTasks: 127
     DiscardTasks: 355
     FinalizeTasks: 136
@@ -196,71 +28,4 @@ tlc:
     ReleaseTasks: 130
     StageTasks: 186
     Terminating: 118
-  attempted: true
-  config: specs/TaskProcessing1.cfg
-  distinct_states: 216
-  duration_seconds: 1.8906612501014024
-  entry_module: specs/TaskProcessing1.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 1123
-  stderr_tail: ''
-  stdout_tail: " |line 96, col 8 to line 96, col 8 of module TaskProcessing1: 2224\n\
-    \  |line 96, col 13 to line 96, col 14 of module TaskProcessing1: 2224\n  line\
-    \ 96, col 19 to line 96, col 42 of module TaskProcessing1: 2076\n  |line 96, col\
-    \ 19 to line 96, col 19 of module TaskProcessing1: 1946\n  |line 96, col 31 to\
-    \ line 96, col 42 of module TaskProcessing1: 1946\n  ||line 57, col 19 to line\
-    \ 57, col 60 of module TaskStates: 1946\n  |||line 57, col 32 to line 57, col\
-    \ 59 of module TaskStates: 5838\n  |||line 57, col 26 to line 57, col 29 of module\
-    \ TaskStates: 1946\n  line 97, col 8 to line 98, col 70 of module TaskProcessing1:\
-    \ 130\n<ProcessTasks line 104, col 1 to line 104, col 15 of module TaskProcessing1>:\
-    \ 0:130\n  line 105, col 8 to line 105, col 14 of module TaskProcessing1: 2354\n\
-    \  |line 105, col 8 to line 105, col 8 of module TaskProcessing1: 2224\n  |line\
-    \ 105, col 13 to line 105, col 14 of module TaskProcessing1: 2224\n  line 105,\
-    \ col 19 to line 105, col 42 of module TaskProcessing1: 2076\n  |line 105, col\
-    \ 19 to line 105, col 19 of module TaskProcessing1: 1946\n  |line 105, col 31\
-    \ to line 105, col 42 of module TaskProcessing1: 1946\n  ||line 57, col 19 to\
-    \ line 57, col 60 of module TaskStates: 1946\n  |||line 57, col 32 to line 57,\
-    \ col 59 of module TaskStates: 5838\n  |||line 57, col 26 to line 57, col 29 of\
-    \ module TaskStates: 1946\n  line 106, col 8 to line 107, col 73 of module TaskProcessing1:\
-    \ 130\n<FinalizeTasks line 113, col 1 to line 113, col 16 of module TaskProcessing1>:\
-    \ 67:136\n  line 114, col 8 to line 114, col 14 of module TaskProcessing1: 2360\n\
-    \  |line 114, col 8 to line 114, col 8 of module TaskProcessing1: 2224\n  |line\
-    \ 114, col 13 to line 114, col 14 of module TaskProcessing1: 2224\n  line 114,\
-    \ col 19 to line 114, col 43 of module TaskProcessing1: 2082\n  |line 114, col\
-    \ 19 to line 114, col 19 of module TaskProcessing1: 1946\n  |line 114, col 31\
-    \ to line 114, col 43 of module TaskProcessing1: 1946\n  ||line 58, col 19 to\
-    \ line 58, col 61 of module TaskStates: 1946\n  |||line 58, col 32 to line 58,\
-    \ col 60 of module TaskStates: 5838\n  |||line 58, col 26 to line 58, col 29 of\
-    \ module TaskStates: 1946\n  line 115, col 8 to line 116, col 73 of module TaskProcessing1:\
-    \ 136\n<Terminating line 124, col 1 to line 124, col 11 of module TaskProcessing1>:\
-    \ 0:118\n  line 125, col 8 to line 125, col 24 of module TaskProcessing1: 396\n\
-    \  |line 125, col 8 to line 125, col 19 of module TaskProcessing1: 278\n  ||line\
-    \ 57, col 19 to line 57, col 60 of module TaskStates: 278\n  |||line 57, col 32\
-    \ to line 57, col 59 of module TaskStates: 834\n  |||line 57, col 26 to line 57,\
-    \ col 29 of module TaskStates: 278\n  |line 125, col 23 to line 125, col 24 of\
-    \ module TaskProcessing1: 278\n  line 126, col 8 to line 126, col 25 of module\
-    \ TaskProcessing1: 302\n  |line 126, col 8 to line 126, col 20 of module TaskProcessing1:\
-    \ 184\n  ||line 58, col 19 to line 58, col 61 of module TaskStates: 184\n  |||line\
-    \ 58, col 32 to line 58, col 60 of module TaskStates: 552\n  |||line 58, col 26\
-    \ to line 58, col 29 of module TaskStates: 184\n  |line 126, col 24 to line 126,\
-    \ col 25 of module TaskProcessing1: 184\n  line 127, col 8 to line 127, col 21\
-    \ of module TaskProcessing1: 118\n<TypeOk line 36, col 1 to line 36, col 6 of\
-    \ module TaskProcessing1>\n  line 37, col 5 to line 37, col 36 of module TaskProcessing1:\
-    \ 216\n  |line 37, col 5 to line 37, col 13 of module TaskProcessing1: 216\n \
-    \ |line 37, col 19 to line 37, col 36 of module TaskProcessing1: 216\n  ||line\
-    \ 37, col 20 to line 37, col 23 of module TaskProcessing1: 216\n  ||line 37, col\
-    \ 28 to line 37, col 35 of module TaskProcessing1: 216\n  |||line 29, col 1 to\
-    \ line 29, col 19 of module TaskProcessing1: 539796\n  |||line 29, col 1 to line\
-    \ 29, col 19 of module TaskProcessing1: 305400\nEnd of statistics.\n1123 states\
-    \ generated, 216 distinct states found, 0 states left on queue.\nThe depth of\
-    \ the complete state graph search is 7.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 13 and the 95th percentile is 3).\n\
-    Finished in 01s at (2026-08-02 08:56:42)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

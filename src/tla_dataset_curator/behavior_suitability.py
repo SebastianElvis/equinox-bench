@@ -9,55 +9,36 @@ import tempfile
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field
 
 from tla_agent_bench.io import (
     directory_digest,
     load_model,
     named_content_digest,
-    sha256_file,
 )
 from tla_agent_bench.models import ModelConfiguration, StrictModel, TaskSpec
 from tla_agent_bench.scored_profile import (
     SCORED_EVALUATOR_PROFILE,
     SCORED_TLAPLUS_JAR_SHA256,
-    ScoredEvaluatorProfile,
-    evaluator_code_sha256,
     scored_profile_sha256,
 )
 from tla_agent_bench.task_package import (
-    BEHAVIOR_CONFIG,
     BOUNDED_BEHAVIOR_COMPARISON,
     README,
-    SOURCE_ADAPTER,
-    TASK_FILES,
     TASK_MANIFEST,
 )
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
+    load_behavior_contract,
     rewrite_source_as_candidate,
     source_closure_module_texts,
 )
-from tla_agent_bench.tla.modules import (
-    declared_module_name,
-    dependency_closure,
-    stage1_input_digests,
-)
+from tla_agent_bench.tla.modules import declared_module_name, dependency_closure
 
 
 Digest = str
 _DIGEST_PATTERN = r"^[0-9a-f]{64}$"
 _DIRECTORY_DIGEST_PATTERN = r"^sha256:[0-9a-f]{64}$"
-
-
-class BehaviorComparisonInputs(StrictModel):
-    source_record_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    interface_sha256: Digest | None = Field(default=None, pattern=_DIGEST_PATTERN)
-    curator_model_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    source_adapter_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    behavior_config_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    small_configuration: ModelConfiguration
-    task_files_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
 
 
 class BehaviorComparisonChecks(StrictModel):
@@ -88,72 +69,17 @@ class BehaviorComparisonChecks(StrictModel):
 
 class BehaviorComparisonProvenance(StrictModel):
     tlaplus_jar_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    evaluator_code_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
     evaluator_profile_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
     evaluator_image: str = Field(pattern=r"^.+@sha256:[0-9a-f]{64}$")
-    evaluator_image_source_commit: str = Field(pattern=r"^[0-9a-f]{40}$")
-    evaluator_image_code_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    evaluator_image_rootfs_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    evaluator_image_runtime_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    control_writer_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    control_candidate_sha256: Digest = Field(pattern=_DIGEST_PATTERN)
-    control_submission_digest: Digest = Field(
+    submission_digest: Digest = Field(
         pattern=_DIRECTORY_DIGEST_PATTERN
     )
-    evaluator_submission_digest: Digest = Field(
-        pattern=_DIRECTORY_DIGEST_PATTERN
-    )
-    control_task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
-    control_input_task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
-    evaluator_task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
-
-    @model_validator(mode="after")
-    def submission_digests_match(self) -> BehaviorComparisonProvenance:
-        """Require the evaluator to report the exact submitted file set."""
-
-        if self.evaluator_submission_digest != self.control_submission_digest:
-            raise ValueError("the evaluator submission digest does not match")
-        if self.evaluator_task_digest != self.control_input_task_digest:
-            raise ValueError("the evaluator input task digest does not match")
-        return self
+    task_digest: Digest = Field(pattern=_DIRECTORY_DIGEST_PATTERN)
 
 
 class BoundedBehaviorComparisonRecord(StrictModel):
-    schema_version: Literal["3.0"] = "3.0"
-    kind: Literal["source_derived_bounded_behavior_comparison"] = (
-        "source_derived_bounded_behavior_comparison"
-    )
-    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    inputs: BehaviorComparisonInputs
-    profile: ScoredEvaluatorProfile
     provenance: BehaviorComparisonProvenance
-    comparison_method: Literal[
-        "shared_complete_state_monitor",
-        "finite_observable_trace_language_inclusion",
-    ]
     checks: BehaviorComparisonChecks
-
-
-def behavior_comparison_inputs(
-    package: Path,
-    task: TaskSpec,
-) -> BehaviorComparisonInputs:
-    """Digest the package inputs that define one behavior comparison."""
-
-    inputs = stage1_input_digests(task, package)
-    adapter = package / SOURCE_ADAPTER
-    config = package / BEHAVIOR_CONFIG
-    small = selected_small_configuration(task)
-    return BehaviorComparisonInputs(
-        **inputs,
-        source_adapter_sha256=sha256_file(adapter),
-        behavior_config_sha256=sha256_file(config),
-        small_configuration=small,
-        task_files_digest=directory_digest(
-            package / TASK_FILES,
-            include_runtime_artifacts=True,
-        ),
-    )
 
 
 def selected_small_configuration(task: TaskSpec) -> ModelConfiguration:
@@ -168,7 +94,7 @@ def selected_small_configuration(task: TaskSpec) -> ModelConfiguration:
 def source_control_text(package: Path, task: TaskSpec) -> str:
     """Build the exact source-derived positive-control module."""
 
-    contract = load_model(package / SOURCE_ADAPTER, ObservableBehaviorContract)
+    contract = load_behavior_contract(package)
     source = package / "upstream" / task.source_record.root
     return rewrite_source_as_candidate(
         source.read_text(encoding="utf-8"),
@@ -280,13 +206,9 @@ def _normalize_control_task(task_root: Path) -> None:
 
     (task_root / BOUNDED_BEHAVIOR_COMPARISON).unlink(missing_ok=True)
 
-    # Import here to keep the property derivation modules free of an import
-    # cycle. The call occurs only after this module is fully loaded.
     from .rationales import synchronized_text as synchronized_rationale
-    from .sync_properties import synchronized_text as synchronized_properties
 
     manifest = task_root / TASK_MANIFEST
-    manifest.write_text(synchronized_properties(manifest), encoding="utf-8")
     rationale = task_root / README
     rationale.write_text(synchronized_rationale(manifest), encoding="utf-8")
 
@@ -317,36 +239,11 @@ def control_task_digest(package: Path) -> str:
         return directory_digest(staged)
 
 
-def control_writer_code_sha256(repository: Path) -> str:
-    """Digest the curator code that defines and writes control evidence."""
-
-    files = (
-        repository / "src/tla_dataset_curator/behavior_suitability.py",
-        repository / "src/tla_dataset_curator/calibrate_reference_candidates.py",
-        repository / "src/tla_dataset_curator/amend_behavior_records.py",
-    )
-    if not all(path.is_file() for path in files):
-        raise ValueError("control writer source files are missing")
-    digest = named_content_digest(
-        (
-            path.relative_to(repository).as_posix(),
-            path.read_bytes(),
-        )
-        for path in files
-    )
-    return digest.removeprefix("sha256:")
-
-
 def current_provenance(
     package: Path,
     task: TaskSpec,
     *,
-    repository: Path,
     evaluator_image: str,
-    evaluator_image_source_commit: str,
-    evaluator_image_code_sha256: str,
-    evaluator_image_rootfs_sha256: str,
-    evaluator_image_runtime_sha256: str,
     evaluator_submission_digest: str,
     control_input_task_digest: str,
     evaluator_task_digest: str,
@@ -356,22 +253,17 @@ def current_provenance(
     canonical_task_digest = control_task_digest(package)
     if control_input_task_digest != canonical_task_digest:
         raise ValueError("the staged control task is not canonical")
+    if evaluator_task_digest != canonical_task_digest:
+        raise ValueError("the evaluator task digest does not match")
+    submission_digest = control_submission_digest(package, task)
+    if evaluator_submission_digest != submission_digest:
+        raise ValueError("the evaluator submission digest does not match")
     return BehaviorComparisonProvenance(
         tlaplus_jar_sha256=SCORED_TLAPLUS_JAR_SHA256,
-        evaluator_code_sha256=evaluator_code_sha256(repository),
         evaluator_profile_sha256=scored_profile_sha256(),
         evaluator_image=evaluator_image,
-        evaluator_image_source_commit=evaluator_image_source_commit,
-        evaluator_image_code_sha256=evaluator_image_code_sha256,
-        evaluator_image_rootfs_sha256=evaluator_image_rootfs_sha256,
-        evaluator_image_runtime_sha256=evaluator_image_runtime_sha256,
-        control_writer_sha256=control_writer_code_sha256(repository),
-        control_candidate_sha256=control_candidate_sha256(package, task),
-        control_submission_digest=control_submission_digest(package, task),
-        evaluator_submission_digest=evaluator_submission_digest,
-        control_task_digest=canonical_task_digest,
-        control_input_task_digest=control_input_task_digest,
-        evaluator_task_digest=evaluator_task_digest,
+        submission_digest=submission_digest,
+        task_digest=canonical_task_digest,
     )
 
 
@@ -379,29 +271,16 @@ def record_is_current(
     record: BoundedBehaviorComparisonRecord,
     package: Path,
     task: TaskSpec,
-    *,
-    repository: Path,
 ) -> bool:
     """Return whether a strict record binds all current scoring inputs."""
 
     return bool(
-        record.task_id == task.task_id
-        and record.inputs == behavior_comparison_inputs(package, task)
-        and record.profile == SCORED_EVALUATOR_PROFILE
-        and record.provenance.tlaplus_jar_sha256
+        record.provenance.tlaplus_jar_sha256
         == SCORED_TLAPLUS_JAR_SHA256
-        and record.provenance.evaluator_code_sha256
-        == evaluator_code_sha256(repository)
         and record.provenance.evaluator_profile_sha256
         == scored_profile_sha256()
-        and record.provenance.evaluator_image_code_sha256
-        == evaluator_code_sha256(repository)
-        and record.provenance.control_writer_sha256
-        == control_writer_code_sha256(repository)
-        and record.provenance.control_candidate_sha256
-        == control_candidate_sha256(package, task)
-        and record.provenance.control_submission_digest
+        and record.provenance.submission_digest
         == control_submission_digest(package, task)
-        and record.provenance.control_task_digest
+        and record.provenance.task_digest
         == control_task_digest(package)
     )

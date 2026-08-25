@@ -17,7 +17,7 @@ Start with tier 1. It reproduces every number the paper prints.
 | `paper/` | The paper source, and the generated tables, figures, and macros. |
 | `dataset/tasks/` | The 207 task packages, with the imported sources. |
 | `src/` | The four Python packages. |
-| `examples/submissions/` | Example agent output, for a local score run. |
+| `tests/fixtures/submissions/` | Saved output for a local score test. |
 | `docker/` | The network-disabled evaluator image. |
 
 `results/` is absent. That path is a symlink to a private repository that
@@ -38,9 +38,6 @@ uv sync --extra dev
 ./scripts/build-sany-shim  # compiles the SANY exporter; needs javac
 uv run pytest
 ```
-
-Three tests in `tests/test_task_properties.py` fail on a fresh clone. See
-"Known failures" below.
 
 ### Claim to command
 
@@ -78,18 +75,18 @@ uv run tlabench summarize paper/records/clean-evaluation-runs.json --kind task-m
 
 ### Score one saved submission
 
-This runs the real evaluator on example output. It applies the five checks
+This runs the real evaluator on saved test output. It applies the five checks
 G1 to G5 against the hidden source module. It needs no agent credentials.
 About 2 to 10 minutes for one task.
 
 ```sh
 uv run tlabench validate \
   dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
+  tests/fixtures/submissions/chang-roberts-election
 
 uv run tlabench score \
   dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
+  tests/fixtures/submissions/chang-roberts-election
 ```
 
 Score untrusted output only inside the container. `--docker` runs the
@@ -100,7 +97,7 @@ capabilities, and explicit CPU, memory, and PID limits:
 ./scripts/build-evaluator-image
 uv run tlabench score --docker \
   dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
+  tests/fixtures/submissions/chang-roberts-election
 ```
 
 Score one submission at a time. Every check timeout is a wall-clock value, so
@@ -143,21 +140,8 @@ The RQ3 confirmation experiment uses a frozen task set. Its commands are in
 
 ## Known failures
 
-Three tests fail on a fresh clone:
-
-```
-tests/test_task_properties.py::test_dataset_metadata_is_deterministic_builder_output
-tests/test_task_properties.py::test_task_rationales_are_deterministic_builder_output
-tests/test_task_properties.py::test_resource_limited_behavior_comparison_is_not_satisfied
-```
-
-A bounded behavior comparison record binds a digest of the evaluator code. Any
-edit to that code marks the record stale, and the three tests then read the
-dataset property state as `unknown` instead of a settled state.
-
-This does not affect the results. The released records in `paper/records/` are
-fixed files, and every number in the paper comes from them. Tier 1 reads those
-files and does not read a dataset property state.
+The repository has no expected test failure after the required tools are
+installed. A missing TLA+ JAR or SANY exporter causes an explicit setup error.
 
 ## Cost and time
 

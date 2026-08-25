@@ -1,25 +1,21 @@
-schema_version: '1.0'
-task_id: ccf-single-node-consistency
-interface:
-  constants:
-  - CommittedStatus
-  - FirstBranch
-  - HistoryLimit
-  - InvalidStatus
-  - RoTxRequest
-  - RoTxResponse
-  - RwTxRequest
-  - RwTxResponse
-  - TxStatusReceived
-  variables:
-  - V1
-  - V2
-  actions: []
-  operators:
-  - Init
-  - Next
-  - O1
-  - O2
-  - O3
-  - O4
-  - O5
+constants:
+- CommittedStatus
+- FirstBranch
+- HistoryLimit
+- InvalidStatus
+- RoTxRequest
+- RoTxResponse
+- RwTxRequest
+- RwTxResponse
+- TxStatusReceived
+variables:
+- V1
+- V2
+operators:
+- Init
+- Next
+- O1
+- O2
+- O3
+- O4
+- O5

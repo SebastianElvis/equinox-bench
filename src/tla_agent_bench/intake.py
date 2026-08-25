@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 
 from .io import load_model, resolve_inside, sha256_file
-from .models import TaskSpec, SourceFileRole, LocalSourceFile
+from .models import TaskSpec, LocalSourceFile
 from .task_package import TASK_MANIFEST, package_root_from_manifest
 from .tla.modules import (
     config_entry_module,
@@ -114,7 +114,6 @@ def validate_intake_task(
             item
             for item in task.local_files
             if item.source_id == "primary"
-            and item.role == SourceFileRole.DOCUMENT
             and item.source_path == record.path
         ]
         if len(matches) != 1:
@@ -263,38 +262,29 @@ def import_task_source(
             )
         )
     closure = sorted(closure_set)
-    declared: list[tuple[SourceFileRole, str]] = [
-        (SourceFileRole.CONFIG, path) for path in task.source_record.configs
+    declared = [
+        *task.source_record.configs,
+        *task.source_record.documents,
+        task.source_record.license.source_path,
     ]
-    declared.extend(
-        (SourceFileRole.DOCUMENT, path) for path in task.source_record.documents
-    )
-    declared.append((SourceFileRole.LICENSE, task.source_record.license.source_path))
 
-    files: dict[tuple[str, str], SourceFileRole] = {
-        ("primary", path.relative_to(checkout).as_posix()): (
-            SourceFileRole.ROOT
-            if path.relative_to(checkout).as_posix() == task.source_record.root
-            else SourceFileRole.DEPENDENCY
-        )
+    files = {
+        ("primary", path.relative_to(checkout).as_posix())
         for path in closure
         if path.is_relative_to(checkout)
     }
     for path in closure:
         if not path.is_relative_to(checkout):
             source_id, relative = external_paths[path]
-            files[(source_id, relative)] = SourceFileRole.EXTERNAL_DEPENDENCY
-    for role, relative in declared:
+            files.add((source_id, relative))
+    for relative in declared:
         source = resolve_inside(checkout, relative, label="declared source")
         if not source.is_file():
             raise ValueError(f"declared source file does not exist: {relative}")
-        files.setdefault(("primary", relative), role)
+        files.add(("primary", relative))
     for external in task.source_record.external_sources:
         for relative in external.modules:
-            files.setdefault(
-                (external.source_id, relative),
-                SourceFileRole.EXTERNAL_DEPENDENCY,
-            )
+            files.add((external.source_id, relative))
         license_path = resolve_inside(
             external_roots[external.source_id],
             external.license.source_path,
@@ -305,13 +295,11 @@ def import_task_source(
                 f"external license does not exist: "
                 f"{external.source_id}:{external.license.source_path}"
             )
-        files[
-            (external.source_id, external.license.source_path)
-        ] = SourceFileRole.EXTERNAL_LICENSE
+        files.add((external.source_id, external.license.source_path))
 
     output.mkdir(parents=True)
     local_files: list[LocalSourceFile] = []
-    for (source_id, relative), role in sorted(files.items()):
+    for source_id, relative in sorted(files):
         source_root = (
             checkout if source_id == "primary" else external_roots[source_id]
         )
@@ -327,9 +315,7 @@ def import_task_source(
         local_files.append(
             LocalSourceFile(
                 source_id=source_id,
-                role=role,
                 source_path=relative,
-                local_path=local_relative,
                 sha256=sha256_file(destination),
             )
         )
@@ -340,7 +326,12 @@ def import_task_source(
     imported_manifest = output / TASK_MANIFEST
     imported_manifest.parent.mkdir(parents=True, exist_ok=True)
     imported_manifest.write_text(
-        yaml.safe_dump(imported.model_dump(mode="json"), sort_keys=False),
+        yaml.safe_dump(
+            imported.model_dump(
+                mode="json", exclude_defaults=True, exclude_none=True
+            ),
+            sort_keys=False,
+        ),
         encoding="utf-8",
     )
     _, result = validate_intake_task(imported_manifest)

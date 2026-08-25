@@ -8,6 +8,7 @@ import pytest
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_behavior_config,
     render_refinement_wrapper,
@@ -35,10 +36,7 @@ SCOPE_SUBSTITUTIONS = {
 @pytest.mark.parametrize("task_name", TASKS)
 def test_pingcap_wrapper_copies_the_test1_scope(task_name: str) -> None:
     package = TASK_ROOT / task_name
-    contract = load_model(
-        package / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(package)
 
     assert contract.config_scope_constants == ["c1", "c2", "c3"]
     assert contract.config_scope_operators == SCOPE_OPERATORS

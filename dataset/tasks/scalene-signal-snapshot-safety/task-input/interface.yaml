@@ -1,24 +1,21 @@
-schema_version: '1.0'
-task_id: scalene-signal-snapshot-safety
-interface:
-  constants:
-  - Keys
-  - UseSnapshot
-  variables:
-  - live
-  - outPC
-  - snap
-  - visited
-  actions:
-  - HandlerFire(k)
-  - IterStepLive
-  - IterStepSnapshot
-  - OutputStart
-  operators:
-  - Init
-  - Next
-  - NoIterationFault
-  - SnapshotComplete
-  - SnapshotSound
-  - Spec
-  - TypeOK
+constants:
+- Keys
+- UseSnapshot
+variables:
+- live
+- outPC
+- snap
+- visited
+actions:
+- HandlerFire(k)
+- IterStepLive
+- IterStepSnapshot
+- OutputStart
+operators:
+- Init
+- Next
+- NoIterationFault
+- SnapshotComplete
+- SnapshotSound
+- Spec
+- TypeOK

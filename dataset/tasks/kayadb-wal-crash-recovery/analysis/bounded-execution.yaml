@@ -1,219 +1,26 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 9d039f08705ccb34a9b22555973bc2b398730b78f54dd47a5036da52a3b58860
+  interface_sha256: 65db83ac38bda8645eed8def81674c534ffc975d66f9daa5b0c0e2d3eec8795a
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 16397e61ac0fae96ca9aafd144d52253669a38617eb4a3a9d5bdb0e6c736a6b5
-  source_record_sha256: 474beaec7abb67592e3fbc34498aab67f12bbf7982668524d4812e34ae5d5d43
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - spec/specs/wal/WalCrash.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    AppendVolatile: 10
-    CrashRecover: 15
-    FsyncAndAck: 10
+parsing:
+- entry_module: WalCrash.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - AppendVolatile
-  - CrashRecover
-  - FsyncAndAck
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 3
-    constants: 1
-    operators: 8
-    variables: 5
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.33858670806512237
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: spec/specs/wal/WalCrash.tla
+  config: spec/specs/wal/WalCrash.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/WalCrash.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module WalCrash
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.33858670806512237
-  entry_module: WalCrash.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/WalCrash.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module WalCrash
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: kayadb-wal-crash-recovery
-  valid: true
-task_id: kayadb-wal-crash-recovery
-tlc:
-- action_counts:
+  states_found: 36
+  distinct_states: 30
+  action_counts:
     AppendVolatile: 10
     CrashRecover: 15
     FsyncAndAck: 10
     Init: 1
-  attempted: true
-  config: spec/specs/wal/WalCrash.cfg
-  distinct_states: 30
-  duration_seconds: 1.1287596670445055
-  entry_module: spec/specs/wal/WalCrash.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 36
-  stderr_tail: ''
-  stdout_tail: "10\n  line 49, col 8 to line 49, col 57 of module WalCrash: 10\n<FsyncAndAck\
-    \ line 51, col 1 to line 51, col 11 of module WalCrash>: 4:10\n  line 52, col\
-    \ 8 to line 52, col 24 of module WalCrash: 40\n  |line 52, col 8 to line 52, col\
-    \ 12 of module WalCrash: 30\n  line 53, col 8 to line 53, col 27 of module WalCrash:\
-    \ 10\n  |line 53, col 8 to line 53, col 16 of module WalCrash: 15\n  |line 53,\
-    \ col 20 to line 53, col 27 of module WalCrash: 15\n  line 54, col 8 to line 54,\
-    \ col 28 of module WalCrash: 10\n  line 55, col 8 to line 55, col 29 of module\
-    \ WalCrash: 10\n  line 56, col 8 to line 56, col 44 of module WalCrash: 10\n<CrashRecover\
-    \ line 58, col 1 to line 58, col 12 of module WalCrash>: 15:15\n  line 59, col\
-    \ 8 to line 59, col 24 of module WalCrash: 45\n  |line 59, col 8 to line 59, col\
-    \ 12 of module WalCrash: 30\n  line 60, col 8 to line 60, col 42 of module WalCrash:\
-    \ 15\n  |line 60, col 21 to line 60, col 42 of module WalCrash: 15\n  ||line 24,\
-    \ col 5 to line 24, col 45 of module WalCrash: 15\n  |||line 24, col 8 to line\
-    \ 24, col 12 of module WalCrash: 15\n  |||line 24, col 19 to line 24, col 22 of\
-    \ module WalCrash: 5\n  |||line 24, col 29 to line 24, col 45 of module WalCrash:\
-    \ 10\n  ||line 60, col 28 to line 60, col 30 of module WalCrash: 10\n  ||line\
-    \ 60, col 33 to line 60, col 41 of module WalCrash: 15\n  line 61, col 8 to line\
-    \ 61, col 27 of module WalCrash: 15\n  line 62, col 8 to line 62, col 44 of module\
-    \ WalCrash: 15\n<TypeOK line 29, col 1 to line 29, col 6 of module WalCrash>\n\
-    \  line 30, col 5 to line 36, col 41 of module WalCrash: 30\n<StrictAckRecovered\
-    \ line 72, col 1 to line 72, col 18 of module WalCrash>\n  line 73, col 5 to line\
-    \ 73, col 62 of module WalCrash: 30\n  |line 73, col 5 to line 73, col 23 of module\
-    \ WalCrash: 30\n  |line 73, col 28 to line 73, col 62 of module WalCrash: 15\n\
-    \  ||line 73, col 28 to line 73, col 32 of module WalCrash: 15\n  ||line 73, col\
-    \ 44 to line 73, col 62 of module WalCrash: 15\n  |||line 27, col 5 to line 27,\
-    \ col 33 of module WalCrash: 15\n  ||||line 27, col 7 to line 27, col 12 of module\
-    \ WalCrash: 20\n  ||||line 27, col 22 to line 27, col 31 of module WalCrash: 15\n\
-    \  |||line 73, col 53 to line 73, col 61 of module WalCrash: 15\n<RecoveredIsDurablePrefix\
-    \ line 75, col 1 to line 75, col 24 of module WalCrash>\n  line 76, col 5 to line\
-    \ 76, col 61 of module WalCrash: 30\n  |line 76, col 5 to line 76, col 23 of module\
-    \ WalCrash: 30\n  |line 76, col 28 to line 76, col 61 of module WalCrash: 15\n\
-    \  ||line 76, col 28 to line 76, col 36 of module WalCrash: 15\n  ||line 76, col\
-    \ 40 to line 76, col 61 of module WalCrash: 15\n  |||line 24, col 5 to line 24,\
-    \ col 45 of module WalCrash: 15\n  ||||line 24, col 8 to line 24, col 12 of module\
-    \ WalCrash: 15\n  ||||line 24, col 19 to line 24, col 22 of module WalCrash: 5\n\
-    \  ||||line 24, col 29 to line 24, col 45 of module WalCrash: 10\n  |||line 76,\
-    \ col 47 to line 76, col 49 of module WalCrash: 10\n  |||line 76, col 52 to line\
-    \ 76, col 60 of module WalCrash: 15\n<RecoveredContainsNoFutureRecord line 78,\
-    \ col 1 to line 78, col 31 of module WalCrash>\n  line 79, col 5 to line 79, col\
-    \ 69 of module WalCrash: 30\n  |line 79, col 5 to line 79, col 23 of module WalCrash:\
-    \ 30\n  |line 79, col 28 to line 79, col 69 of module WalCrash: 15\n  ||line 79,\
-    \ col 28 to line 79, col 46 of module WalCrash: 15\n  |||line 27, col 5 to line\
-    \ 27, col 33 of module WalCrash: 15:35\n  ||||line 27, col 7 to line 27, col 12\
-    \ of module WalCrash: 20\n  ||||line 27, col 22 to line 27, col 31 of module WalCrash:\
-    \ 15\n  |||line 79, col 37 to line 79, col 45 of module WalCrash: 15\n  ||line\
-    \ 79, col 58 to line 79, col 69 of module WalCrash: 15\n<StableWithinLog line\
-    \ 81, col 1 to line 81, col 15 of module WalCrash>\n  line 82, col 5 to line 82,\
-    \ col 25 of module WalCrash: 30\nEnd of statistics.\n36 states generated, 30 distinct\
-    \ states found, 0 states left on queue.\nThe depth of the complete state graph\
-    \ search is 7.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-08-02\
-    \ 09:09:37)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

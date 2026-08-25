@@ -27,15 +27,10 @@ def _payload(
     commit: str, *, curator_status: str = "inventoried"
 ) -> dict[str, object]:
     return {
-        "schema_version": "1.0",
         "task_id": "sample-protocol",
-        "prompt_version": "1.0",
         "split": "unassigned",
-        "domain": "distributed",
         "category": "consensus_smr",
         "source_record": {
-            "source_id": "example-protocol",
-            "lineage": "sample-protocol",
             "repository": "https://github.com/example/protocol",
             "commit": commit,
             "root": "spec/Protocol.tla",
@@ -51,7 +46,6 @@ def _payload(
         "local_files": [],
         "prompt_path": "task-input/prompt.md",
         "curator_status": curator_status,
-        "notes": "",
     }
 
 
@@ -236,15 +230,11 @@ def test_inventory_rejects_noncanonical_category_alias() -> None:
         TaskSpec.model_validate(payload)
 
 
-def test_inventory_rejects_category_domain_mismatch() -> None:
+def test_category_defines_the_domain() -> None:
     payload = _payload("0" * 40)
     payload["category"] = "memory_reclamation"
 
-    with pytest.raises(
-        ValidationError,
-        match="category 'memory_reclamation' requires domain 'concurrent'",
-    ):
-        TaskSpec.model_validate(payload)
+    assert TaskSpec.model_validate(payload).domain.value == "concurrent"
 
 
 def test_import_requires_all_declared_files() -> None:
@@ -319,7 +309,8 @@ def test_stage1_input_digests_change_with_the_source_record(
     before = stage1_input_digests(task, package)
 
     (package / "task-input/interface.yaml").write_text(
-        "schema_version: '1.0'\n", encoding="utf-8"
+        "constants: []\nvariables: []\nactions: []\noperators: []\n",
+        encoding="utf-8",
     )
     with_interface = stage1_input_digests(task, package)
 
@@ -485,8 +476,8 @@ def test_importer_copies_pinned_external_modules_and_license(tmp_path: Path) -> 
         ("community-modules", "modules/CommunityHelper.tla")
     ]
     license_file = external_files[("community-modules", "LICENSE")]
-    assert module.role.value == "external_dependency"
-    assert license_file.role.value == "external_license"
+    assert task.source_file_role(module).value == "external_dependency"
+    assert task.source_file_role(license_file).value == "external_license"
     assert (output / module.local_path).read_bytes() == (
         external / "modules/CommunityHelper.tla"
     ).read_bytes()

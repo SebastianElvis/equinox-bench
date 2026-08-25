@@ -219,18 +219,15 @@ def test_repair_writes_the_derived_interface_into_the_prompt(tmp_path: Path) -> 
     (package / "task-input").mkdir(parents=True)
     (package / "hidden-eval-data").mkdir()
     (package / "task-input/interface.yaml").write_text(
-        """schema_version: '1.0'
-task_id: task
-interface:
-  constants: [Node]
-  variables: [V1]
-  actions: [A1(n)]
-  operators: [Init, Next, O1]
+        """constants: [Node]
+variables: [V1]
+actions: [A1(n)]
+operators: [Init, Next, O1]
 """,
         encoding="utf-8",
     )
     (package / "hidden-eval-data/manifest.yaml").write_text(
-        "prompt_version: '1.2'\n",
+        "{}\n",
         encoding="utf-8",
     )
     (package / "hidden-eval-data/source-adapter.yaml").write_text(
@@ -263,9 +260,6 @@ Write the module.
     aliases = repair(package)
 
     prompt = (package / "task-input/prompt.md").read_text(encoding="utf-8")
-    manifest = yaml.safe_load(
-        (package / "hidden-eval-data/manifest.yaml").read_text(encoding="utf-8")
-    )
     assert aliases["actions"] == {"SourceStep": "A1"}
     assert "Call `A1(n)` and check `O1`." in prompt
     assert "- Constants: `Node`" in prompt
@@ -273,7 +267,6 @@ Write the module.
     assert "- Actions: `A1(n)`" in prompt
     assert "- Operators: `Init`, `Next`, `O1`" in prompt
     assert "source_state" not in prompt
-    assert manifest["prompt_version"] == "1.3"
 
     (package / "task-input/prompt.md").write_text(
         prompt.replace("Write the module.", "Use `SourceStep`.\n\nWrite the module."),
@@ -290,18 +283,15 @@ def test_repair_canonicalizes_a_task_without_aliases(tmp_path: Path) -> None:
     (package / "task-input").mkdir(parents=True)
     (package / "hidden-eval-data").mkdir()
     (package / "task-input/interface.yaml").write_text(
-        """schema_version: '1.0'
-task_id: task
-interface:
-  constants: []
-  variables: [state]
-  actions: []
-  operators: [Init, Next]
+        """constants: []
+variables: [state]
+actions: []
+operators: [Init, Next]
 """,
         encoding="utf-8",
     )
     (package / "hidden-eval-data/manifest.yaml").write_text(
-        "prompt_version: '1.2'\n",
+        "{}\n",
         encoding="utf-8",
     )
     (package / "hidden-eval-data/source-adapter.yaml").write_text(

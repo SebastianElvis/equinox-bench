@@ -155,24 +155,17 @@ def test_prospective_plan_requires_behavior_suitability(
 ) -> None:
     payload = yaml.safe_load((ROOT / "dataset/metadata.yaml").read_text())
     selected = "abstract-thread-barrier"
-    for task in payload["tasks"]:
-        task["properties"]["bounded_behavior_comparison"]["state"] = "unknown"
-        if task["task_id"] == selected:
-            task["properties"]["bounded_behavior_comparison"]["state"] = (
-                "satisfied"
-            )
-    summary = payload["summary"]["bounded_behavior_comparison"]
-    summary["satisfied"] = 1
-    summary["not_satisfied"] = 0
-    summary["unknown"] = len(payload["tasks"]) - 1
+    for task_id, task in payload["tasks"].items():
+        task["properties"]["bounded_behavior_comparison"] = "unknown"
+        if task_id == selected:
+            task["properties"]["bounded_behavior_comparison"] = "satisfied"
     metadata_path = tmp_path / "metadata.yaml"
     metadata_path.write_text(yaml.safe_dump(payload), encoding="utf-8")
-    rootfs = "a" * 64
-    runtime = "b" * 64
+    image = "control@sha256:" + "a" * 64
     profile = scored_profile_sha256()
     monkeypatch.setattr(
         "tla_agent_bench.run.stages._strict_evaluator_image_attestation",
-        lambda records: (profile, rootfs, runtime),
+        lambda records: (profile, image),
     )
     plan = plan_scored_evaluation(
         metadata_path=metadata_path,
@@ -184,8 +177,7 @@ def test_prospective_plan_requires_behavior_suitability(
     assert plan.behavior_suitability_required
     assert plan.task_ids == [selected]
     assert plan.evaluator_profile_sha256 == profile
-    assert plan.evaluator_rootfs_sha256 == rootfs
-    assert plan.evaluator_runtime_sha256 == runtime
+    assert plan.evaluator_image == image
 
 
 def test_run_evaluation_preserves_the_existing_task_set(tmp_path: Path) -> None:
@@ -267,8 +259,7 @@ def test_prospective_plan_requires_the_scored_resource_profile(
     "binding",
     [
         {"evaluator_profile_sha256": "a" * 64},
-        {"evaluator_rootfs_sha256": "b" * 64},
-        {"evaluator_runtime_sha256": "c" * 64},
+        {"evaluator_image": "image@sha256:" + "b" * 64},
     ],
 )
 def test_plan_rejects_an_incomplete_evaluator_binding(
@@ -291,8 +282,7 @@ def test_bound_legacy_plan_enforces_the_scored_resource_profile(
             **_plan().model_dump(mode="json"),
             "behavior_suitability_required": False,
             "evaluator_profile_sha256": scored_profile_sha256(),
-            "evaluator_rootfs_sha256": "b" * 64,
-            "evaluator_runtime_sha256": "c" * 64,
+            "evaluator_image": "image@sha256:" + "b" * 64,
             "task_ids": [],
             "runs": [],
         }
@@ -311,8 +301,7 @@ def test_bound_plan_rejects_a_different_evaluator_profile(
             **_plan().model_dump(mode="json"),
             "behavior_suitability_required": False,
             "evaluator_profile_sha256": "a" * 64,
-            "evaluator_rootfs_sha256": "b" * 64,
-            "evaluator_runtime_sha256": "c" * 64,
+            "evaluator_image": "image@sha256:" + "b" * 64,
             "task_ids": [],
             "runs": [],
         }
@@ -322,20 +311,17 @@ def test_bound_plan_rejects_a_different_evaluator_profile(
         run_score_stage(plan, result_root=tmp_path)
 
 
-def test_strict_score_stage_attests_image_code_and_rootfs(
+def test_strict_score_stage_attests_image_code_and_identity(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     code_digest = "b" * 64
-    rootfs_digest = "c" * 64
-    runtime_digest = "e" * 64
     plan = ScoredPlan.model_validate(
         {
             **_plan().model_dump(mode="json"),
             "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
-            "evaluator_rootfs_sha256": rootfs_digest,
-            "evaluator_runtime_sha256": runtime_digest,
+            "evaluator_image": "image@sha256:" + "d" * 64,
             "task_ids": [],
             "runs": [],
         }
@@ -349,8 +335,6 @@ def test_strict_score_stage_attests_image_code_and_rootfs(
         lambda image: (
             "image@sha256:" + "d" * 64,
             code_digest,
-            rootfs_digest,
-            runtime_digest,
         ),
     )
 
@@ -359,7 +343,7 @@ def test_strict_score_stage_attests_image_code_and_rootfs(
     assert outcome.ran == 0
 
 
-def test_strict_score_stage_rejects_a_different_image_rootfs(
+def test_strict_score_stage_rejects_a_different_image(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -368,8 +352,7 @@ def test_strict_score_stage_rejects_a_different_image_rootfs(
             **_plan().model_dump(mode="json"),
             "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
-            "evaluator_rootfs_sha256": "c" * 64,
-            "evaluator_runtime_sha256": "f" * 64,
+            "evaluator_image": "image@sha256:" + "c" * 64,
             "task_ids": [],
             "runs": [],
         }
@@ -383,12 +366,10 @@ def test_strict_score_stage_rejects_a_different_image_rootfs(
         lambda image: (
             "image@sha256:" + "d" * 64,
             "b" * 64,
-            "e" * 64,
-            "f" * 64,
         ),
     )
 
-    with pytest.raises(ValueError, match="rootfs differs"):
+    with pytest.raises(ValueError, match="image differs"):
         run_score_stage(plan, result_root=tmp_path)
 
 
@@ -398,8 +379,7 @@ def test_strict_score_stage_rejects_nonprofile_workers(tmp_path: Path) -> None:
             **_plan().model_dump(mode="json"),
             "behavior_suitability_required": True,
             "evaluator_profile_sha256": scored_profile_sha256(),
-            "evaluator_rootfs_sha256": "c" * 64,
-            "evaluator_runtime_sha256": "d" * 64,
+            "evaluator_image": "image@sha256:" + "c" * 64,
             "task_ids": [],
             "runs": [],
         }
@@ -407,39 +387,6 @@ def test_strict_score_stage_rejects_nonprofile_workers(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="scored resource profile"):
         run_score_stage(plan, result_root=tmp_path, workers=1)
-
-
-def test_strict_score_stage_rejects_a_different_image_runtime(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    plan = ScoredPlan.model_validate(
-        {
-            **_plan().model_dump(mode="json"),
-            "behavior_suitability_required": True,
-            "evaluator_profile_sha256": scored_profile_sha256(),
-            "evaluator_rootfs_sha256": "c" * 64,
-            "evaluator_runtime_sha256": "d" * 64,
-            "task_ids": [],
-            "runs": [],
-        }
-    )
-    monkeypatch.setattr(
-        "tla_agent_bench.run.stages.evaluator_code_sha256",
-        lambda repository: "b" * 64,
-    )
-    monkeypatch.setattr(
-        "tla_agent_bench.run.stages.resolve_control_image",
-        lambda image: (
-            "image@sha256:" + "e" * 64,
-            "b" * 64,
-            "c" * 64,
-            "f" * 64,
-        ),
-    )
-
-    with pytest.raises(ValueError, match="runtime differs"):
-        run_score_stage(plan, result_root=tmp_path)
 
 
 def test_legacy_plan_file_omits_the_optional_policy_field(tmp_path: Path) -> None:
@@ -466,8 +413,7 @@ def test_bound_legacy_plan_file_keeps_the_score_binding(
             **_plan().model_dump(mode="json"),
             "behavior_suitability_required": False,
             "evaluator_profile_sha256": scored_profile_sha256(),
-            "evaluator_rootfs_sha256": "b" * 64,
-            "evaluator_runtime_sha256": "c" * 64,
+            "evaluator_image": "image@sha256:" + "b" * 64,
         }
     )
     monkeypatch.setattr(
@@ -491,8 +437,7 @@ def test_bound_legacy_plan_file_keeps_the_score_binding(
     )
     assert not saved.behavior_suitability_required
     assert saved.evaluator_profile_sha256 == scored_profile_sha256()
-    assert saved.evaluator_rootfs_sha256 == "b" * 64
-    assert saved.evaluator_runtime_sha256 == "c" * 64
+    assert saved.evaluator_image == "image@sha256:" + "b" * 64
 
 
 def test_run_evaluation_rejects_a_changed_dataset_digest(

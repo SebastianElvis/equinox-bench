@@ -1,209 +1,26 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: a2c5adb2412732b60e00f76d9e2c493767497ff21978b94c17c21ce66dd0deb0
+  interface_sha256: 9daa56397db94f83d13deb1e330a88cc6dc0b303c7d60d391ba02c9c3977f086
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 98d709c7625e7ad580a476fa8cdf6281b4de615f90f6054dcebb4176bd054d99
-  source_record_sha256: b538c0c7cb08f74d23b3e4844029868db14641436dc2ec49d42e8876dad9ddd6
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - prism-docs/spec/SelfElectingQuorum.cfg
   max_heap_mb: 10240
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Acquire: 7506080
-    Expire: 1421440
-    Reconfigure: 3801540
+parsing:
+- entry_module: SelfElectingQuorum.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - Acquire
-  - Expire
-  - Reconfigure
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 3
-    constants: 7
-    operators: 13
-    variables: 5
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3925576249603182
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: prism-docs/spec/SelfElectingQuorum.tla
+  config: prism-docs/spec/SelfElectingQuorum.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SelfElectingQuorum.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module SelfElectingQuorum
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3925576249603182
-  entry_module: SelfElectingQuorum.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SelfElectingQuorum.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module SelfElectingQuorum
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: scalecube-self-electing-quorum
-  valid: true
-task_id: scalecube-self-electing-quorum
-tlc:
-- action_counts:
+  states_found: 12729070
+  distinct_states: 614330
+  action_counts:
     Acquire: 7506080
     Expire: 1421440
     Init: 10
     Reconfigure: 3801540
-  attempted: true
-  config: prism-docs/spec/SelfElectingQuorum.cfg
-  distinct_states: 614330
-  duration_seconds: 69.87044849991798
-  entry_module: prism-docs/spec/SelfElectingQuorum.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 12729070
-  stderr_tail: ''
-  stdout_tail: "module SelfElectingQuorum: 226520\n  |line 151, col 34 to line 151,\
-    \ col 39 of module SelfElectingQuorum: 614330\n<NoTokenRegression line 157, col\
-    \ 1 to line 157, col 17 of module SelfElectingQuorum>\n  line 157, col 22 to line\
-    \ 157, col 82 of module SelfElectingQuorum: 614330\n  |line 157, col 40 to line\
-    \ 157, col 82 of module SelfElectingQuorum: 1228660\n  ||line 157, col 40 to line\
-    \ 157, col 48 of module SelfElectingQuorum: 1228660\n  |||line 149, col 14 to\
-    \ line 149, col 71 of module SelfElectingQuorum: 1228660\n  ||||line 149, col\
-    \ 14 to line 149, col 38 of module SelfElectingQuorum: 1228660\n  |||||line 83,\
-    \ col 25 to line 83, col 71 of module SelfElectingQuorum: 1228660\n  ||||||line\
-    \ 83, col 25 to line 83, col 54 of module SelfElectingQuorum: 1228660\n  |||||||line\
-    \ 83, col 37 to line 83, col 53 of module SelfElectingQuorum: 1228660\n  ||||||||line\
-    \ 83, col 37 to line 83, col 46 of module SelfElectingQuorum: 1228660\n  |||||||||line\
-    \ 80, col 15 to line 80, col 48 of module SelfElectingQuorum: 1228660\n  ||||||||||line\
-    \ 80, col 31 to line 80, col 46 of module SelfElectingQuorum: 2842880\n  ||||||||||line\
-    \ 80, col 23 to line 80, col 27 of module SelfElectingQuorum: 1228660\n  ||||||||line\
-    \ 83, col 53 to line 83, col 53 of module SelfElectingQuorum: 1228660\n  ||||||line\
-    \ 83, col 59 to line 83, col 71 of module SelfElectingQuorum: 1228660\n  |||||line\
-    \ 149, col 32 to line 149, col 37 of module SelfElectingQuorum: 1228660\n  ||||line\
-    \ 149, col 43 to line 149, col 71 of module SelfElectingQuorum: 1035980\n  |||||line\
-    \ 83, col 25 to line 83, col 71 of module SelfElectingQuorum: 1035980\n  ||||||line\
-    \ 83, col 25 to line 83, col 54 of module SelfElectingQuorum: 1035980\n  |||||||line\
-    \ 83, col 37 to line 83, col 53 of module SelfElectingQuorum: 1035980\n  ||||||||line\
-    \ 83, col 37 to line 83, col 46 of module SelfElectingQuorum: 1035980\n  |||||||||line\
-    \ 80, col 15 to line 80, col 48 of module SelfElectingQuorum: 1035980\n  ||||||||||line\
-    \ 80, col 31 to line 80, col 46 of module SelfElectingQuorum: 2206860\n  ||||||||||line\
-    \ 80, col 23 to line 80, col 27 of module SelfElectingQuorum: 1035980\n  ||||||||line\
-    \ 83, col 53 to line 83, col 53 of module SelfElectingQuorum: 1035980\n  ||||||line\
-    \ 83, col 59 to line 83, col 71 of module SelfElectingQuorum: 1035980\n  |||||line\
-    \ 149, col 61 to line 149, col 70 of module SelfElectingQuorum: 1035980\n  |||line\
-    \ 157, col 47 to line 157, col 47 of module SelfElectingQuorum: 1174240\n  ||line\
-    \ 157, col 53 to line 157, col 82 of module SelfElectingQuorum: 226520\n  |||line\
-    \ 157, col 53 to line 157, col 66 of module SelfElectingQuorum: 226520\n  ||||line\
-    \ 87, col 29 to line 87, col 63 of module SelfElectingQuorum: 226520:1313620\n\
-    \  |||||line 87, col 31 to line 87, col 42 of module SelfElectingQuorum: 651220\n\
-    \  |||||line 87, col 52 to line 87, col 61 of module SelfElectingQuorum: 226520\n\
-    \  ||||||line 80, col 15 to line 80, col 48 of module SelfElectingQuorum: 226520:877740\n\
-    \  |||||||line 80, col 31 to line 80, col 46 of module SelfElectingQuorum: 726860\n\
-    \  |||||||line 80, col 23 to line 80, col 27 of module SelfElectingQuorum: 226520\n\
-    \  ||||line 88, col 23 to line 88, col 60 of module SelfElectingQuorum: 226520\n\
-    \  |||||line 88, col 41 to line 88, col 60 of module SelfElectingQuorum: 351060\n\
-    \  ||||||line 88, col 55 to line 88, col 60 of module SelfElectingQuorum: 611500\n\
-    \  ||||||line 88, col 50 to line 88, col 51 of module SelfElectingQuorum: 351060\n\
-    \  |||||line 88, col 36 to line 88, col 37 of module SelfElectingQuorum: 226520\n\
-    \  ||||line 157, col 65 to line 157, col 65 of module SelfElectingQuorum: 226520\n\
-    \  |||line 157, col 71 to line 157, col 82 of module SelfElectingQuorum: 226520\n\
-    \  |line 157, col 31 to line 157, col 36 of module SelfElectingQuorum: 614330\n\
-    End of statistics.\n12729070 states generated, 614330 distinct states found, 0\
-    \ states left on queue.\nThe depth of the complete state graph search is 16.\n\
-    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 28 and the 95th percentile is 3).\nFinished in 01min 09s at (2026-08-02 09:49:01)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

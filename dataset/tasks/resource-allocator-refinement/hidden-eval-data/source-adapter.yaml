@@ -1,24 +1,6 @@
-schema_version: '1.0'
-source_module: AllocatorRefinement
-wrapper_module: Solution
-constants:
-- Clients
-- Resources
-variables:
-- V1
-- V2
-- V3
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   unsat: V3
   alloc: V1
   sched: V2
-source_actions: {}
 source_operators:
   SimpleAllocator: O1

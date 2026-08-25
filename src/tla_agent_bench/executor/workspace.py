@@ -18,7 +18,7 @@ import uuid
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[3]
-QUICK_REFERENCE = REPOSITORY / "docs/agent/TLA_QUICK_REFERENCE.md"
+QUICK_REFERENCE = REPOSITORY / "src/tla_agent_bench/assets/TLA_QUICK_REFERENCE.md"
 
 REQUEST_TOOLS = {
     "sany": "tla2sany.SANY",

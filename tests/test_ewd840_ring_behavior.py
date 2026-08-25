@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_refinement_wrapper,
 )
@@ -16,10 +17,7 @@ TASK = ROOT / "dataset/tasks/ewd840-ring-termination"
 
 
 def test_ring_adapter_maps_the_token_position_before_the_token_color() -> None:
-    contract = load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(TASK)
 
     assert contract.source_variables == {
         "active": "V1",

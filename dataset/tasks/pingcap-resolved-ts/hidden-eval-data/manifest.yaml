@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: pingcap-resolved-ts
-prompt_version: '1.4'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: pingcap-resolved-ts
   repository: https://github.com/pingcap/tla-plus
   commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
   root: ResolvedTS/MC.tla
@@ -14,42 +9,21 @@ source_record:
   - ResolvedTS/MC.cfg
   documents:
   - README.md
-  module_search_paths: []
   license:
     identifier: Apache-2.0
     url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-- role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: d0c62e6a0aa6926b60bb0cf8f31092ad20308f5d5f662febe025c805dd1bb1d0
-- role: config
-  source_path: ResolvedTS/MC.cfg
-  local_path: upstream/ResolvedTS/MC.cfg
+- source_path: ResolvedTS/MC.cfg
   sha256: 3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700
-- role: root
-  source_path: ResolvedTS/MC.tla
-  local_path: upstream/ResolvedTS/MC.tla
+- source_path: ResolvedTS/MC.tla
   sha256: dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c
-- role: dependency
-  source_path: ResolvedTS/ResolvedTS.tla
-  local_path: upstream/ResolvedTS/ResolvedTS.tla
+- source_path: ResolvedTS/ResolvedTS.tla
   sha256: b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Initial import from a pinned source module. Prompt remains unprepared pending a separate prose-sufficiency
-  audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

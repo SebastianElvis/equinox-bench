@@ -6,6 +6,7 @@ import pytest
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_behavior_config,
     render_graph_config,
@@ -20,10 +21,7 @@ TASK = ROOT / "dataset/tasks/linux-qspinlock"
 
 
 def test_small_config_uses_the_public_source_symmetry_alias() -> None:
-    contract = load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(TASK)
     source_config = (TASK / "upstream/qspinlock.cfg").read_text(encoding="utf-8")
     small_config = (
         TASK / "task-input/configurations/small.cfg"
@@ -49,10 +47,7 @@ def test_small_config_uses_the_public_source_symmetry_alias() -> None:
 
 
 def test_behavior_renderers_apply_each_qspinlock_symmetry_name() -> None:
-    contract = load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(TASK)
     finite_config = (
         TASK / "hidden-eval-data/behavior.cfg"
     ).read_text(encoding="utf-8")

@@ -1,10 +1,4 @@
-schema_version: '1.0'
-source_module: MC
-wrapper_module: Solution
 constants: []
-variables:
-- V1
-- V2
 config_scope_extends:
 - FiniteSets
 - Sequences
@@ -18,17 +12,9 @@ exported_constant_substitutions:
   CarsLeft: const_1615720459299212000
   CarsRight: const_1615720459299211000
   Positions: const_1615720459299214000
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   Location: V1
   WaitingBeforeBridge: V2
-source_actions: {}
 source_operators:
   const_1615720459299211000: O1
   const_1615720459299212000: O2

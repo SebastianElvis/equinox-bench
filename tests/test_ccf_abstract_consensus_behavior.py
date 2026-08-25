@@ -16,6 +16,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_behavior_config,
     render_refinement_wrapper,
@@ -37,9 +38,7 @@ SCOPE_OPERATORS = {
 
 
 def _contract() -> ObservableBehaviorContract:
-    return load_model(
-        TASK / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    return load_behavior_contract(TASK)
 
 
 def _finite_config() -> str:

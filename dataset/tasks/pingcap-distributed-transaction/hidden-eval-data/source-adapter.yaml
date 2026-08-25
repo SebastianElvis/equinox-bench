@@ -1,24 +1,3 @@
-schema_version: '1.0'
-source_module: DistributedTransaction
-wrapper_module: Solution
-constants:
-- CLIENT_PRIMARY
-- CLIENT_READ_KEY
-- CLIENT_WRITE_KEY
-- KEY
-- OPTIMISTIC_CLIENT
-- PESSIMISTIC_CLIENT
-variables:
-- client_key
-- client_read
-- client_stage
-- client_ts
-- key_data
-- key_lock
-- key_write
-- next_ts
-- req_msgs
-- resp_msgs
 config_model_values:
   c1: c1
   c2: c2
@@ -43,6 +22,3 @@ config_scope_substitutions:
   KEY: Keys
   OPTIMISTIC_CLIENT: OptimistiicClient
   PESSIMISTIC_CLIENT: PessimisticClient
-init_operator: Init
-next_operator: Next
-allow_stuttering: true

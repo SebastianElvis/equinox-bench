@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     render_refinement_wrapper,
 )
@@ -16,10 +17,7 @@ PACKAGE = ROOT / "dataset/tasks/tlaplus-nano-blockchain-small"
 
 
 def test_nano_scope_applies_the_source_candidate_state_rename() -> None:
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(PACKAGE)
 
     assert contract.config_scope_operators["N"] == (
         "INSTANCE Nano WITH distributedLedger <- V1, "

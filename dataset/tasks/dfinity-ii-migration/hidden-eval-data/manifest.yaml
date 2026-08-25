@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: dfinity-ii-migration
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: imported-source
-  lineage: dfinity-ii-migration
   repository: https://github.com/dfinity/formal-models
   commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
   root: tla/ii-migration/II_Migration.tla
@@ -15,37 +10,19 @@ source_record:
   documents:
   - README.md
   - tla/README.md
-  module_search_paths: []
   license:
     identifier: Apache-2.0
     url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
-- role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: 6f16f71b19ec37b9ff5f5049dcd295b9d99c71d691f5d8773b5cf186c3d235aa
-- role: document
-  source_path: tla/README.md
-  local_path: upstream/tla/README.md
+- source_path: tla/README.md
   sha256: 01036ec6b8380f4876a95c206ebe240d2eed96dc1bc7e4f3ad15b4663399b19b
-- role: config
-  source_path: tla/ii-migration/II_Migration.cfg
-  local_path: upstream/tla/ii-migration/II_Migration.cfg
+- source_path: tla/ii-migration/II_Migration.cfg
   sha256: e9b7640941aa1e438cc6df0165e49f0b3ee48f7218d86bc65e9be9557ad3a991
-- role: root
-  source_path: tla/ii-migration/II_Migration.tla
-  local_path: upstream/tla/ii-migration/II_Migration.tla
+- source_path: tla/ii-migration/II_Migration.tla
   sha256: 0cba1cee2a19b29a9b20adb68b37f8eb9b56f5b06f21f34b7bd777dbcbe026df
 curator_status: prompt_ready
-notes: Pinned source module import; prompt awaits a separate prose-sufficiency
-  audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

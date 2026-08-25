@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: asyncio-lock-canceled-waiter-bug
-prompt_version: '1.4'
 split: unassigned
-domain: concurrent
 category: mutual_exclusion_locks
 source_record:
-  source_id: imported-source
-  lineage: asyncio-lock-canceled-waiter-bug
   repository: https://github.com/Alexander-N/tla-specs
   commit: e17070a97205ced3b306bfb80268517781578b7c
   root: asyncio-lock/step2.tla
@@ -14,41 +9,21 @@ source_record:
   - asyncio-lock/step2.cfg
   documents:
   - asyncio-lock/README.md
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
-- role: document
-  source_path: asyncio-lock/README.md
-  local_path: upstream/asyncio-lock/README.md
+- source_path: asyncio-lock/README.md
   sha256: e776d96753cc1c13dc093d85496737c8a1efc0675c7a6d24f988c7075e506113
-- role: dependency
-  source_path: asyncio-lock/step1.tla
-  local_path: upstream/asyncio-lock/step1.tla
+- source_path: asyncio-lock/step1.tla
   sha256: ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999
-- role: config
-  source_path: asyncio-lock/step2.cfg
-  local_path: upstream/asyncio-lock/step2.cfg
+- source_path: asyncio-lock/step2.cfg
   sha256: 54a5e584a7eb1fdd8a793c22bc2c47215bd1523f0263dc7e0f5f02b94cab5ad1
-- role: root
-  source_path: asyncio-lock/step2.tla
-  local_path: upstream/asyncio-lock/step2.tla
+- source_path: asyncio-lock/step2.tla
   sha256: fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Concurrent-protocol candidate selected from the pinned source catalog.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: satisfied
-  task_definition: satisfied

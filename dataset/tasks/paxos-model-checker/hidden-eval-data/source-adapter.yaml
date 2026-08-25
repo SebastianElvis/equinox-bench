@@ -1,17 +1,9 @@
-schema_version: '1.0'
-source_module: MCPaxos
-wrapper_module: Solution
 constants:
 - a1
 - a2
 - a3
 - v1
 - v2
-variables:
-- V1
-- V2
-- V3
-- V4
 nullary_operator_overrides:
   None: None
 config_scope_operators:
@@ -26,15 +18,11 @@ exported_constant_substitutions:
   Acceptor: MCAcceptor
   Quorum: MCQuorum
   Value: MCValue
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_variables:
   maxBal: V1
   maxVBal: V2
   maxVal: V3
   msgs: V4
-source_actions: {}
 source_operators:
   IInv: O1
   ITypeOK: O2

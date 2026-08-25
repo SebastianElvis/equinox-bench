@@ -67,11 +67,11 @@ def test_a_derived_record_names_the_actions_that_tlc_reports(task_id: str) -> No
     package = ROOT / "dataset/tasks" / task_id
     record, _ = derive.derive_interface(package)
     actions = {
-        name.split("(", 1)[0] for name in record["interface"]["actions"]
+        name.split("(", 1)[0] for name in record["actions"]
     }
     assert actions, "the record must name at least one action"
     declared = actions.union(
-        name.split("(", 1)[0] for name in record["interface"]["operators"]
+        name.split("(", 1)[0] for name in record["operators"]
     )
 
     report = yaml.safe_load(
@@ -106,8 +106,7 @@ def test_a_derived_record_validates_against_the_public_schema() -> None:
 
     record, _ = derive.derive_interface(ROOT / "dataset/tasks/dining-philosophers")
     parsed = InterfaceRecord.model_validate(record)
-    assert parsed.task_id == "dining-philosophers"
-    assert parsed.interface.actions
+    assert parsed.actions
 
 
 def test_a_derived_record_includes_the_candidate_behavior_api() -> None:
@@ -115,5 +114,5 @@ def test_a_derived_record_includes_the_candidate_behavior_api() -> None:
         ROOT / "dataset/tasks/ccf-multi-node-consistency"
     )
 
-    assert "Init" in record["interface"]["operators"]
-    assert "Next" in record["interface"]["operators"]
+    assert "Init" in record["operators"]
+    assert "Next" in record["operators"]

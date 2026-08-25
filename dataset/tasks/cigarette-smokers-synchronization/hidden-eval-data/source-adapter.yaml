@@ -1,21 +1,9 @@
-schema_version: '1.0'
-source_module: APCigaretteSmokers
-wrapper_module: Solution
-constants:
-- Ingredients
-- Offers
-variables:
-- V1
-- V2
 config_scope_operators:
   IngredientsVal: '{"matches_OF_INGREDIENT", "paper_OF_INGREDIENT", "tobacco_OF_INGREDIENT"}'
   OffersVal: '{ IngredientsVal \ {i} : i \in IngredientsVal }'
 config_scope_substitutions:
   Ingredients: IngredientsVal
   Offers: OffersVal
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_variables:
   smokers: V2
   dealer: V1

@@ -1,47 +1,44 @@
-schema_version: '1.0'
-task_id: evolv-bft-byzantine-core
-interface:
-  constants:
-  - F
-  - MAX_BLOCKS
-  - N
-  - VIEWS
-  variables:
-  - blocks
-  - commitQC
-  - decided
-  - lockedQC
-  - tcs
-  - timeouts
-  - view
-  - votes
-  actions:
-  - AdvanceAfterQC(node)
-  - ByzPropose(byz, v)
-  - ByzVote(byz, v)
-  - Commit3Chain(node, v1, v2, v3)
-  - FastCommit2Chain(node, v1, v2)
-  - FormTC(v)
-  - HonestPropose(leader, v)
-  - HonestVote(node, v)
-  - SyncQC(node)
-  - SyncViewChange
-  - Timeout(node, v)
-  - UpdateLock(node, qc)
-  - ViewChange(node)
-  operators:
-  - ByzNodes
-  - FastPathThreshold
-  - HonestCommitPrefix
-  - HonestLockMonotonicity
-  - HonestNodes
-  - HonestSafety
-  - Init
-  - Liveness
-  - MaxHonestQCView
-  - Next
-  - Nodes
-  - QuorumSize
-  - SafeNode(node, b)
-  - Spec
-  - ViewSet
+constants:
+- F
+- MAX_BLOCKS
+- N
+- VIEWS
+variables:
+- blocks
+- commitQC
+- decided
+- lockedQC
+- tcs
+- timeouts
+- view
+- votes
+actions:
+- AdvanceAfterQC(node)
+- ByzPropose(byz, v)
+- ByzVote(byz, v)
+- Commit3Chain(node, v1, v2, v3)
+- FastCommit2Chain(node, v1, v2)
+- FormTC(v)
+- HonestPropose(leader, v)
+- HonestVote(node, v)
+- SyncQC(node)
+- SyncViewChange
+- Timeout(node, v)
+- UpdateLock(node, qc)
+- ViewChange(node)
+operators:
+- ByzNodes
+- FastPathThreshold
+- HonestCommitPrefix
+- HonestLockMonotonicity
+- HonestNodes
+- HonestSafety
+- Init
+- Liveness
+- MaxHonestQCView
+- Next
+- Nodes
+- QuorumSize
+- SafeNode(node, b)
+- Spec
+- ViewSet

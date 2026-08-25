@@ -28,6 +28,7 @@ from tla_agent_bench.models import DeclaredInterface
 from tla_toolkit.toolchain import TlaToolchain
 from tla_toolkit.semantics import Module
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     rewrite_source_as_candidate,
 )
@@ -39,7 +40,7 @@ from tla_agent_bench.evaluator.validation import (
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK = ROOT / "dataset/tasks/aiorwlock-current-production"
-FAITHFUL = ROOT / "examples/submissions/aiorwlock-current-production/direct"
+FAITHFUL = ROOT / "tests/fixtures/submissions/aiorwlock-current-production"
 
 
 def _toolchain() -> TlaToolchain:
@@ -76,7 +77,7 @@ def test_candidate_interface_sany_rejects_comment_only_required_name(
 ) -> None:
     interface = declared_interface(ROOT / "dataset/tasks/chang-roberts-election")
     source = (
-        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
+        ROOT / "tests/fixtures/submissions/chang-roberts-election/Solution.tla"
     ).read_text(encoding="utf-8")
     (tmp_path / "Solution.tla").write_text(
         source.replace("Safety == TypeOK", r"\* Safety == TypeOK"),
@@ -96,7 +97,7 @@ def test_candidate_interface_sany_rejects_wrong_action_arity(
 ) -> None:
     interface = declared_interface(ROOT / "dataset/tasks/chang-roberts-election")
     source = (
-        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
+        ROOT / "tests/fixtures/submissions/chang-roberts-election/Solution.tla"
     ).read_text(encoding="utf-8")
     source = source.replace("Start(n) ==", "Start(n, q) ==")
     (tmp_path / "Solution.tla").write_text(source, encoding="utf-8")
@@ -345,10 +346,7 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     ).read_text(encoding="utf-8")
     submission = tmp_path / "reference"
     submission.mkdir()
-    contract = load_model(
-        task_root / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(task_root)
     candidate_text = rewrite_source_as_candidate(source_text, contract)
     (submission / "Solution.tla").write_text(
         candidate_text, encoding="utf-8"
@@ -384,10 +382,7 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
         task_root
         / "upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla"
     ).read_text(encoding="utf-8")
-    contract = load_model(
-        task_root / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(task_root)
     submission = tmp_path / "reference-with-public-json"
     submission.mkdir()
     (submission / "Solution.tla").write_text(

@@ -1,221 +1,26 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 2de01cfa8a33edd32f2d9d246092a1fbb84af7a29bc53d7f98911b81f0691344
+  interface_sha256: add468c846e5e8a13d8b03ce5876c9aec60e695c769b45cc9c82ad28624eea24
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 38d0378191cfc6d22424e4e0c2a178ac89e752417511d1ef6b5a3d09ce4e6084
-  source_record_sha256: ad01184e0fc55ff41e24bde023211258c2a527c9334d90c492fbcbcb621b8b63
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/SingleLaneBridge/MC.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MC.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 4
-    operators: 6
-    variables: 2
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.13266666600247845
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/SingleLaneBridge/MC.tla
+  config: specifications/SingleLaneBridge/MC.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/SingleLaneBridge.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module SingleLaneBridge
-
-    Semantic processing of module TLC
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.13266666600247845
-  entry_module: MC.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/SingleLaneBridge.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module SingleLaneBridge
-
-    Semantic processing of module TLC
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: single-lane-bridge-coordination
-  valid: true
-task_id: single-lane-bridge-coordination
-tlc:
-- action_counts:
+  states_found: 20181
+  distinct_states: 3605
+  action_counts:
     EnterBridge: 4368
     Init: 1
     MoveInsideBridge: 1617
     MoveOutsideBridge: 11104
-  attempted: true
-  config: specifications/SingleLaneBridge/MC.cfg
-  distinct_states: 3605
-  duration_seconds: 1.2795937089831568
-  entry_module: specifications/SingleLaneBridge/MC.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 20181
-  stderr_tail: ''
-  stdout_tail: " col 28 to line 51, col 65 of module SingleLaneBridge: 1888\n  |line\
-    \ 51, col 52 to line 51, col 65 of module SingleLaneBridge: 2168\n  ||line 51,\
-    \ col 52 to line 51, col 52 of module SingleLaneBridge: 1872\n  ||line 51, col\
-    \ 58 to line 51, col 65 of module SingleLaneBridge: 1872\n  |line 51, col 37 to\
-    \ line 51, col 48 of module SingleLaneBridge: 3760\n  ||line 34, col 17 to line\
-    \ 34, col 55 of module SingleLaneBridge: 3760:5728\n  |||line 34, col 32 to line\
-    \ 34, col 53 of module SingleLaneBridge: 15040\n  |||line 34, col 25 to line 34,\
-    \ col 28 of module SingleLaneBridge: 3760\n  line 70, col 30 to line 70, col 54\
-    \ of module SingleLaneBridge: 7520\n  line 71, col 28 to line 71, col 80 of module\
-    \ SingleLaneBridge: 36424\n  |line 71, col 28 to line 71, col 38 of module SingleLaneBridge:\
-    \ 18952\n  |line 71, col 42 to line 71, col 80 of module SingleLaneBridge: 18952\n\
-    \  ||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 18952\n  |||line\
-    \ 40, col 25 to line 40, col 41 of module SingleLaneBridge: 18952\n  |||line 40,\
-    \ col 48 to line 40, col 67 of module SingleLaneBridge: 9476\n  |||line 40, col\
-    \ 74 to line 40, col 93 of module SingleLaneBridge: 9476\n  ||line 71, col 55\
-    \ to line 71, col 79 of module SingleLaneBridge: 18952\n  line 71, col 21 to line\
-    \ 71, col 24 of module SingleLaneBridge: 4960\n  line 72, col 12 to line 72, col\
-    \ 113 of module SingleLaneBridge: 4368\n  |line 72, col 24 to line 72, col 113\
-    \ of module SingleLaneBridge: 4368\n  ||line 72, col 26 to line 72, col 33 of\
-    \ module SingleLaneBridge: 4368\n  ||line 72, col 42 to line 72, col 111 of module\
-    \ SingleLaneBridge: 4368\n  ||line 72, col 73 to line 72, col 111 of module SingleLaneBridge:\
-    \ 4368\n  |||line 40, col 22 to line 40, col 93 of module SingleLaneBridge: 4368\n\
-    \  ||||line 40, col 25 to line 40, col 41 of module SingleLaneBridge: 4368\n \
-    \ ||||line 40, col 48 to line 40, col 67 of module SingleLaneBridge: 2184\n  ||||line\
-    \ 40, col 74 to line 40, col 93 of module SingleLaneBridge: 2184\n  |||line 72,\
-    \ col 86 to line 72, col 110 of module SingleLaneBridge: 4368\n  line 73, col\
-    \ 12 to line 73, col 59 of module SingleLaneBridge: 4368\n<Invariants line 88,\
-    \ col 1 to line 88, col 10 of module SingleLaneBridge>\n  line 90, col 5 to line\
-    \ 98, col 60 of module SingleLaneBridge: 3605\n  |line 90, col 8 to line 93, col\
-    \ 16 of module SingleLaneBridge: 3605\n  ||line 91, col 9 to line 93, col 16 of\
-    \ module SingleLaneBridge: 57680\n  |||line 91, col 9 to line 92, col 36 of module\
-    \ SingleLaneBridge: 57680\n  ||||line 91, col 12 to line 91, col 33 of module\
-    \ SingleLaneBridge: 57680\n  ||||line 92, col 12 to line 92, col 36 of module\
-    \ SingleLaneBridge: 8736\n  |||line 93, col 12 to line 93, col 16 of module SingleLaneBridge:\
-    \ 2184\n  ||line 90, col 19 to line 90, col 22 of module SingleLaneBridge: 3605\n\
-    \  |line 95, col 8 to line 95, col 58 of module SingleLaneBridge: 3605\n  ||line\
-    \ 95, col 8 to line 95, col 32 of module SingleLaneBridge: 3605\n  |||line 95,\
-    \ col 20 to line 95, col 31 of module SingleLaneBridge: 3605\n  ||||line 34, col\
-    \ 17 to line 34, col 55 of module SingleLaneBridge: 3605\n  |||||line 34, col\
-    \ 32 to line 34, col 53 of module SingleLaneBridge: 14420\n  |||||line 34, col\
-    \ 25 to line 34, col 28 of module SingleLaneBridge: 3605\n  ||line 95, col 36\
-    \ to line 95, col 58 of module SingleLaneBridge: 3605\n  |line 97, col 8 to line\
-    \ 98, col 60 of module SingleLaneBridge: 3605\n  ||line 98, col 9 to line 98,\
-    \ col 60 of module SingleLaneBridge: 14420\n  |||line 98, col 12 to line 98, col\
-    \ 59 of module SingleLaneBridge: 14420\n  ||||line 98, col 12 to line 98, col\
-    \ 33 of module SingleLaneBridge: 14420\n  ||||line 98, col 38 to line 98, col\
-    \ 59 of module SingleLaneBridge: 2184\n  ||line 97, col 23 to line 97, col 43\
-    \ of module SingleLaneBridge: 3605:28840\nEnd of statistics.\n20181 states generated,\
-    \ 3605 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 29.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 00s at (2026-08-12 20:25:51)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

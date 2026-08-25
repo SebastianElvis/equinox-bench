@@ -1,36 +1,33 @@
-schema_version: '1.0'
-task_id: kame-chunk-claim-publication
-interface:
-  constants:
-  - Speculative
-  variables:
-  - backoff
-  - claim
-  - myBase
-  - phase
-  actions:
-  - CasPost(p)
-  - CasPre(p)
-  - GiveUp(p)
-  - ScanChoose(p)
-  - WriteBackoffPre(p)
-  operators:
-  - BackoffConsistent
-  - CUof
-  - Done
-  - FREE
-  - Init
-  - LookupBase(u)
-  - LookupResolvesOwner
-  - MaxCU
-  - NUnits
-  - Next
-  - NoOverlap
-  - Procs
-  - Range(b, cu)
-  - RangeFree(b, cu)
-  - Spec
-  - Terminating
-  - TypeOK
-  - Units
-  - ValidBase(p, b)
+constants:
+- Speculative
+variables:
+- backoff
+- claim
+- myBase
+- phase
+actions:
+- CasPost(p)
+- CasPre(p)
+- GiveUp(p)
+- ScanChoose(p)
+- WriteBackoffPre(p)
+operators:
+- BackoffConsistent
+- CUof
+- Done
+- FREE
+- Init
+- LookupBase(u)
+- LookupResolvesOwner
+- MaxCU
+- NUnits
+- Next
+- NoOverlap
+- Procs
+- Range(b, cu)
+- RangeFree(b, cu)
+- Spec
+- Terminating
+- TypeOK
+- Units
+- ValidBase(p, b)

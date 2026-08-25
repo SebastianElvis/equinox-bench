@@ -1,20 +1,16 @@
-schema_version: '1.0'
-task_id: readers-writers-fifo
-interface:
-  constants: []
-  variables:
-  - readers
-  - writers
-  - waiting
-  actions:
-  - RequestRead(a)
-  - RequestWrite(a)
-  - Admit
-  - Finish(a)
-  operators:
-  - Init
-  - Next
-  - Spec
-  - TypeOK
-  - Safety
-  - Liveness
+variables:
+- readers
+- writers
+- waiting
+actions:
+- RequestRead(a)
+- RequestWrite(a)
+- Admit
+- Finish(a)
+operators:
+- Init
+- Next
+- Spec
+- TypeOK
+- Safety
+- Liveness

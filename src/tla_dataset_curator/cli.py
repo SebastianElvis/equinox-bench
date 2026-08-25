@@ -16,9 +16,7 @@ from .build_metadata import main as build_metadata
 from .build_probe import add_commands as add_build_probe_commands
 from .commands import add_commands as add_curation_commands
 from .rationales import main as sync_rationales
-from .sources.catalog import load_source_catalog
 from .sync_interfaces import main as sync_interfaces
-from .sync_properties import main as sync_properties
 from .validate_public_inputs import evaluation_task_ids, validate_selected
 
 
@@ -49,7 +47,6 @@ def _sync_all(*, check: bool) -> int:
     arguments = ["--check"] if check else []
     for run in (
         sync_interfaces,
-        sync_properties,
         sync_rationales,
         build_metadata,
     ):
@@ -72,10 +69,6 @@ def _parser() -> argparse.ArgumentParser:
 
     add_curation_commands(commands)
     add_build_probe_commands(commands)
-
-    commands.add_parser(
-        "list-sources", help="list the candidate source repositories"
-    )
 
     def add_source_options(command: argparse.ArgumentParser) -> None:
         command.add_argument("manifest", type=Path)
@@ -134,10 +127,6 @@ def main(argv: list[str] | None = None) -> int:
         # A curation command carries its own handler. See commands.py.
         if hasattr(args, "run"):
             return args.run(args)
-        if args.command == "list-sources":
-            catalog = load_source_catalog()
-            print(json.dumps(catalog.model_dump(mode="json"), indent=2))
-            return 0
         if args.command == "sync":
             return _sync_all(check=args.check)
         if args.command == "validate-source":

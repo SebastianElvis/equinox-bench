@@ -1,4 +1,3 @@
-import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -97,24 +96,6 @@ def test_control_image_requires_the_evaluator_code_digest(
     assert resolve_control_image("tla-agent-bench:local") == (
         f"tla-agent-bench:local@{image_id}",
         code_digest,
-        hashlib.sha256(
-            json.dumps(layers, separators=(",", ":")).encode("utf-8")
-        ).hexdigest(),
-        hashlib.sha256(
-            json.dumps(
-                {
-                    "architecture": "arm64",
-                    "config": {
-                        **config,
-                        "Labels": {EVALUATOR_CODE_LABEL: code_digest},
-                    },
-                    "os": "linux",
-                    "rootfs_layers": layers,
-                },
-                sort_keys=True,
-                separators=(",", ":"),
-            ).encode("utf-8")
-        ).hexdigest(),
     )
 
 

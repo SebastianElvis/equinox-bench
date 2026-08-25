@@ -33,7 +33,9 @@ def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
     package = tmp_path / "dataset/tasks/transaction-commit"
     files = {
         task.prompt_path: "A complete public prompt.\n",
-        TASK_INTERFACE.as_posix(): "interface: {}\n",
+        TASK_INTERFACE.as_posix(): (
+            "constants: []\nvariables: []\nactions: []\noperators: []\n"
+        ),
         SOURCE_ADAPTER.as_posix(): "source_variables: {state: V1}\n",
         BEHAVIOR_CONFIG.as_posix(): "CONSTANT Value = 1\n",
     }
@@ -53,7 +55,6 @@ def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
 
 def _record(package: Path, task: TaskSpec) -> TaskDefinitionReview:
     return TaskDefinitionReview(
-        task_id=task.task_id,
         verdict="not_satisfied",
         reason="prompt_not_self_contained",
         explanation="The prompt omits required observable meanings.",
@@ -136,7 +137,7 @@ def test_changed_source_record_makes_review_stale(tmp_path: Path) -> None:
     package, task = _package(tmp_path)
     record = _record(package, task)
     changed = task.model_copy(deep=True)
-    changed.source_record.lineage += "-changed"
+    changed.source_record.commit = "1" * 40
 
     assert not task_definition_review_is_current(record, package, changed)
 

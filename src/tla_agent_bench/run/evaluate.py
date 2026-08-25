@@ -22,7 +22,7 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Literal, Sequence
 
-from ..dataset import select_task_records
+from ..dataset import select_task_records, task_manifest_path
 from ..executor import REPOSITORY, AgentLimits, resolve_tool_jar
 from ..io import sha256_file
 from ..models import StrictModel
@@ -120,7 +120,10 @@ class _ManifestIndex:
     def get(self, task_id: str) -> str | None:
         if self._index is None:
             _, tasks = select_task_records(REPOSITORY, self._metadata_path)
-            self._index = {task.task_id: task.manifest_path for task in tasks}
+            self._index = {
+                task_id: task_manifest_path(task_id).as_posix()
+                for task_id, _ in tasks
+            }
         return self._index.get(task_id)
 
 

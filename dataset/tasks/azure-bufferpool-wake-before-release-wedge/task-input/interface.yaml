@@ -1,61 +1,58 @@
-schema_version: '1.0'
-task_id: azure-bufferpool-wake-before-release-wedge
-interface:
-  constants:
-  - Keys
-  - MaxCancels
-  - NONE
-  - P
-  - PreserveOnCancel
-  - ReleaseBeforeWake
-  - StripePages
-  - Tasks
-  variables:
-  - cancels
-  - freeCount
-  - holds
-  - ldr
-  - orphanPage
-  - parked
-  - slotPage
-  - ss
-  - st
-  - teePending
-  - tkey
-  - waitQ
-  actions:
-  - BecomeLeader(t)
-  - Done
-  - DrainOrphan(k)
-  - LeaderAcquire(t)
-  - LeaderCancel(t)
-  - LeaderFault(t)
-  - LeaderOk(t)
-  - NeedPgGrab(t)
-  - ParkSub(t)
-  - ReadDone(t)
-  - ReadError(t)
-  - ReadStart(t)
-  - RecycleIdle(k)
-  - RecycleSlot(k)
-  - Start(t)
-  - TeeWrite(k)
-  operators:
-  - Fairness
-  - Finished
-  - HoldsConsistent
-  - Init
-  - IsTerminal(k)
-  - LeaderConsistency
-  - Next
-  - OrphanedPages
-  - OwnedPages
-  - PageConservation
-  - SingleFlight
-  - Spec
-  - StateConstraint
-  - Symmetry
-  - TasksLeading(k)
-  - TeeSafety
-  - WaitQConsistent
-  - WaiterLiveness
+constants:
+- Keys
+- MaxCancels
+- NONE
+- P
+- PreserveOnCancel
+- ReleaseBeforeWake
+- StripePages
+- Tasks
+variables:
+- cancels
+- freeCount
+- holds
+- ldr
+- orphanPage
+- parked
+- slotPage
+- ss
+- st
+- teePending
+- tkey
+- waitQ
+actions:
+- BecomeLeader(t)
+- Done
+- DrainOrphan(k)
+- LeaderAcquire(t)
+- LeaderCancel(t)
+- LeaderFault(t)
+- LeaderOk(t)
+- NeedPgGrab(t)
+- ParkSub(t)
+- ReadDone(t)
+- ReadError(t)
+- ReadStart(t)
+- RecycleIdle(k)
+- RecycleSlot(k)
+- Start(t)
+- TeeWrite(k)
+operators:
+- Fairness
+- Finished
+- HoldsConsistent
+- Init
+- IsTerminal(k)
+- LeaderConsistency
+- Next
+- OrphanedPages
+- OwnedPages
+- PageConservation
+- SingleFlight
+- Spec
+- StateConstraint
+- Symmetry
+- TasksLeading(k)
+- TeeSafety
+- WaitQConsistent
+- WaiterLiveness

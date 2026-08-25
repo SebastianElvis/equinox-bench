@@ -1,162 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: c7fa91be8b2c6e6847e80d77eeb6aa2f049ae18d4a3931a90da4a6190fc8d723
+  interface_sha256: c08887c09c874624f5743eaeac9d03d1cf0aa11f69134919f43c202e17a98ff4
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 04890ac01151dd514b6c70fd099de5514b28b578f2a990bd3c50371766638fb0
-  source_record_sha256: 4470b3546e0bab76959517ac566ae657a65f5adea3643d7a3e5bd9df20281f7e
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    AliveRegister: 266
-    DrainPendingFree: 146
-    DropSnapshot: 675
-    Evict: 106
-    Publish: 675
-    Rebuild: 808
-    Write: 560
-    WriteFailAlloc: 653
-    WriteFailFree: 636
+parsing:
+- entry_module: EngineReclamation.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - AliveRegister
-  - DrainPendingFree
-  - DropSnapshot
-  - Evict
-  - Publish
-  - Rebuild
-  - Write
-  - WriteFailAlloc
-  - WriteFailFree
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 9
-    constants: 6
-    operators: 17
-    variables: 9
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.35575304203666747
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+  config: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/EngineReclamation.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module EngineReclamation
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.35575304203666747
-  entry_module: EngineReclamation.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/EngineReclamation.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module EngineReclamation
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: azure-engine-reclamation-recovery
-  valid: true
-task_id: azure-engine-reclamation-recovery
-tlc:
-- action_counts:
+  states_found: 4526
+  distinct_states: 808
+  action_counts:
     AliveRegister: 266
     DrainPendingFree: 146
     DropSnapshot: 675
@@ -167,71 +29,4 @@ tlc:
     Write: 560
     WriteFailAlloc: 653
     WriteFailFree: 636
-  attempted: true
-  config: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
-  distinct_states: 808
-  duration_seconds: 1.592254958115518
-  entry_module: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 4526
-  stderr_tail: ''
-  stdout_tail: "e 290, col 8 to line 290, col 25 of module EngineReclamation: 808\n\
-    \  line 291, col 8 to line 291, col 25 of module EngineReclamation: 808\n  line\
-    \ 292, col 8 to line 292, col 25 of module EngineReclamation: 808\n  line 293,\
-    \ col 8 to line 293, col 27 of module EngineReclamation: 808\n  line 294, col\
-    \ 8 to line 294, col 34 of module EngineReclamation: 808\n<NoUseAfterFree line\
-    \ 320, col 1 to line 320, col 14 of module EngineReclamation>\n  line 321, col\
-    \ 3 to line 323, col 46 of module EngineReclamation: 808\n  |line 322, col 5 to\
-    \ line 323, col 46 of module EngineReclamation: 1350\n  ||line 323, col 7 to line\
-    \ 323, col 46 of module EngineReclamation: 2700\n  |||line 323, col 7 to line\
-    \ 323, col 23 of module EngineReclamation: 2700\n  |||line 323, col 28 to line\
-    \ 323, col 46 of module EngineReclamation: 844\n  ||line 322, col 14 to line 322,\
-    \ col 16 of module EngineReclamation: 1350\n  |line 321, col 12 to line 321, col\
-    \ 22 of module EngineReclamation: 808\n<Conservation line 332, col 1 to line 332,\
-    \ col 12 of module EngineReclamation>\n  line 333, col 3 to line 334, col 26 of\
-    \ module EngineReclamation: 808\n<CommitBeforeFree line 342, col 1 to line 342,\
-    \ col 16 of module EngineReclamation>\n  line 343, col 3 to line 347, col 31 of\
-    \ module EngineReclamation: 808\n  |line 344, col 5 to line 347, col 31 of module\
-    \ EngineReclamation: 1616\n  ||line 344, col 5 to line 344, col 19 of module EngineReclamation:\
-    \ 1616\n  ||line 345, col 7 to line 347, col 31 of module EngineReclamation: 795\n\
-    \  |line 343, col 12 to line 343, col 14 of module EngineReclamation: 808\n<RebuildSoundness\
-    \ line 355, col 1 to line 355, col 16 of module EngineReclamation>\n  line 356,\
-    \ col 3 to line 359, col 28 of module EngineReclamation: 808\n  |line 356, col\
-    \ 3 to line 356, col 14 of module EngineReclamation: 808\n  |line 357, col 18\
-    \ to line 357, col 32 of module EngineReclamation: 8\n  ||line 107, col 17 to\
-    \ line 107, col 45 of module EngineReclamation: 8\n  |||line 107, col 17 to line\
-    \ 107, col 36 of module EngineReclamation: 8\n  ||||line 107, col 19 to line 107,\
-    \ col 22 of module EngineReclamation: 16\n  ||||line 107, col 32 to line 107,\
-    \ col 34 of module EngineReclamation: 8\n  |||line 107, col 40 to line 107, col\
-    \ 45 of module EngineReclamation: 8\n  ||line 357, col 28 to line 357, col 31\
-    \ of module EngineReclamation: 8\n  |line 358, col 7 to line 359, col 28 of module\
-    \ EngineReclamation: 8\n<AliveBeforePublish line 368, col 1 to line 368, col 18\
-    \ of module EngineReclamation>\n  line 369, col 3 to line 369, col 44 of module\
-    \ EngineReclamation: 808\n  |line 369, col 24 to line 369, col 44 of module EngineReclamation:\
-    \ 675\n  ||line 369, col 24 to line 369, col 28 of module EngineReclamation: 675\n\
-    \  ||line 369, col 34 to line 369, col 44 of module EngineReclamation: 675\n \
-    \ |||line 115, col 16 to line 115, col 44 of module EngineReclamation: 675\n \
-    \ ||||line 115, col 18 to line 115, col 22 of module EngineReclamation: 1259\n\
-    \  ||||line 115, col 32 to line 115, col 42 of module EngineReclamation: 675\n\
-    \  |line 369, col 12 to line 369, col 20 of module EngineReclamation: 808\n<WriteFailIsolation\
-    \ line 378, col 1 to line 378, col 18 of module EngineReclamation>\n  line 379,\
-    \ col 3 to line 382, col 23 of module EngineReclamation: 808\n  |line 380, col\
-    \ 5 to line 382, col 23 of module EngineReclamation: 636\n  ||line 380, col 8\
-    \ to line 380, col 18 of module EngineReclamation: 636\n  ||line 381, col 8 to\
-    \ line 381, col 34 of module EngineReclamation: 636\n  |||line 381, col 23 to\
-    \ line 381, col 34 of module EngineReclamation: 1272\n  |||line 381, col 17 to\
-    \ line 381, col 19 of module EngineReclamation: 636\n  ||line 382, col 8 to line\
-    \ 382, col 23 of module EngineReclamation: 636\n  |line 379, col 12 to line 379,\
-    \ col 18 of module EngineReclamation: 808\nEnd of statistics.\n4526 states generated,\
-    \ 808 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 14.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 01s at (2026-08-02 08:56:44)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

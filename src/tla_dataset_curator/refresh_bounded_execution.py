@@ -9,7 +9,11 @@ import yaml
 
 from tla_agent_bench.run.scheduler import map_ordered
 from tla_agent_bench.task_package import BOUNDED_EXECUTION, TASK_MANIFEST
-from tla_agent_bench.tla.probe import pinned_toolchain, smoke_task
+from tla_agent_bench.tla.probe import (
+    pinned_toolchain,
+    smoke_task,
+    source_execution_receipt,
+)
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
@@ -53,7 +57,8 @@ def run(args: argparse.Namespace) -> int:
             return False
         record = task_root / BOUNDED_EXECUTION
         record.write_text(
-            yaml.safe_dump(result, sort_keys=True), encoding="utf-8"
+            yaml.safe_dump(source_execution_receipt(result), sort_keys=False),
+            encoding="utf-8",
         )
         task_passed = result["diagnostic_passed"] is True
         print(f"{task_root.name}: {'pass' if task_passed else 'fail'}", flush=True)

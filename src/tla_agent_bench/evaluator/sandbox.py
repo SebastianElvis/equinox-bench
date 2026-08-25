@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import subprocess
@@ -53,8 +52,8 @@ def resolve_evaluator_image(image: str) -> str:
     return f"{name}@{image_id}"
 
 
-def resolve_control_image(image: str) -> tuple[str, str, str, str]:
-    """Resolve an image and return its code, rootfs, and runtime digests."""
+def resolve_control_image(image: str) -> tuple[str, str]:
+    """Resolve an image and return its immutable ID and code digest."""
 
     try:
         process = subprocess.run(
@@ -81,8 +80,6 @@ def resolve_control_image(image: str) -> tuple[str, str, str, str]:
         raise SandboxFailure("cannot inspect the evaluator image")
     image_id = inspected.get("Id")
     config = inspected.get("Config")
-    rootfs = inspected.get("RootFS")
-    layers = rootfs.get("Layers") if isinstance(rootfs, dict) else None
     labels = config.get("Labels") if isinstance(config, dict) else None
     code_digest = (
         labels.get(EVALUATOR_CODE_LABEL) if isinstance(labels, dict) else None
@@ -94,38 +91,8 @@ def resolve_control_image(image: str) -> tuple[str, str, str, str]:
         or re.fullmatch(r"[0-9a-f]{64}", code_digest) is None
     ):
         raise SandboxFailure("evaluator image has no evaluator-code digest")
-    if not isinstance(layers, list) or not layers or not all(
-        isinstance(layer, str) and _IMAGE_ID.fullmatch(layer)
-        for layer in layers
-    ):
-        raise SandboxFailure("evaluator image has invalid rootfs layers")
-    rootfs_sha256 = hashlib.sha256(
-        json.dumps(layers, separators=(",", ":")).encode("utf-8")
-    ).hexdigest()
-    normalized_config = dict(config)
-    normalized_labels = dict(labels)
-    normalized_labels.pop("org.opencontainers.image.revision", None)
-    normalized_config["Labels"] = normalized_labels
-    runtime_record = {
-        "architecture": inspected.get("Architecture"),
-        "config": normalized_config,
-        "os": inspected.get("Os"),
-        "rootfs_layers": layers,
-    }
-    if not all(
-        isinstance(runtime_record[name], str)
-        for name in ("architecture", "os")
-    ):
-        raise SandboxFailure("evaluator image has no platform attestation")
-    runtime_sha256 = hashlib.sha256(
-        json.dumps(
-            runtime_record,
-            sort_keys=True,
-            separators=(",", ":"),
-        ).encode("utf-8")
-    ).hexdigest()
     name = image.split("@", maxsplit=1)[0]
-    return f"{name}@{image_id}", code_digest, rootfs_sha256, runtime_sha256
+    return f"{name}@{image_id}", code_digest
 
 
 def total_evaluator_timeout_seconds(

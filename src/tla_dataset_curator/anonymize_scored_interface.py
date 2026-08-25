@@ -8,10 +8,10 @@ from pathlib import Path
 
 import yaml
 
+from tla_agent_bench.models import InterfaceRecord
 from tla_agent_bench.task_package import (
     SOURCE_ADAPTER,
     TASK_INTERFACE,
-    TASK_MANIFEST,
     TASK_PROMPT,
 )
 
@@ -56,11 +56,6 @@ def _replace_code_identifiers(text: str, aliases: dict[str, str]) -> str:
         return f"`{body}`"
 
     return CODE_SPAN.sub(replace_span, text)
-
-
-def _bump_prompt_version(manifest: dict) -> None:
-    major, minor = str(manifest["prompt_version"]).split(".", maxsplit=1)
-    manifest["prompt_version"] = f"{major}.{int(minor) + 1}"
 
 
 def _interface_fields(interface: dict) -> dict[str, list[str]]:
@@ -123,13 +118,15 @@ def _synchronize_observable_section(prompt: str, interface: dict) -> str:
     return replaced
 
 
-def _read_interface(interface_path: Path, manifest: dict) -> tuple[dict | None, dict]:
-    """Read the file or inline shape of one public interface."""
+def _read_interface(interface_path: Path) -> dict:
+    """Read the public interface."""
 
-    if interface_path.is_file():
-        record = yaml.safe_load(interface_path.read_text(encoding="utf-8"))
-        return record, record["interface"]
-    return None, manifest["observable"]
+    if not interface_path.is_file():
+        raise ValueError("task has no public interface")
+    payload = yaml.safe_load(interface_path.read_text(encoding="utf-8"))
+    return InterfaceRecord.model_validate(payload).model_dump(
+        mode="json", exclude_defaults=True
+    )
 
 
 def _split_signatures(value: str) -> list[str]:
@@ -345,12 +342,10 @@ def validate_public_prompt_interface(
     """Check public interface agreement and reject private source aliases."""
 
     interface_path = task_root / TASK_INTERFACE
-    manifest_path = task_root / TASK_MANIFEST
     contract_path = task_root / SOURCE_ADAPTER
     prompt_path = task_root / TASK_PROMPT
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
-    _, interface = _read_interface(interface_path, manifest)
+    interface = _read_interface(interface_path)
     _validate_behavior_entry_points(interface, contract)
     prompt = prompt_path.read_text(encoding="utf-8")
     section_match = OBSERVABLE_SECTION.search(prompt)
@@ -389,13 +384,11 @@ def repair(task_root: Path) -> dict[str, dict[str, str]]:
     """Repair the prompt of a task that already has public aliases."""
 
     interface_path = task_root / TASK_INTERFACE
-    manifest_path = task_root / TASK_MANIFEST
     contract_path = task_root / SOURCE_ADAPTER
     prompt_path = task_root / TASK_PROMPT
 
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
-    _, interface = _read_interface(interface_path, manifest)
+    interface = _read_interface(interface_path)
     aliases = {
         "variables": dict(contract.get("source_variables") or {}),
         "actions": dict(contract.get("source_actions") or {}),
@@ -415,47 +408,25 @@ def repair(task_root: Path) -> dict[str, dict[str, str]]:
     prompt = _synchronize_observable_section(prompt, interface)
     if prompt != old_prompt:
         prompt_path.write_text(prompt, encoding="utf-8")
-        _bump_prompt_version(manifest)
-        manifest_path.write_text(
-            yaml.safe_dump(manifest, sort_keys=False, width=100),
-            encoding="utf-8",
-        )
     validate_public_prompt_interface(task_root)
     return aliases
 
 
 def anonymize(task_root: Path) -> dict[str, dict[str, str]]:
     interface_path = task_root / TASK_INTERFACE
-    manifest_path = task_root / TASK_MANIFEST
     contract_path = task_root / SOURCE_ADAPTER
     prompt_path = task_root / TASK_PROMPT
 
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
     if any(
         contract.get(field)
         for field in ("source_variables", "source_actions", "source_operators")
     ):
         raise ValueError(f"task already has source variable aliases: {task_root}")
-    record, interface = _read_interface(interface_path, manifest)
-    if record is not None:
-        variable_names = list(interface.get("variables", []))
-        action_signatures = list(interface.get("actions", []))
-        operator_signatures = list(interface.get("operators", []))
-    else:
-        record = None
-        observable = manifest["observable"]
-        variable_names = [item["name"] for item in observable["variables"]]
-        action_signatures = [
-            item["name"]
-            + (
-                "(" + ", ".join(item.get("parameters", [])) + ")"
-                if item.get("parameters")
-                else ""
-            )
-            for item in observable.get("actions", [])
-        ]
-        operator_signatures = list(observable.get("required_operators", []))
+    interface = _read_interface(interface_path)
+    variable_names = list(interface.get("variables", []))
+    action_signatures = list(interface.get("actions", []))
+    operator_signatures = list(interface.get("operators", []))
 
     variable_aliases = {
         name: f"V{index}" for index, name in enumerate(variable_names, start=1)
@@ -499,28 +470,20 @@ def anonymize(task_root: Path) -> dict[str, dict[str, str]]:
         operator_aliases[name] = alias
         rendered_operators.append(alias + (match.group("parameters") or ""))
 
-    if record is not None:
-        interface["variables"] = list(variable_aliases.values())
-        interface["actions"] = rendered_actions
-        interface["operators"] = rendered_operators
-        interface_path.write_text(
-            yaml.safe_dump(record, sort_keys=False, width=100),
-            encoding="utf-8",
-        )
-    else:
-        for item in manifest["observable"]["variables"]:
-            item["name"] = variable_aliases[item["name"]]
-        for item in manifest["observable"].get("actions", []):
-            item["name"] = action_aliases[item["name"]]
-        manifest["observable"]["required_operators"] = [
-            operator_aliases.get(name, name)
-            for name in manifest["observable"].get("required_operators", [])
-        ]
+    interface["variables"] = list(variable_aliases.values())
+    interface["actions"] = rendered_actions
+    interface["operators"] = rendered_operators
+    interface = InterfaceRecord.model_validate(interface).model_dump(
+        mode="json", exclude_defaults=True
+    )
+    interface_path.write_text(
+        yaml.safe_dump(interface, sort_keys=False, width=100),
+        encoding="utf-8",
+    )
 
     source_variables = {
-        source: variable_aliases[source] for source in contract["variables"]
+        source: variable_aliases[source] for source in variable_names
     }
-    contract["variables"] = list(variable_aliases.values())
     contract["source_variables"] = source_variables
     contract["source_actions"] = action_aliases
     contract["source_operators"] = operator_aliases
@@ -539,11 +502,6 @@ def anonymize(task_root: Path) -> dict[str, dict[str, str]]:
     prompt = _synchronize_observable_section(prompt, interface)
     prompt_path.write_text(prompt, encoding="utf-8")
 
-    _bump_prompt_version(manifest)
-    manifest_path.write_text(
-        yaml.safe_dump(manifest, sort_keys=False, width=100),
-        encoding="utf-8",
-    )
     validate_public_prompt_interface(task_root)
     return {
         "variables": variable_aliases,

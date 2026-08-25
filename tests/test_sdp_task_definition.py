@@ -24,9 +24,6 @@ def test_sdp_negative_review_binds_the_current_task_definition() -> None:
     review = yaml.safe_load(REVIEW.read_text(encoding="utf-8"))
     inputs = review["inputs"]
 
-    assert review["schema_version"] == "1.0"
-    assert review["kind"] == "task_definition_review"
-    assert review["task_id"] == task.task_id
     assert review["verdict"] == "not_satisfied"
     assert review["reason"] == "prompt_not_self_contained"
     assert review["explanation"]

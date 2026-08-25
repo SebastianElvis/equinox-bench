@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
@@ -41,9 +40,7 @@ from tla_agent_bench.dataset import (  # noqa: E402
     FileRecord,
     PropertyName,
     PropertyObservation,
-    PropertyStateCounts,
     TaskPropertyRecord,
-    declared_property_map,
 )
 
 
@@ -126,42 +123,38 @@ def _bounded_execution(package: Path, task: TaskSpec) -> PropertyObservation:
             "the bounded execution record does not match the current package records",
             report,
         )
-    if payload.get("execution_attempted") is not True:
+    executions = payload.get("executions")
+    if not isinstance(executions, list) or not any(
+        isinstance(item, dict)
+        and isinstance(item.get("passed"), bool)
+        and item.get("reason") is None
+        for item in executions
+    ):
         return _observation(
             DatasetPropertyState.NOT_SATISFIED,
             "the pinned source executed no finite configuration",
             report,
         )
-    # The reachability check reads the observable interface. Without that file
-    # the run measured no declared action, so the record shows a bounded
-    # execution that no interface constrains. That is an unmeasured task, not a
-    # refuted one, and it must not pass on the strength of the checks that ran.
-    reachability = payload.get("required_action_reachability")
-    if (
-        isinstance(reachability, dict)
-        and reachability.get("reason") == "observable_interface_missing"
-    ):
+    interface_result = payload.get("interface_result")
+    if interface_result == "unmeasured":
         return _observation(
             DatasetPropertyState.UNKNOWN,
-            "the observable interface is missing, so the bounded execution "
-            "reached no declared action",
+            "the bounded execution did not check the observable interface",
             report,
         )
-    if payload.get("diagnostic_passed") is True:
+    processes = payload.get("parsing", []) + executions
+    if all(
+        isinstance(item, dict) and item.get("passed") is True
+        for item in processes
+    ) and interface_result == "passed":
         return _observation(
             DatasetPropertyState.SATISFIED,
             "the pinned source passed its recorded bounded execution",
             report,
         )
-    if payload.get("diagnostic_passed") is False:
-        return _observation(
-            DatasetPropertyState.NOT_SATISFIED,
-            "the recorded bounded execution did not pass",
-            report,
-        )
     return _observation(
-        DatasetPropertyState.UNKNOWN,
-        "the bounded execution report has no final result",
+        DatasetPropertyState.NOT_SATISFIED,
+        "the recorded bounded execution did not pass",
         report,
     )
 
@@ -186,15 +179,9 @@ def _bounded_behavior_comparison(
         raise ValueError(
             f"the bounded behavior comparison report is not a mapping: {report}"
         )
-    if payload.get("schema_version") != "3.0":
-        return _observation(
-            DatasetPropertyState.UNKNOWN,
-            "the bounded behavior comparison uses a legacy evidence schema",
-            report,
-        )
     record = BoundedBehaviorComparisonRecord.model_validate(payload)
     try:
-        current = record_is_current(record, package, task, repository=ROOT)
+        current = record_is_current(record, package, task)
     except (OSError, ValueError):
         current = False
     if not current:
@@ -255,7 +242,7 @@ def _task_definition(package: Path, task: TaskSpec) -> PropertyObservation:
             "the ready task prompt is missing",
             manifest,
         )
-    if task.observable is None and not interface.is_file():
+    if not interface.is_file():
         return _observation(
             DatasetPropertyState.UNKNOWN,
             "the observable interface is missing",
@@ -317,56 +304,21 @@ def derive_properties(
     }
 
 
-def _task_record(manifest: Path) -> TaskPropertyRecord:
-    raw = yaml.safe_load(manifest.read_text(encoding="utf-8"))
-    if "dataset_properties" not in raw:
-        raise ValueError(f"{manifest.relative_to(ROOT)} lacks dataset_properties")
+def _task_record(manifest: Path) -> tuple[str, TaskPropertyRecord]:
     task = load_model(manifest, TaskSpec)
-    properties = derive_properties(package_root_from_manifest(manifest), task)
-    declared = declared_property_map(task.dataset_properties)
-    observed = {name: observation.state for name, observation in properties.items()}
-    if declared != observed:
-        differences = ", ".join(
-            (
-                f"{name.value}: declared={declared[name].value}, "
-                f"observed={observed[name].value}"
-            )
-            for name in PropertyName
-            if declared[name] is not observed[name]
-        )
-        raise ValueError(
-            f"{manifest.relative_to(ROOT)} dataset_properties differ from records: "
-            f"{differences}"
-        )
-    return TaskPropertyRecord(
-        task_id=task.task_id,
-        manifest_path=manifest.relative_to(ROOT).as_posix(),
+    observations = derive_properties(package_root_from_manifest(manifest), task)
+    return task.task_id, TaskPropertyRecord(
         manifest_sha256=sha256_file(manifest),
-        domain=task.domain,
-        category=task.category,
-        split=task.split,
-        has_liveness=task.has_liveness,
-        properties=properties,
+        properties={name: observation.state for name, observation in observations.items()},
     )
 
 
 def build_metadata(root: Path = ROOT) -> DatasetMetadata:
-    records = [
+    records = dict(
         _task_record(path)
         for path in task_manifests(root / "dataset" / "tasks")
-    ]
-    summary = {}
-    for name in PropertyName:
-        counts = Counter(record.properties[name].state for record in records)
-        summary[name] = PropertyStateCounts(
-            **{state.value: counts[state] for state in DatasetPropertyState}
-        )
-    return DatasetMetadata(
-        dataset_version="task-properties-v1",
-        property_names=list(PropertyName),
-        summary=summary,
-        tasks=records,
     )
+    return DatasetMetadata(tasks=records)
 
 
 def render_metadata(metadata: DatasetMetadata) -> str:
