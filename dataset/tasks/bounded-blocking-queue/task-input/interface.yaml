@@ -1,28 +1,25 @@
-schema_version: '1.0'
-task_id: bounded-blocking-queue
-interface:
-  constants:
-  - BufCapacity
-  - Consumers
-  - Producers
-  variables:
-  - V1
-  - V2
-  actions:
-  - A1(t)
-  - A2(t, d)
-  operators:
-  - Init
-  - Next
-  - O1
-  - O10
-  - O11(t)
-  - O2
-  - O3
-  - O4
-  - O5(P)
-  - O6(Others)
-  - O7
-  - O8
-  - O9
-  - Spec
+constants:
+- BufCapacity
+- Consumers
+- Producers
+variables:
+- V1
+- V2
+actions:
+- A1(t)
+- A2(t, d)
+operators:
+- Init
+- Next
+- O1
+- O10
+- O11(t)
+- O2
+- O3
+- O4
+- O5(P)
+- O6(Others)
+- O7
+- O8
+- O9
+- Spec

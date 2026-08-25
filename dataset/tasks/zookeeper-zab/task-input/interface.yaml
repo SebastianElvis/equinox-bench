@@ -1,179 +1,176 @@
-schema_version: '1.0'
-task_id: zookeeper-zab
-interface:
-  constants:
-  - ACK
-  - ACKEPOCH
-  - ACKLD
-  - BROADCAST
-  - CEPOCH
-  - COMMIT
-  - COMMITLD
-  - DISCOVERY
-  - ELECTION
-  - FOLLOWING
-  - LEADING
-  - LOOKING
-  - NEWEPOCH
-  - NEWLEADER
-  - PROPOSE
-  - Parameters
-  - SYNCHRONIZATION
-  - Server
-  variables:
-  - acceptedEpoch
-  - ackeRecv
-  - ackldRecv
-  - cepochRecv
-  - connectInfo
-  - currentEpoch
-  - epochLeader
-  - history
-  - lastCommitted
-  - leaderOracle
-  - learners
-  - msgs
-  - proposalMsgsLog
-  - recorder
-  - sendCounter
-  - state
-  - violatedInvariants
-  - zabState
-  actions:
-  - ConnectAndFollowerSendCEPOCH(i, j)
-  - FilterNonexistentMessage(i)
-  - FollowLeader(i)
-  - FollowerProcessCOMMIT(i, j)
-  - FollowerProcessCOMMITLD(i, j)
-  - FollowerProcessNEWEPOCH(i, j)
-  - FollowerProcessNEWLEADER(i, j)
-  - FollowerProcessPROPOSE(i, j)
-  - LeaderBroadcastPROPOSE(i)
-  - LeaderProcessACK(i, j)
-  - LeaderProcessACKEPOCH(i, j)
-  - LeaderProcessACKLD(i, j)
-  - LeaderProcessCEPOCH(i, j)
-  - LeaderProcessRequest(i)
-  - Restart(i)
-  - Timeout(i, j)
-  - UpdateLeader(i)
-  operators:
-  - AckeRecvBecomeQuorum(i)
-  - AckeRecvQuorumFormed(i)
-  - AckldRecvBecomeQuorum(i)
-  - AckldRecvQuorumFormed(i)
-  - Agreement
-  - Broadcast(i, m)
-  - CepochRecvBecomeQuorum(i)
-  - CepochRecvQuorumFormed(i)
-  - CheckEpoch
-  - CheckParameterHelper(n, p, Comp)
-  - CheckParameterLimit(n, p)
-  - CheckRestart
-  - CheckStateConstraints
-  - CheckTimeout
-  - CheckTransactionNum
-  - Clean(i, j)
-  - CleanInputBuffer(S)
-  - CurrentCounter(i)
-  - DetermineInitialHistory(i)
-  - DetermineNewEpoch(i)
-  - Discard(i, j)
-  - DiscardAndBroadcast(i, j, m)
-  - DiscardAndBroadcastCOMMITLD(i, j, m)
-  - DiscardAndBroadcastNEWEPOCH(i, j, m)
-  - DiscardAndBroadcastNEWLEADER(i, j, m)
-  - EpochPrecedeInTxn(txn1, txn2)
-  - FollowerShutdown(i)
-  - GetParameter(p)
-  - GetRecorder(p)
-  - GlobalPrimaryOrder
-  - HasLeader(i)
-  - HasNoLeader(i)
-  - IncZxid(s, zxid)
-  - Init
-  - InitAcksid(i, his)
-  - InitAcksidHelper(txns, src)
-  - InitElectionVars
-  - InitFollowerVars
-  - InitLeaderVars
-  - InitMsgVars
-  - InitRecorder
-  - InitServerVars
-  - InitVerifyVars
-  - Integrity
-  - IsFollower(s)
-  - IsLeader(s)
-  - IsLooking(s)
-  - IsMyLeader(i, j)
-  - IsMyLearner(i, j)
-  - IsNextZxid(curZxid, nextZxid)
-  - IsQuorum(s)
-  - LastAckIndexFromFollower(i, j)
-  - LastZxid(i)
-  - LastZxidOfHistory(his)
-  - LeaderShutdown(i)
-  - LeaderTryToCommit(s, index, zxid, newTxn, follower)
-  - Leadership1
-  - Leadership2
-  - LocalPrimaryOrder
-  - MAXEPOCH
-  - Maximum(S)
-  - Minimum(S)
-  - MoreResentOrEqual(ss1, ss2)
-  - Next
-  - NullPoint
-  - PendingACK(i, j)
-  - PendingACKEPOCH(i, j)
-  - PendingACKLD(i, j)
-  - PendingCEPOCH(i, j)
-  - PendingCOMMIT(i, j)
-  - PendingCOMMITLD(i, j)
-  - PendingNEWEPOCH(i, j)
-  - PendingNEWLEADER(i, j)
-  - PendingPROPOSE(i, j)
-  - PrefixConsistency
-  - PrimaryIntegrity
-  - Quorums
-  - RecorderGetHelper(m)
-  - RecorderGetRestart
-  - RecorderGetTimeout
-  - RecorderIncHelper(m)
-  - RecorderIncRestart
-  - RecorderIncTimeout
-  - RecorderSetFailure(pc)
-  - RecorderSetMaxEpoch(pc)
-  - RecorderSetPc(pc)
-  - RecorderSetRequests(pc)
-  - RecorderSetTransactionNum(pc)
-  - RemoveAckeRecv(set, sid)
-  - RemoveAckldRecv(set, sid)
-  - RemoveCepochRecv(set, sid)
-  - RemoveLearner(i, j)
-  - Reply(i, j, m)
-  - Send(i, j, m)
-  - SetPacketsForChecking(set, src, ep, his, cur, end)
-  - ShouldNotBeTriggered
-  - Spec
-  - SwitchToFollower(i)
-  - SwitchToLeader(i)
-  - TotalOrder
-  - TxnEqual(txn1, txn2)
-  - TxnZxidEqual(txn, z)
-  - UnchangeRecorder
-  - UpdateAckeRecv(oldSet, sid, peerEpoch, peerHistory)
-  - UpdateAckldRecv(oldSet, sid)
-  - UpdateAcksid(his, target, endZxid)
-  - UpdateAcksidHelper(txns, target, endZxid)
-  - UpdateCepochRecv(oldSet, sid, peerEpoch)
-  - UpdateRecorder(pc)
-  - ZxidCompare(zxid1, zxid2)
-  - ZxidEqual(zxid1, zxid2)
-  - ZxidToIndex(his, zxid)
-  - ZxidToIndexHelper(his, zxid, cur, appeared)
-  - electionVars
-  - followerVars
-  - leaderVars
-  - msgVars
-  - serverVars
-  - verifyVars
+constants:
+- ACK
+- ACKEPOCH
+- ACKLD
+- BROADCAST
+- CEPOCH
+- COMMIT
+- COMMITLD
+- DISCOVERY
+- ELECTION
+- FOLLOWING
+- LEADING
+- LOOKING
+- NEWEPOCH
+- NEWLEADER
+- PROPOSE
+- Parameters
+- SYNCHRONIZATION
+- Server
+variables:
+- acceptedEpoch
+- ackeRecv
+- ackldRecv
+- cepochRecv
+- connectInfo
+- currentEpoch
+- epochLeader
+- history
+- lastCommitted
+- leaderOracle
+- learners
+- msgs
+- proposalMsgsLog
+- recorder
+- sendCounter
+- state
+- violatedInvariants
+- zabState
+actions:
+- ConnectAndFollowerSendCEPOCH(i, j)
+- FilterNonexistentMessage(i)
+- FollowLeader(i)
+- FollowerProcessCOMMIT(i, j)
+- FollowerProcessCOMMITLD(i, j)
+- FollowerProcessNEWEPOCH(i, j)
+- FollowerProcessNEWLEADER(i, j)
+- FollowerProcessPROPOSE(i, j)
+- LeaderBroadcastPROPOSE(i)
+- LeaderProcessACK(i, j)
+- LeaderProcessACKEPOCH(i, j)
+- LeaderProcessACKLD(i, j)
+- LeaderProcessCEPOCH(i, j)
+- LeaderProcessRequest(i)
+- Restart(i)
+- Timeout(i, j)
+- UpdateLeader(i)
+operators:
+- AckeRecvBecomeQuorum(i)
+- AckeRecvQuorumFormed(i)
+- AckldRecvBecomeQuorum(i)
+- AckldRecvQuorumFormed(i)
+- Agreement
+- Broadcast(i, m)
+- CepochRecvBecomeQuorum(i)
+- CepochRecvQuorumFormed(i)
+- CheckEpoch
+- CheckParameterHelper(n, p, Comp)
+- CheckParameterLimit(n, p)
+- CheckRestart
+- CheckStateConstraints
+- CheckTimeout
+- CheckTransactionNum
+- Clean(i, j)
+- CleanInputBuffer(S)
+- CurrentCounter(i)
+- DetermineInitialHistory(i)
+- DetermineNewEpoch(i)
+- Discard(i, j)
+- DiscardAndBroadcast(i, j, m)
+- DiscardAndBroadcastCOMMITLD(i, j, m)
+- DiscardAndBroadcastNEWEPOCH(i, j, m)
+- DiscardAndBroadcastNEWLEADER(i, j, m)
+- EpochPrecedeInTxn(txn1, txn2)
+- FollowerShutdown(i)
+- GetParameter(p)
+- GetRecorder(p)
+- GlobalPrimaryOrder
+- HasLeader(i)
+- HasNoLeader(i)
+- IncZxid(s, zxid)
+- Init
+- InitAcksid(i, his)
+- InitAcksidHelper(txns, src)
+- InitElectionVars
+- InitFollowerVars
+- InitLeaderVars
+- InitMsgVars
+- InitRecorder
+- InitServerVars
+- InitVerifyVars
+- Integrity
+- IsFollower(s)
+- IsLeader(s)
+- IsLooking(s)
+- IsMyLeader(i, j)
+- IsMyLearner(i, j)
+- IsNextZxid(curZxid, nextZxid)
+- IsQuorum(s)
+- LastAckIndexFromFollower(i, j)
+- LastZxid(i)
+- LastZxidOfHistory(his)
+- LeaderShutdown(i)
+- LeaderTryToCommit(s, index, zxid, newTxn, follower)
+- Leadership1
+- Leadership2
+- LocalPrimaryOrder
+- MAXEPOCH
+- Maximum(S)
+- Minimum(S)
+- MoreResentOrEqual(ss1, ss2)
+- Next
+- NullPoint
+- PendingACK(i, j)
+- PendingACKEPOCH(i, j)
+- PendingACKLD(i, j)
+- PendingCEPOCH(i, j)
+- PendingCOMMIT(i, j)
+- PendingCOMMITLD(i, j)
+- PendingNEWEPOCH(i, j)
+- PendingNEWLEADER(i, j)
+- PendingPROPOSE(i, j)
+- PrefixConsistency
+- PrimaryIntegrity
+- Quorums
+- RecorderGetHelper(m)
+- RecorderGetRestart
+- RecorderGetTimeout
+- RecorderIncHelper(m)
+- RecorderIncRestart
+- RecorderIncTimeout
+- RecorderSetFailure(pc)
+- RecorderSetMaxEpoch(pc)
+- RecorderSetPc(pc)
+- RecorderSetRequests(pc)
+- RecorderSetTransactionNum(pc)
+- RemoveAckeRecv(set, sid)
+- RemoveAckldRecv(set, sid)
+- RemoveCepochRecv(set, sid)
+- RemoveLearner(i, j)
+- Reply(i, j, m)
+- Send(i, j, m)
+- SetPacketsForChecking(set, src, ep, his, cur, end)
+- ShouldNotBeTriggered
+- Spec
+- SwitchToFollower(i)
+- SwitchToLeader(i)
+- TotalOrder
+- TxnEqual(txn1, txn2)
+- TxnZxidEqual(txn, z)
+- UnchangeRecorder
+- UpdateAckeRecv(oldSet, sid, peerEpoch, peerHistory)
+- UpdateAckldRecv(oldSet, sid)
+- UpdateAcksid(his, target, endZxid)
+- UpdateAcksidHelper(txns, target, endZxid)
+- UpdateCepochRecv(oldSet, sid, peerEpoch)
+- UpdateRecorder(pc)
+- ZxidCompare(zxid1, zxid2)
+- ZxidEqual(zxid1, zxid2)
+- ZxidToIndex(his, zxid)
+- ZxidToIndexHelper(his, zxid, cur, appeared)
+- electionVars
+- followerVars
+- leaderVars
+- msgVars
+- serverVars
+- verifyVars

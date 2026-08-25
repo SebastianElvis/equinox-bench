@@ -1,152 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 95125c3df8143a7a5e3ec914cd00aab51602b24166cd4575b905d80ffac4e8da
+  interface_sha256: a7d8bb5b70db15a1c698e563c4326fde8366751cc2d394ea040e5a6588db43cc
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 3a1c5f86ec740823723e964b558a88edc96aaf6ef27dc5dda7e67b2a5df729f1
-  source_record_sha256: efc87c573c892e9f6b5c43d9d3f9d9b30cf4d4de714f52e644de9245a7cebd19
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Broadcast: 70
-    Fairness: 0
-    RecvEcho: 3288
-    RecvPropose: 0
-    RecvReadyOutput: 6108
-    RecvReadySupport: 6186
-    UpdatePredicate: 10356
-  passed: null
-  reason: required_actions_not_reported
-  required_actions: &id001
-  - Broadcast
-  - Fairness
-  - RecvEcho
-  - RecvPropose
-  - RecvReadyOutput
-  - RecvReadySupport
-  - UpdatePredicate
-  unreported_actions:
-  - Fairness
-  - RecvPropose
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: BrachaRBC.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 7
-    constants: 3
-    operators: 21
-    variables: 5
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.44804249983280897
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: packages/gpa/rbc/bracha/BrachaRBC.tla
+  config: packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BrachaRBC.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module BrachaRBC
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.44804249983280897
-  entry_module: BrachaRBC.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BrachaRBC.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module BrachaRBC
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: wasp-bracha-reliable-broadcast
-  valid: true
-task_id: wasp-bracha-reliable-broadcast
-tlc:
-- action_counts:
+  states_found: 29792
+  distinct_states: 2444
+  action_counts:
     Broadcast: 70
     Init: 56
     Next: 8496
@@ -154,72 +26,4 @@ tlc:
     RecvReadyOutput: 6108
     RecvReadySupport: 6186
     UpdatePredicate: 10356
-  attempted: true
-  config: packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg
-  distinct_states: 2444
-  duration_seconds: 5.856224999995902
-  entry_module: packages/gpa/rbc/bracha/BrachaRBC.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 29792
-  stderr_tail: ''
-  stdout_tail: " 120, col 22 of module BrachaRBC: 93024\n  line 71, col 43 to line\
-    \ 71, col 58 of module BrachaRBC: 846456\n  |line 71, col 43 to line 71, col 46\
-    \ of module BrachaRBC: 837960\n  line 71, col 63 to line 71, col 72 of module\
-    \ BrachaRBC: 215406\n  |line 71, col 63 to line 71, col 68 of module BrachaRBC:\
-    \ 206910\n  |line 71, col 72 to line 71, col 72 of module BrachaRBC: 206910\n\
-    \  line 71, col 77 to line 71, col 87 of module BrachaRBC: 108162\n  |line 71,\
-    \ col 77 to line 71, col 80 of module BrachaRBC: 99666\n  |line 71, col 86 to\
-    \ line 71, col 87 of module BrachaRBC: 99666\n  line 71, col 36 to line 71, col\
-    \ 39 of module BrachaRBC: 76896\n  line 121, col 27 to line 121, col 32 of module\
-    \ BrachaRBC: 76896\n  line 121, col 35 to line 121, col 40 of module BrachaRBC:\
-    \ 76392\n  line 122, col 12 to line 122, col 33 of module BrachaRBC: 70470\n \
-    \ |line 122, col 13 to line 122, col 33 of module BrachaRBC: 61974\n  ||line 72,\
-    \ col 26 to line 72, col 87 of module BrachaRBC: 61974\n  |||line 72, col 43 to\
-    \ line 72, col 87 of module BrachaRBC: 344997\n  ||||line 72, col 43 to line 72,\
-    \ col 72 of module BrachaRBC: 344997\n  |||||line 72, col 43 to line 72, col 55\
-    \ of module BrachaRBC: 344997\n  |||||line 72, col 63 to line 72, col 72 of module\
-    \ BrachaRBC: 147015\n  ||||line 72, col 77 to line 72, col 87 of module BrachaRBC:\
-    \ 53478\n  |||line 72, col 36 to line 72, col 39 of module BrachaRBC: 61974\n\
-    \  ||line 122, col 25 to line 122, col 25 of module BrachaRBC: 61974\n  ||line\
-    \ 122, col 28 to line 122, col 32 of module BrachaRBC: 53478\n  line 123, col\
-    \ 12 to line 123, col 68 of module BrachaRBC: 8496\n  line 124, col 12 to line\
-    \ 124, col 59 of module BrachaRBC: 8496\n  line 119, col 14 to line 119, col 15\
-    \ of module BrachaRBC: 31008\n  line 178, col 37 to line 178, col 38 of module\
-    \ BrachaRBC: 30540\n  line 178, col 18 to line 178, col 21 of module BrachaRBC:\
-    \ 2916\n<TypeOK line 75, col 1 to line 75, col 6 of module BrachaRBC>\n  line\
-    \ 76, col 5 to line 81, col 47 of module BrachaRBC: 2444\n  |line 76, col 8 to\
-    \ line 76, col 25 of module BrachaRBC: 2444\n  |line 77, col 8 to line 77, col\
-    \ 20 of module BrachaRBC: 2444\n  |line 78, col 8 to line 79, col 45 of module\
-    \ BrachaRBC: 2444\n  ||line 78, col 11 to line 78, col 44 of module BrachaRBC:\
-    \ 2444\n  |||line 78, col 11 to line 78, col 23 of module BrachaRBC: 2444\n  |||line\
-    \ 78, col 28 to line 78, col 44 of module BrachaRBC: 1680\n  ||line 79, col 11\
-    \ to line 79, col 45 of module BrachaRBC: 764\n  |line 80, col 8 to line 80, col\
-    \ 37 of module BrachaRBC: 2444\n  |line 81, col 8 to line 81, col 47 of module\
-    \ BrachaRBC: 2444\n<Agreement line 204, col 1 to line 204, col 9 of module BrachaRBC>\n\
-    \  line 205, col 5 to line 206, col 67 of module BrachaRBC: 2444\n  |line 206,\
-    \ col 9 to line 206, col 67 of module BrachaRBC: 21996\n  ||line 206, col 9 to\
-    \ line 206, col 40 of module BrachaRBC: 21996\n  |||line 206, col 9 to line 206,\
-    \ col 22 of module BrachaRBC: 21996\n  |||line 206, col 27 to line 206, col 40\
-    \ of module BrachaRBC: 8928\n  ||line 206, col 45 to line 206, col 67 of module\
-    \ BrachaRBC: 5952\n  |line 205, col 19 to line 205, col 20 of module BrachaRBC:\
-    \ 2444\n<SingleValueFromPeerPerMsgType line 228, col 1 to line 228, col 29 of\
-    \ module BrachaRBC>\n  line 229, col 5 to line 233, col 20 of module BrachaRBC:\
-    \ 2444\n  |line 229, col 26 to line 233, col 20 of module BrachaRBC: 281874\n\
-    \  ||line 230, col 9 to line 232, col 22 of module BrachaRBC: 281874\n  |||line\
-    \ 230, col 12 to line 230, col 24 of module BrachaRBC: 281874\n  |||line 231,\
-    \ col 12 to line 231, col 26 of module BrachaRBC: 125670\n  |||line 232, col 12\
-    \ to line 232, col 22 of module BrachaRBC: 22578\n  ||line 233, col 10 to line\
-    \ 233, col 20 of module BrachaRBC: 11370\n  |line 229, col 19 to line 229, col\
-    \ 22 of module BrachaRBC: 2444\nEnd of statistics.\n29792 states generated, 2444\
-    \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
-    \ graph search is 11.\nThe average outdegree of the complete state graph is 1\
-    \ (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 05s\
-    \ at (2026-08-02 09:30:05)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

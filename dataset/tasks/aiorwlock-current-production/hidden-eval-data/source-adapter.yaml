@@ -1,19 +1,7 @@
-schema_version: '1.0'
-source_module: aiorwlock
-wrapper_module: Solution
 constants:
 - Task
-variables:
-- V1
-- V2
-- V3
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_init_operator_path:
 - LockInit
-source_next_operator_path:
-- Next
 source_variables:
   Lock: V3
   RState: V1

@@ -61,7 +61,7 @@ def evaluator_code_sha256(repository: Path) -> str:
         + [
             repository / "docker/Dockerfile",
             repository / "docker/compose.yaml",
-            repository / "java/SanySemantics.java",
+            repository / "src/tla_toolkit/java/SanySemantics.java",
             repository / "pyproject.toml",
             repository / "scripts/build-evaluator-image",
             repository / "uv.lock",

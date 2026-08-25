@@ -1,30 +1,26 @@
-schema_version: '1.0'
-task_id: practical-smr-multipaxos
-interface:
-  constants:
-  - MaxBallot
-  - Reads
-  - Replicas
-  - Writes
-  variables:
-  - msgs
-  - node
-  - observed
-  - pc
-  - pending
-  actions: []
-  operators:
-  - AckPosOfCmd(c)
-  - ConditionalPerm(set)
-  - ConstMaxBallot
-  - Init
-  - IsLinearOrder(order)
-  - LastWriteBefore(order, j)
-  - Linearizability
-  - Next
-  - ObeysRealTime(order)
-  - OrderIdxOfCmd(order, c)
-  - ReqPosOfCmd(c)
-  - ResultOfCmd(c)
-  - SymmetricPerms
-  - TypeOK
+constants:
+- MaxBallot
+- Reads
+- Replicas
+- Writes
+variables:
+- msgs
+- node
+- observed
+- pc
+- pending
+operators:
+- AckPosOfCmd(c)
+- ConditionalPerm(set)
+- ConstMaxBallot
+- Init
+- IsLinearOrder(order)
+- LastWriteBefore(order, j)
+- Linearizability
+- Next
+- ObeysRealTime(order)
+- OrderIdxOfCmd(order, c)
+- ReqPosOfCmd(c)
+- ResultOfCmd(c)
+- SymmetricPerms
+- TypeOK

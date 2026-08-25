@@ -1,227 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: aa40c34c4b764a992fde139155358cc7a5e7ff248bf3ed820019312fc3cfd094
+  interface_sha256: 478e4d47d0e4c3664418ce7914004e762f476fc487fa97d442a29b0a82175e1c
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 0e57432ed2694b4c7c0b9805f4ed0ea186e045d8d2600e3f01508bb033395831
-  source_record_sha256: 69dc5be2451270d0e16f843c6ac422912aaf7af8f4a7200bce170e876aa0f64b
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - SASwap.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MC.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 4
-    operators: 6
-    variables: 6
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1463940840039868
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: MC.tla
+  config: SASwap.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/SASwap.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/HyperProperties.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SASwap
-
-    Semantic processing of module HyperProperties
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1463940840039868
-  entry_module: MC.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC.tla
-
-    Parsing file <work>/SASwap.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/HyperProperties.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SASwap
-
-    Semantic processing of module HyperProperties
-
-    Semantic processing of module MC
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 8
-  has_source_config: true
-  prompt_verified: true
-  task_id: saswap-succinct-atomic-swap
-  valid: true
-task_id: saswap-succinct-atomic-swap
-tlc:
-- action_counts:
+  states_found: 26475
+  distinct_states: 18890
+  action_counts:
     Init: 1
     Next: 3854
-  attempted: true
-  config: SASwap.cfg
-  distinct_states: 18890
-  duration_seconds: 8.85852654199698
-  entry_module: MC.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 26475
-  stderr_tail: ''
-  stdout_tail: "ne 236, col 22 of module SASwap: 2668\n  ||||||line 236, col 26 to\
-    \ line 236, col 46 of module SASwap: 2668\n  |||||||line 155, col 26 to line 155,\
-    \ col 62 of module SASwap: 2668\n  ||||||||line 155, col 28 to line 155, col 32\
-    \ of module SASwap: 15882\n  ||||||||line 155, col 42 to line 155, col 60 of module\
-    \ SASwap: 2668\n  |||||||||line 155, col 48 to line 155, col 60 of module SASwap:\
-    \ 2668\n  ||||||||||line 43, col 13 to line 43, col 37 of module SASwap: 2668:18550\n\
-    \  |||||||||||line 43, col 15 to line 43, col 18 of module SASwap: 27690\n  |||||||||||line\
-    \ 43, col 28 to line 43, col 35 of module SASwap: 2668\n  ||||||||||line 155,\
-    \ col 54 to line 155, col 59 of module SASwap: 2668\n  |||||line 236, col 51 to\
-    \ line 236, col 73 of module SASwap: 2668\n  ||||||line 231, col 5 to line 232,\
-    \ col 81 of module SASwap: 2668\n  |||||||line 231, col 11 to line 232, col 81\
-    \ of module SASwap: 2668\n  ||||||||line 231, col 13 to line 231, col 47 of module\
-    \ SASwap: 13228\n  |||||||||line 231, col 13 to line 231, col 20 of module SASwap:\
-    \ 13228\n  |||||||||line 231, col 29 to line 231, col 47 of module SASwap: 13228\n\
-    \  ||||||||||line 223, col 23 to line 223, col 50 of module SASwap: 24138\n  ||||||||||line\
-    \ 224, col 9 to line 226, col 81 of module SASwap: 24138\n  |||||||||||line 224,\
-    \ col 12 to line 224, col 26 of module SASwap: 24138\n  |||||||||||line 225, col\
-    \ 14 to line 225, col 19 of module SASwap: 16008:10420\n  |||||||||||line 226,\
-    \ col 14 to line 226, col 81 of module SASwap: 8130\n  ||||||||||||line 226, col\
-    \ 14 to line 226, col 23 of module SASwap: 8130\n  ||||||||||||line 226, col 32\
-    \ to line 226, col 81 of module SASwap: 8130\n  |||||||||||||line 226, col 38\
-    \ to line 226, col 81 of module SASwap: 8130:19040\n  ||||||||||||||line 226,\
-    \ col 40 to line 226, col 58 of module SASwap: 10910\n  ||||||||||||||line 226,\
-    \ col 70 to line 226, col 79 of module SASwap: 8130\n  ||||||||||line 231, col\
-    \ 43 to line 231, col 46 of module SASwap: 13228\n  ||||||||line 232, col 13 to\
-    \ line 232, col 79 of module SASwap: 2668\n  |||||||||line 232, col 19 to line\
-    \ 232, col 79 of module SASwap: 2668:15896\n  ||||||||||line 232, col 21 to line\
-    \ 232, col 47 of module SASwap: 15882\n  |||||||||||line 232, col 21 to line 232,\
-    \ col 38 of module SASwap: 15882\n  ||||||||||||line 199, col 5 to line 202, col\
-    \ 15 of module SASwap: 15882\n  |||||||||||||line 199, col 8 to line 199, col\
-    \ 35 of module SASwap: 15882\n  |||||||||||||line 200, col 10 to line 201, col\
-    \ 56 of module SASwap: 10546\n  ||||||||||||||line 201, col 12 to line 201, col\
-    \ 54 of module SASwap: 137098\n  ||||||||||||||line 200, col 23 to line 200, col\
-    \ 43 of module SASwap: 10546\n  |||||||||||||line 202, col 10 to line 202, col\
-    \ 15 of module SASwap: 5336\n  ||||||||||||line 232, col 36 to line 232, col 37\
-    \ of module SASwap: 15882\n  |||||||||||line 232, col 42 to line 232, col 47 of\
-    \ module SASwap: 15882\n  ||||||||||line 232, col 57 to line 232, col 77 of module\
-    \ SASwap: 2668\n  |||||||||||line 155, col 26 to line 155, col 62 of module SASwap:\
-    \ 2668:18550\n  ||||||||||||line 155, col 28 to line 155, col 32 of module SASwap:\
-    \ 15882\n  ||||||||||||line 155, col 42 to line 155, col 60 of module SASwap:\
-    \ 2668\n  |||||||||||||line 155, col 48 to line 155, col 60 of module SASwap:\
-    \ 2668\n  ||||||||||||||line 43, col 13 to line 43, col 37 of module SASwap: 2668:18550\n\
-    \  |||||||||||||||line 43, col 15 to line 43, col 18 of module SASwap: 27690\n\
-    \  |||||||||||||||line 43, col 28 to line 43, col 35 of module SASwap: 2668\n\
-    \  ||||||||||||||line 155, col 54 to line 155, col 59 of module SASwap: 2668\n\
-    \  |||line 712, col 50 to line 712, col 51 of module SASwap: 2668\n  ||line 713,\
-    \ col 26 to line 713, col 37 of module SASwap: 2668\n  ||line 714, col 26 to line\
-    \ 714, col 40 of module SASwap: 2668\nEnd of statistics.\n26475 states generated,\
-    \ 18890 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 33.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).\nFinished in\
-    \ 08s at (2026-08-12 20:25:44)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

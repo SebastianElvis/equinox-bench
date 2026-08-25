@@ -1,33 +1,6 @@
-schema_version: '1.0'
-source_module: MCCheckpointCoordination
-wrapper_module: Solution
-constants:
-- Majority
-- MaxLog
-- MaxNat
-- Node
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
-- V7
-- V8
-- V9
-- V10
-- V11
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 nullary_operator_overrides:
   NoCheckpointLease: NoCheckpointLease
   NoNode: NoNode
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   CanTakeCheckpoint: V1
   CurrentLease: V2
@@ -40,7 +13,6 @@ source_variables:
   NetworkPath: V9
   ReplicatedLog: V10
   TimeoutCounter: V11
-source_actions: {}
 source_operators:
   IncorrectlyOptimizedShouldReplaceLease: O1
   MCLogIndex: O2

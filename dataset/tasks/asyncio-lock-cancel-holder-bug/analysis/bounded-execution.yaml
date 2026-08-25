@@ -1,226 +1,29 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 00cbe143f700c97864fe11d3ea014433e49d0fac4c88146e36788c49028b0e57
+  interface_sha256: 8fa63196b967755b3b01a043f121008106f9eb5f6337feb9794b6de6c18ddc30
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 1104007e2e43eb2c17a76ce4d65229cbcd8c639b3631e1693050363abd721d35
-  source_record_sha256: 508398c8c9bf4748c0a9feac5081e01e4170fdcf64f7dbea7af6057481f4a787
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - asyncio-lock/step1.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Acquire: 0
-    Cancel: 0
-    Finished: 0
-    Release: 0
-    WakeUp: 0
-  passed: null
-  reason: no_exhaustive_tlc_run
-  required_actions: &id001
-  - Acquire
-  - Cancel
-  - Finished
-  - Release
-  - WakeUp
-  unreported_actions: *id001
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: step1.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 5
-    constants: 9
-    operators: 8
-    variables: 3
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3002613331191242
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: asyncio-lock/step1.tla
+  config: asyncio-lock/step1.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/step1.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module step1
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3002613331191242
-  entry_module: step1.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/step1.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module step1
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: asyncio-lock-cancel-holder-bug
-  valid: true
-task_id: asyncio-lock-cancel-holder-bug
-tlc:
-- action_counts:
+  exit_code: 13
+  violation: liveness
+  states_found: 1291
+  distinct_states: 295
+  action_counts:
     Acquire: 101
     Cancel: 892
     Finished: 162
     Init: 2
     Release: 88
     WakeUp: 60
-  attempted: true
-  config: asyncio-lock/step1.cfg
-  distinct_states: 295
-  duration_seconds: 1.1296237919013947
-  entry_module: asyncio-lock/step1.tla
-  exhaustive: false
-  exit_code: 13
-  passed: true
-  states_found: 1291
-  stderr_tail: ''
-  stdout_tail: "Stuttering\nFinished checking temporal properties in 00s at 2026-08-02\
-    \ 08:56:42\nThe coverage statistics at 2026-08-02 08:56:42\n<Init line 21, col\
-    \ 1 to line 21, col 4 of module step1>: 2:2\n  line 22, col 3 to line 24, col\
-    \ 19 of module step1: 2\n<Acquire line 26, col 1 to line 26, col 13 of module\
-    \ step1>: 63:101\n  line 29, col 22 to line 29, col 44 of module step1: 2805\n\
-    \  |line 29, col 22 to line 29, col 34 of module step1: 2502\n  |line 29, col\
-    \ 39 to line 29, col 44 of module step1: 2502\n  line 29, col 15 to line 29, col\
-    \ 19 of module step1: 894\n  line 30, col 6 to line 30, col 31 of module step1:\
-    \ 815\n  |line 30, col 6 to line 30, col 21 of module step1: 714\n  |line 30,\
-    \ col 25 to line 30, col 31 of module step1: 714\n  line 31, col 9 to line 31,\
-    \ col 46 of module step1: 101\n  |line 31, col 9 to line 31, col 22 of module\
-    \ step1: 101\n  |line 31, col 27 to line 31, col 46 of module step1: 65\n  line\
-    \ 32, col 10 to line 32, col 61 of module step1: 30\n  line 33, col 10 to line\
-    \ 33, col 28 of module step1: 30\n  line 34, col 10 to line 34, col 26 of module\
-    \ step1: 30\n  line 36, col 10 to line 36, col 60 of module step1: 71\n  line\
-    \ 37, col 10 to line 37, col 41 of module step1: 71\n  line 38, col 10 to line\
-    \ 38, col 28 of module step1: 71\n<Release line 40, col 1 to line 40, col 13 of\
-    \ module step1>: 53:88\n  line 41, col 6 to line 41, col 32 of module step1: 980\n\
-    \  |line 41, col 6 to line 41, col 21 of module step1: 892\n  |line 41, col 25\
-    \ to line 41, col 32 of module step1: 892\n  line 42, col 6 to line 43, col 36\
-    \ of module step1: 88\n  line 44, col 6 to line 44, col 26 of module step1: 88\n\
-    \  line 49, col 9 to line 49, col 32 of module step1: 88\n  line 50, col 8 to\
-    \ line 50, col 55 of module step1: 51\n  line 53, col 10 to line 56, col 13 of\
-    \ module step1: 37\n  line 57, col 6 to line 57, col 22 of module step1: 88\n\
-    <WakeUp line 62, col 1 to line 62, col 12 of module step1>: 0:60\n  line 63, col\
-    \ 6 to line 63, col 30 of module step1: 952\n  |line 63, col 6 to line 63, col\
-    \ 21 of module step1: 892\n  |line 63, col 25 to line 63, col 30 of module step1:\
-    \ 892\n  line 64, col 6 to line 65, col 36 of module step1: 60\n  line 66, col\
-    \ 6 to line 66, col 57 of module step1: 60\n  line 67, col 6 to line 67, col 24\
-    \ of module step1: 60\n  line 68, col 6 to line 68, col 55 of module step1: 60\n\
-    <Cancel line 72, col 1 to line 72, col 12 of module step1>: 178:892\n  line 73,\
-    \ col 6 to line 73, col 57 of module step1: 892\n  line 74, col 6 to line 74,\
-    \ col 37 of module step1: 892\n<Finished line 78, col 1 to line 78, col 8 of module\
-    \ step1>: 0:162\n  line 76, col 31 to line 76, col 53 of module step1: 1853\n\
-    \  |line 76, col 31 to line 76, col 46 of module step1: 1718\n  |line 76, col\
-    \ 50 to line 76, col 53 of module step1: 1718\n  line 76, col 58 to line 76, col\
-    \ 84 of module step1: 2069\n  |line 76, col 58 to line 76, col 73 of module step1:\
-    \ 1718\n  |line 76, col 77 to line 76, col 84 of module step1: 1718\n  line 76,\
-    \ col 24 to line 76, col 28 of module step1: 890\n  line 79, col 16 to line 79,\
-    \ col 29 of module step1: 162\n<TypeInvariant line 95, col 1 to line 95, col 13\
-    \ of module step1>\n  line 96, col 3 to line 98, col 37 of module step1: 295\n\
-    \  |line 96, col 6 to line 97, col 76 of module step1: 295\n  ||line 97, col 7\
-    \ to line 97, col 76 of module step1: 885\n  ||line 96, col 15 to line 96, col\
-    \ 19 of module step1: 295\n  |line 98, col 6 to line 98, col 37 of module step1:\
-    \ 295\n<NotMoreThanOneAcquired line 101, col 1 to line 101, col 22 of module step1>\n\
-    \  line 102, col 3 to line 103, col 59 of module step1: 295\n  |line 102, col\
-    \ 20 to line 103, col 59 of module step1: 885\n  ||line 103, col 5 to line 103,\
-    \ col 59 of module step1: 1770\n  |||line 103, col 5 to line 103, col 29 of module\
-    \ step1: 1770\n  |||line 103, col 34 to line 103, col 59 of module step1: 174\n\
-    \  ||line 102, col 30 to line 102, col 41 of module step1: 885\n  |line 102, col\
-    \ 13 to line 102, col 17 of module step1: 295\nEnd of statistics.\n1291 states\
-    \ generated, 295 distinct states found, 0 states left on queue.\nFinished in 00s\
-    \ at (2026-08-02 08:56:42)\n"
-  timed_out: false
-  violation: liveness
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

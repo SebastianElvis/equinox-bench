@@ -1,35 +1,32 @@
-schema_version: '1.0'
-task_id: lamport-clocked-mutual-exclusion
-interface:
-  constants:
-  - N
-  - maxClock
-  variables:
-  - ack
-  - clock
-  - crit
-  - network
-  - req
-  actions:
-  - Enter(p)
-  - Exit(p)
-  - ReceiveAck(p, q)
-  - ReceiveRelease(p, q)
-  - ReceiveRequest(p, q)
-  - Request(p)
-  operators:
-  - AckMessage
-  - BoundedNetwork
-  - Broadcast(s, m)
-  - Clock
-  - ClockConstraint
-  - Init
-  - Message
-  - Mutex
-  - Next
-  - Proc
-  - RelMessage
-  - ReqMessage(c)
-  - Spec
-  - TypeOK
-  - beats(p, q)
+constants:
+- N
+- maxClock
+variables:
+- ack
+- clock
+- crit
+- network
+- req
+actions:
+- Enter(p)
+- Exit(p)
+- ReceiveAck(p, q)
+- ReceiveRelease(p, q)
+- ReceiveRequest(p, q)
+- Request(p)
+operators:
+- AckMessage
+- BoundedNetwork
+- Broadcast(s, m)
+- Clock
+- ClockConstraint
+- Init
+- Message
+- Mutex
+- Next
+- Proc
+- RelMessage
+- ReqMessage(c)
+- Spec
+- TypeOK
+- beats(p, q)

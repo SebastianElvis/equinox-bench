@@ -1,200 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: de55bae9f0dd47aed0b91f31ee12e9eb8d8582a22051f1084d2082ebf79f1abb
+  interface_sha256: 78c1b0b1634e63dbc84c17b2f369e5b79a3dec0d72d7322c263b18e9adf7df91
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: c61a552e6f0f8852ce7c5f416cf79b8b12d2050e359110ebeaa28e2ba7d2046c
-  source_record_sha256: 0028444ea69e2954a02cbb9cd6ef99f07014f26a4ff3547671c9f86281a9c509
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/tcp/MCtcp.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MCtcp.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 3
-    operators: 7
-    variables: 3
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.15451849999953993
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/tcp/MCtcp.tla
+  config: specifications/tcp/MCtcp.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCtcp.tla
-
-    Parsing file <work>/tcp.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module tcp
-
-    Semantic processing of module MCtcp
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.15451849999953993
-  entry_module: MCtcp.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCtcp.tla
-
-    Parsing file <work>/tcp.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/SequencesExt.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSetsExt.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Bags.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module FiniteSetsExt
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Bags
-
-    Semantic processing of module SequencesExt
-
-    Semantic processing of module tcp
-
-    Semantic processing of module MCtcp
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 10
-  has_source_config: true
-  prompt_verified: true
-  task_id: tcp-connection-establishment
-  valid: true
-task_id: tcp-connection-establishment
-tlc:
-- action_counts:
+  states_found: 6322
+  distinct_states: 1182
+  action_counts:
     ACTIVE_OPEN: 1016
     CLOSE_CLOSE_WAIT: 18
     CLOSE_ESTABLISHED: 30
@@ -215,72 +39,4 @@ tlc:
     SynReceived: 22
     SynSent: 24
     TimeWait: 691
-  attempted: true
-  config: specifications/tcp/MCtcp.cfg
-  distinct_states: 1182
-  duration_seconds: 0.746754374995362
-  entry_module: specifications/tcp/MCtcp.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 6322
-  stderr_tail: ''
-  stdout_tail: "8\n  |line 272, col 23 to line 272, col 42 of module SequencesExt:\
-    \ 20\n  |line 272, col 46 to line 272, col 65 of module SequencesExt: 20\n  line\
-    \ 193, col 17 to line 193, col 30 of module tcp: 26\n  line 193, col 33 to line\
-    \ 193, col 46 of module tcp: 26\n  line 194, col 8 to line 194, col 67 of module\
-    \ tcp: 8\n  line 195, col 8 to line 195, col 58 of module tcp: 8\n<TimeWait line\
-    \ 197, col 1 to line 197, col 23 of module tcp>: 310:691\n  line 198, col 8 to\
-    \ line 198, col 21 of module tcp: 5591\n  |line 198, col 8 to line 198, col 12\
-    \ of module tcp: 4900\n  |line 198, col 16 to line 198, col 21 of module tcp:\
-    \ 4900\n  line 199, col 8 to line 199, col 37 of module tcp: 3141\n  |line 199,\
-    \ col 8 to line 199, col 23 of module tcp: 2450\n  line 200, col 8 to line 200,\
-    \ col 17 of module tcp: 691\n  line 201, col 8 to line 201, col 24 of module tcp:\
-    \ 691\n  line 202, col 8 to line 202, col 58 of module tcp: 691\n  line 203, col\
-    \ 8 to line 203, col 43 of module tcp: 691\n<Note2 line 206, col 1 to line 206,\
-    \ col 20 of module tcp>: 2:6\n  line 209, col 8 to line 209, col 21 of module\
-    \ tcp: 4906\n  |line 209, col 8 to line 209, col 12 of module tcp: 4900\n  |line\
-    \ 209, col 16 to line 209, col 21 of module tcp: 4900\n  line 210, col 8 to line\
-    \ 210, col 38 of module tcp: 2456\n  |line 210, col 8 to line 210, col 23 of module\
-    \ tcp: 2450\n  line 211, col 8 to line 211, col 20 of module tcp: 6\n  line 272,\
-    \ col 3 to line 272, col 18 of module SequencesExt: 6\n  |line 272, col 3 to line\
-    \ 272, col 8 of module SequencesExt: 80\n  |line 272, col 13 to line 272, col\
-    \ 18 of module SequencesExt: 80\n  line 272, col 23 to line 272, col 65 of module\
-    \ SequencesExt: 58\n  |line 272, col 23 to line 272, col 42 of module SequencesExt:\
-    \ 52\n  |line 272, col 46 to line 272, col 65 of module SequencesExt: 52\n  line\
-    \ 213, col 17 to line 213, col 39 of module tcp: 80\n  line 213, col 42 to line\
-    \ 213, col 55 of module tcp: 80\n  line 215, col 8 to line 216, col 93 of module\
-    \ tcp: 6\n  line 217, col 8 to line 217, col 61 of module tcp: 6\n<Note3 line\
-    \ 232, col 1 to line 232, col 20 of module tcp>: 688:2620\n  line 239, col 8 to\
-    \ line 239, col 21 of module tcp: 6560\n  |line 239, col 8 to line 239, col 12\
-    \ of module tcp: 4900\n  |line 239, col 16 to line 239, col 21 of module tcp:\
-    \ 4900\n  line 240, col 8 to line 240, col 20 of module tcp: 1660\n  line 241,\
-    \ col 14 to line 241, col 23 of module tcp: 1432\n  |line 241, col 14 to line\
-    \ 241, col 16 of module tcp: 2450\n  |line 241, col 18 to line 241, col 22 of\
-    \ module tcp: 2450\n  line 242, col 14 to line 242, col 70 of module tcp: 1432\n\
-    \  line 243, col 14 to line 243, col 67 of module tcp: 1432\n  line 272, col 3\
-    \ to line 272, col 18 of module SequencesExt: 594\n  |line 272, col 3 to line\
-    \ 272, col 8 of module SequencesExt: 2450\n  |line 272, col 13 to line 272, col\
-    \ 18 of module SequencesExt: 2450\n  line 272, col 23 to line 272, col 65 of module\
-    \ SequencesExt: 2359\n  |line 272, col 23 to line 272, col 42 of module SequencesExt:\
-    \ 1765\n  |line 272, col 46 to line 272, col 65 of module SequencesExt: 1765\n\
-    \  line 244, col 23 to line 244, col 31 of module tcp: 2450\n  line 244, col 34\
-    \ to line 244, col 47 of module tcp: 2450\n  line 245, col 14 to line 245, col\
-    \ 73 of module tcp: 594\n  line 246, col 14 to line 247, col 67 of module tcp:\
-    \ 594\n<TypeOK line 27, col 1 to line 27, col 6 of module tcp>\n  line 28, col\
-    \ 5 to line 30, col 94 of module tcp: 4298\n<Inv line 267, col 1 to line 267,\
-    \ col 3 of module tcp>\n  line 271, col 5 to line 272, col 78 of module tcp: 4298\n\
-    \  |line 272, col 9 to line 272, col 78 of module tcp: 2000\n  |line 271, col\
-    \ 26 to line 271, col 60 of module tcp: 4298:11962\n  ||line 271, col 42 to line\
-    \ 271, col 58 of module tcp: 8596\n  ||line 271, col 34 to line 271, col 38 of\
-    \ module tcp: 4298\nEnd of statistics.\n6322 states generated, 1182 distinct states\
-    \ found, 0 states left on queue.\nThe depth of the complete state graph search\
-    \ is 14.\nThe average outdegree of the complete state graph is 1 (minimum is 0,\
-    \ the maximum 5 and the 95th percentile is 3).\nFinished in 00s at (2026-08-12\
-    \ 20:26:37)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

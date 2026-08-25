@@ -20,7 +20,6 @@ from .run.stages import Stage, run_evaluation
 from .scored_profile import SCORED_EVALUATOR_PROFILE
 from .evaluator import (
     ValidationFailure,
-    lint_task_contract,
     redact_result,
     score_in_docker,
     score_task,
@@ -69,7 +68,6 @@ def _release(args: argparse.Namespace) -> int:
 RENAMED_COMMANDS: dict[str, list[str]] = {
     "validate-task": ["validate"],
     "validate-submission": ["validate"],
-    "lint-contract": ["validate", "--contract-only"],
     "run-evaluation": ["run"],
     "reconcile-evaluation": ["resume"],
     "export-evaluation": ["export"],
@@ -149,12 +147,6 @@ def _parser() -> argparse.ArgumentParser:
     )
     validate.add_argument("task", type=Path)
     validate.add_argument("submission", type=Path, nargs="?")
-    validate.add_argument(
-        "--contract-only",
-        action="store_true",
-        help="lint the task contract and check nothing else",
-    )
-
     score = sub.add_parser(
         "score",
         help="apply the five checks G1 to G5 to one submission",
@@ -384,10 +376,6 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(args, "run"):
             return args.run(args)
         if args.command == "validate":
-            if args.contract_only:
-                result = lint_task_contract(args.task)
-                print(json.dumps(result, indent=2, sort_keys=True))
-                return 0 if result["valid"] else 2
             task = validate_task_package(args.task)
             payload = {"valid": True, "task_id": task.task_id}
             if args.submission is not None:

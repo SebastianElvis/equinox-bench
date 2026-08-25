@@ -131,13 +131,9 @@ class ScoredPlan(StrictModel):
         default=None,
         pattern=r"^[0-9a-f]{64}$",
     )
-    evaluator_rootfs_sha256: str | None = Field(
+    evaluator_image: str | None = Field(
         default=None,
-        pattern=r"^[0-9a-f]{64}$",
-    )
-    evaluator_runtime_sha256: str | None = Field(
-        default=None,
-        pattern=r"^[0-9a-f]{64}$",
+        pattern=r"^.+@sha256:[0-9a-f]{64}$",
     )
     task_ids: list[str]
     runs: list[PlannedScoredRun]
@@ -149,15 +145,13 @@ class ScoredPlan(StrictModel):
         expected = (self.agent, self.model, self.reasoning_effort)
         binding = (
             self.evaluator_profile_sha256,
-            self.evaluator_rootfs_sha256,
-            self.evaluator_runtime_sha256,
+            self.evaluator_image,
         )
         has_complete_binding = all(binding)
         has_any_binding = any(binding)
         if has_any_binding and not has_complete_binding:
             raise ValueError(
-                "an evaluator binding must include the profile, rootfs, "
-                "and runtime digests"
+                "an evaluator binding must include the profile and image"
             )
         if self.behavior_suitability_required and not has_complete_binding:
             raise ValueError(
@@ -205,10 +199,10 @@ def _task_root(planned_run: PlannedScoredRun) -> Path:
 
 def _strict_evaluator_image_attestation(
     records: list[dict[str, Any]],
-) -> tuple[str, str, str]:
+) -> tuple[str, str]:
     """Return the one image attestation that all controls share."""
 
-    attestations: set[tuple[str, str, str]] = set()
+    attestations: set[tuple[str, str]] = set()
     for item in records:
         task_root = package_root_from_manifest(
             REPOSITORY / item["manifest_path"]
@@ -225,31 +219,27 @@ def _strict_evaluator_image_attestation(
             if isinstance(evidence, dict)
             else None
         )
-        rootfs = (
+        image = (
             evidence.get("provenance", {}).get(
-                "evaluator_image_rootfs_sha256"
+                "evaluator_image"
             )
             if isinstance(evidence, dict)
             else None
         )
-        runtime = (
-            evidence.get("provenance", {}).get(
-                "evaluator_image_runtime_sha256"
-            )
-            if isinstance(evidence, dict)
-            else None
-        )
-        if not all(
-            isinstance(value, str) and len(value) == 64
-            for value in (profile, rootfs, runtime)
+        if not (
+            isinstance(profile, str)
+            and len(profile) == 64
+            and isinstance(image, str)
+            and "@sha256:" in image
         ):
             raise ValueError(
                 f"{item['task_id']} has no evaluator profile attestation"
             )
-        attestations.add((profile, rootfs, runtime))
+        attestations.add((profile, image))
     if len(attestations) != 1:
         raise ValueError("strict tasks do not bind one common evaluator image")
-    return attestations.pop()
+    profile, image = attestations.pop()
+    return profile, image
 
 
 def plan_scored_evaluation(
@@ -281,16 +271,13 @@ def plan_scored_evaluation(
     from ..dataset import PropertyName
     from ..models import DatasetPropertyState
 
-    # One property selects a task. The bounded-execution probe reads the
-    # imported source files and the observable interface, and it records a
-    # digest of each, so it cannot report `satisfied` unless `source_record`
-    # and `task_definition` are also satisfied. Filtering on those two as well
-    # removes nothing, and a silent filter that removes nothing hides the
-    # dependency. Select on bounded execution and then assert the other two, so
-    # a package that ever breaks the containment raises instead of vanishing.
     _, selected = _load_selection(
         metadata_path,
-        {PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED},
+        {
+            PropertyName.SOURCE_RECORD: DatasetPropertyState.SATISFIED,
+            PropertyName.BOUNDED_EXECUTION: DatasetPropertyState.SATISFIED,
+            PropertyName.TASK_DEFINITION: DatasetPropertyState.SATISFIED,
+        },
     )
     if require_behavior_suitability:
         selected = [
@@ -298,7 +285,7 @@ def plan_scored_evaluation(
             for item in selected
             if item["properties"][
                 PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
-            ]["state"]
+            ]
             == DatasetPropertyState.SATISFIED.value
         ]
     elif not task_ids:
@@ -307,22 +294,9 @@ def plan_scored_evaluation(
             for item in selected
             if item["properties"][
                 PropertyName.BOUNDED_BEHAVIOR_COMPARISON.value
-            ]["state"]
+            ]
             != DatasetPropertyState.NOT_SATISFIED.value
         ]
-    implied = (PropertyName.SOURCE_RECORD, PropertyName.TASK_DEFINITION)
-    for item in selected:
-        unmet = sorted(
-            name.value
-            for name in implied
-            if item["properties"][name.value]["state"]
-            != DatasetPropertyState.SATISFIED.value
-        )
-        if unmet:
-            raise ValueError(
-                f"{item['task_id']} satisfies bounded execution but not "
-                + ", ".join(unmet)
-            )
     records_with_reference = []
     for item in selected:
         task_root = package_root_from_manifest(
@@ -355,13 +329,11 @@ def plan_scored_evaluation(
         )
 
     evaluator_profile_sha256: str | None = None
-    evaluator_rootfs_sha256: str | None = None
-    evaluator_runtime_sha256: str | None = None
+    evaluator_image: str | None = None
     if require_behavior_suitability:
         (
             evaluator_profile_sha256,
-            evaluator_rootfs_sha256,
-            evaluator_runtime_sha256,
+            evaluator_image,
         ) = _strict_evaluator_image_attestation(records)
 
     runs = [
@@ -386,8 +358,7 @@ def plan_scored_evaluation(
         seeds=seeds,
         behavior_suitability_required=require_behavior_suitability,
         evaluator_profile_sha256=evaluator_profile_sha256,
-        evaluator_rootfs_sha256=evaluator_rootfs_sha256,
-        evaluator_runtime_sha256=evaluator_runtime_sha256,
+        evaluator_image=evaluator_image,
         task_ids=sorted(item["task_id"] for item in records),
         runs=runs,
     )
@@ -420,8 +391,7 @@ def validate_frozen_plan(
         current = current.model_copy(
             update={
                 "evaluator_profile_sha256": frozen.evaluator_profile_sha256,
-                "evaluator_rootfs_sha256": frozen.evaluator_rootfs_sha256,
-                "evaluator_runtime_sha256": frozen.evaluator_runtime_sha256,
+                "evaluator_image": frozen.evaluator_image,
             }
         )
     frozen_identity = frozen.model_dump(exclude={"dataset_metadata_path"})
@@ -704,8 +674,6 @@ def run_score_stage(
         (
             resolved,
             code_digest,
-            rootfs_digest,
-            runtime_digest,
         ) = resolve_control_image(
             evaluator_image
         )
@@ -713,13 +681,9 @@ def run_score_stage(
             raise ValueError(
                 "the evaluator image code digest differs from the checkout"
             )
-        if rootfs_digest != plan.evaluator_rootfs_sha256:
+        if resolved != plan.evaluator_image:
             raise ValueError(
-                "the evaluator image rootfs differs from strict control evidence"
-            )
-        if runtime_digest != plan.evaluator_runtime_sha256:
-            raise ValueError(
-                "the evaluator image runtime differs from strict control evidence"
+                "the evaluator image differs from strict control evidence"
             )
         evaluator_image = resolved
     ran = reused = failed = 0
@@ -849,8 +813,7 @@ def run_evaluation(
         excluded = (
             {
                 "evaluator_profile_sha256",
-                "evaluator_rootfs_sha256",
-                "evaluator_runtime_sha256",
+                "evaluator_image",
             }
             if plan.evaluator_profile_sha256 is None
             else set()

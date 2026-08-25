@@ -1,22 +1,7 @@
-schema_version: '1.0'
-source_module: SpanTreeTest
-wrapper_module: Solution
-constants:
-- MaxCardinality
-- Nodes
-- Root
-variables:
-- V1
-- V2
-- V3
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_variables:
   Edges: V1
   dist: V2
   mom: V3
-source_actions: {}
 source_operators:
   Liveness: O1
   Nbrs: O2

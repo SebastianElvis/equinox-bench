@@ -1,38 +1,35 @@
-schema_version: '1.0'
-task_id: parallel-misra-reachability
-interface:
-  constants:
-  - Nodes
-  - Procs
-  - Root
-  - Succ
-  variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
-  actions:
-  - A1
-  - A2(self)
-  - A3(self)
-  - A4(self)
-  - A5(self)
-  operators:
-  - Init
-  - Next
-  - O1(m, n)
-  - O10
-  - O11
-  - O12
-  - O13
-  - O14
-  - O2
-  - O3(p, m, n)
-  - O4
-  - O5
-  - O6
-  - O7
-  - O8(S)
-  - O9
-  - Spec
+constants:
+- Nodes
+- Procs
+- Root
+- Succ
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+actions:
+- A1
+- A2(self)
+- A3(self)
+- A4(self)
+- A5(self)
+operators:
+- Init
+- Next
+- O1(m, n)
+- O10
+- O11
+- O12
+- O13
+- O14
+- O2
+- O3(p, m, n)
+- O4
+- O5
+- O6
+- O7
+- O8(S)
+- O9
+- Spec

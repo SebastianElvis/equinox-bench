@@ -1,22 +1,3 @@
-schema_version: '1.0'
-source_module: OLCUpsertErase
-wrapper_module: Solution
-constants:
-- Empty
-- Values
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
-- V7
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
 source_next_operator_path:
 - Step
 source_state_constraint: StateConstraint
@@ -29,7 +10,6 @@ source_variables:
   version: V5
   w_new_val: V6
   wpc: V7
-source_actions: {}
 source_operators:
   CASSafety: O1
   MutualExclusion: O2

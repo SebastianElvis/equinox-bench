@@ -77,8 +77,8 @@ them. State clearly when validation was limited to focused tests.
   generated artifact under `paper/`, and no other package writes there. No
   product code depends on it. Keep it apart from `report/`, which the
   command-line interface needs.
-- `src/tla_dataset_curator/`: source import, source record checks, dataset
-  property derivation, and source catalog data. `commands` adds the derivation
+- `src/tla_dataset_curator/`: source import, source record checks, and dataset
+  property derivation. `commands` adds the derivation
   and calibration commands to `tlacurator`. `build_probe` adds the commands
   that report whether a task builds and runs; they derive no benchmark score.
 - `tests/`: pytest suite; keep tests focused and deterministic.

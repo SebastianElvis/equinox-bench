@@ -1,212 +1,25 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: a859624902878fd2f4da8f3b74d5a5a9198caa3b5a24e8efec8ca275a1ff6e0a
+  interface_sha256: 155f9a546043ef417574c14d65a67e2879363682682f487ff8029e53614e11f3
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 59aa2d9c100e70a502d48e9930a7cf74ff724df51566205609277e16f7c224a5
-  source_record_sha256: 8392125cd357c0b1446c3338ef2d53742ed43e84a7bb643d0d1b3b49556e9788
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Receive: 37020
-    Send: 0
-    TypeInvariant: 0
-  passed: null
-  reason: required_actions_not_reported
-  required_actions: &id001
-  - Receive
-  - Send
-  - TypeInvariant
-  unreported_actions:
-  - Send
-  - TypeInvariant
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: RefinedGossip.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 3
-    constants: 2
-    operators: 4
-    variables: 2
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3040418750606477
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+  config: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RefinedGossip.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module RefinedGossip
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3040418750606477
-  entry_module: RefinedGossip.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/RefinedGossip.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module RefinedGossip
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: pduarte-refined-gossip
-  valid: true
-task_id: pduarte-refined-gossip
-tlc:
-- action_counts:
+  states_found: 58825
+  distinct_states: 10108
+  action_counts:
     Init: 49
     Next: 21756
     Receive: 37020
-  attempted: true
-  config: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
-  distinct_states: 10108
-  duration_seconds: 2.655227083945647
-  entry_module: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 58825
-  stderr_tail: ''
-  stdout_tail: "nct states generated at 2026-08-02 09:17:06.\nProgress(13) at 2026-08-02\
-    \ 09:17:08: 58,825 states generated, 10,108 distinct states found, 0 states left\
-    \ on queue.\nChecking temporal properties for the complete state space with 10108\
-    \ total distinct states at (2026-08-02 09:17:08)\nFinished checking temporal properties\
-    \ in 00s at 2026-08-02 09:17:08\nModel checking completed. No error has been found.\n\
-    \  Estimates of the probability that TLC did not check all reachable states\n\
-    \  because two distinct states had the same fingerprint:\n  calculated (optimistic):\
-    \  val = 2.7E-11\nThe coverage statistics at 2026-08-02 09:17:08\n<Init line 10,\
-    \ col 1 to line 10, col 4 of module RefinedGossip>: 49:49\n  line 11, col 8 to\
-    \ line 11, col 42 of module RefinedGossip: 1\n  line 12, col 8 to line 12, col\
-    \ 47 of module RefinedGossip: 64\n  |line 12, col 8 to line 12, col 40 of module\
-    \ RefinedGossip: 64\n  ||line 12, col 14 to line 12, col 40 of module RefinedGossip:\
-    \ 64\n  |||line 12, col 15 to line 12, col 26 of module RefinedGossip: 192\n \
-    \ |||line 12, col 36 to line 12, col 39 of module RefinedGossip: 64\n  |line 12,\
-    \ col 44 to line 12, col 47 of module RefinedGossip: 64\n  line 13, col 8 to line\
-    \ 13, col 53 of module RefinedGossip: 49\n<Receive line 26, col 1 to line 26,\
-    \ col 13 of module RefinedGossip>: 2883:37020\n  line 27, col 8 to line 27, col\
-    \ 17 of module RefinedGossip: 127992\n  |line 27, col 8 to line 27, col 8 of module\
-    \ RefinedGossip: 90972\n  |line 27, col 14 to line 27, col 17 of module RefinedGossip:\
-    \ 90972\n  line 28, col 8 to line 28, col 17 of module RefinedGossip: 127992\n\
-    \  |line 28, col 8 to line 28, col 8 of module RefinedGossip: 90972\n  |line 28,\
-    \ col 14 to line 28, col 17 of module RefinedGossip: 90972\n  line 29, col 8 to\
-    \ line 29, col 12 of module RefinedGossip: 127992\n  |line 29, col 8 to line 29,\
-    \ col 8 of module RefinedGossip: 90972\n  |line 29, col 12 to line 29, col 12\
-    \ of module RefinedGossip: 90972\n  line 30, col 8 to line 30, col 25 of module\
-    \ RefinedGossip: 97668\n  |line 30, col 8 to line 30, col 20 of module RefinedGossip:\
-    \ 60648\n  |line 30, col 24 to line 30, col 25 of module RefinedGossip: 60648\n\
-    \  line 32, col 9 to line 33, col 51 of module RefinedGossip: 37020\n<Next line\
-    \ 35, col 1 to line 35, col 4 of module RefinedGossip (37 9 37 21)>: 7176:21756\n\
-    \  line 18, col 8 to line 18, col 17 of module RefinedGossip: 112728\n  |line\
-    \ 18, col 8 to line 18, col 8 of module RefinedGossip: 90972\n  |line 18, col\
-    \ 14 to line 18, col 17 of module RefinedGossip: 90972\n  line 19, col 8 to line\
-    \ 19, col 17 of module RefinedGossip: 112728\n  |line 19, col 8 to line 19, col\
-    \ 8 of module RefinedGossip: 90972\n  |line 19, col 14 to line 19, col 17 of module\
-    \ RefinedGossip: 90972\n  line 20, col 8 to line 20, col 12 of module RefinedGossip:\
-    \ 112728\n  |line 20, col 8 to line 20, col 8 of module RefinedGossip: 90972\n\
-    \  |line 20, col 12 to line 20, col 12 of module RefinedGossip: 90972\n  line\
-    \ 21, col 8 to line 21, col 25 of module RefinedGossip: 82404\n  |line 21, col\
-    \ 8 to line 21, col 20 of module RefinedGossip: 60648\n  |line 21, col 24 to line\
-    \ 21, col 25 of module RefinedGossip: 60648\n  line 22, col 8 to line 22, col\
-    \ 24 of module RefinedGossip: 45384\n  |line 22, col 8 to line 22, col 19 of module\
-    \ RefinedGossip: 23628\n  |line 22, col 23 to line 22, col 24 of module RefinedGossip:\
-    \ 23628\n  line 23, col 8 to line 23, col 57 of module RefinedGossip: 21756\n\
-    \  line 24, col 8 to line 24, col 26 of module RefinedGossip: 21756\n  line 37,\
-    \ col 17 to line 37, col 17 of module RefinedGossip: 90972\n  line 37, col 20\
-    \ to line 37, col 20 of module RefinedGossip: 90972\n<TypeInvariant line 47, col\
-    \ 1 to line 47, col 13 of module RefinedGossip>\n  line 48, col 5 to line 49,\
-    \ col 50 of module RefinedGossip: 10108\nEnd of statistics.\n58825 states generated,\
-    \ 10108 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 13.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in\
-    \ 02s at (2026-08-02 09:17:08)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

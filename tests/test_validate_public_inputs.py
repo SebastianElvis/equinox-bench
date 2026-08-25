@@ -13,7 +13,7 @@ def test_release_gate_accepts_sync_check_option(
 ) -> None:
     monkeypatch.setattr(validate_public_inputs, "TASKS", tmp_path)
     metadata = tmp_path / "metadata.yaml"
-    metadata.write_text("tasks: []\n", encoding="utf-8")
+    metadata.write_text("tasks: {}\n", encoding="utf-8")
     monkeypatch.setattr(validate_public_inputs, "METADATA", metadata)
 
     assert validate_public_inputs.main(["--check"]) == 0
@@ -35,22 +35,20 @@ def test_release_gate_selects_only_satisfied_task_definitions(
     metadata.write_text(
         yaml.safe_dump(
             {
-                "tasks": [
-                    {
-                        "task_id": "accepted",
+                "tasks": {
+                    "accepted": {
                         "properties": {
-                            "bounded_execution": {"state": "satisfied"},
-                            "task_definition": {"state": "satisfied"},
+                            "bounded_execution": "satisfied",
+                            "task_definition": "satisfied",
                         },
                     },
-                    {
-                        "task_id": "prompt-defect",
+                    "prompt-defect": {
                         "properties": {
-                            "bounded_execution": {"state": "satisfied"},
-                            "task_definition": {"state": "not_satisfied"},
+                            "bounded_execution": "satisfied",
+                            "task_definition": "not_satisfied",
                         },
                     },
-                ]
+                }
             }
         ),
         encoding="utf-8",
@@ -96,11 +94,7 @@ def test_release_gate_keeps_selected_task_when_manifest_status_is_unknown(
     (task / "task-input").mkdir(parents=True)
     (task / "hidden-eval-data").mkdir()
     (task / "hidden-eval-data/manifest.yaml").write_text(
-        """prompt_version: '1.0'
-dataset_properties:
-  bounded_execution: unknown
-  task_definition: satisfied
-""",
+        "{}\n",
         encoding="utf-8",
     )
     (task / "hidden-eval-data/source-adapter.yaml").write_text(
@@ -108,11 +102,10 @@ dataset_properties:
         encoding="utf-8",
     )
     (task / "task-input/interface.yaml").write_text(
-        """interface:
-  constants: []
-  variables: []
-  actions: []
-  operators: [Init, Next, O1]
+        """constants: []
+variables: []
+actions: []
+operators: [Init, Next, O1]
 """,
         encoding="utf-8",
     )
@@ -132,15 +125,14 @@ dataset_properties:
     metadata.write_text(
         yaml.safe_dump(
             {
-                "tasks": [
-                    {
-                        "task_id": "task-a",
+                "tasks": {
+                    "task-a": {
                         "properties": {
-                            "bounded_execution": {"state": "satisfied"},
-                            "task_definition": {"state": "satisfied"},
+                            "bounded_execution": "satisfied",
+                            "task_definition": "satisfied",
                         },
                     }
-                ]
+                }
             }
         ),
         encoding="utf-8",
@@ -179,14 +171,13 @@ def test_sync_check_validates_the_old_and_new_task_sets(monkeypatch) -> None:
     monkeypatch.setattr(cli, "validate_selected", run_gate)
     for name in (
         "sync_interfaces",
-        "sync_properties",
         "sync_rationales",
         "build_metadata",
     ):
         monkeypatch.setattr(cli, name, run_generator)
 
     assert cli._sync_all(check=True) == 0
-    assert generator_calls == [["--check"]] * 4
+    assert generator_calls == [["--check"]] * 3
     assert gate_calls == [
         {"old-task"},
         {"old-task", "new-task"},
@@ -204,7 +195,6 @@ def test_sync_stops_before_generators_when_release_gate_fails(monkeypatch) -> No
 
     for name in (
         "sync_interfaces",
-        "sync_properties",
         "sync_rationales",
         "build_metadata",
     ):
@@ -231,11 +221,10 @@ def test_sync_fails_when_the_generated_interface_breaks_the_gate(monkeypatch) ->
 
     for name in (
         "sync_interfaces",
-        "sync_properties",
         "sync_rationales",
         "build_metadata",
     ):
         monkeypatch.setattr(cli, name, run_generator)
 
     assert cli._sync_all(check=False) == 1
-    assert generator_calls == [[]] * 4
+    assert generator_calls == [[]] * 3

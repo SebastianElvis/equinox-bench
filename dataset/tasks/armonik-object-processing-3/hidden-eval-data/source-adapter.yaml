@@ -1,25 +1,9 @@
-schema_version: '1.0'
-source_module: ObjectProcessing3
-wrapper_module: Solution
-constants:
-- Object
 config_scope_extends:
 - FiniteSets
 config_scope_exported_operators:
 - IsFiniteSet
 exported_operator_substitutions:
   IsDenumerableSet: IsFiniteSet
-variables:
-- V1
-- V2
-- V3
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   objectDeleted: V1
   objectState: V2

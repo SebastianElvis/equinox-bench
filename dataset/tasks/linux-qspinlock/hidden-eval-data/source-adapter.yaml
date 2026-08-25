@@ -1,26 +1,5 @@
-schema_version: '1.0'
-source_module: qspinlock
-wrapper_module: Solution
-constants:
-- CPUS
-- MAX_NODES
-- PENDING_LOOPS
-- defaultInitValue
-variables:
-- V7
-- V11
-- V13
-- V15
-- V16
 nullary_operator_overrides:
-  NoCPU: "null"
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
+  NoCPU: 'null'
 source_symmetry_operator: Perms
 wrapper_symmetry_operator: O13
 source_variables:

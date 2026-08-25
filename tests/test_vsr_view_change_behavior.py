@@ -6,6 +6,7 @@ import pytest
 
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     extract_constant_config,
 )
@@ -79,15 +80,13 @@ def test_vsr_variant_contract_matches_exact_upstream_declarations(
     metadata = TASKS[task_id]
     package = ROOT / "dataset" / "tasks" / task_id
     task, result = validate_intake_task(package / "hidden-eval-data/manifest.yaml")
-    contract = load_model(
-        package / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    contract = load_behavior_contract(package)
 
     assert task.task_id == task_id
     assert result["prompt_verified"] is True
     assert contract.source_module == metadata["module"]
     assert contract.wrapper_module == "Solution"
-    assert contract.constants == CONSTANTS
+    assert set(contract.constants) == set(CONSTANTS)
     # A scored task hides its source names, so the contract carries public
     # aliases and maps every source variable to one. The map keys therefore
     # state the exact upstream declarations.
@@ -169,12 +168,8 @@ def test_variant_prompts_expose_the_exact_source_api() -> None:
     assert "`rep_dvc_recv`" not in assume_prompt
     # The variant keeps exactly two view variables. The prompt names their
     # public aliases, so read the aliases from the contract and check those.
-    contract = load_model(
-        ROOT
-        / "dataset/tasks/vsr-view-change-assume-new-view-change"
-        / "hidden-eval-data/source-adapter.yaml",
-        ObservableBehaviorContract,
-    )
+    contract = load_behavior_contract(ROOT
+        / "dataset/tasks/vsr-view-change-assume-new-view-change")
     aliases = [
         contract.source_variables[name]
         for name in TASKS["vsr-view-change-assume-new-view-change"]["view_variables"]

@@ -1,6 +1,3 @@
-schema_version: '1.0'
-source_module: ClientCentric2PL_MC
-wrapper_module: Solution
 constants:
 - r1
 - r2
@@ -9,15 +6,6 @@ constants:
 - t2
 - t3
 - t4
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
-- V7
-- V8
 config_scope_extends:
 - FiniteSets
 - Sequences
@@ -27,13 +15,6 @@ config_scope_operators:
 exported_constant_substitutions:
   resources: mc_resources
   transactions: mc_transactions
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   msgs: V4
   operations: V5
@@ -43,7 +24,6 @@ source_variables:
   committed: V2
   aborted: V1
   state: V7
-source_actions: {}
 source_operators:
   SerializabilityDebug: O1
   mc_resources: O2

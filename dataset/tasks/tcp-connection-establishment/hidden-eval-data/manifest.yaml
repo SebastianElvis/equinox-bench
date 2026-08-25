@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: tcp-connection-establishment
-prompt_version: '1.4'
 split: unassigned
-domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: imported-source
-  lineage: tcp-connection-establishment
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/tcp/MCtcp.tla
@@ -14,7 +9,6 @@ source_record:
   - specifications/tcp/MCtcp.cfg
   documents:
   - specifications/tcp/manifest.json
-  module_search_paths: []
   external_sources:
   - source_id: community-modules
     repository: https://github.com/tlaplus/CommunityModules
@@ -34,65 +28,30 @@ source_record:
     source_path: LICENSE.md
 local_files:
 - source_id: community-modules
-  role: external_license
   source_path: LICENSE
-  local_path: upstream/external/community-modules/LICENSE
   sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/FiniteSetsExt.tla
-  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
   sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Folds.tla
-  local_path: upstream/external/community-modules/modules/Folds.tla
   sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Functions.tla
-  local_path: upstream/external/community-modules/modules/Functions.tla
   sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/SequencesExt.tla
-  local_path: upstream/external/community-modules/modules/SequencesExt.tla
   sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
-- source_id: primary
-  role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- source_id: primary
-  role: config
-  source_path: specifications/tcp/MCtcp.cfg
-  local_path: upstream/specifications/tcp/MCtcp.cfg
+- source_path: specifications/tcp/MCtcp.cfg
   sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
-- source_id: primary
-  role: root
-  source_path: specifications/tcp/MCtcp.tla
-  local_path: upstream/specifications/tcp/MCtcp.tla
+- source_path: specifications/tcp/MCtcp.tla
   sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
-- source_id: primary
-  role: document
-  source_path: specifications/tcp/manifest.json
-  local_path: upstream/specifications/tcp/manifest.json
+- source_path: specifications/tcp/manifest.json
   sha256: a6a9433959468c8ff9b54ae63ac54c5ef683d03e499b90003e3b2a3256c99119
-- source_id: primary
-  role: dependency
-  source_path: specifications/tcp/tcp.tla
-  local_path: upstream/specifications/tcp/tcp.tla
+- source_path: specifications/tcp/tcp.tla
   sha256: c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Runtime-verified two-peer TCP connection-lifecycle coordination model with its original finite
-  checker configuration and pinned module providers.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

@@ -1,25 +1,21 @@
-schema_version: '1.0'
-task_id: transaction-commit
-interface:
-  constants: []
-  variables:
-  - rmState
-  - tmState
-  - tmPrepared
-  - msgs
-  actions:
-  - TMRcvPrepared(rm)
-  - TMCommit
-  - TMAbort
-  - RMPrepare(rm)
-  - RMChooseToAbort(rm)
-  - RMRcvCommitMsg(rm)
-  - RMRcvAbortMsg(rm)
-  operators:
-  - Init
-  - Next
-  - Spec
-  - TypeOK
-  - Safety
-  - Liveness
-  - StateConstraint
+variables:
+- rmState
+- tmState
+- tmPrepared
+- msgs
+actions:
+- TMRcvPrepared(rm)
+- TMCommit
+- TMAbort
+- RMPrepare(rm)
+- RMChooseToAbort(rm)
+- RMRcvCommitMsg(rm)
+- RMRcvAbortMsg(rm)
+operators:
+- Init
+- Next
+- Spec
+- TypeOK
+- Safety
+- Liveness
+- StateConstraint

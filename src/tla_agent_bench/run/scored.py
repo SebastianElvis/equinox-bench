@@ -29,6 +29,7 @@ from ..executor import (
     get_executor,
     resolve_tool_jar,
 )
+from ..interface import declared_interface
 from ..models import Category, Difficulty, Domain
 from .public_task import prompt_text, stage_public_task
 from .workflow import (
@@ -126,6 +127,7 @@ def run_agent(
     task_root = task_root.resolve()
     result_root = result_root.resolve()
     task = validate_task_package(task_root)
+    interface = declared_interface(task_root)
     executor = get_executor(agent, model=model, effort=effort)
     limits = limits or AgentLimits()
     tool_jar = resolve_tool_jar(tool_jar)
@@ -202,7 +204,7 @@ def run_agent(
         domain=task.domain,
         category=task.category,
         difficulty=task.difficulty,
-        has_liveness=task.has_liveness,
+        has_liveness=bool(interface and "Liveness" in interface.operators),
         eligible_for_official_score=eligible,
         official_pass=official_pass,
         submission_valid=submission_valid,

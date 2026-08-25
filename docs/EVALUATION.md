@@ -215,16 +215,11 @@ a 12 GB maximum heap. This leaves 4 GB for Python, graph parsing, and container
 overhead. The profile also limits one graph to 512 MiB and trace inclusion to
 1,000,000 product states. The source-derived suitability control uses the same
 evaluator code and profile. Its record stores the immutable image that ran.
-A score-bound plan stores the scored-profile digest and two image digests.
-The profile digest binds all scored resource values. One image digest binds
-the ordered root filesystem layers. The runtime-image digest binds these
-layers, the normalized image configuration, the operating system, and the
-architecture. The normalization excludes only the source-revision label.
-Thus, an evidence-only image can have a different image ID after its revision
-label changes. Its runtime-image digest stays equal. Scoring requires the
-current evaluator-code label and all three plan digests. Reconciliation applies
-the same checks. It also rejects a worker count or timeout outside the scored
-profile.
+A score-bound plan stores the scored-profile digest and one immutable image
+ID. The profile digest binds all scored resource values. The image ID binds the
+image layers and configuration. Scoring also checks the evaluator-code label
+against the checkout. Reconciliation applies the same checks. It rejects a
+worker count or timeout outside the scored profile.
 
 The score binding is independent of behavior-suitability selection. A migrated
 legacy subset can bind exact scoring without claiming that unknown tasks passed

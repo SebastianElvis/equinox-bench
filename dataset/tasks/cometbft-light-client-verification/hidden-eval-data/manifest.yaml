@@ -1,68 +1,35 @@
-schema_version: '1.0'
 task_id: cometbft-light-client-verification
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: byzantine_agreement_broadcast
 source_record:
-  source_id: imported-source
-  lineage: cometbft-light-client-verification
   repository: https://github.com/cometbft/cometbft
   commit: 8715446eae412602c6e5fccd96317452d2943929
   root: spec/light-client/verification/Lightclient_003_draft.tla
-  configs: []
   documents:
   - spec/README.md
   - spec/light-client/README.md
   - spec/light-client/verification/README.md
-  module_search_paths: []
   license:
     identifier: Apache-2.0
     url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-- role: document
-  source_path: spec/README.md
-  local_path: upstream/spec/README.md
+- source_path: spec/README.md
   sha256: 9b62cd9c083166b6983bb6c82f3d0e149ac83c7350a83ca60f0e345df03cf888
-- role: document
-  source_path: spec/light-client/README.md
-  local_path: upstream/spec/light-client/README.md
+- source_path: spec/light-client/README.md
   sha256: 5d736cfe852f4357a99aa990166e563bc944360edb375372b09919d07319e165
-- role: dependency
-  source_path: spec/light-client/verification/Blockchain_003_draft.tla
-  local_path: upstream/spec/light-client/verification/Blockchain_003_draft.tla
+- source_path: spec/light-client/verification/Blockchain_003_draft.tla
   sha256: 414f4e66e141d566fe7f3f3d65008c9e9b20c682a178df53a8349b031d5796ea
-- role: dependency
-  source_path: spec/light-client/verification/LCVerificationApi_003_draft.tla
-  local_path: upstream/spec/light-client/verification/LCVerificationApi_003_draft.tla
+- source_path: spec/light-client/verification/LCVerificationApi_003_draft.tla
   sha256: 57101c902fa39d24d7612acd138f062723b8386bd96e7bebb8b9c552cb4b72b3
-- role: root
-  source_path: spec/light-client/verification/Lightclient_003_draft.tla
-  local_path: upstream/spec/light-client/verification/Lightclient_003_draft.tla
+- source_path: spec/light-client/verification/Lightclient_003_draft.tla
   sha256: 0ce6d1d3f086362ed774643f1fa02c1cf43fb301db3386732fbe836a44554a84
-- role: document
-  source_path: spec/light-client/verification/README.md
-  local_path: upstream/spec/light-client/verification/README.md
+- source_path: spec/light-client/verification/README.md
   sha256: b5b19adc6ecfa3f0754581be8e87147efd00b79f22f9edd9091ddaff55fadf2e
-- role: dependency
-  source_path: spec/light-client/verification/typedefs.tla
-  local_path: upstream/spec/light-client/verification/typedefs.tla
+- source_path: spec/light-client/verification/typedefs.tla
   sha256: 0c7c875461bb4cb6f2f2b8ee463799385a2173ed0bd4c9fe2155f41fa70866d6
-- role: dependency
-  source_path: spec/light-client/verification/MC4_3_correct.tla
-  local_path: upstream/spec/light-client/verification/MC4_3_correct.tla
+- source_path: spec/light-client/verification/MC4_3_correct.tla
   sha256: 2ceff3c2304ad2572b41ad4fe0f3ba0d62833c1d50dcf4790f889f9c7583a2e8
 curator_status: prompt_ready
-notes: Pinned source module import. The exact source MC4_3_correct model-checker
-  wrapper is registered as finite-scope evidence; no synthetic constant values were
-  added.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

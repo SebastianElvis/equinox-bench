@@ -1,25 +1,14 @@
-schema_version: '1.0'
-source_module: MC_spanning
-wrapper_module: Solution
 constants:
 - NoPrnt
 - Proc
 - root
-variables:
-- V1
-- V2
-- V3
 config_scope_operators:
   Neighbors: '{<<1, 2>>, <<1, 3>>}'
 exported_constant_substitutions:
   nbrs: Neighbors
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_variables:
   prnt: V2
   rpt: V3
   msg: V1
-source_actions: {}
 source_operators:
   Neighbors: O1

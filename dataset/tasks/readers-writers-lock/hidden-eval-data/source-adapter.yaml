@@ -1,22 +1,11 @@
-schema_version: '1.0'
-source_module: MC
-wrapper_module: Solution
 constants: []
-variables:
-- V1
-- V2
-- V3
 config_scope_operators:
   n: '3'
 exported_constant_substitutions:
   NumActors: n
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_variables:
   readers: V1
   writers: V3
   waiting: V2
-source_actions: {}
 source_operators:
   n: O1

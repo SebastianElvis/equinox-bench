@@ -1,20 +1,17 @@
-schema_version: '1.0'
-task_id: ewd426-self-stabilizing-token-ring
-interface:
-  constants:
-  - M
-  - N
-  variables:
-  - c
-  actions:
-  - CreateToken
-  - PassToken(i)
-  operators:
-  - Alias
-  - Init
-  - Next
-  - Node
-  - Spec
-  - Stab
-  - TypeOK
-  - UniqueToken
+constants:
+- M
+- N
+variables:
+- c
+actions:
+- CreateToken
+- PassToken(i)
+operators:
+- Alias
+- Init
+- Next
+- Node
+- Spec
+- Stab
+- TypeOK
+- UniqueToken

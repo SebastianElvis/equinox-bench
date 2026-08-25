@@ -1,36 +1,33 @@
-schema_version: '1.0'
-task_id: two-phase-commit-btm
-interface:
-  constants:
-  - RM
-  - RMMAYFAIL
-  - TMMAYFAIL
-  variables:
-  - pc
-  - rmState
-  - tmState
-  actions:
-  - BTA
-  - BTC
-  - BTManager
-  - BTS
-  - F1
-  - F2
-  - RManager(self)
-  - TA
-  - TC
-  - TManager
-  - TS
-  - Terminating
-  operators:
-  - Consistency
-  - Init
-  - Next
-  - NotCommitted
-  - ProcSet
-  - RS(self)
-  - Spec
-  - Termination
-  - TypeOK
-  - canAbort
-  - canCommit
+constants:
+- RM
+- RMMAYFAIL
+- TMMAYFAIL
+variables:
+- pc
+- rmState
+- tmState
+actions:
+- BTA
+- BTC
+- BTManager
+- BTS
+- F1
+- F2
+- RManager(self)
+- TA
+- TC
+- TManager
+- TS
+- Terminating
+operators:
+- Consistency
+- Init
+- Next
+- NotCommitted
+- ProcSet
+- RS(self)
+- Spec
+- Termination
+- TypeOK
+- canAbort
+- canCommit

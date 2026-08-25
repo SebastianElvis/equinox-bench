@@ -1,15 +1,3 @@
-schema_version: '1.0'
-source_module: LockHS
-wrapper_module: Solution
-constants: []
-variables:
-- V1
-- V2
-- V3
-- V4
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_init_operator_path:
 - InitHS
 source_next_operator_path:
@@ -19,7 +7,6 @@ source_variables:
   s: V4
   lock: V2
   pc: V3
-source_actions: {}
 source_operators:
   AltStutterConstantCondition: O1
   InitHS: O2

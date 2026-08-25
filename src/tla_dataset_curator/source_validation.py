@@ -2,9 +2,9 @@
 
 The stage imports a recorded source root byte-for-byte, runs its bounded
 execution, and writes the bounded-execution record into the task package. A
-root becomes a validated transition system only when both steps pass. The
-If bounded execution fails, the stage records ``diagnostic_passed: false``.
-The stage does not omit the result or use a permissive default.
+root becomes a validated transition system only when both steps pass. If the
+bounded execution fails, the stage records the failed process result. It does
+not omit the result or use a permissive default.
 """
 
 from __future__ import annotations
@@ -16,7 +16,12 @@ import yaml
 
 from tla_agent_bench.intake import import_task_source
 from tla_agent_bench.task_package import BOUNDED_EXECUTION, TASK_MANIFEST
-from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS, pinned_toolchain, smoke_task
+from tla_agent_bench.tla.probe import (
+    DEFAULT_TIMEOUT_SECONDS,
+    pinned_toolchain,
+    smoke_task,
+    source_execution_receipt,
+)
 
 
 def validate_source(
@@ -59,7 +64,7 @@ def validate_source(
     record = output / BOUNDED_EXECUTION
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(
-        yaml.safe_dump(execution, sort_keys=True),
+        yaml.safe_dump(source_execution_receipt(execution), sort_keys=False),
         encoding="utf-8",
     )
 

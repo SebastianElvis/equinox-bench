@@ -1,160 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 7fded1cfde282c9202b9cb1dbec77ae533f09789117ff772bfe85772498f1bad
+  interface_sha256: 0b23703901b683be60cc05a704c05513e887514ed9cbdb86ce6843859a4b7c2a
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 3cea80842113b96193c554c1ac9712973504591fca9d5876e7f5f0ab194200a5
-  source_record_sha256: 7ef18a8859042226069f4886fae5cc064ada93220a8e4adc063e13824d064db1
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/SimplifiedFastPaxos/FastPaxos.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: FastPaxos.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 8
-    operators: 14
-    variables: 6
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1313554169901181
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/SimplifiedFastPaxos/FastPaxos.tla
+  config: specifications/SimplifiedFastPaxos/FastPaxos.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/FastPaxos.tla
-
-    Parsing file <work>/Paxos.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Paxos
-
-    Semantic processing of module FastPaxos
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1313554169901181
-  entry_module: FastPaxos.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/FastPaxos.tla
-
-    Parsing file <work>/Paxos.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Paxos
-
-    Semantic processing of module FastPaxos
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: simplified-fast-paxos
-  valid: true
-task_id: simplified-fast-paxos
-tlc:
-- action_counts:
+  states_found: 320053
+  distinct_states: 25617
+  action_counts:
     ClassicAccept: 6367
     ClassicAccepted: 118553
     ClassicDecide: 90966
@@ -162,71 +26,4 @@ tlc:
     FastDecide: 25356
     FastInit: 1
     FastPropose: 27576
-  attempted: true
-  config: specifications/SimplifiedFastPaxos/FastPaxos.cfg
-  distinct_states: 25617
-  duration_seconds: 3.2098342909885105
-  entry_module: specifications/SimplifiedFastPaxos/FastPaxos.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 320053
-  stderr_tail: ''
-  stdout_tail: " 25254\n  line 145, col 12 to line 145, col 29 of module Paxos: 504365\n\
-    \  |line 145, col 12 to line 145, col 18 of module Paxos: 385812\n  |line 145,\
-    \ col 24 to line 145, col 29 of module Paxos: 385812\n  line 146, col 12 to line\
-    \ 146, col 35 of module Paxos: 118553\n  |line 146, col 12 to line 146, col 23\
-    \ of module Paxos: 186896\n  |line 146, col 28 to line 146, col 35 of module Paxos:\
-    \ 186896\n  line 147, col 12 to line 147, col 58 of module Paxos: 118553\n  line\
-    \ 148, col 12 to line 148, col 60 of module Paxos: 118553\n  line 149, col 12\
-    \ to line 149, col 55 of module Paxos: 118553\n  line 150, col 12 to line 153,\
-    \ col 43 of module Paxos: 118553\n  line 144, col 17 to line 144, col 24 of module\
-    \ Paxos: 25617\n  line 144, col 33 to line 144, col 43 of module Paxos: 25617\n\
-    \  |line 44, col 16 to line 44, col 48 of module Paxos: 25617:122070\n  ||line\
-    \ 44, col 34 to line 44, col 47 of module Paxos: 334893\n  ||line 44, col 23 to\
-    \ line 44, col 30 of module Paxos: 25617\n<ClassicDecide line 129, col 1 to line\
-    \ 129, col 13 of module FastPaxos>: 3054:90966\n  line 130, col 8 to line 130,\
-    \ col 69 of module FastPaxos: 15738\n  line 133, col 41 to line 133, col 54 of\
-    \ module FastPaxos: 730083\n  |line 133, col 41 to line 133, col 50 of module\
-    \ FastPaxos: 639117\n  |line 133, col 54 to line 133, col 54 of module FastPaxos:\
-    \ 639117\n  line 133, col 37 to line 133, col 37 of module FastPaxos: 458176\n\
-    \  |line 132, col 18 to line 132, col 71 of module FastPaxos: 458176:1097293\n\
-    \  ||line 132, col 39 to line 132, col 70 of module FastPaxos: 4379038\n  |||line\
-    \ 132, col 39 to line 132, col 50 of module FastPaxos: 4379038\n  |||line 132,\
-    \ col 55 to line 132, col 70 of module FastPaxos: 822784\n  ||line 132, col 25\
-    \ to line 132, col 35 of module FastPaxos: 458176\n  |||line 45, col 16 to line\
-    \ 45, col 48 of module Paxos: 458176:4837214\n  ||||line 45, col 34 to line 45,\
-    \ col 47 of module Paxos: 6114778\n  ||||line 45, col 23 to line 45, col 30 of\
-    \ module Paxos: 458176\n  line 133, col 24 to line 133, col 24 of module FastPaxos:\
-    \ 307404\n  line 134, col 28 to line 134, col 46 of module FastPaxos: 90966\n\
-    \  line 134, col 24 to line 134, col 24 of module FastPaxos: 30322\n  |line 132,\
-    \ col 18 to line 132, col 71 of module FastPaxos: 30322:121288\n  ||line 132,\
-    \ col 39 to line 132, col 70 of module FastPaxos: 324650\n  |||line 132, col 39\
-    \ to line 132, col 50 of module FastPaxos: 324650\n  |||line 132, col 55 to line\
-    \ 132, col 70 of module FastPaxos: 107038\n  ||line 132, col 25 to line 132, col\
-    \ 35 of module FastPaxos: 30322\n  |||line 45, col 16 to line 45, col 48 of module\
-    \ Paxos: 30322:354972\n  ||||line 45, col 34 to line 45, col 47 of module Paxos:\
-    \ 440790\n  ||||line 45, col 23 to line 45, col 30 of module Paxos: 30322\n  line\
-    \ 131, col 17 to line 131, col 30 of module FastPaxos: 25617\n  line 131, col\
-    \ 39 to line 131, col 45 of module FastPaxos: 25617\n<FastTypeOK line 136, col\
-    \ 1 to line 136, col 10 of module FastPaxos>\n  line 136, col 15 to line 137,\
-    \ col 48 of module FastPaxos: 25617\n<FastNontriviality line 155, col 1 to line\
-    \ 155, col 17 of module FastPaxos>\n  line 155, col 22 to line 156, col 93 of\
-    \ module FastPaxos: 25617\n  |line 155, col 25 to line 155, col 39 of module FastPaxos:\
-    \ 25617\n  |line 156, col 25 to line 156, col 93 of module FastPaxos: 9142\n \
-    \ ||line 156, col 48 to line 156, col 93 of module FastPaxos: 15343\n  |||line\
-    \ 156, col 48 to line 156, col 65 of module FastPaxos: 15343\n  |||line 156, col\
-    \ 70 to line 156, col 93 of module FastPaxos: 9142\n  ||line 156, col 34 to line\
-    \ 156, col 44 of module FastPaxos: 9142\n  |||line 45, col 16 to line 45, col\
-    \ 48 of module Paxos: 9142:24485\n  ||||line 45, col 34 to line 45, col 47 of\
-    \ module Paxos: 125921\n  ||||line 45, col 23 to line 45, col 30 of module Paxos:\
-    \ 9142\nEnd of statistics.\n320053 states generated, 25617 distinct states found,\
-    \ 0 states left on queue.\nThe depth of the complete state graph search is 22.\n\
-    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 8 and the 95th percentile is 3).\nFinished in 02s at (2026-08-12 20:30:08)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

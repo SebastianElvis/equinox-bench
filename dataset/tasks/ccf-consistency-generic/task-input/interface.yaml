@@ -1,56 +1,52 @@
-schema_version: '1.0'
-task_id: ccf-consistency-generic
-interface:
-  constants: []
-  variables:
-  - action
-  - history
-  - ledgerBranches
-  actions:
-  - AppendOtherTxnAction
-  - RoTxRequestAction
-  - RoTxResponseAction(i)
-  - RwTxExecuteAction(i)
-  - RwTxRequestAction
-  - RwTxResponseAction(i)
-  - StatusCommittedResponseAction(i)
-  - StatusInvalidResponseAction(i)
-  - TruncateLedgerAction
-  operators:
-  - AllCommittedObservedRoInv
-  - CommitSeqNum
-  - CommittedEventIndexes
-  - CommittedStatus
-  - CommittedTxIDs
-  - Contains(s, e)
-  - FirstBranch
-  - HistoryTypeOK
-  - IndexOfLastRequested
-  - Init
-  - InvalidStatus
-  - IsPrefix(s, t)
-  - Last(s)
-  - LedgerBranchTxOnly(branch)
-  - LedgerTypeOK
-  - LedgersMonoProp
-  - Max(S)
-  - MySelectSeq(s, Test)
-  - Next
-  - NextRequestId
-  - RoTxRequest
-  - RoTxRequestCommittedEventIndexes
-  - RoTxResponse
-  - RoTxResponseCommittedEventIndexes
-  - RwTxRequest
-  - RwTxResponse
-  - RwTxResponseCommittedEventIndexes
-  - SelectLastInSeq(seq, Test)
-  - SeqNums
-  - Spec
-  - TxIDs
-  - TxStatusReceived
-  - TxStatuses
-  - Txs
-  - TypeOK
-  - ViewWithAllCommitted
-  - Views
+variables:
+- action
+- history
+- ledgerBranches
+actions:
+- AppendOtherTxnAction
+- RoTxRequestAction
+- RoTxResponseAction(i)
+- RwTxExecuteAction(i)
+- RwTxRequestAction
+- RwTxResponseAction(i)
+- StatusCommittedResponseAction(i)
+- StatusInvalidResponseAction(i)
+- TruncateLedgerAction
+operators:
+- AllCommittedObservedRoInv
+- CommitSeqNum
+- CommittedEventIndexes
+- CommittedStatus
+- CommittedTxIDs
+- Contains(s, e)
+- FirstBranch
+- HistoryTypeOK
+- IndexOfLastRequested
+- Init
+- InvalidStatus
+- IsPrefix(s, t)
+- Last(s)
+- LedgerBranchTxOnly(branch)
+- LedgerTypeOK
+- LedgersMonoProp
+- Max(S)
+- MySelectSeq(s, Test)
+- Next
+- NextRequestId
+- RoTxRequest
+- RoTxRequestCommittedEventIndexes
+- RoTxResponse
+- RoTxResponseCommittedEventIndexes
+- RwTxRequest
+- RwTxResponse
+- RwTxResponseCommittedEventIndexes
+- SelectLastInSeq(seq, Test)
+- SeqNums
+- Spec
+- TxIDs
+- TxStatusReceived
+- TxStatuses
+- Txs
+- TypeOK
+- ViewWithAllCommitted
+- Views

@@ -69,14 +69,6 @@ def test_a_renamed_command_still_runs_under_its_new_name(old: str, new: str) -> 
     assert cli.rewrite_command([old, "results"])[0] == new
 
 
-def test_lint_contract_becomes_one_validate_option() -> None:
-    assert cli.rewrite_command(["lint-contract", "task"]) == [
-        "validate",
-        "--contract-only",
-        "task",
-    ]
-
-
 @pytest.mark.parametrize(
     "command", ["run-task-batch", "evaluate", "diagnose-task-candidate"]
 )

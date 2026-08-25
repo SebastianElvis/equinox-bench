@@ -1,46 +1,43 @@
-schema_version: '1.0'
-task_id: kame-atomic-shared-orphan-chain
-interface:
-  constants:
-  - AllowReown
-  - MaxGen
-  - MaxPush
-  - N1
-  - N2
-  - N3
-  - NIL
-  - SelfRef
-  variables:
-  - bad_release
-  - filled
-  - gen
-  - head
-  - nxt
-  - pushes
-  - released
-  actions:
-  - Free(n)
-  - HeadAdvance
-  - Push(n)
-  - Release(n)
-  - Revive(n)
-  - SelfResetNext(c)
-  - SweepRelink(p)
-  operators:
-  - ChainIn(n)
-  - Fairness
-  - Hops(n, i)
-  - Init
-  - Inv_Acyclic
-  - Inv_HeadAlive
-  - Inv_LiveNeverReleased
-  - Inv_NoBadRelease
-  - Inv_NoDanglingNext
-  - Inv_ReleasedNoIncoming
-  - Liveness
-  - Next
-  - Nodes
-  - Spec
-  - SpecLive
-  - StructRefs(n)
-  - TypeOK
+constants:
+- AllowReown
+- MaxGen
+- MaxPush
+- N1
+- N2
+- N3
+- NIL
+- SelfRef
+variables:
+- bad_release
+- filled
+- gen
+- head
+- nxt
+- pushes
+- released
+actions:
+- Free(n)
+- HeadAdvance
+- Push(n)
+- Release(n)
+- Revive(n)
+- SelfResetNext(c)
+- SweepRelink(p)
+operators:
+- ChainIn(n)
+- Fairness
+- Hops(n, i)
+- Init
+- Inv_Acyclic
+- Inv_HeadAlive
+- Inv_LiveNeverReleased
+- Inv_NoBadRelease
+- Inv_NoDanglingNext
+- Inv_ReleasedNoIncoming
+- Liveness
+- Next
+- Nodes
+- Spec
+- SpecLive
+- StructRefs(n)
+- TypeOK

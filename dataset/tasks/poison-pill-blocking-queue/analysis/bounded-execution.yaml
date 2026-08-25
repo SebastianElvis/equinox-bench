@@ -1,219 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: false
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 inputs:
+  source_record_sha256: 09cc24ecfd23d0fce55b28cb3e5ff02715b3add9afca34058850e59e62df66de
+  interface_sha256: 5fc6ef190bd9800777c4b727bb5ed89dc37058e0b447b34d7e4c328e542813d5
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: ad05094a338d332e7bd2360025ddda9dc5c9b6a9b51947d33bcc1579d1fc62ad
-  source_record_sha256: 670627e434337d04e66dd115c3c3e72f583b9965c98461e1cc3b750857d42cb2
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: false
-  configs:
-  - BlockingQueuePoisonPill.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: &id001
-  - Cleanup
-  - ConstInit
-  - Constant
-  - Get
-  - Put
-  - Terminate
-  - TypeInv
-  - Wait
-  observed_counts: {}
-  passed: null
-  reason: required_api_failed
-  required_actions: *id001
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions:
-    - Constant/0
-    constants: []
-    operators: []
-    variables: []
-  passed: false
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 8
-    constants: 3
-    operators: 10
-    variables: 7
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.4520986662246287
-  exhaustive: true
-  exit_code: 0
+parsing:
+- entry_module: BlockingQueuePoisonPill.tla
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BlockingQueuePoisonPill.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/BlockingQueue.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module BlockingQueue
-
-    Semantic processing of module BlockingQueuePoisonPill
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.4520986662246287
-  entry_module: BlockingQueuePoisonPill.tla
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: BlockingQueuePoisonPill.tla
+  config: BlockingQueuePoisonPill.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/BlockingQueuePoisonPill.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/BlockingQueue.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module BlockingQueue
-
-    Semantic processing of module BlockingQueuePoisonPill
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: poison-pill-blocking-queue
-  valid: true
-task_id: poison-pill-blocking-queue
-tlc:
-- action_counts:
+  exit_code: 0
+  states_found: 4027961
+  distinct_states: 977598
+  action_counts:
     Init: 343
     Next: 4189104
-  attempted: true
-  config: BlockingQueuePoisonPill.cfg
-  distinct_states: 977598
-  duration_seconds: 52.838806457817554
-  entry_module: BlockingQueuePoisonPill.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 4027961
-  stderr_tail: ''
-  stdout_tail: " 19 to line 66, col 36 of module BlockingQueuePoisonPill: 2352\n \
-    \ line 67, col 19 to line 67, col 36 of module BlockingQueuePoisonPill: 2221074\n\
-    \  line 68, col 14 to line 68, col 26 of module BlockingQueuePoisonPill: 1836318\n\
-    \  |line 68, col 14 to line 68, col 19 of module BlockingQueuePoisonPill: 1828065\n\
-    \  |line 68, col 23 to line 68, col 26 of module BlockingQueuePoisonPill: 1828065\n\
-    \  line 42, col 15 to line 42, col 41 of module BlockingQueuePoisonPill: 8253\n\
-    \  line 43, col 15 to line 43, col 34 of module BlockingQueuePoisonPill: 8253\n\
-    \  line 70, col 14 to line 70, col 31 of module BlockingQueuePoisonPill: 8253\n\
-    \  line 117, col 30 to line 117, col 30 of module BlockingQueuePoisonPill: 1850067\n\
-    \  line 117, col 20 to line 117, col 23 of module BlockingQueuePoisonPill: 1071800\n\
-    \  line 90, col 8 to line 90, col 16 of module BlockingQueuePoisonPill: 1075230\n\
-    \  |line 90, col 8 to line 90, col 11 of module BlockingQueuePoisonPill: 1071800\n\
-    \  |line 90, col 15 to line 90, col 16 of module BlockingQueuePoisonPill: 1071800\n\
-    \  line 93, col 8 to line 93, col 16 of module BlockingQueuePoisonPill: 149290\n\
-    \  |line 93, col 8 to line 93, col 11 of module BlockingQueuePoisonPill: 145860\n\
-    \  |line 93, col 15 to line 93, col 16 of module BlockingQueuePoisonPill: 145860\n\
-    \  line 94, col 11 to line 94, col 23 of module BlockingQueuePoisonPill: 148947\n\
-    \  |line 94, col 11 to line 94, col 16 of module BlockingQueuePoisonPill: 145517\n\
-    \  |line 94, col 20 to line 94, col 23 of module BlockingQueuePoisonPill: 145517\n\
-    \  line 97, col 11 to line 97, col 27 of module BlockingQueuePoisonPill: 145517\n\
-    \  line 97, col 31 to line 97, col 82 of module BlockingQueuePoisonPill: 145517\n\
-    \  |line 97, col 43 to line 97, col 81 of module BlockingQueuePoisonPill: 145517\n\
-    \  ||line 97, col 65 to line 97, col 80 of module BlockingQueuePoisonPill: 795559\n\
-    \  ||line 97, col 50 to line 97, col 62 of module BlockingQueuePoisonPill: 145517\n\
-    \  line 50, col 8 to line 50, col 31 of module BlockingQueuePoisonPill: 3430\n\
-    \  line 51, col 8 to line 51, col 23 of module BlockingQueuePoisonPill: 6860\n\
-    \  |line 51, col 8 to line 51, col 8 of module BlockingQueuePoisonPill: 3430\n\
-    \  |line 51, col 17 to line 51, col 23 of module BlockingQueuePoisonPill: 3430\n\
-    \  line 52, col 14 to line 52, col 28 of module BlockingQueuePoisonPill: 3430\n\
-    \  line 53, col 14 to line 53, col 40 of module BlockingQueuePoisonPill: 3430\n\
-    \  line 38, col 17 to line 38, col 22 of module BlockingQueuePoisonPill: 3430\n\
-    \  line 39, col 32 to line 39, col 55 of module BlockingQueuePoisonPill: 2352\n\
-    \  line 39, col 28 to line 39, col 28 of module BlockingQueuePoisonPill: 1813\n\
-    \  line 40, col 19 to line 40, col 35 of module BlockingQueuePoisonPill: 1617\n\
-    \  line 55, col 14 to line 55, col 28 of module BlockingQueuePoisonPill: 3430\n\
-    \  line 42, col 15 to line 42, col 41 of module BlockingQueuePoisonPill: 0\n \
-    \ line 43, col 15 to line 43, col 34 of module BlockingQueuePoisonPill: 0\n  line\
-    \ 101, col 12 to line 101, col 31 of module BlockingQueuePoisonPill: 3430\n  line\
-    \ 101, col 34 to line 101, col 39 of module BlockingQueuePoisonPill: 3430\n<TypeInv\
-    \ line 123, col 1 to line 123, col 7 of module BlockingQueuePoisonPill>\n  line\
-    \ 124, col 5 to line 128, col 24 of module BlockingQueuePoisonPill: 977598\n<NoDeadlock\
-    \ line 131, col 1 to line 131, col 10 of module BlockingQueuePoisonPill>\n  line\
-    \ 131, col 15 to line 131, col 50 of module BlockingQueuePoisonPill: 977598\n\
-    <QueueEmpty line 134, col 1 to line 134, col 10 of module BlockingQueuePoisonPill>\n\
-    \  line 135, col 5 to line 135, col 46 of module BlockingQueuePoisonPill: 977598\n\
-    \  |line 135, col 6 to line 135, col 26 of module BlockingQueuePoisonPill: 977598\n\
-    \  |line 135, col 33 to line 135, col 45 of module BlockingQueuePoisonPill: 343\n\
-    End of statistics.\n4027961 states generated, 977598 distinct states found, 0\
-    \ states left on queue.\nThe depth of the complete state graph search is 15.\n\
-    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 9 and the 95th percentile is 4).\nFinished in 52s at (2026-08-02 09:18:55)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: failed

@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: lamport-fast-mutual-exclusion
-prompt_version: '1.3'
 split: unassigned
-domain: concurrent
 category: mutual_exclusion_locks
 source_record:
-  source_id: imported-source
-  lineage: lamport-fast-mutual-exclusion
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/lamport_mutex/MCLamportMutex.tla
@@ -15,45 +10,23 @@ source_record:
   documents:
   - specifications/lamport_mutex/README.md
   - specifications/lamport_mutex/manifest.json
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: dependency
-  source_path: specifications/lamport_mutex/LamportMutex.tla
-  local_path: upstream/specifications/lamport_mutex/LamportMutex.tla
+- source_path: specifications/lamport_mutex/LamportMutex.tla
   sha256: dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a
-- role: config
-  source_path: specifications/lamport_mutex/MCLamportMutex.cfg
-  local_path: upstream/specifications/lamport_mutex/MCLamportMutex.cfg
+- source_path: specifications/lamport_mutex/MCLamportMutex.cfg
   sha256: b91d46fb0a2f3af22fa65147c4c971d5cb9e42d141f63ad9035aa30cad51d118
-- role: root
-  source_path: specifications/lamport_mutex/MCLamportMutex.tla
-  local_path: upstream/specifications/lamport_mutex/MCLamportMutex.tla
+- source_path: specifications/lamport_mutex/MCLamportMutex.tla
   sha256: 2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8
-- role: document
-  source_path: specifications/lamport_mutex/README.md
-  local_path: upstream/specifications/lamport_mutex/README.md
+- source_path: specifications/lamport_mutex/README.md
   sha256: b2e9bf1e40eac6f6b46be646367f69df3f5a70de78d7ea36ea69b7b56da5fbb6
-- role: document
-  source_path: specifications/lamport_mutex/manifest.json
-  local_path: upstream/specifications/lamport_mutex/manifest.json
+- source_path: specifications/lamport_mutex/manifest.json
   sha256: 5329850a96e8264cf4d785fb08be7d98ca56707fce1e94deb80194f442c8fb5e
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Concurrent-protocol candidate selected from the pinned source catalog.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

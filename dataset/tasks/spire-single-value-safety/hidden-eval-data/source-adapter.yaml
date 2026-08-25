@@ -1,31 +1,10 @@
-schema_version: '1.0'
-source_module: SpireSafe
-wrapper_module: Solution
-constants:
-- Consenters
-- MaxRound
-- Quorums
-- Values
-variables:
-- V1
-- V2
-- V3
-- V4
 nullary_operator_overrides:
   None: '"none"'
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   lastPrimed: V1
   lastRound: V2
   lastVal: V3
   msgs: V4
-source_actions: {}
 source_operators:
   BoundedPowerOfTwo: O1
   CArg: O2

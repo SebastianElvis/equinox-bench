@@ -1,132 +1,129 @@
-schema_version: '1.0'
-task_id: kafka-kraft-kip-996
-interface:
-  constants:
-  - AddVoterCommand
-  - AlreadyMember
-  - AnyEpoch
-  - AppendCommand
-  - BeginQuorumEpochRequest
-  - Candidate
-  - DeadNoState
-  - Diverging
-  - EqualEpoch
-  - FencedLeaderEpoch
-  - FetchRequest
-  - FetchResponse
-  - Follower
-  - Hosts
-  - IllegalState
-  - InitClusterCommand
-  - InitClusterSize
-  - InvalidRequest
-  - Leader
-  - LeaderChangeRecord
-  - LeaderNotReady
-  - MaxAddReconfigs
-  - MaxClusterSize
-  - MaxConnectivityChanges
-  - MaxDisruptiveElectionTriggers
-  - MaxEpoch
-  - MaxPermCrashes
-  - MaxRemoveReconfigs
-  - MaxRestarts
-  - MaxSpawnedServers
-  - MaxValuesPerEpoch
-  - MinClusterSize
-  - Nil
-  - NotLeader
-  - NotOk
-  - Ok
-  - Prospective
-  - ReconfigInProgress
-  - RemoveVoterCommand
-  - RequestVoteRequest
-  - RequestVoteResponse
-  - Resigned
-  - TestLiveness
-  - Unattached
-  - UnknownLeader
-  - UnknownMember
-  - Value
-  variables:
-  - aux_ctrs
-  - aux_disk_id_gen
-  - config
-  - current_epoch
-  - fetch_state
-  - flwr_end_offset
-  - hwm
-  - inv_neg_acked
-  - inv_pos_acked
-  - inv_sent
-  - leader
-  - log
-  - net_connectivity
-  - net_connectivity_ctr
-  - net_messages
-  - net_messages_processed
-  - pending_ack
-  - server_ids
-  - state
-  - voted_for
-  - votes_recv
-  actions:
-  - AcceptAddVoterRequest(s)
-  - AcceptBeginQuorumRequest(s, peer)
-  - AcceptFetchRequest(s, peer)
-  - AcceptRemoveVoterRequest(s)
-  - AdvanceHwm(s, new_config, new_end_offset, new_hwm, values_to_ack)
-  - AdvanceHwmAndResign(s, leave_state, values_to_ack)
-  - BecomeLeader(s)
-  - BeginQuorumEpochRequestTimeout(s, peer)
-  - ChangeNetworkConnectivity
-  - CheckQuorumResign(s)
-  - ConcludePreVote(s)
-  - CrashLoseState(s)
-  - DivergingFetchRequest(s, peer)
-  - EntryRemovesServerFromCluster(i, new_hwm)
-  - HandleClientRequest(s)
-  - HandleFetchResponse(s, peer)
-  - HandleObserverFetch(s, peer, m, entries)
-  - HandleVoteRequest(s, peer)
-  - HandleVoteResponse(s, peer)
-  - InitAuxVars
-  - InitInvVars
-  - InitLogVars(servers, first_entry)
-  - NoMorePreVotesToCount(s)
-  - NotEnoughVotes(s, pre_vote)
-  - OnlyUpdateFollowerMap(s, new_end_offset)
-  - RejectFetchRequest(s, peer)
-  - ResendBeginQuorumEpochRequest(s, peer)
-  - ResignedElectionTimeout(s)
-  - RestartWithState(s)
-  - SendFetchRequest(s, peer)
-  - ShouldSendFetch(s, peer)
-  - StartNewServer
-  - VoterElectionTimeout(s)
-  - VoterFetchTimeout(s)
-  operators:
-  - AddVoterCheck(s, add_server)
-  - CausalElectionTimeout(s)
-  - CrashAllowed(s)
-  - EventualElectionTimeout(s)
-  - Fairness
-  - FinalState(s, peer, m, state0, grant_vote, pre_vote)
-  - GrantPreVote(s, state0, log_ok)
-  - GrantVote(s, peer, state0, log_ok)
-  - HandleVoterFetch(s, peer, m, entries)
-  - Init
-  - InitCandidateVars(servers)
-  - InitLeaderVars(servers)
-  - InitServerVars(init_leader, server_identities)
-  - LivenessSpec
-  - MaybeLoseLeadership(s, state1)
-  - NewHighwaterMark(s, new_end_offset)
-  - Next
-  - RemoveVoterCheck(s, peer)
-  - SendPreVoteRequests(s)
-  - ShouldResign(s)
-  - Spec
-  - WithinEpochLimit(s)
-  - WithinValuesPerEpochLimit(s)
+constants:
+- AddVoterCommand
+- AlreadyMember
+- AnyEpoch
+- AppendCommand
+- BeginQuorumEpochRequest
+- Candidate
+- DeadNoState
+- Diverging
+- EqualEpoch
+- FencedLeaderEpoch
+- FetchRequest
+- FetchResponse
+- Follower
+- Hosts
+- IllegalState
+- InitClusterCommand
+- InitClusterSize
+- InvalidRequest
+- Leader
+- LeaderChangeRecord
+- LeaderNotReady
+- MaxAddReconfigs
+- MaxClusterSize
+- MaxConnectivityChanges
+- MaxDisruptiveElectionTriggers
+- MaxEpoch
+- MaxPermCrashes
+- MaxRemoveReconfigs
+- MaxRestarts
+- MaxSpawnedServers
+- MaxValuesPerEpoch
+- MinClusterSize
+- Nil
+- NotLeader
+- NotOk
+- Ok
+- Prospective
+- ReconfigInProgress
+- RemoveVoterCommand
+- RequestVoteRequest
+- RequestVoteResponse
+- Resigned
+- TestLiveness
+- Unattached
+- UnknownLeader
+- UnknownMember
+- Value
+variables:
+- aux_ctrs
+- aux_disk_id_gen
+- config
+- current_epoch
+- fetch_state
+- flwr_end_offset
+- hwm
+- inv_neg_acked
+- inv_pos_acked
+- inv_sent
+- leader
+- log
+- net_connectivity
+- net_connectivity_ctr
+- net_messages
+- net_messages_processed
+- pending_ack
+- server_ids
+- state
+- voted_for
+- votes_recv
+actions:
+- AcceptAddVoterRequest(s)
+- AcceptBeginQuorumRequest(s, peer)
+- AcceptFetchRequest(s, peer)
+- AcceptRemoveVoterRequest(s)
+- AdvanceHwm(s, new_config, new_end_offset, new_hwm, values_to_ack)
+- AdvanceHwmAndResign(s, leave_state, values_to_ack)
+- BecomeLeader(s)
+- BeginQuorumEpochRequestTimeout(s, peer)
+- ChangeNetworkConnectivity
+- CheckQuorumResign(s)
+- ConcludePreVote(s)
+- CrashLoseState(s)
+- DivergingFetchRequest(s, peer)
+- EntryRemovesServerFromCluster(i, new_hwm)
+- HandleClientRequest(s)
+- HandleFetchResponse(s, peer)
+- HandleObserverFetch(s, peer, m, entries)
+- HandleVoteRequest(s, peer)
+- HandleVoteResponse(s, peer)
+- InitAuxVars
+- InitInvVars
+- InitLogVars(servers, first_entry)
+- NoMorePreVotesToCount(s)
+- NotEnoughVotes(s, pre_vote)
+- OnlyUpdateFollowerMap(s, new_end_offset)
+- RejectFetchRequest(s, peer)
+- ResendBeginQuorumEpochRequest(s, peer)
+- ResignedElectionTimeout(s)
+- RestartWithState(s)
+- SendFetchRequest(s, peer)
+- ShouldSendFetch(s, peer)
+- StartNewServer
+- VoterElectionTimeout(s)
+- VoterFetchTimeout(s)
+operators:
+- AddVoterCheck(s, add_server)
+- CausalElectionTimeout(s)
+- CrashAllowed(s)
+- EventualElectionTimeout(s)
+- Fairness
+- FinalState(s, peer, m, state0, grant_vote, pre_vote)
+- GrantPreVote(s, state0, log_ok)
+- GrantVote(s, peer, state0, log_ok)
+- HandleVoterFetch(s, peer, m, entries)
+- Init
+- InitCandidateVars(servers)
+- InitLeaderVars(servers)
+- InitServerVars(init_leader, server_identities)
+- LivenessSpec
+- MaybeLoseLeadership(s, state1)
+- NewHighwaterMark(s, new_end_offset)
+- Next
+- RemoveVoterCheck(s, peer)
+- SendPreVoteRequests(s)
+- ShouldResign(s)
+- Spec
+- WithinEpochLimit(s)
+- WithinValuesPerEpochLimit(s)

@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: nonblocking-atomic-commit-state-model
-prompt_version: '1.4'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: nonblocking-atomic-commit-state-model
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/acp/ACP_SB_TLC.tla
@@ -14,42 +9,21 @@ source_record:
   - specifications/acp/ACP_SB_TLC.cfg
   documents:
   - specifications/acp/README.md
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: dependency
-  source_path: specifications/acp/ACP_SB.tla
-  local_path: upstream/specifications/acp/ACP_SB.tla
+- source_path: specifications/acp/ACP_SB.tla
   sha256: a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89
-- role: config
-  source_path: specifications/acp/ACP_SB_TLC.cfg
-  local_path: upstream/specifications/acp/ACP_SB_TLC.cfg
+- source_path: specifications/acp/ACP_SB_TLC.cfg
   sha256: c3192ca50e1182d77d0d3a1d8050345cecdb93d208562abb141296c4df41061e
-- role: root
-  source_path: specifications/acp/ACP_SB_TLC.tla
-  local_path: upstream/specifications/acp/ACP_SB_TLC.tla
+- source_path: specifications/acp/ACP_SB_TLC.tla
   sha256: fc5e9d4cc4312e03eaf73288683c24a8e755f467f2da63ce56a7c48cd97c8cb1
-- role: document
-  source_path: specifications/acp/README.md
-  local_path: upstream/specifications/acp/README.md
+- source_path: specifications/acp/README.md
   sha256: 3e9eac0f8a409fb61ef124e1f24ccb2a2cefdf716fd677142d187726fa32cd84
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
-  to its behavior.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

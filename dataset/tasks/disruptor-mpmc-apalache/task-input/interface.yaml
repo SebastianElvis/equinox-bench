@@ -1,43 +1,40 @@
-schema_version: '1.0'
-task_id: disruptor-mpmc-apalache
-interface:
-  constants:
-  - MaxPublished
-  - 'NULL'
-  - Readers
-  - Size
-  - Writers
-  variables:
-  - claimed_sequence
-  - consumed
-  - next_sequence
-  - pc
-  - published
-  - read
-  - ringbuffer
-  actions:
-  - BeginRead(reader)
-  - BeginWrite(writer)
-  - EndRead(reader)
-  - EndWrite(writer)
-  operators:
-  - Access
-  - Advance
-  - AvailablePublishedSequence
-  - Fairness
-  - Init
-  - IsPublished(sequence)
-  - Liveliness
-  - MinClaimedSequence
-  - MinReadSequence
-  - Next
-  - NoDataRaces
-  - Publish(sequence)
-  - Range(f)
-  - ReadersVal
-  - Spec
-  - StateConstraint
-  - Transition(t, from, to)
-  - TypeOk
-  - WritersVal
-  - Xor(A, B)
+constants:
+- MaxPublished
+- 'NULL'
+- Readers
+- Size
+- Writers
+variables:
+- claimed_sequence
+- consumed
+- next_sequence
+- pc
+- published
+- read
+- ringbuffer
+actions:
+- BeginRead(reader)
+- BeginWrite(writer)
+- EndRead(reader)
+- EndWrite(writer)
+operators:
+- Access
+- Advance
+- AvailablePublishedSequence
+- Fairness
+- Init
+- IsPublished(sequence)
+- Liveliness
+- MinClaimedSequence
+- MinReadSequence
+- Next
+- NoDataRaces
+- Publish(sequence)
+- Range(f)
+- ReadersVal
+- Spec
+- StateConstraint
+- Transition(t, from, to)
+- TypeOk
+- WritersVal
+- Xor(A, B)

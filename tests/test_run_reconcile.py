@@ -399,8 +399,7 @@ def test_score_reconciliation_replaces_a_score_from_another_image(
 
 def _write_strict_plan(
     root: Path,
-    rootfs: str,
-    runtime: str = "e" * 64,
+    image: str,
     *,
     behavior_suitability_required: bool = True,
     profile: str | None = None,
@@ -423,8 +422,7 @@ def _write_strict_plan(
                 "evaluator_profile_sha256": (
                     profile or scored_profile_sha256()
                 ),
-                "evaluator_rootfs_sha256": rootfs,
-                "evaluator_runtime_sha256": runtime,
+                "evaluator_image": image,
                 "task_ids": [],
                 "runs": [],
             }
@@ -440,9 +438,9 @@ def test_strict_reconciliation_attests_image_and_profile(
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
     )
-    rootfs = "b" * 64
+    image = "image@sha256:" + "d" * 64
     code = "c" * 64
-    _write_strict_plan(configuration.root, rootfs)
+    _write_strict_plan(configuration.root, image)
     monkeypatch.setattr(reconcile, "planned_runs", lambda *args: [])
     monkeypatch.setattr(
         reconcile,
@@ -450,8 +448,6 @@ def test_strict_reconciliation_attests_image_and_profile(
         lambda image: (
             "image@sha256:" + "d" * 64,
             code,
-            rootfs,
-            "e" * 64,
         ),
     )
     monkeypatch.setattr(
@@ -475,7 +471,7 @@ def test_strict_reconciliation_rejects_a_nonprofile_worker_count(
     configuration = reconcile.Configuration(
         tmp_path / "model-a", "codex", "model-a", "high"
     )
-    _write_strict_plan(configuration.root, "b" * 64)
+    _write_strict_plan(configuration.root, "image@sha256:" + "b" * 64)
 
     with pytest.raises(ValueError, match="scored resource profile"):
         reconcile.reconcile_scores(
@@ -496,7 +492,7 @@ def test_bound_legacy_reconciliation_enforces_the_profile(
     )
     _write_strict_plan(
         configuration.root,
-        "b" * 64,
+        "image@sha256:" + "b" * 64,
         behavior_suitability_required=False,
         profile="a" * 64,
     )

@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: chameneos-concurrency-game
-prompt_version: '1.2'
 split: unassigned
-domain: concurrent
 category: scheduling_work_stealing_barriers
 source_record:
-  source_id: imported-source
-  lineage: chameneos-concurrency-game
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/Chameneos/Chameneos.tla
@@ -14,39 +9,19 @@ source_record:
   - specifications/Chameneos/Chameneos.cfg
   documents:
   - specifications/Chameneos/README.md
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: config
-  source_path: specifications/Chameneos/Chameneos.cfg
-  local_path: upstream/specifications/Chameneos/Chameneos.cfg
+- source_path: specifications/Chameneos/Chameneos.cfg
   sha256: fbfb1dc9697f4161719cd924c6049fe48cded01cca00d58f8b6fe928c466118c
-- role: root
-  source_path: specifications/Chameneos/Chameneos.tla
-  local_path: upstream/specifications/Chameneos/Chameneos.tla
+- source_path: specifications/Chameneos/Chameneos.tla
   sha256: 0e709f85c9fd764e8410fd57201b5c0900eb5bcb881168709c2376e921b29b32
-- role: document
-  source_path: specifications/Chameneos/README.md
-  local_path: upstream/specifications/Chameneos/README.md
+- source_path: specifications/Chameneos/README.md
   sha256: 445df3d6ba94aee2231c53a82971f0c5beb4335fe825a36ec5da8b499b432b7e
-curator_status: prompt_ready
-notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset. The structured prompt
-  covers the meeting protocol, color transition, termination behavior, complete observable API, and checked
-  counting invariant.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
+curator_status: prompt_ready

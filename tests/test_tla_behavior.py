@@ -1804,24 +1804,17 @@ Next == state' = 1 - state
     (imported / "README.md").write_bytes(readme)
     (package / "upstream/LICENSE").write_bytes(license_text)
 
-    def local(role: str, path: str, data: bytes) -> dict[str, str]:
+    def local(path: str, data: bytes) -> dict[str, str]:
         return {
-            "role": role,
             "source_path": path,
-            "local_path": f"upstream/{path}",
             "sha256": hashlib.sha256(data).hexdigest(),
         }
 
     manifest = {
-        "schema_version": "1.0",
         "task_id": "behavior-sample",
-        "prompt_version": "1.0",
         "split": "unassigned",
-        "domain": "distributed",
         "category": "consensus_smr",
         "source_record": {
-            "source_id": "example-protocol",
-            "lineage": "behavior-sample",
             "repository": "https://github.com/example/protocol",
             "commit": "0" * 40,
             "root": "spec/Protocol.tla",
@@ -1835,14 +1828,13 @@ Next == state' = 1 - state
             },
         },
         "local_files": [
-            local("license", "LICENSE", license_text),
-            local("root", "spec/Protocol.tla", source_text),
-            local("config", "spec/Protocol.cfg", config),
-            local("document", "spec/README.md", readme),
+            local("LICENSE", license_text),
+            local("spec/Protocol.tla", source_text),
+            local("spec/Protocol.cfg", config),
+            local("spec/README.md", readme),
         ],
         "prompt_path": "task-input/prompt.md",
         "curator_status": "prompt_ready",
-        "notes": "",
     }
     sections = [
         "Model",
@@ -1865,14 +1857,16 @@ Next == state' = 1 - state
     )
     manifest_path = package / "hidden-eval-data/manifest.yaml"
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    (package / "task-input/interface.yaml").write_text(
+        "constants: [Node]\nvariables: [state]\nactions: []\n"
+        "operators: [Init, Next]\n",
+        encoding="utf-8",
+    )
     contract_path = package / "observable-contract.yaml"
     contract_path.write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
                 "source_module": "Protocol",
-                "constants": ["Node"],
-                "variables": ["state"],
             }
         ),
         encoding="utf-8",

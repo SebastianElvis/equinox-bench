@@ -1,231 +1,27 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 33d971991935964dff8df97eeb2e22dc8eddabb445f9a6252f4c4f52d3ad7a33
+  interface_sha256: 55c5c0a79b65c057e6a7008cacf0b27265a7dd1169507739b1cf447068318f6d
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: b352616d9e47aaff5a4dd958bfbc7061d1e2ad08bea0b152429596929d8029f7
-  source_record_sha256: 0a7818cce005a94f9a79d848afe63c18dbd8f826266b1d82c35bfe6b5fed9e32
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/echo/MCEcho.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MCEcho.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 3
-    operators: 7
-    variables: 6
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.14089891701587476
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/echo/MCEcho.tla
+  config: specifications/echo/MCEcho.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCEcho.tla
-
-    Parsing file <work>/Echo.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Relation.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Relation
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Echo
-
-    Semantic processing of module MCEcho
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.14089891701587476
-  entry_module: MCEcho.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCEcho.tla
-
-    Parsing file <work>/Echo.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Relation.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Relation
-
-    Semantic processing of module TLC
-
-    Semantic processing of module Echo
-
-    Semantic processing of module MCEcho
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: echo-wave-checker
-  valid: true
-task_id: echo-wave-checker
-tlc:
-- action_counts:
+  states_found: 116
+  distinct_states: 75
+  action_counts:
     Init: 1
     Terminating: 3
     n0: 14
     n1: 77
     n2: 21
-  attempted: true
-  config: specifications/echo/MCEcho.cfg
-  distinct_states: 75
-  duration_seconds: 0.7406197919917759
-  entry_module: specifications/echo/MCEcho.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 116
-  stderr_tail: ''
-  stdout_tail: "1, col 45 to line 121, col 56 of module Echo: 48\n  line 122, col\
-    \ 45 to line 122, col 60 of module Echo: 48\n  line 123, col 37 to line 123, col\
-    \ 50 of module Echo: 56\n  line 124, col 42 to line 124, col 114 of module Echo:\
-    \ 18\n  line 125, col 45 to line 125, col 48 of module Echo: 38\n  line 126, col\
-    \ 45 to line 126, col 62 of module Echo: 38\n  line 113, col 38 to line 113, col\
-    \ 48 of module Echo: 106\n  line 127, col 27 to line 127, col 58 of module Echo:\
-    \ 56\n  line 128, col 27 to line 128, col 58 of module Echo: 21\n  line 129, col\
-    \ 27 to line 129, col 71 of module Echo: 21\n  line 130, col 16 to line 130, col\
-    \ 27 of module Echo: 77\n<n2 line 132, col 1 to line 132, col 8 of module Echo>:\
-    \ 18:21\n  line 132, col 16 to line 132, col 30 of module Echo: 246\n  |line 132,\
-    \ col 16 to line 132, col 23 of module Echo: 225\n  line 133, col 19 to line 133,\
-    \ col 34 of module Echo: 21\n  line 134, col 24 to line 136, col 71 of module\
-    \ Echo: 18\n  line 137, col 24 to line 138, col 40 of module Echo: 3\n  line 139,\
-    \ col 16 to line 139, col 49 of module Echo: 21\n  line 140, col 16 to line 140,\
-    \ col 59 of module Echo: 21\n<Terminating line 145, col 1 to line 145, col 11\
-    \ of module Echo>: 0:3\n  line 145, col 40 to line 145, col 56 of module Echo:\
-    \ 90\n  |line 145, col 40 to line 145, col 47 of module Echo: 81\n  line 145,\
-    \ col 31 to line 145, col 37 of module Echo: 75\n  line 146, col 19 to line 146,\
-    \ col 32 of module Echo: 3\n<TypeOK line 160, col 1 to line 160, col 6 of module\
-    \ Echo>\n  line 161, col 3 to line 167, col 63 of module Echo: 75\n  |line 161,\
-    \ col 6 to line 161, col 46 of module Echo: 75\n  |line 162, col 6 to line 162,\
-    \ col 39 of module Echo: 75\n  |line 163, col 6 to line 163, col 27 of module\
-    \ Echo: 75\n  |line 164, col 6 to line 164, col 35 of module Echo: 75\n  |line\
-    \ 165, col 6 to line 165, col 78 of module Echo: 75\n  ||line 165, col 22 to line\
-    \ 165, col 78 of module Echo: 225\n  |||line 165, col 22 to line 165, col 43 of\
-    \ module Echo: 225\n  ||||line 165, col 22 to line 165, col 28 of module Echo:\
-    \ 225\n  ||||line 165, col 32 to line 165, col 43 of module Echo: 225\n  |||||line\
-    \ 24, col 17 to line 24, col 39 of module Echo: 225\n  ||||||line 24, col 32 to\
-    \ line 24, col 37 of module Echo: 675\n  ||||||line 24, col 25 to line 24, col\
-    \ 28 of module Echo: 225\n  |||||line 165, col 42 to line 165, col 42 of module\
-    \ Echo: 225\n  |||line 165, col 48 to line 165, col 78 of module Echo: 225\n \
-    \ ||line 165, col 15 to line 165, col 18 of module Echo: 75\n  |line 166, col\
-    \ 6 to line 166, col 63 of module Echo: 75\n  |line 167, col 6 to line 167, col\
-    \ 63 of module Echo: 75\n  ||line 167, col 22 to line 167, col 63 of module Echo:\
-    \ 225\n  |||line 167, col 44 to line 167, col 63 of module Echo: 64\n  |||line\
-    \ 167, col 33 to line 167, col 40 of module Echo: 225\n  ||line 167, col 15 to\
-    \ line 167, col 18 of module Echo: 75\n<AncestorProperties line 190, col 1 to\
-    \ line 190, col 18 of module Echo>\n  line 191, col 3 to line 194, col 36 of module\
-    \ Echo: 75\n  |line 191, col 4 to line 191, col 33 of module Echo: 75\n  ||line\
-    \ 191, col 20 to line 191, col 33 of module Echo: 81\n  ||line 191, col 13 to\
-    \ line 191, col 16 of module Echo: 75\n  |line 192, col 17 to line 192, col 26\
-    \ of module Echo: 3\n  |line 193, col 10 to line 194, col 36 of module Echo: 3\n\
-    \  ||line 193, col 13 to line 193, col 59 of module Echo: 3\n  |||line 193, col\
-    \ 43 to line 193, col 59 of module Echo: 6\n  |||line 193, col 22 to line 193,\
-    \ col 39 of module Echo: 3\n  ||line 194, col 13 to line 194, col 36 of module\
-    \ Echo: 3\n  |||line 17, col 24 to line 17, col 44 of module Relation: 3\n  ||||line\
-    \ 17, col 37 to line 17, col 44 of module Relation: 9\n  ||||line 17, col 33 to\
-    \ line 17, col 33 of module Relation: 3\n  |||line 194, col 32 to line 194, col\
-    \ 35 of module Echo: 3\nEnd of statistics.\n116 states generated, 75 distinct\
-    \ states found, 0 states left on queue.\nThe depth of the complete state graph\
-    \ search is 16.\nThe average outdegree of the complete state graph is 1 (minimum\
-    \ is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-08-12\
-    \ 20:17:49)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

@@ -34,8 +34,8 @@ def test_raft_add_remove_does_not_supply_missing_max_cluster_size() -> None:
     assert isinstance(local_files, list)
     assert not any(
         isinstance(item, dict)
-        and item.get("role") == "dependency"
-        and str(item.get("local_path", "")).endswith(".tla")
+        and str(item.get("source_path", "")).endswith(".tla")
+        and item.get("source_path") != manifest["source_record"]["root"]
         for item in local_files
     )
 
@@ -57,7 +57,7 @@ def test_dfinity_ledger_does_not_supply_missing_default_memo() -> None:
     assert all(
         not (
             isinstance(item, dict)
-            and str(item.get("local_path", "")).endswith("Ledger_TLC.tla")
+            and str(item.get("source_path", "")).endswith("Ledger_TLC.tla")
         )
         for item in local_files
     )

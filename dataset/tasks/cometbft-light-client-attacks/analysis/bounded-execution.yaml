@@ -1,144 +1,15 @@
-checks:
-  action_coverage_observed: false
-  original_tlc: false
-  package: true
-  required_action_reachability: null
-  required_api: false
-  sany: true
-  state_reached: false
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: false
 inputs:
+  source_record_sha256: 85c127f24552dc11affd1981106754df972afa59e12b5c28cab84cffecabf304
+  interface_sha256: ed99e46de7ea89c4e8bfb498d1c0442b4e753cda4c7ea3d9c488217f7797c4e9
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 07c7e49be489ad5e2e3df1e9ca191c216136c1b6596c9f1d62d78ce2e1bbec91
-  source_record_sha256: 76b6220f150c8c8735706deab49a9946865e23437f755e12460edae82884087e
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs: []
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: &id001 []
-  observed_counts: {}
-  passed: null
-  reason: required_api_failed
-  required_actions: *id001
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators:
-    - VerifyToTargetPost/7
-    variables: []
-  passed: false
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 0
-    constants: 4
-    operators: 12
-    variables: 1
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.39381591603159904
-  exhaustive: true
-  exit_code: 0
+parsing:
+- entry_module: LCVerificationApi_003_draft.tla
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/LCVerificationApi_003_draft.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module LCVerificationApi_003_draft
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.39381591603159904
-  entry_module: LCVerificationApi_003_draft.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/LCVerificationApi_003_draft.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module LCVerificationApi_003_draft
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: false
-  prompt_verified: true
-  task_id: cometbft-light-client-attacks
-  valid: true
-task_id: cometbft-light-client-attacks
-tlc: []
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+executions: []
+interface_result: failed

@@ -1,177 +1,25 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 67e9a4b595f367faf552e558a66c9dac7f1e5898d3f1337ce6f98b101b5edc3e
+  interface_sha256: cead8f0d498b4ca2f58625ee93f4412489c6709007bc7dd5259ce8371b6dba28
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: c1134829ad74a78f25f7715f6c69236e427e53fad28ab87d442eb73d8a4440fd
-  source_record_sha256: 02b2fba415781d250dfc86fe5beb7a022ba27b0d0f507881ba9a840bce15036d
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/barriers/Barrier.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    b0: 192
-    b1: 1
+parsing:
+- entry_module: Barrier.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - b0
-  - b1
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 2
-    constants: 1
-    operators: 6
-    variables: 1
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3879172499291599
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/barriers/Barrier.tla
+  config: specifications/barriers/Barrier.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Barrier.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Barrier
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3879172499291599
-  entry_module: Barrier.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Barrier.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Barrier
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: reusable-thread-barrier-core
-  valid: true
-task_id: reusable-thread-barrier-core
-tlc:
-- action_counts:
+  states_found: 194
+  distinct_states: 64
+  action_counts:
     Init: 1
     b0: 192
     b1: 1
-  attempted: true
-  config: specifications/barriers/Barrier.cfg
-  distinct_states: 64
-  duration_seconds: 1.1152590829879045
-  entry_module: specifications/barriers/Barrier.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 194
-  stderr_tail: ''
-  stdout_tail: "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please\
-    \ run the Java VM which executes TLC with a throughput optimized garbage collector\
-    \ by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option\
-    \ to disable this warning.)\nRunning breadth-first search Model-Checking with\
-    \ fp 81 and seed -7262040029482481347 with 3 workers on 16 cores with 8192MB heap\
-    \ and 64MB offheap memory [pid: 61417] (Mac OS X 26.6 aarch64, Homebrew 26.0.1\
-    \ x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file <work>/Barrier.tla\nParsing\
-    \ file <work>/Integers.tla\nParsing file <work>/Naturals.tla\nSemantic processing\
-    \ of module Naturals\nSemantic processing of module Integers\nSemantic processing\
-    \ of module Barrier\nStarting... (2026-08-02 09:20:33)\nComputing initial states...\n\
-    Finished computing initial states: 1 distinct state generated at 2026-08-02 09:20:33.\n\
-    Model checking completed. No error has been found.\n  Estimates of the probability\
-    \ that TLC did not check all reachable states\n  because two distinct states had\
-    \ the same fingerprint:\n  calculated (optimistic):  val = 4.5E-16\nThe coverage\
-    \ statistics at 2026-08-02 09:20:33\n<Init line 13, col 1 to line 13, col 4 of\
-    \ module Barrier>: 1:1\n  line 14, col 3 to line 14, col 34 of module Barrier:\
-    \ 1\n<b0 line 16, col 1 to line 16, col 8 of module Barrier>: 63:192\n  line 17,\
-    \ col 6 to line 17, col 20 of module Barrier: 576\n  |line 17, col 6 to line 17,\
-    \ col 13 of module Barrier: 384\n  line 18, col 6 to line 18, col 37 of module\
-    \ Barrier: 192\n<b1 line 20, col 1 to line 20, col 2 of module Barrier>: 0:1\n\
-    \  line 21, col 25 to line 21, col 36 of module Barrier: 132\n  |line 21, col\
-    \ 25 to line 21, col 29 of module Barrier: 126\n  line 21, col 15 to line 21,\
-    \ col 21 of module Barrier: 64\n  line 22, col 6 to line 22, col 35 of module\
-    \ Barrier: 1\n<TypeOK line 32, col 1 to line 32, col 6 of module Barrier>\n  line\
-    \ 33, col 3 to line 33, col 37 of module Barrier: 64\nEnd of statistics.\n194\
-    \ states generated, 64 distinct states found, 0 states left on queue.\nThe depth\
-    \ of the complete state graph search is 7.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).\n\
-    Finished in 00s at (2026-08-02 09:20:33)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

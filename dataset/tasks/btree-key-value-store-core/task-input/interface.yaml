@@ -1,31 +1,28 @@
-schema_version: '1.0'
-task_id: btree-key-value-store-core
-interface:
-  constants:
-  - Keys
-  - MISSING
-  - NIL
-  - Vals
-  variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
-  actions:
-  - A1(key)
-  - A2
-  - A3(key)
-  - A4
-  - A5(key, val)
-  - A6
-  - A7(key, val)
-  - A8
-  operators:
-  - Init
-  - Next
-  - O1(key)
-  - O2
-  - O3(key)
-  - O4
-  - Spec
+constants:
+- Keys
+- MISSING
+- NIL
+- Vals
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+actions:
+- A1(key)
+- A2
+- A3(key)
+- A4
+- A5(key, val)
+- A6
+- A7(key, val)
+- A8
+operators:
+- Init
+- Next
+- O1(key)
+- O2
+- O3(key)
+- O4
+- Spec

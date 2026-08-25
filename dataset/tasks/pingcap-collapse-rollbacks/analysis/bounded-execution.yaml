@@ -1,396 +1,49 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: eed1da946c36f290d7cd921fb24235c7a876b2e1ab00d8f52afc64021fc3bb15
+  interface_sha256: 3bfd931f49f70f9f6c86aaff55d7a43aefb4059236ad8f757f1d5920102ee76d
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 4653a6569709de731f3aec6069bb0fac8e9a6b65ff5b3a72af023843d86365ce
-  source_record_sha256: 7eef44a38555578a54b0847261b300e5e7a4235b13c61f6ce423911e65875721
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - CollapseRollbacks/Test1.cfg
-  - CollapseRollbacks/Test2.cfg
   max_heap_mb: 10240
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Abort: 0
-    ClientOp: 0
-    Commit: 0
-    Get: 0
-    Prewrite: 0
-    Start: 0
-  passed: null
-  reason: no_exhaustive_tlc_run
-  required_actions: &id001
-  - Abort
-  - ClientOp
-  - Commit
-  - Get
-  - Prewrite
-  - Start
-  unreported_actions: *id001
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: CollapseRollbacks.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 6
-    constants: 3
-    operators: 46
-    variables: 9
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.36688599991612136
-  exhaustive: true
   exit_code: 0
+- entry_module: Test1.tla
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/CollapseRollbacks.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module CollapseRollbacks
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.36688599991612136
-  entry_module: CollapseRollbacks.tla
-  exhaustive: true
   exit_code: 0
+- entry_module: Test2.tla
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/CollapseRollbacks.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module CollapseRollbacks
-
-    '
-  timed_out: false
-  violation: null
-- action_counts: {}
-  distinct_states: null
-  duration_seconds: 0.2674301250372082
-  entry_module: Test1.tla
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: CollapseRollbacks/Test1.tla
+  config: CollapseRollbacks/Test1.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Test1.tla
-
-    Parsing file <work>/CollapseRollbacks.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module CollapseRollbacks
-
-    Semantic processing of module Test1
-
-    '
-  timed_out: false
-  violation: null
-- action_counts: {}
-  distinct_states: null
-  duration_seconds: 0.293899541022256
-  entry_module: Test2.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Test2.tla
-
-    Parsing file <work>/CollapseRollbacks.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module CollapseRollbacks
-
-    Semantic processing of module Test2
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: pingcap-collapse-rollbacks
-  valid: true
-task_id: pingcap-collapse-rollbacks
-tlc:
-- action_counts:
+  exit_code: 11
+  violation: deadlock
+  states_found: 7611711
+  distinct_states: 1829836
+  action_counts:
     Abort: 5160443
     Commit: 44624
     Get: 944742
     Init: 2
     Prewrite: 1439639
     Start: 22317
-  attempted: true
-  config: CollapseRollbacks/Test1.cfg
-  distinct_states: 1829836
-  duration_seconds: 79.09219720796682
-  entry_module: CollapseRollbacks/Test1.tla
-  exhaustive: false
-  exit_code: 11
+- entry_module: CollapseRollbacks/Test2.tla
+  config: CollapseRollbacks/Test2.cfg
   passed: true
-  states_found: 7611711
-  stderr_tail: ''
-  stdout_tail: "ol 73 to line 476, col 74 of module CollapseRollbacks: 15978630\n\
-    \  ||line 476, col 31 to line 476, col 33 of module CollapseRollbacks: 5444880\n\
-    \  |line 475, col 19 to line 475, col 39 of module CollapseRollbacks: 5489508\n\
-    \  |line 477, col 25 to line 477, col 63 of module CollapseRollbacks: 178005\n\
-    \  ||line 477, col 40 to line 477, col 63 of module CollapseRollbacks: 534015\n\
-    \  |||line 98, col 3 to line 98, col 71 of module CollapseRollbacks: 534015\n\
-    \  ||||line 98, col 3 to line 98, col 66 of module CollapseRollbacks: 534015\n\
-    \  |||||line 98, col 33 to line 98, col 64 of module CollapseRollbacks: 769861\n\
-    \  ||||||line 98, col 33 to line 98, col 51 of module CollapseRollbacks: 769861\n\
-    \  ||||||line 98, col 56 to line 98, col 64 of module CollapseRollbacks: 355203\n\
-    \  |||||line 98, col 10 to line 98, col 28 of module CollapseRollbacks: 534015\n\
-    \  ||||||line 64, col 3 to line 64, col 25 of module CollapseRollbacks: 534015:1303876\n\
-    \  |||||||line 64, col 4 to line 64, col 7 of module CollapseRollbacks: 769861\n\
-    \  |||||||line 64, col 17 to line 64, col 24 of module CollapseRollbacks: 534015\n\
-    \  ||||||line 98, col 16 to line 98, col 27 of module CollapseRollbacks: 534015\n\
-    \  ||||line 98, col 70 to line 98, col 71 of module CollapseRollbacks: 534015\n\
-    \  |||line 477, col 52 to line 477, col 52 of module CollapseRollbacks: 534015\n\
-    \  ||line 477, col 34 to line 477, col 36 of module CollapseRollbacks: 178005\n\
-    \  |line 479, col 7 to line 479, col 55 of module CollapseRollbacks: 5489508\n\
-    \  ||line 479, col 7 to line 479, col 18 of module CollapseRollbacks: 5489508\n\
-    \  ||line 479, col 23 to line 479, col 55 of module CollapseRollbacks: 5444880\n\
-    \  |||line 479, col 26 to line 479, col 54 of module CollapseRollbacks: 5444880\n\
-    \  ||||line 479, col 26 to line 479, col 36 of module CollapseRollbacks: 5444880\n\
-    \  ||||line 479, col 41 to line 479, col 54 of module CollapseRollbacks: 178005\n\
-    \  |line 473, col 12 to line 473, col 17 of module CollapseRollbacks: 1829836\n\
-    <UniqueWrite line 483, col 1 to line 483, col 11 of module CollapseRollbacks>\n\
-    \  line 490, col 5 to line 491, col 82 of module CollapseRollbacks: 1829836\n\
-    \  |line 491, col 7 to line 491, col 82 of module CollapseRollbacks: 5489508\n\
-    \  ||line 491, col 7 to line 491, col 62 of module CollapseRollbacks: 5489508\n\
-    \  |||line 491, col 19 to line 491, col 61 of module CollapseRollbacks: 5489508\n\
-    \  ||||line 491, col 20 to line 491, col 32 of module CollapseRollbacks: 6283755\n\
-    \  |||||line 486, col 7 to line 488, col 15 of module CollapseRollbacks: 6283755\n\
-    \  ||||||line 486, col 10 to line 486, col 25 of module CollapseRollbacks: 6283755\n\
-    \  ||||||line 487, col 12 to line 487, col 21 of module CollapseRollbacks: 393305\n\
-    \  ||||||line 488, col 12 to line 488, col 15 of module CollapseRollbacks: 5890450\n\
-    \  |||||line 491, col 31 to line 491, col 31 of module CollapseRollbacks: 6283755\n\
-    \  ||||line 491, col 42 to line 491, col 60 of module CollapseRollbacks: 5489508\n\
-    \  |||||line 64, col 3 to line 64, col 25 of module CollapseRollbacks: 5489508:11773263\n\
-    \  ||||||line 64, col 4 to line 64, col 7 of module CollapseRollbacks: 6283755\n\
-    \  ||||||line 64, col 17 to line 64, col 24 of module CollapseRollbacks: 5489508\n\
-    \  |||||line 491, col 48 to line 491, col 59 of module CollapseRollbacks: 5489508\n\
-    \  ||line 491, col 66 to line 491, col 82 of module CollapseRollbacks: 5489508\n\
-    \  |line 490, col 14 to line 490, col 16 of module CollapseRollbacks: 1829836\n\
-    <SnapshotIsolation line 494, col 1 to line 494, col 17 of module CollapseRollbacks>\n\
-    \  line 495, col 3 to line 496, col 20 of module CollapseRollbacks: 1829836\n\
-    \  |line 496, col 5 to line 496, col 20 of module CollapseRollbacks: 5489508\n\
-    \  |line 495, col 12 to line 495, col 14 of module CollapseRollbacks: 1829836\n\
-    End of statistics.\n7611711 states generated, 1829836 distinct states found, 54907\
-    \ states left on queue.\nThe depth of the complete state graph search is 27.\n\
-    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 8 and the 95th percentile is 3).\nFinished in 01min 18s at (2026-08-02 09:48:49)\n"
-  timed_out: false
+  exit_code: 11
   violation: deadlock
-- action_counts:
+  states_found: 12837
+  distinct_states: 4620
+  action_counts:
     Abort: 8242
     Commit: 317
     Get: 1922
     Init: 2
     Prewrite: 2283
     Start: 107
-  attempted: true
-  config: CollapseRollbacks/Test2.cfg
-  distinct_states: 4620
-  duration_seconds: 1.3710030829533935
-  entry_module: CollapseRollbacks/Test2.tla
-  exhaustive: false
-  exit_code: 11
-  passed: true
-  states_found: 12837
-  stderr_tail: ''
-  stdout_tail: "e 86, col 27 of module CollapseRollbacks: 17640\n  ||||line 476, col\
-    \ 58 to line 476, col 58 of module CollapseRollbacks: 17640\n  |||line 476, col\
-    \ 73 to line 476, col 74 of module CollapseRollbacks: 17640\n  ||line 476, col\
-    \ 31 to line 476, col 33 of module CollapseRollbacks: 9040\n  |line 475, col 19\
-    \ to line 475, col 39 of module CollapseRollbacks: 9240\n  |line 477, col 25 to\
-    \ line 477, col 63 of module CollapseRollbacks: 605\n  ||line 477, col 40 to line\
-    \ 477, col 63 of module CollapseRollbacks: 1210\n  |||line 98, col 3 to line 98,\
-    \ col 71 of module CollapseRollbacks: 1210\n  ||||line 98, col 3 to line 98, col\
-    \ 66 of module CollapseRollbacks: 1210\n  |||||line 98, col 33 to line 98, col\
-    \ 64 of module CollapseRollbacks: 1167\n  ||||||line 98, col 33 to line 98, col\
-    \ 51 of module CollapseRollbacks: 1167\n  ||||||line 98, col 56 to line 98, col\
-    \ 64 of module CollapseRollbacks: 278\n  |||||line 98, col 10 to line 98, col\
-    \ 28 of module CollapseRollbacks: 1210\n  ||||||line 64, col 3 to line 64, col\
-    \ 25 of module CollapseRollbacks: 1210:2377\n  |||||||line 64, col 4 to line 64,\
-    \ col 7 of module CollapseRollbacks: 1167\n  |||||||line 64, col 17 to line 64,\
-    \ col 24 of module CollapseRollbacks: 1210\n  ||||||line 98, col 16 to line 98,\
-    \ col 27 of module CollapseRollbacks: 1210\n  ||||line 98, col 70 to line 98,\
-    \ col 71 of module CollapseRollbacks: 1210\n  |||line 477, col 52 to line 477,\
-    \ col 52 of module CollapseRollbacks: 1210\n  ||line 477, col 34 to line 477,\
-    \ col 36 of module CollapseRollbacks: 605\n  |line 479, col 7 to line 479, col\
-    \ 55 of module CollapseRollbacks: 9240\n  ||line 479, col 7 to line 479, col 18\
-    \ of module CollapseRollbacks: 9240\n  ||line 479, col 23 to line 479, col 55\
-    \ of module CollapseRollbacks: 9040\n  |||line 479, col 26 to line 479, col 54\
-    \ of module CollapseRollbacks: 9040\n  ||||line 479, col 26 to line 479, col 36\
-    \ of module CollapseRollbacks: 9040\n  ||||line 479, col 41 to line 479, col 54\
-    \ of module CollapseRollbacks: 605\n  |line 473, col 12 to line 473, col 17 of\
-    \ module CollapseRollbacks: 4620\n<UniqueWrite line 483, col 1 to line 483, col\
-    \ 11 of module CollapseRollbacks>\n  line 490, col 5 to line 491, col 82 of module\
-    \ CollapseRollbacks: 4620\n  |line 491, col 7 to line 491, col 82 of module CollapseRollbacks:\
-    \ 9240\n  ||line 491, col 7 to line 491, col 62 of module CollapseRollbacks: 9240\n\
-    \  |||line 491, col 19 to line 491, col 61 of module CollapseRollbacks: 9240\n\
-    \  ||||line 491, col 20 to line 491, col 32 of module CollapseRollbacks: 5335\n\
-    \  |||||line 486, col 7 to line 488, col 15 of module CollapseRollbacks: 5335\n\
-    \  ||||||line 486, col 10 to line 486, col 25 of module CollapseRollbacks: 5335\n\
-    \  ||||||line 487, col 12 to line 487, col 21 of module CollapseRollbacks: 859\n\
-    \  ||||||line 488, col 12 to line 488, col 15 of module CollapseRollbacks: 4476\n\
-    \  |||||line 491, col 31 to line 491, col 31 of module CollapseRollbacks: 5335\n\
-    \  ||||line 491, col 42 to line 491, col 60 of module CollapseRollbacks: 9240\n\
-    \  |||||line 64, col 3 to line 64, col 25 of module CollapseRollbacks: 9240:14575\n\
-    \  ||||||line 64, col 4 to line 64, col 7 of module CollapseRollbacks: 5335\n\
-    \  ||||||line 64, col 17 to line 64, col 24 of module CollapseRollbacks: 9240\n\
-    \  |||||line 491, col 48 to line 491, col 59 of module CollapseRollbacks: 9240\n\
-    \  ||line 491, col 66 to line 491, col 82 of module CollapseRollbacks: 9240\n\
-    \  |line 490, col 14 to line 490, col 16 of module CollapseRollbacks: 4620\n<SnapshotIsolation\
-    \ line 494, col 1 to line 494, col 17 of module CollapseRollbacks>\n  line 495,\
-    \ col 3 to line 496, col 20 of module CollapseRollbacks: 4620\n  |line 496, col\
-    \ 5 to line 496, col 20 of module CollapseRollbacks: 9240\n  |line 495, col 12\
-    \ to line 495, col 14 of module CollapseRollbacks: 4620\nEnd of statistics.\n\
-    12837 states generated, 4620 distinct states found, 245 states left on queue.\n\
-    The depth of the complete state graph search is 16.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile\
-    \ is 3).\nFinished in 00s at (2026-08-02 09:48:51)\n"
-  timed_out: false
-  violation: deadlock
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

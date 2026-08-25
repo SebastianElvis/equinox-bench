@@ -1,120 +1,117 @@
-schema_version: '1.0'
-task_id: kafka-consumer-group-kip-848
-interface:
-  constants:
-  - ACKNOWLEDGING
-  - ASSIGNING
-  - Clients
-  - EMPTY
-  - FAILED
-  - FATAL
-  - FENCED
-  - FENCED_MEMBER_EPOCH
-  - HeartbeatRequestMsg
-  - HeartbeatResponseMsg
-  - ILLEGAL_STATE
-  - JOINING
-  - LEAVING
-  - MaxPerturbations
-  - Nil
-  - PREPARE_LEAVING
-  - PartitionsPerTopic
-  - RECONCILING
-  - REVOKING
-  - STABLE
-  - TopicCount
-  - UNKNOWN_MEMBER_ID
-  - UNSUBSCRIBED
-  variables:
-  - aux_conn_id
-  - aux_member_id
-  - aux_perturb_ctr
-  - client_leave_proc
-  - client_recon_proc
-  - client_state
-  - group_epoch
-  - group_member_state
-  - group_members
-  - group_partition_epoch
-  - group_status
-  - group_target_assignment
-  - messages
-  - messages_last_discard
-  actions:
-  - BuildAssignment(partitions, updated_members, new_epoch)
-  - ClientCrash(c)
-  - CompleteLeaveGroup(c)
-  - CompleteReconciliation(c)
-  - Converged
-  - Fairness
-  - IsLeaving(m)
-  - IsUnknown(m)
-  - LiveMemberExpired(c)
-  - LivenessSpec
-  - ReceiveBadHeartbeatRequest(c)
-  - ReceiveErrorResponse(c)
-  - ReceiveLeaveHeartbeatRequest(c)
-  - ReceiveRegularHeartbeatRequest(c)
-  - ReceiveSuccessResponse(c)
-  - SendHeartbeatRequest(c)
-  - ShouldFence(m)
-  - StartLeaveGroup(c)
-  - ValidGroupAssignment(assignment)
-  operators:
-  - ClientSideMemberEpochIsMonotonic
-  - ClientState
-  - ClientStatuses
-  - ComputeCurrentAssignment(updated_member, m, target_epoch, target_assignment)
-  - CreateNewAssignment(mid, updated_member, new_epoch)
-  - DeadMemberExpired
-  - Errors
-  - EventuallyConverges
-  - FenceMember(mid)
-  - GcSideMemberEpochIsMonotonic
-  - GroupMemberState
-  - GroupStatuses
-  - HeartbeatRequest
-  - HeartbeatResponse
-  - Init
-  - IsNotReconciled(member, target_epoch)
-  - IsValidTransition(prev, next)
-  - JOIN_GROUP_MEMBER_EPOCH
-  - LEAVE_GROUP_MEMBER_EPOCH
-  - LeaveProcess
-  - LegalTargetAssignment
-  - MaybeTransitionFromAssigningToAssigningOrStable(updated_member, target_epoch)
-  - MaybeTransitionFromRevokingToAssigningOrStable(updated_member, m, target_epoch)
-  - MaybeUpdateGroupState(new_member_state, new_group_epoch, new_target_epoch)
-  - MaybeUpdatePartitionEpochs(mid, updated_member)
-  - MaybeUpdatePartitionEpochs2(mid, updated_member)
-  - MemberStatuses
-  - MemberUpdated(c)
-  - MonotonicEpoch(c)
-  - NewMemberState(m, member_id)
-  - Next
-  - NextClientStatus(cs)
-  - NextStatus(pending_revoke, pending_assign)
-  - NoDoubleClientAssignment
-  - Reconcile(c, cs2)
-  - ReconcileProcess
-  - RemoveOldAddNew(old_partitions, new_partitions, p_epochs, updated_member)
-  - Reply(d, m)
-  - Spec
-  - SubscriptionPartitions
-  - TestInv
-  - TestLiveness
-  - Topics
-  - TransitionTo(prev, next)
-  - TransitionToNewTargetAssignmentState(updated_member, target_epoch, target_assignment)
-  - TypeOK
-  - UpdateClientState(c, cs)
-  - UpdatedGroupMemberState(mid, updated_member)
-  - ValidMemberEpoch
-  - ValidMemberId(c, m)
-  - ValidPartitionEpoch
-  - ValidStableGroupState
-  - aux_vars
-  - client_vars
-  - group_vars
-  - symmClients
-  - view
+constants:
+- ACKNOWLEDGING
+- ASSIGNING
+- Clients
+- EMPTY
+- FAILED
+- FATAL
+- FENCED
+- FENCED_MEMBER_EPOCH
+- HeartbeatRequestMsg
+- HeartbeatResponseMsg
+- ILLEGAL_STATE
+- JOINING
+- LEAVING
+- MaxPerturbations
+- Nil
+- PREPARE_LEAVING
+- PartitionsPerTopic
+- RECONCILING
+- REVOKING
+- STABLE
+- TopicCount
+- UNKNOWN_MEMBER_ID
+- UNSUBSCRIBED
+variables:
+- aux_conn_id
+- aux_member_id
+- aux_perturb_ctr
+- client_leave_proc
+- client_recon_proc
+- client_state
+- group_epoch
+- group_member_state
+- group_members
+- group_partition_epoch
+- group_status
+- group_target_assignment
+- messages
+- messages_last_discard
+actions:
+- BuildAssignment(partitions, updated_members, new_epoch)
+- ClientCrash(c)
+- CompleteLeaveGroup(c)
+- CompleteReconciliation(c)
+- Converged
+- Fairness
+- IsLeaving(m)
+- IsUnknown(m)
+- LiveMemberExpired(c)
+- LivenessSpec
+- ReceiveBadHeartbeatRequest(c)
+- ReceiveErrorResponse(c)
+- ReceiveLeaveHeartbeatRequest(c)
+- ReceiveRegularHeartbeatRequest(c)
+- ReceiveSuccessResponse(c)
+- SendHeartbeatRequest(c)
+- ShouldFence(m)
+- StartLeaveGroup(c)
+- ValidGroupAssignment(assignment)
+operators:
+- ClientSideMemberEpochIsMonotonic
+- ClientState
+- ClientStatuses
+- ComputeCurrentAssignment(updated_member, m, target_epoch, target_assignment)
+- CreateNewAssignment(mid, updated_member, new_epoch)
+- DeadMemberExpired
+- Errors
+- EventuallyConverges
+- FenceMember(mid)
+- GcSideMemberEpochIsMonotonic
+- GroupMemberState
+- GroupStatuses
+- HeartbeatRequest
+- HeartbeatResponse
+- Init
+- IsNotReconciled(member, target_epoch)
+- IsValidTransition(prev, next)
+- JOIN_GROUP_MEMBER_EPOCH
+- LEAVE_GROUP_MEMBER_EPOCH
+- LeaveProcess
+- LegalTargetAssignment
+- MaybeTransitionFromAssigningToAssigningOrStable(updated_member, target_epoch)
+- MaybeTransitionFromRevokingToAssigningOrStable(updated_member, m, target_epoch)
+- MaybeUpdateGroupState(new_member_state, new_group_epoch, new_target_epoch)
+- MaybeUpdatePartitionEpochs(mid, updated_member)
+- MaybeUpdatePartitionEpochs2(mid, updated_member)
+- MemberStatuses
+- MemberUpdated(c)
+- MonotonicEpoch(c)
+- NewMemberState(m, member_id)
+- Next
+- NextClientStatus(cs)
+- NextStatus(pending_revoke, pending_assign)
+- NoDoubleClientAssignment
+- Reconcile(c, cs2)
+- ReconcileProcess
+- RemoveOldAddNew(old_partitions, new_partitions, p_epochs, updated_member)
+- Reply(d, m)
+- Spec
+- SubscriptionPartitions
+- TestInv
+- TestLiveness
+- Topics
+- TransitionTo(prev, next)
+- TransitionToNewTargetAssignmentState(updated_member, target_epoch, target_assignment)
+- TypeOK
+- UpdateClientState(c, cs)
+- UpdatedGroupMemberState(mid, updated_member)
+- ValidMemberEpoch
+- ValidMemberId(c, m)
+- ValidPartitionEpoch
+- ValidStableGroupState
+- aux_vars
+- client_vars
+- group_vars
+- symmClients
+- view

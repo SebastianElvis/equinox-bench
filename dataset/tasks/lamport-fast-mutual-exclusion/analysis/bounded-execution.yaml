@@ -1,136 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: fa1743e533078787a22711183392787492321691df0872543dbdaaaf0da59d87
+  interface_sha256: 52737fbf332ae9dceb38ea0b7bf2beacdb44b744ba6ad2d60180845074184ddd
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 39b610c67f9b2f2ec9cbbb20c7cce5183e8b6e5def3d9586549c49f30b72ef2f
-  source_record_sha256: eac6b51788ef2c0f585dcd9cd1d2e96475619dfda73099d0060056033760a9ac
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/lamport_mutex/MCLamportMutex.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MCLamportMutex.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 3
-    operators: 3
-    variables: 5
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.12104266599635594
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/lamport_mutex/MCLamportMutex.tla
+  config: specifications/lamport_mutex/MCLamportMutex.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCLamportMutex.tla
-
-    Parsing file <work>/LamportMutex.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module LamportMutex
-
-    Semantic processing of module MCLamportMutex
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.12104266599635594
-  entry_module: MCLamportMutex.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCLamportMutex.tla
-
-    Parsing file <work>/LamportMutex.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module LamportMutex
-
-    Semantic processing of module MCLamportMutex
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: lamport-fast-mutual-exclusion
-  valid: true
-task_id: lamport-fast-mutual-exclusion
-tlc:
-- action_counts:
+  states_found: 2729079
+  distinct_states: 724274
+  action_counts:
     Enter: 89142
     Exit: 44571
     Init: 1
@@ -138,71 +26,4 @@ tlc:
     ReceiveRelease: 733820
     ReceiveRequest: 811133
     Request: 299011
-  attempted: true
-  config: specifications/lamport_mutex/MCLamportMutex.cfg
-  distinct_states: 724274
-  duration_seconds: 3.697020874998998
-  entry_module: specifications/lamport_mutex/MCLamportMutex.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 2729079
-  stderr_tail: ''
-  stdout_tail: "17, col 26 of module LamportMutex: 3047755\n  |line 117, col 13 to\
-    \ line 117, col 18 of module LamportMutex: 2296354\n  line 118, col 13 to line\
-    \ 118, col 51 of module LamportMutex: 751401\n  line 119, col 13 to line 119,\
-    \ col 57 of module LamportMutex: 751401\n  line 120, col 13 to line 120, col 42\
-    \ of module LamportMutex: 751401\n<Enter line 125, col 1 to line 125, col 8 of\
-    \ module LamportMutex>: 30159:89142\n  line 126, col 6 to line 126, col 18 of\
-    \ module LamportMutex: 2261964\n  |line 126, col 6 to line 126, col 11 of module\
-    \ LamportMutex: 2172822\n  |line 126, col 15 to line 126, col 18 of module LamportMutex:\
-    \ 2172822\n  line 77, col 6 to line 77, col 18 of module LamportMutex: 366785\n\
-    \  |line 77, col 6 to line 77, col 14 of module LamportMutex: 301617\n  line 78,\
-    \ col 6 to line 78, col 26 of module LamportMutex: 97808\n  |line 78, col 6 to\
-    \ line 78, col 14 of module LamportMutex: 301617\n  |line 78, col 18 to line 78,\
-    \ col 26 of module LamportMutex: 301617\n  line 79, col 6 to line 79, col 26 of\
-    \ module LamportMutex: 316925\n  |line 79, col 6 to line 79, col 14 of module\
-    \ LamportMutex: 301617\n  |line 79, col 18 to line 79, col 26 of module LamportMutex:\
-    \ 301617\n  line 79, col 31 to line 79, col 35 of module LamportMutex: 15308\n\
-    \  |line 79, col 31 to line 79, col 31 of module LamportMutex: 36777\n  |line\
-    \ 79, col 35 to line 79, col 35 of module LamportMutex: 36777\n  line 127, col\
-    \ 34 to line 127, col 34 of module LamportMutex: 301617\n  line 127, col 36 to\
-    \ line 127, col 36 of module LamportMutex: 301617\n  line 127, col 15 to line\
-    \ 127, col 24 of module LamportMutex: 183223\n  line 128, col 6 to line 128, col\
-    \ 28 of module LamportMutex: 89142\n  line 129, col 6 to line 129, col 43 of module\
-    \ LamportMutex: 89142\n<Exit line 134, col 1 to line 134, col 7 of module LamportMutex>:\
-    \ 31121:44571\n  line 135, col 6 to line 135, col 15 of module LamportMutex: 2217393\n\
-    \  |line 135, col 6 to line 135, col 6 of module LamportMutex: 2172822\n  |line\
-    \ 135, col 12 to line 135, col 15 of module LamportMutex: 2172822\n  line 136,\
-    \ col 6 to line 136, col 23 of module LamportMutex: 44571\n  line 137, col 6 to\
-    \ line 137, col 64 of module LamportMutex: 44571\n  line 138, col 6 to line 138,\
-    \ col 36 of module LamportMutex: 44571\n  line 139, col 6 to line 139, col 34\
-    \ of module LamportMutex: 44571\n  line 140, col 6 to line 140, col 20 of module\
-    \ LamportMutex: 44571\n<ReceiveRelease line 145, col 1 to line 145, col 19 of\
-    \ module LamportMutex>: 168623:733820\n  line 146, col 6 to line 146, col 26 of\
-    \ module LamportMutex: 5079464\n  |line 146, col 6 to line 146, col 18 of module\
-    \ LamportMutex: 4345644\n  |line 146, col 22 to line 146, col 26 of module LamportMutex:\
-    \ 4345644\n  line 148, col 13 to line 148, col 26 of module LamportMutex: 3030174\n\
-    \  |line 148, col 13 to line 148, col 18 of module LamportMutex: 2296354\n  line\
-    \ 149, col 13 to line 149, col 43 of module LamportMutex: 733820\n  line 150,\
-    \ col 13 to line 150, col 57 of module LamportMutex: 733820\n  line 151, col 13\
-    \ to line 151, col 42 of module LamportMutex: 733820\n<TypeOK line 47, col 1 to\
-    \ line 47, col 6 of module LamportMutex>\n  line 49, col 3 to line 57, col 25\
-    \ of module LamportMutex: 957002\n<BoundedNetwork line 177, col 1 to line 177,\
-    \ col 14 of module LamportMutex>\n  line 177, col 19 to line 177, col 59 of module\
-    \ LamportMutex: 957002\n  |line 177, col 37 to line 177, col 59 of module LamportMutex:\
-    \ 8613018\n  |line 177, col 30 to line 177, col 33 of module LamportMutex: 957002\n\
-    <Mutex line 182, col 1 to line 182, col 5 of module LamportMutex>\n  line 182,\
-    \ col 10 to line 182, col 32 of module LamportMutex: 957002\n  |line 182, col\
-    \ 28 to line 182, col 32 of module LamportMutex: 55437\n  |line 182, col 21 to\
-    \ line 182, col 24 of module LamportMutex: 957002\nEnd of statistics.\n2729079\
-    \ states generated, 724274 distinct states found, 0 states left on queue.\nThe\
-    \ depth of the complete state graph search is 61.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile\
-    \ is 3).\nFinished in 03s at (2026-08-12 20:17:59)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

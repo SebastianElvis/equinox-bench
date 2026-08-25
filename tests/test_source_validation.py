@@ -12,7 +12,7 @@ from tla_agent_bench.models import TaskSpec
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.source_validation import validate_source
 
-from tla_agent_bench.tla.probe import smoke_task
+from tla_agent_bench.tla.probe import smoke_task, source_execution_receipt
 
 from test_intake import _checkout, _payload
 from test_tla_probe import FakeToolchain, _make_pinned_jar
@@ -40,7 +40,8 @@ def test_validate_source_imports_and_records_the_bounded_execution(
 
     assert result["source_validated"] is True
     record = package / "analysis" / "bounded-execution.yaml"
-    assert yaml.safe_load(record.read_text(encoding="utf-8"))["diagnostic_passed"] is True
+    payload = yaml.safe_load(record.read_text(encoding="utf-8"))
+    assert payload["executions"][0]["passed"] is True
     assert (package / "hidden-eval-data/manifest.yaml").is_file()
     assert (package / "upstream" / "spec" / "Protocol.tla").is_file()
 
@@ -63,7 +64,8 @@ def test_validate_source_records_a_failed_bounded_execution(
     # derive `unknown` instead, which reads as "not checked yet".
     assert result["source_validated"] is False
     record = package / "analysis" / "bounded-execution.yaml"
-    assert yaml.safe_load(record.read_text(encoding="utf-8"))["diagnostic_passed"] is False
+    payload = yaml.safe_load(record.read_text(encoding="utf-8"))
+    assert payload["executions"][0]["passed"] is False
 
 
 def _bounded_execution_state(
@@ -77,13 +79,10 @@ def _bounded_execution_state(
 
 
 _EMPTY_INTERFACE = (
-    "schema_version: '1.0'\n"
-    "task_id: sample-protocol\n"
-    "interface:\n"
-    "  constants: []\n"
-    "  variables: []\n"
-    "  actions: []\n"
-    "  operators: []\n"
+    "constants: []\n"
+    "variables: []\n"
+    "actions: []\n"
+    "operators: []\n"
 )
 
 
@@ -109,7 +108,7 @@ def test_a_record_without_an_observable_interface_stays_unknown(
     state, reason = _bounded_execution_state(package, monkeypatch)
 
     assert state == "unknown"
-    assert "observable interface is missing" in reason
+    assert "did not check the observable interface" in reason
 
 
 def test_a_current_record_supports_the_bounded_execution_property(
@@ -129,9 +128,9 @@ def test_a_current_record_supports_the_bounded_execution_property(
     # bounded execution again. The record hashes the interface, so the second
     # run is what makes the property current.
     (package / "task-input/interface.yaml").write_text(_EMPTY_INTERFACE, encoding="utf-8")
-    record = smoke_task(
+    record = source_execution_receipt(smoke_task(
         package / "hidden-eval-data/manifest.yaml", toolchain, package_root=package
-    )
+    ))
     (package / "analysis" / "bounded-execution.yaml").write_text(
         yaml.safe_dump(record, sort_keys=True), encoding="utf-8"
     )
@@ -157,13 +156,7 @@ def test_a_stale_record_returns_the_property_to_unknown(
     # An observable interface that arrives after the execution changes the
     # required API check, so the record no longer describes the package.
     (package / "task-input/interface.yaml").write_text(
-        "schema_version: '1.0'\n"
-        "task_id: sample-protocol\n"
-        "interface:\n"
-        "  constants: []\n"
-        "  variables: []\n"
-        "  actions: []\n"
-        "  operators: []\n",
+        _EMPTY_INTERFACE,
         encoding="utf-8",
     )
 

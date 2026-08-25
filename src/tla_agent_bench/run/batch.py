@@ -10,7 +10,7 @@ from typing import Any, Callable, Literal, Mapping
 
 from pydantic import Field
 
-from ..dataset import PropertyName, select_task_records
+from ..dataset import PropertyName, select_task_records, task_manifest_path
 from ..io import sha256_file
 from ..executor import (
     DEFAULT_MODELS,
@@ -176,7 +176,14 @@ def _load_selection(
     )
     return (
         len(metadata.tasks),
-        [task.model_dump(mode="json") for task in selected],
+        [
+            {
+                "task_id": task_id,
+                "manifest_path": task_manifest_path(task_id).as_posix(),
+                **task.model_dump(mode="json"),
+            }
+            for task_id, task in selected
+        ],
     )
 
 

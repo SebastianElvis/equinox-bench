@@ -33,8 +33,8 @@ Use these terms in code, data, and documents:
 
 - A **source project** is an external project that owns the imported files.
 - A **source module** is the imported TLA+ or PlusCal module.
-- A **source record** contains the source ID, lineage, license, paths, and
-  hashes.
+- A **source record** contains the repository, revision, license, source paths,
+  and external dependencies. The local file list records imported hashes.
 - A **task interface** defines the public names and signatures that a candidate
   must provide.
 - A **source adapter** maps the public candidate names to private source module
@@ -71,8 +71,8 @@ as a general term.
 The `tla_dataset_curator` package and the `tlacurator` command build the
 dataset.
 
-The raw data comes from external repositories found through source discovery
-and the curator source catalog. Each task pins an exact commit, executable TLA+
+The raw data comes from external repositories found through source discovery.
+Each task pins an exact commit, executable TLA+
 or PlusCal root, dependency closure, configuration, source document, and
 license. The importer copies these files byte-for-byte to
 `dataset/tasks/<task_id>/upstream/` and records their SHA-256 hashes.
@@ -91,21 +91,21 @@ The two private scoring inputs are the source adapter in
 `hidden-eval-data/source-adapter.yaml` and the finite configuration in
 `hidden-eval-data/behavior.cfg`. The evaluator reads both files. A
 package that omits one file is not eligible for behavior scoring. The
-refactor does not create a missing input for an unqualified task.
+curator does not create a missing input for an unqualified task.
 
 The curator imports the pinned source, runs one bounded execution, and writes
 the prompt and the observable interface. A source-derived control also records
 whether behavior comparison fits the declared budget. A hash-bound negative
 review can record that a prompt is not self-contained. These records determine
-four property states in `hidden-eval-data/manifest.yaml`. The metadata builder
-collects the task manifests into the hash-linked index in
-`dataset/metadata.yaml`. It does not compute one general readiness state.
+four property states in `dataset/metadata.yaml`. The task manifest does not
+repeat these derived states. The metadata builder writes one hash-linked
+index. It does not compute one general readiness state.
 
 Before the source-derived control enters the evaluator, the curator stages one
 canonical task copy. It removes the control output record from this copy. It
-sets the derived comparison property and the generated rationale blocks to the
-no-record state. The evaluator and the curator digest this exact copy. A later
-property sync therefore does not make the control record stale.
+sets the generated rationale blocks to the no-record state. The evaluator and
+the curator digest this exact copy. A later rationale sync does not make the
+control record stale.
 
 ```sh
 uv run tlacurator validate-source inventory.yaml \
@@ -273,7 +273,6 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | Location | Purpose |
 |---|---|
 | `src/tla_toolkit/` | Parse TLA+ through SANY, and run the pinned TLA+ Tools. |
-| `src/tla_dataset_curator/sources/catalog.yaml` | List major candidate source repositories. |
 | `src/tla_dataset_curator/` | Generate and audit the dataset. |
 | `src/tla_dataset_curator/build_probe.py` | Report whether a task builds, executes, and covers its actions. |
 | `src/tla_agent_bench/` | Run agents and evaluate candidates. |
@@ -290,9 +289,9 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `dataset/tasks/<task_id>/README.md` | Explain the task and its source record to curators. |
 | `dataset/metadata.yaml` | Index task properties for selection. |
 | `src/data_analysis/` | Turn the audited records into the paper artifacts. |
-| `java/SanySemantics.java` | Export the SANY semantic graph of one module as JSON. |
+| `src/tla_toolkit/java/SanySemantics.java` | Export the SANY semantic graph of one module as JSON. |
 | `docker/` | Build the network-disabled evaluator image. |
-| `examples/submissions/` | Store local evaluator fixtures. |
+| `tests/fixtures/submissions/` | Store evaluator test data. |
 | `results/` | Store run and evaluation records. A private symlink; absent in a fresh clone. |
 | `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
 

@@ -1,97 +1,94 @@
-schema_version: '1.0'
-task_id: dfinity-sns-swap
-interface:
-  constants:
-  - ABORTED
-  - COMMITTED
-  - GOVERNANCE_PRINCIPAL
-  - INITIAL_PER_USER_BALANCE
-  - MAX_REFUND_AMOUNT
-  - OPEN
-  - PIDS_FINALIZE
-  - PIDS_REFRESH_BUYER_TOKEN
-  - PIDS_REFUND_ICP
-  - PID_ABORT
-  - PID_COMMIT
-  - PID_ICP_LEDGER
-  - PID_ICP_LEDGER_ERROR
-  - PID_ICP_USER_TRANSFER
-  - PID_SNS_LEDGER
-  - PID_SNS_LEDGER_ERROR
-  - SWAP_PRINCIPAL
-  - USERS
-  - defaultInitValue
-  variables:
-  - V1
-  - V10
-  - V11
-  - V12
-  - V13
-  - V14
-  - V15
-  - V16
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
-  - V9
-  actions:
-  - A1
-  - A10(self)
-  - A11
-  - A12(self)
-  - A13(self)
-  - A14(self)
-  - A15(self)
-  - A16(self)
-  - A17(self)
-  - A18
-  - A19
-  - A2
-  - A20(self)
-  - A21(self)
-  - A3(self)
-  - A4(self)
-  - A5(self)
-  - A6(self)
-  - A7
-  - A8
-  - A9(self)
-  operators:
-  - Init
-  - Next
-  - O1
-  - O10
-  - O11
-  - O12
-  - O13
-  - O14
-  - O15
-  - O16
-  - O17
-  - O18
-  - O19(msg)
-  - O2(pid, account)
-  - O20(response)
-  - O21(response)
-  - O22(msg)
-  - O23
-  - O24(pid, result)
-  - O25
-  - O26
-  - O27
-  - O28
-  - O29(S)
-  - O3(msg)
-  - O30(ledger, from, to, amount)
-  - O31(pid, from, to, amount)
-  - O4
-  - O5(pid)
-  - O6(user)
-  - O7
-  - O8
-  - O9
-  - Spec
+constants:
+- ABORTED
+- COMMITTED
+- GOVERNANCE_PRINCIPAL
+- INITIAL_PER_USER_BALANCE
+- MAX_REFUND_AMOUNT
+- OPEN
+- PIDS_FINALIZE
+- PIDS_REFRESH_BUYER_TOKEN
+- PIDS_REFUND_ICP
+- PID_ABORT
+- PID_COMMIT
+- PID_ICP_LEDGER
+- PID_ICP_LEDGER_ERROR
+- PID_ICP_USER_TRANSFER
+- PID_SNS_LEDGER
+- PID_SNS_LEDGER_ERROR
+- SWAP_PRINCIPAL
+- USERS
+- defaultInitValue
+variables:
+- V1
+- V10
+- V11
+- V12
+- V13
+- V14
+- V15
+- V16
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+actions:
+- A1
+- A10(self)
+- A11
+- A12(self)
+- A13(self)
+- A14(self)
+- A15(self)
+- A16(self)
+- A17(self)
+- A18
+- A19
+- A2
+- A20(self)
+- A21(self)
+- A3(self)
+- A4(self)
+- A5(self)
+- A6(self)
+- A7
+- A8
+- A9(self)
+operators:
+- Init
+- Next
+- O1
+- O10
+- O11
+- O12
+- O13
+- O14
+- O15
+- O16
+- O17
+- O18
+- O19(msg)
+- O2(pid, account)
+- O20(response)
+- O21(response)
+- O22(msg)
+- O23
+- O24(pid, result)
+- O25
+- O26
+- O27
+- O28
+- O29(S)
+- O3(msg)
+- O30(ledger, from, to, amount)
+- O31(pid, from, to, amount)
+- O4
+- O5(pid)
+- O6(user)
+- O7
+- O8
+- O9
+- Spec

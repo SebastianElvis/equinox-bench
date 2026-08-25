@@ -1,33 +1,8 @@
-schema_version: '1.0'
-source_module: MC_SecretStoreRecovery
-wrapper_module: Solution
-constants:
-- Harnesses
-- NoHarness
-- NoSecret
-- Versions
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
-- V7
-- V8
-- V9
 config_model_values:
   claude: claude
   codex: codex
   v1: v1
   v2: v2
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   active: V1
   agent: V2

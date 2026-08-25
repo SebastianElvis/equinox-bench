@@ -23,19 +23,14 @@ def _task(
     (task / "hidden-eval-data/manifest.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
                 "task_id": task_id,
-                "prompt_version": "1.0",
                 "split": "unassigned",
-                "domain": domain,
                 "category": (
                     "consensus_smr"
                     if domain == "distributed"
                     else "mutual_exclusion_locks"
                 ),
                 "source_record": {
-                    "source_id": "source",
-                    "lineage": task_id,
                     "repository": repository,
                     "commit": "0" * 40,
                     "root": "Spec.tla",
@@ -50,27 +45,20 @@ def _task(
                 },
                 "local_files": [
                     {
-                        "role": "root",
                         "source_path": "Spec.tla",
-                        "local_path": "upstream/Spec.tla",
                         "sha256": "0" * 64,
                     },
                     {
-                        "role": "document",
                         "source_path": "README.md",
-                        "local_path": "upstream/README.md",
                         "sha256": "1" * 64,
                     },
                     {
-                        "role": "license",
                         "source_path": "LICENSE",
-                        "local_path": "upstream/LICENSE",
                         "sha256": "2" * 64,
                     },
                 ],
                 "configurations": [],
                 "curator_status": "prompt_ready",
-                "dataset_properties": {},
             }
         ),
         encoding="utf-8",
@@ -78,14 +66,10 @@ def _task(
     (task / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
-                "task_id": task_id,
-                "interface": {
-                    "constants": [],
-                    "variables": variables,
-                    "actions": [],
-                    "operators": ["Init", "Next"],
-                },
+                "constants": [],
+                "variables": variables,
+                "actions": [],
+                "operators": ["Init", "Next"],
             }
         ),
         encoding="utf-8",

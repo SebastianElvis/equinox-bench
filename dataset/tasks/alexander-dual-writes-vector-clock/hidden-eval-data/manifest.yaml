@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: alexander-dual-writes-vector-clock
-prompt_version: '1.3'
 split: unassigned
-domain: distributed
 category: election_membership_clocks_snapshots_termination
 source_record:
-  source_id: imported-source
-  lineage: alexander-dual-writes-vector-clock
   repository: https://github.com/Alexander-N/tla-specs
   commit: e17070a97205ced3b306bfb80268517781578b7c
   root: dual-writes/vector_clock/dual_writes_vector_clock.tla
@@ -14,7 +9,6 @@ source_record:
   - dual-writes/vector_clock/dual_writes_vector_clock.cfg
   documents:
   - dual-writes/README.md
-  module_search_paths: []
   external_sources:
   - source_id: community-modules
     repository: https://github.com/tlaplus/CommunityModules
@@ -31,47 +25,21 @@ source_record:
     source_path: LICENSE
 local_files:
 - source_id: community-modules
-  role: external_license
   source_path: LICENSE
-  local_path: upstream/external/community-modules/LICENSE
   sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Json.tla
-  local_path: upstream/external/community-modules/modules/Json.tla
   sha256: 2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
-- source_id: primary
-  role: document
-  source_path: dual-writes/README.md
-  local_path: upstream/dual-writes/README.md
+- source_path: dual-writes/README.md
   sha256: ef94ec9bfac2c1b45551611d478a77fd915133a532b01df06277c9202cb3691f
-- source_id: primary
-  role: config
-  source_path: dual-writes/vector_clock/dual_writes_vector_clock.cfg
-  local_path: upstream/dual-writes/vector_clock/dual_writes_vector_clock.cfg
+- source_path: dual-writes/vector_clock/dual_writes_vector_clock.cfg
   sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
-- source_id: primary
-  role: root
-  source_path: dual-writes/vector_clock/dual_writes_vector_clock.tla
-  local_path: upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
+- source_path: dual-writes/vector_clock/dual_writes_vector_clock.tla
   sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 allowed_modules:
 - Json
 curator_status: prompt_ready
-notes: The vector-clock model is one encoding of the source dual-write race. It checks eventual consistency
-  and records causal clocks for ShiViz output.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: satisfied
-  task_definition: satisfied

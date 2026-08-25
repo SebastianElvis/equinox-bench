@@ -25,11 +25,11 @@ def evaluation_task_ids(metadata_path: Path | None = None) -> set[str]:
     path = metadata_path or METADATA
     metadata = yaml.safe_load(path.read_text(encoding="utf-8"))
     return {
-        str(item["task_id"])
-        for item in metadata["tasks"]
-        if item["properties"]["bounded_execution"]["state"]
+        str(task_id)
+        for task_id, item in metadata["tasks"].items()
+        if item["properties"]["bounded_execution"]
         == DatasetPropertyState.SATISFIED.value
-        and item["properties"]["task_definition"]["state"]
+        and item["properties"]["task_definition"]
         == DatasetPropertyState.SATISFIED.value
     }
 

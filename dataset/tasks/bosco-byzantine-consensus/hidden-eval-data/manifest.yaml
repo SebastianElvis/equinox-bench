@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: bosco-byzantine-consensus
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: byzantine_agreement_broadcast
 source_record:
-  source_id: imported-source
-  lineage: bosco-byzantine-consensus
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/bosco/APbosco.tla
@@ -14,37 +9,19 @@ source_record:
   - specifications/bosco/APbosco.cfg
   documents:
   - specifications/bosco/README.md
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: config
-  source_path: specifications/bosco/APbosco.cfg
-  local_path: upstream/specifications/bosco/APbosco.cfg
+- source_path: specifications/bosco/APbosco.cfg
   sha256: 57d21f0e97a0e5afdcad23833d4b5356cc9210c004019d48d793b749377ab718
-- role: root
-  source_path: specifications/bosco/APbosco.tla
-  local_path: upstream/specifications/bosco/APbosco.tla
+- source_path: specifications/bosco/APbosco.tla
   sha256: be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c
-- role: document
-  source_path: specifications/bosco/README.md
-  local_path: upstream/specifications/bosco/README.md
+- source_path: specifications/bosco/README.md
   sha256: e0086a094c72450f55f8398a4ebb29fe3a504b4b0a820a8bb2a9f4f1e8a887fe
-- role: dependency
-  source_path: specifications/bosco/bosco.tla
-  local_path: upstream/specifications/bosco/bosco.tla
+- source_path: specifications/bosco/bosco.tla
   sha256: a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8
 curator_status: prompt_ready
-notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples
-  dataset; hidden behavior tests are not yet attached.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

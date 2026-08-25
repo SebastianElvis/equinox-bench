@@ -1,46 +1,43 @@
-schema_version: '1.0'
-task_id: kame-thread-epoch-seqlock-reclamation
-interface:
-  constants:
-  - AllowWrap
-  - MaxLocalEpoch
-  - 'Null'
-  - NumUnits
-  - SinglePayout
-  - Threads
-  variables:
-  - V1
-  - V10
-  - V11
-  - V12
-  - V13
-  - V14
-  - V15
-  - V16
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
-  - V9
-  actions:
-  - A1(t)
-  - A2(t)
-  - A3(t)
-  - A4(t)
-  - A5(t)
-  - A6(t)
-  operators:
-  - Init
-  - Next
-  - O1
-  - O2
-  - O3
-  - O4
-  - O5(t)
-  - O6(u)
-  - O7(u, span)
-  - O8
-  - Spec
+constants:
+- AllowWrap
+- MaxLocalEpoch
+- 'Null'
+- NumUnits
+- SinglePayout
+- Threads
+variables:
+- V1
+- V10
+- V11
+- V12
+- V13
+- V14
+- V15
+- V16
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+actions:
+- A1(t)
+- A2(t)
+- A3(t)
+- A4(t)
+- A5(t)
+- A6(t)
+operators:
+- Init
+- Next
+- O1
+- O2
+- O3
+- O4
+- O5(t)
+- O6(u)
+- O7(u, span)
+- O8
+- Spec

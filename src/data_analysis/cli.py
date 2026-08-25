@@ -110,9 +110,9 @@ def _rq3_plan(args: argparse.Namespace) -> int:
     if args.dataset_metadata is not None:
         metadata = yaml.safe_load(args.dataset_metadata.read_text(encoding="utf-8"))
         eligible_task_ids = {
-            str(task["task_id"])
-            for task in metadata["tasks"]
-            if task["properties"]["bounded_behavior_comparison"]["state"]
+            str(task_id)
+            for task_id, task in metadata["tasks"].items()
+            if task["properties"]["bounded_behavior_comparison"]
             == "satisfied"
         }
         metadata_sha256 = sha256_file(args.dataset_metadata)

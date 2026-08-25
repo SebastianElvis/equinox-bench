@@ -37,9 +37,9 @@ the same `hidden-eval-data/manifest.yaml` schema; its `split` field records whet
 development, private, or unassigned. The dataset currently contains 4
 development tasks, 3 private tasks, and 200 unassigned tasks.
 
-Each task declares three dataset-suitability properties. The generated
-[`dataset/metadata.yaml`](dataset/metadata.yaml) verifies and
-collects them. Repeated property filters select a task set for one experiment.
+The curator derives four dataset-suitability properties. The generated
+[`dataset/metadata.yaml`](dataset/metadata.yaml) records their states.
+Property filters select a task set for one experiment.
 The system does not compute one general readiness state.
 
 Read [`docs/DATASET.md`](docs/DATASET.md) for the property definitions and
@@ -61,16 +61,16 @@ uv run pytest
 digest. Set `TLAPLUS_JAR` to point to another local copy of that pinned JAR
 file.
 
-Validate one task, then score the example submission against it:
+Validate one task, then score the test submission against it:
 
 ```sh
 uv run tlabench validate dataset/tasks/chang-roberts-election
 uv run tlabench validate \
   dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
+  tests/fixtures/submissions/chang-roberts-election
 uv run tlabench score \
   dataset/tasks/chang-roberts-election \
-  examples/submissions/chang-roberts-election/direct
+  tests/fixtures/submissions/chang-roberts-election
 ```
 
 Plan one experiment without running an agent:
@@ -134,12 +134,11 @@ the trust-boundary overview.
   interface to the rest of the evaluation system.
 - `src/tla_dataset_curator/`: the dataset construction package. Contains
   source import, source record checks, property derivation, the build probe,
-  and audit records. Its `sources/catalog.yaml` file lists the main source
-  repositories.
+  and audit records.
 - `src/data_analysis/`: the paper analysis. Turns the audited records into the
   macros, tables, and figures under `paper/`. No product code depends on it.
-- `java/`: the SANY semantic exporter. `scripts/build-sany-shim` compiles it
-  against the pinned JAR.
+- `src/tla_toolkit/java/`: the SANY semantic exporter.
+  `scripts/build-sany-shim` compiles it against the pinned JAR.
 - `tests/`: the pytest suite. Keep tests focused and deterministic.
 - `dataset/`: the complete dataset. It contains `metadata.yaml` and
   `tasks/<task>/`.
@@ -148,7 +147,7 @@ the trust-boundary overview.
   curation, and the benchmark evaluation system.
 - `docker/`: the network-disabled evaluator image and sandbox
   configuration.
-- `examples/submissions/`: local evaluator fixtures.
+- `tests/fixtures/submissions/`: evaluator test data.
 - `results/`: the raw evaluation records. This path is a symlink to a private
   repository that holds the campaign evidence with Git LFS. A fresh clone has
   no `results/`, and every command that writes there creates it. The public
