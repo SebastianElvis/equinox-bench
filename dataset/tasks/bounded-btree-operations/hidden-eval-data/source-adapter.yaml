@@ -1,44 +1,6 @@
-schema_version: '1.0'
-source_module: btree
-wrapper_module: Solution
-constants:
-- ADD_TO_LEAF
-- FIND_LEAF_TO_ADD
-- GET_VALUE
-- MaxKey
-- MaxNode
-- MaxOccupancy
-- READY
-- SPLIT_INNER
-- SPLIT_LEAF
-- SPLIT_ROOT_INNER
-- SPLIT_ROOT_LEAF
-- UPDATE_LEAF
-- Vals
-- WHICH_TO_SPLIT
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-- V6
-- V7
-- V8
-- V9
-- V10
-- V11
-- V12
 nullary_operator_overrides:
   MISSING: missing
   NIL: nil
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
-source_init_operator_path:
-- Init
-source_next_operator_path:
-- Next
 source_variables:
   args: V1
   childOf: V2

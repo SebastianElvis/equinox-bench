@@ -13,12 +13,10 @@ from __future__ import annotations
 import argparse
 
 from . import (
-    amend_behavior_records,
     anonymize_scored_interface,
     calibrate_behavior_controls,
     calibrate_reference_candidates,
     derive_behavior_contract,
-    derive_behavior_operators,
     derive_interface,
     refresh_bounded_execution,
 )
@@ -27,10 +25,8 @@ from . import (
 #: One command name and the module that owns it. Each module states what the
 #: step does in its own docstring, which becomes the command help.
 COMMANDS = (
-    ("amend-behavior-records", amend_behavior_records),
     ("derive-interface", derive_interface),
     ("derive-behavior-contract", derive_behavior_contract),
-    ("derive-behavior-operators", derive_behavior_operators),
     ("refresh-bounded-execution", refresh_bounded_execution),
     ("anonymize-interface", anonymize_scored_interface),
     ("calibrate-references", calibrate_reference_candidates),

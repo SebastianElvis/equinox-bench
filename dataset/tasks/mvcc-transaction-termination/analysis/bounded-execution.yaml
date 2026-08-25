@@ -1,136 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 09cae4fcfca2c7681274f15c953ebafeaebc2f398aaf6853292dc63e0a47f629
+  interface_sha256: c065b782baaeadb1d52021d6c1114c05e7d1edfc8eb42dbaaa6cc542abf15f58
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: c60b6e490dda4d9dbfb9ae6d62985f9e6eb5a84ab01bbc0b2489a2f68264530a
-  source_record_sha256: 2c09e3ce86ea14e08ef6ce9d34c521aa43a5003656ba62db774884afeaecbacc
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - MCMVCC.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MCMVCC.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 12
-    operators: 8
-    variables: 9
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1300491250003688
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: MCMVCC.tla
+  config: MCMVCC.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCMVCC.tla
-
-    Parsing file <work>/MVCC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/TransitiveClosure.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module TransitiveClosure
-
-    Semantic processing of module MVCC
-
-    Semantic processing of module MCMVCC
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1300491250003688
-  entry_module: MCMVCC.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MCMVCC.tla
-
-    Parsing file <work>/MVCC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/TransitiveClosure.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module TransitiveClosure
-
-    Semantic processing of module MVCC
-
-    Semantic processing of module MCMVCC
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: mvcc-transaction-termination
-  valid: true
-task_id: mvcc-transaction-termination
-tlc:
-- action_counts:
+  states_found: 592421
+  distinct_states: 56585
+  action_counts:
     Abort: 130140
     AbortWr: 22896
     BeginRd: 130140
@@ -142,71 +30,4 @@ tlc:
     Init: 1
     StartTransaction: 2688
     Termination: 4316
-  attempted: true
-  config: MCMVCC.cfg
-  distinct_states: 56585
-  duration_seconds: 5.610104499995941
-  entry_module: MCMVCC.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 592421
-  stderr_tail: ''
-  stdout_tail: " col 30 to line 143, col 38 of module MVCC: 502320\n  |line 143, col\
-    \ 42 to line 143, col 50 of module MVCC: 502320\n  line 144, col 50 to line 144,\
-    \ col 59 of module MVCC: 586971\n  |line 144, col 50 to line 144, col 55 of module\
-    \ MVCC: 580923\n  |line 144, col 59 to line 144, col 59 of module MVCC: 580923\n\
-    \  line 144, col 41 to line 144, col 47 of module MVCC: 283704\n  line 155, col\
-    \ 61 to line 155, col 62 of module MVCC: 502320\n  line 149, col 26 to line 149,\
-    \ col 42 of module MVCC: 277080\n  |line 149, col 26 to line 149, col 27 of module\
-    \ MVCC: 271032\n  |line 149, col 36 to line 149, col 42 of module MVCC: 271032\n\
-    \  line 150, col 26 to line 150, col 42 of module MVCC: 277080\n  |line 150, col\
-    \ 26 to line 150, col 27 of module MVCC: 271032\n  |line 150, col 36 to line 150,\
-    \ col 42 of module MVCC: 271032\n  line 155, col 87 to line 155, col 88 of module\
-    \ MVCC: 271032\n  line 155, col 36 to line 155, col 42 of module MVCC: 251160\n\
-    \  line 172, col 40 to line 172, col 40 of module MVCC: 251160\n  line 172, col\
-    \ 43 to line 172, col 45 of module MVCC: 251160\n  line 173, col 26 to line 173,\
-    \ col 41 of module MVCC: 268008\n  |line 173, col 26 to line 173, col 26 of module\
-    \ MVCC: 251160\n  |line 173, col 32 to line 173, col 41 of module MVCC: 251160\n\
-    \  line 174, col 23 to line 174, col 50 of module MVCC: 22896\n  line 175, col\
-    \ 23 to line 175, col 53 of module MVCC: 22896\n  line 176, col 23 to line 176,\
-    \ col 52 of module MVCC: 22896\n  line 177, col 23 to line 177, col 29 of module\
-    \ MVCC: 22896\n  line 178, col 23 to line 178, col 60 of module MVCC: 22896\n\
-    \  line 179, col 23 to line 179, col 61 of module MVCC: 22896\n<Abort line 181,\
-    \ col 1 to line 181, col 8 of module MVCC>: 4172:130140\n  line 181, col 16 to\
-    \ line 181, col 31 of module MVCC: 1148994\n  |line 181, col 16 to line 181, col\
-    \ 24 of module MVCC: 1018854\n  |line 181, col 28 to line 181, col 31 of module\
-    \ MVCC: 1018854\n  line 182, col 16 to line 182, col 29 of module MVCC: 592164\n\
-    \  |line 182, col 16 to line 182, col 22 of module MVCC: 462024\n  |line 182,\
-    \ col 26 to line 182, col 29 of module MVCC: 462024\n  line 183, col 16 to line\
-    \ 183, col 41 of module MVCC: 130140\n  line 184, col 16 to line 184, col 46 of\
-    \ module MVCC: 130140\n  line 185, col 16 to line 185, col 44 of module MVCC:\
-    \ 130140\n  line 186, col 16 to line 186, col 22 of module MVCC: 130140\n  line\
-    \ 187, col 16 to line 187, col 53 of module MVCC: 130140\n  line 188, col 16 to\
-    \ line 188, col 53 of module MVCC: 130140\n<Commit line 190, col 1 to line 190,\
-    \ col 9 of module MVCC>: 4172:130140\n  line 190, col 17 to line 190, col 32 of\
-    \ module MVCC: 1148994\n  |line 190, col 17 to line 190, col 25 of module MVCC:\
-    \ 1018854\n  |line 190, col 29 to line 190, col 32 of module MVCC: 1018854\n \
-    \ line 191, col 17 to line 191, col 30 of module MVCC: 592164\n  |line 191, col\
-    \ 17 to line 191, col 23 of module MVCC: 462024\n  |line 191, col 27 to line 191,\
-    \ col 30 of module MVCC: 462024\n  line 192, col 17 to line 192, col 58 of module\
-    \ MVCC: 130140\n  line 193, col 17 to line 193, col 42 of module MVCC: 130140\n\
-    \  line 194, col 17 to line 194, col 47 of module MVCC: 130140\n  line 195, col\
-    \ 17 to line 195, col 45 of module MVCC: 130140\n  line 196, col 17 to line 196,\
-    \ col 23 of module MVCC: 130140\n  line 197, col 17 to line 197, col 58 of module\
-    \ MVCC: 130140\n  line 198, col 17 to line 198, col 54 of module MVCC: 130140\n\
-    <Termination line 203, col 1 to line 203, col 11 of module MVCC>: 0:4316\n  line\
-    \ 200, col 22 to line 200, col 55 of module MVCC: 144028\n  |line 200, col 22\
-    \ to line 200, col 30 of module MVCC: 131080\n  |line 200, col 36 to line 200,\
-    \ col 55 of module MVCC: 131080\n  line 200, col 18 to line 200, col 19 of module\
-    \ MVCC: 56603\n  line 203, col 24 to line 203, col 34 of module MVCC: 4316\nEnd\
-    \ of statistics.\n592421 states generated, 56585 distinct states found, 0 states\
-    \ left on queue.\nThe depth of the complete state graph search is 14.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 20 and\
-    \ the 95th percentile is 10).\nFinished in 05s at (2026-08-12 20:18:06)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

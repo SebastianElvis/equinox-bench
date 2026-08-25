@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: bully-leader-election
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: election_membership_clocks_snapshots_termination
 source_record:
-  source_id: imported-source
-  lineage: bully-leader-election
   repository: https://github.com/polikow/bully_election
   commit: 84a9ff5da170ca4966fc0e0e3fa1a02098e55e44
   root: bully.tla
@@ -14,37 +9,17 @@ source_record:
   - bully.cfg
   documents:
   - bully.pdf
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: MIT
     url: https://github.com/polikow/bully_election/blob/84a9ff5da170ca4966fc0e0e3fa1a02098e55e44/LICENSE
     source_path: LICENSE
 local_files:
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: 1cbc900c7d685cf8a73222c45dd63f681310e69d62ee1d34bf838aa47c35845c
-- source_id: primary
-  role: config
-  source_path: bully.cfg
-  local_path: upstream/bully.cfg
+- source_path: bully.cfg
   sha256: f16456250c1c22fe9dbfc498ce39b6e8c6fd9f78372dfe59612c7841c083c861
-- source_id: primary
-  role: document
-  source_path: bully.pdf
-  local_path: upstream/bully.pdf
+- source_path: bully.pdf
   sha256: b37b3f8adbb1dfa81e13ba6d0a2e185110f288f6eba41461ba5acc9ee1cf68c2
-- source_id: primary
-  role: root
-  source_path: bully.tla
-  local_path: upstream/bully.tla
+- source_path: bully.tla
   sha256: fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5
 curator_status: prompt_ready
-notes: Exact source PlusCal Bully election model with configured eventual convergence.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

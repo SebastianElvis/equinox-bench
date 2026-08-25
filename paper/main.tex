@@ -27,6 +27,7 @@
 \usepackage{adjustbox}
 \usepackage{listings}
 \usepackage{dirtree}
+\usepackage{tikz}
 
 % Figure 2 uses a local TLA+ listing.
 % Keep this definition self-contained so the submission builds without shell
@@ -64,11 +65,19 @@
    \noindent\fbox{\usebox{\framedbox}}\par\medskip}
 
 % Comparison-table marks.
-% Table~\ref{tab:benchmark-comparison} uses one glyph for each verdict, so a
-% reader compares columns instead of reading sentences.
-\newcommand{\cmark}{\ensuremath{\checkmark}}
-\newcommand{\xmark}{\ensuremath{\times}}
-\newcommand{\nmark}{\textup{?}}
+% Table~\ref{tab:benchmark-comparison} uses one Harvey ball for each verdict, so
+% a reader compares columns instead of reading sentences.
+% A full ball marks a criterion that the work checks, a half ball marks a
+% partial check, and an empty ball marks a criterion that the work omits.
+\newlength{\ballradius}
+\setlength{\ballradius}{0.45ex}
+\newcommand{\fullpie}{\tikz[baseline=-0.5ex]{%
+  \draw[fill=black,line width=0.3pt] (0,0) circle (\ballradius);}}
+\newcommand{\halfpie}{\tikz[baseline=-0.5ex]{%
+  \draw[line width=0.3pt] (0,0) circle (\ballradius);%
+  \fill (0,-\ballradius) arc (-90:90:\ballradius) -- cycle;}}
+\newcommand{\emptypie}{\tikz[baseline=-0.5ex]{%
+  \draw[line width=0.3pt] (0,0) circle (\ballradius);}}
 
 % The two behaviour sets of the acceptance test.
 % The source module admits \Ssrc, and the agent output admits \Sout.
@@ -83,7 +92,7 @@
 \fi
 
 \title{EQUINOX: Benchmarking Natural-Language-to-TLA+ Formalisation\\
-by Bounded Equivalence}
+by Bounded Trace Equivalence}
 
 % The submission style supplies the anonymous author block.
 % Do not add author names or affiliations here.

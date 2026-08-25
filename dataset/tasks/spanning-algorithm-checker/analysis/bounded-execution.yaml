@@ -1,204 +1,25 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 5705f15cbe686d082767e92e6c24ca4b49f231b2e3f8410edf277672c6b85611
+  interface_sha256: 8593be1074d9541014c0153556ed5427a3ab110d4c49be1a8da685edcd518826
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 6088334735caacbf211fc082212728549ef5b6925d3aba492bb60ee019505ce7
-  source_record_sha256: d58a48cf3c1523d52eab7fc5bedb477eb14fb7dc0766dccb7e32292de865ab52
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/spanning/MC_spanning.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: MC_spanning.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 4
-    operators: 3
-    variables: 3
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1076525000098627
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/spanning/MC_spanning.tla
+  config: specifications/spanning/MC_spanning.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC_spanning.tla
-
-    Parsing file <work>/spanning.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module spanning
-
-    Semantic processing of module MC_spanning
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1076525000098627
-  entry_module: MC_spanning.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/MC_spanning.tla
-
-    Parsing file <work>/spanning.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module spanning
-
-    Semantic processing of module MC_spanning
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: spanning-algorithm-checker
-  valid: true
-task_id: spanning-algorithm-checker
-tlc:
-- action_counts:
+  exit_code: 12
+  violation: safety
+  states_found: 25
+  distinct_states: 7
+  action_counts:
     Init: 2
     Next: 30
-  attempted: true
-  config: specifications/spanning/MC_spanning.cfg
-  distinct_states: 7
-  duration_seconds: 0.5940584170166403
-  entry_module: specifications/spanning/MC_spanning.tla
-  exhaustive: false
-  exit_code: 12
-  passed: true
-  states_found: 25
-  stderr_tail: ''
-  stdout_tail: " TypeOK is violated.\nError: The behavior up to this point is:\nState\
-    \ 1: <Initial predicate>\n/\\ prnt = <<NoPrnt, NoPrnt, NoPrnt>>\n/\\ rpt = <<FALSE,\
-    \ FALSE, FALSE>>\n/\\ msg = {}\n\nState 2: <Next line 25, col 27 to line 28, col\
-    \ 62 of module spanning>\n/\\ prnt = <<NoPrnt, NoPrnt, NoPrnt>>\n/\\ rpt = <<FALSE,\
-    \ FALSE, FALSE>>\n/\\ msg = {<<1, 2>>}\n\nState 3: <Next line 25, col 27 to line\
-    \ 28, col 62 of module spanning>\n/\\ prnt = <<NoPrnt, 1, NoPrnt>>\n/\\ rpt =\
-    \ <<FALSE, FALSE, FALSE>>\n/\\ msg = {<<1, 2>>}\n\nThe coverage statistics at\
-    \ 2026-08-12 20:25:52\n<Init line 8, col 1 to line 8, col 4 of module spanning>:\
-    \ 2:2\n  line 8, col 9 to line 10, col 19 of module spanning: 2\n<Next line 25,\
-    \ col 1 to line 25, col 4 of module spanning (25 27 28 62)>: 6:30\n  line 25,\
-    \ col 30 to line 25, col 77 of module spanning: 19\n  |line 25, col 30 to line\
-    \ 25, col 57 of module spanning: 19\n  ||line 25, col 30 to line 25, col 37 of\
-    \ module spanning: 19\n  ||line 25, col 42 to line 25, col 57 of module spanning:\
-    \ 11\n  |line 25, col 62 to line 25, col 77 of module spanning: 11\n  line 14,\
-    \ col 20 to line 14, col 49 of module spanning: 1\n  |line 14, col 28 to line\
-    \ 14, col 49 of module spanning: 4\n  line 15, col 20 to line 15, col 41 of module\
-    \ spanning: 1\n  line 26, col 39 to line 26, col 39 of module spanning: 4\n  line\
-    \ 26, col 42 to line 26, col 42 of module spanning: 4\n  line 12, col 20 to line\
-    \ 12, col 36 of module spanning: 56\n  |line 12, col 20 to line 12, col 27 of\
-    \ module spanning: 45\n  |line 12, col 33 to line 12, col 36 of module spanning:\
-    \ 45\n  line 12, col 43 to line 12, col 50 of module spanning: 27\n  |line 12,\
-    \ col 43 to line 12, col 43 of module spanning: 16\n  |line 12, col 47 to line\
-    \ 12, col 50 of module spanning: 16\n  line 12, col 55 to line 12, col 70 of module\
-    \ spanning: 16\n  line 17, col 41 to line 17, col 41 of module spanning: 45\n\
-    \  line 17, col 48 to line 17, col 66 of module spanning: 27\n  |line 17, col\
-    \ 48 to line 17, col 55 of module spanning: 16\n  |line 17, col 64 to line 17,\
-    \ col 66 of module spanning: 16\n  line 18, col 30 to line 18, col 55 of module\
-    \ spanning: 11\n  line 19, col 30 to line 19, col 52 of module spanning: 11\n\
-    \  line 17, col 21 to line 17, col 24 of module spanning: 15\n  line 27, col 40\
-    \ to line 27, col 40 of module spanning: 15\n  line 21, col 17 to line 21, col\
-    \ 43 of module spanning: 15\n  line 22, col 17 to line 22, col 47 of module spanning:\
-    \ 0\n  line 23, col 17 to line 23, col 39 of module spanning: 0\n  line 27, col\
-    \ 53 to line 27, col 53 of module spanning: 15\n  line 28, col 35 to line 28,\
-    \ col 62 of module spanning: 15\n<TypeOK line 36, col 1 to line 36, col 6 of module\
-    \ spanning>\n  line 36, col 11 to line 38, col 43 of module spanning: 7\n  |line\
-    \ 36, col 14 to line 36, col 72 of module spanning: 7\n  ||line 36, col 30 to\
-    \ line 36, col 72 of module spanning: 19\n  |||line 36, col 30 to line 36, col\
-    \ 45 of module spanning: 19\n  |||line 36, col 50 to line 36, col 72 of module\
-    \ spanning: 3\n  ||line 36, col 23 to line 36, col 26 of module spanning: 7\n\
-    \  |line 37, col 14 to line 37, col 38 of module spanning: 4\n  |line 38, col\
-    \ 14 to line 38, col 43 of module spanning: 4\n<SntMsg line 44, col 1 to line\
-    \ 44, col 6 of module spanning>\n  line 44, col 11 to line 44, col 93 of module\
-    \ spanning: 4\n  |line 44, col 27 to line 44, col 92 of module spanning: 12\n\
-    \  ||line 44, col 27 to line 44, col 54 of module spanning: 12\n  |||line 44,\
-    \ col 27 to line 44, col 34 of module spanning: 12\n  |||line 44, col 39 to line\
-    \ 44, col 54 of module spanning: 8\n  ||line 44, col 59 to line 44, col 92 of\
-    \ module spanning: 8\n  |||line 44, col 74 to line 44, col 92 of module spanning:\
-    \ 24\n  |||line 44, col 68 to line 44, col 71 of module spanning: 8\n  |line 44,\
-    \ col 20 to line 44, col 23 of module spanning: 4\nEnd of statistics.\n25 states\
-    \ generated, 7 distinct states found, 0 states left on queue.\nThe depth of the\
-    \ complete state graph search is 4.\nThe average outdegree of the complete state\
-    \ graph is 2 (minimum is 2, the maximum 2 and the 95th percentile is 2).\nFinished\
-    \ in 00s at (2026-08-12 20:25:52)\n"
-  timed_out: false
-  violation: safety
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

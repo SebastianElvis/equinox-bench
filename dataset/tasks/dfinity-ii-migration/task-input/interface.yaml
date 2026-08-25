@@ -1,94 +1,90 @@
-schema_version: '1.0'
-task_id: dfinity-ii-migration
-interface:
-  constants: []
-  variables:
-  - headers
-  - migration_count
-  - migration_procedure
-  - next_req_id
-  - routing_table
-  - stream
-  - subnet
-  actions:
-  - Copy_Canister_State(canister_id, old_subnet_id, new_subnet_id)
-  - Finish_Migration(subnet_id, c)
-  - Idle
-  - Induct_Message(subnet_id, sending_subnet_id)
-  - Induct_Signal(subnet_id, sending_subnet_id)
-  - Migration_Procedure(from_subnet_id, to_subnet_id, c)
-  - Process_Response(subnet_id, c)
-  - Send_Request(sending_subnet_id, receiving_subnet_id, from, to)
-  - Send_Response(sending_subnet_id, receiving_subnet_id, from, to)
-  - Start_Canister(c, subnet_id)
-  - Start_Migrating_Canister(c, from_subnet_id, to_subnet_id)
-  - Stop_Canister(subnet_id, c)
-  - Switch_Canister(c)
-  - Update_Local_Registry(subnet_id)
-  operators:
-  - Ack(i)
-  - Add_Header(sending_subnet_id, receiving_subnet_id, header)
-  - Add_Switch_Registry_Version_Field(mig_proc, c, version)
-  - All_Hosted(routing, subnet_id)
-  - CANISTERS_TO_MIGRATE
-  - CANISTER_ID
-  - CANISTER_ID_LIST
-  - Consume_One(h, subnet_id, remote_subnet_id)
-  - Current_Table
-  - Extend_Stream(s, sending_subnet_id, receiving_subnet_id, msg)
-  - Guaranteed_Response
-  - Hosted(routing, canister_id, subnet_id)
-  - INIT_ROUTING_TABLE
-  - Increment_Incoming(s, receiving_id, sender_id)
-  - Increment_Outgoing(s, subnet_id, remote_subnet_id)
-  - Init
-  - Inv_At_Most_One_Response
-  - Inv_In_Order
-  - Inv_Queues_Correct
-  - Inv_Registry_Length_Capped
-  - Inv_Requests_Capped
-  - Is_Ack(sig)
-  - Is_Rej(sig)
-  - Is_Request(msg)
-  - Is_Response(msg)
-  - Is_Stopping(subnet_id, c)
-  - Last(seq)
-  - Live_Queue_Messages(q)
-  - Live_Stream(from, to)
-  - MAX_MIGRATIONS
-  - MAX_REQUESTS
-  - MIG_CANISTER_RUNNING
-  - MIG_CANISTER_STOPPING
-  - MIG_COPIED
-  - MIG_STARTED
-  - MIG_SWITCHED
-  - Map_Seq(s, f)
-  - Migration_Universally_Observed(c)
-  - Next
-  - Next_Signal(sending_subnet_id, receiving_subnet_id)
-  - Next_Stream_Index(sending_subnet_id, receiving_subnet_id)
-  - Next_Stream_Message(sending_subnet_id, receiving_subnet_id)
-  - Queue_History(q)
-  - Queue_Message(s, subnet_id, msg)
-  - RUNNING
-  - Range(f)
-  - Recipient_Hosted(subnet_id, msg)
-  - Rej(i)
-  - Remove_Argument(f, x)
-  - Remove_Arguments(f, S)
-  - Remove_Message(s, subnet_id, canister_id, msg)
-  - Request(from, to, id)
-  - Response(from, to, id)
-  - Response_Fairness_Condition
-  - STOPPING
-  - SUBNET_ID
-  - SUBNET_ID_LIST
-  - Sender_Ok(subnet_id, sending_subnet_id, msg)
-  - Set_Canister_State(s, subnet_id, canister_id, state)
-  - Set_Migration_State(mig_proc, c, state)
-  - Should_Reroute(subnet_id, msg)
-  - Spec
-  - To_Set(seq)
-  - Unconsumed_Messages_Exist(sending_subnet_id, receiving_subnet_id)
-  - Unconsumed_Signals_Exist(sending_subnet_id, receiving_subnet_id)
-  - Update_Pending(s, subnet_id, canister_id, upd_f)
+variables:
+- headers
+- migration_count
+- migration_procedure
+- next_req_id
+- routing_table
+- stream
+- subnet
+actions:
+- Copy_Canister_State(canister_id, old_subnet_id, new_subnet_id)
+- Finish_Migration(subnet_id, c)
+- Idle
+- Induct_Message(subnet_id, sending_subnet_id)
+- Induct_Signal(subnet_id, sending_subnet_id)
+- Migration_Procedure(from_subnet_id, to_subnet_id, c)
+- Process_Response(subnet_id, c)
+- Send_Request(sending_subnet_id, receiving_subnet_id, from, to)
+- Send_Response(sending_subnet_id, receiving_subnet_id, from, to)
+- Start_Canister(c, subnet_id)
+- Start_Migrating_Canister(c, from_subnet_id, to_subnet_id)
+- Stop_Canister(subnet_id, c)
+- Switch_Canister(c)
+- Update_Local_Registry(subnet_id)
+operators:
+- Ack(i)
+- Add_Header(sending_subnet_id, receiving_subnet_id, header)
+- Add_Switch_Registry_Version_Field(mig_proc, c, version)
+- All_Hosted(routing, subnet_id)
+- CANISTERS_TO_MIGRATE
+- CANISTER_ID
+- CANISTER_ID_LIST
+- Consume_One(h, subnet_id, remote_subnet_id)
+- Current_Table
+- Extend_Stream(s, sending_subnet_id, receiving_subnet_id, msg)
+- Guaranteed_Response
+- Hosted(routing, canister_id, subnet_id)
+- INIT_ROUTING_TABLE
+- Increment_Incoming(s, receiving_id, sender_id)
+- Increment_Outgoing(s, subnet_id, remote_subnet_id)
+- Init
+- Inv_At_Most_One_Response
+- Inv_In_Order
+- Inv_Queues_Correct
+- Inv_Registry_Length_Capped
+- Inv_Requests_Capped
+- Is_Ack(sig)
+- Is_Rej(sig)
+- Is_Request(msg)
+- Is_Response(msg)
+- Is_Stopping(subnet_id, c)
+- Last(seq)
+- Live_Queue_Messages(q)
+- Live_Stream(from, to)
+- MAX_MIGRATIONS
+- MAX_REQUESTS
+- MIG_CANISTER_RUNNING
+- MIG_CANISTER_STOPPING
+- MIG_COPIED
+- MIG_STARTED
+- MIG_SWITCHED
+- Map_Seq(s, f)
+- Migration_Universally_Observed(c)
+- Next
+- Next_Signal(sending_subnet_id, receiving_subnet_id)
+- Next_Stream_Index(sending_subnet_id, receiving_subnet_id)
+- Next_Stream_Message(sending_subnet_id, receiving_subnet_id)
+- Queue_History(q)
+- Queue_Message(s, subnet_id, msg)
+- RUNNING
+- Range(f)
+- Recipient_Hosted(subnet_id, msg)
+- Rej(i)
+- Remove_Argument(f, x)
+- Remove_Arguments(f, S)
+- Remove_Message(s, subnet_id, canister_id, msg)
+- Request(from, to, id)
+- Response(from, to, id)
+- Response_Fairness_Condition
+- STOPPING
+- SUBNET_ID
+- SUBNET_ID_LIST
+- Sender_Ok(subnet_id, sending_subnet_id, msg)
+- Set_Canister_State(s, subnet_id, canister_id, state)
+- Set_Migration_State(mig_proc, c, state)
+- Should_Reroute(subnet_id, msg)
+- Spec
+- To_Set(seq)
+- Unconsumed_Messages_Exist(sending_subnet_id, receiving_subnet_id)
+- Unconsumed_Signals_Exist(sending_subnet_id, receiving_subnet_id)
+- Update_Pending(s, subnet_id, canister_id, upd_f)

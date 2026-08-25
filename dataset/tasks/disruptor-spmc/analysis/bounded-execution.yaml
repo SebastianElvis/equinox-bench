@@ -1,230 +1,27 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 7b543c16b7940291421e2f1fb74e8acc00d8905f9208fbef95ad73d97d852c4b
+  interface_sha256: cc040b193fab0357bfc363e894db1e7a6c91bcfc025b2d5c1b252042c4dcfc54
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 9f7b1fe9df34a72d7b7e6c872d2f74f988e758b8eea260a899ca7afcff47ff73
-  source_record_sha256: ff86738898494bd3f706a056dae7c60110bddc57134459fc311c45b38d887152
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/Disruptor/Disruptor_SPMC.cfg
   max_heap_mb: 10240
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    BeginRead: 11127
-    BeginWrite: 2897
-    EndRead: 11127
-    EndWrite: 2897
+parsing:
+- entry_module: Disruptor_SPMC.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - BeginRead
-  - BeginWrite
-  - EndRead
-  - EndWrite
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 4
-    constants: 5
-    operators: 13
-    variables: 5
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3156622089445591
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/Disruptor/Disruptor_SPMC.tla
+  config: specifications/Disruptor/Disruptor_SPMC.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Disruptor_SPMC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/RingBuffer.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module RingBuffer
-
-    Semantic processing of module Disruptor_SPMC
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3156622089445591
-  entry_module: Disruptor_SPMC.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/Disruptor_SPMC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/RingBuffer.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module RingBuffer
-
-    Semantic processing of module Disruptor_SPMC
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 6
-  has_source_config: true
-  prompt_verified: true
-  task_id: disruptor-spmc
-  valid: true
-task_id: disruptor-spmc
-tlc:
-- action_counts:
+  states_found: 28049
+  distinct_states: 8496
+  action_counts:
     BeginRead: 11127
     BeginWrite: 2897
     EndRead: 11127
     EndWrite: 2897
     Init: 1
-  attempted: true
-  config: specifications/Disruptor/Disruptor_SPMC.cfg
-  distinct_states: 8496
-  duration_seconds: 2.0287314590532333
-  entry_module: specifications/Disruptor/Disruptor_SPMC.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 28049
-  stderr_tail: ''
-  stdout_tail: "16 of module Disruptor_SPMC (88 5 91 37)>: 397:2897\n  line 56, col\
-    \ 6 to line 56, col 17 of module Disruptor_SPMC: 11393\n  |line 56, col 6 to line\
-    \ 56, col 10 of module Disruptor_SPMC: 8496\n  |line 56, col 14 to line 56, col\
-    \ 17 of module Disruptor_SPMC: 8496\n  line 57, col 6 to line 57, col 36 of module\
-    \ Disruptor_SPMC: 2897\n  line 88, col 19 to line 88, col 24 of module Disruptor_SPMC:\
-    \ 8496\n  line 88, col 27 to line 88, col 32 of module Disruptor_SPMC: 8496\n\
-    \  line 88, col 35 to line 88, col 41 of module Disruptor_SPMC: 2897\n  line 89,\
-    \ col 8 to line 89, col 37 of module Disruptor_SPMC: 2897\n  line 90, col 8 to\
-    \ line 90, col 24 of module Disruptor_SPMC: 2897\n  line 91, col 8 to line 91,\
-    \ col 37 of module Disruptor_SPMC: 2897\n<BeginRead line 97, col 1 to line 97,\
-    \ col 17 of module Disruptor_SPMC (102 5 107 38)>: 3548:11127\n  line 102, col\
-    \ 8 to line 102, col 24 of module Disruptor_SPMC: 11127\n  |line 102, col 8 to\
-    \ line 102, col 16 of module Disruptor_SPMC: 25488\n  |line 102, col 21 to line\
-    \ 102, col 24 of module Disruptor_SPMC: 25488\n  line 56, col 6 to line 56, col\
-    \ 17 of module Disruptor_SPMC: 33381\n  |line 56, col 6 to line 56, col 10 of\
-    \ module Disruptor_SPMC: 22254\n  |line 56, col 14 to line 56, col 17 of module\
-    \ Disruptor_SPMC: 22254\n  line 57, col 6 to line 57, col 36 of module Disruptor_SPMC:\
-    \ 11127\n  line 103, col 19 to line 103, col 24 of module Disruptor_SPMC: 22254\n\
-    \  line 103, col 27 to line 103, col 33 of module Disruptor_SPMC: 22254\n  line\
-    \ 103, col 36 to line 103, col 41 of module Disruptor_SPMC: 11127\n  line 104,\
-    \ col 8 to line 104, col 38 of module Disruptor_SPMC: 11127\n  line 106, col 8\
-    \ to line 106, col 80 of module Disruptor_SPMC: 11127\n  line 107, col 8 to line\
-    \ 107, col 38 of module Disruptor_SPMC: 11127\n<EndRead line 109, col 1 to line\
-    \ 109, col 15 of module Disruptor_SPMC (114 5 117 42)>: 4100:11127\n  line 56,\
-    \ col 6 to line 56, col 17 of module Disruptor_SPMC: 36615\n  |line 56, col 6\
-    \ to line 56, col 10 of module Disruptor_SPMC: 25488\n  |line 56, col 14 to line\
-    \ 56, col 17 of module Disruptor_SPMC: 25488\n  line 57, col 6 to line 57, col\
-    \ 36 of module Disruptor_SPMC: 11127\n  line 114, col 19 to line 114, col 24 of\
-    \ module Disruptor_SPMC: 25488\n  line 114, col 27 to line 114, col 32 of module\
-    \ Disruptor_SPMC: 25488\n  line 114, col 35 to line 114, col 41 of module Disruptor_SPMC:\
-    \ 11127\n  line 115, col 8 to line 115, col 36 of module Disruptor_SPMC: 11127\n\
-    \  line 116, col 8 to line 116, col 47 of module Disruptor_SPMC: 11127\n  line\
-    \ 117, col 8 to line 117, col 42 of module Disruptor_SPMC: 11127\n<TypeOk line\
-    \ 153, col 1 to line 153, col 6 of module Disruptor_SPMC>\n  line 154, col 3 to\
-    \ line 158, col 68 of module Disruptor_SPMC: 8839\n<NoDataRaces line 160, col\
-    \ 1 to line 160, col 11 of module Disruptor_SPMC>\n  line 160, col 16 to line\
-    \ 160, col 33 of module Disruptor_SPMC: 8839\n  |line 59, col 1 to line 59, col\
-    \ 48 of module Disruptor_SPMC: 8839\n  |line 59, col 1 to line 59, col 48 of module\
-    \ Disruptor_SPMC: 258513\n  |line 59, col 1 to line 59, col 48 of module Disruptor_SPMC:\
-    \ 8839\n  |line 59, col 1 to line 59, col 48 of module Disruptor_SPMC: 225135\n\
-    \  |line 59, col 1 to line 59, col 48 of module Disruptor_SPMC: 8843\n  |line\
-    \ 59, col 46 to line 59, col 48 of module Disruptor_SPMC: 8839\n  |line 39, col\
-    \ 3 to line 41, col 46 of module RingBuffer: 8839\n  ||line 40, col 5 to line\
-    \ 41, col 46 of module RingBuffer: 35356\n  |||line 40, col 8 to line 40, col\
-    \ 63 of module RingBuffer: 35356\n  ||||line 40, col 8 to line 40, col 33 of module\
-    \ RingBuffer: 35356\n  ||||line 40, col 38 to line 40, col 63 of module RingBuffer:\
-    \ 10168\n  |||line 41, col 8 to line 41, col 46 of module RingBuffer: 35356\n\
-    \  ||line 39, col 12 to line 39, col 25 of module RingBuffer: 8839\nEnd of statistics.\n\
-    28049 states generated, 8496 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 82.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile\
-    \ is 2).\nFinished in 01s at (2026-08-02 09:47:27)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

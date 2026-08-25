@@ -1,5 +1,5 @@
-from tla.trace_basis import RawEdge, RawGraph
-from tla.trace_inclusion import observable_trace_inclusion
+from tla_toolkit.trace_basis import RawEdge, RawGraph
+from tla_toolkit.trace_inclusion import observable_trace_inclusion
 
 
 def _graph(

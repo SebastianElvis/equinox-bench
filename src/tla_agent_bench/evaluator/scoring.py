@@ -12,7 +12,7 @@ The evaluator applies five mandatory checks in this order:
 5. ``extra_behavior`` checks that the source includes all candidate behavior.
 
 Checks 4 and 5 read the two comparison directions from
-``tla.behavior.evaluate_task_behavior``. That function compares the source
+``tla_agent_bench.tla.behavior.evaluate_task_behavior``. That function compares the source
 module with ``Solution``. It uses the behavior contract and finite
 configuration in the task package.
 
@@ -33,16 +33,16 @@ from ..interface import declared_interface, signature
 from ..io import directory_digest, load_model
 from ..models import DeclaredInterface, ModelConfiguration, ProcessResult, TaskSpec
 from ..scored_profile import SCORED_EVALUATOR_PROFILE
-from ..tla.behavior import ObservableBehaviorContract, evaluate_task_behavior
+from ..tla.behavior import evaluate_task_behavior, load_behavior_contract
 from ..task_package import (
     BEHAVIOR_CONFIG as BEHAVIOR_CONFIG_PATH,
     SOURCE_ADAPTER as SOURCE_ADAPTER_PATH,
     TASK_FILES,
     TASK_MANIFEST,
 )
-from tla.signatures import parse_signature_parameters
-from tla.semantics import Module, read_module
-from tla.toolchain import TlaToolchain, sany_succeeded
+from tla_toolkit.signatures import parse_signature_parameters
+from tla_toolkit.semantics import Module, read_module
+from tla_toolkit.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
@@ -282,7 +282,7 @@ def score_task(
     if interface is None:
         raise ValidationFailure("the task package declares no observable interface")
     contract_path, config_path = behavior_reference(task_root)
-    contract = load_model(contract_path, ObservableBehaviorContract)
+    contract = load_behavior_contract(task_root, contract_path)
     bound = execution_configuration(task)
 
     checks: list[CheckResult] = []

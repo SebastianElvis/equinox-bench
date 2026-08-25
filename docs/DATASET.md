@@ -61,14 +61,9 @@ the score.
 
 ### Verified source landscape
 
-The curator source catalog is
-[`src/tla_dataset_curator/sources/catalog.yaml`](../src/tla_dataset_curator/sources/catalog.yaml).
-It records each major repository, its license policy, and its dataset role.
-Run `uv run tlacurator list-sources` to validate and print the catalog.
-
 Each task manifest pins the exact commit, paths, hashes, and license records
-for the source that it imports. The catalog does not replace those task-level
-source records.
+for its source. The task manifests are the source inventory. The generated
+paper table groups these records by repository and revision.
 
 GitHub's repository search currently indexes roughly 1,415 repositories whose
 dominant language is TLA. Among the top 100 results, 97 are non-fork and
@@ -192,9 +187,10 @@ configuration copies are also prohibited.
 
 ## 2. Dataset properties
 
-Every task declares four compact dataset-suitability properties in
-`hidden-eval-data/manifest.yaml`. The generated `dataset/metadata.yaml` collects these properties
-for filtering. The metadata does not classify a task as ready or not ready;
+The curator derives four dataset-suitability properties from canonical task
+records. The generated `dataset/metadata.yaml` stores each state. It also
+stores the manifest digest. The task ID determines the manifest path. The
+metadata does not classify a task as ready;
 different experiments can require different property values, and the
 [source validation rules](#3-source-validation-rules) below explain what
 populates each one.
@@ -214,7 +210,7 @@ task-definition result.
 | `source_record` | The pinned source, license, and imported file hashes are present. | `hidden-eval-data/manifest.yaml` (`source_record`, `local_files`) and the imported files under `upstream/` |
 | `bounded_execution` | The pinned source has a recorded bounded execution result that reached every declared action. | `analysis/bounded-execution.yaml` and `task-input/interface.yaml` |
 | `bounded_behavior_comparison` | A source-derived positive control completes both behavior directions in the declared budget. | `analysis/bounded-behavior-comparison.yaml`, `hidden-eval-data/source-adapter.yaml`, and `hidden-eval-data/behavior.cfg` |
-| `task_definition` | The prompt and the observable interface are present, and no current review finds a prompt defect. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status`, `observable`), the prompt at `prompt_path`, and `task-input/interface.yaml` |
+| `task_definition` | The prompt and the observable interface are present, and no current review finds a prompt defect. | `analysis/task-definition.yaml`, `hidden-eval-data/manifest.yaml` (`curator_status` and `prompt_path`), and `task-input/interface.yaml` |
 
 `src/tla_dataset_curator/build_metadata.py` derives all four states. It is the
 definition. These rules follow it.
@@ -254,8 +250,8 @@ The curator reads `bounded_behavior_comparison` from
 source-derived positive control that passes both directions gives `satisfied`.
 An explicit `resource_limit` gives `not_satisfied`. A behavior mismatch or an
 infrastructure error gives `unknown` and requires investigation. The record
-binds the package inputs, generated control, TLA+ JAR, evaluator code, and
-scored resource profile by SHA-256. Do not reduce a source bound to make this
+binds the package inputs, generated control, TLA+ JAR, immutable evaluator
+image, and scored resource profile. Do not reduce a source bound to make this
 property pass.
 
 The curator reads `task_definition` from the manifest, the prompt, the
@@ -263,10 +259,8 @@ observable interface, and an optional `analysis/task-definition.yaml` review.
 A curator status earlier than `prompt_ready` gives `unknown`. A task that
 declares no observable interface gives `unknown`. A ready status with an
 absent prompt file gives `not_satisfied`. The structural result is `satisfied`
-when the status is `prompt_ready` or later, the prompt exists, and the task
-declares an observable interface in either shape. A committed
-`task-input/interface.yaml` satisfies the interface rule. An `observable`
-block in `hidden-eval-data/manifest.yaml` also satisfies it.
+when the status is `prompt_ready` or later, the prompt exists, and
+`task-input/interface.yaml` exists.
 
 A current negative review overrides this structural result and gives
 `not_satisfied`. The record binds the source record, prompt, interface, source
@@ -274,14 +268,13 @@ adapter, behavior configuration, and each source document by SHA-256. A stale
 record gives `unknown`. A malformed record is an explicit validation error.
 The only review verdict is `not_satisfied`, and the only current reason is
 `prompt_not_self_contained`. Remove the defect and run a new review before you
-remove the negative record. Read [File layout](#file-layout) for the interface
-shapes.
+remove the negative record. Read [File layout](#file-layout) for the interface.
 
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
 records 118 tasks with `bounded_execution: satisfied`, 81 with
-`not_satisfied`, and 8 with `unknown`. It records 4 tasks with
-`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 201 with
+`not_satisfied`, and 8 with `unknown`. It records 15 tasks with
+`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 190 with
 `unknown`.
 This state does not mean that they are suitable. It records 205 tasks with
 `task_definition: satisfied`, 1 with `not_satisfied`, and 1 with `unknown`.
@@ -292,18 +285,8 @@ table of these records and a generated list of open gaps; these sections
 summarize the current machine records but do not replace them. Synchronize
 them with `uv run tlacurator sync`.
 
-Every `hidden-eval-data/manifest.yaml` records the four properties directly:
-
-```yaml
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: satisfied
-  task_definition: satisfied
-```
-
-Do not edit these values without a supporting record. Synchronize the property
-states, the rationale records, and the dataset metadata with one command:
+Do not edit `dataset/metadata.yaml`. Synchronize the rationale records and the
+dataset metadata with one command:
 
 ```sh
 uv run tlacurator sync
@@ -315,7 +298,7 @@ generated record, not only the first one.
 An experiment selects tasks with one `--require` option per required property:
 
 ```sh
-uv run tlabench run-task-batch \
+uv run tlacurator run-batch \
   --require source_record=satisfied \
   --require bounded_execution=satisfied \
   --require bounded_behavior_comparison=satisfied \
@@ -334,11 +317,9 @@ schema 4.0 addition. A preserved plan must match the requested policy. Add
 option requires `bounded_behavior_comparison=satisfied`.
 
 The policy field records task selection only. It does not activate runtime
-enforcement. A plan can independently store `evaluator_profile_sha256`,
-`evaluator_rootfs_sha256`, and `evaluator_runtime_sha256`. All three fields are
-absent or all three fields are present. A behavior-suitability plan requires
-these fields. A legacy subset can store them while the policy field stays
-`false`.
+enforcement. A bound plan stores the scored profile digest and one immutable
+evaluator image ID. The image ID determines the image layers and runtime
+configuration.
 
 ## 3. Source validation rules
 
@@ -557,11 +538,33 @@ longer encodes maturity or visibility; the manifest's `split` and
 Validate any package with:
 
 ```console
-uv run tlabench validate-task dataset/tasks/<task_id>
+uv run tlabench validate dataset/tasks/<task_id>
 ```
 
 The command takes one task path and no other option. It validates the whole
 package, including hidden evaluator records when they are present.
+
+### YAML rules
+
+Each YAML file stores one distinct fact set:
+
+- `manifest.yaml` stores source identity, imported hashes, task routing, and
+  program inputs.
+- `interface.yaml` stores public names and signatures.
+- `source-adapter.yaml` stores only source-side names that the interface cannot
+  derive.
+- `bounded-execution.yaml` stores process results and input bindings.
+- `bounded-behavior-comparison.yaml` stores control verdicts and input bindings.
+- `task-definition.yaml` stores one negative review and its input bindings.
+- `dataset/metadata.yaml` maps task IDs to derived property states and a
+  manifest digest.
+
+Do not repeat a fact in a second YAML file. Omit schema defaults and empty
+optional fields. Do not store a field that a reader derives from another
+field. Keep an explicit empty field only when it overrides a derived nonempty
+value. Process presence and result fields determine whether it ran, timed out,
+or completed an exhaustive check. The current strict models reject removed
+compatibility fields.
 
 ### File layout
 
@@ -573,11 +576,12 @@ dataset/tasks/<task_id>/
   upstream/                     # immutable imported source files
   analysis/                     # curator analysis records
     bounded-execution.yaml      # backs the bounded_execution property
+    bounded-behavior-comparison.yaml # optional behavior evidence
     task-definition.yaml        # optional negative prompt review
     model/                      # optional curator source-run model files
   task-input/                   # files that define the agent task
     prompt.md                   # scored prompt
-    interface.yaml              # optional public interface
+    interface.yaml              # canonical public interface
     configurations/             # optional candidate configurations
     files/                      # optional additional agent-visible files
   hidden-eval-data/             # private manifest and evaluator inputs
@@ -592,35 +596,26 @@ behavior discriminators, its scope, and its source record. It also contains a
 generated summary of the dataset-property records. The rationale never
 replaces an executable configuration or a machine record.
 
-A task declares its observable interface in one of two shapes. A committed
-`task-input/interface.yaml` names the observable names and signatures only. An
-`observable` block in `hidden-eval-data/manifest.yaml` names the same things and adds a TLA+ type
-and a description for each one. `src/tla_agent_bench/interface.py` resolves
-both shapes for the task reader and the evaluator. A committed
-`task-input/interface.yaml` wins when a package holds both. Of the 207
-committed task packages, 206 hold this file. The one task that lacks it keeps
-`task_definition: unknown`.
-
-Use `task-input/interface.yaml` for an intake-stage task that does not yet have the full
-`observable` mapping in `hidden-eval-data/manifest.yaml`. Do not add source records, hashes, checker
-settings, or limitations to this file. Those facts belong in `hidden-eval-data/manifest.yaml`, the
-analysis records, or `README.md`.
+A task declares its observable interface only in
+`task-input/interface.yaml`. The file names public symbols and signatures.
+Do not add descriptions, source names, hashes, checker settings, or limits.
+Those facts belong in the prompt, manifest, analysis records, or `README.md`.
+Of the 207 committed task packages, 206 hold this file. The task without it
+keeps `task_definition: unknown`.
 
 Use this schema:
 
 ```yaml
-schema_version: '1.0'
-task_id: example-task
-interface:
-  constants: [Node]
-  variables: [state]
-  actions: [Step(node)]
-  operators: [Init, Next, Spec, TypeOK, Safety]
+constants: [Node]
+variables: [state]
+actions: [Step(node)]
+operators: [Init, Next, Spec, TypeOK, Safety]
 ```
 
 Keep the four interface lists separate. Each list has a distinct evaluator
 meaning. Do not repeat a symbol in a second record to give its source location.
-The pinned source record supplies that information.
+The pinned source record supplies that information. The `Liveness` operator
+also determines the liveness task facet.
 
 `README.md` uses these exact sections in this order:
 
@@ -679,8 +674,8 @@ Describe the pinned source, derivation, and license.
 - Add at least one immutable HTTPS source link.
 ```
 
-Run `uv run tlacurator sync` after records or property states
-change. Do not edit text between the `tlacurator:records` or
+Run `uv run tlacurator sync` after task records change. Do not edit text
+between the `tlacurator:records` or
 `tlacurator:gaps` markers.
 
 `task-input/configurations/` and `task-input/files/` contain optional public
@@ -695,16 +690,10 @@ unqualified task pass.
 ### Common manifest
 
 ```yaml
-schema_version: "1.0"
 task_id: source-protocol-family
-prompt_version: "1.0"
 split: unassigned                 # unassigned | dev | private
-domain: distributed               # distributed | concurrent
-category: consensus_smr
-difficulty: null                  # anchor | medium | hard | expert
+category: consensus_smr           # also determines the domain
 source_record:
-  source_id: source-project
-  lineage: independent-protocol-lineage
   repository: https://github.com/owner/repository
   commit: 0123456789abcdef0123456789abcdef01234567
   root: specifications/Protocol.tla
@@ -712,32 +701,19 @@ source_record:
     - specifications/Protocol.cfg
   documents:
     - specifications/README.md
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: Apache-2.0
     url: https://github.com/owner/repository/blob/0123456789abcdef0123456789abcdef01234567/LICENSE
     source_path: LICENSE
-local_files: []
-prompt_path: task-input/prompt.md  # optional; defaults to this path
-constants: {}
-observable: null
-configurations: []
-allowed_modules: []
-has_liveness: false
-has_fault_model: false
-multiphase: false
-dataset_properties:
-  source_record: unknown
-  bounded_execution: unknown
-  task_definition: unknown
 curator_status: inventoried
-notes: ""
 ```
 
-`category` is a closed, underscored taxonomy and must agree with `domain`.
+Omit fields that have their schema default. The closed `category` taxonomy
+determines `domain`.
 `split` is always explicit: `unassigned` means the task has not yet been
 routed into development or private evaluation.
+Each configuration `kind` determines
+`task-input/configurations/<kind>.cfg`. The timeout defaults to 600 seconds.
 
 ### Immutable source record
 
@@ -748,15 +724,15 @@ a `local_files` record:
 
 ```yaml
 local_files:
-  - source_id: primary
-    role: root
-    source_path: specifications/Protocol.tla
-    local_path: upstream/specifications/Protocol.tla
+  - source_path: specifications/Protocol.tla
     sha256: 0123... # 64 lowercase hexadecimal characters
 curator_status: source_validated
 ```
 
-Local imported-file paths must stay below `upstream/`. Validation rejects missing
+The local path is `upstream/<source_path>` for the primary source. It is
+`upstream/external/<source_id>/<source_path>` for an external source.
+The source record also determines each local file role.
+Validation rejects missing
 files, hash mismatches, duplicate paths, path traversal, symlink escapes,
 undeclared external sources, and incomplete dependency or license ledgers.
 
@@ -774,10 +750,10 @@ configurations, documents, and licenses byte-for-byte. It never repairs,
 normalizes, or rewrites protocol behavior. It then runs the bounded execution
 and writes `analysis/bounded-execution.yaml` into the package.
 
-The command attests the toolchain before it writes anything, so a missing or
-unpinned JAR cannot leave a incomplete package. It exits with status 2 when
-the bounded execution does not pass. The failed result stays recorded as
-`diagnostic_passed: false`; it never becomes an absent record.
+The command attests the toolchain before it writes anything. A missing or
+unpinned JAR cannot leave an incomplete package. It exits with status 2 when
+the bounded execution does not pass. The failed process result stays in
+`analysis/bounded-execution.yaml`.
 
 ### Workflow progress
 
@@ -826,7 +802,7 @@ assumptions, claimed properties, and degree of public TLA+ exposure. Record
 when the source lacks sufficient records. Keep the reason in the generated
 property observation.
 
-Record the result of each suitability check in the three dataset properties.
+Record the result of each suitability check in the four dataset properties.
 Experiments select tasks with direct property filters. The project does not
 use one source validation score or one qualified state.
 
@@ -863,7 +839,9 @@ curator-written files for that comparison:
   private source variable to its public `V<n>` alias. `source_actions` and
   `source_operators` hold the equivalent maps for generated action and operator
   aliases. The source build probe uses these private maps when it checks the
-  public interface against the unchanged source module.
+  public interface against the unchanged source module. The manifest root
+  determines the source module. The public interface determines constants and
+  variables unless the adapter gives an override.
 - `hidden-eval-data/behavior.cfg` bounds the comparison to a finite
   model.
 
@@ -899,9 +877,6 @@ candidate failure.
 Use this strict negative-record shape:
 
 ```yaml
-schema_version: '1.0'
-kind: task_definition_review
-task_id: example-task
 verdict: not_satisfied
 reason: prompt_not_self_contained
 explanation: The prompt omits a required observable meaning.
@@ -942,13 +917,10 @@ uv run tlacurator calibrate-references \
 
 The command rewrites the unchanged source root under the public names. It then
 runs all five gates in the resolved evaluator image. The image must carry the
-evaluator-code digest for the current checkout. The task record stores the
-immutable control image ID, its evaluator-code label, and two image digests.
-One digest binds the ordered root filesystem layers. The runtime-image digest
-also binds the normalized image configuration, operating system, and
-architecture. The normalization excludes only the source-revision label. The
-image does not need to equal the later campaign image. A strict campaign image
-must have the same evaluator code and both image digests.
+evaluator-code digest for the current checkout. The task record stores one
+immutable image ID and its source commit. The image ID determines the layers,
+configuration, operating system, and architecture. A strict campaign uses the
+same image ID and scored profile digest.
 
 The record binds the selected small configuration and `task-input/files`. It
 binds the complete control submission. The submission contains `Solution.tla`,
@@ -957,30 +929,14 @@ module in the pinned source dependency closure. The manifest declares these
 modules as auxiliary files. The evaluator must return the same
 submission digest that the curator computes.
 
-A schema 3.0 record binds two task digests. The
-`control_input_task_digest` names the exact task copy that entered the
-evaluator. The evaluator must return this same digest. New controls send the
-canonical task form, so their two task digests match. An amended legacy input
-can differ from the canonical current form. Its reconstruction and amendment
-receipt validate that difference. The
-`control_task_digest` names the same canonical form of the current task
-package. To build this form, the curator removes the output record. It then
-sets the comparison property and the generated rationale blocks to the
-no-record state. Thus, `tlacurator sync` can update the real manifest and
-README without making the control stale. The record also binds the source
-commit from the control image label, the curator writer code, the evaluator
-code, the resource profile, and the TLA+ Tools JAR. Keep an infrastructure
+A behavior record binds one canonical task digest and one control-submission
+digest. The canonical task form excludes the output record. It also normalizes
+the generated rationale blocks. The record binds the TLA+ JAR, scored profile,
+immutable evaluator image, and image source commit. Keep an infrastructure
 failure distinct from a resource limit and a behavior mismatch.
 
-The strict `amend-behavior-records` command migrates the six audited final
-schema 2.0 records to schema 3.0. It does not run TLC. It reconstructs the
-exact task bytes from the recorded source commit and the saved README
-snapshots. It requires the reconstructed digest, the calibration checks, the
-image identity, and the prior amendment receipt to match. It writes a new
-receipt that binds each input path and digest. A mismatch stops the amendment.
-
-The legacy positive control is a diagnostic. A prospective scored plan uses
-its strict task record as an admission property. The evaluator builds the
+A positive control is a diagnostic. A prospective scored plan uses its
+current task record as an admission property. The evaluator builds the
 control by rewriting the pinned source, and a
 source module that a thin `INSTANCE` wrapper hides offers no definition to
 rewrite. That property belongs to the rewriter, not to the task, and it does

@@ -1,26 +1,22 @@
-schema_version: '1.0'
-task_id: two-phase-commit-protocol
-interface:
-  constants:
-  - RM
-  variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  actions: []
-  operators:
-  - Init
-  - Next
-  - O1
-  - O10
-  - O11
-  - O12
-  - O2(rm)
-  - O3(rm)
-  - O4(rm)
-  - O5(rm)
-  - O6
-  - O7
-  - O8(rm)
-  - O9
+constants:
+- RM
+variables:
+- V1
+- V2
+- V3
+- V4
+operators:
+- Init
+- Next
+- O1
+- O10
+- O11
+- O12
+- O2(rm)
+- O3(rm)
+- O4(rm)
+- O5(rm)
+- O6
+- O7
+- O8(rm)
+- O9

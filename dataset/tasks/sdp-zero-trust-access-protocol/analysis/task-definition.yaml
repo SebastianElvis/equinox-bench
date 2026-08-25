@@ -1,21 +1,17 @@
-schema_version: '1.0'
-kind: task_definition_review
-task_id: sdp-zero-trust-access-protocol
 verdict: not_satisfied
 reason: prompt_not_self_contained
-explanation: >-
-  The public task input omits source-grounded transition details that the
-  bounded trace comparison requires. The source documents do not supply enough
-  detail to repair the prompt without exposing source-specific identifiers or
-  TLA+ content.
+explanation: The public task input omits source-grounded transition details that the bounded trace comparison
+  requires. The source documents do not supply enough detail to repair the prompt without exposing source-specific
+  identifiers or TLA+ content.
 inputs:
-  source_record_sha256: 92814095d7f58e0ffd0b251b27b46104150415046d1683eace18c005021cd3b8
+  source_record_sha256: 6a2ceed09379c7a3dc1bec439e9a9ca77e66c3d1f91c6201531732c76d61312d
   prompt_sha256: 41ab62eafa417ee348ba71da518724c80b2cc5f6ebc37b53c52c28d938dd56de
-  interface_sha256: 1cc355cf883883021e15040c88b41805433a824db47f338214edc810fc4243f7
-  source_adapter_sha256: 0baf3c144eac738052eb7f14851dcb20ad8ae1da0bddc03ba0f44a8188e82389
+  interface_sha256: cdcd651b64dd7e191ef471d887a8d3926964b159e939c4c1ce233ec8225f0b4f
+  source_adapter_sha256: ca42ec9b22977fa230780262915a2407c3bb0088334f6a03d94f96e7e08af35b
   behavior_config_sha256: f8780524ad684a911ebbbb842a38f9e288223d7853d859d43e0b0a704a617932
   source_documents:
   - path: upstream/specifications/SDP_Verification/README.md
     sha256: 0a906e4c069f13bdf2ad4d2ac2c5a85415f07ddef072d9ae8cd1df3c253a7bbc
-  - path: upstream/specifications/SDP_Verification/Specifying and Verifying SDP Protocol Based Zero Trust Architecture Using TLA+.pptx
+  - path: upstream/specifications/SDP_Verification/Specifying and Verifying SDP Protocol Based Zero Trust
+      Architecture Using TLA+.pptx
     sha256: 4e01625ba05c9933e56f9ddadec94158b5c4474d6194f623a948e33534e2df53

@@ -13,8 +13,8 @@ from ..io import resolve_inside
 from ..models import InterfaceRecord, ProcessResult, TaskSpec, SourceFileRole
 from ..task_package import SOURCE_ADAPTER, TASK_INTERFACE, package_root_from_manifest
 from .modules import config_entry_module, stage1_input_digests
-from tla.signatures import parse_signature, parse_module_interface
-from tla.toolchain import TlaToolchain, sany_succeeded
+from tla_toolkit.signatures import parse_signature, parse_module_interface
+from tla_toolkit.toolchain import TlaToolchain, sany_succeeded
 
 
 TLAPLUS_TOOLS_VERSION = "1.7.4"
@@ -32,6 +32,17 @@ MAX_HEAP_GB = 64
 MAX_CANDIDATE_FILES = 100
 MAX_CANDIDATE_BYTES = 10 * 1024 * 1024
 OUTPUT_TAIL_CHARS = 4_000
+RECEIPT_PROCESS_FIELDS = (
+    "entry_module",
+    "config",
+    "passed",
+    "exit_code",
+    "violation",
+    "states_found",
+    "distinct_states",
+    "action_counts",
+    "reason",
+)
 
 
 class _Toolchain(Protocol):
@@ -133,6 +144,42 @@ def _process_summary(
     }
 
 
+def source_execution_receipt(result: dict[str, Any]) -> dict[str, Any]:
+    """Return the compact record that the dataset commits."""
+
+    def process(raw: dict[str, Any]) -> dict[str, Any]:
+        return {
+            name: value
+            for name in RECEIPT_PROCESS_FIELDS
+            if (value := raw.get(name)) is not None and value != {}
+        }
+
+    api = result["required_api"].get("passed")
+    reachability = result["required_action_reachability"]
+    action = reachability.get("passed")
+    if reachability.get("reason") == "observable_interface_missing":
+        interface_result = "unmeasured"
+    elif api is False or action is False:
+        interface_result = "failed"
+    else:
+        interface_result = "passed"
+    return {
+        "inputs": result["inputs"],
+        "toolchain_sha256": result["toolchain"]["sha256"],
+        "limits": {
+            name: result["limits"][name]
+            for name in (
+                "max_heap_mb",
+                "tlc_timeout_seconds_per_config",
+                "workers",
+            )
+        },
+        "parsing": [process(item) for item in result["sany_entries"]],
+        "executions": [process(item) for item in result["tlc"]],
+        "interface_result": interface_result,
+    }
+
+
 #: TLC reports what it found through its exit code. These codes mean that TLC
 #: ran the model and reached a definite answer about it: a deadlock, a violated
 #: invariant, a violated temporal property, a failed assumption, or a failed
@@ -211,11 +258,7 @@ def _required_api_diagnostic(
     module_files: list[tuple[Path, str]],
 ) -> dict[str, Any]:
     # This check reads the pinned source modules, so it needs an interface
-    # whose names the source defines. Only a committed `interface.yaml` carries
-    # those names. The `observable` block in a manifest names what a candidate
-    # submission must expose, such as `Safety` and `StateConstraint`, and the
-    # pinned source defines no such name. The two shapes are one interface for
-    # the agent and two different things here, so this reader takes the file.
+    # whose names the source defines. Only `interface.yaml` carries those names.
     interface_path = package_root / TASK_INTERFACE
     if not interface_path.is_file():
         return {
@@ -226,9 +269,7 @@ def _required_api_diagnostic(
     interface_record = InterfaceRecord.model_validate(
         yaml.safe_load(interface_path.read_text(encoding="utf-8"))
     )
-    if interface_record.task_id != task.task_id:
-        raise ValueError("observable interface task ID differs from the manifest")
-    interface = interface_record.interface
+    interface = interface_record
     contract_path = (
         package_root / SOURCE_ADAPTER
     )
@@ -465,7 +506,8 @@ def _imported_module_files(
             item.source_path,
         )
         for item in task.local_files
-        if item.role in module_roles and item.local_path.endswith(".tla")
+        if task.source_file_role(item) in module_roles
+        and item.local_path.endswith(".tla")
     ]
 
 

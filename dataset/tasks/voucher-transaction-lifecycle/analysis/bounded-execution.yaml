@@ -1,180 +1,27 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: f9a808eaf53f4968e866efce17211680f71d61d4d1ed7b02b374052b8f35d5d6
+  interface_sha256: 936db4df0bc5799721776a101fe84547c5e71ad28b483fe7314512aeed3aa0ee
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 3a989230da85673238e4cbdf8b7b41122cc5e05a3c3365b3732acd121ad602f8
-  source_record_sha256: 9d80ccd26958c6bfa770c93c96ae279ae25183513f789d4cb9453d4df7323188
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/byihive/VoucherLifeCycle.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: VoucherLifeCycle.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 1
-    operators: 9
-    variables: 2
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.1027359589934349
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/byihive/VoucherLifeCycle.tla
+  config: specifications/byihive/VoucherLifeCycle.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/VoucherLifeCycle.tla
-
-    Semantic processing of module VoucherLifeCycle
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.1027359589934349
-  entry_module: VoucherLifeCycle.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/VoucherLifeCycle.tla
-
-    Semantic processing of module VoucherLifeCycle
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: voucher-transaction-lifecycle
-  valid: true
-task_id: voucher-transaction-lifecycle
-tlc:
-- action_counts:
+  states_found: 193
+  distinct_states: 64
+  action_counts:
     Cancel: 48
     Issue: 48
     Redeem: 48
     Transfer: 48
     VInit: 1
-  attempted: true
-  config: specifications/byihive/VoucherLifeCycle.cfg
-  distinct_states: 64
-  duration_seconds: 0.569158124999376
-  entry_module: specifications/byihive/VoucherLifeCycle.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 193
-  stderr_tail: ''
-  stdout_tail: "dth-first search Model-Checking with fp 94 and seed -3628164510805921587\
-    \ with 16 workers on 16 cores with 49152MB heap and 64MB offheap memory [pid:\
-    \ 89768] (Mac OS X 26.6 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\n\
-    Parsing file <work>/VoucherLifeCycle.tla\nSemantic processing of module VoucherLifeCycle\n\
-    Starting... (2026-08-12 20:30:10)\nComputing initial states...\nFinished computing\
-    \ initial states: 1 distinct state generated at 2026-08-12 20:30:10.\nModel checking\
-    \ completed. No error has been found.\n  Estimates of the probability that TLC\
-    \ did not check all reachable states\n  because two distinct states had the same\
-    \ fingerprint:\n  calculated (optimistic):  val = 4.5E-16\nThe coverage statistics\
-    \ at 2026-08-12 20:30:10\n<VInit line 37, col 1 to line 37, col 5 of module VoucherLifeCycle>:\
-    \ 1:1\n  line 41, col 3 to line 42, col 36 of module VoucherLifeCycle: 1\n<Issue\
-    \ line 49, col 1 to line 49, col 8 of module VoucherLifeCycle>: 26:48\n  line\
-    \ 50, col 6 to line 50, col 26 of module VoucherLifeCycle: 240\n  |line 50, col\
-    \ 6 to line 50, col 14 of module VoucherLifeCycle: 192\n  line 51, col 6 to line\
-    \ 51, col 25 of module VoucherLifeCycle: 96\n  |line 51, col 6 to line 51, col\
-    \ 16 of module VoucherLifeCycle: 48\n  line 52, col 6 to line 52, col 45 of module\
-    \ VoucherLifeCycle: 48\n  line 53, col 6 to line 53, col 51 of module VoucherLifeCycle:\
-    \ 48\n<Transfer line 55, col 1 to line 55, col 11 of module VoucherLifeCycle>:\
-    \ 0:48\n  line 56, col 6 to line 56, col 24 of module VoucherLifeCycle: 240\n\
-    \  |line 56, col 6 to line 56, col 14 of module VoucherLifeCycle: 192\n  line\
-    \ 57, col 6 to line 57, col 35 of module VoucherLifeCycle: 48\n<Redeem line 59,\
-    \ col 1 to line 59, col 9 of module VoucherLifeCycle>: 17:48\n  line 60, col 6\
-    \ to line 60, col 24 of module VoucherLifeCycle: 240\n  |line 60, col 6 to line\
-    \ 60, col 14 of module VoucherLifeCycle: 192\n  line 61, col 6 to line 61, col\
-    \ 28 of module VoucherLifeCycle: 96\n  |line 61, col 6 to line 61, col 16 of module\
-    \ VoucherLifeCycle: 48\n  line 62, col 6 to line 62, col 48 of module VoucherLifeCycle:\
-    \ 48\n  line 63, col 6 to line 63, col 48 of module VoucherLifeCycle: 48\n<Cancel\
-    \ line 65, col 1 to line 65, col 9 of module VoucherLifeCycle>: 20:48\n  line\
-    \ 66, col 6 to line 66, col 24 of module VoucherLifeCycle: 240\n  |line 66, col\
-    \ 6 to line 66, col 14 of module VoucherLifeCycle: 192\n  line 67, col 6 to line\
-    \ 67, col 28 of module VoucherLifeCycle: 96\n  |line 67, col 6 to line 67, col\
-    \ 16 of module VoucherLifeCycle: 48\n  line 68, col 6 to line 68, col 49 of module\
-    \ VoucherLifeCycle: 48\n  line 69, col 6 to line 69, col 48 of module VoucherLifeCycle:\
-    \ 48\n<VTypeOK line 30, col 1 to line 30, col 7 of module VoucherLifeCycle>\n\
-    \  line 34, col 3 to line 35, col 52 of module VoucherLifeCycle: 64\n<VConsistent\
-    \ line 76, col 1 to line 76, col 11 of module VoucherLifeCycle>\n  line 83, col\
-    \ 3 to line 88, col 48 of module VoucherLifeCycle: 64\n  |line 83, col 6 to line\
-    \ 88, col 48 of module VoucherLifeCycle: 64\n  ||line 83, col 19 to line 88, col\
-    \ 48 of module VoucherLifeCycle: 192\n  |||line 83, col 23 to line 84, col 64\
-    \ of module VoucherLifeCycle: 192\n  ||||line 83, col 26 to line 83, col 45 of\
-    \ module VoucherLifeCycle: 192\n  ||||line 84, col 26 to line 84, col 64 of module\
-    \ VoucherLifeCycle: 96\n  |||line 85, col 23 to line 86, col 46 of module VoucherLifeCycle:\
-    \ 96\n  ||||line 85, col 26 to line 85, col 45 of module VoucherLifeCycle: 96\n\
-    \  ||||line 86, col 26 to line 86, col 46 of module VoucherLifeCycle: 48\n  |||line\
-    \ 87, col 23 to line 88, col 48 of module VoucherLifeCycle: 48\n  ||line 83, col\
-    \ 15 to line 83, col 15 of module VoucherLifeCycle: 64\nEnd of statistics.\n193\
-    \ states generated, 64 distinct states found, 0 states left on queue.\nThe depth\
-    \ of the complete state graph search is 7.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-08-12 20:30:10)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

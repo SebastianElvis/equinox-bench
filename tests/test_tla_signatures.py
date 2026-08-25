@@ -1,4 +1,4 @@
-from tla.signatures import parse_signature, parse_module_interface
+from tla_toolkit.signatures import parse_signature, parse_module_interface
 
 
 def test_parse_module_interface_ignores_comments_strings_and_nested_modules() -> None:

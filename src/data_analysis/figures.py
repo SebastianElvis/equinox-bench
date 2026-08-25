@@ -453,7 +453,7 @@ def render_effectiveness(
     axis.set_xlabel(
         f"Pass@{points[0].reported_k} over {points[0].task_count} planned tasks"
     )
-    axis.set_ylabel("Official passes per million tokens")
+    axis.set_ylabel("Equivalence passes per million tokens")
 
     # Both axes improve upward, so one arrow in the empty upper-left corner
     # gives the reading direction and the caption does not have to state it.
@@ -746,7 +746,7 @@ CHECK_SURVIVAL_LABELS = (
     "Execute",
     "Nontrivial",
     "Required",
-    "Extra",
+    "No extra",
     "Both",
 )
 
@@ -944,9 +944,9 @@ RQ3_OUTCOME_STYLES = (
     ("evaluator error", "#969696", "Evaluator error"),
     ("build fails", "#DEEBF7", "Build fails"),
     ("execution fails", "#C6DBEF", "Execution fails"),
-    ("both behavior checks fail", "#9ECAE1", "Both behavior checks fail"),
-    ("required-behavior check fails", "#6BAED6", "Required behavior fails"),
-    ("extra-behavior check fails", "#4292C6", "Extra behavior fails"),
+    ("both behavior checks fail", "#9ECAE1", "Both directions fail"),
+    ("required-behavior check fails", "#6BAED6", "Omits required behaviour"),
+    ("extra-behavior check fails", "#4292C6", "Admits extra behaviour"),
     ("pass", "#08306B", "Pass"),
 )
 

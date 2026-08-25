@@ -53,9 +53,6 @@ class TaskDefinitionInputs(StrictModel):
 class TaskDefinitionReview(StrictModel):
     """A current negative review of a public task definition."""
 
-    schema_version: Literal["1.0"] = "1.0"
-    kind: Literal["task_definition_review"] = "task_definition_review"
-    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
     verdict: Literal["not_satisfied"]
     reason: Literal["prompt_not_self_contained"]
     explanation: str = Field(min_length=1)
@@ -146,6 +143,5 @@ def task_definition_review_is_current(
     """Return whether a review binds the current task-definition inputs."""
 
     return bool(
-        record.task_id == task.task_id
-        and record.inputs == task_definition_inputs(package, task)
+        record.inputs == task_definition_inputs(package, task)
     )

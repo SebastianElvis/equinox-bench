@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: ccf-consistency-generic
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: ccf-consistency-generic
   repository: https://github.com/microsoft/CCF
   commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
   root: tla/consistency/Consistency.tla
@@ -14,33 +9,17 @@ source_record:
   - tla/consistency/Consistency.cfg
   documents:
   - README.md
-  module_search_paths: []
   license:
     identifier: Apache-2.0
     url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-- role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: 66a4844007b124951e30468e5ac90aa4e5651509c3caad3ed7e316199ddbb95e
-- role: config
-  source_path: tla/consistency/Consistency.cfg
-  local_path: upstream/tla/consistency/Consistency.cfg
+- source_path: tla/consistency/Consistency.cfg
   sha256: 8362e2bef330d27fd0ca19d267ad5ce690f5c9632fcc83b381253c8243862f39
-- role: root
-  source_path: tla/consistency/Consistency.tla
-  local_path: upstream/tla/consistency/Consistency.tla
+- source_path: tla/consistency/Consistency.tla
   sha256: b934df795700e4e765ad3b342cd0896ea06122f960636eb94cbe5d4b15ffbadd
 curator_status: prompt_ready
-notes: Pinned source module import; prompt awaits a separate prose-sufficiency
-  audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

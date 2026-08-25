@@ -8,16 +8,15 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from tla_agent_bench.tla.probe import DEFAULT_TIMEOUT_SECONDS
-from tla.toolchain import ToolchainUnavailable
+from tla_toolkit.toolchain import ToolchainUnavailable
 from tla_agent_bench.evaluator.validation import ValidationFailure
 
 from .source_validation import validate_source
 from .build_metadata import main as build_metadata
+from .build_probe import add_commands as add_build_probe_commands
 from .commands import add_commands as add_curation_commands
 from .rationales import main as sync_rationales
-from .sources.catalog import load_source_catalog
 from .sync_interfaces import main as sync_interfaces
-from .sync_properties import main as sync_properties
 from .validate_public_inputs import evaluation_task_ids, validate_selected
 
 
@@ -48,7 +47,6 @@ def _sync_all(*, check: bool) -> int:
     arguments = ["--check"] if check else []
     for run in (
         sync_interfaces,
-        sync_properties,
         sync_rationales,
         build_metadata,
     ):
@@ -59,12 +57,18 @@ def _sync_all(*, check: bool) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="tlacurator")
+    parser = argparse.ArgumentParser(
+        prog="tlacurator",
+        description=(
+            "Build and check the dataset. These commands import a source, "
+            "derive the task records, and probe whether a task builds. They "
+            "derive no benchmark score; `tlabench score` does that."
+        ),
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
     add_curation_commands(commands)
-
-    commands.add_parser("list-sources")
+    add_build_probe_commands(commands)
 
     def add_source_options(command: argparse.ArgumentParser) -> None:
         command.add_argument("manifest", type=Path)
@@ -85,11 +89,22 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--max-heap-gb", type=int)
 
     # Stage 1: import and validate one source.
-    add_source_options(commands.add_parser("validate-source"))
+    add_source_options(
+        commands.add_parser(
+            "validate-source",
+            help="import one source and check every source record",
+        )
+    )
 
     # Stage 3: re-synchronize every generated record.
-    sync = commands.add_parser("sync")
-    sync.add_argument("--check", action="store_true")
+    sync = commands.add_parser(
+        "sync", help="regenerate every derived record under dataset/"
+    )
+    sync.add_argument(
+        "--check",
+        action="store_true",
+        help="report each stale record instead of writing it",
+    )
 
     return parser
 
@@ -112,10 +127,6 @@ def main(argv: list[str] | None = None) -> int:
         # A curation command carries its own handler. See commands.py.
         if hasattr(args, "run"):
             return args.run(args)
-        if args.command == "list-sources":
-            catalog = load_source_catalog()
-            print(json.dumps(catalog.model_dump(mode="json"), indent=2))
-            return 0
         if args.command == "sync":
             return _sync_all(check=args.check)
         if args.command == "validate-source":

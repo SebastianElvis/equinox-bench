@@ -15,10 +15,10 @@ together.
 - Run tools and tests through `uv run`, e.g. `uv run pytest tests/test_intake.py`.
 - Fetch the pinned TLA+ Tools 1.7.4 JAR with `./scripts/fetch-tools` when a
   test or command needs TLC (or point `TLAPLUS_JAR` at an existing copy).
-- Build the SANY semantic exporter with `./scripts/build-sany-shim` when you
-  change how this project reads TLA+. It needs a JDK and the pinned JAR.
+- Build the SANY semantic exporter with `./scripts/build-sany-shim`. It needs
+  a JDK and the pinned JAR. Many tests fail without it.
 - Read TLA+ declarations, operator arities, and the instantiation graph through
-  `tla_agent_bench.tla.semantics`. Do not match module text with a regular
+  `tla_toolkit.semantics`. Do not match module text with a regular
   expression. SANY resolves EXTENDS, INSTANCE substitution, and definition
   scope, and a text reader gets all three wrong.
 
@@ -27,18 +27,18 @@ together.
 - Run the narrowest relevant test while iterating, then run `uv run pytest`
   before finishing a broad Python change.
 - Validate any task package you touched:
-  `uv run tlabench validate-task dataset/tasks/<task>`.
+  `uv run tlabench validate dataset/tasks/<task>`.
 - Do not launch broad model-checking or container runs unless
   the change requires them — these are intentionally expensive. State
   clearly in the PR description which expensive checks were skipped.
-- Synchronize the observable interfaces, the task properties, the task
-  rationales, and `dataset/metadata.yaml` with `uv run tlacurator sync`.
+- Synchronize the observable interfaces, the task rationales, and
+  `dataset/metadata.yaml` with `uv run tlacurator sync`.
   Regenerate the paper source tables with `uv run tlaanalysis tables`. Never
   hand-edit the generated metadata or the generated tables.
-- Treat `dataset/tasks/<task>/task-input/interface.yaml` as a generated record. The
-  curator derives it from the semantic graph that SANY builds, so it states
-  what the pinned source declares. Never hand-edit it. Change the source
-  record or the generator instead, then run `uv run tlacurator sync`.
+- Treat `dataset/tasks/<task>/task-input/interface.yaml` as the canonical public
+  contract. Keep only public names and signatures. Use `derive-interface` to
+  make a source-based proposal. Review aliases against the prompt. Then run
+  `uv run tlacurator sync` to validate and normalize the record.
 - Update the figures if you made an architecture-level change. See
   [Architecture-level changes](#architecture-level-changes).
 

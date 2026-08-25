@@ -4,6 +4,7 @@ from pathlib import Path
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ModuleNames,
     ObservableBehaviorContract,
     render_behavior_config,
@@ -17,9 +18,7 @@ SOURCE_DIR = PACKAGE / "upstream/specifications/CheckpointCoordination"
 
 
 def _contract() -> ObservableBehaviorContract:
-    return load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    return load_behavior_contract(PACKAGE)
 
 
 def test_ringmaster_records_inherited_definitions_as_operator_overrides() -> None:

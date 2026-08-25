@@ -1,90 +1,87 @@
-schema_version: '1.0'
-task_id: standard-raft
-interface:
-  constants:
-  - AppendEntriesRequest
-  - AppendEntriesResponse
-  - Candidate
-  - EqualTerm
-  - Follower
-  - Leader
-  - LessOrEqualTerm
-  - MaxElections
-  - MaxRestarts
-  - Nil
-  - RequestVoteRequest
-  - RequestVoteResponse
-  - Server
-  - Value
-  variables:
-  - acked
-  - commitIndex
-  - currentTerm
-  - electionCtr
-  - log
-  - matchIndex
-  - messages
-  - nextIndex
-  - pendingResponse
-  - restartCtr
-  - state
-  - votedFor
-  - votesGranted
-  actions:
-  - AcceptAppendEntriesRequest
-  - AdvanceCommitIndex(i)
-  - AppendEntries(i, j)
-  - BecomeLeader(i)
-  - CanAppend(m, i)
-  - ClientRequest(i, v)
-  - Discard(m)
-  - DropMessage(m)
-  - Duplicate(m)
-  - DuplicateMessage(m)
-  - HandleAppendEntriesResponse
-  - HandleRequestVoteRequest
-  - HandleRequestVoteResponse
-  - InitAuxVars
-  - InitLeaderVars
-  - InitLogVars
-  - InitServerVars
-  - NeedsTruncation(m, i, index)
-  - ReceivableMessage(m, mtype, term_match)
-  - RejectAppendEntriesRequest
-  - Reply(response, request)
-  - RequestVote(i)
-  - Restart(i)
-  - SendMultipleOnce(msgs)
-  - UpdateTerm
-  - _SendOnce(m)
-  operators:
-  - CommittedEntriesReachMajority
-  - Init
-  - InitCandidateVars
-  - LastTerm(xlog)
-  - LeaderHasAllAckedValues
-  - LivenessSpec
-  - LogOk(i, m)
-  - Max(s)
-  - Min(s)
-  - MinCommitIndex(s1, s2)
-  - Next
-  - NoLogDivergence
-  - NoStuttering
-  - Quorum
-  - Send(m)
-  - Spec
-  - TestInv
-  - TruncateLog(m, i)
-  - ValueAllOrNothing(v)
-  - ValueInServerLog(i, v)
-  - ValuesNotStuck
-  - _SendNoRestriction(m)
-  - auxVars
-  - candidateVars
-  - leaderVars
-  - logVars
-  - serverVars
-  - symmServers
-  - symmValues
-  - view
+constants:
+- AppendEntriesRequest
+- AppendEntriesResponse
+- Candidate
+- EqualTerm
+- Follower
+- Leader
+- LessOrEqualTerm
+- MaxElections
+- MaxRestarts
+- Nil
+- RequestVoteRequest
+- RequestVoteResponse
+- Server
+- Value
+variables:
+- acked
+- commitIndex
+- currentTerm
+- electionCtr
+- log
+- matchIndex
+- messages
+- nextIndex
+- pendingResponse
+- restartCtr
+- state
+- votedFor
+- votesGranted
+actions:
+- AcceptAppendEntriesRequest
+- AdvanceCommitIndex(i)
+- AppendEntries(i, j)
+- BecomeLeader(i)
+- CanAppend(m, i)
+- ClientRequest(i, v)
+- Discard(m)
+- DropMessage(m)
+- Duplicate(m)
+- DuplicateMessage(m)
+- HandleAppendEntriesResponse
+- HandleRequestVoteRequest
+- HandleRequestVoteResponse
+- InitAuxVars
+- InitLeaderVars
+- InitLogVars
+- InitServerVars
+- NeedsTruncation(m, i, index)
+- ReceivableMessage(m, mtype, term_match)
+- RejectAppendEntriesRequest
+- Reply(response, request)
+- RequestVote(i)
+- Restart(i)
+- SendMultipleOnce(msgs)
+- UpdateTerm
+- _SendOnce(m)
+operators:
+- CommittedEntriesReachMajority
+- Init
+- InitCandidateVars
+- LastTerm(xlog)
+- LeaderHasAllAckedValues
+- LivenessSpec
+- LogOk(i, m)
+- Max(s)
+- Min(s)
+- MinCommitIndex(s1, s2)
+- Next
+- NoLogDivergence
+- NoStuttering
+- Quorum
+- Send(m)
+- Spec
+- TestInv
+- TruncateLog(m, i)
+- ValueAllOrNothing(v)
+- ValueInServerLog(i, v)
+- ValuesNotStuck
+- _SendNoRestriction(m)
+- auxVars
+- candidateVars
+- leaderVars
+- logVars
+- serverVars
+- symmServers
+- symmValues
+- view

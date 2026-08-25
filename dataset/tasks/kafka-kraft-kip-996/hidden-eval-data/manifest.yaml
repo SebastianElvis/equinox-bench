@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: kafka-kraft-kip-996
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: reconfiguration_topology_coordination
 source_record:
-  source_id: imported-source
-  lineage: kafka-kraft-kip-996
   repository: https://github.com/Vanlightly/kafka-tlaplus
   commit: 823615e8a0962d0160c11d9affb2576c56b7c054
   root: kraft/kip_996/kraft_kip_996.tla
@@ -19,10 +14,6 @@ source_record:
   module_search_paths:
   - upstream/kraft/kip_996
   - upstream/external/community-modules/modules
-  license:
-    identifier: MIT
-    url: https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/LICENSE
-    source_path: LICENSE
   external_sources:
   - source_id: community-modules
     repository: https://github.com/tlaplus/CommunityModules
@@ -36,81 +27,46 @@ source_record:
       identifier: MIT
       url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
       source_path: LICENSE
+  license:
+    identifier: MIT
+    url: https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/LICENSE
+    source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
-- role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: 6706555799317a25474cc13ce632a3643c8711cd1a9dc73adfa5824cf08c0229
-- role: document
-  source_path: kraft/kip_996/README.md
-  local_path: upstream/kraft/kip_996/README.md
+- source_path: kraft/kip_996/README.md
   sha256: 324e99ff5e4644586e8254a2628186b53975218a66665c13b0d667db322b231f
-- role: config
-  source_path: kraft/kip_996/kraft_kip_996.cfg
-  local_path: upstream/kraft/kip_996/kraft_kip_996.cfg
+- source_path: kraft/kip_996/kraft_kip_996.cfg
   sha256: c4e5228df1a168989aa665db382bdd63ff1a6014200513cb661e062a286c2e5c
-- role: root
-  source_path: kraft/kip_996/kraft_kip_996.tla
-  local_path: upstream/kraft/kip_996/kraft_kip_996.tla
+- source_path: kraft/kip_996/kraft_kip_996.tla
   sha256: 87f9c5d5849195a7f4308f8181b2281a9e5d72dbe689d0a0a1b0b72838eb4a4d
-- role: config
-  source_path: kraft/kip_996/model_liveness.cfg
-  local_path: upstream/kraft/kip_996/model_liveness.cfg
+- source_path: kraft/kip_996/model_liveness.cfg
   sha256: 3de24e3b89db9468dc390f2ddd70bd6a7f47fedc0b7ba3680690b0ed4507030e
-- role: dependency
-  source_path: kraft/kip_996/kraft_kip_996_functions.tla
-  local_path: upstream/kraft/kip_996/kraft_kip_996_functions.tla
+- source_path: kraft/kip_996/kraft_kip_996_functions.tla
   sha256: 72b254e89eaa0227a134d71233563f6dd4f8f34bfcb4983ddb51a3a0b7214585
-- role: dependency
-  source_path: kraft/kip_996/kraft_kip_996_liveness.tla
-  local_path: upstream/kraft/kip_996/kraft_kip_996_liveness.tla
+- source_path: kraft/kip_996/kraft_kip_996_liveness.tla
   sha256: 76726901173d6acffa43be0b4006ff63775370cd028f392f5d71aff501c2c4ed
-- role: dependency
-  source_path: kraft/kip_996/kraft_kip_996_properties.tla
-  local_path: upstream/kraft/kip_996/kraft_kip_996_properties.tla
+- source_path: kraft/kip_996/kraft_kip_996_properties.tla
   sha256: ed8000ef9dd1262655efda56449f609618703df31d00375bf7cb6c1f52f2ab9a
-- role: dependency
-  source_path: kraft/kip_996/kraft_kip_996_types.tla
-  local_path: upstream/kraft/kip_996/kraft_kip_996_types.tla
+- source_path: kraft/kip_996/kraft_kip_996_types.tla
   sha256: fbb189bd4f06756c180a8fb743adcf6cd35585184cea70ed65b00e58551508d8
-- role: dependency
-  source_path: kraft/kip_996/network.tla
-  local_path: upstream/kraft/kip_996/network.tla
+- source_path: kraft/kip_996/network.tla
   sha256: 29e38f6c9cfb0a275581452c330e82f25a75f86fea1437eca52d4863c64a01d8
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/FiniteSetsExt.tla
-  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
   sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/SequencesExt.tla
-  local_path: upstream/external/community-modules/modules/SequencesExt.tla
   sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Folds.tla
-  local_path: upstream/external/community-modules/modules/Folds.tla
   sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Functions.tla
-  local_path: upstream/external/community-modules/modules/Functions.tla
   sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
 - source_id: community-modules
-  role: external_license
   source_path: LICENSE
-  local_path: upstream/external/community-modules/LICENSE
   sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 curator_status: prompt_ready
-notes: Initial import from a pinned source module. Prompt remains unprepared pending
-  a separate prose-sufficiency audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

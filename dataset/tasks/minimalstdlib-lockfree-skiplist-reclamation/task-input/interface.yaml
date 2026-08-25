@@ -1,59 +1,55 @@
-schema_version: '1.0'
-task_id: minimalstdlib-lockfree-skiplist-reclamation
-interface:
-  constants:
-  - Cpus
-  - EpochLag
-  - Keys
-  - MaxEpoch
-  - MaxLevels
-  - MaxReadDepth
-  - MaxRetryTicks
-  - Threads
-  variables:
-  - V1
-  - V10
-  - V11
-  - V12
-  - V13
-  - V2
-  - V3
-  - V4
-  - V5
-  - V6
-  - V7
-  - V8
-  - V9
-  actions: []
-  operators:
-  - Init
-  - Next
-  - O1
-  - O11(t)
-  - O12(t)
-  - O13
-  - O15
-  - O2(callerCpu)
-  - O22
-  - O23
-  - O24
-  - O25(epoch)
-  - O26
-  - O3(callerCpu)
-  - O35
-  - O36
-  - O38(t)
-  - O39(k)
-  - O4(callerCpu, epoch)
-  - O40
-  - O41
-  - O46
-  - O48(t)
-  - O49
-  - O5(t)
-  - O50
-  - O51(t)
-  - O6
-  - O7
-  - O8(t)
-  - Spec
+constants:
+- Cpus
+- EpochLag
+- Keys
+- MaxEpoch
+- MaxLevels
+- MaxReadDepth
+- MaxRetryTicks
+- Threads
+variables:
+- V1
+- V10
+- V11
+- V12
+- V13
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+- V9
+operators:
+- Init
+- Next
+- O1
+- O11(t)
+- O12(t)
+- O13
+- O15
+- O2(callerCpu)
+- O22
+- O23
+- O24
+- O25(epoch)
+- O26
+- O3(callerCpu)
+- O35
+- O36
+- O38(t)
+- O39(k)
+- O4(callerCpu, epoch)
+- O40
+- O41
+- O46
+- O48(t)
+- O49
+- O5(t)
+- O50
+- O51(t)
+- O6
+- O7
+- O8(t)
+- Spec

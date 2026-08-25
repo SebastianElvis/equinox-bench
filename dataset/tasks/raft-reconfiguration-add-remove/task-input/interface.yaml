@@ -1,130 +1,127 @@
-schema_version: '1.0'
-task_id: raft-reconfiguration-add-remove
-interface:
-  constants:
-  - AddServerCommand
-  - AppendCommand
-  - AppendEntriesRequest
-  - AppendEntriesResponse
-  - Candidate
-  - EntryMismatch
-  - EqualTerm
-  - Follower
-  - IncludeThesisBug
-  - InitClusterCommand
-  - InitClusterSize
-  - Leader
-  - LessOrEqualTerm
-  - MaxAddReconfigs
-  - MaxClusterSize
-  - MaxElections
-  - MaxRemoveReconfigs
-  - MaxRestarts
-  - MaxValuesPerTerm
-  - MinClusterSize
-  - NeedSnapshot
-  - Nil
-  - NotMember
-  - Ok
-  - RemoveServerCommand
-  - RequestVoteRequest
-  - RequestVoteResponse
-  - Server
-  - SnapshotRequest
-  - SnapshotResponse
-  - StaleTerm
-  - Value
-  variables:
-  - acked
-  - addReconfigCtr
-  - commitIndex
-  - config
-  - currentTerm
-  - electionCtr
-  - log
-  - matchIndex
-  - messages
-  - nextIndex
-  - pendingResponse
-  - removeReconfigCtr
-  - restartCtr
-  - state
-  - valueCtr
-  - votedFor
-  - votesGranted
-  actions:
-  - AcceptAppendEntriesRequest
-  - AdvanceCommitIndex(i)
-  - AppendAddServerCommandToLog(i)
-  - AppendEntries(i, j)
-  - AppendRemoveServerCommandToLog(i)
-  - BecomeLeader(i)
-  - CanAppend(m, i)
-  - ClientRequest(i, v)
-  - Discard(m)
-  - DropMessage(m)
-  - Duplicate(m)
-  - DuplicateMessage(m)
-  - HandleAppendEntriesResponse
-  - HandleRequestVoteRequest
-  - HandleRequestVoteResponse
-  - HandleSnapshotRequest
-  - HandleSnapshotResponse
-  - InitAuxVars
-  - InitLeaderVars(leader, members)
-  - InitLogVars(members, firstEntry)
-  - InitServerVars(leader, members)
-  - IsCurrentLeader(i)
-  - IsRemovedFromCluster(i, newCommitIndex)
-  - IsSafeToWipe(i)
-  - LeaderHasCommittedEntriesInCurrentTerm(i)
-  - NeedsTruncation(m, i, index)
-  - ReceivableMessage(m, mtype, term_match)
-  - RejectAppendEntriesRequest
-  - Reply(response, request)
-  - RequestVote(i)
-  - ResetWithSameIdentity(i)
-  - Restart(i)
-  - SendMultipleOnce(msgs)
-  - SendSnapshot(i, j)
-  - UpdateTerm
-  - _SendOnce(m)
-  operators:
-  - CommittedEntriesReachMajority
-  - ConfigFor(index, reconfigEntry, ci)
-  - HasPendingConfigCommand(i)
-  - Init
-  - InitCandidateVars
-  - IsConfigCommand(serverLog, index)
-  - LastTerm(xlog)
-  - LeaderHasAllAckedValues
-  - LivenessSpec
-  - LogOk(i, m)
-  - Max(s)
-  - MaxOneReconfigurationAtATime
-  - MayBeAckClient(i, newCommitIndex)
-  - Min(s)
-  - MinCommitIndex(s1, s2)
-  - MostRecentReconfigEntry(serverLog)
-  - Next
-  - NoConfig
-  - NoLogDivergence
-  - NoStuttering
-  - PendingSnapshotRequest
-  - PendingSnapshotResponse
-  - Quorum(cluster)
-  - ReconfigurationCompletes
-  - Send(m)
-  - Spec
-  - TestInv
-  - TruncateLog(m, i)
-  - VotesGrantedInSet(i, memberSet)
-  - _SendNoRestriction(m)
-  - auxVars
-  - candidateVars
-  - leaderVars
-  - logVars
-  - serverVars
-  - symmServers
-  - symmValues
-  - view
+constants:
+- AddServerCommand
+- AppendCommand
+- AppendEntriesRequest
+- AppendEntriesResponse
+- Candidate
+- EntryMismatch
+- EqualTerm
+- Follower
+- IncludeThesisBug
+- InitClusterCommand
+- InitClusterSize
+- Leader
+- LessOrEqualTerm
+- MaxAddReconfigs
+- MaxClusterSize
+- MaxElections
+- MaxRemoveReconfigs
+- MaxRestarts
+- MaxValuesPerTerm
+- MinClusterSize
+- NeedSnapshot
+- Nil
+- NotMember
+- Ok
+- RemoveServerCommand
+- RequestVoteRequest
+- RequestVoteResponse
+- Server
+- SnapshotRequest
+- SnapshotResponse
+- StaleTerm
+- Value
+variables:
+- acked
+- addReconfigCtr
+- commitIndex
+- config
+- currentTerm
+- electionCtr
+- log
+- matchIndex
+- messages
+- nextIndex
+- pendingResponse
+- removeReconfigCtr
+- restartCtr
+- state
+- valueCtr
+- votedFor
+- votesGranted
+actions:
+- AcceptAppendEntriesRequest
+- AdvanceCommitIndex(i)
+- AppendAddServerCommandToLog(i)
+- AppendEntries(i, j)
+- AppendRemoveServerCommandToLog(i)
+- BecomeLeader(i)
+- CanAppend(m, i)
+- ClientRequest(i, v)
+- Discard(m)
+- DropMessage(m)
+- Duplicate(m)
+- DuplicateMessage(m)
+- HandleAppendEntriesResponse
+- HandleRequestVoteRequest
+- HandleRequestVoteResponse
+- HandleSnapshotRequest
+- HandleSnapshotResponse
+- InitAuxVars
+- InitLeaderVars(leader, members)
+- InitLogVars(members, firstEntry)
+- InitServerVars(leader, members)
+- IsCurrentLeader(i)
+- IsRemovedFromCluster(i, newCommitIndex)
+- IsSafeToWipe(i)
+- LeaderHasCommittedEntriesInCurrentTerm(i)
+- NeedsTruncation(m, i, index)
+- ReceivableMessage(m, mtype, term_match)
+- RejectAppendEntriesRequest
+- Reply(response, request)
+- RequestVote(i)
+- ResetWithSameIdentity(i)
+- Restart(i)
+- SendMultipleOnce(msgs)
+- SendSnapshot(i, j)
+- UpdateTerm
+- _SendOnce(m)
+operators:
+- CommittedEntriesReachMajority
+- ConfigFor(index, reconfigEntry, ci)
+- HasPendingConfigCommand(i)
+- Init
+- InitCandidateVars
+- IsConfigCommand(serverLog, index)
+- LastTerm(xlog)
+- LeaderHasAllAckedValues
+- LivenessSpec
+- LogOk(i, m)
+- Max(s)
+- MaxOneReconfigurationAtATime
+- MayBeAckClient(i, newCommitIndex)
+- Min(s)
+- MinCommitIndex(s1, s2)
+- MostRecentReconfigEntry(serverLog)
+- Next
+- NoConfig
+- NoLogDivergence
+- NoStuttering
+- PendingSnapshotRequest
+- PendingSnapshotResponse
+- Quorum(cluster)
+- ReconfigurationCompletes
+- Send(m)
+- Spec
+- TestInv
+- TruncateLog(m, i)
+- VotesGrantedInSet(i, memberSet)
+- _SendNoRestriction(m)
+- auxVars
+- candidateVars
+- leaderVars
+- logVars
+- serverVars
+- symmServers
+- symmValues
+- view

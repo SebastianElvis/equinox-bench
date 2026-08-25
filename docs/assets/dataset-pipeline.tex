@@ -19,7 +19,7 @@
 %     committed tasks only.
 %   - The final package separates task input from hidden evaluation data.
 %     AppWorld separates the task input from the hidden evaluation data, and
-%     tau-bench draws the same split. See reaper-workspace/notes/literature.md.
+%     tau-bench draws the same split. See paper/sections/related.tex.
 \documentclass[11pt,border=1pt]{standalone}
 \input{figure-style}
 \figureonestyle
@@ -63,7 +63,7 @@
 \node[bx, draw=rose, fill=rosebg2, text width=4.03cm, minimum height=0.91cm]
   at (11.55,-1.92)
   {\hdi{\textcolor{rose}{\faLock\ HIDDEN EVALUATION DATA}}\ source module,
-   adapter, configuration};
+   manifest, adapter, configuration};
 % Each arrow carries the operation that produces the next block.
 \draw[ar] (1.91,-1.30) -- (4.05,-1.30);
 \node[lbl, anchor=south, text width=2.10cm] at (2.98,-1.23)

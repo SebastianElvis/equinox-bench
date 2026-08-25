@@ -7,73 +7,26 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from .dataset import PropertyName
 from .io import dump_json
-from .models import DatasetPropertyState
 from .executor import (
-    OFFICIAL_TOKEN_LIMIT,
-    OFFICIAL_TOOL_CALL_LIMIT,
-    OFFICIAL_WALL_TIME_SECONDS,
-    REASONING_EFFORTS,
-    REPOSITORY,
     AgentKind,
-    AgentLimits,
 )
 from .report.agents import summarize_agent_runs
-from .report.commands import add_commands as add_report_commands
 from .report.findings import analyze_findings
 from .report.pilot import REPORTED_K, format_pilot_summary, summarize_pilot
 from .report.runs import export_saved_records
 from .run import campaign, finalize, reconcile
 from .run.stages import Stage, run_evaluation
 from .scored_profile import SCORED_EVALUATOR_PROFILE
-from .tla.probe import (
-    DEFAULT_TIMEOUT_SECONDS,
-    diagnose_task_candidate,
-    pinned_toolchain,
-)
-from .run.batch import (
-    DEFAULT_DATASET_METADATA,
-    EvaluatorName,
-    execute_task_batch,
-    plan_task_batch,
-)
-from .run.records import EvalKind
-from .run.diagnostic import run_task_agent
-from .run.evaluate import evaluate_runs
-from .run.scored import run_agent
-from .tla.behavior import evaluate_task_behavior
 from .evaluator import (
     ValidationFailure,
-    lint_task_contract,
     redact_result,
     score_in_docker,
     score_task,
     validate_submission,
     validate_task_package,
 )
-from tla.toolchain import TlaToolchain, ToolchainUnavailable
-
-
-def parse_seeds(value: str) -> list[int]:
-    """Parse a deterministic, de-duplicated comma-separated seed schedule."""
-
-    seeds: list[int] = []
-    for raw in value.split(","):
-        raw = raw.strip()
-        if not raw:
-            raise ValueError("--seeds must be a comma-separated list of integers")
-        try:
-            seed = int(raw)
-        except ValueError as exc:
-            raise ValueError(f"invalid run seed: {raw}") from exc
-        if seed < 1:
-            raise ValueError("run seeds must be positive integers")
-        if seed not in seeds:
-            seeds.append(seed)
-    if not seeds:
-        raise ValueError("at least one run seed is required")
-    return seeds
+from tla_toolkit.toolchain import TlaToolchain, ToolchainUnavailable
 
 
 def read_task_set(path: Path) -> list[str]:
@@ -94,95 +47,116 @@ def read_task_set(path: Path) -> list[str]:
     return tasks
 
 
-def parse_property_requirements(
-    values: list[str],
-) -> dict[PropertyName, DatasetPropertyState]:
-    """Parse repeated PROPERTY=STATE filters."""
+def _release(args: argparse.Namespace) -> int:
+    """Run the release steps up to the one that `--through` names.
 
-    requirements: dict[PropertyName, DatasetPropertyState] = {}
-    for value in values:
-        name_text, separator, state_text = value.partition("=")
-        if not separator:
-            raise ValueError("--require must use PROPERTY=STATE")
-        try:
-            name = PropertyName(name_text)
-        except ValueError as exc:
-            raise ValueError(f"unknown dataset property: {name_text}") from exc
-        try:
-            state = DatasetPropertyState(state_text)
-        except ValueError as exc:
-            raise ValueError(f"unknown dataset property state: {state_text}") from exc
-        if name in requirements and requirements[name] is not state:
-            raise ValueError(f"conflicting --require values for {name.value}")
-        requirements[name] = state
-    return requirements
+    `generation` writes the three generation records that must agree.
+    `records` rebuilds every public record. `all` also calibrates the
+    controls, renders the analysis records, and completes the plan.
+    """
+
+    if args.through == "generation":
+        return finalize.run_snapshot(args)
+    if args.through == "records":
+        return finalize.run(args)
+    return campaign.run(args)
 
 
-def _add_agent_selection(parser: argparse.ArgumentParser) -> None:
-    """Add the executor selection options that every agent command shares."""
+#: Every former command name, and the argument list that replaces it.
+#: `tlabench` accepts the old name, prints one notice, and runs the new
+#: command. Remove this table after the artifact review.
+RENAMED_COMMANDS: dict[str, list[str]] = {
+    "validate-task": ["validate"],
+    "validate-submission": ["validate"],
+    "run-evaluation": ["run"],
+    "reconcile-evaluation": ["resume"],
+    "export-evaluation": ["export"],
+    "summarize-evaluation": ["summarize"],
+    "summarize-agent-runs": ["summarize", "--kind", "agents"],
+    "analyze-evaluation": ["summarize", "--kind", "task-mix"],
+    "finalize-campaign": ["release"],
+    "finalize-evaluation": ["release", "--through", "records"],
+    "snapshot-generation": ["release", "--through", "generation"],
+}
 
-    parser.add_argument(
-        "--agent",
-        required=True,
-        choices=[item.value for item in AgentKind],
-    )
-    parser.add_argument("--model")
-    parser.add_argument(
-        "--effort",
-        choices=sorted(REASONING_EFFORTS),
-        help="reasoning effort for the agent CLI (default: per agent)",
-    )
+#: Commands that moved to `tlacurator`, and the name they took there. Each one
+#: reports whether a task builds, which is a curation question.
+MOVED_COMMANDS: dict[str, str] = {
+    "run-task-batch": "run-batch",
+    "run-task-agent": "run-batch --task-id <id>",
+    "evaluate": "evaluate",
+    "diagnose-task-candidate": "diagnose-candidate",
+    "evaluate-task-behavior": "check-behavior",
+}
+
+#: Commands that the pipeline now runs for you. `release` calls each step.
+ABSORBED_COMMANDS: tuple[str, ...] = (
+    "export-generation-checkpoint",
+    "export-agent-submissions",
+    "export-generation-retries",
+    "export-agent-process",
+    "analyze-agent-behavior",
+    "audit-evaluation",
+    "complete-evaluation-plan",
+    "run-agent",
+)
+
+
+def rewrite_command(argv: list[str]) -> list[str]:
+    """Replace a former command name, and report the name that replaced it."""
+
+    if not argv:
+        return argv
+    name = argv[0]
+    if name in RENAMED_COMMANDS:
+        replacement = RENAMED_COMMANDS[name]
+        print(
+            f"tlabench: `{name}` is now `{' '.join(replacement)}`",
+            file=sys.stderr,
+        )
+        return replacement + argv[1:]
+    if name in MOVED_COMMANDS:
+        raise SystemExit(
+            f"tlabench: `{name}` moved to `tlacurator {MOVED_COMMANDS[name]}`"
+        )
+    if name in ABSORBED_COMMANDS:
+        raise SystemExit(
+            f"tlabench: `{name}` is now one step of `tlabench release`"
+        )
+    return argv
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="tlabench")
+    parser = argparse.ArgumentParser(
+        prog="tlabench",
+        description=(
+            "Run the benchmark and evaluate agent output. The commands follow "
+            "the paper: validate a task, score one submission against the five "
+            "checks G1 to G5, run an experiment, and release its evidence."
+        ),
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    add_report_commands(sub)
-
-    # A campaign command spans every result root of one campaign, so it does
-    # not fit the single-root stage range of `run-evaluation`.
-    for name, add, handler, summary in (
-        (
-            "reconcile-evaluation",
-            reconcile.add_arguments,
-            reconcile.run,
-            "settle every planned run of a campaign",
+    validate = sub.add_parser(
+        "validate",
+        help="validate a task package, and a submission against it",
+        description=(
+            "Check that a task package is complete and self-consistent. Give a "
+            "submission to check it against the task interface as well."
         ),
-        (
-            "snapshot-generation",
-            finalize.add_snapshot_arguments,
-            finalize.run_snapshot,
-            "write the three generation records that must agree",
+    )
+    validate.add_argument("task", type=Path)
+    validate.add_argument("submission", type=Path, nargs="?")
+    score = sub.add_parser(
+        "score",
+        help="apply the five checks G1 to G5 to one submission",
+        description=(
+            "Score one submission against the hidden source module. G1 builds "
+            "the package, G2 executes it, G3 requires more than one state, G4 "
+            "requires every source behaviour, and G5 forbids any other "
+            "behaviour. A submission passes only when all five pass."
         ),
-        (
-            "finalize-evaluation",
-            finalize.add_arguments,
-            finalize.run,
-            "rebuild every public record of a campaign",
-        ),
-        (
-            "finalize-campaign",
-            campaign.add_arguments,
-            campaign.run,
-            "calibrate, rebuild, audit, and complete one campaign",
-        ),
-    ):
-        command = sub.add_parser(name, help=summary)
-        add(command)
-        command.set_defaults(run=handler)
-
-    validate_task = sub.add_parser("validate-task")
-    validate_task.add_argument("task", type=Path)
-
-    validate_sub = sub.add_parser("validate-submission")
-    validate_sub.add_argument("task", type=Path)
-    validate_sub.add_argument("submission", type=Path)
-
-    lint_contract = sub.add_parser("lint-contract")
-    lint_contract.add_argument("task", type=Path)
-
-    score = sub.add_parser("score")
+    )
     score.add_argument("task", type=Path)
     score.add_argument("submission", type=Path)
     score.add_argument("--jar", type=Path)
@@ -211,295 +185,15 @@ def _parser() -> argparse.ArgumentParser:
         default=SCORED_EVALUATOR_PROFILE.behavior_timeout_seconds,
     )
 
-    diagnose_candidate = sub.add_parser("diagnose-task-candidate")
-    diagnose_candidate.add_argument("manifest", type=Path)
-    diagnose_candidate.add_argument("candidate", type=Path)
-    diagnose_candidate.add_argument(
-        "--root",
-        type=Path,
-        help="package root containing imported files (defaults to manifest directory)",
-    )
-    diagnose_candidate.add_argument(
-        "--config",
-        help="candidate-relative config (default: Solution.cfg when present)",
-    )
-    diagnose_candidate.add_argument("--jar", type=Path)
-    diagnose_candidate.add_argument(
-        "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
-    )
-    diagnose_candidate.add_argument("--output", type=Path)
-
-    behavior_task = sub.add_parser("evaluate-task-behavior")
-    behavior_task.add_argument("manifest", type=Path)
-    behavior_task.add_argument("wrapper", type=Path)
-    behavior_task.add_argument("contract", type=Path)
-    behavior_task.add_argument("config", type=Path)
-    behavior_task.add_argument(
-        "--root",
-        type=Path,
-        help="task package root (defaults to manifest directory)",
-    )
-    behavior_task.add_argument("--jar", type=Path)
-    behavior_task.add_argument(
-        "--timeout-seconds",
-        type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
-    )
-    behavior_task.add_argument("--output", type=Path)
-
-    run_task_cli_agent = sub.add_parser("run-task-agent")
-    run_task_cli_agent.add_argument("manifest", type=Path)
-    run_task_cli_agent.add_argument(
-        "--root",
-        type=Path,
-        help="package root containing the prompt (defaults to manifest directory)",
-    )
-    _add_agent_selection(run_task_cli_agent)
-    run_task_cli_agent.add_argument("--run-seed", type=int, default=1)
-    run_task_cli_agent.add_argument(
-        "--results",
-        type=Path,
-        default=Path("results/task-agents"),
-    )
-    run_task_cli_agent.add_argument(
-        "--wall-time-seconds",
-        type=int,
-        default=OFFICIAL_WALL_TIME_SECONDS,
-    )
-    run_task_cli_agent.add_argument(
-        "--token-limit",
-        type=int,
-        default=OFFICIAL_TOKEN_LIMIT,
-    )
-    run_task_cli_agent.add_argument(
-        "--tool-call-limit",
-        type=int,
-        default=OFFICIAL_TOOL_CALL_LIMIT,
-    )
-    run_task_cli_agent.add_argument("--jar", type=Path)
-    run_task_cli_agent.add_argument(
-        "--evaluator-image",
-        default="tla-agent-bench:local",
-    )
-    run_task_cli_agent.add_argument(
-        "--diagnostic-timeout-seconds",
-        type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
-    )
-
-    run_task_batch = sub.add_parser("run-task-batch")
-    run_task_batch.add_argument(
-        "--metadata",
-        type=Path,
-        default=REPOSITORY / DEFAULT_DATASET_METADATA,
-        help="dataset metadata",
-    )
-    run_task_batch.add_argument(
-        "--require",
-        action="append",
-        default=[],
-        metavar="PROPERTY=STATE",
-        help="repeat this option to require dataset property states",
-    )
-    _add_agent_selection(run_task_batch)
-    run_task_batch.add_argument(
-        "--seeds",
-        default="1",
-        help="comma-separated positive run seeds",
-    )
-    run_task_batch.add_argument("--limit", type=int)
-    run_task_batch.add_argument(
-        "--shard-count",
-        type=int,
-        default=1,
-        help="split the filtered task list into this many deterministic shards",
-    )
-    run_task_batch.add_argument(
-        "--shard-index",
-        type=int,
-        default=0,
-        help="zero-based deterministic shard to run",
-    )
-    run_task_batch.add_argument(
-        "--task-id",
-        action="append",
-        default=[],
-        help=(
-            "select one task from the filtered set; repeat as needed; "
-            "--evaluator behavior requires the behavior contract and "
-            "configuration files"
-        ),
-    )
-    run_task_batch.add_argument(
-        "--results",
-        type=Path,
-        default=Path("results/task-agents"),
-    )
-    run_task_batch.add_argument("--dry-run", action="store_true")
-    run_task_batch.add_argument(
-        "--evaluator",
-        choices=[item.value for item in EvaluatorName],
-        default=EvaluatorName.SIMPLE.value,
-        help="post-generation evaluator profile (default: simple)",
-    )
-    run_task_batch.add_argument(
-        "--wall-time-seconds",
-        type=int,
-        default=OFFICIAL_WALL_TIME_SECONDS,
-    )
-    run_task_batch.add_argument(
-        "--token-limit",
-        type=int,
-        default=OFFICIAL_TOKEN_LIMIT,
-    )
-    run_task_batch.add_argument(
-        "--tool-call-limit",
-        type=int,
-        default=OFFICIAL_TOOL_CALL_LIMIT,
-    )
-    run_task_batch.add_argument("--jar", type=Path)
-    run_task_batch.add_argument(
-        "--evaluator-image",
-        default="tla-agent-bench:local",
-    )
-    run_task_batch.add_argument(
-        "--diagnostic-timeout-seconds",
-        type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
-    )
-    run_task_batch.add_argument(
-        "--behavior-image",
-        default="tla-agent-bench:behavior-current",
-    )
-    run_task_batch.add_argument(
-        "--behavior-timeout-seconds",
-        type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
-    )
-    run_task_batch.add_argument("--output", type=Path)
-    run_task_batch.add_argument(
-        "--jobs",
-        type=int,
-        help=(
-            "how many agents to run at once; agents wait on the network, so "
-            "this costs little local CPU"
-        ),
-    )
-
-    evaluate = sub.add_parser(
-        "evaluate",
-        help="apply evaluators to saved candidates in a result directory",
-    )
-    evaluate.add_argument("results", type=Path)
-    evaluate.add_argument(
-        "--evaluator",
-        action="append",
-        default=[],
-        choices=[item.value for item in EvalKind],
-        help="repeat this option to apply more evaluators (default: build-probe)",
-    )
-    evaluate.add_argument(
-        "--metadata",
-        type=Path,
-        default=REPOSITORY / DEFAULT_DATASET_METADATA,
-        help="dataset metadata, used to resolve a task manifest",
-    )
-    evaluate.add_argument(
-        "--run-id",
-        action="append",
-        default=[],
-        help="evaluate one run; repeat as needed (default: every run)",
-    )
-    evaluate.add_argument(
-        "--jobs",
-        type=int,
-        help="how many evaluators to run at once",
-    )
-    evaluate.add_argument(
-        "--refresh",
-        action="store_true",
-        help="re-run an evaluator that already wrote a record",
-    )
-    evaluate.add_argument("--jar", type=Path)
-    evaluate.add_argument(
-        "--diagnostic-timeout-seconds",
-        type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
-    )
-    evaluate.add_argument(
-        "--behavior-image",
-        default="tla-agent-bench:behavior-current",
-    )
-    evaluate.add_argument(
-        "--behavior-timeout-seconds",
-        type=int,
-        default=DEFAULT_TIMEOUT_SECONDS,
-    )
-    evaluate.add_argument("--output", type=Path)
-
-    run_cli_agent = sub.add_parser("run-agent")
-    run_cli_agent.add_argument("task", type=Path)
-    _add_agent_selection(run_cli_agent)
-    run_cli_agent.add_argument("--run-seed", type=int, default=1)
-    run_cli_agent.add_argument("--results", type=Path, default=Path("results/baselines"))
-    run_cli_agent.add_argument(
-        "--wall-time-seconds", type=int, default=OFFICIAL_WALL_TIME_SECONDS
-    )
-    run_cli_agent.add_argument(
-        "--token-limit", type=int, default=OFFICIAL_TOKEN_LIMIT
-    )
-    run_cli_agent.add_argument(
-        "--tool-call-limit", type=int, default=OFFICIAL_TOOL_CALL_LIMIT
-    )
-    run_cli_agent.add_argument("--jar", type=Path)
-    run_cli_agent.add_argument("--evaluator-image", default="tla-agent-bench:local")
-    run_cli_agent.add_argument("--no-score", action="store_true")
-
-    summarize_agents = sub.add_parser("summarize-agent-runs")
-    summarize_agents.add_argument("results", type=Path)
-
-    summarize_pilot_runs = sub.add_parser("summarize-evaluation")
-    summarize_pilot_runs.add_argument(
-        "results",
-        type=Path,
-        help="a result root of run.json records, or one saved record file",
-    )
-    summarize_pilot_runs.add_argument(
-        "--json", action="store_true", help="emit the summary as JSON"
-    )
-    summarize_pilot_runs.add_argument(
-        "--bootstrap-replicates", type=int, default=10_000
-    )
-    summarize_pilot_runs.add_argument(
-        "--k", type=int, default=REPORTED_K, help="attempts required for pass@k"
-    )
-
-    analyze_evaluation = sub.add_parser("analyze-evaluation")
-    analyze_evaluation.add_argument(
-        "results",
-        type=Path,
-        help="a result root of run.json records, or one saved record file",
-    )
-    analyze_evaluation.add_argument(
-        "--task-root", type=Path, default=Path("dataset/tasks")
-    )
-    analyze_evaluation.add_argument(
-        "--expected-attempts",
-        type=int,
-        default=3,
-        help="planned attempts for each model and task",
-    )
-
-    export_evaluation = sub.add_parser(
-        "export-evaluation",
-        help="export scored result roots as one public record",
-    )
-    export_evaluation.add_argument("output", type=Path)
-    export_evaluation.add_argument("results", type=Path, nargs="+")
-
     run_eval = sub.add_parser(
-        "run-evaluation",
-        help="run a scored evaluation as resumable stages",
+        "run",
+        help="run one experiment as resumable stages",
+        description=(
+            "Run an experiment as four stages: plan selects the tasks and "
+            "seeds, generate runs the agent, score applies the evaluator, and "
+            "report aggregates the measures. Each stage reads what is on disk, "
+            "so --from score scores saved output without generating it again."
+        ),
     )
     run_eval.add_argument("results", type=Path)
     run_eval.add_argument("--agent", type=AgentKind, choices=list(AgentKind), required=True)
@@ -582,28 +276,113 @@ def _parser() -> argparse.ArgumentParser:
     )
     run_eval.add_argument("--evaluator-image", default="tla-agent-bench:local")
 
+    resume = sub.add_parser(
+        "resume",
+        help="settle every planned run that no record settles yet",
+        description=(
+            "Read every result root of one experiment, quarantine each planned "
+            "run that no record settles, and run the stage that settles it. "
+            "Exit non-zero until the run matrix matches the plan."
+        ),
+    )
+    reconcile.add_arguments(resume)
+    resume.set_defaults(run=reconcile.run)
+
+    summarize = sub.add_parser(
+        "summarize",
+        help="report the measures of a finished experiment",
+        description=(
+            "Read a result root, or one saved record file, and report the "
+            "measures. `rates` reports pass@k with a bootstrap interval, "
+            "`agents` reports one row for each agent run, and `task-mix` "
+            "reports the task-characteristic split."
+        ),
+    )
+    summarize.add_argument(
+        "results",
+        type=Path,
+        help="a result root of run.json records, or one saved record file",
+    )
+    summarize.add_argument(
+        "--kind",
+        choices=("rates", "agents", "task-mix"),
+        default="rates",
+        help="which measure to report (default: rates)",
+    )
+    summarize.add_argument(
+        "--json", action="store_true", help="emit the summary as JSON"
+    )
+    summarize.add_argument("--bootstrap-replicates", type=int, default=10_000)
+    summarize.add_argument(
+        "--k", type=int, default=REPORTED_K, help="attempts required for pass@k"
+    )
+    summarize.add_argument(
+        "--task-root", type=Path, default=Path("dataset/tasks"),
+        help="task packages, for --kind task-mix",
+    )
+    summarize.add_argument(
+        "--expected-attempts",
+        type=int,
+        default=3,
+        help="planned attempts for each agent and task, for --kind task-mix",
+    )
+
+    export_evaluation = sub.add_parser(
+        "export",
+        help="export result roots as one public record",
+        description=(
+            "Read every scored result root and write one privacy-safe record. "
+            "The record keeps verdicts, counts, and digests. It removes TLC "
+            "traces, hidden module names, and private evaluator paths."
+        ),
+    )
+    export_evaluation.add_argument("output", type=Path)
+    export_evaluation.add_argument("results", type=Path, nargs="+")
+
+    release = sub.add_parser(
+        "release",
+        help="build and audit the public evidence for one set of result roots",
+        description=(
+            "Rebuild every public record from the result roots, calibrate the "
+            "controls, audit the record set, and complete the plan. This is "
+            "the released evidence that the paper reads."
+        ),
+    )
+    campaign.add_arguments(release)
+    release.add_argument(
+        "--through",
+        choices=("generation", "records", "all"),
+        default="all",
+        help="last step to run (default: all)",
+    )
+    # `--through generation` and `--through records` each need one option that
+    # the shared campaign options do not carry.
+    release.add_argument("--attempts", type=int, default=3)
+    release.add_argument(
+        "--tasks-only",
+        action="store_true",
+        help="write only the task set, so the controls can calibrate first",
+    )
+    release.set_defaults(run=_release)
+
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = rewrite_command(list(sys.argv[1:] if argv is None else argv))
     args = _parser().parse_args(argv)
     try:
-        # A record-export command carries its own handler. See report/commands.py.
+        # `resume` and `release` carry their own handler.
         if hasattr(args, "run"):
             return args.run(args)
-        if args.command == "validate-task":
+        if args.command == "validate":
             task = validate_task_package(args.task)
-            print(json.dumps({"valid": True, "task_id": task.task_id}, indent=2))
+            payload = {"valid": True, "task_id": task.task_id}
+            if args.submission is not None:
+                validate_submission(args.task, args.submission)
+                payload["submission"] = str(args.submission)
+            print(json.dumps(payload, indent=2, sort_keys=True))
             return 0
-        if args.command == "validate-submission":
-            validate_task_package(args.task)
-            validate_submission(args.task, args.submission)
-            print(json.dumps({"valid": True}, indent=2))
-            return 0
-        if args.command == "lint-contract":
-            result = lint_task_contract(args.task)
-            print(json.dumps(result, indent=2, sort_keys=True))
-            return 0 if result["valid"] else 2
         if args.command == "score":
             if args.docker:
                 result = score_in_docker(
@@ -638,166 +417,27 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result.passed else 2
-        if args.command == "diagnose-task-candidate":
-            result = diagnose_task_candidate(
-                args.manifest,
-                args.candidate,
-                pinned_toolchain(args.jar),
-                package_root=args.root,
-                config=args.config,
-                timeout_seconds=args.timeout_seconds,
-            )
-            text = dump_json(result, args.output)
-            if args.output is None:
-                print(text, end="")
-            return 0 if result["diagnostic_passed"] else 2
-        if args.command == "evaluate-task-behavior":
-            result = evaluate_task_behavior(
-                args.manifest,
-                args.wrapper,
-                args.contract,
-                args.config,
-                pinned_toolchain(args.jar),
-                package_root=args.root,
-                timeout_seconds=args.timeout_seconds,
-            )
-            text = dump_json(result)
-            if args.output:
-                args.output.parent.mkdir(parents=True, exist_ok=True)
-                args.output.write_text(text, encoding="utf-8")
-            else:
-                print(text, end="")
-            return 0 if result["behavior_pass"] is True else 2
-        if args.command == "run-task-agent":
-            result = run_task_agent(
-                args.manifest,
-                args.results,
-                agent=AgentKind(args.agent),
-                package_root=args.root,
-                model=args.model,
-                effort=args.effort,
-                run_seed=args.run_seed,
-                limits=AgentLimits(
-                    wall_time_seconds=args.wall_time_seconds,
-                    token_limit=args.token_limit,
-                    tool_call_limit=args.tool_call_limit,
-                ),
-                tool_jar=args.jar,
-                evaluator_image=args.evaluator_image,
-                diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
-            )
-            print(dump_json(result), end="")
-            passed = bool(
-                result.diagnostic
-                and result.diagnostic.get("diagnostic_passed")
-            )
-            return 0 if passed else 2
-        if args.command == "run-task-batch":
-            limits = AgentLimits(
-                wall_time_seconds=args.wall_time_seconds,
-                token_limit=args.token_limit,
-                tool_call_limit=args.tool_call_limit,
-            )
-            plan = plan_task_batch(
-                metadata_path=args.metadata,
-                property_requirements=parse_property_requirements(args.require),
-                result_root=args.results,
-                agent=AgentKind(args.agent),
-                model=args.model,
-                seeds=parse_seeds(args.seeds),
-                limit=args.limit,
-                task_ids=args.task_id,
-                evaluator=args.evaluator,
-                shard_count=args.shard_count,
-                shard_index=args.shard_index,
-            )
-            payload = (
-                plan
-                if args.dry_run
-                else execute_task_batch(
-                    plan,
-                    result_root=args.results,
-                    limits=limits,
-                    effort=args.effort,
-                    tool_jar=args.jar,
-                    evaluator_image=args.evaluator_image,
-                    diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
-                    jobs=args.jobs,
-                    )
-            )
-            text = dump_json(payload, args.output)
-            if args.output is None:
-                print(text, end="")
-            if args.dry_run:
-                return 0
-            return 0 if payload.orchestration_error_count == 0 else 2
-        if args.command == "evaluate":
-            evaluation_batch = evaluate_runs(
-                args.results,
-                evaluators=[
-                    EvalKind(name)
-                    for name in (args.evaluator or [EvalKind.BUILD_PROBE.value])
-                ],
-                metadata_path=args.metadata,
-                run_ids=args.run_id,
-                jobs=args.jobs,
-                tool_jar=args.jar,
-                diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
-                behavior_image=args.behavior_image,
-                behavior_timeout_seconds=args.behavior_timeout_seconds,
-                refresh=args.refresh,
-            )
-            text = dump_json(evaluation_batch, args.output)
-            if args.output is None:
-                print(text, end="")
-            return 0 if evaluation_batch.evaluator_error_count == 0 else 2
-        if args.command == "run-agent":
-            result = run_agent(
-                args.task,
-                args.results,
-                agent=AgentKind(args.agent),
-                model=args.model,
-                effort=args.effort,
-                run_seed=args.run_seed,
-                limits=AgentLimits(
-                    wall_time_seconds=args.wall_time_seconds,
-                    token_limit=args.token_limit,
-                    tool_call_limit=args.tool_call_limit,
-                ),
-                tool_jar=args.jar,
-                evaluator_image=args.evaluator_image,
-                score=not args.no_score,
-            )
-            print(dump_json(result), end="")
-            return 0 if result.official_pass else 2
-        if args.command == "summarize-agent-runs":
-            print(json.dumps(summarize_agent_runs(args.results), indent=2, sort_keys=True))
-            return 0
-        if args.command == "summarize-evaluation":
-            summary = summarize_pilot(
-                args.results,
-                k=args.k,
-                bootstrap_replicates=args.bootstrap_replicates,
-            )
-            if args.json:
-                print(json.dumps(summary, indent=2, sort_keys=True))
-            else:
-                print(format_pilot_summary(summary))
-            return 0
-        if args.command == "analyze-evaluation":
-            print(
-                json.dumps(
-                    analyze_findings(
-                        args.results,
-                        args.task_root,
-                        expected_attempts=args.expected_attempts,
-                    ),
-                    indent=2,
-                    sort_keys=True,
+        if args.command == "summarize":
+            if args.kind == "agents":
+                payload = summarize_agent_runs(args.results)
+            elif args.kind == "task-mix":
+                payload = analyze_findings(
+                    args.results,
+                    args.task_root,
+                    expected_attempts=args.expected_attempts,
                 )
-            )
+            else:
+                payload = summarize_pilot(
+                    args.results,
+                    k=args.k,
+                    bootstrap_replicates=args.bootstrap_replicates,
+                )
+                if not args.json:
+                    print(format_pilot_summary(payload))
+                    return 0
+            print(json.dumps(payload, indent=2, sort_keys=True))
             return 0
-        if args.command == "export-evaluation":
+        if args.command == "export":
             payload = export_saved_records(args.results, args.output)
             print(
                 json.dumps(
@@ -807,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
             return 0
-        if args.command == "run-evaluation":
+        if args.command == "run":
             if args.task_set is not None and args.task_id:
                 raise ValueError("--task-set cannot be combined with --task-id")
             summary = run_evaluation(

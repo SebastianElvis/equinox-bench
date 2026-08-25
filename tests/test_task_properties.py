@@ -1,10 +1,6 @@
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
-
-import pytest
-import yaml
 
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
@@ -13,7 +9,6 @@ from tla_agent_bench.run.stages import plan_scored_evaluation
 from tla_agent_bench.dataset import (
     DatasetMetadata,
     PropertyName,
-    declared_property_map,
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
@@ -61,10 +56,11 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     assert len({row.task_id for row in packages}) == len(manifests)
 
     bounded = {row.task_id for row in packages if row.bounded}
+    metadata = build_metadata.build_metadata()
     expected = {
-        task.task_id
-        for task in (load_model(manifest, TaskSpec) for manifest in manifests)
-        if task.dataset_properties.bounded_execution
+        task_id
+        for task_id, record in metadata.tasks.items()
+        if record.properties[PropertyName.BOUNDED_EXECUTION]
         is DatasetPropertyState.SATISFIED
     }
     assert bounded == expected
@@ -79,31 +75,6 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     }
 
 
-def test_package_inventory_does_not_score_a_negative_task_definition(
-    tmp_path: Path,
-) -> None:
-    source = ROOT / "dataset/tasks/abstract-thread-barrier"
-    package = tmp_path / "dataset/tasks/abstract-thread-barrier"
-    manifest_source = source / "hidden-eval-data/manifest.yaml"
-    task = load_model(manifest_source, TaskSpec)
-    task.dataset_properties.bounded_execution = DatasetPropertyState.SATISFIED
-    task.dataset_properties.task_definition = DatasetPropertyState.NOT_SATISFIED
-    manifest = package / "hidden-eval-data/manifest.yaml"
-    manifest.parent.mkdir(parents=True)
-    manifest.write_text(
-        yaml.safe_dump(task.model_dump(mode="json"), sort_keys=False),
-        encoding="utf-8",
-    )
-    for name in ("source-adapter.yaml", "behavior.cfg"):
-        shutil.copy2(source / "hidden-eval-data" / name, manifest.parent / name)
-
-    rows = collect_packages(tmp_path)
-
-    assert len(rows) == 1
-    assert rows[0].bounded
-    assert not rows[0].scored
-
-
 def test_task_rationales_are_deterministic_builder_output() -> None:
     for manifest in sorted((ROOT / "dataset" / "tasks").glob("*/hidden-eval-data/manifest.yaml")):
         rationale = manifest.parent.parent / "README.md"
@@ -111,18 +82,11 @@ def test_task_rationales_are_deterministic_builder_output() -> None:
         assert rationale.read_text(encoding="utf-8") == synchronized_text(manifest)
 
 
-def test_every_task_declares_the_compact_property_set() -> None:
+def test_every_metadata_record_has_the_compact_property_set() -> None:
     metadata = load_model(METADATA, DatasetMetadata)
     assert len(metadata.tasks) == 207
-    for record in metadata.tasks:
-        task = load_model(ROOT / record.manifest_path, TaskSpec)
-        declared = declared_property_map(task.dataset_properties)
-        observed = {
-            name: observation.state
-            for name, observation in record.properties.items()
-        }
-        assert declared == observed
-        assert set(declared) == set(PropertyName)
+    for record in metadata.tasks.values():
+        assert set(record.properties) == set(PropertyName)
 
 
 def test_profiles_select_reproducible_subsets() -> None:
@@ -150,8 +114,8 @@ def test_profiles_select_reproducible_subsets() -> None:
     )
     assert source_defined
     assert scorable
-    assert {task.task_id for task in scorable}.issubset(
-        {task.task_id for task in source_defined}
+    assert {task_id for task_id, _ in scorable}.issubset(
+        {task_id for task_id, _ in source_defined}
     )
 
 
@@ -166,7 +130,8 @@ def test_the_property_set_holds_only_the_four_derived_records() -> None:
     }
     metadata = load_model(METADATA, DatasetMetadata)
     assert all(
-        set(record.properties) == set(PropertyName) for record in metadata.tasks
+        set(record.properties) == set(PropertyName)
+        for record in metadata.tasks.values()
     )
 
 

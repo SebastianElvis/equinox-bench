@@ -102,17 +102,3 @@ def validate_task_rationale(path: Path, task: TaskSpec) -> None:
         raise ValueError(
             "README.md Records must use the fixed property table"
         )
-    matches = list(RATIONALE_RECORD_ROW_RE.finditer(records_block))
-    rows = {
-        match.group("property"): match.group("state")
-        for match in matches
-    }
-    declared = task.dataset_properties.model_dump(mode="json")
-    if (
-        [match.group("property") for match in matches] != list(declared)
-        or rows != declared
-    ):
-        raise ValueError(
-            "README.md Records summary differs from the manifest "
-            "dataset_properties"
-        )

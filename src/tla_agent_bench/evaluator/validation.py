@@ -9,7 +9,7 @@ from ..io import DIGEST_IGNORED_NAMES, load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
 from ..tla.modules import STANDARD_MODULES, declared_module_name
 from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
-from tla.signatures import parse_signature_parameters
+from tla_toolkit.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)
@@ -128,11 +128,7 @@ def validate_task_package(task_root: Path) -> TaskSpec:
     rationale_path = task_root / README
     interface_path = task_root / TASK_INTERFACE
     if interface_path.is_file():
-        interface = load_model(interface_path, InterfaceRecord)
-        if interface.task_id != task.task_id:
-            raise ValidationFailure(
-                "observable interface task ID differs from the manifest"
-            )
+        load_model(interface_path, InterfaceRecord)
     try:
         validate_task_rationale(rationale_path, task)
     except ValueError as exc:

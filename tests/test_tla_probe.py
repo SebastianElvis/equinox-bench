@@ -16,7 +16,7 @@ from tla_agent_bench.tla.probe import (
 )
 from tla_agent_bench.io import load_model
 from tla_agent_bench.models import ProcessResult, TaskSpec
-from tla.toolchain import ACTION_COVERAGE_RE, parse_action_counts
+from tla_toolkit.toolchain import ACTION_COVERAGE_RE, parse_action_counts
 
 
 class FakeToolchain:
@@ -220,33 +220,26 @@ def _package(
     if configs:
         (source_text / "Protocol.cfg").write_bytes(config)
 
-    def local(role: str, path: str, data: bytes) -> dict[str, str]:
+    def local(path: str, data: bytes) -> dict[str, str]:
         return {
-            "role": role,
             "source_path": path,
-            "local_path": f"upstream/{path}",
             "sha256": hashlib.sha256(data).hexdigest(),
         }
 
     config_paths = ["spec/Protocol.cfg"] if configs else []
     local_files = [
-        local("license", "LICENSE", license_text),
-        local("dependency", "spec/Helper.tla", helper),
-        local("document", "spec/README.md", readme),
-        local("root", "spec/Protocol.tla", root),
+        local("LICENSE", license_text),
+        local("spec/Helper.tla", helper),
+        local("spec/README.md", readme),
+        local("spec/Protocol.tla", root),
     ]
     if configs:
-        local_files.append(local("config", "spec/Protocol.cfg", config))
+        local_files.append(local("spec/Protocol.cfg", config))
     manifest = {
-        "schema_version": "1.0",
         "task_id": "sample",
-        "prompt_version": "1.0",
         "split": "unassigned",
-        "domain": "distributed",
         "category": "consensus_smr",
         "source_record": {
-            "source_id": "example-protocol",
-            "lineage": "sample",
             "repository": "https://github.com/example/protocol",
             "commit": "0" * 40,
             "root": "spec/Protocol.tla",
@@ -262,7 +255,6 @@ def _package(
         "local_files": local_files,
         "prompt_path": "task-input/prompt.md",
         "curator_status": status,
-        "notes": "",
     }
     if not check_deadlocks:
         manifest["source_record"]["tlc"] = {
@@ -358,14 +350,10 @@ TypeOK == TRUE
     (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
-                "task_id": "sample",
-                "interface": {
-                    "constants": ["Nodes"],
-                    "variables": ["V1"],
-                    "actions": ["A1(node)"],
-                    "operators": ["O1"],
-                },
+                "constants": ["Nodes"],
+                "variables": ["V1"],
+                "actions": ["A1(node)"],
+                "operators": ["O1"],
             }
         ),
         encoding="utf-8",
@@ -412,14 +400,10 @@ SourceNext == state' = state
     (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
-                "task_id": "sample",
-                "interface": {
-                    "constants": [],
-                    "variables": ["V1"],
-                    "actions": [],
-                    "operators": ["Next", "O1"],
-                },
+                "constants": [],
+                "variables": ["V1"],
+                "actions": [],
+                "operators": ["Next", "O1"],
             }
         ),
         encoding="utf-8",
@@ -465,16 +449,12 @@ def test_smoke_runs_same_stem_config_wrapper(
     ]
     payload["local_files"].extend(
         [
-            {
-                "role": "dependency",
-                "source_path": "spec/Test1.tla",
-                "local_path": "upstream/spec/Test1.tla",
+                {
+                    "source_path": "spec/Test1.tla",
                 "sha256": hashlib.sha256(wrapper).hexdigest(),
             },
-            {
-                "role": "config",
-                "source_path": "spec/Test1.cfg",
-                "local_path": "upstream/spec/Test1.cfg",
+                {
+                    "source_path": "spec/Test1.cfg",
                 "sha256": hashlib.sha256(config).hexdigest(),
             },
         ]
@@ -509,16 +489,12 @@ def test_failed_config_wrapper_does_not_block_other_config_execution(
     payload["source_record"]["configs"].append("spec/Bad.cfg")
     payload["local_files"].extend(
         [
-            {
-                "role": "dependency",
-                "source_path": "spec/Bad.tla",
-                "local_path": "upstream/spec/Bad.tla",
+                {
+                    "source_path": "spec/Bad.tla",
                 "sha256": hashlib.sha256(bad_wrapper).hexdigest(),
             },
-            {
-                "role": "config",
-                "source_path": "spec/Bad.cfg",
-                "local_path": "upstream/spec/Bad.cfg",
+                {
+                    "source_path": "spec/Bad.cfg",
                 "sha256": hashlib.sha256(bad_config).hexdigest(),
             },
         ]
@@ -684,14 +660,10 @@ def test_candidate_required_api_checks_names_and_arities(
     (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
-                "task_id": "sample",
-                "interface": {
-                    "constants": ["Nodes"],
-                    "variables": ["state"],
-                    "actions": ["Step(node)"],
-                    "operators": ["Init", "Next"],
-                },
+                "constants": ["Nodes"],
+                "variables": ["state"],
+                "actions": ["Step(node)"],
+                "operators": ["Init", "Next"],
             }
         ),
         encoding="utf-8",
@@ -731,14 +703,10 @@ def test_candidate_required_api_fails_closed_on_missing_action(
     (package / "task-input/interface.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": "1.0",
-                "task_id": "sample",
-                "interface": {
-                    "constants": [],
-                    "variables": [],
-                    "actions": ["Step(node)"],
-                    "operators": ["Init"],
-                },
+                "constants": [],
+                "variables": [],
+                "actions": ["Step(node)"],
+                "operators": ["Init"],
             }
         ),
         encoding="utf-8",

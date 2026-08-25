@@ -1,163 +1,160 @@
-schema_version: '1.0'
-task_id: kraft-with-reconfiguration
-interface:
-  constants:
-  - AddServerCommand
-  - AlreadyMember
-  - AnyEpoch
-  - AppendCommand
-  - BeginQuorumRequest
-  - Candidate
-  - DeadNoState
-  - Diverging
-  - EqualEpoch
-  - FencedLeaderEpoch
-  - FetchRequest
-  - FetchResponse
-  - Follower
-  - Hosts
-  - IllegalState
-  - InitClusterCommand
-  - InitClusterSize
-  - JoinRequest
-  - JoinResponse
-  - Leader
-  - LeaderNotReady
-  - MaxAddReconfigs
-  - MaxClusterSize
-  - MaxElections
-  - MaxRemoveReconfigs
-  - MaxRestarts
-  - MaxSpawnedServers
-  - MaxValuesPerEpoch
-  - MinClusterSize
-  - Nil
-  - NotLeader
-  - NotOk
-  - Observer
-  - Ok
-  - ReconfigInProgress
-  - RemoveServerCommand
-  - RequestVoteRequest
-  - RequestVoteResponse
-  - Resigned
-  - Unattached
-  - UnknownLeader
-  - UnknownMember
-  - Value
-  - Voted
-  - Voter
-  variables:
-  - _acked
-  - _addReconfigCtr
-  - _diskIdGen
-  - _electionCtr
-  - _removeReconfigCtr
-  - _restartCtr
-  - _valueCtr
-  - config
-  - currentEpoch
-  - endOffset
-  - highWatermark
-  - leader
-  - log
-  - messages
-  - pendingFetch
-  - role
-  - servers
-  - state
-  - votedFor
-  - votesGranted
-  actions:
-  - AcceptBeginQuorumRequest
-  - AcceptFetchRequestFromObserver
-  - AcceptFetchRequestFromVoter
-  - AcceptJoinRequest
-  - BecomeLeader
-  - ClientRequest
-  - ConfigInServerLogAndCommitted(i, config_id)
-  - DivergingFetchRequest
-  - HandleDivergingFetchResponse
-  - HandleNonSuccessFetchResponse
-  - HandleRejectJoinResponse
-  - HandleRemoveRequest
-  - HandleRequestVoteRequest
-  - HandleRequestVoteResponse
-  - HandleSuccessFetchResponse
-  - InitAuxVars
-  - InitLogVars(members, firstEntry)
-  - InitServerVars(initLeader, members)
-  - IsCurrentLeader(i)
-  - IsRemovedFromCluster(i, newHwm)
-  - LeaderHasCommittedOffsetsInCurrentEpoch(i)
-  - MaybeSwitchConfigurations(i, currConfig, newState)
-  - NoProgressPossible
-  - ReceivableMessage(m, mtype, epoch_match)
-  - RejectFetchRequest
-  - RejectJoinRequest
-  - RequestVote
-  - RestartWithState
-  - RestartWithoutState
-  - SendFetchRequest
-  - SendJoinRequest
-  - SetStateOfNewAndDeadIdentity(newIdentity, firstFetch, deadIdentity)
-  - SetStateOfNewIdentity(identity, firstFetch)
-  - StartNewServer
-  - ValidFetchPosition(i, m)
-  - ValueInServerLogAndCommitted(i, v)
-  operators:
-  - CommittedValueOrNothing(v)
-  - CompareEntries(offset1, epoch1, offset2, epoch2)
-  - ConfigAllOrNothing(config_id)
-  - ConfigFor(offset, reconfigEntry, ci)
-  - ConfigNotInServerLog(i, config_id)
-  - EmptyOffsetTracker
-  - EndOffsetForEpoch(i, lastFetchedEpoch)
-  - HasConsistentLeader(i, leaderId, epoch)
-  - HasPendingConfigCommand(i)
-  - HighestCommonOffset(i, endOffsetForEpoch, epoch)
-  - Init
-  - InitCandidateVars(members)
-  - InitLeaderVars(members)
-  - IsConfigCommand(serverLog, offset)
-  - JoinCheck(i, m)
-  - LastEpoch(xlog)
-  - LeaderHasAllAckedValues
-  - LivenessSpec
-  - Max(s)
-  - MaybeHandleCommonResponse(i, leaderId, epoch, errors)
-  - MaybeTransition(i, leaderId, epoch)
-  - Min(s)
-  - MinHighWatermark(s1, s2)
-  - MostRecentReconfigEntry(serverLog)
-  - NeverTwoLeadersInSameEpoch
-  - NewHighwaterMark(i, newEndOffset)
-  - Next
-  - NoConfig
-  - NoIllegalState
-  - NoLogDivergence
-  - NoStuttering
-  - NoTransition(i)
-  - ObserverStates
-  - Quorum(ensemble)
-  - ReconfigurationNotStuck
-  - RemoveCheck(i, j)
-  - SetIllegalState
-  - Spec
-  - StatesMatchRoles
-  - TestInv
-  - TransitionToFollower(i, leaderId, epoch)
-  - TransitionToUnattached(epoch)
-  - TransitionToVoted(i, epoch, state0)
-  - TruncateLog(i, m)
-  - ValueNotInServerLog(i, v)
-  - ValuesNotStuck
-  - VoterStates
-  - auxVars
-  - candidateVars
-  - leaderVars
-  - logVars
-  - serverVars
-  - symmHosts
-  - symmHostsAndValues
-  - view
+constants:
+- AddServerCommand
+- AlreadyMember
+- AnyEpoch
+- AppendCommand
+- BeginQuorumRequest
+- Candidate
+- DeadNoState
+- Diverging
+- EqualEpoch
+- FencedLeaderEpoch
+- FetchRequest
+- FetchResponse
+- Follower
+- Hosts
+- IllegalState
+- InitClusterCommand
+- InitClusterSize
+- JoinRequest
+- JoinResponse
+- Leader
+- LeaderNotReady
+- MaxAddReconfigs
+- MaxClusterSize
+- MaxElections
+- MaxRemoveReconfigs
+- MaxRestarts
+- MaxSpawnedServers
+- MaxValuesPerEpoch
+- MinClusterSize
+- Nil
+- NotLeader
+- NotOk
+- Observer
+- Ok
+- ReconfigInProgress
+- RemoveServerCommand
+- RequestVoteRequest
+- RequestVoteResponse
+- Resigned
+- Unattached
+- UnknownLeader
+- UnknownMember
+- Value
+- Voted
+- Voter
+variables:
+- _acked
+- _addReconfigCtr
+- _diskIdGen
+- _electionCtr
+- _removeReconfigCtr
+- _restartCtr
+- _valueCtr
+- config
+- currentEpoch
+- endOffset
+- highWatermark
+- leader
+- log
+- messages
+- pendingFetch
+- role
+- servers
+- state
+- votedFor
+- votesGranted
+actions:
+- AcceptBeginQuorumRequest
+- AcceptFetchRequestFromObserver
+- AcceptFetchRequestFromVoter
+- AcceptJoinRequest
+- BecomeLeader
+- ClientRequest
+- ConfigInServerLogAndCommitted(i, config_id)
+- DivergingFetchRequest
+- HandleDivergingFetchResponse
+- HandleNonSuccessFetchResponse
+- HandleRejectJoinResponse
+- HandleRemoveRequest
+- HandleRequestVoteRequest
+- HandleRequestVoteResponse
+- HandleSuccessFetchResponse
+- InitAuxVars
+- InitLogVars(members, firstEntry)
+- InitServerVars(initLeader, members)
+- IsCurrentLeader(i)
+- IsRemovedFromCluster(i, newHwm)
+- LeaderHasCommittedOffsetsInCurrentEpoch(i)
+- MaybeSwitchConfigurations(i, currConfig, newState)
+- NoProgressPossible
+- ReceivableMessage(m, mtype, epoch_match)
+- RejectFetchRequest
+- RejectJoinRequest
+- RequestVote
+- RestartWithState
+- RestartWithoutState
+- SendFetchRequest
+- SendJoinRequest
+- SetStateOfNewAndDeadIdentity(newIdentity, firstFetch, deadIdentity)
+- SetStateOfNewIdentity(identity, firstFetch)
+- StartNewServer
+- ValidFetchPosition(i, m)
+- ValueInServerLogAndCommitted(i, v)
+operators:
+- CommittedValueOrNothing(v)
+- CompareEntries(offset1, epoch1, offset2, epoch2)
+- ConfigAllOrNothing(config_id)
+- ConfigFor(offset, reconfigEntry, ci)
+- ConfigNotInServerLog(i, config_id)
+- EmptyOffsetTracker
+- EndOffsetForEpoch(i, lastFetchedEpoch)
+- HasConsistentLeader(i, leaderId, epoch)
+- HasPendingConfigCommand(i)
+- HighestCommonOffset(i, endOffsetForEpoch, epoch)
+- Init
+- InitCandidateVars(members)
+- InitLeaderVars(members)
+- IsConfigCommand(serverLog, offset)
+- JoinCheck(i, m)
+- LastEpoch(xlog)
+- LeaderHasAllAckedValues
+- LivenessSpec
+- Max(s)
+- MaybeHandleCommonResponse(i, leaderId, epoch, errors)
+- MaybeTransition(i, leaderId, epoch)
+- Min(s)
+- MinHighWatermark(s1, s2)
+- MostRecentReconfigEntry(serverLog)
+- NeverTwoLeadersInSameEpoch
+- NewHighwaterMark(i, newEndOffset)
+- Next
+- NoConfig
+- NoIllegalState
+- NoLogDivergence
+- NoStuttering
+- NoTransition(i)
+- ObserverStates
+- Quorum(ensemble)
+- ReconfigurationNotStuck
+- RemoveCheck(i, j)
+- SetIllegalState
+- Spec
+- StatesMatchRoles
+- TestInv
+- TransitionToFollower(i, leaderId, epoch)
+- TransitionToUnattached(epoch)
+- TransitionToVoted(i, epoch, state0)
+- TruncateLog(i, m)
+- ValueNotInServerLog(i, v)
+- ValuesNotStuck
+- VoterStates
+- auxVars
+- candidateVars
+- leaderVars
+- logVars
+- serverVars
+- symmHosts
+- symmHostsAndValues
+- view

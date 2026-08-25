@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal, Mapping
@@ -9,14 +10,11 @@ from pydantic import Field, field_validator, model_validator
 
 from .io import load_model, sha256_file
 from .models import (
-    Category,
-    DatasetProperties,
     DatasetPropertyState,
-    Domain,
-    Split,
     StrictModel,
     safe_relative_path,
 )
+from .task_package import TASK_MANIFEST
 
 
 class PropertyName(StrEnum):
@@ -40,16 +38,8 @@ class PropertyObservation(StrictModel):
 
 
 class TaskPropertyRecord(StrictModel):
-    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    manifest_path: str
     manifest_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    domain: Domain
-    category: Category
-    split: Split
-    has_liveness: bool
-    properties: dict[PropertyName, PropertyObservation]
-
-    _validate_manifest_path = field_validator("manifest_path")(safe_relative_path)
+    properties: dict[PropertyName, DatasetPropertyState]
 
     @model_validator(mode="after")
     def require_all_properties(self) -> "TaskPropertyRecord":
@@ -58,40 +48,27 @@ class TaskPropertyRecord(StrictModel):
         return self
 
 
-class PropertyStateCounts(StrictModel):
-    satisfied: int = Field(ge=0)
-    not_satisfied: int = Field(ge=0)
-    unknown: int = Field(ge=0)
-
-
 class DatasetMetadata(StrictModel):
-    schema_version: Literal["1.0"] = "1.0"
-    dataset_version: str = Field(min_length=1)
-    property_names: list[PropertyName]
-    summary: dict[PropertyName, PropertyStateCounts]
-    tasks: list[TaskPropertyRecord]
+    schema_version: Literal["2.0"] = "2.0"
+    tasks: dict[str, TaskPropertyRecord]
 
     @model_validator(mode="after")
     def validate_metadata(self) -> "DatasetMetadata":
-        if self.property_names != list(PropertyName):
-            raise ValueError("property_names must use the canonical order")
-        task_ids = [task.task_id for task in self.tasks]
+        task_ids = list(self.tasks)
         if task_ids != sorted(task_ids):
             raise ValueError("task records must use deterministic task ID order")
-        if len(task_ids) != len(set(task_ids)):
-            raise ValueError("task records contain duplicate task IDs")
-        for name in PropertyName:
-            observed = PropertyStateCounts(
-                **{
-                    state.value: sum(
-                        task.properties[name].state is state for task in self.tasks
-                    )
-                    for state in DatasetPropertyState
-                }
-            )
-            if self.summary.get(name) != observed:
-                raise ValueError(f"summary differs from task records for {name.value}")
+        if any(
+            re.fullmatch(r"[a-z0-9][a-z0-9-]*", task_id) is None
+            for task_id in task_ids
+        ):
+            raise ValueError("task records contain an invalid task ID")
         return self
+
+
+def task_manifest_path(task_id: str) -> Path:
+    """Return the canonical manifest path for one task ID."""
+
+    return Path("dataset/tasks") / task_id / TASK_MANIFEST
 
 
 def task_matches_properties(
@@ -99,37 +76,28 @@ def task_matches_properties(
     requirements: Mapping[PropertyName, DatasetPropertyState],
 ) -> bool:
     return all(
-        task.properties[name].state is state
+        task.properties[name] is state
         for name, state in requirements.items()
     )
-
-
-def declared_property_map(
-    properties: DatasetProperties,
-) -> dict[PropertyName, DatasetPropertyState]:
-    return {
-        PropertyName(name): state
-        for name, state in properties.model_dump(mode="python").items()
-    }
 
 
 def select_task_records(
     root: Path,
     metadata_path: Path,
     requirements: Mapping[PropertyName, DatasetPropertyState] | None = None,
-) -> tuple[DatasetMetadata, list[TaskPropertyRecord]]:
+) -> tuple[DatasetMetadata, list[tuple[str, TaskPropertyRecord]]]:
     root = root.resolve()
     metadata_path = metadata_path.resolve()
     metadata = load_model(metadata_path, DatasetMetadata)
     requirements = requirements or {}
-    tasks: list[TaskPropertyRecord] = []
-    for task in metadata.tasks:
+    tasks: list[tuple[str, TaskPropertyRecord]] = []
+    for task_id, task in metadata.tasks.items():
         if not task_matches_properties(task, requirements):
             continue
-        manifest = root / task.manifest_path
+        manifest = root / task_manifest_path(task_id)
         if not manifest.is_file() or sha256_file(manifest) != task.manifest_sha256:
             raise ValueError(
-                f"{task.task_id}: task manifest differs from dataset metadata"
+                f"{task_id}: task manifest differs from dataset metadata"
             )
-        tasks.append(task)
+        tasks.append((task_id, task))
     return metadata, tasks

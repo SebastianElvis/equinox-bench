@@ -1,174 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: c8e5efbdbc3a518e2024f8210fbd44f28c15efb5a441626e3cb493e30a6f940a
+  interface_sha256: e1465f115858d18e549e900fcea387c7c606128269cba69009e7fc74d0c6acb9
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 96b436e2450f92081ff0450a46fbc92434c39afb9cd4b3b5cce5e0e856366d04
-  source_record_sha256: 72fb404ba4e14345b3225dafda5a3488825c710a4866dc102310bd28aa3fc4b9
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/btree/btree.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    AddToLeaf: 25104
-    FindLeafToAdd: 146424
-    GetReq: 362276
-    GetValue: 48808
-    InsertReq: 1086828
-    SplitLeaf: 5589
-    SplitRootInner: 2916
-    SplitRootLeaf: 648
-    UpdateLeaf: 42600
-    UpdateReq: 1086828
-    WhichToSplit: 12069
+parsing:
+- entry_module: btree.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - AddToLeaf
-  - FindLeafToAdd
-  - GetReq
-  - GetValue
-  - InsertReq
-  - SplitLeaf
-  - SplitRootInner
-  - SplitRootLeaf
-  - UpdateLeaf
-  - UpdateReq
-  - WhichToSplit
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 11
-    constants: 14
-    operators: 26
-    variables: 12
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.5016350420191884
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/btree/btree.tla
+  config: specifications/btree/btree.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/btree.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/kvstore.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module kvstore
-
-    Semantic processing of module btree
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.5016350420191884
-  entry_module: btree.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/btree.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/kvstore.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module kvstore
-
-    Semantic processing of module btree
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: bounded-btree-operations
-  valid: true
-task_id: bounded-btree-operations
-tlc:
-- action_counts:
+  states_found: 2820091
+  distinct_states: 374727
+  action_counts:
     AddToLeaf: 25104
     FindLeafToAdd: 146424
     GetReq: 362276
@@ -181,71 +31,4 @@ tlc:
     UpdateLeaf: 42600
     UpdateReq: 1086828
     WhichToSplit: 12069
-  attempted: true
-  config: specifications/btree/btree.cfg
-  distinct_states: 374727
-  duration_seconds: 30.738382667070255
-  entry_module: specifications/btree/btree.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 2820091
-  stderr_tail: ''
-  stdout_tail: "line 249, col 26 to line 249, col 29 of module btree: 5589\n  ||line\
-    \ 269, col 45 to line 269, col 46 of module btree: 2835\n  ||line 269, col 53\
-    \ to line 269, col 54 of module btree: 2754\n  |||line 247, col 15 to line 247,\
-    \ col 28 of module btree: 2754\n  ||||line 79, col 19 to line 79, col 48 of module\
-    \ btree: 2754\n  |||||line 79, col 40 to line 79, col 48 of module btree: 15390\n\
-    \  ||||||line 77, col 17 to line 77, col 49 of module btree: 15390\n  |||||||line\
-    \ 77, col 17 to line 77, col 28 of module btree: 15390\n  |||||||line 77, col\
-    \ 33 to line 77, col 49 of module btree: 9720\n  ||||||line 79, col 47 to line\
-    \ 79, col 47 of module btree: 15390\n  |||||line 79, col 32 to line 79, col 36\
-    \ of module btree: 2754\n  line 270, col 8 to line 270, col 49 of module btree:\
-    \ 5589\n<TypeOk line 39, col 1 to line 39, col 6 of module btree>\n  line 39,\
-    \ col 11 to line 49, col 161 of module btree: 374727\n<InnersMustHaveLast line\
-    \ 310, col 1 to line 310, col 18 of module btree>\n  line 310, col 23 to line\
-    \ 310, col 55 of module btree: 374727\n  |line 310, col 41 to line 310, col 55\
-    \ of module btree: 719010\n  |line 310, col 32 to line 310, col 37 of module btree:\
-    \ 374727\n  ||line 308, col 11 to line 308, col 35 of module btree: 374727:1093737\n\
-    \  |||line 308, col 25 to line 308, col 34 of module btree: 2997816\n  |||line\
-    \ 308, col 18 to line 308, col 22 of module btree: 374727\n<LeavesCantHaveLast\
-    \ line 312, col 1 to line 312, col 18 of module btree>\n  line 312, col 23 to\
-    \ line 312, col 55 of module btree: 374727\n  |line 312, col 41 to line 312, col\
-    \ 55 of module btree: 2278806\n  |line 312, col 32 to line 312, col 37 of module\
-    \ btree: 374727\n  ||line 294, col 11 to line 294, col 35 of module btree: 374727:2653533\n\
-    \  |||line 294, col 26 to line 294, col 34 of module btree: 2997816\n  |||line\
-    \ 294, col 18 to line 294, col 22 of module btree: 374727\n<KeyOrderPreserved\
-    \ line 311, col 1 to line 311, col 17 of module btree>\n  line 311, col 22 to\
-    \ line 311, col 103 of module btree: 374727\n  |line 311, col 41 to line 311,\
-    \ col 102 of module btree: 719010\n  ||line 311, col 63 to line 311, col 101 of\
-    \ module btree: 795096\n  |||line 311, col 96 to line 311, col 101 of module btree:\
-    \ 978696\n  |||line 311, col 73 to line 311, col 93 of module btree: 795096\n\
-    \  ||line 311, col 50 to line 311, col 58 of module btree: 719010\n  |line 311,\
-    \ col 31 to line 311, col 36 of module btree: 374727\n  ||line 308, col 11 to\
-    \ line 308, col 35 of module btree: 374727:1093737\n  |||line 308, col 25 to line\
-    \ 308, col 34 of module btree: 2997816\n  |||line 308, col 18 to line 308, col\
-    \ 22 of module btree: 374727\n<KeysInLeavesAreUnique line 313, col 1 to line 313,\
-    \ col 21 of module btree>\n  line 314, col 5 to line 314, col 77 of module btree:\
-    \ 374727\n  |line 314, col 28 to line 314, col 77 of module btree: 14247138\n\
-    \  ||line 314, col 29 to line 314, col 67 of module btree: 14247138\n  ||line\
-    \ 314, col 73 to line 314, col 77 of module btree: 1169766\n  |line 314, col 19\
-    \ to line 314, col 24 of module btree: 374727\n  ||line 294, col 11 to line 294,\
-    \ col 35 of module btree: 374727:19554204\n  |||line 294, col 26 to line 294,\
-    \ col 34 of module btree: 2997816\n  |||line 294, col 18 to line 294, col 22 of\
-    \ module btree: 374727\n<FreeNodesRemain line 315, col 1 to line 315, col 15 of\
-    \ module btree>\n  line 315, col 20 to line 315, col 45 of module btree: 374727\n\
-    \  |line 315, col 37 to line 315, col 45 of module btree: 2263503\n  ||line 77,\
-    \ col 17 to line 77, col 49 of module btree: 2263503\n  |||line 77, col 17 to\
-    \ line 77, col 28 of module btree: 2263503\n  |||line 77, col 33 to line 77, col\
-    \ 49 of module btree: 1544493\n  ||line 315, col 44 to line 315, col 44 of module\
-    \ btree: 2263503\n  |line 315, col 29 to line 315, col 33 of module btree: 374727\n\
-    End of statistics.\n2820091 states generated, 374727 distinct states found, 0\
-    \ states left on queue.\nThe depth of the complete state graph search is 38.\n\
-    The average outdegree of the complete state graph is 1 (minimum is 0, the maximum\
-    \ 28 and the 95th percentile is 1).\nFinished in 30s at (2026-08-02 08:57:16)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

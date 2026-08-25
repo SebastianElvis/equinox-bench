@@ -8,7 +8,7 @@ It also reports one focused confirmation experiment.
 
 \paragraph{RQ1 (Capability).}
 \emph{How capable are current AI agents at natural-language-to-TLA+ formalisation under semantic evaluation?}
-Pass@3 measures whether one of three attempts records an official pass.
+Pass@3 measures whether one of three attempts records an equivalence pass.
 Attempt-level check survival shows where the evidence for correctness decreases.
 
 \paragraph{RQ2 (Task characteristics).}
@@ -17,8 +17,9 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new executions, and which behaviour check rejects the outputs?}
-We run a focused confirmation experiment with one agent, Sol (Section~\ref{sec:experiment-shared}).
-The frozen cohort contains \RQThreeTasks{} tasks that have no baseline pass and that pass the strict behaviour-suitability control (Appendix~\ref{sec:appendix-rq3}).
+We run a focused experiment with one agent, Sol (\S\ref{sec:experiment-shared}).
+The experiment contains \RQThreeTasks{} tasks which Sol did not solve for prior experiments.
+For each task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new executions for each task and measure task recovery, outcome stability, and behaviour-check failures.
 
 \subsection{Shared experimental setup}
@@ -31,33 +32,22 @@ Each agent combines a model, an effort setting, and a harness.
 
 Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
-Pass@3 uses all \TaskCount{} planned groups for each agent.
-A group is solved when at least one attempt records an official pass.
-An attempt with an evaluator verdict is eligible; the attempt-level analysis excludes the \EvaluatorErrors{} attempts that report an evaluator infrastructure error.
-The task-group analysis retains their \GroupsWithEvaluatorErrors{} planned groups and records no success for an errored attempt.
-Thus, an infrastructure error is not a protocol failure and does not silently remove a task.
+We measure pass@3 i.e., a task passes a given gate when at least one attempt passes that gate.
 The executors set no temperature and expose no controlled sampling seed.
-Each record pins the task, submission, tools, evaluator image, and limits.
 
-\paragraph{Confirmation-experiment setup.}
-The confirmation experiment uses \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the strict evaluator.
-The frozen plan binds the task set, task packages, dataset metadata, evaluator image, and execution limits.
-
-\paragraph{Dataset construction.}
-Of the 118 packages that satisfy bounded execution (Section~\ref{sec:design-curation}), the evaluator construction excludes three (Appendix~\ref{sec:appendix-admission}).
-This yields the \TaskCount{} evaluation tasks.
-Every selection decision occurs before an agent run.
+For RQ3, we use \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the strict evaluator for the experiment, to stress test the capability for formalisation driven by AI agents.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).
 A 20,000,000-token safety ceiling stops an abnormal generation.
-It is not an evaluation threshold.
 Each TLA+ tool and scoring container receives 8 CPUs and 16\,GB of memory.
 A generation timeout, tool limit, or invalid submission remains a failed attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy).
 
 \paragraph{Measures.}
-An official pass satisfies all five benchmark checks.
+An equivalence pass satisfies all five benchmark checks.
 We report each agent separately and do not pool them into one capability rate.
 Attempt-level check survival uses eligible attempts.
 All point estimates are descriptive statistics for this fixed benchmark.
-We report no confidence interval or significance test.
+Each pass@3 value carries a 95\% Wilson interval over the \TaskCount{} planned task groups.
+The interval states the sampling uncertainty of one rate.
+We run no significance test between agents.

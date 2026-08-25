@@ -28,14 +28,9 @@ from ..task_package import (
 #: The manifest fields that an offline agent may observe. A task declares only
 #: some of them, so an absent field stays absent.
 PUBLIC_INTERFACE_FIELDS = (
-    "schema_version",
-    "prompt_version",
-    "constants",
     "configurations",
     "allowed_modules",
     "has_liveness",
-    "has_fault_model",
-    "multiphase",
 )
 
 

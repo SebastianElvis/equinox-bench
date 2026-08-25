@@ -18,6 +18,7 @@ from pathlib import Path, PurePosixPath
 import yaml
 
 from tla_agent_bench.io import load_model
+from tla_agent_bench.dataset import PropertyName
 from tla_agent_bench.models import (
     CATEGORY_LABELS,
     DatasetPropertyState,
@@ -28,8 +29,7 @@ from tla_agent_bench.task_package import (
     SOURCE_ADAPTER,
     task_manifests,
 )
-
-from .build_metadata import ROOT
+from .build_metadata import ROOT, derive_properties
 
 
 #: The table drops this prefix, and the caption states the rule once.
@@ -151,6 +151,7 @@ def collect_packages(root: Path = ROOT) -> list[PackageRow]:
     for manifest in manifests:
         task = load_model(manifest, TaskSpec)
         task_root = manifest.parent.parent
+        properties = derive_properties(task_root, task)
         adapter_path = task_root / SOURCE_ADAPTER
         behavior_path = task_root / BEHAVIOR_CONFIG
         adapter = (
@@ -159,19 +160,24 @@ def collect_packages(root: Path = ROOT) -> list[PackageRow]:
             else None
         )
         bounded = (
-            task.dataset_properties.bounded_execution
+            properties[PropertyName.BOUNDED_EXECUTION].state
+            is DatasetPropertyState.SATISFIED
+        )
+        source_ready = (
+            properties[PropertyName.SOURCE_RECORD].state
             is DatasetPropertyState.SATISFIED
         )
         task_definition_ready = (
-            task.dataset_properties.task_definition
+            properties[PropertyName.TASK_DEFINITION].state
             is DatasetPropertyState.SATISFIED
         )
         behavior_suitability_failed = (
-            task.dataset_properties.bounded_behavior_comparison
+            properties[PropertyName.BOUNDED_BEHAVIOR_COMPARISON].state
             is DatasetPropertyState.NOT_SATISFIED
         )
         scored = bool(
-            bounded
+            source_ready
+            and bounded
             and task_definition_ready
             and not behavior_suitability_failed
             and behavior_path.is_file()

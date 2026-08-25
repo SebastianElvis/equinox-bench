@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import tempfile
+import yaml
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Literal, Mapping, Sequence
@@ -28,22 +29,28 @@ from .probe import (
 from ..io import load_model
 from ..models import (
     Identifier,
+    InterfaceRecord,
     ModuleIdentifier,
     ProcessResult,
     StateIdentifier,
     StrictModel,
     TaskSpec,
 )
-from ..task_package import package_root_from_manifest
+from ..task_package import (
+    SOURCE_ADAPTER,
+    TASK_INTERFACE,
+    TASK_MANIFEST,
+    package_root_from_manifest,
+)
 from ..scored_profile import SCORED_EVALUATOR_PROFILE
-from tla.trace_basis import (
+from tla_toolkit.trace_basis import (
     RawGraph,
     parse_dot_graph,
 )
-from tla.semantics import Module, read_module
-from tla.signatures import parse_module_interface, strip_comments
-from tla.toolchain import sany_succeeded
-from tla.trace_inclusion import observable_trace_inclusion
+from tla_toolkit.semantics import Module, read_module
+from tla_toolkit.signatures import parse_module_interface, strip_comments
+from tla_toolkit.toolchain import sany_succeeded
+from tla_toolkit.trace_inclusion import observable_trace_inclusion
 
 
 _CFG_DIRECTIVE = re.compile(
@@ -231,7 +238,6 @@ class ModuleScopedOperatorOverride(StrictModel):
 class ObservableBehaviorContract(StrictModel):
     """Projection contract for finite task behavior comparison."""
 
-    schema_version: Literal["1.0"] = "1.0"
     source_module: ModuleIdentifier
     wrapper_module: ModuleIdentifier = "Solution"
     constants: list[Identifier] = Field(default_factory=list)
@@ -797,6 +803,7 @@ class ObservableBehaviorContract(StrictModel):
             )
         return self
 
+
     def source_variable_names(self) -> list[StateIdentifier]:
         """Return the source names behind the public candidate aliases."""
 
@@ -805,6 +812,24 @@ class ObservableBehaviorContract(StrictModel):
             if self.source_variables
             else list(self.variables)
         )
+
+
+def load_behavior_contract(
+    task_root: Path,
+    contract_path: Path | None = None,
+) -> ObservableBehaviorContract:
+    """Load the adapter and derive its public names from the interface."""
+
+    interface = load_model(task_root / TASK_INTERFACE, InterfaceRecord)
+    task = load_model(task_root / TASK_MANIFEST, TaskSpec)
+    path = contract_path or task_root / SOURCE_ADAPTER
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("source adapter must be a mapping")
+    raw.setdefault("source_module", PurePosixPath(task.source_record.root).stem)
+    raw.setdefault("constants", interface.constants)
+    raw.setdefault("variables", interface.variables)
+    return ObservableBehaviorContract.model_validate(raw)
 
 
 def extract_constant_config(finite_config: str) -> str:
@@ -2377,7 +2402,7 @@ def evaluate_task_behavior(
     attestation = _jar_attestation(toolchain)
     contract_file = _safe_package_file(contract_path, root, label="contract")
     config_file = _safe_package_file(finite_config_path, root, label="finite config")
-    contract = load_model(contract_file, ObservableBehaviorContract)
+    contract = load_behavior_contract(root, contract_file)
     validate_symmetry_config(
         config_file.read_text(encoding="utf-8"),
         contract,

@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: hazmat-secret-store-recovery
-prompt_version: '1.2'
 split: unassigned
-domain: concurrent
 category: concurrent_transactions_misc
 source_record:
-  source_id: imported-source
-  lineage: hazmat-secret-store-recovery
   repository: https://github.com/dredozubov/hazmat
   commit: 34e57a3e5ab3edad462a70b191c5032832c2d206
   root: tla/MC_SecretStoreRecovery.tla
@@ -15,49 +10,23 @@ source_record:
   documents:
   - README.md
   - tla/README.md
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: MIT
     url: https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/LICENSE
     source_path: LICENSE
 local_files:
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: e7a9a3c2f46642113f8889d8c80cee9b7e48cec8260a757cb5417214e95e426e
-- source_id: primary
-  role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: 20836c477dffe60698cea50a583c62b0938169f9b94150b6636cbd4c41f37e72
-- source_id: primary
-  role: config
-  source_path: tla/MC_SecretStoreRecovery.cfg
-  local_path: upstream/tla/MC_SecretStoreRecovery.cfg
+- source_path: tla/MC_SecretStoreRecovery.cfg
   sha256: 3bc44ba9c311dd07a83457628c97eeaa7544babe9a49cefaa8d051c5ed8647d2
-- source_id: primary
-  role: root
-  source_path: tla/MC_SecretStoreRecovery.tla
-  local_path: upstream/tla/MC_SecretStoreRecovery.tla
+- source_path: tla/MC_SecretStoreRecovery.tla
   sha256: 4d364536235dfc06b0b925a7f459fde565570369fb9bd64c494deb8814be5a4e
-- source_id: primary
-  role: document
-  source_path: tla/README.md
-  local_path: upstream/tla/README.md
+- source_path: tla/README.md
   sha256: adc3af9829f3e6a9c95d62bd243516edc125d686ee5d6634772d1724c5c10628
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 allowed_modules:
 - TLC
 curator_status: prompt_ready
-notes: Application credential crash recovery; taxonomy substitute.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

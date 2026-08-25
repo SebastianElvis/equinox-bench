@@ -1,24 +1,5 @@
-schema_version: '1.0'
-source_module: CowBtreeCrash
-wrapper_module: Solution
-constants:
-- Key
-- Data
-- LBA
-- MetaSlots
-- MaxTxn
-- NONE
-variables:
-- V1
-- V2
-- V3
-- V4
-- V5
-init_operator: Init
-next_operator: Next
 source_state_constraint: StateConstraint
 wrapper_state_constraint: O3
-allow_stuttering: true
 source_variables:
   truth: V1
   durable: V2

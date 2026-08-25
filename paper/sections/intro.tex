@@ -22,7 +22,7 @@ A specification denotes a set of behaviours, so it must contain the complete tra
 One omitted action removes a required execution.
 One extra action admits behaviour that the protocol forbids.
 Any single run can miss either fault.
-An acceptance criterion must therefore decide the transition relation, and not a sample of it.
+An acceptance criterion must therefore check the complete transition relation and not a sample of it.
 Current natural-language-to-TLA+ benchmarks check syntax, execution, or selected properties~\citep{bisharat2026tlaplus,spencer2026tlaprover,
 bisharat2026tlabench,cao2025informal}, so their criteria can accept a nontrivial module for a different protocol (Table~\ref{tab:benchmark-comparison}).
 This mismatch extends beyond a single score: a leaderboard or a training loop that rewards execution can reward a wrong specification.
@@ -30,13 +30,16 @@ The limited pool of public TLA+ modules creates a second concern: a model can ha
 An evaluation must report how it handles that risk.
 
 \paragraph{The EQUINOX benchmark (\S\ref{sec:design-evaluation}).}
-EQUINOX closes the criterion gap with two-way equivalence, an established idea in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}, applied to executable transition systems (Figure~\ref{fig:architecture}).
+EQUINOX closes the criterion gap by applying bounded trace equivalence, an established technique in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,
+thakur2025clever}, to executable transition systems (Figure~\ref{fig:architecture}).
 Let \Ssrc{} and \Sout{} be the behaviours of a hidden source module and an agent output over the declared observable variables at one finite scope.
 The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted behaviour and \(\Sout\subseteq\Ssrc\) for extra behaviour.
 It accepts only when both inclusions hold.
 A private evaluator applies this criterion after the agent session ends, so the reference never enters the generation environment.
-Our contribution is the integration of this criterion with a source-grounded task set.
+This paper makes three contributions.
+It defines bounded trace equivalence as an acceptance criterion for TLA+.
+It builds \TaskCount{} tasks from published modules that stay hidden from the agent.
+It evaluates four AI agents on those tasks.
 
 \paragraph{Dataset construction (\S\ref{sec:design-curation}).}
 EQUINOX contains \TaskCount{} tasks built from published executable modules.
@@ -45,22 +48,21 @@ The published module and all source-name mappings remain hidden.
 The construction records source provenance and reports a contamination proxy instead of claiming that public sources are unseen.
 
 \paragraph{Evaluation (\S\ref{sec:setup}).}
-We run a controlled study of four agents with three attempts on each of the \TaskCount{} tasks.
+We evaluate four agents with three attempts on each of the \TaskCount{} tasks.
 Each agent combines a model, an effort setting, and a harness, so the study measures complete agents and not isolated models.
 Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\% across the four agents.
-Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded equivalence accepts only \EquivalenceRate\%.
+Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
 Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all four solve \TasksSolvedByFourAgents{}, and no agent solves the other \NeverPassTasks{}.
-Repeated attempts do not recover the failures.
-Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirmationAttempts{} new executions, and no task recovers in the \RQThreeConfirmationRuns{} executions.
+Repeated attempts by one agent do not recover the failures.
+Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirmationAttempts{} new Sol executions, and no task recovers in the \RQThreeConfirmationRuns{} executions.
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other work can reproduce and extend the study.
 
-\begin{minipage}{\textwidth}
 \paragraph{Findings.}
 The results support three conclusions.
-First, execution is an inadequate acceptance criterion: an executable, nontrivial module is weak evidence of a correct formalisation.
-Second, the difficulty is shared: the agents succeed and fail on substantially overlapping task sets.
-The never-solved tasks mark a boundary that all four agents share.
-Third, the remaining failures mark a capability gap: \RQThreeConfirmationAttempts{} further executions of each selected failure recover no task.
-More attempts alone therefore do not close the gap, because the agents repeat the same modelling error rather than sample around it.
-\end{minipage}
+First, execution is necessary but not sufficient for successful formalisation.
+An executable, nontrivial module is weak evidence of a correct formalisation.
+Second, different agents reach a similar capability boundary.
+They succeed and fail on substantially overlapping task sets.
+Third, more attempts do not resolve modelling errors.
+Sol recovers no selected task in \RQThreeConfirmationAttempts{} further executions per task, which shows a capability gap for frontier AI agents on formalising protocols.

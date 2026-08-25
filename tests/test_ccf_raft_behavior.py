@@ -4,6 +4,7 @@ from pathlib import Path
 
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.tla.behavior import (
+    load_behavior_contract,
     ObservableBehaviorContract,
     extract_constant_config,
 )
@@ -17,9 +18,7 @@ SOURCE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
 
 def test_ccf_behavior_contract_covers_the_complete_checker_state() -> None:
     task, result = validate_intake_task(PACKAGE / "hidden-eval-data/manifest.yaml")
-    contract = load_model(
-        PACKAGE / "hidden-eval-data/source-adapter.yaml", ObservableBehaviorContract
-    )
+    contract = load_behavior_contract(PACKAGE)
 
     assert task.task_id == "ccf-raft-model-checking"
     assert result["prompt_verified"] is True
@@ -28,7 +27,7 @@ def test_ccf_behavior_contract_covers_the_complete_checker_state() -> None:
     assert contract.next_operator == "Next"
     assert contract.shared_scope_module == "CCFRaftBehaviorScope"
     assert contract.shared_scope_state_constraint == "StateConstraint"
-    assert contract.variables == [
+    assert set(contract.variables) == {
         "preVoteStatus",
         "messages",
         "configurations",
@@ -44,7 +43,7 @@ def test_ccf_behavior_contract_covers_the_complete_checker_state() -> None:
         "votesGranted",
         "sentIndex",
         "matchIndex",
-    ]
+    }
 
 
 def test_ccf_behavior_scope_is_one_node_and_preserves_source_modules() -> None:

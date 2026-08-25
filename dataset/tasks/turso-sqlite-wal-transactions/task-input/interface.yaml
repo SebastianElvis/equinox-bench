@@ -1,29 +1,26 @@
-schema_version: '1.0'
-task_id: turso-sqlite-wal-transactions
-interface:
-  constants:
-  - Connections
-  - MaxVersion
-  - NoWriter
-  variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  actions:
-  - A1(c)
-  - A2(c)
-  - A3(c)
-  - A4(c)
-  - A5(c)
-  - A6(c)
-  - A7(c)
-  operators:
-  - Init
-  - Next
-  - O2
-  - O3
-  - O4
-  - O5
-  - O6
-  - Spec
+constants:
+- Connections
+- MaxVersion
+- NoWriter
+variables:
+- V1
+- V2
+- V3
+- V4
+actions:
+- A1(c)
+- A2(c)
+- A3(c)
+- A4(c)
+- A5(c)
+- A6(c)
+- A7(c)
+operators:
+- Init
+- Next
+- O2
+- O3
+- O4
+- O5
+- O6
+- Spec

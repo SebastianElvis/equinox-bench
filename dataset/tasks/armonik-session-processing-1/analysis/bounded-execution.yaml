@@ -1,233 +1,27 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
-  curator_model_sha256: 8b57c2039f156843d820bdbcc6514492697def6c6a613102c7f2ec62b83634a8
-  interface_sha256: ec645cd29c715924a6a9aa75d93063fb82f0058864d5f8cd0476dfe3302807c9
-  source_record_sha256: 8a9e39210745e7108a09db13c794f8dfc14c31550fa94b182dc820168d8c01f5
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+  source_record_sha256: 85c2dea47455a24e3e783e138e67baecdb255f052c1606f9580632b9f5257acf
+  interface_sha256: ef00be76bb38f529dc4a024a2d924a25ddd7fca3956f6fd78c2f012d9ae09efa
+  curator_model_sha256: 11e8819db66d991501f8e021ae660723e85202bec51f65d048623c54362fef95
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - analysis/model/SessionProcessing1_mc.cfg
   max_heap_mb: 10240
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    AbortSessions: 404
-    CloseSessions: 675
-    DeleteSessions: 169
-    OpenSessions: 224
-    PauseSessions: 181
-    PurgeSessions: 169
-    ResumeSessions: 175
-    Terminating: 362
+parsing:
+- entry_module: SessionProcessing1.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - AbortSessions
-  - CloseSessions
-  - DeleteSessions
-  - OpenSessions
-  - PauseSessions
-  - PurgeSessions
-  - ResumeSessions
-  - Terminating
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 8
-    constants: 1
-    operators: 22
-    variables: 1
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.32697516586631536
-  exhaustive: true
   exit_code: 0
+- entry_module: SessionProcessing1_mc.tla
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SessionProcessing1.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/SessionStates.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module SessionStates
-
-    Semantic processing of module SessionProcessing1
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.32697516586631536
-  entry_module: SessionProcessing1.tla
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: analysis/model/SessionProcessing1_mc.tla
+  config: analysis/model/SessionProcessing1_mc.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SessionProcessing1.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/SessionStates.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module SessionStates
-
-    Semantic processing of module SessionProcessing1
-
-    '
-  timed_out: false
-  violation: null
-- action_counts: {}
-  distinct_states: null
-  duration_seconds: 0.2407226669602096
-  entry_module: SessionProcessing1_mc.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SessionProcessing1_mc.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/SessionProcessing1.tla
-
-    Parsing file <work>/DenumerableSets.tla
-
-    Parsing file <work>/Functions.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Folds.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/SessionStates.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Folds
-
-    Semantic processing of module Functions
-
-    Semantic processing of module DenumerableSets
-
-    Semantic processing of module SessionStates
-
-    Semantic processing of module SessionProcessing1
-
-    Semantic processing of module SessionProcessing1_mc
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 11
-  has_source_config: true
-  prompt_verified: true
-  task_id: armonik-session-processing-1
-  valid: true
-task_id: armonik-session-processing-1
-tlc:
-- action_counts:
+  states_found: 2232
+  distinct_states: 343
+  action_counts:
     AbortSessions: 404
     CloseSessions: 675
     DeleteSessions: 169
@@ -237,71 +31,4 @@ tlc:
     PurgeSessions: 169
     ResumeSessions: 175
     Terminating: 362
-  attempted: true
-  config: analysis/model/SessionProcessing1_mc.cfg
-  distinct_states: 343
-  duration_seconds: 1.383543208008632
-  entry_module: analysis/model/SessionProcessing1_mc.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 2232
-  stderr_tail: ''
-  stdout_tail: "sionProcessing1: 2896\n  |line 96, col 13 to line 96, col 14 of module\
-    \ SessionProcessing1: 2896\n  line 96, col 19 to line 96, col 82 of module SessionProcessing1:\
-    \ 3209\n  |line 96, col 19 to line 96, col 19 of module SessionProcessing1: 2534\n\
-    \  |line 96, col 31 to line 96, col 82 of module SessionProcessing1: 2534\n  ||line\
-    \ 96, col 37 to line 96, col 82 of module SessionProcessing1: 2534\n  |||line\
-    \ 96, col 38 to line 96, col 50 of module SessionProcessing1: 2534\n  ||||line\
-    \ 40, col 20 to line 40, col 68 of module SessionStates: 2534\n  |||||line 40,\
-    \ col 36 to line 40, col 67 of module SessionStates: 7602\n  |||||line 40, col\
-    \ 27 to line 40, col 33 of module SessionStates: 2534\n  |||line 96, col 53 to\
-    \ line 96, col 65 of module SessionProcessing1: 2534\n  ||||line 41, col 20 to\
-    \ line 41, col 68 of module SessionStates: 2534\n  |||||line 41, col 36 to line\
-    \ 41, col 67 of module SessionStates: 7602\n  |||||line 41, col 27 to line 41,\
-    \ col 33 of module SessionStates: 2534\n  |||line 96, col 68 to line 96, col 81\
-    \ of module SessionProcessing1: 2534\n  ||||line 42, col 20 to line 42, col 69\
-    \ of module SessionStates: 2534\n  |||||line 42, col 36 to line 42, col 68 of\
-    \ module SessionStates: 7602\n  |||||line 42, col 27 to line 42, col 33 of module\
-    \ SessionStates: 2534\n  line 97, col 8 to line 98, col 79 of module SessionProcessing1:\
-    \ 675\n<PurgeSessions line 105, col 1 to line 105, col 16 of module SessionProcessing1>:\
-    \ 69:169\n  line 106, col 8 to line 106, col 14 of module SessionProcessing1:\
-    \ 3065\n  |line 106, col 8 to line 106, col 8 of module SessionProcessing1: 2896\n\
-    \  |line 106, col 13 to line 106, col 14 of module SessionProcessing1: 2896\n\
-    \  line 106, col 19 to line 106, col 43 of module SessionProcessing1: 2703\n \
-    \ |line 106, col 19 to line 106, col 19 of module SessionProcessing1: 2534\n \
-    \ |line 106, col 31 to line 106, col 43 of module SessionProcessing1: 2534\n \
-    \ ||line 43, col 20 to line 43, col 68 of module SessionStates: 2534\n  |||line\
-    \ 43, col 36 to line 43, col 67 of module SessionStates: 7602\n  |||line 43, col\
-    \ 27 to line 43, col 33 of module SessionStates: 2534\n  line 107, col 8 to line\
-    \ 108, col 79 of module SessionProcessing1: 169\n<DeleteSessions line 116, col\
-    \ 1 to line 116, col 17 of module SessionProcessing1>: 104:169\n  line 117, col\
-    \ 8 to line 117, col 14 of module SessionProcessing1: 3065\n  |line 117, col 8\
-    \ to line 117, col 8 of module SessionProcessing1: 2896\n  |line 117, col 13 to\
-    \ line 117, col 14 of module SessionProcessing1: 2896\n  line 117, col 19 to line\
-    \ 117, col 43 of module SessionProcessing1: 2703\n  |line 117, col 19 to line\
-    \ 117, col 19 of module SessionProcessing1: 2534\n  |line 117, col 31 to line\
-    \ 117, col 43 of module SessionProcessing1: 2534\n  ||line 44, col 20 to line\
-    \ 44, col 68 of module SessionStates: 2534\n  |||line 44, col 36 to line 44, col\
-    \ 67 of module SessionStates: 7602\n  |||line 44, col 27 to line 44, col 33 of\
-    \ module SessionStates: 2534\n  line 118, col 8 to line 119, col 80 of module\
-    \ SessionProcessing1: 169\n<Terminating line 125, col 1 to line 125, col 11 of\
-    \ module SessionProcessing1>: 0:362\n  line 126, col 5 to line 126, col 18 of\
-    \ module SessionProcessing1: 362\n<TypeOk line 35, col 1 to line 35, col 6 of\
-    \ module SessionProcessing1>\n  line 36, col 5 to line 36, col 42 of module SessionProcessing1:\
-    \ 343\n  |line 36, col 5 to line 36, col 16 of module SessionProcessing1: 343\n\
-    \  |line 36, col 22 to line 36, col 42 of module SessionProcessing1: 343\n  ||line\
-    \ 36, col 23 to line 36, col 29 of module SessionProcessing1: 343\n  ||line 36,\
-    \ col 34 to line 36, col 41 of module SessionProcessing1: 343\n  |||line 28, col\
-    \ 1 to line 28, col 22 of module SessionProcessing1: 120484\n  |||line 28, col\
-    \ 1 to line 28, col 22 of module SessionProcessing1: 201682\nEnd of statistics.\n\
-    2232 states generated, 343 distinct states found, 0 states left on queue.\nThe\
-    \ depth of the complete state graph search is 7.\nThe average outdegree of the\
-    \ complete state graph is 1 (minimum is 0, the maximum 21 and the 95th percentile\
-    \ is 3).\nFinished in 01s at (2026-08-02 09:47:25)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

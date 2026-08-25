@@ -23,7 +23,7 @@ from typing import Any
 
 import yaml
 
-from tla.semantics import SemanticsUnavailable, read_module
+from tla_toolkit.semantics import SemanticsUnavailable, read_module
 from tla_agent_bench.intake import validate_intake_task
 from tla_agent_bench.models import InterfaceRecord
 from tla_agent_bench.task_package import SOURCE_ADAPTER, TASK_MANIFEST
@@ -163,9 +163,8 @@ def _candidate_behavior_operators(package_root: Path) -> set[str]:
     if not isinstance(raw, dict):
         return set()
     operators = {
-        str(raw[field])
-        for field in ("init_operator", "next_operator")
-        if isinstance(raw.get(field), str) and raw[field]
+        str(raw.get("init_operator", "Init")),
+        str(raw.get("next_operator", "Next")),
     }
     if any(not _is_declarable(name) for name in operators):
         raise ValueError("candidate behavior operators must be identifiers")
@@ -297,20 +296,18 @@ def derive_interface(package_root: Path) -> tuple[dict[str, Any], list[str]]:
         notes.append("the root module defines no " + ", ".join(f"`{n}`" for n in missing))
 
     record = {
-        "schema_version": "1.0",
-        "task_id": task.task_id,
-        "interface": {
-            "constants": sorted(module.constants),
-            "variables": sorted(
-                alias
-                for alias in (
-                    public("variables", name) for name in module.variables
-                )
-                if alias is not None
-            ),
-            "actions": sorted(actions),
-            "operators": sorted(set(operators)),
-        },
+        "constants": sorted(module.constants),
+        "variables": sorted(
+            alias
+            for alias in (
+                public("variables", name) for name in module.variables
+            )
+            if alias is not None
+        ),
+        "actions": sorted(actions),
+        "operators": sorted(set(operators)),
     }
-    InterfaceRecord.model_validate(record)
-    return record, notes
+    compact = InterfaceRecord.model_validate(record).model_dump(
+        exclude_defaults=True
+    )
+    return compact, notes

@@ -137,7 +137,7 @@ def _default_criteria(task_root: Path) -> str:
         interface_text = (
             "`task-input/interface.yaml`"
             if interface.is_file()
-            else "the observable declaration in the hidden manifest"
+            else "the missing public interface"
         )
         return (
             "The scored `task-input/prompt.md` is the authoritative "

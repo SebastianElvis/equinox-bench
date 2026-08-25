@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: cigarette-smokers-synchronization
-prompt_version: '1.4'
 split: unassigned
-domain: concurrent
 category: scheduling_work_stealing_barriers
 source_record:
-  source_id: imported-source
-  lineage: cigarette-smokers-synchronization
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/CigaretteSmokers/APCigaretteSmokers.tla
@@ -14,43 +9,21 @@ source_record:
   - specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   documents:
   - specifications/CigaretteSmokers/README.md
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: config
-  source_path: specifications/CigaretteSmokers/APCigaretteSmokers.cfg
-  local_path: upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg
+- source_path: specifications/CigaretteSmokers/APCigaretteSmokers.cfg
   sha256: e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83
-- role: root
-  source_path: specifications/CigaretteSmokers/APCigaretteSmokers.tla
-  local_path: upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla
+- source_path: specifications/CigaretteSmokers/APCigaretteSmokers.tla
   sha256: 80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0
-- role: dependency
-  source_path: specifications/CigaretteSmokers/CigaretteSmokers.tla
-  local_path: upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla
+- source_path: specifications/CigaretteSmokers/CigaretteSmokers.tla
   sha256: c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51
-- role: document
-  source_path: specifications/CigaretteSmokers/README.md
-  local_path: upstream/specifications/CigaretteSmokers/README.md
+- source_path: specifications/CigaretteSmokers/README.md
   sha256: 5315196b31bb2d2f8ea167263559cce0b941d4c781432356f3b1cddb083b9fb1
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Candidate source imported byte-for-byte from the pinned TLA+ Examples dataset. The structured prompt
-  covers offers, smoking transitions, fairness, the concrete checker constants, and the complete observable
-  API.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

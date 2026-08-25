@@ -157,7 +157,7 @@ def test_committed_interface_reaches_the_agent(tmp_path: Path) -> None:
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
     committed = yaml.safe_load((task / "task-input/interface.yaml").read_text())
-    assert interface["observable"] == committed["interface"]
+    assert interface["observable"] == committed
     # The manifest declares this field, so the agent receives it.
     assert interface["allowed_modules"] == ["FiniteSets", "TLC"]
     # The manifest declares none of these, so the agent receives none of them.

@@ -1,0 +1,95 @@
+#!/bin/sh
+# Build the paper submission archive.
+#
+# The archive holds the paper, the dataset, the analysis code, and the
+# public records. It omits three kinds of file: what a reviewer can rebuild
+# or refetch, what only a contributor needs, and what must stay private.
+set -eu
+
+destination="${1:-artifact.zip}"
+limit_mb="${ARTIFACT_LIMIT_MB:-50}"
+
+root="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+cd "$root"
+
+if ! command -v zip >/dev/null 2>&1; then
+  echo "build-artifact: zip is not installed" >&2
+  exit 1
+fi
+
+case "$destination" in
+  /*) output="$destination" ;;
+  *) output="$root/$destination" ;;
+esac
+
+rm -f "$output"
+
+# Private. `zip -r` follows a symlink and stores what it points to, so
+# `results/` would pack the whole raw campaign repository: prompts, event
+# text, logs, workspaces, and submitted bytes. `.context/` holds local
+# working notes. Never ship either one.
+private="results/ results/* results .context/ .context/* .context"
+
+# Rebuildable. Each command that rebuilds one is in REPRODUCE.md.
+#   *.jar, tools/  "scripts/fetch-tools" and "scripts/build-sany-shim".
+#   .venv          "uv sync --extra dev".
+#   caches         Python, pytest, and ruff caches.
+#   paper/main.*   LaTeX build files. The archive keeps main.pdf and main.bbl.
+rebuildable="*.jar tools/* .venv/* *__pycache__/* .pytest_cache/* \
+.ruff_cache/* *.egg-info/* build/* dist/* paper/main.log paper/main.aux \
+paper/main.fls paper/main.fdb_latexmk paper/main.out paper/main.blg"
+
+# Contributor-only. A reviewer reads README.md and REPRODUCE.md instead.
+#   AGENTS/CLAUDE      coding-agent instructions for this repository.
+#   docs/LIMITATIONS   the internal open-work list. The paper states the
+#                      limitations that a reader needs in
+#                      sections/limitations.tex.
+#   .github            the pull-request template.
+internal="AGENTS.md CLAUDE.md paper/AGENTS.md paper/CLAUDE.md \
+docs/LIMITATIONS.md .github/* .git/* */.git/*"
+
+# Noise. Upstream illustrations that no analysis reads, and editor or
+# operating-system files.
+noise="*.gif *.pptx *.DS_Store *.swp .idea/* .vscode/*"
+
+# Turn globbing off. Every pattern above is for the matcher inside zip, so
+# the shell must pass it through instead of expanding it against this
+# directory.
+set -f
+# shellcheck disable=SC2086
+zip -qr "$output" . \
+  -x $private $rebuildable $internal $noise "$(basename "$output")"
+set +f
+
+unzip -tqq "$output"
+
+# The exclusions above are the only guard against shipping private evidence,
+# so check the result rather than trusting the pattern list.
+leaked="$(unzip -Z1 "$output" | grep -E '^(results/|\.context/|\.git/)' || true)"
+if [ -n "$leaked" ]; then
+  echo "build-artifact: the archive holds private paths:" >&2
+  echo "$leaked" | head -20 >&2
+  rm -f "$output"
+  exit 1
+fi
+
+# A missing record set produces an archive that rebuilds no paper number.
+for required in paper/records/clean-evaluation-runs.json REPRODUCE.md; do
+  if ! unzip -Z1 "$output" | grep -qx "$required"; then
+    echo "build-artifact: the archive does not hold $required" >&2
+    rm -f "$output"
+    exit 1
+  fi
+done
+
+size_bytes="$(wc -c <"$output" | tr -d ' ')"
+limit_bytes="$((limit_mb * 1024 * 1024))"
+size_mb="$((size_bytes / 1048576))"
+
+if [ "$size_bytes" -gt "$limit_bytes" ]; then
+  echo "build-artifact: $output is ${size_mb} MB. The limit is ${limit_mb} MB." >&2
+  echo "build-artifact: remove more files, or raise ARTIFACT_LIMIT_MB." >&2
+  exit 1
+fi
+
+echo "build-artifact: wrote $output (${size_mb} MB)"

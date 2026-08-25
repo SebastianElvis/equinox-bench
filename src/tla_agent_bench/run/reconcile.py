@@ -351,20 +351,18 @@ def reconcile_scores(
 ) -> None:
     """Retry each unsettled score a bounded number of times."""
 
-    score_bindings: set[tuple[str, str, str]] = set()
+    score_bindings: set[tuple[str, str]] = set()
     if preserve_existing_plans:
         for configuration in configurations:
             plan = ScoredPlan.model_validate(
                 _read_json(configuration.root / "plan.json")
             )
             if plan.evaluator_profile_sha256 is not None:
-                assert plan.evaluator_rootfs_sha256 is not None
-                assert plan.evaluator_runtime_sha256 is not None
+                assert plan.evaluator_image is not None
                 score_bindings.add(
                     (
                         plan.evaluator_profile_sha256,
-                        plan.evaluator_rootfs_sha256,
-                        plan.evaluator_runtime_sha256,
+                        plan.evaluator_image,
                     )
                 )
     if len(score_bindings) > 1:
@@ -372,7 +370,7 @@ def reconcile_scores(
             "preserved plans use different evaluator score bindings"
         )
     if score_bindings:
-        profile_digest, expected_rootfs, expected_runtime = next(
+        profile_digest, expected_image = next(
             iter(score_bindings)
         )
         if profile_digest != scored_profile_sha256():
@@ -390,17 +388,12 @@ def reconcile_scores(
         (
             resolved_evaluator_image,
             code_digest,
-            rootfs_digest,
-            runtime_digest,
         ) = resolve_control_image(evaluator_image)
         if code_digest != evaluator_code_sha256(REPOSITORY):
             raise ValueError(
                 "the evaluator image code digest differs from the checkout"
             )
-        if (rootfs_digest, runtime_digest) != (
-            expected_rootfs,
-            expected_runtime,
-        ):
+        if resolved_evaluator_image != expected_image:
             raise ValueError(
                 "the evaluator image differs from the plan score binding"
             )

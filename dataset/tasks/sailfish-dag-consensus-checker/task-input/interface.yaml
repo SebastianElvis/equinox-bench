@@ -1,48 +1,45 @@
-schema_version: '1.0'
-task_id: sailfish-dag-consensus-checker
-interface:
-  constants:
-  - n1
-  - n2
-  - n3
-  - n4
-  variables:
-  - es
-  - log
-  - round
-  - vs
-  actions:
-  - byzantineNode(self)
-  - correctNode(self)
-  operators:
-  - Agreement
-  - Compatible(s1, s2)
-  - Done
-  - F
-  - GST
-  - Genesis
-  - Init
-  - IsBlocking(B)
-  - IsLeader(v)
-  - IsQuorum(Q)
-  - Leader(r)
-  - LeaderSchedule
-  - LeaderVertex(r)
-  - Linearize(dag, l)
-  - Liveness
-  - N
-  - Next
-  - NoLeaderVoteQuorum(r, vertices, add)
-  - Node(v)
-  - OrderSet(S)
-  - PreviousLeader(dag, r)
-  - ProcSet
-  - R
-  - Round(v)
-  - Spec
-  - StateConstraint
-  - Terminate
-  - TerminatingSpec
-  - TypeOK
-  - V
-  - dag
+constants:
+- n1
+- n2
+- n3
+- n4
+variables:
+- es
+- log
+- round
+- vs
+actions:
+- byzantineNode(self)
+- correctNode(self)
+operators:
+- Agreement
+- Compatible(s1, s2)
+- Done
+- F
+- GST
+- Genesis
+- Init
+- IsBlocking(B)
+- IsLeader(v)
+- IsQuorum(Q)
+- Leader(r)
+- LeaderSchedule
+- LeaderVertex(r)
+- Linearize(dag, l)
+- Liveness
+- N
+- Next
+- NoLeaderVoteQuorum(r, vertices, add)
+- Node(v)
+- OrderSet(S)
+- PreviousLeader(dag, r)
+- ProcSet
+- R
+- Round(v)
+- Spec
+- StateConstraint
+- Terminate
+- TerminatingSpec
+- TypeOK
+- V
+- dag

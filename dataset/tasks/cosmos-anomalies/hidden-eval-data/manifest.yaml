@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: cosmos-anomalies
-prompt_version: '1.5'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: cosmos-anomalies
   repository: https://github.com/tlaplus/azure-cosmos-tla
   commit: 2cfd1c34cd2937f8ba2344f9285936bbb793a4a4
   root: simple-model/AnomaliesCosmosDB.tla
@@ -15,7 +10,6 @@ source_record:
   documents:
   - README.md
   - simple-model/README.md
-  module_search_paths: []
   external_sources:
   - source_id: community-modules
     repository: https://github.com/tlaplus/CommunityModules
@@ -35,79 +29,36 @@ source_record:
     source_path: LICENSE
 local_files:
 - source_id: community-modules
-  role: external_license
   source_path: LICENSE
-  local_path: upstream/external/community-modules/LICENSE
   sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/FiniteSetsExt.tla
-  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
   sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Folds.tla
-  local_path: upstream/external/community-modules/modules/Folds.tla
   sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/Functions.tla
-  local_path: upstream/external/community-modules/modules/Functions.tla
   sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
 - source_id: community-modules
-  role: external_dependency
   source_path: modules/SequencesExt.tla
-  local_path: upstream/external/community-modules/modules/SequencesExt.tla
   sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: 27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0
-- source_id: primary
-  role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: f6cbe6d6d6716bdb0e9d3f6a1f5620734388ca65aa2c3e766bd9a7d8e0e16885
-- source_id: primary
-  role: config
-  source_path: simple-model/AnomaliesCosmosDB.cfg
-  local_path: upstream/simple-model/AnomaliesCosmosDB.cfg
+- source_path: simple-model/AnomaliesCosmosDB.cfg
   sha256: b138ad214a2c5a545eee02689d6e003c603e851e84916f260609e64615aeabd9
-- source_id: primary
-  role: root
-  source_path: simple-model/AnomaliesCosmosDB.tla
-  local_path: upstream/simple-model/AnomaliesCosmosDB.tla
+- source_path: simple-model/AnomaliesCosmosDB.tla
   sha256: a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43
-- source_id: primary
-  role: dependency
-  source_path: simple-model/CosmosDB.tla
-  local_path: upstream/simple-model/CosmosDB.tla
+- source_path: simple-model/CosmosDB.tla
   sha256: 0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826
-- source_id: primary
-  role: dependency
-  source_path: simple-model/CosmosDBProps.tla
-  local_path: upstream/simple-model/CosmosDBProps.tla
+- source_path: simple-model/CosmosDBProps.tla
   sha256: d9ff461b1ae956f2288c1afd446521540326c1adf54c72525c7a50a211e32b8d
-- source_id: primary
-  role: dependency
-  source_path: simple-model/CosmosDBWithAllReads.tla
-  local_path: upstream/simple-model/CosmosDBWithAllReads.tla
+- source_path: simple-model/CosmosDBWithAllReads.tla
   sha256: b9998528a8165c99ee2723c586eb57082acefc3f46b0de8afb8dd267b444fe3a
-- source_id: primary
-  role: document
-  source_path: simple-model/README.md
-  local_path: upstream/simple-model/README.md
+- source_path: simple-model/README.md
   sha256: 87789fda3bf9c5a5ff9184180509f0d42ef8f2639835f8f03e6e97562862f4c5
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Primary source configuration completed under the pinned TLC toolchain; prompt awaits prose audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

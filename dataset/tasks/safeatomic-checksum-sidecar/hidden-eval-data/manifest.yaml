@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: safeatomic-checksum-sidecar
-prompt_version: '1.3'
 split: unassigned
-domain: concurrent
 category: persistent_recoverable_concurrency
 source_record:
-  source_id: imported-source
-  lineage: safeatomic-checksum-sidecar
   repository: https://github.com/deepcausa/safeatomic
   commit: 4905a74334eb7fd0c93e292866d754047718f010
   root: formal/SafeAtomicChecksum.tla
@@ -14,44 +9,19 @@ source_record:
   - formal/SafeAtomicChecksum.cfg
   documents:
   - formal/README.md
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: MIT
     url: https://github.com/deepcausa/safeatomic/blob/4905a74334eb7fd0c93e292866d754047718f010/LICENSE
     source_path: LICENSE
 local_files:
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: 7eb2f34f8964b91b771e628765b1f0d24da840b97454291abab9e1a5b80ca3d9
-- source_id: primary
-  role: document
-  source_path: formal/README.md
-  local_path: upstream/formal/README.md
+- source_path: formal/README.md
   sha256: b3b793f8e1660eb24388be089def9967078871bbf6d3397679c29a21d388654d
-- source_id: primary
-  role: config
-  source_path: formal/SafeAtomicChecksum.cfg
-  local_path: upstream/formal/SafeAtomicChecksum.cfg
+- source_path: formal/SafeAtomicChecksum.cfg
   sha256: b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3
-- source_id: primary
-  role: root
-  source_path: formal/SafeAtomicChecksum.tla
-  local_path: upstream/formal/SafeAtomicChecksum.tla
+- source_path: formal/SafeAtomicChecksum.tla
   sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
-curator_status: prompt_ready
-notes: Checksum-sidecar write and verification protocol with an exact finite TLC configuration and four
-  source invariants. This task is the checksum integrity lineage, separate from the atomic visibility
-  lineage.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
+curator_status: prompt_ready

@@ -1,212 +1,26 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: a18a64ac5d305b43351dd35ad43495716297c205ec5a492c8d89e9930f24a755
+  interface_sha256: ba79ffa3608adad48f277b391c64c1b74d3a7bb9871d81a656d3fb1d5220ddec
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 5a25a65903daed4eaa17acc26a555b815b80458059adb7a1c82f6b5d3452139d
-  source_record_sha256: 462ed12b96337f4ca0fccd932dbdee45ee81093dfc3454f728a9e23295b161f8
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - models/03-distributed-systems/vector-clocks/VectorClocks.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Put: 462402
-    Receive: 0
-    Send: 564612
-  passed: null
-  reason: required_actions_not_reported
-  required_actions: &id001
-  - Put
-  - Receive
-  - Send
-  unreported_actions:
-  - Receive
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: VectorClocks.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 3
-    constants: 3
-    operators: 11
-    variables: 3
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.3273762499447912
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+  config: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/VectorClocks.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module VectorClocks
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.3273762499447912
-  entry_module: VectorClocks.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/VectorClocks.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module VectorClocks
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: pduarte-vector-clocks
-  valid: true
-task_id: pduarte-vector-clocks
-tlc:
-- action_counts:
+  states_found: 1413835
+  distinct_states: 563212
+  action_counts:
     Init: 1
     Next: 386820
     Put: 462402
     Send: 564612
-  attempted: true
-  config: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
-  distinct_states: 563212
-  duration_seconds: 11.165297291008756
-  entry_module: models/03-distributed-systems/vector-clocks/VectorClocks.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 1413835
-  stderr_tail: ''
-  stdout_tail: "eck all reachable states\n  because two distinct states had the same\
-    \ fingerprint:\n  calculated (optimistic):  val = 2.6E-8\n  based on the actual\
-    \ fingerprints:  val = 3.2E-8\nThe coverage statistics at 2026-08-02 09:17:17\n\
-    <Init line 18, col 1 to line 18, col 4 of module VectorClocks>: 1:1\n  line 19,\
-    \ col 5 to line 21, col 19 of module VectorClocks: 1\n<Put line 25, col 1 to line\
-    \ 25, col 6 of module VectorClocks>: 195657:462402\n  line 26, col 8 to line 26,\
-    \ col 17 of module VectorClocks: 2152038\n  |line 26, col 8 to line 26, col 8\
-    \ of module VectorClocks: 1689636\n  |line 26, col 14 to line 26, col 17 of module\
-    \ VectorClocks: 1689636\n  line 27, col 8 to line 27, col 26 of module VectorClocks:\
-    \ 462402\n  |line 27, col 8 to line 27, col 15 of module VectorClocks: 1689636\n\
-    \  |line 27, col 19 to line 27, col 26 of module VectorClocks: 1689636\n  line\
-    \ 28, col 8 to line 28, col 20 of module VectorClocks: 462402\n  line 29, col\
-    \ 8 to line 29, col 40 of module VectorClocks: 462402\n  line 30, col 8 to line\
-    \ 30, col 24 of module VectorClocks: 462402\n<Send line 32, col 1 to line 32,\
-    \ col 10 of module VectorClocks>: 212970:564612\n  line 33, col 8 to line 33,\
-    \ col 17 of module VectorClocks: 5633520\n  |line 33, col 8 to line 33, col 8\
-    \ of module VectorClocks: 5068908\n  |line 33, col 14 to line 33, col 17 of module\
-    \ VectorClocks: 5068908\n  line 34, col 8 to line 34, col 17 of module VectorClocks:\
-    \ 5633520\n  |line 34, col 8 to line 34, col 8 of module VectorClocks: 5068908\n\
-    \  |line 34, col 14 to line 34, col 17 of module VectorClocks: 5068908\n  line\
-    \ 35, col 8 to line 35, col 36 of module VectorClocks: 564612\n  |line 35, col\
-    \ 8 to line 35, col 27 of module VectorClocks: 5068908\n  |line 35, col 31 to\
-    \ line 35, col 36 of module VectorClocks: 5068908\n  line 36, col 8 to line 36,\
-    \ col 26 of module VectorClocks: 564612\n  |line 36, col 8 to line 36, col 15\
-    \ of module VectorClocks: 2971332\n  |line 36, col 19 to line 36, col 26 of module\
-    \ VectorClocks: 2971332\n  line 37, col 8 to line 37, col 12 of module VectorClocks:\
-    \ 1411530\n  |line 37, col 8 to line 37, col 8 of module VectorClocks: 846918\n\
-    \  |line 37, col 12 to line 37, col 12 of module VectorClocks: 846918\n  line\
-    \ 39, col 9 to line 42, col 41 of module VectorClocks: 564612\n<Next line 53,\
-    \ col 1 to line 53, col 4 of module VectorClocks (56 8 56 35)>: 154584:386820\n\
-    \  line 45, col 8 to line 45, col 20 of module VectorClocks: 1627032\n  |line\
-    \ 45, col 8 to line 45, col 8 of module VectorClocks: 1240212\n  |line 45, col\
-    \ 14 to line 45, col 20 of module VectorClocks: 1240212\n  line 47, col 12 to\
-    \ line 47, col 29 of module VectorClocks: 386820\n  |line 47, col 12 to line 47,\
-    \ col 18 of module VectorClocks: 1240212\n  |line 47, col 22 to line 47, col 29\
-    \ of module VectorClocks: 1240212\n  line 49, col 13 to line 51, col 39 of module\
-    \ VectorClocks: 386820\n  line 56, col 34 to line 56, col 34 of module VectorClocks:\
-    \ 1240212\n  line 56, col 17 to line 56, col 23 of module VectorClocks: 563212\n\
-    <TypeInvariant line 64, col 1 to line 64, col 13 of module VectorClocks>\n  line\
-    \ 65, col 5 to line 67, col 50 of module VectorClocks: 563212\n<Monotonic line\
-    \ 83, col 1 to line 83, col 9 of module VectorClocks>\n  line 84, col 5 to line\
-    \ 85, col 30 of module VectorClocks: 563212\n  |line 85, col 9 to line 85, col\
-    \ 30 of module VectorClocks: 1689636\n  ||line 70, col 5 to line 70, col 33 of\
-    \ module VectorClocks: 1689636\n  |||line 70, col 20 to line 70, col 33 of module\
-    \ VectorClocks: 5068908\n  |||line 70, col 14 to line 70, col 17 of module VectorClocks:\
-    \ 1689636\n  ||line 85, col 13 to line 85, col 22 of module VectorClocks: 1689636\n\
-    \  ||line 85, col 25 to line 85, col 29 of module VectorClocks: 1689636\n  |line\
-    \ 84, col 14 to line 84, col 17 of module VectorClocks: 563212\nEnd of statistics.\n\
-    1413835 states generated, 563212 distinct states found, 0 states left on queue.\n\
-    The depth of the complete state graph search is 10.\nThe average outdegree of\
-    \ the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile\
-    \ is 5).\nFinished in 10s at (2026-08-02 09:17:17)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

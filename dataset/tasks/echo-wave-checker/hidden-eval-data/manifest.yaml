@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: echo-wave-checker
-prompt_version: '1.6'
 split: unassigned
-domain: distributed
 category: election_membership_clocks_snapshots_termination
 source_record:
-  source_id: imported-source
-  lineage: echo-wave-checker
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/echo/MCEcho.tla
@@ -14,46 +9,23 @@ source_record:
   - specifications/echo/MCEcho.cfg
   documents:
   - specifications/echo/manifest.json
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: dependency
-  source_path: specifications/echo/Echo.tla
-  local_path: upstream/specifications/echo/Echo.tla
+- source_path: specifications/echo/Echo.tla
   sha256: 1b2079afdb6b79e801411de95c846399d97589bc84cb651855b93989ca3a3b83
-- role: config
-  source_path: specifications/echo/MCEcho.cfg
-  local_path: upstream/specifications/echo/MCEcho.cfg
+- source_path: specifications/echo/MCEcho.cfg
   sha256: 72a84107ba0b85a38578590f2e9d4456cbed88a3cfcd8b4276ca2036843556ef
-- role: root
-  source_path: specifications/echo/MCEcho.tla
-  local_path: upstream/specifications/echo/MCEcho.tla
+- source_path: specifications/echo/MCEcho.tla
   sha256: 505c7e02bec386dd24cd1b0f33e16cbc1b7fe02edda7dd63689ad4172d01c2ac
-- role: dependency
-  source_path: specifications/echo/Relation.tla
-  local_path: upstream/specifications/echo/Relation.tla
+- source_path: specifications/echo/Relation.tla
   sha256: 396cfc86672145d54002f6052b0fcfcfc3802bc3294520b4d8add6d91e9504a5
-- role: document
-  source_path: specifications/echo/manifest.json
-  local_path: upstream/specifications/echo/manifest.json
+- source_path: specifications/echo/manifest.json
   sha256: a4db7e0634fb6b90fc3ad7fa7ff66ac354f5759e25ed8adceddac69f1c721d8f
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
-  to its behavior.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

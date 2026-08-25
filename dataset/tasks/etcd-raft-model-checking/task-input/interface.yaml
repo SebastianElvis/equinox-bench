@@ -1,49 +1,45 @@
-schema_version: '1.0'
-task_id: etcd-raft-model-checking
-interface:
-  constants:
-  - AppendEntriesRequest
-  - AppendEntriesResponse
-  - Candidate
-  - ConfigEntry
-  - Follower
-  - InitServer
-  - Leader
-  - MaxTermLimit
-  - Nil
-  - ReconfigurationLimit
-  - RequestLimit
-  - RequestVoteRequest
-  - RequestVoteResponse
-  - Server
-  - ValueEntry
-  variables:
-  - commitIndex
-  - config
-  - currentTerm
-  - durableState
-  - log
-  - matchIndex
-  - messages
-  - pendingConfChangeIndex
-  - pendingMessages
-  - reconfigCount
-  - state
-  - votedFor
-  - votesGranted
-  - votesResponded
-  actions: []
-  operators:
-  - BootstrapLog
-  - MCAddLearner(i, j)
-  - MCAddNewServer(i, j)
-  - MCClientRequest(i, v)
-  - MCDeleteServer(i, j)
-  - MCSend(msg)
-  - MCTimeout(i)
-  - Symmetry
-  - View
-  - etcdInitConfigVars
-  - etcdInitLogVars
-  - etcdInitServerVars
-  - mc_etcdSpec
+constants:
+- AppendEntriesRequest
+- AppendEntriesResponse
+- Candidate
+- ConfigEntry
+- Follower
+- InitServer
+- Leader
+- MaxTermLimit
+- Nil
+- ReconfigurationLimit
+- RequestLimit
+- RequestVoteRequest
+- RequestVoteResponse
+- Server
+- ValueEntry
+variables:
+- commitIndex
+- config
+- currentTerm
+- durableState
+- log
+- matchIndex
+- messages
+- pendingConfChangeIndex
+- pendingMessages
+- reconfigCount
+- state
+- votedFor
+- votesGranted
+- votesResponded
+operators:
+- BootstrapLog
+- MCAddLearner(i, j)
+- MCAddNewServer(i, j)
+- MCClientRequest(i, v)
+- MCDeleteServer(i, j)
+- MCSend(msg)
+- MCTimeout(i)
+- Symmetry
+- View
+- etcdInitConfigVars
+- etcdInitLogVars
+- etcdInitServerVars
+- mc_etcdSpec

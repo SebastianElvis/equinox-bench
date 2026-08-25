@@ -17,9 +17,8 @@ Use the current policy documents as the source of truth:
 - `docs/DATASET.md` for dataset strategy, source and task requirements,
   dataset-suitability properties, and curation rules.
 - `docs/EVALUATION.md` for scoring, trust-boundary, and evaluator-image rules.
-
-The long pilot history in `README.md` is historical context, not current
-policy.
+- `docs/LIMITATIONS.md` for every open limitation and what closes it.
+- `REPRODUCE.md` for the claim-to-command map that an artifact reviewer runs.
 
 ## Environment and commands
 
@@ -28,11 +27,13 @@ policy.
 - Run Python tools and tests through `uv run`.
 - Fetch the pinned TLA+ Tools 1.7.4 JAR with `./scripts/fetch-tools` when a
   test or command needs TLC. `TLAPLUS_JAR` may point to an existing copy.
+- Build the SANY exporter with `./scripts/build-sany-shim` after you fetch the
+  JAR. It needs a JDK. Many tests fail without it.
 - Run the narrowest relevant test while iterating, for example:
   `uv run pytest tests/test_intake.py`.
 - Before finishing a broad Python change, run `uv run pytest`.
 - Validate a task package with
-  `uv run tlabench validate-task dataset/tasks/<task>`.
+  `uv run tlabench validate dataset/tasks/<task>`.
 
 Some TLC and Docker checks are intentionally expensive. Do not launch broad
 model-checking or container runs unless the change requires
@@ -40,9 +41,14 @@ them. State clearly when validation was limited to focused tests.
 
 ## Repository layout
 
-- `src/tla_agent_bench/`: Python package and CLI. The flat modules hold the
-  public task schema (`models.py`), the dataset index (`dataset.py`), task
-  package intake (`intake.py`), and shared file helpers (`io.py`).
+- `src/tla_toolkit/`: the shared TLA+ reader. It parses TLA+ through SANY and
+  runs the pinned TLA+ Tools. It holds no benchmark policy, so both other
+  packages import it.
+- `src/tla_agent_bench/`: Python package and the `tlabench` CLI. The command
+  set follows the paper: `validate`, `score`, `run`, `resume`, `summarize`,
+  `export`, `release`. The flat modules hold the public task schema
+  (`models.py`), the dataset index (`dataset.py`), task package intake
+  (`intake.py`), and shared file helpers (`io.py`).
 - `src/tla_agent_bench/run/`: the run modes. Every mode shares one workflow.
   `scored` applies the evaluator, `diagnostic` applies the build probe only, and
   `batch` plans and executes many diagnostic runs. `evaluate` applies
@@ -55,10 +61,11 @@ them. State clearly when validation was limited to focused tests.
   and budget supervision.
 - `src/tla_agent_bench/report/`: aggregate finished runs. One reader settles
   run eligibility for every aggregation. `checks` classifies a diagnostic run
-  as pass, fail, or excluded. `commands` adds the record-export commands to
-  `tlabench`. This package writes records, never a figure or a table.
-- `src/tla_agent_bench/tla/`: TLA+ parsing, module resolution, and the pinned
-  TLA+ Tools.
+  as pass, fail, or excluded; its check names are the build probe's, not the
+  five scored checks G1 to G5. `tlabench release` runs every export step, so
+  no export has its own command. This package writes records, never a figure
+  or a table.
+- `src/tla_agent_bench/tla/`: build and probe behavior graphs for one task.
 - `src/tla_agent_bench/evaluator/`: private scoring and the private evaluator
   schema. The rest of the evaluation system imports it only through
   `tla_agent_bench.evaluator`.
@@ -70,9 +77,10 @@ them. State clearly when validation was limited to focused tests.
   generated artifact under `paper/`, and no other package writes there. No
   product code depends on it. Keep it apart from `report/`, which the
   command-line interface needs.
-- `src/tla_dataset_curator/`: source import, source record checks, dataset
-  property derivation, and source catalog data. `commands` adds the derivation
-  and calibration commands to `tlacurator`.
+- `src/tla_dataset_curator/`: source import, source record checks, and dataset
+  property derivation. `commands` adds the derivation
+  and calibration commands to `tlacurator`. `build_probe` adds the commands
+  that report whether a task builds and runs; they derive no benchmark score.
 - `tests/`: pytest suite; keep tests focused and deterministic.
 - `dataset/`: generated metadata and all task packages.
 - `scripts/`: toolchain setup only. A script fetches a tool or builds a tool.

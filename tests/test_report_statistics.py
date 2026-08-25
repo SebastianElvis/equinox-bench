@@ -3,6 +3,7 @@ import pytest
 from tla_agent_bench.report.statistics import (
     pass_at_k,
     task_cluster_bootstrap_ci,
+    wilson_interval,
 )
 
 
@@ -47,3 +48,28 @@ def test_the_task_cluster_interval_holds_each_task_rate_fixed() -> None:
     # A task that four configurations attempted enters a resample whole.
     both = task_cluster_bootstrap_ci([[1.0, 0.0], [1.0, 0.0]], replicates=500)
     assert both == (0.5, 0.5)
+
+
+def test_wilson_interval_brackets_the_reported_rate() -> None:
+    """The interval holds the rate and stays inside 0 and 1.
+
+    The paper prints this interval for each agent's pass@3 over 115 planned
+    task groups, so the published value must reproduce here.
+    """
+
+    low, high = wilson_interval(40, 115)
+    assert low < 40 / 115 < high
+    assert (round(100 * low, 1), round(100 * high, 1)) == (26.7, 43.9)
+
+    # A rate at either end stays in range instead of leaving [0, 1].
+    assert wilson_interval(0, 115)[0] == 0.0
+    assert wilson_interval(115, 115)[1] == pytest.approx(1.0)
+
+
+def test_wilson_interval_rejects_an_impossible_count() -> None:
+    with pytest.raises(ValueError):
+        wilson_interval(116, 115)
+    with pytest.raises(ValueError):
+        wilson_interval(1, 0)
+    with pytest.raises(ValueError):
+        wilson_interval(1, 115, confidence=1.0)

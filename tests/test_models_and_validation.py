@@ -24,7 +24,7 @@ def _alexander_submission(root: Path) -> Path:
     task = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
     interface = yaml.safe_load(
         (task / "task-input/interface.yaml").read_text(encoding="utf-8")
-    )["interface"]
+    )
     names = [
         *interface["constants"],
         *interface["variables"],
@@ -65,7 +65,6 @@ def test_task_manifest_loads() -> None:
     )
     task = TaskSpec.model_validate(payload)
     assert task.task_id == "chang-roberts-election"
-    assert task.has_liveness
     assert len(task.configurations) == 3
 
 
@@ -136,7 +135,7 @@ def test_submission_manifest_rejects_a_core_path_as_an_auxiliary() -> None:
 
 
 def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     (tmp_path / "probe.tla").write_text("---- MODULE probe ----\n====\n")
@@ -149,7 +148,7 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
 def test_submission_accepts_a_declared_non_tla_auxiliary_file(
     tmp_path: Path,
 ) -> None:
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     script = tmp_path / "probe.py"
@@ -173,7 +172,7 @@ def test_submission_rejects_a_reserved_runtime_artifact(
     tmp_path: Path,
     relative: str,
 ) -> None:
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     artifact = tmp_path / relative
@@ -192,7 +191,7 @@ def test_submission_rejects_a_reserved_runtime_artifact(
 
 
 def test_submission_rejects_a_standard_module_shadow(tmp_path: Path) -> None:
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     helper = tmp_path / "Naturals.tla"
@@ -217,7 +216,7 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
     must accept it. Only a non-standard module stays outside the allowlist.
     """
 
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     task_root = ROOT / "dataset/tasks/chang-roberts-election"
@@ -241,7 +240,7 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
 def test_submission_rejects_a_private_module_name_collision(
     tmp_path: Path,
 ) -> None:
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     helper = tmp_path / "ChangRoberts.tla"
@@ -268,7 +267,7 @@ def test_submission_accepts_one_exact_private_module(
     tmp_path: Path,
 ) -> None:
     task = ROOT / "dataset/tasks/chang-roberts-election"
-    source = ROOT / "examples/submissions/chang-roberts-election/direct"
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     helper = tmp_path / "ChangRoberts.tla"
@@ -306,16 +305,14 @@ def test_submission_rejects_an_ambiguous_exact_private_module(
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     manifest["local_files"].append(
         {
-            "role": "dependency",
             "source_path": "specifications/chang_roberts/duplicate.tla",
-            "local_path": "upstream/specifications/chang_roberts/duplicate.tla",
             "sha256": hashlib.sha256(duplicate.read_bytes()).hexdigest(),
         }
     )
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     submission = tmp_path / "submission"
     source_submission = (
-        ROOT / "examples/submissions/chang-roberts-election/direct"
+        ROOT / "tests/fixtures/submissions/chang-roberts-election"
     )
     for path in source_submission.iterdir():
         submission.mkdir(exist_ok=True)
@@ -390,22 +387,6 @@ def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
     without_links = re.sub(r"https?://\S+", "reference-removed", without_links)
     rationale.write_text(without_links, encoding="utf-8")
     with pytest.raises(ValidationFailure, match="source link"):
-        validate_task_package(task_root)
-
-
-def test_task_rationale_records_must_match_manifest(tmp_path: Path) -> None:
-    source = ROOT / "dataset/tasks/chang-roberts-election"
-    task_root = tmp_path / "token-ring-mutex"
-    shutil.copytree(source, task_root)
-    rationale = task_root / "README.md"
-    rationale.write_text(
-        rationale.read_text(encoding="utf-8").replace(
-            "| `task_definition` | `satisfied` |",
-            "| `task_definition` | `unknown` |",
-        ),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValidationFailure, match="differs from the manifest"):
         validate_task_package(task_root)
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from tla_agent_bench.cli import _parser as benchmark_parser
 from tla_dataset_curator.cli import _parser as curator_parser
-from tla_dataset_curator.sources.catalog import load_source_catalog
+from tla_dataset_curator.derive_behavior_contract import _operator_pair
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,17 +126,27 @@ def test_curation_commands_are_not_evaluation_commands() -> None:
     curation_commands = {
         "validate-source",
         "sync",
-        "list-sources",
     }
     assert curation_commands <= _commands(curator_parser())
     assert curation_commands.isdisjoint(_commands(benchmark_parser()))
 
 
-def test_source_catalog_is_declarative_and_valid() -> None:
-    catalog = load_source_catalog()
-    assert len(catalog.sources) >= 10
-    assert {source.source_id for source in catalog.sources} >= {
-        "microsoft-ccf",
-        "mongodb",
-        "tla-examples",
-    }
+def test_behavior_contract_command_has_no_operator_file_stage() -> None:
+    commands = _commands(curator_parser())
+
+    assert "derive-behavior-contract" in commands
+    assert "derive-behavior-operators" not in commands
+    args = curator_parser().parse_args(["derive-behavior-contract", "task"])
+    assert not hasattr(args, "operators")
+
+
+def test_behavior_contract_reads_operator_pair_from_configuration() -> None:
+    module = """---- MODULE M ----
+Init == TRUE
+Next == TRUE
+Spec == Init /\\ [][Next]_vars
+====
+"""
+
+    assert _operator_pair(module, "SPECIFICATION Spec\n") == ("Init", "Next")
+    assert _operator_pair(module, "INIT Start\nNEXT Step\n") == ("Start", "Step")

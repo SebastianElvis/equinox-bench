@@ -1,35 +1,32 @@
-schema_version: '1.0'
-task_id: poison-pill-blocking-queue
-interface:
-  constants:
-  - BufCapacity
-  - Consumers
-  - Producers
-  variables:
-  - B
-  - C
-  - P
-  - buffer
-  - cons
-  - prod
-  - waitSet
-  actions:
-  - Cleanup
-  - ConstInit
-  - Constant
-  - Get(t)
-  - Put(t, d)
-  - Terminate(t)
-  - TypeInv
-  - Wait(t)
-  operators:
-  - BQSpec
-  - GlobalTermination
-  - Init
-  - Next
-  - NoDeadlock
-  - NotifyOther(t)
-  - Poison
-  - QueueEmpty
-  - Spec
-  - consts
+constants:
+- BufCapacity
+- Consumers
+- Producers
+variables:
+- B
+- C
+- P
+- buffer
+- cons
+- prod
+- waitSet
+actions:
+- Cleanup
+- ConstInit
+- Constant
+- Get(t)
+- Put(t, d)
+- Terminate(t)
+- TypeInv
+- Wait(t)
+operators:
+- BQSpec
+- GlobalTermination
+- Init
+- Next
+- NoDeadlock
+- NotifyOther(t)
+- Poison
+- QueueEmpty
+- Spec
+- consts

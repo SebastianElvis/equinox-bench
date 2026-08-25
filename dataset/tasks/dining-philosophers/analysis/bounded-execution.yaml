@@ -1,236 +1,26 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 1515c3ce98e2cc83869f12dce0a181f8566d0209aff87c30036e950c81cd13ac
+  interface_sha256: 54b947a94a415d06816c8fef16b9caf3028bde8fc70ecb563b582b631c8b9faa
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: bd773ecbca4775b1e867f4b7069a7ed6cd18047709bec0e6d8e850ad0c3904eb
-  source_record_sha256: ba3b1fb28c283ea9f3bf3faa7daa0dca1018975c666725472a661861c08c6f0a
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - specifications/DiningPhilosophers/DiningPhilosophers.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    Eat: 9
-    Loop: 317
-    Philosopher: 0
-    Think: 9
-  passed: null
-  reason: required_actions_not_reported
-  required_actions: &id001
-  - Eat
-  - Loop
-  - Philosopher
-  - Think
-  unreported_actions:
-  - Philosopher
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: DiningPhilosophers.tla
   passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 4
-    constants: 1
-    operators: 15
-    variables: 3
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.41889612516388297
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: specifications/DiningPhilosophers/DiningPhilosophers.tla
+  config: specifications/DiningPhilosophers/DiningPhilosophers.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/DiningPhilosophers.tla
-
-    !! WARNING: The PlusCal algorithm in module DiningPhilosophers has changed since
-    its last translation.
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DiningPhilosophers
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.41889612516388297
-  entry_module: DiningPhilosophers.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/DiningPhilosophers.tla
-
-    !! WARNING: The PlusCal algorithm in module DiningPhilosophers has changed since
-    its last translation.
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module DiningPhilosophers
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: dining-philosophers
-  valid: true
-task_id: dining-philosophers
-tlc:
-- action_counts:
+  states_found: 336
+  distinct_states: 67
+  action_counts:
     Eat: 9
     Init: 1
     Loop: 317
     Think: 9
-  attempted: true
-  config: specifications/DiningPhilosophers/DiningPhilosophers.cfg
-  distinct_states: 67
-  duration_seconds: 1.2963507920503616
-  entry_module: specifications/DiningPhilosophers/DiningPhilosophers.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 336
-  stderr_tail: ''
-  stdout_tail: "177, col 26 of module DiningPhilosophers: 335\n  line 178, col 19\
-    \ to line 178, col 58 of module DiningPhilosophers: 9\n  line 179, col 19 to line\
-    \ 179, col 52 of module DiningPhilosophers: 9\n  line 180, col 19 to line 180,\
-    \ col 32 of module DiningPhilosophers: 9\n<Eat line 182, col 1 to line 182, col\
-    \ 9 of module DiningPhilosophers>: 9:9\n  line 182, col 17 to line 182, col 32\
-    \ of module DiningPhilosophers: 344\n  |line 182, col 17 to line 182, col 24 of\
-    \ module DiningPhilosophers: 335\n  line 183, col 17 to line 183, col 57 of module\
-    \ DiningPhilosophers: 9\n  line 184, col 17 to line 185, col 72 of module DiningPhilosophers:\
-    \ 9\n  |line 184, col 26 to line 185, col 72 of module DiningPhilosophers: 9\n\
-    \  ||line 184, col 27 to line 184, col 31 of module DiningPhilosophers: 9\n  ||line\
-    \ 184, col 40 to line 184, col 70 of module DiningPhilosophers: 9\n  ||line 185,\
-    \ col 42 to line 185, col 56 of module DiningPhilosophers: 9\n  |||line 121, col\
-    \ 17 to line 121, col 43 of module DiningPhilosophers: 9\n  ||||line 121, col\
-    \ 20 to line 121, col 25 of module DiningPhilosophers: 9\n  ||||line 121, col\
-    \ 39 to line 121, col 43 of module DiningPhilosophers: 8\n  |||line 185, col 52\
-    \ to line 185, col 55 of module DiningPhilosophers: 9\n  ||line 185, col 67 to\
-    \ line 185, col 71 of module DiningPhilosophers: 9\n  line 186, col 17 to line\
-    \ 186, col 50 of module DiningPhilosophers: 9\n<TypeOK line 213, col 1 to line\
-    \ 213, col 6 of module DiningPhilosophers>\n  line 214, col 5 to line 216, col\
-    \ 49 of module DiningPhilosophers: 67\n<ExclusiveAccess line 219, col 1 to line\
-    \ 219, col 15 of module DiningPhilosophers>\n  line 220, col 5 to line 221, col\
-    \ 70 of module DiningPhilosophers: 67\n  |line 221, col 9 to line 221, col 70\
-    \ of module DiningPhilosophers: 1675\n  ||line 221, col 9 to line 221, col 33\
-    \ of module DiningPhilosophers: 1675\n  |||line 221, col 9 to line 221, col 14\
-    \ of module DiningPhilosophers: 1675\n  |||line 221, col 19 to line 221, col 33\
-    \ of module DiningPhilosophers: 1340\n  ||||line 203, col 5 to line 203, col 70\
-    \ of module DiningPhilosophers: 1340\n  |||||line 203, col 5 to line 203, col\
-    \ 64 of module DiningPhilosophers: 1340\n  ||||||line 203, col 5 to line 203,\
-    \ col 31 of module DiningPhilosophers: 1340\n  |||||||line 203, col 6 to line\
-    \ 203, col 16 of module DiningPhilosophers: 1340\n  |||||||line 203, col 19 to\
-    \ line 203, col 30 of module DiningPhilosophers: 1340\n  ||||||||line 121, col\
-    \ 17 to line 121, col 43 of module DiningPhilosophers: 1340\n  |||||||||line 121,\
-    \ col 20 to line 121, col 25 of module DiningPhilosophers: 1340\n  |||||||||line\
-    \ 121, col 39 to line 121, col 43 of module DiningPhilosophers: 1072\n  ||||||line\
-    \ 203, col 38 to line 203, col 64 of module DiningPhilosophers: 1340\n  |||||||line\
-    \ 203, col 39 to line 203, col 49 of module DiningPhilosophers: 1340\n  |||||||line\
-    \ 203, col 52 to line 203, col 63 of module DiningPhilosophers: 1340\n  ||||||||line\
-    \ 121, col 17 to line 121, col 43 of module DiningPhilosophers: 1340\n  |||||||||line\
-    \ 121, col 20 to line 121, col 25 of module DiningPhilosophers: 1340\n  |||||||||line\
-    \ 121, col 39 to line 121, col 43 of module DiningPhilosophers: 1072\n  |||||line\
-    \ 203, col 69 to line 203, col 70 of module DiningPhilosophers: 1340\n  ||||line\
-    \ 221, col 29 to line 221, col 29 of module DiningPhilosophers: 1340\n  ||||line\
-    \ 221, col 32 to line 221, col 32 of module DiningPhilosophers: 1340\n  ||line\
-    \ 221, col 38 to line 221, col 70 of module DiningPhilosophers: 670\n  |||line\
-    \ 221, col 40 to line 221, col 69 of module DiningPhilosophers: 670\n  ||||line\
-    \ 221, col 40 to line 221, col 52 of module DiningPhilosophers: 670\n  ||||line\
-    \ 221, col 57 to line 221, col 69 of module DiningPhilosophers: 18\n  |line 220,\
-    \ col 16 to line 220, col 20 of module DiningPhilosophers: 67\nEnd of statistics.\n\
-    336 states generated, 67 distinct states found, 0 states left on queue.\nThe depth\
-    \ of the complete state graph search is 29.\nThe average outdegree of the complete\
-    \ state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).\n\
-    Finished in 00s at (2026-08-02 09:06:51)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

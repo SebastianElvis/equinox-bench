@@ -1,118 +1,115 @@
-schema_version: '1.0'
-task_id: bengal-stm-scheduler
-interface:
-  constants:
-  - AbortsEnabled
-  - MaxInc
-  - MaxVer
-  - NoParent
-  - Txns
-  variables:
-  - active
-  - cascadeFired
-  - completedCount
-  - curContained
-  - curDir
-  - curTarget
-  - declared
-  - doublePub
-  - droppedSpawn
-  - droppedSweep
-  - exec
-  - graphSem
-  - hasDown
-  - inc
-  - parkChk
-  - parked
-  - publishedInc
-  - retrySem
-  - scanPending
-  - snap
-  - status
-  - submitMode
-  - submitPc
-  - sweep
-  - tally
-  - truncatedWake
-  - unsubW
-  - unsubs
-  - version
-  actions:
-  - ExecAdmit(t, s)
-  - ExecCommit(t, s)
-  - ExecCommitFail(t, s)
-  - ExecComplete(t, s)
-  - ExecErrComplete(t, s)
-  - ExecErrRegComplete(t, s)
-  - ExecErrSpawnUnsub(t, s)
-  - ExecParkAcq(t, s)
-  - ExecParkInsert(t, s)
-  - ExecParkScan(t, s)
-  - ExecParkStale(t, s)
-  - ExecRegComplete(t, s)
-  - ExecResubAbort(t, s)
-  - ExecResubDone(t, s)
-  - ExecResubInit(t, s)
-  - ExecResubTruncate(t, s)
-  - ExecSnapshot(t, s)
-  - ExecSpawnUnsub(t, s)
-  - SubmitAbort(t)
-  - SubmitAcquire(t)
-  - SubmitInsertActive(t)
-  - SubmitReadiness(t)
-  - SubmitRelease(t)
-  - SubmitReset1(t)
-  - SubmitReset2(t)
-  - SubmitScanCheck(t)
-  - SubmitScanPick(t)
-  - SubmitSetScheduled(t)
-  - SubmitSubApply(t)
-  - SubmitSubCheck(t)
-  - SweepAcquire(t, k)
-  - SweepRelease(t, k)
-  - SweepWake(t, k)
-  - Terminating
-  - UnsubClear(o, u)
-  - UnsubDrain(o, u)
-  operators:
-  - ActualFP(t)
-  - AllTxns
-  - BoundsNeverBind
-  - CompletionAtMostOnce
-  - ContractC
-  - DeclaredBase(t)
-  - ExecSlots
-  - ExecSlotsFull(ex, t)
-  - ExecWindowPcs
-  - InExecWindow(t)
-  - Init
-  - LoggedFP(t)
-  - Next
-  - NoDoubleExec
-  - NoDoublePublish
-  - NoDroppedSpawn
-  - NoExec
-  - NoExecOnCompleted
-  - NoHolder
-  - NoSweep
-  - NoUnsub
-  - PickTarget(S)
-  - RetryPred(t, versionsFn)
-  - SpawnExec(ex, t, i)
-  - SpawnUnsub(uw, t, edges, ownInc)
-  - Spec
-  - StateConstraint
-  - SweepSlots
-  - TallyNonNegative
-  - TxnRank(t)
-  - TypeOK
-  - UnsubSlots
-  - UnsubSlotsFull(uw, t)
-  - V1
-  - V2
-  - VarIds
-  - Writes(t)
-  - retryVars
-  - schedVars
-  - submitVars
-  - txnVars
+constants:
+- AbortsEnabled
+- MaxInc
+- MaxVer
+- NoParent
+- Txns
+variables:
+- active
+- cascadeFired
+- completedCount
+- curContained
+- curDir
+- curTarget
+- declared
+- doublePub
+- droppedSpawn
+- droppedSweep
+- exec
+- graphSem
+- hasDown
+- inc
+- parkChk
+- parked
+- publishedInc
+- retrySem
+- scanPending
+- snap
+- status
+- submitMode
+- submitPc
+- sweep
+- tally
+- truncatedWake
+- unsubW
+- unsubs
+- version
+actions:
+- ExecAdmit(t, s)
+- ExecCommit(t, s)
+- ExecCommitFail(t, s)
+- ExecComplete(t, s)
+- ExecErrComplete(t, s)
+- ExecErrRegComplete(t, s)
+- ExecErrSpawnUnsub(t, s)
+- ExecParkAcq(t, s)
+- ExecParkInsert(t, s)
+- ExecParkScan(t, s)
+- ExecParkStale(t, s)
+- ExecRegComplete(t, s)
+- ExecResubAbort(t, s)
+- ExecResubDone(t, s)
+- ExecResubInit(t, s)
+- ExecResubTruncate(t, s)
+- ExecSnapshot(t, s)
+- ExecSpawnUnsub(t, s)
+- SubmitAbort(t)
+- SubmitAcquire(t)
+- SubmitInsertActive(t)
+- SubmitReadiness(t)
+- SubmitRelease(t)
+- SubmitReset1(t)
+- SubmitReset2(t)
+- SubmitScanCheck(t)
+- SubmitScanPick(t)
+- SubmitSetScheduled(t)
+- SubmitSubApply(t)
+- SubmitSubCheck(t)
+- SweepAcquire(t, k)
+- SweepRelease(t, k)
+- SweepWake(t, k)
+- Terminating
+- UnsubClear(o, u)
+- UnsubDrain(o, u)
+operators:
+- ActualFP(t)
+- AllTxns
+- BoundsNeverBind
+- CompletionAtMostOnce
+- ContractC
+- DeclaredBase(t)
+- ExecSlots
+- ExecSlotsFull(ex, t)
+- ExecWindowPcs
+- InExecWindow(t)
+- Init
+- LoggedFP(t)
+- Next
+- NoDoubleExec
+- NoDoublePublish
+- NoDroppedSpawn
+- NoExec
+- NoExecOnCompleted
+- NoHolder
+- NoSweep
+- NoUnsub
+- PickTarget(S)
+- RetryPred(t, versionsFn)
+- SpawnExec(ex, t, i)
+- SpawnUnsub(uw, t, edges, ownInc)
+- Spec
+- StateConstraint
+- SweepSlots
+- TallyNonNegative
+- TxnRank(t)
+- TypeOK
+- UnsubSlots
+- UnsubSlotsFull(uw, t)
+- V1
+- V2
+- VarIds
+- Writes(t)
+- retryVars
+- schedVars
+- submitVars
+- txnVars

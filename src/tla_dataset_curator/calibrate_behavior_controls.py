@@ -15,6 +15,7 @@ from tla_agent_bench.models import TaskSpec
 from tla_agent_bench.task_package import BEHAVIOR_CONFIG, SOURCE_ADAPTER, TASK_MANIFEST
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
+    load_behavior_contract,
     evaluate_task_behavior,
     source_closure_module_texts,
 )
@@ -75,9 +76,7 @@ def run(args: argparse.Namespace) -> int:
         source = source_path.read_text(encoding="utf-8")
         contract_relative = SOURCE_ADAPTER
         config_relative = BEHAVIOR_CONFIG
-        contract = load_model(
-            task_root / contract_relative, ObservableBehaviorContract
-        )
+        contract = load_behavior_contract(task_root, task_root / contract_relative)
         # A control is built from a rewrite of the pinned source. A source
         # module that a thin INSTANCE wrapper hides offers no definition to
         # rewrite, so the evaluator can build no control for it. Skip the task

@@ -1,174 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: true
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 07aa4ea7ff839f1d0db6a44086ce73da54bd54cd91e72e9230e0021487d833b7
+  interface_sha256: b6525167dd30a1fd4dbfdbbae346e4a15762d06e93c7f781b726ceb1e98f54ef
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 7ec72d2e0e81576a995e71ac9979b84b95bc14fdafb47e9d2a4438d783953404
-  source_record_sha256: 8ff1e37c16d390d02db9698b8f9bd69322d5e3f1e47aa787f21b2dd4afa03e83
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts:
-    AdoptClaim: 340
-    AdoptDropRef: 420
-    AdoptPop: 277
-    Alloc: 558
-    Free: 1463
-    HeadAdvance: 671
-    OwnerExitEmpty: 348
-    OwnerExitNonEmpty: 318
-    ScrubPin: 424
-    ScrubUnlink: 506
-    ScrubUnpin: 1316
+parsing:
+- entry_module: OrphanChain_adopt.tla
   passed: true
-  reason: null
-  required_actions: &id001
-  - AdoptClaim
-  - AdoptDropRef
-  - AdoptPop
-  - Alloc
-  - Free
-  - HeadAdvance
-  - OwnerExitEmpty
-  - OwnerExitNonEmpty
-  - ScrubPin
-  - ScrubUnlink
-  - ScrubUnpin
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
-  passed: true
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 11
-    constants: 7
-    operators: 16
-    variables: 10
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.4798249581363052
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+  config: kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/OrphanChain_adopt.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module OrphanChain_adopt
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.4798249581363052
-  entry_module: OrphanChain_adopt.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/OrphanChain_adopt.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module OrphanChain_adopt
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 7
-  has_source_config: true
-  prompt_verified: true
-  task_id: kame-orphan-chain-adoption
-  valid: true
-task_id: kame-orphan-chain-adoption
-tlc:
-- action_counts:
+  states_found: 6642
+  distinct_states: 1715
+  action_counts:
     AdoptClaim: 340
     AdoptDropRef: 420
     AdoptPop: 277
@@ -181,71 +31,4 @@ tlc:
     ScrubPin: 424
     ScrubUnlink: 506
     ScrubUnpin: 1316
-  attempted: true
-  config: kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
-  distinct_states: 1715
-  duration_seconds: 1.5433894169982523
-  entry_module: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 6642
-  stderr_tail: ''
-  stdout_tail: ">\n  line 113, col 5 to line 122, col 32 of module OrphanChain_adopt:\
-    \ 1715\n<Inv_NoBadRelease line 277, col 1 to line 277, col 16 of module OrphanChain_adopt>\n\
-    \  line 277, col 21 to line 277, col 32 of module OrphanChain_adopt: 1715\n<Inv_NoBadOwnerFree\
-    \ line 282, col 1 to line 282, col 18 of module OrphanChain_adopt>\n  line 282,\
-    \ col 23 to line 282, col 36 of module OrphanChain_adopt: 1715\n<Inv_ReleasedNoRefs\
-    \ line 292, col 1 to line 292, col 18 of module OrphanChain_adopt>\n  line 292,\
-    \ col 23 to line 292, col 67 of module OrphanChain_adopt: 1715\n  |line 292, col\
-    \ 40 to line 292, col 67 of module OrphanChain_adopt: 5145\n  ||line 292, col\
-    \ 40 to line 292, col 50 of module OrphanChain_adopt: 5145\n  ||line 292, col\
-    \ 55 to line 292, col 67 of module OrphanChain_adopt: 1087\n  |||line 292, col\
-    \ 55 to line 292, col 63 of module OrphanChain_adopt: 1087\n  ||||line 98, col\
-    \ 15 to line 101, col 38 of module OrphanChain_adopt: 1087\n  |||||line 98, col\
-    \ 15 to line 100, col 48 of module OrphanChain_adopt: 1087\n  ||||||line 98, col\
-    \ 15 to line 99, col 48 of module OrphanChain_adopt: 1087\n  |||||||line 98, col\
-    \ 15 to line 98, col 24 of module OrphanChain_adopt: 1087\n  ||||||||line 97,\
-    \ col 15 to line 97, col 85 of module OrphanChain_adopt: 1087\n  |||||||||line\
-    \ 97, col 15 to line 97, col 55 of module OrphanChain_adopt: 1087\n  ||||||||||line\
-    \ 97, col 27 to line 97, col 54 of module OrphanChain_adopt: 1087\n  |||||||||||line\
-    \ 97, col 43 to line 97, col 52 of module OrphanChain_adopt: 3261\n  |||||||||||line\
-    \ 97, col 35 to line 97, col 39 of module OrphanChain_adopt: 1087\n  |||||||||line\
-    \ 97, col 60 to line 97, col 84 of module OrphanChain_adopt: 1087\n  |||||||line\
-    \ 99, col 18 to line 99, col 47 of module OrphanChain_adopt: 1087\n  ||||||line\
-    \ 100, col 18 to line 100, col 47 of module OrphanChain_adopt: 1087\n  |||||line\
-    \ 101, col 17 to line 101, col 38 of module OrphanChain_adopt: 1087\n  ||||line\
-    \ 292, col 62 to line 292, col 62 of module OrphanChain_adopt: 1087\n  |line 292,\
-    \ col 32 to line 292, col 36 of module OrphanChain_adopt: 1715\n<Inv_NoDanglingNext\
-    \ line 288, col 1 to line 288, col 18 of module OrphanChain_adopt>\n  line 289,\
-    \ col 5 to line 289, col 76 of module OrphanChain_adopt: 1715\n  |line 289, col\
-    \ 22 to line 289, col 76 of module OrphanChain_adopt: 5145\n  ||line 289, col\
-    \ 23 to line 289, col 54 of module OrphanChain_adopt: 5145\n  |||line 289, col\
-    \ 23 to line 289, col 34 of module OrphanChain_adopt: 5145\n  |||line 289, col\
-    \ 39 to line 289, col 54 of module OrphanChain_adopt: 4058\n  ||line 289, col\
-    \ 60 to line 289, col 76 of module OrphanChain_adopt: 956\n  |line 289, col 14\
-    \ to line 289, col 18 of module OrphanChain_adopt: 1715\n<Inv_Acyclic line 297,\
-    \ col 1 to line 297, col 11 of module OrphanChain_adopt>\n  line 297, col 16 to\
-    \ line 297, col 65 of module OrphanChain_adopt: 1715\n  |line 297, col 33 to line\
-    \ 297, col 65 of module OrphanChain_adopt: 5145\n  ||line 297, col 33 to line\
-    \ 297, col 59 of module OrphanChain_adopt: 5145\n  |||line 296, col 15 to line\
-    \ 296, col 65 of module OrphanChain_adopt: 11378\n  ||||line 296, col 18 to line\
-    \ 296, col 33 of module OrphanChain_adopt: 11378\n  |||||line 296, col 18 to line\
-    \ 296, col 22 of module OrphanChain_adopt: 11378\n  |||||line 296, col 27 to line\
-    \ 296, col 33 of module OrphanChain_adopt: 11246\n  ||||line 296, col 40 to line\
-    \ 296, col 40 of module OrphanChain_adopt: 5145\n  ||||line 296, col 47 to line\
-    \ 296, col 65 of module OrphanChain_adopt: 6233\n  |||line 297, col 38 to line\
-    \ 297, col 38 of module OrphanChain_adopt: 5145\n  |||line 297, col 41 to line\
-    \ 297, col 58 of module OrphanChain_adopt: 5145\n  ||line 297, col 63 to line\
-    \ 297, col 65 of module OrphanChain_adopt: 5145\n  |line 297, col 25 to line 297,\
-    \ col 29 of module OrphanChain_adopt: 1715\nEnd of statistics.\n6642 states generated,\
-    \ 1715 distinct states found, 0 states left on queue.\nThe depth of the complete\
-    \ state graph search is 20.\nThe average outdegree of the complete state graph\
-    \ is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).\nFinished in\
-    \ 01s at (2026-08-02 09:09:05)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

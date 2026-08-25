@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tla.process import ProcessResult
+from tla_toolkit.process import ProcessResult
 
 from enum import StrEnum
 from pathlib import PurePosixPath
@@ -66,15 +66,6 @@ class DatasetPropertyState(StrEnum):
     SATISFIED = "satisfied"
     NOT_SATISFIED = "not_satisfied"
     UNKNOWN = "unknown"
-
-
-class DatasetProperties(StrictModel):
-    """Compact facts used to select tasks for a benchmark dataset."""
-
-    source_record: DatasetPropertyState = DatasetPropertyState.UNKNOWN
-    bounded_execution: DatasetPropertyState = DatasetPropertyState.UNKNOWN
-    bounded_behavior_comparison: DatasetPropertyState = DatasetPropertyState.UNKNOWN
-    task_definition: DatasetPropertyState = DatasetPropertyState.UNKNOWN
 
 
 class Category(StrEnum):
@@ -153,18 +144,6 @@ def safe_relative_path(value: str) -> str:
     return value
 
 
-class ObservableVariable(StrictModel):
-    name: StateIdentifier
-    tla_type: str = Field(min_length=1)
-    description: str = Field(min_length=1)
-
-
-class RequiredAction(StrictModel):
-    name: Identifier
-    parameters: list[Identifier] = Field(default_factory=list)
-    description: str = Field(min_length=1)
-
-
 class DeclaredInterface(StrictModel):
     """The names and signatures that a candidate must provide."""
 
@@ -193,47 +172,20 @@ class DeclaredInterface(StrictModel):
         return self
 
 
-class InterfaceRecord(StrictModel):
-    """A compact observable interface for an intake-stage task."""
-
-    schema_version: Literal["1.0"] = "1.0"
-    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    interface: DeclaredInterface
-
-
-class ObservableInterface(StrictModel):
-    type_definitions: dict[Identifier, str] = Field(default_factory=dict)
-    variables: list[ObservableVariable]
-    # An intake-stage task (see EARLY_CURATOR_STATUSES) may not have a
-    # curated action list yet. Full curation must still add one before the
-    # task reaches "draft".
-    actions: list[RequiredAction] = Field(default_factory=list)
-    required_operators: list[Identifier] = Field(
-        default_factory=lambda: ["Init", "Next", "Spec", "TypeOK", "Safety"]
-    )
-
-    @model_validator(mode="after")
-    def unique_names(self) -> "ObservableInterface":
-        for label, values in (
-            ("variable", [x.name for x in self.variables]),
-            ("action", [x.name for x in self.actions]),
-            ("operator", self.required_operators),
-        ):
-            if len(values) != len(set(values)):
-                raise ValueError(f"duplicate {label} name")
-        if any(not value.strip() for value in self.type_definitions.values()):
-            raise ValueError("observable type definitions may not be empty")
-        return self
+class InterfaceRecord(DeclaredInterface):
+    """The observable names and signatures of one task."""
 
 
 class ModelConfiguration(StrictModel):
-    id: Identifier
-    config: str
     kind: str = Field(pattern=r"^(small|medium|edge|liveness)$")
-    timeout_seconds: int = Field(ge=1, le=3600)
+    timeout_seconds: int = Field(default=600, ge=1, le=3600)
     max_states: int | None = Field(default=None, ge=1)
 
-    _validate_config = field_validator("config")(safe_relative_path)
+    @property
+    def config(self) -> str:
+        """Return the canonical public configuration path."""
+
+        return f"task-input/configurations/{self.kind}.cfg"
 
 
 # A task moves through one ordered set of work statuses. The early statuses
@@ -385,19 +337,21 @@ class SourceDefinition(StrictModel):
 class SourceRecord(SourceDefinition):
     """The identity, revision, files, and license of the selected source."""
 
-    source_id: str = Field(pattern=_SOURCE_ID_PATTERN)
-    lineage: str = Field(min_length=1)
-
 
 class LocalSourceFile(StrictModel):
     source_id: str = Field(default="primary", pattern=_SOURCE_ID_PATTERN)
-    role: SourceFileRole
     source_path: str
-    local_path: str
     sha256: str = Field(pattern=_SHA256_PATTERN)
 
     _validate_source_path = field_validator("source_path")(safe_relative_path)
-    _validate_local_path = field_validator("local_path")(safe_relative_path)
+
+    @property
+    def local_path(self) -> str:
+        """Return the fixed import location for this source file."""
+
+        if self.source_id == "primary":
+            return f"upstream/{self.source_path}"
+        return f"upstream/external/{self.source_id}/{self.source_path}"
 
     @model_validator(mode="after")
     def imported_files_live_under_source_directory(self) -> "LocalSourceFile":
@@ -428,11 +382,16 @@ class CuratorModelFile(StrictModel):
     record, so a later edit makes the record stale.
     """
 
-    role: Literal["module", "config"]
     local_path: str
     sha256: str = Field(pattern=_SHA256_PATTERN)
 
     _validate_local_path = field_validator("local_path")(safe_relative_path)
+
+    @property
+    def role(self) -> Literal["module", "config"]:
+        """Derive the file role from its required suffix."""
+
+        return "module" if self.local_path.endswith(".tla") else "config"
 
     @model_validator(mode="after")
     def curator_files_live_outside_the_source_directory(self) -> "CuratorModelFile":
@@ -444,18 +403,14 @@ class CuratorModelFile(StrictModel):
             )
         if not path.is_relative_to("analysis/model"):
             raise ValueError("local_path must be under analysis/model/")
-        suffix = ".tla" if self.role == "module" else ".cfg"
-        if path.suffix != suffix:
-            raise ValueError(f"a {self.role} must use the {suffix} suffix")
+        if path.suffix not in {".tla", ".cfg"}:
+            raise ValueError("a curator model file must use .tla or .cfg")
         return self
 
 
 class TaskSpec(StrictModel):
-    schema_version: str = "1.0"
     task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    prompt_version: str = Field(min_length=1)
     split: Split
-    domain: Domain
     category: Category
     difficulty: Difficulty | None = None
     source_record: SourceRecord
@@ -464,33 +419,43 @@ class TaskSpec(StrictModel):
     #: never replace an imported file, and they never change one.
     curator_model: list[CuratorModelFile] = Field(default_factory=list)
     prompt_path: str = "task-input/prompt.md"
-    constants: dict[str, Any] = Field(default_factory=dict)
-    observable: ObservableInterface | None = None
     configurations: list[ModelConfiguration] = Field(default_factory=list)
     allowed_modules: list[str] = Field(default_factory=list)
-    has_liveness: bool = False
-    has_fault_model: bool = False
-    multiphase: bool = False
-    dataset_properties: DatasetProperties = Field(default_factory=DatasetProperties)
     curator_status: str = Field(
         pattern=(
             r"^(inventoried|source_validated|prompt_ready|planned|draft|audited|"
             r"released)$"
         )
     )
-    notes: str = ""
-
     _validate_prompt_path = field_validator("prompt_path")(safe_relative_path)
 
-    @model_validator(mode="after")
-    def validate_category_domain(self) -> "TaskSpec":
-        expected_domain = _CATEGORY_DOMAIN[self.category]
-        if self.domain != expected_domain:
-            raise ValueError(
-                f"category {self.category.value!r} requires domain "
-                f"{expected_domain.value!r}"
-            )
-        return self
+    @property
+    def domain(self) -> Domain:
+        """Return the domain that the closed category taxonomy defines."""
+
+        return _CATEGORY_DOMAIN[self.category]
+
+    def source_file_role(self, item: LocalSourceFile) -> SourceFileRole:
+        """Derive one imported file role from the source record."""
+
+        if item.source_id == "primary":
+            if item.source_path == self.source_record.root:
+                return SourceFileRole.ROOT
+            if item.source_path in self.source_record.configs:
+                return SourceFileRole.CONFIG
+            if item.source_path in self.source_record.documents:
+                return SourceFileRole.DOCUMENT
+            if item.source_path == self.source_record.license.source_path:
+                return SourceFileRole.LICENSE
+            return SourceFileRole.DEPENDENCY
+        source = next(
+            source
+            for source in self.source_record.external_sources
+            if source.source_id == item.source_id
+        )
+        if item.source_path == source.license.source_path:
+            return SourceFileRole.EXTERNAL_LICENSE
+        return SourceFileRole.EXTERNAL_DEPENDENCY
 
     @model_validator(mode="after")
     def validate_source_and_local_files(self) -> "TaskSpec":
@@ -534,12 +499,10 @@ class TaskSpec(StrictModel):
                         for item in self.local_files
                         if item.source_id == external.source_id
                         and item.source_path == module
-                        and item.role == SourceFileRole.EXTERNAL_DEPENDENCY
                     ]
                     if len(matches) != 1:
                         raise ValueError(
-                            "external module must have exactly one local file "
-                            f"with role=external_dependency: "
+                            "external module must have exactly one local file: "
                             f"{external.source_id}:{module}"
                         )
                 licenses = [
@@ -547,12 +510,11 @@ class TaskSpec(StrictModel):
                     for item in self.local_files
                     if item.source_id == external.source_id
                     and item.source_path == external.license.source_path
-                    and item.role == SourceFileRole.EXTERNAL_LICENSE
                 ]
                 if len(licenses) != 1:
                     raise ValueError(
-                        "external license must have exactly one local file "
-                        f"with role=external_license: {external.source_id}:"
+                        "external license must have exactly one local file: "
+                        f"{external.source_id}:"
                         f"{external.license.source_path}"
                     )
             missing = sorted(expected.difference(source_paths))
@@ -566,35 +528,24 @@ class TaskSpec(StrictModel):
                 for item in self.local_files
                 if item.source_id == "primary"
                 if item.source_path == self.source_record.root
-                and item.role == SourceFileRole.ROOT
             ]
             if len(roots) != 1:
                 raise ValueError(
-                    "source root must have exactly one local file with role=root"
+                    "source root must have exactly one local file"
                 )
         return self
 
     @model_validator(mode="after")
     def validate_configs_and_liveness(self) -> "TaskSpec":
-        ids = [x.id for x in self.configurations]
-        if len(ids) != len(set(ids)):
-            raise ValueError("configuration IDs must be unique")
+        kinds = [x.kind for x in self.configurations]
+        if len(kinds) != len(set(kinds)):
+            raise ValueError("configuration kinds must be unique")
         if self.curator_status not in EARLY_CURATOR_STATUSES:
-            if self.observable is None:
-                raise ValueError(
-                    "an observable interface is required once a task leaves "
-                    "the early intake statuses"
-                )
-            kinds = {x.kind for x in self.configurations}
             if not {"small", "medium", "edge"}.issubset(kinds):
                 raise ValueError(
                     "small, medium, and edge configurations are required "
                     "once a task leaves the early intake statuses"
                 )
-        if self.has_liveness:
-            required = set(self.observable.required_operators) if self.observable else set()
-            if "Liveness" not in required:
-                raise ValueError("liveness tasks must require a Liveness operator")
         return self
 
 

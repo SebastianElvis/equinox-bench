@@ -1,52 +1,49 @@
-schema_version: '1.0'
-task_id: herlihy-wing-prophecy-queue
-interface:
-  constants:
-  - Consumers
-  - Nmax
-  - Producers
-  - Values
-  - defaultInitValue
-  variables:
-  - arg
-  - done
-  - i
-  - j
-  - op
-  - p
-  - pc
-  - q
-  - range
-  - rval
-  - stack
-  - x
-  - y
-  actions:
-  - D1(self)
-  - D2(self)
-  - D3(self)
-  - D4(self)
-  - D5(self)
-  - D6(self)
-  - D7(self)
-  - D8(self)
-  - D9(self)
-  - Deq(self)
-  - E1(self)
-  - E2(self)
-  - E3(self)
-  - Enq(self)
-  - Terminating
-  - con(self)
-  - deq(self)
-  - deqdone(self)
-  - enq(self)
-  - enqdone(self)
-  - prod(self)
-  operators:
-  - Init
-  - Next
-  - ProcSet
-  - Spec
-  - Termination
-  - 'null'
+constants:
+- Consumers
+- Nmax
+- Producers
+- Values
+- defaultInitValue
+variables:
+- arg
+- done
+- i
+- j
+- op
+- p
+- pc
+- q
+- range
+- rval
+- stack
+- x
+- y
+actions:
+- D1(self)
+- D2(self)
+- D3(self)
+- D4(self)
+- D5(self)
+- D6(self)
+- D7(self)
+- D8(self)
+- D9(self)
+- Deq(self)
+- E1(self)
+- E2(self)
+- E3(self)
+- Enq(self)
+- Terminating
+- con(self)
+- deq(self)
+- deqdone(self)
+- enq(self)
+- enqdone(self)
+- prod(self)
+operators:
+- Init
+- Next
+- ProcSet
+- Spec
+- Termination
+- 'null'

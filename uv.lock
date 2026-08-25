@@ -734,6 +734,7 @@ dependencies = [
 
 [package.optional-dependencies]
 dev = [
+    { name = "matplotlib" },
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
@@ -748,6 +749,7 @@ evaluator-build = [
 
 [package.metadata]
 requires-dist = [
+    { name = "matplotlib", marker = "extra == 'dev'", specifier = ">=3.10,<4" },
     { name = "matplotlib", marker = "extra == 'paper'", specifier = ">=3.10,<4" },
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3,<10" },

@@ -1,20 +1,8 @@
-schema_version: '1.0'
-source_module: MultiPaxos_MC
-wrapper_module: Solution
 constants:
 - Reads
 - Replicas
 - Writes
-variables:
-- msgs
-- node
-- pending
-- observed
-- pc
 config_scope_operators:
   ConstMaxBallot: '2'
 exported_constant_substitutions:
   MaxBallot: ConstMaxBallot
-init_operator: Init
-next_operator: Next
-allow_stuttering: true

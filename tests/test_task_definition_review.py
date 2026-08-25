@@ -6,13 +6,14 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from tla_agent_bench.io import load_model
+from tla_agent_bench.io import load_model, sha256_file
 from tla_agent_bench.models import DatasetPropertyState, TaskSpec
 from tla_agent_bench.task_package import (
     BEHAVIOR_CONFIG,
     SOURCE_ADAPTER,
     TASK_INTERFACE,
 )
+from tla_agent_bench.tla.modules import stage1_input_digests
 from tla_dataset_curator import build_metadata
 from tla_dataset_curator.task_definition import (
     TASK_DEFINITION_REVIEW,
@@ -23,6 +24,9 @@ from tla_dataset_curator.task_definition import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SDP_PACKAGE = ROOT / "dataset/tasks/sdp-zero-trust-access-protocol"
+SDP_MANIFEST = SDP_PACKAGE / "hidden-eval-data/manifest.yaml"
+SDP_REVIEW = SDP_PACKAGE / TASK_DEFINITION_REVIEW
 
 
 def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
@@ -33,7 +37,9 @@ def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
     package = tmp_path / "dataset/tasks/transaction-commit"
     files = {
         task.prompt_path: "A complete public prompt.\n",
-        TASK_INTERFACE.as_posix(): "interface: {}\n",
+        TASK_INTERFACE.as_posix(): (
+            "constants: []\nvariables: []\nactions: []\noperators: []\n"
+        ),
         SOURCE_ADAPTER.as_posix(): "source_variables: {state: V1}\n",
         BEHAVIOR_CONFIG.as_posix(): "CONSTANT Value = 1\n",
     }
@@ -53,7 +59,6 @@ def _package(tmp_path: Path) -> tuple[Path, TaskSpec]:
 
 def _record(package: Path, task: TaskSpec) -> TaskDefinitionReview:
     return TaskDefinitionReview(
-        task_id=task.task_id,
         verdict="not_satisfied",
         reason="prompt_not_self_contained",
         explanation="The prompt omits required observable meanings.",
@@ -136,7 +141,7 @@ def test_changed_source_record_makes_review_stale(tmp_path: Path) -> None:
     package, task = _package(tmp_path)
     record = _record(package, task)
     changed = task.model_copy(deep=True)
-    changed.source_record.lineage += "-changed"
+    changed.source_record.commit = "1" * 40
 
     assert not task_definition_review_is_current(record, package, changed)
 
@@ -186,3 +191,36 @@ def test_malformed_review_is_an_explicit_error(
 
     with pytest.raises(ValueError, match="invalid YAML"):
         build_metadata._task_definition(package, task)
+
+
+def test_sdp_review_binds_the_current_task_definition() -> None:
+    task = load_model(SDP_MANIFEST, TaskSpec)
+    review = yaml.safe_load(SDP_REVIEW.read_text(encoding="utf-8"))
+    inputs = review["inputs"]
+
+    assert review["verdict"] == "not_satisfied"
+    assert review["reason"] == "prompt_not_self_contained"
+    assert review["explanation"]
+    assert inputs["source_record_sha256"] == stage1_input_digests(
+        task, SDP_PACKAGE
+    )["source_record_sha256"]
+    for field, relative in {
+        "prompt_sha256": task.prompt_path,
+        "interface_sha256": TASK_INTERFACE.as_posix(),
+        "source_adapter_sha256": SOURCE_ADAPTER.as_posix(),
+        "behavior_config_sha256": BEHAVIOR_CONFIG.as_posix(),
+    }.items():
+        assert inputs[field] == sha256_file(SDP_PACKAGE / relative)
+    assert inputs["source_documents"] == [
+        item.model_dump(mode="json")
+        for item in task_definition_inputs(SDP_PACKAGE, task).source_documents
+    ]
+
+
+def test_sdp_review_sets_task_definition_not_satisfied() -> None:
+    task = load_model(SDP_MANIFEST, TaskSpec)
+
+    assert (
+        build_metadata._task_definition(SDP_PACKAGE, task).state
+        is DatasetPropertyState.NOT_SATISFIED
+    )

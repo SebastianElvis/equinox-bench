@@ -1,160 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: true
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: true
-execution_attempted: true
 inputs:
+  source_record_sha256: 1205d1890c8c568cf6017f12745e913c526c9dc9286b285e20aa55dafc0d453e
+  interface_sha256: 7b04cbd6db8c365a0a34f41e8a67678287790f00786f7bf4693afb168c6d9fe5
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 8311f09861bbd643faf7e63c6c3f25e80e1acfb21a6eed27d0c7a4a2eeb10164
-  source_record_sha256: 7eaa7ab2063b5db1cd32cf792fa596d0d6c7d615b2022b678cb0dcb11d4352d9
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - SPSafe.cfg
   max_heap_mb: 49152
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 16
-required_action_reachability:
-  available: true
-  missing_actions: []
-  observed_counts: {}
-  passed: null
-  reason: no_required_actions_declared
-  required_actions: []
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators: []
-    variables: []
+parsing:
+- entry_module: SPSafe.tla
   passed: true
-  reason: null
-  required_actions: []
-  required_counts:
-    actions: 0
-    constants: 6
-    operators: 5
-    variables: 5
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id001 {}
-  distinct_states: null
-  duration_seconds: 0.13766750000650063
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: SPSafe.tla
+  config: SPSafe.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SPSafe.tla
-
-    Parsing file <work>/SP.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SP
-
-    Semantic processing of module SPSafe
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id001
-  distinct_states: null
-  duration_seconds: 0.13766750000650063
-  entry_module: SPSafe.tla
-  exhaustive: true
   exit_code: 0
-  passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/SPSafe.tla
-
-    Parsing file <work>/SP.tla
-
-    Parsing file <work>/TLC.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module SP
-
-    Semantic processing of module SPSafe
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 5
-  has_source_config: true
-  prompt_verified: true
-  task_id: spanning-privilege-multivalue-safety
-  valid: true
-task_id: spanning-privilege-multivalue-safety
-tlc:
-- action_counts:
+  states_found: 13932
+  distinct_states: 4246
+  action_counts:
     Consensus: 4417
     Init: 1
     PromoteSelf: 6476
@@ -162,71 +26,4 @@ tlc:
     Reset: 2155
     Terminated: 115
     VerifyChosenProposal: 592
-  attempted: true
-  config: SPSafe.cfg
-  distinct_states: 4246
-  duration_seconds: 0.8367193329904694
-  entry_module: SPSafe.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 13932
-  stderr_tail: ''
-  stdout_tail: "module SP: 4246\n  ||||line 56, col 5 to line 57, col 59 of module\
-    \ SP: 4246\n  |||||line 56, col 9 to line 56, col 41 of module SP: 4246\n  |||||line\
-    \ 57, col 9 to line 57, col 59 of module SP: 4246\n  ||||||line 57, col 37 to\
-    \ line 57, col 59 of module SP: 11536\n  ||||||line 57, col 18 to line 57, col\
-    \ 33 of module SP: 4246\n  ||line 70, col 45 to line 70, col 54 of module SP:\
-    \ 4246\n  |line 71, col 9 to line 71, col 44 of module SP: 4246\n  ||line 71,\
-    \ col 9 to line 71, col 25 of module SP: 4246\n  |||line 60, col 5 to line 61,\
-    \ col 64 of module SP: 4246\n  ||||line 60, col 9 to line 60, col 48 of module\
-    \ SP: 4246\n  ||||line 61, col 9 to line 61, col 64 of module SP: 4246\n  |||||line\
-    \ 61, col 40 to line 61, col 64 of module SP: 6842\n  |||||line 61, col 18 to\
-    \ line 61, col 36 of module SP: 4246\n  ||line 71, col 30 to line 71, col 44 of\
-    \ module SP: 4246\n  |||line 63, col 5 to line 64, col 60 of module SP: 4246\n\
-    \  ||||line 63, col 9 to line 63, col 46 of module SP: 4246\n  ||||line 64, col\
-    \ 9 to line 64, col 60 of module SP: 4246\n  |||||line 64, col 38 to line 64,\
-    \ col 60 of module SP: 1280\n  |||||line 64, col 18 to line 64, col 34 of module\
-    \ SP: 4246\n<PrivilegedProposerSeparation line 141, col 1 to line 141, col 28\
-    \ of module SP>\n  line 142, col 5 to line 147, col 94 of module SP: 4246\n  |line\
-    \ 143, col 9 to line 147, col 94 of module SP: 16984\n  ||line 143, col 9 to line\
-    \ 143, col 56 of module SP: 16984\n  |||line 143, col 9 to line 143, col 30 of\
-    \ module SP: 16984\n  |||line 143, col 35 to line 143, col 56 of module SP: 11536\n\
-    \  ||line 144, col 16 to line 147, col 94 of module SP: 11536\n  |||line 145,\
-    \ col 21 to line 147, col 94 of module SP: 7300\n  ||||line 145, col 25 to line\
-    \ 145, col 49 of module SP: 7300\n  ||||line 146, col 25 to line 146, col 46 of\
-    \ module SP: 5472\n  ||||line 147, col 25 to line 147, col 94 of module SP: 5472\n\
-    \  |||line 144, col 25 to line 144, col 54 of module SP: 11536\n  ||||line 144,\
-    \ col 25 to line 144, col 45 of module SP: 11536\n  |||||line 81, col 14 to line\
-    \ 81, col 35 of module SP: 11536\n  ||||||line 81, col 17 to line 81, col 21 of\
-    \ module SP: 11536\n  ||||||line 81, col 28 to line 81, col 28 of module SP: 4236\n\
-    \  ||||||line 81, col 35 to line 81, col 35 of module SP: 7300\n  |||||line 144,\
-    \ col 32 to line 144, col 44 of module SP: 11536\n  ||||line 144, col 49 to line\
-    \ 144, col 53 of module SP: 11536\n  |line 142, col 14 to line 142, col 18 of\
-    \ module SP: 4246\n<SingularityOfExercisedPrivilege line 155, col 1 to line 155,\
-    \ col 31 of module SP>\n  line 156, col 5 to line 157, col 55 of module SP: 4246\n\
-    \  |line 157, col 9 to line 157, col 55 of module SP: 15953\n  ||line 157, col\
-    \ 9 to line 157, col 50 of module SP: 15953\n  |||line 157, col 21 to line 157,\
-    \ col 49 of module SP: 15953\n  ||||line 157, col 43 to line 157, col 48 of module\
-    \ SP: 29414\n  ||||line 157, col 28 to line 157, col 39 of module SP: 15953\n\
-    \  |line 156, col 14 to line 156, col 29 of module SP: 4246\n<LastChosenOffsetSeparation\
-    \ line 163, col 1 to line 163, col 26 of module SP>\n  line 165, col 9 to line\
-    \ 166, col 67 of module SP: 4246\n  |line 166, col 13 to line 166, col 67 of module\
-    \ SP: 1280\n  |line 165, col 23 to line 165, col 39 of module SP: 4246\n<WidestGapInLog\
-    \ line 172, col 1 to line 172, col 14 of module SP>\n  line 173, col 5 to line\
-    \ 174, col 79 of module SP: 4246\n  |line 174, col 9 to line 174, col 79 of module\
-    \ SP: 11536\n  ||line 174, col 9 to line 174, col 17 of module SP: 11536\n  ||line\
-    \ 174, col 22 to line 174, col 79 of module SP: 4530\n  |||line 174, col 23 to\
-    \ line 174, col 79 of module SP: 4530\n  ||||line 174, col 55 to line 174, col\
-    \ 79 of module SP: 5106\n  ||||line 174, col 32 to line 174, col 51 of module\
-    \ SP: 4530\n  |line 173, col 14 to line 173, col 29 of module SP: 4246\nEnd of\
-    \ statistics.\n13932 states generated, 4246 distinct states found, 0 states left\
-    \ on queue.\nThe depth of the complete state graph search is 19.\nThe average\
-    \ outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and\
-    \ the 95th percentile is 3).\nFinished in 00s at (2026-08-12 20:25:53)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: passed

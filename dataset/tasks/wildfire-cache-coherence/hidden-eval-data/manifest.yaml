@@ -1,51 +1,25 @@
-schema_version: '1.0'
 task_id: wildfire-cache-coherence
-prompt_version: '1.1'
 split: unassigned
-domain: concurrent
 category: weak_memory
 source_record:
-  source_id: imported-source
-  lineage: wildfire-cache-coherence
   repository: https://lamport.org/tla/wildfire-challenge.zip
   commit: d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a
   root: Wildfire.tla
-  configs: []
   documents:
   - README
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: license_pending_private_only
     url: https://lamport.org/tla/wildfire-challenge.html
     source_path: PROVISIONAL_LICENSE_STATUS.md
 local_files:
-- role: root
-  source_path: Wildfire.tla
-  local_path: upstream/Wildfire.tla
+- source_path: Wildfire.tla
   sha256: 735ef3f5e07f9a7c92171a4a493368ecb787663da717437fa3ca51bc6f53d4ae
-- role: dependency
-  source_path: AlphaInterface.tla
-  local_path: upstream/AlphaInterface.tla
+- source_path: AlphaInterface.tla
   sha256: bde3af7b5ef89b6a8af75a2561bd9b45e0a86e0835a80189dc388f3ee8b549ad
-- role: dependency
-  source_path: AlphaConstants.tla
-  local_path: upstream/AlphaConstants.tla
+- source_path: AlphaConstants.tla
   sha256: 9c243be7a1b1e20dbabc53d65e1e0d7985dadaa801a8dbb581173d995ca1c555
-- role: document
-  source_path: README
-  local_path: upstream/README
+- source_path: README
   sha256: 90373b4c17e6a9fc24b70fcdcc54c80b45a11a5d07e0da2deeb5de523a2fd562
-- role: license
-  source_path: PROVISIONAL_LICENSE_STATUS.md
-  local_path: upstream/PROVISIONAL_LICENSE_STATUS.md
+- source_path: PROVISIONAL_LICENSE_STATUS.md
   sha256: 32ba35288643d2b3f3a35c4ac668fccc3464933625107ba334ea1556a3a542ba
 curator_status: prompt_ready
-notes: Exact archive bytes. Provisional private-only task; the archive has no redistribution
-  license, no finite environment configuration, and no corrected/refinement companion
-  module.
-dataset_properties:
-  source_record: unknown
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

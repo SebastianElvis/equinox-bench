@@ -1,28 +1,6 @@
-schema_version: '1.0'
-source_module: step3
-wrapper_module: Solution
-constants:
-- Tasks
-- acquired
-- canceled
-- done
-- locked
-- running
-- unlocked
-- waiting
-- wakeup
-variables:
-- V1
-- V2
-- V3
-init_operator: Init
-next_operator: Next
-allow_stuttering: true
 source_init_operator_path:
 - s1
 - Init
-source_next_operator_path:
-- Next
 source_variables:
   lockState: V1
   taskStates: V2

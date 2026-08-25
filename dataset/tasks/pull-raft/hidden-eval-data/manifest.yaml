@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: pull-raft
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: consensus_smr
 source_record:
-  source_id: imported-source
-  lineage: pull-raft
   repository: https://github.com/Vanlightly/raft-tlaplus
   commit: 69ad9d6092f1ff32536726e4dd945e306bc1b73d
   root: specifications/pull-raft/PullRaft.tla
@@ -14,7 +9,6 @@ source_record:
   - specifications/pull-raft/PullRaft.cfg
   documents:
   - README.md
-  module_search_paths: []
   tlc:
     check_deadlocks: false
     record:
@@ -26,27 +20,12 @@ source_record:
     url: https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/LICENSE
     source_path: LICENSE
 local_files:
-- role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
-- role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: f8d76695d5c4565ccd83bac6b81ee137e326a13cd13a69f9d17a6711bc8262c3
-- role: config
-  source_path: specifications/pull-raft/PullRaft.cfg
-  local_path: upstream/specifications/pull-raft/PullRaft.cfg
+- source_path: specifications/pull-raft/PullRaft.cfg
   sha256: fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c
-- role: root
-  source_path: specifications/pull-raft/PullRaft.tla
-  local_path: upstream/specifications/pull-raft/PullRaft.tla
+- source_path: specifications/pull-raft/PullRaft.tla
   sha256: f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9
 curator_status: prompt_ready
-notes: Initial import from a pinned source module. Prompt remains unprepared
-  pending a separate prose-sufficiency audit.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

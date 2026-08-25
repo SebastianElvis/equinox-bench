@@ -1,231 +1,24 @@
-checks:
-  action_coverage_observed: true
-  original_tlc: true
-  package: true
-  required_action_reachability: null
-  required_api: false
-  sany: true
-  state_reached: true
-diagnostic_only: true
-diagnostic_passed: false
-execution_attempted: true
 inputs:
+  source_record_sha256: 7e79b2ad276c9c88c141cdd139b78ec8acb165dacb803b81169106409fe1736c
+  interface_sha256: a51086cd0ac52a1b57c9b9d320c81be1081fa2a3103ff20da75a7785ed767e89
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-  interface_sha256: 6171571d1c61992cb7f085163bb4f70b5854f10144c4bc7f588730bcf743ac58
-  source_record_sha256: 27c72f514facfce7eec96b0f04b097f5916f1ce18b819b4764d7edf9192ab747
-kind: source_module_build_probe
-limitations:
-- This checks file integrity, parsing, and declared TLC configurations only.
-- It does not test natural-language reconstruction or compare behavior.
-- It must not be counted as a benchmark task pass.
+toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  check_deadlocks: true
-  configs:
-  - spec.cfg
   max_heap_mb: 8192
-  sany_timeout_seconds: 60
   tlc_timeout_seconds_per_config: 600
   workers: 3
-required_action_reachability:
-  available: true
-  missing_actions: &id001
-  - ClientGiveup
-  - ClientSucceed
-  - Fail
-  - NotifyFail
-  - PrimaryBeginUpdate
-  - PrimaryCompleteUpdate
-  - ReceiveResponse
-  - ReceiveSync
-  observed_counts: {}
-  passed: null
-  reason: required_api_failed
-  required_actions: *id001
-  unreported_actions: []
-required_api:
-  available: true
-  limitations: This checks required names and arities only. It does not prove reachability,
-    types, or behavior.
-  missing:
-    actions: []
-    constants: []
-    operators:
-    - _response/0
-    - _sync/0
-    - _updateHist/0
-    variables: []
-  passed: false
-  reason: null
-  required_actions: *id001
-  required_counts:
-    actions: 8
-    constants: 0
-    operators: 27
-    variables: 8
-  scope: provided TLA+ module set
-  unsupported_modules: []
-sany:
-  action_counts: &id002 {}
-  distinct_states: null
-  duration_seconds: 0.37907783314585686
-  exhaustive: true
-  exit_code: 0
+parsing:
+- entry_module: spec.tla
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/spec.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module spec
-
-    '
-  timed_out: false
-  violation: null
-sany_entries:
-- action_counts: *id002
-  distinct_states: null
-  duration_seconds: 0.37907783314585686
-  entry_module: spec.tla
-  exhaustive: true
   exit_code: 0
+executions:
+- entry_module: spec.tla
+  config: spec.cfg
   passed: true
-  states_found: null
-  stderr_tail: ''
-  stdout_tail: '
-
-    ****** SANY2 Version 2.1 created 24 February 2014
-
-
-    Parsing file <work>/spec.tla
-
-    Parsing file <work>/Integers.tla
-
-    Parsing file <work>/Naturals.tla
-
-    Parsing file <work>/FiniteSets.tla
-
-    Parsing file <work>/Sequences.tla
-
-    Parsing file <work>/TLC.tla
-
-    Semantic processing of module Naturals
-
-    Semantic processing of module Integers
-
-    Semantic processing of module Sequences
-
-    Semantic processing of module FiniteSets
-
-    Semantic processing of module TLC
-
-    Semantic processing of module spec
-
-    '
-  timed_out: false
-  violation: null
-schema_version: '2.0'
-source_validation:
-  curator_status: prompt_ready
-  files_verified: 4
-  has_source_config: true
-  prompt_verified: true
-  task_id: one-shot-primary-backup-replication
-  valid: true
-task_id: one-shot-primary-backup-replication
-tlc:
-- action_counts:
+  exit_code: 0
+  states_found: 68077
+  distinct_states: 28455
+  action_counts:
     Init: 1
     Next: 11792
-  attempted: true
-  config: spec.cfg
-  distinct_states: 28455
-  duration_seconds: 2.254832166014239
-  entry_module: spec.tla
-  exhaustive: true
-  exit_code: 0
-  passed: true
-  states_found: 68077
-  stderr_tail: ''
-  stdout_tail: ", col 82 of module spec: 3590\n  ||line 179, col 17 to line 179, col\
-    \ 20 of module spec: 3590\n  ||line 179, col 30 to line 179, col 46 of module\
-    \ spec: 3590\n  |||line 179, col 31 to line 179, col 36 of module spec: 3590\n\
-    \  |||line 179, col 39 to line 179, col 45 of module spec: 3590\n  ||||line 175,\
-    \ col 20 to line 175, col 85 of module spec: 3590\n  |||||line 175, col 52 to\
-    \ line 175, col 84 of module spec: 3590\n  ||||||line 175, col 79 to line 175,\
-    \ col 84 of module spec: 4983\n  ||||||line 175, col 61 to line 175, col 75 of\
-    \ module spec: 3590\n  |||||line 175, col 33 to line 175, col 47 of module spec:\
-    \ 3590\n  ||line 179, col 50 to line 179, col 81 of module spec: 3590\n  line\
-    \ 180, col 8 to line 180, col 24 of module spec: 3590\n  line 181, col 8 to line\
-    \ 181, col 26 of module spec: 3590\n  line 182, col 8 to line 182, col 22 of module\
-    \ spec: 3590\n  line 183, col 8 to line 183, col 31 of module spec: 3590\n  |line\
-    \ 183, col 25 to line 183, col 31 of module spec: 3590\n  ||line 175, col 20 to\
-    \ line 175, col 85 of module spec: 3590\n  |||line 175, col 52 to line 175, col\
-    \ 84 of module spec: 3590\n  ||||line 175, col 79 to line 175, col 84 of module\
-    \ spec: 4983\n  ||||line 175, col 61 to line 175, col 75 of module spec: 3590\n\
-    \  |||line 175, col 33 to line 175, col 47 of module spec: 3590\n  line 222, col\
-    \ 11 to line 222, col 32 of module spec: 3590\n<Next line 208, col 1 to line 208,\
-    \ col 4 of module spec (223 8 224 34)>: 1543:2215\n  line 186, col 8 to line 186,\
-    \ col 30 of module spec: 30670\n  |line 186, col 8 to line 186, col 20 of module\
-    \ spec: 28455\n  |line 186, col 24 to line 186, col 30 of module spec: 28455\n\
-    \  line 188, col 8 to line 188, col 26 of module spec: 27080\n  |line 188, col\
-    \ 8 to line 188, col 20 of module spec: 24865\n  line 189, col 8 to line 189,\
-    \ col 43 of module spec: 21594\n  |line 189, col 8 to line 189, col 20 of module\
-    \ spec: 19379\n  |line 189, col 29 to line 189, col 43 of module spec: 19379\n\
-    \  line 190, col 8 to line 190, col 25 of module spec: 2215\n  line 191, col 8\
-    \ to line 191, col 24 of module spec: 2215\n  line 192, col 8 to line 192, col\
-    \ 21 of module spec: 2215\n  line 193, col 8 to line 193, col 24 of module spec:\
-    \ 2215\n  line 194, col 8 to line 194, col 26 of module spec: 2215\n  line 195,\
-    \ col 8 to line 195, col 22 of module spec: 2215\n  line 196, col 8 to line 196,\
-    \ col 31 of module spec: 2215\n  line 224, col 11 to line 224, col 34 of module\
-    \ spec: 2215\n<Next line 208, col 1 to line 208, col 4 of module spec (225 8 226\
-    \ 35)>: 2979:11792\n  line 200, col 8 to line 200, col 25 of module spec: 11792\n\
-    \  line 201, col 8 to line 201, col 24 of module spec: 11792\n  line 202, col\
-    \ 8 to line 202, col 21 of module spec: 11792\n  line 203, col 8 to line 203,\
-    \ col 24 of module spec: 11792\n  line 204, col 8 to line 204, col 26 of module\
-    \ spec: 11792\n  line 205, col 8 to line 205, col 52 of module spec: 11792\n \
-    \ line 206, col 8 to line 206, col 27 of module spec: 11792\n  line 199, col 14\
-    \ to line 199, col 30 of module spec: 28455\n  line 226, col 11 to line 226, col\
-    \ 35 of module spec: 11792\n<Inv line 247, col 1 to line 247, col 3 of module\
-    \ spec>\n  line 247, col 8 to line 247, col 16 of module spec: 28455\n  |line\
-    \ 243, col 5 to line 245, col 38 of module spec: 28455\n  ||line 243, col 5 to\
-    \ line 243, col 23 of module spec: 28455\n  ||line 244, col 9 to line 245, col\
-    \ 38 of module spec: 5486\n  |||line 244, col 12 to line 244, col 65 of module\
-    \ spec: 5486\n  ||||line 244, col 30 to line 244, col 65 of module spec: 16458\n\
-    \  |||||line 244, col 30 to line 244, col 39 of module spec: 16458\n  |||||line\
-    \ 244, col 44 to line 244, col 65 of module spec: 5629\n  ||||line 244, col 21\
-    \ to line 244, col 27 of module spec: 5486\n  |||line 245, col 12 to line 245,\
-    \ col 38 of module spec: 5486\nEnd of statistics.\n68077 states generated, 28455\
-    \ distinct states found, 0 states left on queue.\nThe depth of the complete state\
-    \ graph search is 26.\nThe average outdegree of the complete state graph is 1\
-    \ (minimum is 0, the maximum 7 and the 95th percentile is 3).\nFinished in 01s\
-    \ at (2026-08-02 09:17:02)\n"
-  timed_out: false
-  violation: null
-toolchain:
-  pinned: true
-  sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-  version: 1.7.4
+interface_result: failed

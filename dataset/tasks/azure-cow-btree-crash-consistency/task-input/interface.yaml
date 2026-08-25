@@ -1,29 +1,26 @@
-schema_version: '1.0'
-task_id: azure-cow-btree-crash-consistency
-interface:
-  constants:
-  - Data
-  - Key
-  - LBA
-  - MaxTxn
-  - MetaSlots
-  - NONE
-  variables:
-  - V1
-  - V2
-  - V3
-  - V4
-  - V5
-  actions:
-  - A1(k, d)
-  - A2
-  - A3
-  - A4
-  - A5
-  operators:
-  - Init
-  - Next
-  - O1(k)
-  - O2
-  - O3
-  - Spec
+constants:
+- Data
+- Key
+- LBA
+- MaxTxn
+- MetaSlots
+- NONE
+variables:
+- V1
+- V2
+- V3
+- V4
+- V5
+actions:
+- A1(k, d)
+- A2
+- A3
+- A4
+- A5
+operators:
+- Init
+- Next
+- O1(k)
+- O2
+- O3
+- Spec

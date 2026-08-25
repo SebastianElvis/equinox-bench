@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: two-phase-commit-protocol
-prompt_version: '1.6'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: two-phase-commit-protocol
   repository: https://github.com/tlaplus/Examples
   commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
   root: specifications/transaction_commit/TwoPhase.tla
@@ -14,42 +9,21 @@ source_record:
   - specifications/transaction_commit/TwoPhase.cfg
   documents:
   - specifications/transaction_commit/README
-  module_search_paths: []
   license:
     identifier: MIT
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
     source_path: LICENSE.md
 local_files:
-- role: license
-  source_path: LICENSE.md
-  local_path: upstream/LICENSE.md
+- source_path: LICENSE.md
   sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
-- role: document
-  source_path: specifications/transaction_commit/README
-  local_path: upstream/specifications/transaction_commit/README
+- source_path: specifications/transaction_commit/README
   sha256: 4bb5a9509f45cc4c6bc82dba87bf25fc7196cd40e30f2f90fd9e436558275393
-- role: dependency
-  source_path: specifications/transaction_commit/TCommit.tla
-  local_path: upstream/specifications/transaction_commit/TCommit.tla
+- source_path: specifications/transaction_commit/TCommit.tla
   sha256: 98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d
-- role: config
-  source_path: specifications/transaction_commit/TwoPhase.cfg
-  local_path: upstream/specifications/transaction_commit/TwoPhase.cfg
+- source_path: specifications/transaction_commit/TwoPhase.cfg
   sha256: 6f443b596657a26c817ee130a89c0ba84aa1cd06a60d07db449d06382de4fd87
-- role: root
-  source_path: specifications/transaction_commit/TwoPhase.tla
-  local_path: upstream/specifications/transaction_commit/TwoPhase.tla
+- source_path: specifications/transaction_commit/TwoPhase.tla
   sha256: e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817
 configurations:
-- id: small
-  config: task-input/configurations/small.cfg
-  kind: small
-  timeout_seconds: 600
+- kind: small
 curator_status: prompt_ready
-notes: Selected from the source catalog and imported from the pinned TLA+ Examples dataset without changes
-  to its behavior.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

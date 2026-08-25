@@ -1,50 +1,46 @@
-schema_version: '1.0'
-task_id: one-shot-primary-backup-replication
-interface:
-  constants: []
-  variables:
-  - action
-  - clientPrimary
-  - crashed
-  - fifo
-  - nextGUID
-  - responses
-  - servers
-  - value
-  actions:
-  - ClientGiveup
-  - ClientSucceed
-  - Fail
-  - NotifyFail
-  - PrimaryBeginUpdate
-  - PrimaryCompleteUpdate
-  - ReceiveResponse
-  - ReceiveSync
-  operators:
-  - Agreement
-  - CLIENT
-  - ClientSend
-  - Init
-  - Inv
-  - Next
-  - NullInt
-  - NullStr
-  - SERVERS
-  - Sanity0
-  - Sanity1
-  - Sanity10
-  - Sanity2
-  - Sanity3
-  - Sanity4
-  - Sanity5
-  - Sanity6
-  - Sanity7
-  - Sanity8
-  - Sanity9
-  - TargetValue
-  - _response
-  - _sync
-  - _updateHist
-  - response(guid, value)
-  - sync(guid, value)
-  - updateHist(value)
+variables:
+- action
+- clientPrimary
+- crashed
+- fifo
+- nextGUID
+- responses
+- servers
+- value
+actions:
+- ClientGiveup
+- ClientSucceed
+- Fail
+- NotifyFail
+- PrimaryBeginUpdate
+- PrimaryCompleteUpdate
+- ReceiveResponse
+- ReceiveSync
+operators:
+- Agreement
+- CLIENT
+- ClientSend
+- Init
+- Inv
+- Next
+- NullInt
+- NullStr
+- SERVERS
+- Sanity0
+- Sanity1
+- Sanity10
+- Sanity2
+- Sanity3
+- Sanity4
+- Sanity5
+- Sanity6
+- Sanity7
+- Sanity8
+- Sanity9
+- TargetValue
+- _response
+- _sync
+- _updateHist
+- response(guid, value)
+- sync(guid, value)
+- updateHist(value)

@@ -1,12 +1,7 @@
-schema_version: '1.0'
 task_id: one-shot-primary-backup-replication
-prompt_version: '1.1'
 split: unassigned
-domain: distributed
 category: transactions_storage_replication_consistency
 source_record:
-  source_id: imported-source
-  lineage: one-shot-primary-backup-replication
   repository: https://github.com/danwt/demo-primary-backup-replication
   commit: 6859293ce7c1fcd2df0960323ac0cf3a86f96e1c
   root: spec.tla
@@ -14,38 +9,17 @@ source_record:
   - spec.cfg
   documents:
   - README.md
-  module_search_paths: []
-  external_sources: []
   license:
     identifier: GPL-3.0-only
     url: https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/LICENSE
     source_path: LICENSE
 local_files:
-- source_id: primary
-  role: license
-  source_path: LICENSE
-  local_path: upstream/LICENSE
+- source_path: LICENSE
   sha256: e61220a9b137d15b91ca9ec57d6cc247318307ca861ab8bb4d3b7af8223e9ca4
-- source_id: primary
-  role: document
-  source_path: README.md
-  local_path: upstream/README.md
+- source_path: README.md
   sha256: 918c624cb562a86985f16f42ccaacdfcc95fce05f75db41514b01d06c22fff77
-- source_id: primary
-  role: config
-  source_path: spec.cfg
-  local_path: upstream/spec.cfg
+- source_path: spec.cfg
   sha256: f25dabf142b9c5b8a4acde12edfbeb7596ca21ad16d1ee22a6275d98bc8074dd
-- source_id: primary
-  role: root
-  source_path: spec.tla
-  local_path: upstream/spec.tla
+- source_path: spec.tla
   sha256: fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3
 curator_status: prompt_ready
-notes: The prompt describes the exact one-shot crash-stop primary-backup model. The
-  pinned source configuration checks agreement after client success.
-dataset_properties:
-  source_record: satisfied
-  bounded_execution: not_satisfied
-  bounded_behavior_comparison: unknown
-  task_definition: satisfied

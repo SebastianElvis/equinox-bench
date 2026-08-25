@@ -1,19 +1,16 @@
-schema_version: '1.0'
-task_id: cometbft-light-client-supervisor
-interface:
-  constants:
-  - INITDATA
-  variables:
-  - output
-  - state
-  actions:
-  - NextAttackDetector
-  - NextInit
-  - NextOutput
-  - NextTerminated
-  - NextVerifyAndDetect
-  - NextVerifyToTarget
-  operators:
-  - Init
-  - InvEnoughPeers
-  - Next
+constants:
+- INITDATA
+variables:
+- output
+- state
+actions:
+- NextAttackDetector
+- NextInit
+- NextOutput
+- NextTerminated
+- NextVerifyAndDetect
+- NextVerifyToTarget
+operators:
+- Init
+- InvEnoughPeers
+- Next
