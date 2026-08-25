@@ -61,7 +61,7 @@ _BEHAVIOR_VIOLATION = re.compile(
 #: TLC reports these operations when observable value shapes or function
 #: domains differ during the source comparison.
 _BEHAVIOR_VALUE_MISMATCH = re.compile(
-    r"Attempted\s+to\s+(?:check|compare|apply)\b",
+    r"Attempted\s+to\s+(?:check|compare|apply|enumerate)\b",
     re.IGNORECASE,
 )
 _JAVA_HEAP_EXHAUSTION = re.compile(

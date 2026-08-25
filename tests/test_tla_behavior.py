@@ -1662,12 +1662,13 @@ def test_tlc_result_classification_is_honest() -> None:
             "TLC was unable to fingerprint."
         ),
     )
-    function_domain_mismatch = ProcessResult(
+    enumeration_mismatch = ProcessResult(
         command=[],
         exit_code=75,
         duration_seconds=0.1,
         stdout=(
-            "Error: Attempted to apply a function to an argument not in its domain."
+            "Error: Attempted to enumerate a set of the form [D -> R], "
+            "but the domain D cannot be enumerated."
         ),
     )
     unrelated_fingerprint_error = ProcessResult(
@@ -1704,7 +1705,7 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
-    assert _classify_tlc(function_domain_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(enumeration_mismatch) == "behavior_mismatch"
     assert _classify_tlc(unrelated_fingerprint_error) == "infrastructure_error"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "resource_limit"
