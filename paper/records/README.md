@@ -4,6 +4,7 @@ This directory stores the public pass@3 evidence for the paper. The tracked
 files support independent analysis without access to a local result workspace.
 
 `pass3-codex/` stores the earlier checkpoint for the two Codex configurations.
+`glm53/` stores the separate OpenCode and GLM-5.3 campaign.
 The files in this directory store the final four-configuration campaign. The
 paper reads only the final records and macros.
 
