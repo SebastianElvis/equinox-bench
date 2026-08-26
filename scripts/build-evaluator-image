@@ -19,7 +19,7 @@ mkdir -p "$context" "$wheels"
 git archive "$source_commit" | tar -x -C "$context"
 evaluator_code_sha256="$(
   { find \
-      "$context/src/tla" \
+      "$context/src/tla_toolkit" \
       "$context/src/tla_agent_bench" \
       -type f -name '*.py' -print; \
     printf '%s\n' \
