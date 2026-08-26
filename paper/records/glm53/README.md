@@ -7,43 +7,37 @@ The run used OpenCode 1.18.15 with `zai-coding-plan/glm-5.3` and high effort.
 It used 115 tasks and seeds 1, 2, and 3. All 345 generation attempts have a
 terminal eligible record.
 
-The final result has 50 official passes in 342 eligible attempts. The official
-run rate is 14.6%. The pass@3 result is 22 of 112 complete task groups, or
-19.6%. The task-cluster 95% interval is 12.5%--27.7%. Three task groups are
-incomplete because their evaluator retries reached the fixed behavior limit.
+The final result has 60 official passes in 345 eligible attempts. The official
+run rate is 17.39%. The pass@3 result is 26 of 115 complete task groups, or
+22.61%. The task-cluster 95% interval is 14.78%--30.43%. No task group is
+incomplete. No run has an evaluator infrastructure error.
 
-The refreshed retries produced these results:
-
-- `yoyo-election-all-graphs`, seed 1, reached the 5,400-second limit. It did
-  not produce a valid declared submission.
-- `yoyo-election-with-pruning`, seed 3, completed with a valid submission. It
-  failed the official evaluator.
-
-These attempts kept an evaluator infrastructure error after three new scoring
-attempts:
-
-- `ccf-abstract-consensus`, seed 1.
-- `chang-roberts-apalache-instance`, seed 2.
-- `kame-separate-counts-orphan-chain`, seed 2.
+PR 59 changed the prompts for 68 tasks. The campaign generated 204 new
+candidates for these tasks. It reused 141 candidates for the unchanged tasks.
+The campaign scored all 345 candidates again with one evaluator image.
 
 The scorer used this immutable evaluator image:
 
-`tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659`
+`tla-agent-bench:glm53-prompt-audit@sha256:e7afff57322ef69e3d8d6dbc690f6683d4bb1fe70feb3357686fa1a323617df6`
+
+The image uses source revision
+`12e5fafdcf9cf21dde772bb0a8bca104bc2c4788`. Its evaluator code digest is
+`b483cd9bc92bfb3c33aa290a7e0e3804a6df064dc5a1b04d3c2b4c59d7d01706`.
 
 The files have these SHA-256 digests:
 
 - `evaluation-runs.json`:
-  `1f8439fe796af0032627805b65711a3788869ee06b05c35b0235a8db6816b574`
+  `9d9c4e9d94af6a06aac0b6439ddc33098ffae4ce6e27dc8dbb554c2f9848f5bf`
 - `checkpoint.json`:
-  `ddc9f13419169752fddab8e30b1432783a2654f5fdbc9aecf019bdaaae9cf051`
+  `9fbe1fac6a512c7aacea327fb68d8a8d355e57fd553b186279a5b1562785f766`
 - `eval-task-set.json`:
   `ad3a642c1b46d17a38b712226d623c626074871ae46e4c8d10bf91b8b1d7b37e`
 
 The Equinox raw evidence repository records the final state at commit
-`976e0e92e`.
+`1429ff8a3f8f356fd3eab417b0624b23a684dd8b`.
 
 Run this command to reproduce the public summary:
 
 ```sh
-uv run tlabench summarize paper/records/glm53/evaluation-runs.json
+uv run tlabench summarize paper/records/glm53/evaluation-runs.json --k 3
 ```
