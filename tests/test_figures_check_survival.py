@@ -9,7 +9,7 @@ pytest.importorskip("matplotlib")
 from data_analysis.figures import (  # noqa: E402
     AGENT_STYLES,
     CheckSurvivalSeries,
-    CONFIGURATION_LABELS,
+    MODEL_LABELS,
     parse_check_survival,
     parse_repeat_robustness,
     render_check_survival,
@@ -46,13 +46,13 @@ def test_parse_check_survival_reports_each_configuration() -> None:
     assert all(record.rates == (100.0,) * 6 for record in series)
 
 
-def test_check_survival_legend_names_each_model_and_harness() -> None:
-    assert CONFIGURATION_LABELS == {
-        "claude-opus-5": "Claude Opus 5 + Claude Code",
-        "claude-sonnet-5": "Claude Sonnet 5 + Claude Code",
-        "gpt-5.6-sol": "GPT-5.6 Sol + Codex",
-        "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
-        "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+def test_check_survival_legend_names_each_model() -> None:
+    assert MODEL_LABELS == {
+        "claude-opus-5": "Claude Opus 5",
+        "claude-sonnet-5": "Claude Sonnet 5",
+        "gpt-5.6-sol": "GPT-5.6 Sol",
+        "gpt-5.6-terra": "GPT-5.6 Terra",
+        "zai-coding-plan/glm-5.3": "GLM-5.3",
     }
 
 

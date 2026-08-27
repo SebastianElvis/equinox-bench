@@ -61,6 +61,13 @@ CONFIGURATION_LABELS = {
     "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
     "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
 }
+MODEL_LABELS = {
+    "claude-opus-5": "Claude Opus 5",
+    "claude-sonnet-5": "Claude Sonnet 5",
+    "gpt-5.6-sol": "GPT-5.6 Sol",
+    "gpt-5.6-terra": "GPT-5.6 Terra",
+    "zai-coding-plan/glm-5.3": "GLM-5.3",
+}
 
 # Draft figures need all four configurations before the Claude records arrive.
 # These mappings keep every placeholder deterministic and visibly marked.
@@ -849,7 +856,7 @@ def render_check_survival(
                 marker=marker,
                 markersize=4,
                 linewidth=1.0,
-                label=CONFIGURATION_LABELS[record.name],
+                label=MODEL_LABELS[record.name],
             )
 
     upper_axis.set_ylim(60, 85)
