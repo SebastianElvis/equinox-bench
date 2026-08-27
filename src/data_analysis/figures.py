@@ -54,6 +54,13 @@ AGENT_LABELS = {
     "gpt-5.6-terra": "Terra",
     "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
 }
+CONFIGURATION_LABELS = {
+    "claude-opus-5": "Claude Opus 5 + Claude Code",
+    "claude-sonnet-5": "Claude Sonnet 5 + Claude Code",
+    "gpt-5.6-sol": "GPT-5.6 Sol + Codex",
+    "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
+    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+}
 
 # Draft figures need all four configurations before the Claude records arrive.
 # These mappings keep every placeholder deterministic and visibly marked.
@@ -587,8 +594,8 @@ def render_overlap(
         raise ValueError("expected at least one passed task")
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 1.22))
-    figure.subplots_adjust(left=0.52, right=0.985, bottom=0.34, top=0.94)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
+    figure.subplots_adjust(left=0.52, right=0.985, bottom=0.185, top=0.72)
 
     model_sets = {column.models for column in columns}
     if len(model_sets) != 1:
@@ -627,6 +634,7 @@ def render_overlap(
             color=color,
             edgecolor="white",
             linewidth=0.4,
+            label=CONFIGURATION_LABELS[name],
             zorder=3,
         )
 
@@ -658,6 +666,18 @@ def render_overlap(
     _apply_style(axis)
     axis.grid(visible=False)
     axis.set_xlabel("Configurations that solve this task")
+    axis.legend(
+        loc="upper left",
+        bbox_to_anchor=(0.03, 0.995),
+        bbox_transform=figure.transFigure,
+        ncol=2,
+        frameon=False,
+        fontsize=6,
+        handlelength=1.0,
+        handletextpad=0.3,
+        columnspacing=0.5,
+        borderaxespad=0.0,
+    )
 
     _mark_draft(figure, draft_claude)
     _save(figure, output, "Which tasks each configuration passes")
@@ -670,7 +690,7 @@ def render_families(
 
     plt.rcParams.update(FIGURE_STYLE)
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
-    figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.78)
+    figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.97)
 
     positions = list(range(len(rows)))
     models = [name for name in AGENT_STYLES if name in rows[0].groups_by_model]
@@ -698,7 +718,6 @@ def render_families(
             color=color,
             edgecolor="white",
             linewidth=0.5,
-            label=AGENT_LABELS[name],
             zorder=3,
         )
 
@@ -725,17 +744,6 @@ def render_families(
     if len(attempts) != 1:
         raise ValueError("protocol families do not use one attempt count")
     axis.set_xlabel(f"Pass@{attempts.pop()} inside the family")
-    axis.legend(
-        loc="lower left",
-        bbox_to_anchor=(0.0, 1.0),
-        ncol=2,
-        frameon=False,
-        handlelength=1.0,
-        handletextpad=0.3,
-        columnspacing=0.8,
-        borderaxespad=0.0,
-    )
-
     _mark_draft(figure, draft_claude)
     _save(figure, output, "Pass@k by protocol family")
 
@@ -841,11 +849,11 @@ def render_check_survival(
                 marker=marker,
                 markersize=4,
                 linewidth=1.0,
-                label=AGENT_LABELS[record.name],
+                label=CONFIGURATION_LABELS[record.name],
             )
 
-    upper_axis.set_ylim(65, 85)
-    upper_axis.set_yticks((70, 75, 80, 85))
+    upper_axis.set_ylim(60, 85)
+    upper_axis.set_yticks((60, 65, 70, 75, 80, 85))
     lower_axis.set_ylim(15, 40)
     lower_axis.set_yticks((15, 20, 25, 30, 35, 40))
     lower_axis.set_xticks(
@@ -904,7 +912,7 @@ def render_check_survival(
     figure.text(
         0.575,
         break_center_y,
-        "40-65% omitted",
+        "40-60% omitted",
         color=FIGURE_STYLE["axes.labelcolor"],
         fontsize=5.5,
         ha="center",
@@ -917,8 +925,10 @@ def render_check_survival(
         bbox_to_anchor=(0.0, 1.0),
         ncol=2,
         frameon=False,
-        handlelength=1.2,
-        columnspacing=0.8,
+        fontsize=6,
+        handlelength=1.0,
+        handletextpad=0.3,
+        columnspacing=0.5,
         borderaxespad=0.0,
     )
     _mark_draft(figure, draft_claude)
