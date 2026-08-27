@@ -265,7 +265,7 @@ def _planned_identities(
 def _audit_runs(
     payload: dict[str, Any],
     expected: set[tuple[str, str, str, int]],
-    expected_evaluator_image: str,
+    expected_evaluator_images: set[str],
 ) -> tuple[list[dict[str, Any]], int, dict[str, str]]:
     runs = [
         _mapping(item, "public run")
@@ -305,7 +305,7 @@ def _audit_runs(
             )
         if not eligible and run.get("official_pass") is not None:
             raise ValueError("excluded public run has an official verdict")
-        if run.get("evaluator_image") != expected_evaluator_image:
+        if run.get("evaluator_image") not in expected_evaluator_images:
             raise ValueError("public run does not pin the evaluator image")
         try:
             expected_budget_compliant = accounting_budget_compliant(
@@ -364,7 +364,7 @@ def _audit_runs(
 def _audit_scoring_smoke(
     plan: dict[str, Any],
     runs: list[dict[str, Any]],
-    expected_evaluator_image: str,
+    expected_evaluator_images: set[str],
 ) -> None:
     smoke = _mapping(
         plan.get("docker_scoring_smoke"), "Docker scoring smoke"
@@ -394,8 +394,8 @@ def _audit_scoring_smoke(
         or run.get("official_pass") is not True
         or set(_mapping(run.get("checks"), "smoke run checks").values())
         != {"pass"}
-        or smoke.get("evaluator_image") != expected_evaluator_image
-        or run.get("evaluator_image") != expected_evaluator_image
+        or smoke.get("evaluator_image") not in expected_evaluator_images
+        or run.get("evaluator_image") != smoke.get("evaluator_image")
         or any(
             smoke.get(name) != run.get(name)
             for name in (
@@ -406,6 +406,41 @@ def _audit_scoring_smoke(
         )
     ):
         raise ValueError("Docker scoring smoke does not match its public run")
+
+
+def _evaluator_sources(plan: dict[str, Any]) -> dict[str, str]:
+    """Read each approved evaluator image and source binding."""
+
+    image = plan.get("validated_evaluator_image")
+    commit = plan.get("evaluator_source_commit")
+    if not isinstance(image, str) or "@sha256:" not in image:
+        raise ValueError("plan does not pin a validated evaluator image")
+    if (
+        not isinstance(commit, str)
+        or re.fullmatch(r"[0-9a-f]{40}", commit) is None
+    ):
+        raise ValueError("plan does not pin the evaluator source commit")
+    sources = {image: commit}
+    compatible = _list(
+        plan.get("compatible_evaluator_images", []),
+        "compatible evaluator images",
+    )
+    for value in compatible:
+        record = _mapping(value, "compatible evaluator image")
+        if set(record) != {"evaluator_image", "evaluator_source_commit"}:
+            raise ValueError("compatible evaluator image has unexpected fields")
+        compatible_image = record.get("evaluator_image")
+        compatible_commit = record.get("evaluator_source_commit")
+        if (
+            not isinstance(compatible_image, str)
+            or "@sha256:" not in compatible_image
+            or not isinstance(compatible_commit, str)
+            or re.fullmatch(r"[0-9a-f]{40}", compatible_commit) is None
+            or compatible_image in sources
+        ):
+            raise ValueError("compatible evaluator image binding is invalid")
+        sources[compatible_image] = compatible_commit
+    return sources
 
 
 def _audit_summary(
@@ -1309,20 +1344,11 @@ def audit_clean_evaluation(
         raise ValueError("plan run_count does not match its matrix")
 
     runs_payload = _mapping(_read(runs_path), "public records")
-    expected_evaluator_image = plan.get("validated_evaluator_image")
-    if (
-        not isinstance(expected_evaluator_image, str)
-        or "@sha256:" not in expected_evaluator_image
-    ):
-        raise ValueError("plan does not pin a validated evaluator image")
-    evaluator_source_commit = plan.get("evaluator_source_commit")
-    if (
-        not isinstance(evaluator_source_commit, str)
-        or re.fullmatch(r"[0-9a-f]{40}", evaluator_source_commit) is None
-    ):
-        raise ValueError("plan does not pin the evaluator source commit")
+    evaluator_sources = _evaluator_sources(plan)
+    expected_evaluator_image = str(plan["validated_evaluator_image"])
+    evaluator_source_commit = str(plan["evaluator_source_commit"])
     runs, reached_score, task_digests = _audit_runs(
-        runs_payload, expected, expected_evaluator_image
+        runs_payload, expected, set(evaluator_sources)
     )
     eligible_runs = [
         run for run in runs if run.get("eligible_for_official_score") is True
@@ -1341,7 +1367,7 @@ def audit_clean_evaluation(
         _mapping(_read(retries_path), "generation retries"),
         expected,
     )
-    _audit_scoring_smoke(plan, runs, expected_evaluator_image)
+    _audit_scoring_smoke(plan, runs, set(evaluator_sources))
     model_counts = Counter(str(run["model"]) for run in runs)
     summary = _mapping(_read(summary_path), "summary")
     _audit_summary(summary, runs, reached_score, model_counts)
@@ -1382,7 +1408,7 @@ def audit_clean_evaluation(
         _mapping(_read(negative_controls_path), "negative controls"),
         task_digests,
     )
-    return {
+    result = {
         "schema_version": "1.1",
         "kind": "clean_evaluation_artifact_audit",
         "valid": True,
@@ -1441,3 +1467,14 @@ def audit_clean_evaluation(
             "negative_controls": _digest(negative_controls_path),
         },
     }
+    if len(evaluator_sources) > 1:
+        result["compatible_evaluator_images"] = [
+            {
+                "evaluator_image": image,
+                "evaluator_source_commit": evaluator_sources[image],
+            }
+            for image in sorted(
+                set(evaluator_sources) - {expected_evaluator_image}
+            )
+        ]
+    return result

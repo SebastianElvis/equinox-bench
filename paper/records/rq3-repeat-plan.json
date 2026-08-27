@@ -3,7 +3,7 @@
   "baseline_runs_sha256": "3890e262dfabfc210177fb6503b5f36a867fca27aee91dbb2a80d94511b0a55a",
   "configuration": {
     "agent": "codex",
-    "cli_version": "codex-cli 0.145.0",
+    "cli_version": "codex-cli 0.144.6",
     "limits": {
       "cpus": 8,
       "memory_gb": 16,
@@ -16,7 +16,7 @@
     "token_enforcement": "post_hoc"
   },
   "confirmation_attempts": 10,
-  "confirmation_evaluator_image": "tla-agent-bench:rq3-strict@sha256:fd9c0ff3148306c8a986ea2d287daba605e52b5d2e7aeee6e6bb6fd3081a0862",
+  "confirmation_evaluator_image": "tla-agent-bench:local@sha256:7321cadf284de86727ad7e69c62423f6387d1c3a44f43e2a31eeb84e477f3273",
   "confirmation_evaluator_version": "0.1.0",
   "confirmation_seeds": [
     4,
@@ -31,17 +31,17 @@
     13
   ],
   "confirmation_task_digests": {
-    "alexander-dual-writes-vector-clock": "sha256:719254957295c61470e62d238d1687fe2c39c0fce3eac0c4f47cc0a394a37914",
-    "asyncio-lock-cancel-holder-bug": "sha256:a5679a353dba414368403e2888e6d67eeca852386a5c144d7f695c5838a1b635",
-    "asyncio-lock-canceled-waiter-bug": "sha256:5f836abdcdabf9226f25a34518717c92f57903533342a06a3b756219bb8477b1",
-    "asyncio-lock-canceled-waiter-fix": "sha256:e8afef6049608bb88efcd46b11730254818ce50a8174c0ff94d935a39780223e",
-    "authenticated-byzantine-broadcast": "sha256:38844007ec53851647084d228fddd75f1be2b4aef54115fdb56a20028cb83fcb",
-    "fortress-rollback-input-queue": "sha256:31eaaf695da936842ea27856a1579b8639e219e22075103f8e360c092f613c18",
-    "hazmat-secret-store-recovery": "sha256:7f7516828a68da0a0282c99249a8c91738bd5af56e2b7b90f43ab5dd2a7b1b42",
-    "paxos-commit-protocol": "sha256:e911b611e67c4ad6289f0a17c9c183e2ab88a7cff020687140c279aebd90d091",
-    "scalecube-self-electing-quorum": "sha256:a2742831196c77522a16a69a8f21bc711ad1cb6def6d7bf217235a032abd37f9",
-    "serverbox-mcsp-queue": "sha256:2e4e3e34ff71e8df6d5a1f44eb1601dd9f1c2d686eb020afc98b06f8597e9d51",
-    "wasp-bracha-reliable-broadcast": "sha256:9e0938a315d758fc67b6ad37e368b954b44028ad0b040481653a0fa8474e97aa"
+    "alexander-dual-writes-vector-clock": "sha256:8db8340d22c96026e31013609cbf36d757d397414c968233f57f51fd844a024b",
+    "asyncio-lock-cancel-holder-bug": "sha256:e92c212efaabb243b2625deeff55aff7f127cb8fbeb113371747488e8ec585b6",
+    "asyncio-lock-canceled-waiter-bug": "sha256:c7f38360addefedd4e8015285cda7709a996606bf2a2f1549c4f0288b4e12312",
+    "asyncio-lock-canceled-waiter-fix": "sha256:282a6e501dcdaa46ef5d5d1ffc6417fef93ae37b0643096f0b4c770246ca2356",
+    "authenticated-byzantine-broadcast": "sha256:7ac447e29f3ca1916265c9b7f5e3cbe2481ddbe0cd77a4d7302bbad118678f94",
+    "fortress-rollback-input-queue": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa",
+    "hazmat-secret-store-recovery": "sha256:237c0c9c5e3f1e7e0442287dc21f8e7df2ee0e6cae1d48a2dba98b851eb2d2da",
+    "paxos-commit-protocol": "sha256:6cc3253fbdf76e768e8714eb5784c2551a317c5246b6553913d2a5824330ecd3",
+    "scalecube-self-electing-quorum": "sha256:262e7f6fe0e633b737b1569f9fce2cd07087c1c4c1711c0f94abd6695d3a8007",
+    "serverbox-mcsp-queue": "sha256:c8d2f3ee74ca882614abe0a0e5401384d35109ff2bc17903bbdbdcfd6e2c90ff",
+    "wasp-bracha-reliable-broadcast": "sha256:2d1e751579e1203661fbc98b4ba9e9ae13a24c96ce1ba8f6e7421f49c19b1799"
   },
   "eligibility": {
     "bounded_behavior_comparison": "satisfied",

@@ -8,6 +8,15 @@ files support independent analysis without access to a local result workspace.
 The files in this directory store the final four-configuration campaign. The
 paper reads only the final records and macros.
 
+The final campaign reconciles two prompt experiments. It reuses the 47 task
+runs whose prompts did not change. It uses new runs for the 68 tasks whose
+prompts changed. The plan binds both evaluator image digests to their source
+commits. The evaluator review found no change to the scoring contract. The
+private [raw-results repository](https://github.com/SebastianElvis/equinox-experimental-results/)
+keeps both complete prompt campaigns. Raw repository commit
+[`29ab6a41`](https://github.com/SebastianElvis/equinox-experimental-results/commit/29ab6a41a5fadce6de9b6af27fb6a98badefa33f)
+binds these records to the four final campaign roots and the RQ3 root.
+
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the
 experiment did not use. The paper analysis ignores those fields when a public
@@ -17,38 +26,38 @@ not reduce this denominator.
 
 `rq3-repeat-plan.json` freezes the separate RQ3 experiment. It selects eight
 stable-gate failures and three mixed-gate failures from the frozen Sol results.
-Each task passed the strict behavior-suitability control.
+Each task passed the fixed behavior-suitability control.
 It plans ten new attempts for each task. It does not change the RQ1 or RQ2
 campaign.
 
-`rq3-repeat-runs.json` will store the safe public confirmation rows after
-scoring. `rq3-repeat-results.json` will store the focused RQ3 measures. The
-paper macros, figure, and text will read the result record. The private raw
-repository will keep prompts, event text, logs, workspaces, and submitted
-bytes.
+`rq3-repeat-baseline-runs.json` keeps the baseline that froze the RQ3 cohort.
+`rq3-repeat-runs.json` stores the safe public confirmation rows.
+`rq3-repeat-results.json` stores the focused RQ3 measures. The paper macros,
+figure, and text read the result record. The private raw repository keeps
+prompts, event text, logs, workspaces, and submitted bytes.
 
 Create and review the scored run plan before generation:
 
 ```sh
-uv run tlabench run results/rq3-repeat \
+uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
   --k 10 --require-behavior-suitability \
-  --evaluator-image tla-agent-bench:rq3-strict \
+  --evaluator-image tla-agent-bench:local \
   --through plan
 ```
 
 Run the frozen plan. The score stage runs one candidate at a time.
 
 ```sh
-uv run tlabench run results/rq3-repeat \
+uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
   --k 10 --require-behavior-suitability \
-  --evaluator-image tla-agent-bench:rq3-strict \
+  --evaluator-image tla-agent-bench:local \
   --preserve-existing-plan --from generate
 ```
 
@@ -56,10 +65,10 @@ Export the safe run record. Then generate the RQ3 result record:
 
 ```sh
 uv run tlabench export \
-  paper/records/rq3-repeat-runs.json results/rq3-repeat
+  paper/records/rq3-repeat-runs.json results/equinox-rq3-rerun-sol
 uv run tlaanalysis rq3-results \
   --plan paper/records/rq3-repeat-plan.json \
-  --baseline paper/records/clean-evaluation-runs.json \
+  --baseline paper/records/rq3-repeat-baseline-runs.json \
   --confirmation paper/records/rq3-repeat-runs.json \
   --output paper/records/rq3-repeat-results.json
 ```

@@ -59,27 +59,27 @@ Appendix~\ref{sec:appendix-rq2} provides details.
 
 \textbf{RQ2 answer.}
 The agents succeed and fail on substantially overlapping task sets, and their pass@3 intervals overlap.
-Most tasks are never solved, and almost half of the solved tasks are solved by all four agents.
+Most tasks are never solved, and most solved tasks are solved by all four agents.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}
 
 \input{figures/rq3-results}
 
-\textbf{Repeated attempts do not recover the failed tasks.}
+\textbf{Repeated attempts rarely recover the failed tasks.}
 Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
 The confirmation experiment tests this stability with new executions.
-Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution: none of the \RQThreeTasks{} selected tasks passes in \RQThreeConfirmationRuns{} new executions.
+Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution: \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks passes in \RQThreeConfirmationRuns{} new executions.
 
-\textbf{Every output that reaches the behaviour checks admits extra behaviour.}
+\textbf{Almost every output that reaches the behaviour checks admits extra behaviour.}
 Of these executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
 The others are \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
-All executions that reach the behaviour checks fail the no-extra-behaviour check.
+Of these executions, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
 Of these, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
 Appendix~\ref{sec:appendix-rq3} separates the experiment by baseline check stability and reports the results.
 
 \textbf{RQ3 answer.}
-Repeated attempts do not recover the failed tasks: \RQThreeConfirmationAttempts{} new executions of each selected task recover \RQThreeRecoveredTasks{} of \RQThreeTasks{}.
-Sampling variance in this experiment therefore does not explain the measured limit.
+Repeated attempts rarely recover the failed tasks: \RQThreeConfirmationAttempts{} new executions of each selected task recover \RQThreeRecoveredTasks{} of \RQThreeTasks{}.
+Sampling variance in this experiment therefore does not fully explain the measured limit.
 This result applies only to this experiment and one agent.

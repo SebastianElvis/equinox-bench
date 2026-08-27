@@ -469,6 +469,33 @@ def test_clean_artifact_audit_cross_checks_the_full_matrix(
     )
 
 
+def test_clean_artifact_audit_accepts_a_bound_compatible_image(
+    tmp_path: Path,
+) -> None:
+    paths = _artifacts(tmp_path)
+    previous_image = "tla-agent-bench:local@sha256:" + "c" * 64
+    plan = json.loads(paths["plan_path"].read_text(encoding="utf-8"))
+    plan["compatible_evaluator_images"] = [
+        {
+            "evaluator_image": previous_image,
+            "evaluator_source_commit": "d" * 40,
+        }
+    ]
+    _write(paths["plan_path"], plan)
+    runs = json.loads(paths["runs_path"].read_text(encoding="utf-8"))
+    runs["runs"][1]["evaluator_image"] = previous_image
+    _write(paths["runs_path"], runs)
+
+    result = audit_clean_evaluation(**paths)
+
+    assert result["compatible_evaluator_images"] == [
+        {
+            "evaluator_image": previous_image,
+            "evaluator_source_commit": "d" * 40,
+        }
+    ]
+
+
 def test_clean_artifact_audit_excludes_an_evaluator_error(
     tmp_path: Path,
 ) -> None:

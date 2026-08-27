@@ -35,7 +35,6 @@ CONTROLS = (
 #: `finalize-campaign --records` does not fall back to `paper/records`.
 MACRO_INPUTS = (
     ("audit", finalize.RECORD_NAMES["audit"]),
-    ("summary", finalize.RECORD_NAMES["summary"]),
     ("findings", finalize.RECORD_NAMES["findings"]),
     ("insights", finalize.RECORD_NAMES["insights"]),
     ("runs", finalize.RECORD_NAMES["runs"]),
