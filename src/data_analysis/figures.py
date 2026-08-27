@@ -23,7 +23,7 @@ matplotlib.use("pdf")
 
 from matplotlib import pyplot as plt  # noqa: E402
 from matplotlib.colors import ListedColormap  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
+from matplotlib.patches import Patch, Rectangle  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from .families import Family, protocol_families  # noqa: E402
@@ -56,13 +56,12 @@ DRAFT_CLAUDE_SOURCES = {
 }
 
 #: The label of each effectiveness point sits at this offset and alignment.
-#: Sonnet and Terra almost coincide, so their labels go above and below the
-#: marks. A side label for either one would touch the other.
+#: Sonnet and Terra are close, so their labels extend away from each other.
 ANNOTATIONS = {
     "claude-opus-5": (-6, 0, "right", "center"),
-    "claude-sonnet-5": (0, -10, "center", "top"),
+    "claude-sonnet-5": (6, 2, "left", "bottom"),
     "gpt-5.6-sol": (6, -4, "left", "top"),
-    "gpt-5.6-terra": (0, 10, "center", "bottom"),
+    "gpt-5.6-terra": (-6, -2, "right", "top"),
 }
 
 #: A vertical offset separates the four agent marks of one family. The family axis is
@@ -815,27 +814,97 @@ def render_check_survival(
     if not series:
         raise ValueError("expected at least one check-survival series")
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
-    figure.subplots_adjust(left=0.15, right=0.98, bottom=0.25, top=0.78)
+    figure, (upper_axis, lower_axis) = plt.subplots(
+        2,
+        1,
+        figsize=(PANEL_WIDTH, 2.10),
+        sharex=True,
+        gridspec_kw={"height_ratios": (4, 5), "hspace": 0.42},
+    )
+    figure.subplots_adjust(left=0.17, right=0.98, bottom=0.25, top=0.78)
     positions = list(range(len(CHECK_SURVIVAL_LABELS)))
     for record in series:
         color, marker = AGENT_STYLES[record.name]
-        axis.plot(
-            positions,
-            record.rates,
-            color=color,
-            marker=marker,
-            markersize=4,
-            linewidth=1.0,
-            label=record.name,
+        for axis in (upper_axis, lower_axis):
+            axis.plot(
+                positions,
+                record.rates,
+                color=color,
+                marker=marker,
+                markersize=4,
+                linewidth=1.0,
+                label=record.name,
+            )
+
+    upper_axis.set_ylim(65, 85)
+    upper_axis.set_yticks((70, 75, 80, 85))
+    lower_axis.set_ylim(15, 40)
+    lower_axis.set_yticks((15, 20, 25, 30, 35, 40))
+    lower_axis.set_xticks(
+        positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right"
+    )
+    for axis in (upper_axis, lower_axis):
+        axis.yaxis.set_major_formatter(
+            FuncFormatter(lambda value, _: f"{value:.0f}%")
         )
-    axis.set_xticks(positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right")
-    axis.set_ylim(0, 102)
-    axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
-    axis.set_ylabel("Eligible attempts that pass")
-    _apply_style(axis)
-    axis.grid(axis="x", visible=False)
-    axis.legend(
+        _apply_style(axis)
+        axis.grid(axis="x", visible=False)
+    upper_axis.spines["bottom"].set_visible(False)
+    lower_axis.spines["top"].set_visible(False)
+    upper_axis.tick_params(axis="x", which="both", bottom=False)
+    figure.supylabel(
+        "Eligible attempts that pass",
+        x=0.015,
+        color=FIGURE_STYLE["axes.labelcolor"],
+        fontsize=FIGURE_STYLE["axes.labelsize"],
+    )
+
+    break_size = 0.025
+    break_style = {
+        "color": FIGURE_STYLE["axes.edgecolor"],
+        "clip_on": False,
+        "linewidth": 0.8,
+    }
+    for x_position in (0, 1):
+        upper_axis.plot(
+            (x_position - break_size, x_position + break_size),
+            (-break_size, break_size),
+            transform=upper_axis.transAxes,
+            **break_style,
+        )
+        lower_axis.plot(
+            (x_position - break_size, x_position + break_size),
+            (1 - break_size, 1 + break_size),
+            transform=lower_axis.transAxes,
+            **break_style,
+        )
+    break_center_y = (
+        upper_axis.get_position().y0 + lower_axis.get_position().y1
+    ) / 2
+    break_band = Rectangle(
+        (lower_axis.get_position().x0, lower_axis.get_position().y1),
+        lower_axis.get_position().width,
+        upper_axis.get_position().y0 - lower_axis.get_position().y1,
+        transform=figure.transFigure,
+        facecolor="white",
+        edgecolor="#D9D9D6",
+        hatch="//",
+        linewidth=0,
+        zorder=1,
+    )
+    figure.add_artist(break_band)
+    figure.text(
+        0.575,
+        break_center_y,
+        "40-65% omitted",
+        color=FIGURE_STYLE["axes.labelcolor"],
+        fontsize=5.5,
+        ha="center",
+        va="center",
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5},
+        zorder=2,
+    )
+    upper_axis.legend(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.0),
         ncol=2,
