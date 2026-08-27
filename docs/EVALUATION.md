@@ -565,9 +565,14 @@ does not read an uncommitted source file or resolve a Python dependency.
 
 The scoring stage resolves a mutable image tag to this image ID before it
 validates a submission. It records the immutable reference on the run. The
-public artifact audit rejects a run whose image differs from the experiment
-plan. Task-specific records also retain their evaluator version and task and
-submission digests.
+public artifact audit rejects an image that the experiment plan does not bind
+to a source commit. A prompt-only rerun can reuse unchanged runs. The plan
+keeps the prior image and source binding as a compatible evaluator image. It
+keeps the new image as the primary evaluator image. Task-specific records also
+retain their evaluator version and task and submission digests.
+A curator adds a compatible binding only after the evaluator review finds no
+change to the scoring contract. The release command does not infer this
+compatibility from an image tag or an evaluator version.
 
 This is currently a local content-addressed image, not a remotely published
 registry image. Before public release, push an immutable registry manifest
@@ -756,6 +761,10 @@ tlabench release results/k3-opus results/k3-sonnet \
 `tlabench release` reads the task set, the run count, and the attempt count
 from the four plans. It refuses a campaign whose roots do not share one task
 set and one seed set, so a partial rerun cannot reach the reported numbers.
+For a prompt-only rerun, first make each result root complete. Copy only the
+unchanged task runs from the prior campaign. Keep the new runs for each changed
+task. The release command then records both immutable evaluator bindings. Do
+not change an evaluator image value in a raw run record.
 
 ### 4.2 Concurrency
 

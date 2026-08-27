@@ -103,7 +103,7 @@ def test_evaluator_identity_rejects_incomplete_provenance(
         finalize.evaluator_image_identity("bench:local")
 
 
-def test_final_runs_must_use_the_inspected_image(monkeypatch) -> None:
+def test_final_runs_must_use_a_bound_image(monkeypatch) -> None:
     from tla_agent_bench.run import finalize
 
     image_id = "sha256:" + "a" * 64
@@ -113,15 +113,51 @@ def test_final_runs_must_use_the_inspected_image(monkeypatch) -> None:
         lambda image: (f"{image}@{image_id}", "b" * 40),
     )
 
-    with pytest.raises(ValueError, match="requested evaluator image"):
-        finalize.evaluator_source_for_runs(
+    with pytest.raises(ValueError, match="unbound evaluator image"):
+        finalize.evaluator_sources_for_runs(
             "bench:local",
             [{"evaluator_image": "bench:local@sha256:" + "c" * 64}],
+            {},
         )
 
-    assert finalize.evaluator_source_for_runs(
-        "bench:local", [{"evaluator_image": f"bench:local@{image_id}"}]
-    ) == "b" * 40
+    assert finalize.evaluator_sources_for_runs(
+        "bench:local",
+        [{"evaluator_image": f"bench:local@{image_id}"}],
+        {},
+    ) == {f"bench:local@{image_id}": "b" * 40}
+
+
+def test_prompt_rerun_can_reuse_a_previous_evaluator_binding(monkeypatch) -> None:
+    from tla_agent_bench.run import finalize
+
+    current_image = "bench:local@sha256:" + "a" * 64
+    previous_image = "bench:local@sha256:" + "c" * 64
+    monkeypatch.setattr(
+        finalize,
+        "evaluator_image_identity",
+        lambda image: (current_image, "b" * 40),
+    )
+
+    sources = finalize.evaluator_sources_for_runs(
+        "bench:local",
+        [
+            {"evaluator_image": current_image},
+            {"evaluator_image": previous_image},
+        ],
+        {
+            "compatible_evaluator_images": [
+                {
+                    "evaluator_image": previous_image,
+                    "evaluator_source_commit": "d" * 40,
+                }
+            ],
+        },
+    )
+
+    assert sources == {
+        current_image: "b" * 40,
+        previous_image: "d" * 40,
+    }
 
 
 def test_reused_controls_must_exist_and_hold_a_record(tmp_path: Path) -> None:
@@ -178,8 +214,6 @@ def test_analysis_generates_candidate_structure_before_macros(
             "macros",
             "--audit",
             str(tmp_path / "records/clean-evaluation-audit.json"),
-            "--summary",
-            str(tmp_path / "records/clean-evaluation-summary.json"),
             "--findings",
             str(tmp_path / "records/clean-task-mix-findings.json"),
             "--insights",

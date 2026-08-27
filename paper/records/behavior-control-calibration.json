@@ -3,26 +3,6 @@
   "records": [
     {
       "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "abstract-thread-barrier",
-      "task_digest": "sha256:7a5770262439055343a2681714490befe004b653b4418d0b5ad778178b410f8e"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
       "control": "add_initial_shape_change_behavior",
       "detected": true,
       "error": null,
@@ -59,8 +39,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "alexander-dual-writes-vector-clock",
-      "task_digest": "sha256:b196fc697b1e10898e1f9d990eff61d227f936c36612eae8288901a48eab2b95"
+      "task": "abstract-thread-barrier",
+      "task_digest": "sha256:7a5770262439055343a2681714490befe004b653b4418d0b5ad778178b410f8e"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -81,7 +61,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "alexander-dual-writes-vector-clock",
-      "task_digest": "sha256:b196fc697b1e10898e1f9d990eff61d227f936c36612eae8288901a48eab2b95"
+      "task_digest": "sha256:8db8340d22c96026e31013609cbf36d757d397414c968233f57f51fd844a024b"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -100,8 +80,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "armonik-object-processing-1",
-      "task_digest": "sha256:ce355be977ae29249f9bb44f48528c1d3bee952c5964f7b66259fb4e27f54a54"
+      "task": "alexander-dual-writes-vector-clock",
+      "task_digest": "sha256:8db8340d22c96026e31013609cbf36d757d397414c968233f57f51fd844a024b"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -141,8 +121,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "armonik-object-processing-2",
-      "task_digest": "sha256:3a36e012ef4b5e8979d170926be8179707bbbaf57ded3b7f7c50c3eac875df1a"
+      "task": "armonik-object-processing-1",
+      "task_digest": "sha256:ce355be977ae29249f9bb44f48528c1d3bee952c5964f7b66259fb4e27f54a54"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -182,8 +162,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "armonik-object-processing-3",
-      "task_digest": "sha256:41b3063e49e6b925c204465dd25d3dd3b9f4e984c393360cfa68a7209d1b9804"
+      "task": "armonik-object-processing-2",
+      "task_digest": "sha256:3a36e012ef4b5e8979d170926be8179707bbbaf57ded3b7f7c50c3eac875df1a"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -223,8 +203,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "armonik-session-processing-1",
-      "task_digest": "sha256:ec2389694ab0d7c508bfaef578a3d366ef827eb50de823560d017493de994ca6"
+      "task": "armonik-object-processing-3",
+      "task_digest": "sha256:41b3063e49e6b925c204465dd25d3dd3b9f4e984c393360cfa68a7209d1b9804"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -264,8 +244,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "armonik-task-processing-1",
-      "task_digest": "sha256:065e92b98f2a9f78a209d2acf49bad4232c4c119ead15eac2a6dfda975f84cb3"
+      "task": "armonik-session-processing-1",
+      "task_digest": "sha256:ec2389694ab0d7c508bfaef578a3d366ef827eb50de823560d017493de994ca6"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -305,8 +285,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "asynchronous-termination-abstraction",
-      "task_digest": "sha256:88254284a48678aea1a75bc7c9ec0ef4dbc1e3f356562f6cf6dc69045173356f"
+      "task": "armonik-task-processing-1",
+      "task_digest": "sha256:065e92b98f2a9f78a209d2acf49bad4232c4c119ead15eac2a6dfda975f84cb3"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -327,7 +307,7 @@
         "required_behavior": "pass"
       },
       "task": "asynchronous-termination-abstraction",
-      "task_digest": "sha256:88254284a48678aea1a75bc7c9ec0ef4dbc1e3f356562f6cf6dc69045173356f"
+      "task_digest": "sha256:e850ccdf8790e93724bfdf221cd48c2b99ab62391fcdfb4830251ab40a14b7a0"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -346,8 +326,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "asyncio-lock-cancel-holder-bug",
-      "task_digest": "sha256:76326eca7aedef79b39db9b9b3f6102fff2596bf71cd0d225f20586e86ead717"
+      "task": "asynchronous-termination-abstraction",
+      "task_digest": "sha256:e850ccdf8790e93724bfdf221cd48c2b99ab62391fcdfb4830251ab40a14b7a0"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -368,7 +348,7 @@
         "required_behavior": "pass"
       },
       "task": "asyncio-lock-cancel-holder-bug",
-      "task_digest": "sha256:76326eca7aedef79b39db9b9b3f6102fff2596bf71cd0d225f20586e86ead717"
+      "task_digest": "sha256:e92c212efaabb243b2625deeff55aff7f127cb8fbeb113371747488e8ec585b6"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -387,8 +367,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "asyncio-lock-canceled-waiter-bug",
-      "task_digest": "sha256:8134d6403d76d2767d611893790cf66d84b35c36d0cdd15be0249041f71a4374"
+      "task": "asyncio-lock-cancel-holder-bug",
+      "task_digest": "sha256:e92c212efaabb243b2625deeff55aff7f127cb8fbeb113371747488e8ec585b6"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -409,7 +389,7 @@
         "required_behavior": "pass"
       },
       "task": "asyncio-lock-canceled-waiter-bug",
-      "task_digest": "sha256:8134d6403d76d2767d611893790cf66d84b35c36d0cdd15be0249041f71a4374"
+      "task_digest": "sha256:c7f38360addefedd4e8015285cda7709a996606bf2a2f1549c4f0288b4e12312"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -428,8 +408,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "asyncio-lock-canceled-waiter-fix",
-      "task_digest": "sha256:ef6ad07debfc64f60fec6063fed3c6fa4d3bd881a544401d1b085656a3e24e9e"
+      "task": "asyncio-lock-canceled-waiter-bug",
+      "task_digest": "sha256:c7f38360addefedd4e8015285cda7709a996606bf2a2f1549c4f0288b4e12312"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -450,7 +430,7 @@
         "required_behavior": "pass"
       },
       "task": "asyncio-lock-canceled-waiter-fix",
-      "task_digest": "sha256:ef6ad07debfc64f60fec6063fed3c6fa4d3bd881a544401d1b085656a3e24e9e"
+      "task_digest": "sha256:282a6e501dcdaa46ef5d5d1ffc6417fef93ae37b0643096f0b4c770246ca2356"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -469,8 +449,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "authenticated-byzantine-broadcast",
-      "task_digest": "sha256:fb3d55a50df02c4f1b61e3ff68eeb64394e86df91618649b3f7977507e4bc662"
+      "task": "asyncio-lock-canceled-waiter-fix",
+      "task_digest": "sha256:282a6e501dcdaa46ef5d5d1ffc6417fef93ae37b0643096f0b4c770246ca2356"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -491,7 +471,7 @@
         "required_behavior": "pass"
       },
       "task": "authenticated-byzantine-broadcast",
-      "task_digest": "sha256:fb3d55a50df02c4f1b61e3ff68eeb64394e86df91618649b3f7977507e4bc662"
+      "task_digest": "sha256:7ac447e29f3ca1916265c9b7f5e3cbe2481ddbe0cd77a4d7302bbad118678f94"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -510,8 +490,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "auxiliary-variable-lock",
-      "task_digest": "sha256:ca9c5f2c06a097c755834a66846873d93f37346d64bf458eb9f676e899c98c04"
+      "task": "authenticated-byzantine-broadcast",
+      "task_digest": "sha256:7ac447e29f3ca1916265c9b7f5e3cbe2481ddbe0cd77a4d7302bbad118678f94"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -532,7 +512,48 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "auxiliary-variable-lock",
-      "task_digest": "sha256:ca9c5f2c06a097c755834a66846873d93f37346d64bf458eb9f676e899c98c04"
+      "task_digest": "sha256:ee70cd57d50cac214c4ee8cbf8e793869e38226b60aef4328874056cbbd2a5d5"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "auxiliary-variable-lock",
+      "task_digest": "sha256:ee70cd57d50cac214c4ee8cbf8e793869e38226b60aef4328874056cbbd2a5d5"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "azure-cow-btree-crash-consistency",
+      "task_digest": "sha256:b232344e5001a081d7c6c33ad8fe8e3564fdb34eeb0237d0e890b6f49c81e5d4"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -572,8 +593,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "azure-cow-btree-crash-consistency",
-      "task_digest": "sha256:b232344e5001a081d7c6c33ad8fe8e3564fdb34eeb0237d0e890b6f49c81e5d4"
+      "task": "azure-engine-reclamation-recovery",
+      "task_digest": "sha256:9172d2bff5246a05f988e41513ab59deeb62df4557fb4853485dc8600838201d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -593,48 +614,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "azure-engine-reclamation-recovery",
-      "task_digest": "sha256:9a89200e75c894f634d5e212bee965777f7f934c508f5bf4e5c5738bf26d3fe0"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "azure-engine-reclamation-recovery",
-      "task_digest": "sha256:9a89200e75c894f634d5e212bee965777f7f934c508f5bf4e5c5738bf26d3fe0"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "azure-fabric-completion-recovery",
-      "task_digest": "sha256:81f641e6ac98f1bb2551a302a1a66583953498b3cd398ef1894274ab229714fb"
+      "task_digest": "sha256:9172d2bff5246a05f988e41513ab59deeb62df4557fb4853485dc8600838201d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -655,77 +635,7 @@
         "required_behavior": "pass"
       },
       "task": "azure-fabric-completion-recovery",
-      "task_digest": "sha256:81f641e6ac98f1bb2551a302a1a66583953498b3cd398ef1894274ab229714fb"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "bookkeeper-ledger-recovery",
-      "task_digest": "sha256:2957a33ccff14b9e0d9cf8758acb825433dd6869f3ed96254731c72bd7dee3a6"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "bookkeeper-ledger-recovery",
-      "task_digest": "sha256:2957a33ccff14b9e0d9cf8758acb825433dd6869f3ed96254731c72bd7dee3a6"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "boulangerie-model-checker",
-      "task_digest": "sha256:db4f9b5ac01069047a7e9af40645fbb1f9098f49989681314ced4acb4398e447"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "boulangerie-model-checker",
-      "task_digest": "sha256:db4f9b5ac01069047a7e9af40645fbb1f9098f49989681314ced4acb4398e447"
+      "task_digest": "sha256:6ebf6ab705e2508c99fbb1edd1c6e0aff3a9fc68c3922de877f6688f8149e72f"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -744,8 +654,78 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "bounded-blocking-queue",
-      "task_digest": "sha256:99699bf56e58cad8ac5552316d5de4206956397b3c7f2e5cd782b4fdc135d785"
+      "task": "azure-fabric-completion-recovery",
+      "task_digest": "sha256:6ebf6ab705e2508c99fbb1edd1c6e0aff3a9fc68c3922de877f6688f8149e72f"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "bookkeeper-ledger-recovery",
+      "task_digest": "sha256:0f09550c13c380c5655925786bf0dee76f19161e97265c0c6c38e5cd04843591"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "bookkeeper-ledger-recovery",
+      "task_digest": "sha256:0f09550c13c380c5655925786bf0dee76f19161e97265c0c6c38e5cd04843591"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "boulangerie-model-checker",
+      "task_digest": "sha256:410700a597aab0aa9d61af8b143cf2c27e3ee009c0cb13de861fdc4b941e0f67"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "boulangerie-model-checker",
+      "task_digest": "sha256:410700a597aab0aa9d61af8b143cf2c27e3ee009c0cb13de861fdc4b941e0f67"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -771,88 +751,6 @@
     {
       "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "bounded-btree-operations",
-      "task_digest": "sha256:8dd28b19ec3364468ce15183653d600d05ddaa1866c9ec1c6fd967ed3a927658"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "bounded-btree-operations",
-      "task_digest": "sha256:8dd28b19ec3364468ce15183653d600d05ddaa1866c9ec1c6fd967ed3a927658"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "btree-key-value-store-core",
-      "task_digest": "sha256:906db391026c911ed544a0e7578f1fb602630b7581cb07aac627f1a481218ffd"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "btree-key-value-store-core",
-      "task_digest": "sha256:906db391026c911ed544a0e7578f1fb602630b7581cb07aac627f1a481218ffd"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
       "detected": true,
       "error": null,
       "expected_verdicts": {
@@ -867,8 +765,90 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "byzantine-paxos-consensus",
-      "task_digest": "sha256:0cbb27ec89efa98472528004908d007ac51b5679c17a2c0f9805a3d7787b4d50"
+      "task": "bounded-blocking-queue",
+      "task_digest": "sha256:99699bf56e58cad8ac5552316d5de4206956397b3c7f2e5cd782b4fdc135d785"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "bounded-btree-operations",
+      "task_digest": "sha256:078515b6df6b77c17a2fbcf3a55ef942d7e56e65b3359d6a32ebeba7d8731b6d"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "bounded-btree-operations",
+      "task_digest": "sha256:078515b6df6b77c17a2fbcf3a55ef942d7e56e65b3359d6a32ebeba7d8731b6d"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "btree-key-value-store-core",
+      "task_digest": "sha256:5ae871bd779c9dcabdc1e2b44d354fd89fb3fc301eb0d05546c69dbef0ff9f99"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "btree-key-value-store-core",
+      "task_digest": "sha256:5ae871bd779c9dcabdc1e2b44d354fd89fb3fc301eb0d05546c69dbef0ff9f99"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -889,7 +869,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "byzantine-paxos-consensus",
-      "task_digest": "sha256:0cbb27ec89efa98472528004908d007ac51b5679c17a2c0f9805a3d7787b4d50"
+      "task_digest": "sha256:14a23e1c5f923462acd7dd6a19113e03ea159dd735c7b96a740dd659fd849424"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -908,8 +888,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "byzantine-paxos-vote-proof",
-      "task_digest": "sha256:f46057ccc18e694a8f0b353789ba1794e4f4df3d4dd636b25c4285a7aa6c4707"
+      "task": "byzantine-paxos-consensus",
+      "task_digest": "sha256:14a23e1c5f923462acd7dd6a19113e03ea159dd735c7b96a740dd659fd849424"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -930,7 +910,7 @@
         "required_behavior": "pass"
       },
       "task": "byzantine-paxos-vote-proof",
-      "task_digest": "sha256:f46057ccc18e694a8f0b353789ba1794e4f4df3d4dd636b25c4285a7aa6c4707"
+      "task_digest": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -949,8 +929,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "cactus-double-buffer",
-      "task_digest": "sha256:f8788e5bbc7b6d443ca0cc0a550cfb0da3c640f2fef235f109e6945975af6cdd"
+      "task": "byzantine-paxos-vote-proof",
+      "task_digest": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -974,10 +954,10 @@
       "task_digest": "sha256:f8788e5bbc7b6d443ca0cc0a550cfb0da3c640f2fef235f109e6945975af6cdd"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -986,9 +966,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "ccf-abstract-consensus",
-      "task_digest": "sha256:d9ba40b35f96cbec7bcd27aa2847b465669670944f40c475cadb6d5d0b4bb40d"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "cactus-double-buffer",
+      "task_digest": "sha256:f8788e5bbc7b6d443ca0cc0a550cfb0da3c640f2fef235f109e6945975af6cdd"
     },
     {
       "comparison_method": null,
@@ -1022,8 +1005,8 @@
         ]
       },
       "observed_verdicts": {},
-      "task": "ccf-multi-node-consistency",
-      "task_digest": "sha256:7d17623067a3ccac62fb5343472f9161aa101794db5f06186cc03d96b3101969"
+      "task": "ccf-abstract-consensus",
+      "task_digest": "sha256:d9ba40b35f96cbec7bcd27aa2847b465669670944f40c475cadb6d5d0b4bb40d"
     },
     {
       "comparison_method": null,
@@ -1041,7 +1024,7 @@
       },
       "observed_verdicts": {},
       "task": "ccf-multi-node-consistency",
-      "task_digest": "sha256:7d17623067a3ccac62fb5343472f9161aa101794db5f06186cc03d96b3101969"
+      "task_digest": "sha256:bcbec6f7b2cbb7aec852de6bcc61f3b98d810956b2580481e80e967129a7a72c"
     },
     {
       "comparison_method": null,
@@ -1057,8 +1040,8 @@
         ]
       },
       "observed_verdicts": {},
-      "task": "ccf-single-node-consistency",
-      "task_digest": "sha256:7ce78266e73666c49309271b461d70059d79e9d8362d68e3a253f284b88ef7dd"
+      "task": "ccf-multi-node-consistency",
+      "task_digest": "sha256:bcbec6f7b2cbb7aec852de6bcc61f3b98d810956b2580481e80e967129a7a72c"
     },
     {
       "comparison_method": null,
@@ -1079,10 +1062,10 @@
       "task_digest": "sha256:7ce78266e73666c49309271b461d70059d79e9d8362d68e3a253f284b88ef7dd"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -1091,12 +1074,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "cf1s-one-step-crash-consensus",
-      "task_digest": "sha256:81ac435dbbe1ae8d9c417bcf69ab3accad58618bfdecd7604254976879db5466"
+      "observed_verdicts": {},
+      "task": "ccf-single-node-consistency",
+      "task_digest": "sha256:7ce78266e73666c49309271b461d70059d79e9d8362d68e3a253f284b88ef7dd"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1136,8 +1116,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "chameneos-concurrency-game",
-      "task_digest": "sha256:2d56347afd9fdbc12917f8ed0506c06100646644578776dde6406e3c82958725"
+      "task": "cf1s-one-step-crash-consensus",
+      "task_digest": "sha256:81ac435dbbe1ae8d9c417bcf69ab3accad58618bfdecd7604254976879db5466"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1158,7 +1138,48 @@
         "required_behavior": "pass"
       },
       "task": "chameneos-concurrency-game",
-      "task_digest": "sha256:2d56347afd9fdbc12917f8ed0506c06100646644578776dde6406e3c82958725"
+      "task_digest": "sha256:c963368f8ffdb0615eff9d6d72257bbc7ed5f029a73596c54f8d24c8ca3d1323"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "chameneos-concurrency-game",
+      "task_digest": "sha256:c963368f8ffdb0615eff9d6d72257bbc7ed5f029a73596c54f8d24c8ca3d1323"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "chang-roberts-apalache-instance",
+      "task_digest": "sha256:1a06c8dcfb1e4e932957119a9778f4301670b56d932cfc2be6b17b36096b9884"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1178,7 +1199,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "chang-roberts-apalache-instance",
-      "task_digest": "sha256:27f8c21b7939f2e102d2c6a8668009410399d2d9b56f3390824aff41d736383e"
+      "task_digest": "sha256:1a06c8dcfb1e4e932957119a9778f4301670b56d932cfc2be6b17b36096b9884"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1198,8 +1219,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "chang-roberts-apalache-instance",
-      "task_digest": "sha256:27f8c21b7939f2e102d2c6a8668009410399d2d9b56f3390824aff41d736383e"
+      "task": "chang-roberts-ring-election-checker",
+      "task_digest": "sha256:95480d4c3a212b7913d4e7bb561361413ab8d539e6b289065c88474468e6af04"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1224,7 +1245,7 @@
     {
       "comparison_method": "shared_complete_state_monitor",
       "control": "add_initial_shape_change_behavior",
-      "detected": true,
+      "detected": false,
       "error": null,
       "expected_verdicts": {
         "extra_behavior": [
@@ -1236,11 +1257,11 @@
         ]
       },
       "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
       },
-      "task": "chang-roberts-ring-election-checker",
-      "task_digest": "sha256:95480d4c3a212b7913d4e7bb561361413ab8d539e6b289065c88474468e6af04"
+      "task": "cigarette-smokers-synchronization",
+      "task_digest": "sha256:0fc8459e81d4f03118900079309ef695c6f959b75dc45741f75fd881607cfd8f"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1260,45 +1281,7 @@
         "required_behavior": "infrastructure_error"
       },
       "task": "cigarette-smokers-synchronization",
-      "task_digest": "sha256:978723f833940cd93460c52de8f2aa1e64a1e1b876878e8812e9a45250260934"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "cigarette-smokers-synchronization",
-      "task_digest": "sha256:978723f833940cd93460c52de8f2aa1e64a1e1b876878e8812e9a45250260934"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "client-centric-two-phase-locking",
-      "task_digest": "sha256:746abe8762cb4f7c20ca2ca77c78b5a134576ec42e89bb54a4503727b0812c43"
+      "task_digest": "sha256:0fc8459e81d4f03118900079309ef695c6f959b75dc45741f75fd881607cfd8f"
     },
     {
       "comparison_method": null,
@@ -1316,13 +1299,13 @@
       },
       "observed_verdicts": {},
       "task": "client-centric-two-phase-locking",
-      "task_digest": "sha256:746abe8762cb4f7c20ca2ca77c78b5a134576ec42e89bb54a4503727b0812c43"
+      "task_digest": "sha256:f02cc6b486d2a9483016d9938cc5439bb8ecb95569b4f3506fdc5f12af1ec958"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -1331,12 +1314,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "cosmos-anomalies",
-      "task_digest": "sha256:a692712b9f9cacde21164f0377db7ea73cd29f391fa180721099bd15dce076a3"
+      "observed_verdicts": {},
+      "task": "client-centric-two-phase-locking",
+      "task_digest": "sha256:f02cc6b486d2a9483016d9938cc5439bb8ecb95569b4f3506fdc5f12af1ec958"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1357,7 +1337,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "cosmos-anomalies",
-      "task_digest": "sha256:a692712b9f9cacde21164f0377db7ea73cd29f391fa180721099bd15dce076a3"
+      "task_digest": "sha256:431696bb8da4e85f6594faea5f9649262e4295db499ca37088f0357a608af945"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1376,8 +1356,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "crash-fault-folklore-broadcast",
-      "task_digest": "sha256:59d97478181e2b4538a77bdae81639bcb8c75b3d38caa08da22851fe19396b5d"
+      "task": "cosmos-anomalies",
+      "task_digest": "sha256:431696bb8da4e85f6594faea5f9649262e4295db499ca37088f0357a608af945"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1398,12 +1378,12 @@
         "required_behavior": "pass"
       },
       "task": "crash-fault-folklore-broadcast",
-      "task_digest": "sha256:59d97478181e2b4538a77bdae81639bcb8c75b3d38caa08da22851fe19396b5d"
+      "task_digest": "sha256:918a6ee7f3dde6b145c01096d40ea204b5eafef03151a4361508c3063e9ea8d6"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
+      "detected": true,
       "error": null,
       "expected_verdicts": {
         "extra_behavior": [
@@ -1414,11 +1394,11 @@
         ]
       },
       "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
       },
-      "task": "dfinity-sns-swap",
-      "task_digest": "sha256:51722cf49d9c43aa7a2bf9c61198c2b3e117c2b057771c42d72c8cffb047dd48"
+      "task": "crash-fault-folklore-broadcast",
+      "task_digest": "sha256:918a6ee7f3dde6b145c01096d40ea204b5eafef03151a4361508c3063e9ea8d6"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1439,7 +1419,45 @@
         "required_behavior": "infrastructure_error"
       },
       "task": "dfinity-sns-swap",
-      "task_digest": "sha256:51722cf49d9c43aa7a2bf9c61198c2b3e117c2b057771c42d72c8cffb047dd48"
+      "task_digest": "sha256:0470add453e3a4c6e762e3025bf80484e5e58b2674d8c413358f9abf0bc8a713"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "dfinity-sns-swap",
+      "task_digest": "sha256:0470add453e3a4c6e762e3025bf80484e5e58b2674d8c413358f9abf0bc8a713"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "dijkstra-mutual-exclusion",
+      "task_digest": "sha256:2698757a1f6555f55bc27532b02099adeb1da770be4fad85b233e4dd73ff8151"
     },
     {
       "comparison_method": null,
@@ -1459,10 +1477,10 @@
       "task_digest": "sha256:2698757a1f6555f55bc27532b02099adeb1da770be4fad85b233e4dd73ff8151"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "behavior_mismatch"
@@ -1472,9 +1490,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "dijkstra-mutual-exclusion",
-      "task_digest": "sha256:2698757a1f6555f55bc27532b02099adeb1da770be4fad85b233e4dd73ff8151"
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "dining-philosophers",
+      "task_digest": "sha256:c552ca765257d21347f6c9bb1ca6cdfdfc35e1fa9a5c1161360b3653d82317c2"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1514,8 +1535,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "dining-philosophers",
-      "task_digest": "sha256:c552ca765257d21347f6c9bb1ca6cdfdfc35e1fa9a5c1161360b3653d82317c2"
+      "task": "disruptor-mpmc",
+      "task_digest": "sha256:65771a8686eed83a706588bc82485f9755afdd6380245d49819b420f63f5c349"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1535,48 +1556,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "disruptor-mpmc",
-      "task_digest": "sha256:d24e2e0fe4304ddde3f26d2793a719f3ccc47a16f4bc556a7b5ba5fd1c5d02ce"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
-      },
-      "task": "disruptor-mpmc",
-      "task_digest": "sha256:d24e2e0fe4304ddde3f26d2793a719f3ccc47a16f4bc556a7b5ba5fd1c5d02ce"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "disruptor-spmc",
-      "task_digest": "sha256:14e1f733d0e6f79cf37d37ac99ac5e4adf9085acb858e861ff02c40c7ee23e94"
+      "task_digest": "sha256:65771a8686eed83a706588bc82485f9755afdd6380245d49819b420f63f5c349"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1597,7 +1577,7 @@
         "required_behavior": "pass"
       },
       "task": "disruptor-spmc",
-      "task_digest": "sha256:14e1f733d0e6f79cf37d37ac99ac5e4adf9085acb858e861ff02c40c7ee23e94"
+      "task_digest": "sha256:03f50e42198be384d1b5a95d2dd8688f38126ae37cdadd181ca63e5e2d7ce2b5"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1616,8 +1596,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "distributed-spanning-tree",
-      "task_digest": "sha256:ba92cc938c33471d33f4f00ef275a5b775ba3553a43dbb493f6df0ca20a0a956"
+      "task": "disruptor-spmc",
+      "task_digest": "sha256:03f50e42198be384d1b5a95d2dd8688f38126ae37cdadd181ca63e5e2d7ce2b5"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1641,10 +1621,10 @@
       "task_digest": "sha256:ba92cc938c33471d33f4f00ef275a5b775ba3553a43dbb493f6df0ca20a0a956"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -1653,9 +1633,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "echo-wave-checker",
-      "task_digest": "sha256:1e474cd293173f2744d091ea3587ef708b0c7811d5f1a5d8b1e9e6e64c4c74f9"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "distributed-spanning-tree",
+      "task_digest": "sha256:ba92cc938c33471d33f4f00ef275a5b775ba3553a43dbb493f6df0ca20a0a956"
     },
     {
       "comparison_method": null,
@@ -1673,7 +1656,45 @@
       },
       "observed_verdicts": {},
       "task": "echo-wave-checker",
-      "task_digest": "sha256:1e474cd293173f2744d091ea3587ef708b0c7811d5f1a5d8b1e9e6e64c4c74f9"
+      "task_digest": "sha256:4a0ebecee034e14dd7a40bb90e5efe5b227dc167ec310781b3d17ca18bdd432a"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "echo-wave-checker",
+      "task_digest": "sha256:4a0ebecee034e14dd7a40bb90e5efe5b227dc167ec310781b3d17ca18bdd432a"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "ewd840-apalache-instance",
+      "task_digest": "sha256:54f44754b1e882198d940360b36c0c4fa117b88817a198867cf95e6ef26bd428"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1693,48 +1714,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "ewd840-apalache-instance",
-      "task_digest": "sha256:077c6a1ea10058d094f63f88b0ec2ce2147c455adee41462ad0026dc11af40aa"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
-      },
-      "task": "ewd840-apalache-instance",
-      "task_digest": "sha256:077c6a1ea10058d094f63f88b0ec2ce2147c455adee41462ad0026dc11af40aa"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "ewd840-ring-termination",
-      "task_digest": "sha256:b344bb1252a5728895c06c61a38870f1782ca5d519c032436da2f6bbc4b6af2d"
+      "task_digest": "sha256:54f44754b1e882198d940360b36c0c4fa117b88817a198867cf95e6ef26bd428"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1755,7 +1735,7 @@
         "required_behavior": "pass"
       },
       "task": "ewd840-ring-termination",
-      "task_digest": "sha256:b344bb1252a5728895c06c61a38870f1782ca5d519c032436da2f6bbc4b6af2d"
+      "task_digest": "sha256:1b0b19f1aefdba3b7a85f955fdf8c6764f5f78249c4cf580ff032485e2c24d90"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1774,8 +1754,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "fortress-rollback-input-queue",
-      "task_digest": "sha256:7ab5407d02de181abbc9da6d15a266b6e1a42e31dfa62e5ef6523d8a5bf35412"
+      "task": "ewd840-ring-termination",
+      "task_digest": "sha256:1b0b19f1aefdba3b7a85f955fdf8c6764f5f78249c4cf580ff032485e2c24d90"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1796,7 +1776,7 @@
         "required_behavior": "pass"
       },
       "task": "fortress-rollback-input-queue",
-      "task_digest": "sha256:7ab5407d02de181abbc9da6d15a266b6e1a42e31dfa62e5ef6523d8a5bf35412"
+      "task_digest": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1815,8 +1795,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "hazmat-secret-store-recovery",
-      "task_digest": "sha256:6e42c5dde51d0e7d621ad6d7264a40066d8f83700c405e784df5a86ee1615c8b"
+      "task": "fortress-rollback-input-queue",
+      "task_digest": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1837,7 +1817,7 @@
         "required_behavior": "pass"
       },
       "task": "hazmat-secret-store-recovery",
-      "task_digest": "sha256:6e42c5dde51d0e7d621ad6d7264a40066d8f83700c405e784df5a86ee1615c8b"
+      "task_digest": "sha256:237c0c9c5e3f1e7e0442287dc21f8e7df2ee0e6cae1d48a2dba98b851eb2d2da"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1856,8 +1836,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "julia-scheduler-wakeup",
-      "task_digest": "sha256:1f8349cf155e19ee3c9b94ad3c8da36aae7857e46378d43ab34881f54c412de9"
+      "task": "hazmat-secret-store-recovery",
+      "task_digest": "sha256:237c0c9c5e3f1e7e0442287dc21f8e7df2ee0e6cae1d48a2dba98b851eb2d2da"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1878,7 +1858,7 @@
         "required_behavior": "pass"
       },
       "task": "julia-scheduler-wakeup",
-      "task_digest": "sha256:1f8349cf155e19ee3c9b94ad3c8da36aae7857e46378d43ab34881f54c412de9"
+      "task_digest": "sha256:ca6f79d37631d423465372f17e2958a7a2dc4cc41757e3b6f252f07959da3378"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1897,8 +1877,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "kame-chunk-allocation",
-      "task_digest": "sha256:d53d5defaed76e677a1b57c663628566160b8fd253c4b08625ca7ad6bf9867db"
+      "task": "julia-scheduler-wakeup",
+      "task_digest": "sha256:ca6f79d37631d423465372f17e2958a7a2dc4cc41757e3b6f252f07959da3378"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1938,8 +1918,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "kame-chunk-recycle-microscopic",
-      "task_digest": "sha256:711930876d3b145f6985a3a11f2e2ccb09f2bb284972f6840e7de0d31d1e2d9c"
+      "task": "kame-chunk-allocation",
+      "task_digest": "sha256:d53d5defaed76e677a1b57c663628566160b8fd253c4b08625ca7ad6bf9867db"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -1979,8 +1959,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "kame-orphan-chain-adoption",
-      "task_digest": "sha256:9bdba435f27e44ac75faa14bb0ad572e84545ebdad56207e55a9adc6ee9b3547"
+      "task": "kame-chunk-recycle-microscopic",
+      "task_digest": "sha256:711930876d3b145f6985a3a11f2e2ccb09f2bb284972f6840e7de0d31d1e2d9c"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2001,7 +1981,48 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "kame-orphan-chain-adoption",
-      "task_digest": "sha256:9bdba435f27e44ac75faa14bb0ad572e84545ebdad56207e55a9adc6ee9b3547"
+      "task_digest": "sha256:7cec2c54d67a4c15cf640a5e99365fd1414ad4358a15701cd3859393e03830f4"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "kame-orphan-chain-adoption",
+      "task_digest": "sha256:7cec2c54d67a4c15cf640a5e99365fd1414ad4358a15701cd3859393e03830f4"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "kame-separate-counts-orphan-chain",
+      "task_digest": "sha256:3790dbd3d46542e3493b71ae1c5269eb210f9fb949febf6c4dd565abddd97a38"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2039,10 +2060,10 @@
       },
       "observed_verdicts": {
         "extra_behavior": "behavior_mismatch",
-        "required_behavior": "behavior_mismatch"
+        "required_behavior": "pass"
       },
-      "task": "kame-separate-counts-orphan-chain",
-      "task_digest": "sha256:3790dbd3d46542e3493b71ae1c5269eb210f9fb949febf6c4dd565abddd97a38"
+      "task": "kame-thread-epoch-seqlock-reclamation",
+      "task_digest": "sha256:7aebf85887b8f70b8311bdb616d8188fb0005f2ef08b43ce0371f05d987662ad"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2067,7 +2088,7 @@
     {
       "comparison_method": "shared_complete_state_monitor",
       "control": "add_initial_shape_change_behavior",
-      "detected": true,
+      "detected": false,
       "error": null,
       "expected_verdicts": {
         "extra_behavior": [
@@ -2079,11 +2100,11 @@
         ]
       },
       "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
       },
-      "task": "kame-thread-epoch-seqlock-reclamation",
-      "task_digest": "sha256:7aebf85887b8f70b8311bdb616d8188fb0005f2ef08b43ce0371f05d987662ad"
+      "task": "kayadb-wal-crash-recovery",
+      "task_digest": "sha256:f79a0a6b95c86e0fe938fd3c36991989895b4f4ea9e3c10487f4c5bb19231614"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2104,44 +2125,6 @@
       },
       "task": "kayadb-wal-crash-recovery",
       "task_digest": "sha256:f79a0a6b95c86e0fe938fd3c36991989895b4f4ea9e3c10487f4c5bb19231614"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "kayadb-wal-crash-recovery",
-      "task_digest": "sha256:f79a0a6b95c86e0fe938fd3c36991989895b4f4ea9e3c10487f4c5bb19231614"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "lamport-bakery-model-checker",
-      "task_digest": "sha256:303d60acd2fc81aad3e6eae960e85f80590124ea7caba1e9e908513f4aa63c43"
     },
     {
       "comparison_method": null,
@@ -2175,8 +2158,8 @@
         ]
       },
       "observed_verdicts": {},
-      "task": "lamport-fast-mutual-exclusion",
-      "task_digest": "sha256:a53698db33c39c05a4d0dad2019eeac91040beb20b7fb34cab6b80e9d8aaf8e7"
+      "task": "lamport-bakery-model-checker",
+      "task_digest": "sha256:303d60acd2fc81aad3e6eae960e85f80590124ea7caba1e9e908513f4aa63c43"
     },
     {
       "comparison_method": null,
@@ -2194,7 +2177,7 @@
       },
       "observed_verdicts": {},
       "task": "lamport-fast-mutual-exclusion",
-      "task_digest": "sha256:a53698db33c39c05a4d0dad2019eeac91040beb20b7fb34cab6b80e9d8aaf8e7"
+      "task_digest": "sha256:e97e6253affadb710a4db4d15761b970593f1e4a0c88b4ef7177677e8fcaaca7"
     },
     {
       "comparison_method": null,
@@ -2210,8 +2193,8 @@
         ]
       },
       "observed_verdicts": {},
-      "task": "lock-history-prophecy-refinement",
-      "task_digest": "sha256:798e1b952826114b12c5da70eef40095a21fc7b9972022b7c9ea1ac27fabff7e"
+      "task": "lamport-fast-mutual-exclusion",
+      "task_digest": "sha256:e97e6253affadb710a4db4d15761b970593f1e4a0c88b4ef7177677e8fcaaca7"
     },
     {
       "comparison_method": null,
@@ -2229,13 +2212,13 @@
       },
       "observed_verdicts": {},
       "task": "lock-history-prophecy-refinement",
-      "task_digest": "sha256:798e1b952826114b12c5da70eef40095a21fc7b9972022b7c9ea1ac27fabff7e"
+      "task_digest": "sha256:2b57b4658b2002e8be19b35d6ddee47ef4db46a835a0db50aee78a5d89b5ac9f"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -2244,12 +2227,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "minimalstdlib-lockfree-skiplist-reclamation",
-      "task_digest": "sha256:94912e673ff84821f198088d93677580a49dab39148b192697a3003330d15734"
+      "observed_verdicts": {},
+      "task": "lock-history-prophecy-refinement",
+      "task_digest": "sha256:2b57b4658b2002e8be19b35d6ddee47ef4db46a835a0db50aee78a5d89b5ac9f"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2270,42 +2250,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "minimalstdlib-lockfree-skiplist-reclamation",
-      "task_digest": "sha256:94912e673ff84821f198088d93677580a49dab39148b192697a3003330d15734"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "mongodb-range-deletion-secondary-safety",
-      "task_digest": "sha256:82dc7cb8ba443d7d1bb80505df1f5e41a4a447eae68c9dc70f1ea4171c1aba6d"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "mongodb-range-deletion-secondary-safety",
-      "task_digest": "sha256:82dc7cb8ba443d7d1bb80505df1f5e41a4a447eae68c9dc70f1ea4171c1aba6d"
+      "task_digest": "sha256:142ef8589c7ab39e2fa58c0f9e2d0b56d1cbf19e4ea529e1fc803faaadac88a1"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2324,8 +2269,43 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "mpmc-condition-variable-queue",
-      "task_digest": "sha256:d18ac3bb49ad8e773b4dbd30457d7ec6abeba8db82c1ea72d90e83c060bfbeef"
+      "task": "minimalstdlib-lockfree-skiplist-reclamation",
+      "task_digest": "sha256:142ef8589c7ab39e2fa58c0f9e2d0b56d1cbf19e4ea529e1fc803faaadac88a1"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "mongodb-range-deletion-secondary-safety",
+      "task_digest": "sha256:d10c43b6ae977a8281a5b7ecfa5617d74f95a433e82b9824f094c2407c1db72d"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "mongodb-range-deletion-secondary-safety",
+      "task_digest": "sha256:d10c43b6ae977a8281a5b7ecfa5617d74f95a433e82b9824f094c2407c1db72d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2346,7 +2326,48 @@
         "required_behavior": "pass"
       },
       "task": "mpmc-condition-variable-queue",
-      "task_digest": "sha256:d18ac3bb49ad8e773b4dbd30457d7ec6abeba8db82c1ea72d90e83c060bfbeef"
+      "task_digest": "sha256:5a08b66c908d6df8d7d49c07fe462dbeb17452cf6b1898de5c5780360283a44e"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "mpmc-condition-variable-queue",
+      "task_digest": "sha256:5a08b66c908d6df8d7d49c07fe462dbeb17452cf6b1898de5c5780360283a44e"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "multiple-consumer-single-producer-queue",
+      "task_digest": "sha256:05644b0dc26705c2e0b62ead500830f490007f355c115a612da6737f4cdcb31b"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2369,10 +2390,10 @@
       "task_digest": "sha256:05644b0dc26705c2e0b62ead500830f490007f355c115a612da6737f4cdcb31b"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "behavior_mismatch"
@@ -2382,12 +2403,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
-      },
-      "task": "multiple-consumer-single-producer-queue",
-      "task_digest": "sha256:05644b0dc26705c2e0b62ead500830f490007f355c115a612da6737f4cdcb31b"
+      "observed_verdicts": {},
+      "task": "mvcc-transaction-termination",
+      "task_digest": "sha256:e810fcd52cbc85076f8688b5ac2b4f3f24e82ccde79348185a9efbe37a20e846"
     },
     {
       "comparison_method": null,
@@ -2404,45 +2422,7 @@
       },
       "observed_verdicts": {},
       "task": "mvcc-transaction-termination",
-      "task_digest": "sha256:3aca3d123ae24ea80ca7e548d430f672c4d02ef02271609f49a935d849ccfa4a"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "mvcc-transaction-termination",
-      "task_digest": "sha256:3aca3d123ae24ea80ca7e548d430f672c4d02ef02271609f49a935d849ccfa4a"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "nbacg-failure-sensitive-atomic-commit",
-      "task_digest": "sha256:4d9aadb67de1dddf7f91a66e8075a6be598e3111d0a6d62dbd9e0a0c3faf5041"
+      "task_digest": "sha256:e810fcd52cbc85076f8688b5ac2b4f3f24e82ccde79348185a9efbe37a20e846"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2463,118 +2443,7 @@
         "required_behavior": "pass"
       },
       "task": "nbacg-failure-sensitive-atomic-commit",
-      "task_digest": "sha256:4d9aadb67de1dddf7f91a66e8075a6be598e3111d0a6d62dbd9e0a0c3faf5041"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "nonblocking-atomic-commit",
-      "task_digest": "sha256:68891c9cdfd59865f39d353cd02a5045fb39ff1ffa634c14e977688121902a5b"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "nonblocking-atomic-commit",
-      "task_digest": "sha256:68891c9cdfd59865f39d353cd02a5045fb39ff1ffa634c14e977688121902a5b"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "nonblocking-atomic-commit-state-model",
-      "task_digest": "sha256:dc3874492da6674e5e0846e2a0c07a301aba44d55f1559b3af2756849a637bfe"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "nonblocking-atomic-commit-state-model",
-      "task_digest": "sha256:dc3874492da6674e5e0846e2a0c07a301aba44d55f1559b3af2756849a637bfe"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "parallel-misra-reachability",
-      "task_digest": "sha256:3cf77c836a20fa4027b9350b2a64d5f469a18fd7df7285ac1c76ca127472cbc5"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "infrastructure_error",
-        "required_behavior": "infrastructure_error"
-      },
-      "task": "parallel-misra-reachability",
-      "task_digest": "sha256:3cf77c836a20fa4027b9350b2a64d5f469a18fd7df7285ac1c76ca127472cbc5"
+      "task_digest": "sha256:76463788e6e095377d51ed977005cbd5b1f244b1f1db9c25607d8ce955b7e206"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2593,8 +2462,119 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "paxos-commit-protocol",
-      "task_digest": "sha256:cc6551fdee1e214c337a5f7671d42335ff547a13fd4a285bf46eeea55eae4f8f"
+      "task": "nbacg-failure-sensitive-atomic-commit",
+      "task_digest": "sha256:76463788e6e095377d51ed977005cbd5b1f244b1f1db9c25607d8ce955b7e206"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "nonblocking-atomic-commit",
+      "task_digest": "sha256:7007701128f1046f732545f1a63df2ab62b9f93e970a9fcf8dc9defcdf4d68fa"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "nonblocking-atomic-commit",
+      "task_digest": "sha256:7007701128f1046f732545f1a63df2ab62b9f93e970a9fcf8dc9defcdf4d68fa"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "nonblocking-atomic-commit-state-model",
+      "task_digest": "sha256:5b9f81d3f63df30e59353eb604c22e07424dc9ca38b813a04e5dfae876b9ac85"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "nonblocking-atomic-commit-state-model",
+      "task_digest": "sha256:5b9f81d3f63df30e59353eb604c22e07424dc9ca38b813a04e5dfae876b9ac85"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "parallel-misra-reachability",
+      "task_digest": "sha256:6e9779135cf18b4d63816c3df18368c8eaee1d4461282f4ed98dbc982526a64b"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "infrastructure_error",
+        "required_behavior": "infrastructure_error"
+      },
+      "task": "parallel-misra-reachability",
+      "task_digest": "sha256:6e9779135cf18b4d63816c3df18368c8eaee1d4461282f4ed98dbc982526a64b"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2615,13 +2595,13 @@
         "required_behavior": "pass"
       },
       "task": "paxos-commit-protocol",
-      "task_digest": "sha256:cc6551fdee1e214c337a5f7671d42335ff547a13fd4a285bf46eeea55eae4f8f"
+      "task_digest": "sha256:6cc3253fbdf76e768e8714eb5784c2551a317c5246b6553913d2a5824330ecd3"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -2630,9 +2610,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "paxos-model-checker",
-      "task_digest": "sha256:9686a4e98d66635ea35e28027d87570f68963e91be09494100760862a96fbf6d"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "paxos-commit-protocol",
+      "task_digest": "sha256:6cc3253fbdf76e768e8714eb5784c2551a317c5246b6553913d2a5824330ecd3"
     },
     {
       "comparison_method": null,
@@ -2650,7 +2633,45 @@
       },
       "observed_verdicts": {},
       "task": "paxos-model-checker",
-      "task_digest": "sha256:9686a4e98d66635ea35e28027d87570f68963e91be09494100760862a96fbf6d"
+      "task_digest": "sha256:9f2adb7c04ad4451227eedae46358b3bebc9d1c5e5e5292527435e58c147c549"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "paxos-model-checker",
+      "task_digest": "sha256:9f2adb7c04ad4451227eedae46358b3bebc9d1c5e5e5292527435e58c147c549"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "pduarte-refined-gossip",
+      "task_digest": "sha256:cbcf8629950b9efa51a43747f69ea7166a8cbcb1d37ab351cf82edc0d28a526e"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2688,10 +2709,10 @@
       },
       "observed_verdicts": {
         "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
+        "required_behavior": "behavior_mismatch"
       },
-      "task": "pduarte-refined-gossip",
-      "task_digest": "sha256:cbcf8629950b9efa51a43747f69ea7166a8cbcb1d37ab351cf82edc0d28a526e"
+      "task": "pduarte-vector-clocks",
+      "task_digest": "sha256:40272348a26930c5c1daac778dac58b82286c771b4a7fab175e6444d90758952"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2731,8 +2752,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "pduarte-vector-clocks",
-      "task_digest": "sha256:40272348a26930c5c1daac778dac58b82286c771b4a7fab175e6444d90758952"
+      "task": "peter-zeller-reliable-broadcast",
+      "task_digest": "sha256:ef6a696d1f0c404e2af1f8d0d2b77cd209ded81391d590a98a85bb9705569cdb"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2752,48 +2773,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "peter-zeller-reliable-broadcast",
-      "task_digest": "sha256:a0beb5cd867ae2c0bfe4b1120a34be23be11df3909980d7540937b6117cec966"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "peter-zeller-reliable-broadcast",
-      "task_digest": "sha256:a0beb5cd867ae2c0bfe4b1120a34be23be11df3909980d7540937b6117cec966"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "peterson-lock-refinement",
-      "task_digest": "sha256:43ada3a9b532be3af1dde21951675499c0eaa029bcbf0aba67e77318411e40c0"
+      "task_digest": "sha256:ef6a696d1f0c404e2af1f8d0d2b77cd209ded81391d590a98a85bb9705569cdb"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2814,13 +2794,13 @@
         "required_behavior": "pass"
       },
       "task": "peterson-lock-refinement",
-      "task_digest": "sha256:43ada3a9b532be3af1dde21951675499c0eaa029bcbf0aba67e77318411e40c0"
+      "task_digest": "sha256:2085714ab13ca59003ecc5381a1ef9d3fea7eef76de8f98dd4e544c751085b42"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -2829,9 +2809,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "phantom-read-copy-update-memory-safety",
-      "task_digest": "sha256:04e220074278551b164a08979c89354e7e781f78132be6d1dac849cd7adfba7d"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "peterson-lock-refinement",
+      "task_digest": "sha256:2085714ab13ca59003ecc5381a1ef9d3fea7eef76de8f98dd4e544c751085b42"
     },
     {
       "comparison_method": null,
@@ -2852,10 +2835,10 @@
       "task_digest": "sha256:04e220074278551b164a08979c89354e7e781f78132be6d1dac849cd7adfba7d"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -2864,12 +2847,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "pingcap-collapse-rollbacks",
-      "task_digest": "sha256:ddf8cdf587ca3651127878ed5062332f77a662c2d88f26bc0b8a707b897ba1fe"
+      "observed_verdicts": {},
+      "task": "phantom-read-copy-update-memory-safety",
+      "task_digest": "sha256:04e220074278551b164a08979c89354e7e781f78132be6d1dac849cd7adfba7d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2890,7 +2870,7 @@
         "required_behavior": "pass"
       },
       "task": "pingcap-collapse-rollbacks",
-      "task_digest": "sha256:ddf8cdf587ca3651127878ed5062332f77a662c2d88f26bc0b8a707b897ba1fe"
+      "task_digest": "sha256:7c08193e99f6c40d8f5a6be79ecb0c5dd4512b95a12c143f2239181681bacdb7"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2909,8 +2889,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "pingcap-percolator",
-      "task_digest": "sha256:82567de1ec26464719c820efd4d8acf3821a34e304fbb7d674a547db52f568e7"
+      "task": "pingcap-collapse-rollbacks",
+      "task_digest": "sha256:7c08193e99f6c40d8f5a6be79ecb0c5dd4512b95a12c143f2239181681bacdb7"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -2931,77 +2911,7 @@
         "required_behavior": "pass"
       },
       "task": "pingcap-percolator",
-      "task_digest": "sha256:82567de1ec26464719c820efd4d8acf3821a34e304fbb7d674a547db52f568e7"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "pingcap-resolved-ts",
-      "task_digest": "sha256:30de38773ac2a6a70382b6b18f059eccc38c6bccfbf3655ad4a9ab9bb10bdf49"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "pingcap-resolved-ts",
-      "task_digest": "sha256:30de38773ac2a6a70382b6b18f059eccc38c6bccfbf3655ad4a9ab9bb10bdf49"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "readers-writers-lock",
-      "task_digest": "sha256:0e9276f1bd0a7ecf69a33d86d8b4ab5afc5bb68490fb60624fc4322ea817eae0"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "readers-writers-lock",
-      "task_digest": "sha256:0e9276f1bd0a7ecf69a33d86d8b4ab5afc5bb68490fb60624fc4322ea817eae0"
+      "task_digest": "sha256:c4136cf560b935bbfde754ba93f41e6fb27a7d940fdb65cef1564a6c5a037398"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3020,8 +2930,78 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "resource-allocator-implementation",
-      "task_digest": "sha256:28994406e152b52e1d380096528b9fa975b65a579f031b5dfa5385aa04a4b81e"
+      "task": "pingcap-percolator",
+      "task_digest": "sha256:c4136cf560b935bbfde754ba93f41e6fb27a7d940fdb65cef1564a6c5a037398"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "pingcap-resolved-ts",
+      "task_digest": "sha256:13e9c5983e9bfe4cc56b2cd16c7acd1a8b9d2943184c72734460cad497efbe10"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "pingcap-resolved-ts",
+      "task_digest": "sha256:13e9c5983e9bfe4cc56b2cd16c7acd1a8b9d2943184c72734460cad497efbe10"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "readers-writers-lock",
+      "task_digest": "sha256:0e9276f1bd0a7ecf69a33d86d8b4ab5afc5bb68490fb60624fc4322ea817eae0"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "readers-writers-lock",
+      "task_digest": "sha256:0e9276f1bd0a7ecf69a33d86d8b4ab5afc5bb68490fb60624fc4322ea817eae0"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3045,10 +3025,10 @@
       "task_digest": "sha256:28994406e152b52e1d380096528b9fa975b65a579f031b5dfa5385aa04a4b81e"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3057,9 +3037,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "resource-allocator-refinement",
-      "task_digest": "sha256:688a98cf49ec2dc53ddd4b29ea4ef9245b79a07d77494c95609681a897d51db0"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "resource-allocator-implementation",
+      "task_digest": "sha256:28994406e152b52e1d380096528b9fa975b65a579f031b5dfa5385aa04a4b81e"
     },
     {
       "comparison_method": null,
@@ -3080,10 +3063,10 @@
       "task_digest": "sha256:688a98cf49ec2dc53ddd4b29ea4ef9245b79a07d77494c95609681a897d51db0"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3092,12 +3075,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "reusable-thread-barrier-core",
-      "task_digest": "sha256:761ffb82ed2bd801f701f930844848fa077adbc70ba125f577e4be2141526946"
+      "observed_verdicts": {},
+      "task": "resource-allocator-refinement",
+      "task_digest": "sha256:688a98cf49ec2dc53ddd4b29ea4ef9245b79a07d77494c95609681a897d51db0"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3121,10 +3101,10 @@
       "task_digest": "sha256:761ffb82ed2bd801f701f930844848fa077adbc70ba125f577e4be2141526946"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3133,9 +3113,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "ringmaster-checkpoint-coordination",
-      "task_digest": "sha256:12e970d5a30d57b89a60c998f5d949c31739e222f55f636789ea1181aff6f300"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "reusable-thread-barrier-core",
+      "task_digest": "sha256:761ffb82ed2bd801f701f930844848fa077adbc70ba125f577e4be2141526946"
     },
     {
       "comparison_method": null,
@@ -3153,13 +3136,13 @@
       },
       "observed_verdicts": {},
       "task": "ringmaster-checkpoint-coordination",
-      "task_digest": "sha256:12e970d5a30d57b89a60c998f5d949c31739e222f55f636789ea1181aff6f300"
+      "task_digest": "sha256:bea9f3e36a8d96d94a7057ae57ae04977e0920481a8db480d8170b680d17bc26"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3168,12 +3151,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "safeatomic-atomic-visibility",
-      "task_digest": "sha256:1ae51427c30a58ccf311c63235dae73cafef84a77a3b3d276c9eb42fd1924143"
+      "observed_verdicts": {},
+      "task": "ringmaster-checkpoint-coordination",
+      "task_digest": "sha256:bea9f3e36a8d96d94a7057ae57ae04977e0920481a8db480d8170b680d17bc26"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3213,8 +3193,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "safeatomic-checksum-sidecar",
-      "task_digest": "sha256:45daade9badc28d72ed435bf3fd436cfed4881f5fe506ba7d68be886440aabff"
+      "task": "safeatomic-atomic-visibility",
+      "task_digest": "sha256:1ae51427c30a58ccf311c63235dae73cafef84a77a3b3d276c9eb42fd1924143"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3238,10 +3218,10 @@
       "task_digest": "sha256:45daade9badc28d72ed435bf3fd436cfed4881f5fe506ba7d68be886440aabff"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3250,9 +3230,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "saswap-succinct-atomic-swap",
-      "task_digest": "sha256:72a839566fbc88ad4cfaa8c2a2a96576921c5a7ae63b5cce0918ddaa89b69642"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "safeatomic-checksum-sidecar",
+      "task_digest": "sha256:45daade9badc28d72ed435bf3fd436cfed4881f5fe506ba7d68be886440aabff"
     },
     {
       "comparison_method": null,
@@ -3270,7 +3253,45 @@
       },
       "observed_verdicts": {},
       "task": "saswap-succinct-atomic-swap",
-      "task_digest": "sha256:72a839566fbc88ad4cfaa8c2a2a96576921c5a7ae63b5cce0918ddaa89b69642"
+      "task_digest": "sha256:f32ee0a35310a7e26c4e66515b7cb66f0bc84dfedc9de1e003fb91ed4032dd45"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "saswap-succinct-atomic-swap",
+      "task_digest": "sha256:f32ee0a35310a7e26c4e66515b7cb66f0bc84dfedc9de1e003fb91ed4032dd45"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "scalecube-self-electing-quorum",
+      "task_digest": "sha256:6af68549a8ad98b191980ff7be716c1694fef56dac321490ebd288701a19c5e2"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3310,47 +3331,6 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "scalecube-self-electing-quorum",
-      "task_digest": "sha256:6af68549a8ad98b191980ff7be716c1694fef56dac321490ebd288701a19c5e2"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "scalecube-static-lease-election",
-      "task_digest": "sha256:149ca306280570102f7586d248b3fcb88afb580984d1fa1dd88d8fb74cd47a76"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
-      },
       "task": "scalecube-static-lease-election",
       "task_digest": "sha256:149ca306280570102f7586d248b3fcb88afb580984d1fa1dd88d8fb74cd47a76"
     },
@@ -3371,8 +3351,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "scalene-lock-queue-topology",
-      "task_digest": "sha256:1f61696d2a27c1808b4f9e0157ba9364681921bab821605a1d44cba70f6a8a7d"
+      "task": "scalecube-static-lease-election",
+      "task_digest": "sha256:149ca306280570102f7586d248b3fcb88afb580984d1fa1dd88d8fb74cd47a76"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3412,8 +3392,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "scheduling-resource-allocator",
-      "task_digest": "sha256:99ed3d5d01ed6b66b77ff56b4e2b67ac2ef5bcfc211ecd4eb50ea371f62a11b8"
+      "task": "scalene-lock-queue-topology",
+      "task_digest": "sha256:1f61696d2a27c1808b4f9e0157ba9364681921bab821605a1d44cba70f6a8a7d"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3453,8 +3433,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "serverbox-mcsp-queue",
-      "task_digest": "sha256:da0ced89753f93a91fb31ede18615e58984c4dc38052117eec6c6aa69ff142b5"
+      "task": "scheduling-resource-allocator",
+      "task_digest": "sha256:99ed3d5d01ed6b66b77ff56b4e2b67ac2ef5bcfc211ecd4eb50ea371f62a11b8"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3494,8 +3474,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "serverbox-task-scheduler",
-      "task_digest": "sha256:980304467652623c4103a6217346f8dd5afd83617904f4c18df7c47c7c29e69e"
+      "task": "serverbox-mcsp-queue",
+      "task_digest": "sha256:da0ced89753f93a91fb31ede18615e58984c4dc38052117eec6c6aa69ff142b5"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3535,8 +3515,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "simple-resource-allocator",
-      "task_digest": "sha256:efe3f86f9f22f257407ae60bf484a5f42fbe683e9bea00c38e9f0767cfa45794"
+      "task": "serverbox-task-scheduler",
+      "task_digest": "sha256:980304467652623c4103a6217346f8dd5afd83617904f4c18df7c47c7c29e69e"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3560,10 +3540,10 @@
       "task_digest": "sha256:efe3f86f9f22f257407ae60bf484a5f42fbe683e9bea00c38e9f0767cfa45794"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3572,9 +3552,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "simplified-fast-paxos",
-      "task_digest": "sha256:80f840fe810cfffdde122f900910248e3dba8502d62d2b33b639fe24563e3aff"
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "simple-resource-allocator",
+      "task_digest": "sha256:efe3f86f9f22f257407ae60bf484a5f42fbe683e9bea00c38e9f0767cfa45794"
     },
     {
       "comparison_method": null,
@@ -3592,7 +3575,7 @@
       },
       "observed_verdicts": {},
       "task": "simplified-fast-paxos",
-      "task_digest": "sha256:80f840fe810cfffdde122f900910248e3dba8502d62d2b33b639fe24563e3aff"
+      "task_digest": "sha256:be2c62217ef929c736d7a773f42088d3a7dd1ebf0dcc98023d4929778a71103d"
     },
     {
       "comparison_method": null,
@@ -3608,8 +3591,8 @@
         ]
       },
       "observed_verdicts": {},
-      "task": "single-lane-bridge-coordination",
-      "task_digest": "sha256:c8d0eccb9c8d6a956aac8e715e81fb15b487ce055780ac9319e98fc9c67dbe2c"
+      "task": "simplified-fast-paxos",
+      "task_digest": "sha256:be2c62217ef929c736d7a773f42088d3a7dd1ebf0dcc98023d4929778a71103d"
     },
     {
       "comparison_method": null,
@@ -3627,7 +3610,42 @@
       },
       "observed_verdicts": {},
       "task": "single-lane-bridge-coordination",
-      "task_digest": "sha256:c8d0eccb9c8d6a956aac8e715e81fb15b487ce055780ac9319e98fc9c67dbe2c"
+      "task_digest": "sha256:3d3bb553662af8f27c82ee5fb61180353acb6eafefb4ec415892a3ab1f74beea"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "single-lane-bridge-coordination",
+      "task_digest": "sha256:3d3bb553662af8f27c82ee5fb61180353acb6eafefb4ec415892a3ab1f74beea"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "spanning-algorithm-checker",
+      "task_digest": "sha256:85cdcf9bcc2d09de52b8eb375b3bc70435cc35483d4bed512fc9599e32d8bdb5"
     },
     {
       "comparison_method": null,
@@ -3661,8 +3679,8 @@
         ]
       },
       "observed_verdicts": {},
-      "task": "spanning-algorithm-checker",
-      "task_digest": "sha256:85cdcf9bcc2d09de52b8eb375b3bc70435cc35483d4bed512fc9599e32d8bdb5"
+      "task": "spanning-privilege-multivalue-safety",
+      "task_digest": "sha256:9580c16e95d537491d52bc7e5de27177b1c2dd40347cf8973db5d363b84867a5"
     },
     {
       "comparison_method": null,
@@ -3679,13 +3697,13 @@
       },
       "observed_verdicts": {},
       "task": "spanning-privilege-multivalue-safety",
-      "task_digest": "sha256:f2e49be5dbd18eb5397f4540a1cd0eba68e3038327e088b2b391daf5d40486fb"
+      "task_digest": "sha256:9580c16e95d537491d52bc7e5de27177b1c2dd40347cf8973db5d363b84867a5"
     },
     {
-      "comparison_method": null,
+      "comparison_method": "shared_complete_state_monitor",
       "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
+      "detected": true,
+      "error": null,
       "expected_verdicts": {
         "extra_behavior": [
           "behavior_mismatch"
@@ -3695,9 +3713,12 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {},
-      "task": "spanning-privilege-multivalue-safety",
-      "task_digest": "sha256:f2e49be5dbd18eb5397f4540a1cd0eba68e3038327e088b2b391daf5d40486fb"
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "spanning-tree-all-topologies",
+      "task_digest": "sha256:0951da674bd21da52bd7ef40c945f3bb27239571d33ca4c531e02401739beeda"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3735,10 +3756,10 @@
       },
       "observed_verdicts": {
         "extra_behavior": "behavior_mismatch",
-        "required_behavior": "behavior_mismatch"
+        "required_behavior": "pass"
       },
-      "task": "spanning-tree-all-topologies",
-      "task_digest": "sha256:0951da674bd21da52bd7ef40c945f3bb27239571d33ca4c531e02401739beeda"
+      "task": "spanning-tree-topology",
+      "task_digest": "sha256:d23a91557c6434ec69cbaf7d66859e130c7d8c00b9ce035d0d5dc92e1e18638a"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3758,7 +3779,42 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "spanning-tree-topology",
-      "task_digest": "sha256:439e9c8625170ffccf9e97c007a100aa857bd3ef609a9f9e836f50b0fa23a96c"
+      "task_digest": "sha256:d23a91557c6434ec69cbaf7d66859e130c7d8c00b9ce035d0d5dc92e1e18638a"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "spire-single-value-safety",
+      "task_digest": "sha256:703244f8aecdc807e0d44fba79b66458c64f4a81d4aa84cb7416705703b4bed8"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "spire-single-value-safety",
+      "task_digest": "sha256:703244f8aecdc807e0d44fba79b66458c64f4a81d4aa84cb7416705703b4bed8"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3778,43 +3834,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "spanning-tree-topology",
-      "task_digest": "sha256:439e9c8625170ffccf9e97c007a100aa857bd3ef609a9f9e836f50b0fa23a96c"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "spire-single-value-safety",
-      "task_digest": "sha256:259578ce9a61d55389dff1764922cbe24bc4aaf3372130a6e6828df93d820851"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "spire-single-value-safety",
-      "task_digest": "sha256:259578ce9a61d55389dff1764922cbe24bc4aaf3372130a6e6828df93d820851"
+      "task": "split-waitset-blocking-queue",
+      "task_digest": "sha256:5608287e741db79b925f8c7c627d03c4428a771549335b44c9b51c51490f712e"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3854,8 +3875,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "split-waitset-blocking-queue",
-      "task_digest": "sha256:5608287e741db79b925f8c7c627d03c4428a771549335b44c9b51c51490f712e"
+      "task": "synchronous-termination-abstraction",
+      "task_digest": "sha256:3821d0da2e32045e7707f99d75c9e3bacb1a29a038a45333eed127589c27c23b"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3895,8 +3916,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "synchronous-termination-abstraction",
-      "task_digest": "sha256:3821d0da2e32045e7707f99d75c9e3bacb1a29a038a45333eed127589c27c23b"
+      "task": "synchronous-termination-apalache-instance",
+      "task_digest": "sha256:0f6669b80f66fce4300d2d6ab380e54f0167afc0dad4c2ce55e62a6d5a927bd6"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -3916,45 +3937,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "synchronous-termination-apalache-instance",
-      "task_digest": "sha256:8c845502ac77c0f0581a81ba74109aada8fcda1e6f54e53f535c7d92ee50c1a0"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
-      },
-      "task": "synchronous-termination-apalache-instance",
-      "task_digest": "sha256:8c845502ac77c0f0581a81ba74109aada8fcda1e6f54e53f535c7d92ee50c1a0"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "tcp-connection-establishment",
-      "task_digest": "sha256:243abc608947937b00618de6a0ad34b3a621be03d25a1945a623192aec40a39b"
+      "task_digest": "sha256:0f6669b80f66fce4300d2d6ab380e54f0167afc0dad4c2ce55e62a6d5a927bd6"
     },
     {
       "comparison_method": null,
@@ -3972,13 +3955,13 @@
       },
       "observed_verdicts": {},
       "task": "tcp-connection-establishment",
-      "task_digest": "sha256:243abc608947937b00618de6a0ad34b3a621be03d25a1945a623192aec40a39b"
+      "task_digest": "sha256:67ff5e9be0c0c700ab2197628f18f8f14aa36f7ae825f3d6d4b3157ad47724c9"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -3987,12 +3970,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "teaching-concurrency-simple-regular",
-      "task_digest": "sha256:925a24819a60c10a52d21d4aabc997959e06fa5a1ed853956830ecfc8332da48"
+      "observed_verdicts": {},
+      "task": "tcp-connection-establishment",
+      "task_digest": "sha256:67ff5e9be0c0c700ab2197628f18f8f14aa36f7ae825f3d6d4b3157ad47724c9"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4032,8 +4012,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "tlaplus-nano-blockchain-small",
-      "task_digest": "sha256:667955b85f0a5c7799fb3e961e3f9083458c1dceefe49552fd8d370258c7f8c6"
+      "task": "teaching-concurrency-simple-regular",
+      "task_digest": "sha256:925a24819a60c10a52d21d4aabc997959e06fa5a1ed853956830ecfc8332da48"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4054,7 +4034,7 @@
         "required_behavior": "pass"
       },
       "task": "tlaplus-nano-blockchain-small",
-      "task_digest": "sha256:667955b85f0a5c7799fb3e961e3f9083458c1dceefe49552fd8d370258c7f8c6"
+      "task_digest": "sha256:15b6c1d2c09f70278a090a5175c9348060e44c705fe3d2966eb1e48756a73910"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4073,8 +4053,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "turso-sqlite-wal-transactions",
-      "task_digest": "sha256:849e45c8be768275ca2af182a74e36cd9580ea892022e1ddac4f8c6598fccf99"
+      "task": "tlaplus-nano-blockchain-small",
+      "task_digest": "sha256:15b6c1d2c09f70278a090a5175c9348060e44c705fe3d2966eb1e48756a73910"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4095,7 +4075,7 @@
         "required_behavior": "pass"
       },
       "task": "turso-sqlite-wal-transactions",
-      "task_digest": "sha256:849e45c8be768275ca2af182a74e36cd9580ea892022e1ddac4f8c6598fccf99"
+      "task_digest": "sha256:fdeab638deae8bf8dde1d9fc90874ccd52018461eff5abc20327c833ef72d425"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4114,8 +4094,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "two-phase-commit-protocol",
-      "task_digest": "sha256:8760e74416a4185ceeb0be916e34a9c6728101818300a804abe828e213787070"
+      "task": "turso-sqlite-wal-transactions",
+      "task_digest": "sha256:fdeab638deae8bf8dde1d9fc90874ccd52018461eff5abc20327c833ef72d425"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4136,7 +4116,48 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "two-phase-commit-protocol",
-      "task_digest": "sha256:8760e74416a4185ceeb0be916e34a9c6728101818300a804abe828e213787070"
+      "task_digest": "sha256:5958d93b953f6a9539410f33b06474b0187e78d8dc5633e0517619e50a0d5d87"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "two-phase-commit-protocol",
+      "task_digest": "sha256:5958d93b953f6a9539410f33b06474b0187e78d8dc5633e0517619e50a0d5d87"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "ubisoft-task-scheduler",
+      "task_digest": "sha256:b7822c6d4433d06d974840059e19a569e57522fcfb158c3e4a6920b9692bc574"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4174,10 +4195,10 @@
       },
       "observed_verdicts": {
         "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
+        "required_behavior": "behavior_mismatch"
       },
-      "task": "ubisoft-task-scheduler",
-      "task_digest": "sha256:b7822c6d4433d06d974840059e19a569e57522fcfb158c3e4a6920b9692bc574"
+      "task": "unodb-olc-upsert-erase",
+      "task_digest": "sha256:6e87b21b1ed2966263d4e083ce5c9f6b92e0cffeb5b503d148c798bdf9fc1df7"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4197,45 +4218,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "unodb-olc-upsert-erase",
-      "task_digest": "sha256:fb9d099434ee540869b1b9a834b1b41fff66eafda2eb3495c3babd0313bc3773"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "unodb-olc-upsert-erase",
-      "task_digest": "sha256:fb9d099434ee540869b1b9a834b1b41fff66eafda2eb3495c3babd0313bc3773"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "venice-leapfrog-divergence-detection",
-      "task_digest": "sha256:df2e875108b7f5d911327e588366048a426f9273d39425162ef2809317c49755"
+      "task_digest": "sha256:6e87b21b1ed2966263d4e083ce5c9f6b92e0cffeb5b503d148c798bdf9fc1df7"
     },
     {
       "comparison_method": null,
@@ -4256,10 +4239,10 @@
       "task_digest": "sha256:df2e875108b7f5d911327e588366048a426f9273d39425162ef2809317c49755"
     },
     {
-      "comparison_method": "shared_complete_state_monitor",
+      "comparison_method": null,
       "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
+      "detected": false,
+      "error": "ValueError",
       "expected_verdicts": {
         "extra_behavior": [
           "pass"
@@ -4268,12 +4251,9 @@
           "behavior_mismatch"
         ]
       },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "voucher-transaction-lifecycle",
-      "task_digest": "sha256:1130bc18f129c8c6feac9ce21a6ac1da5446158e0e69a391dc7bd0d79385410c"
+      "observed_verdicts": {},
+      "task": "venice-leapfrog-divergence-detection",
+      "task_digest": "sha256:df2e875108b7f5d911327e588366048a426f9273d39425162ef2809317c49755"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4294,42 +4274,7 @@
         "required_behavior": "pass"
       },
       "task": "voucher-transaction-lifecycle",
-      "task_digest": "sha256:1130bc18f129c8c6feac9ce21a6ac1da5446158e0e69a391dc7bd0d79385410c"
-    },
-    {
-      "comparison_method": null,
-      "control": "omit_nonstuttering_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "vsr-view-change-incremental-resend",
-      "task_digest": "sha256:b714fa6749b9cba95cb852ca6ae09b3a1e358343d325929ebaa0e60a65052ace"
-    },
-    {
-      "comparison_method": null,
-      "control": "add_initial_shape_change_behavior",
-      "detected": false,
-      "error": "ValueError",
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {},
-      "task": "vsr-view-change-incremental-resend",
-      "task_digest": "sha256:b714fa6749b9cba95cb852ca6ae09b3a1e358343d325929ebaa0e60a65052ace"
+      "task_digest": "sha256:6b75d4d50a02267bd8afe191425e27be2e2de8162f9c21560c7dd62679c2d2d0"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4348,8 +4293,43 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "wasp-bracha-reliable-broadcast",
-      "task_digest": "sha256:f687963fb3432ebde0584e55432229298100f5b149e677ef8a72929f1e84f858"
+      "task": "voucher-transaction-lifecycle",
+      "task_digest": "sha256:6b75d4d50a02267bd8afe191425e27be2e2de8162f9c21560c7dd62679c2d2d0"
+    },
+    {
+      "comparison_method": null,
+      "control": "add_initial_shape_change_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "vsr-view-change-incremental-resend",
+      "task_digest": "sha256:64f025274b592346bb64e049df16f647bf8813befe316e3d82bf731e3609ecae"
+    },
+    {
+      "comparison_method": null,
+      "control": "omit_nonstuttering_behavior",
+      "detected": false,
+      "error": "ValueError",
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {},
+      "task": "vsr-view-change-incremental-resend",
+      "task_digest": "sha256:64f025274b592346bb64e049df16f647bf8813befe316e3d82bf731e3609ecae"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4370,7 +4350,48 @@
         "required_behavior": "pass"
       },
       "task": "wasp-bracha-reliable-broadcast",
-      "task_digest": "sha256:f687963fb3432ebde0584e55432229298100f5b149e677ef8a72929f1e84f858"
+      "task_digest": "sha256:2d1e751579e1203661fbc98b4ba9e9ae13a24c96ce1ba8f6e7421f49c19b1799"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "wasp-bracha-reliable-broadcast",
+      "task_digest": "sha256:2d1e751579e1203661fbc98b4ba9e9ae13a24c96ce1ba8f6e7421f49c19b1799"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "add_initial_shape_change_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "behavior_mismatch"
+        ],
+        "required_behavior": [
+          "pass",
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "behavior_mismatch",
+        "required_behavior": "pass"
+      },
+      "task": "wasp-consensus-journal-recovery",
+      "task_digest": "sha256:baff8f1670b73a5ae0e449a90bf321afa02e242c36fdad3fefd0a73e4872b488"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4410,8 +4431,8 @@
         "extra_behavior": "behavior_mismatch",
         "required_behavior": "pass"
       },
-      "task": "wasp-consensus-journal-recovery",
-      "task_digest": "sha256:baff8f1670b73a5ae0e449a90bf321afa02e242c36fdad3fefd0a73e4872b488"
+      "task": "yoyo-election-all-graphs",
+      "task_digest": "sha256:c1a53522e06d8e82f62692d08a119c98196046c16a977bf55157644fc17a06b1"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4431,48 +4452,7 @@
         "required_behavior": "behavior_mismatch"
       },
       "task": "yoyo-election-all-graphs",
-      "task_digest": "sha256:b5a0b9505d965b28b3d2db9549b83762f0a5b0f81c6e3a5762d863b513d68368"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "add_initial_shape_change_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "behavior_mismatch"
-        ],
-        "required_behavior": [
-          "pass",
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "behavior_mismatch",
-        "required_behavior": "pass"
-      },
-      "task": "yoyo-election-all-graphs",
-      "task_digest": "sha256:b5a0b9505d965b28b3d2db9549b83762f0a5b0f81c6e3a5762d863b513d68368"
-    },
-    {
-      "comparison_method": "shared_complete_state_monitor",
-      "control": "omit_nonstuttering_behavior",
-      "detected": true,
-      "error": null,
-      "expected_verdicts": {
-        "extra_behavior": [
-          "pass"
-        ],
-        "required_behavior": [
-          "behavior_mismatch"
-        ]
-      },
-      "observed_verdicts": {
-        "extra_behavior": "pass",
-        "required_behavior": "behavior_mismatch"
-      },
-      "task": "yoyo-election-with-pruning",
-      "task_digest": "sha256:1c695343749c697400d466d36f5586510ed8eb49e1f7bb93dfdf0f6619f4fc24"
+      "task_digest": "sha256:c1a53522e06d8e82f62692d08a119c98196046c16a977bf55157644fc17a06b1"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4493,7 +4473,7 @@
         "required_behavior": "pass"
       },
       "task": "yoyo-election-with-pruning",
-      "task_digest": "sha256:1c695343749c697400d466d36f5586510ed8eb49e1f7bb93dfdf0f6619f4fc24"
+      "task_digest": "sha256:6eee4a517670a9c3039de46dd2e838c1e093b709cda97a16d450069c4782555e"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4512,8 +4492,8 @@
         "extra_behavior": "pass",
         "required_behavior": "behavior_mismatch"
       },
-      "task": "yoyo-election-without-pruning",
-      "task_digest": "sha256:f38e8795fa559c0118f401dc8a114b3c7df3e6a3816ca2784f45759e15e843eb"
+      "task": "yoyo-election-with-pruning",
+      "task_digest": "sha256:6eee4a517670a9c3039de46dd2e838c1e093b709cda97a16d450069c4782555e"
     },
     {
       "comparison_method": "shared_complete_state_monitor",
@@ -4534,7 +4514,27 @@
         "required_behavior": "pass"
       },
       "task": "yoyo-election-without-pruning",
-      "task_digest": "sha256:f38e8795fa559c0118f401dc8a114b3c7df3e6a3816ca2784f45759e15e843eb"
+      "task_digest": "sha256:8f8edbcecd66975618c7ce7bb8dae2ee3e2b90066c0c1c3c266889eab9d638e1"
+    },
+    {
+      "comparison_method": "shared_complete_state_monitor",
+      "control": "omit_nonstuttering_behavior",
+      "detected": true,
+      "error": null,
+      "expected_verdicts": {
+        "extra_behavior": [
+          "pass"
+        ],
+        "required_behavior": [
+          "behavior_mismatch"
+        ]
+      },
+      "observed_verdicts": {
+        "extra_behavior": "pass",
+        "required_behavior": "behavior_mismatch"
+      },
+      "task": "yoyo-election-without-pruning",
+      "task_digest": "sha256:8f8edbcecd66975618c7ce7bb8dae2ee3e2b90066c0c1c3c266889eab9d638e1"
     }
   ],
   "schema_version": "1.1",

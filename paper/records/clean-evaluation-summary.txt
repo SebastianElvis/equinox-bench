@@ -1,14 +1,14 @@
-eligible runs: 1369   reached a score: 1306
-overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9]   incomplete groups: 7
+eligible runs: 1378   reached a score: 1325
+overall: pass@3  29.9% (137 of 458 groups)   task-clustered 95% CI [22.3, 37.9]   incomplete groups: 2
 
 == By evaluation group ==
-  None             pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9]   incomplete groups: 7
+  None             pass@3  29.9% (137 of 458 groups)   task-clustered 95% CI [22.3, 37.9]   incomplete groups: 2
 
 == By agent ==
-  claude-opus-5    pass@3  34.5% (39 of 113 groups)   task-clustered 95% CI [25.7, 43.4]   incomplete groups: 1  success/Mtoken=2.92
-  claude-sonnet-5  pass@3  21.6% (24 of 111 groups)   task-clustered 95% CI [14.4, 29.7]   incomplete groups: 4  success/Mtoken=1.22
-  gpt-5.6-sol      pass@3  27.0% (31 of 115 groups)   task-clustered 95% CI [19.1, 35.7]  success/Mtoken=1.85
-  gpt-5.6-terra    pass@3  23.0% (26 of 113 groups)   task-clustered 95% CI [15.9, 31.0]   incomplete groups: 2  success/Mtoken=1.23
+  claude-opus-5    pass@3  36.0% (41 of 114 groups)   task-clustered 95% CI [27.2, 44.7]   incomplete groups: 1  success/Mtoken=4.17
+  claude-sonnet-5  pass@3  24.3% (28 of 115 groups)   task-clustered 95% CI [16.5, 32.2]  success/Mtoken=1.74
+  gpt-5.6-sol      pass@3  32.2% (37 of 115 groups)   task-clustered 95% CI [23.5, 40.9]  success/Mtoken=2.26
+  gpt-5.6-terra    pass@3  27.2% (31 of 114 groups)   task-clustered 95% CI [19.3, 35.1]   incomplete groups: 1  success/Mtoken=1.50
 
 == By task ==
   abstract-thread-barrier          unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
@@ -22,16 +22,16 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   asyncio-lock-cancel-holder-bug   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   asyncio-lock-canceled-waiter-bug unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   asyncio-lock-canceled-waiter-fix unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  authenticated-byzantine-broadcast unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
+  authenticated-byzantine-broadcast unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
   auxiliary-variable-lock          unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   azure-cow-btree-crash-consistency unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
   azure-engine-reclamation-recovery unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  azure-fabric-completion-recovery unrecorded      pass@k  75.0%   (6 of 12 attempts passed)
+  azure-fabric-completion-recovery unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
   bookkeeper-ledger-recovery       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   boulangerie-model-checker        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   bounded-blocking-queue           unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   bounded-btree-operations         unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  btree-key-value-store-core       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  btree-key-value-store-core       unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
   byzantine-paxos-consensus        unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   byzantine-paxos-vote-proof       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   cactus-double-buffer             unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -40,7 +40,7 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   ccf-single-node-consistency      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   cf1s-one-step-crash-consensus    unrecorded      pass@k  50.0%   (4 of 12 attempts passed)
   chameneos-concurrency-game       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  chang-roberts-apalache-instance  unrecorded      pass@k   0.0%   (0 of 10 attempts passed)
+  chang-roberts-apalache-instance  unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   chang-roberts-ring-election-checker unrecorded      pass@k  33.3%   (1 of 11 attempts passed)
   cigarette-smokers-synchronization unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   client-centric-two-phase-locking unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -53,11 +53,11 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   disruptor-spmc                   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   distributed-spanning-tree        unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
   echo-wave-checker                unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  ewd840-apalache-instance         unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
-  ewd840-ring-termination          unrecorded      pass@k 100.0%   (7 of 9 attempts passed)
+  ewd840-apalache-instance         unrecorded      pass@k 100.0%   (10 of 12 attempts passed)
+  ewd840-ring-termination          unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
   fortress-rollback-input-queue    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   hazmat-secret-store-recovery     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  julia-scheduler-wakeup           unrecorded      pass@k  75.0%   (6 of 12 attempts passed)
+  julia-scheduler-wakeup           unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
   kame-chunk-allocation            unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   kame-chunk-recycle-microscopic   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   kame-orphan-chain-adoption       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -69,19 +69,19 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   lock-history-prophecy-refinement unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   minimalstdlib-lockfree-skiplist-reclamation unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   mongodb-range-deletion-secondary-safety unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  mpmc-condition-variable-queue    unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  mpmc-condition-variable-queue    unrecorded      pass@k 100.0%   (7 of 12 attempts passed)
   multiple-consumer-single-producer-queue unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   mvcc-transaction-termination     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  nbacg-failure-sensitive-atomic-commit unrecorded      pass@k  50.0%   (2 of 12 attempts passed)
-  nonblocking-atomic-commit        unrecorded      pass@k   0.0%   (0 of 11 attempts passed)
+  nbacg-failure-sensitive-atomic-commit unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
+  nonblocking-atomic-commit        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   nonblocking-atomic-commit-state-model unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  parallel-misra-reachability      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  paxos-commit-protocol            unrecorded      pass@k   0.0%   (1 of 11 attempts passed)
+  parallel-misra-reachability      unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
+  paxos-commit-protocol            unrecorded      pass@k  50.0%   (4 of 12 attempts passed)
   paxos-model-checker              unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   pduarte-refined-gossip           unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
   pduarte-vector-clocks            unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   peter-zeller-reliable-broadcast  unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  peterson-lock-refinement         unrecorded      pass@k 100.0%   (9 of 11 attempts passed)
+  peterson-lock-refinement         unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   phantom-read-copy-update-memory-safety unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   pingcap-collapse-rollbacks       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   pingcap-percolator               unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -101,7 +101,7 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   serverbox-mcsp-queue             unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   serverbox-task-scheduler         unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   simple-resource-allocator        unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
-  simplified-fast-paxos            unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
+  simplified-fast-paxos            unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   single-lane-bridge-coordination  unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   spanning-algorithm-checker       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   spanning-privilege-multivalue-safety unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -110,12 +110,12 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   spire-single-value-safety        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   split-waitset-blocking-queue     unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
   synchronous-termination-abstraction unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
-  synchronous-termination-apalache-instance unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
-  tcp-connection-establishment     unrecorded      pass@k   0.0%   (0 of 10 attempts passed)
+  synchronous-termination-apalache-instance unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  tcp-connection-establishment     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   teaching-concurrency-simple-regular unrecorded      pass@k  75.0%   (5 of 12 attempts passed)
-  tlaplus-nano-blockchain-small    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  tlaplus-nano-blockchain-small    unrecorded      pass@k   0.0%   (0 of 11 attempts passed)
   turso-sqlite-wal-transactions    unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
-  two-phase-commit-protocol        unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
+  two-phase-commit-protocol        unrecorded      pass@k  75.0%   (8 of 12 attempts passed)
   ubisoft-task-scheduler           unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   unodb-olc-upsert-erase           unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   venice-leapfrog-divergence-detection unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -128,19 +128,19 @@ overall: pass@3  26.5% (120 of 452 groups)   task-clustered 95% CI [19.4, 33.9] 
   yoyo-election-without-pruning    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
 
 == Check rejections, including consequential failures ==
-  package_build          261
-  execution              297
-  multiple_state         297
-  required_behavior      934
-  extra_behavior         969
+  package_build          244
+  execution              285
+  multiple_state         285
+  required_behavior      904
+  extra_behavior         949
 
 == Failure signatures ==
-  required_behavior, extra_behavior                        612
-  passed every check                                       306
-  package_build, execution, multiple_state, required_behavior, extra_behavior 261
-  no check reached                                         63
-  extra_behavior                                           62
-  execution, multiple_state, required_behavior, extra_behavior 30
-  required_behavior                                        29
-  execution, multiple_state, extra_behavior                4
+  required_behavior, extra_behavior                        598
+  passed every check                                       351
+  package_build, execution, multiple_state, required_behavior, extra_behavior 244
+  extra_behavior                                           68
+  no check reached                                         53
+  execution, multiple_state, required_behavior, extra_behavior 37
+  required_behavior                                        23
+  execution, multiple_state, extra_behavior                2
   execution, multiple_state, required_behavior             2

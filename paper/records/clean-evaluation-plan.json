@@ -64,8 +64,8 @@
     "required_behavior_rejection_rate",
     "extra_behavior_rejection_rate"
   ],
-  "validated_evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
-  "evaluator_source_commit": "b6ad7e8c2731311600ab82ebcadc5a61ddb36dfb",
+  "validated_evaluator_image": "tla-agent-bench:local@sha256:7321cadf284de86727ad7e69c62423f6387d1c3a44f43e2a31eeb84e477f3273",
+  "evaluator_source_commit": "9f149c37e94c34ba904cb208465512cdf2f8899a",
   "docker_scoring_smoke": {
     "agent": "claude",
     "task": "abstract-thread-barrier",
@@ -77,5 +77,11 @@
     "task_digest": "sha256:7a5770262439055343a2681714490befe004b653b4418d0b5ad778178b410f8e",
     "submission_digest": "sha256:2a2e6fbb6dd6f17f1fc00793bb69786bfc7b2cfb5e82fb4e81fa15c9af89f9a7"
   },
+  "compatible_evaluator_images": [
+    {
+      "evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
+      "evaluator_source_commit": "b6ad7e8c2731311600ab82ebcadc5a61ddb36dfb"
+    }
+  ],
   "completion_audit": "paper/records/clean-evaluation-audit.json"
 }
