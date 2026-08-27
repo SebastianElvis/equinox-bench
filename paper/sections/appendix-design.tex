@@ -120,7 +120,9 @@ Scoring uses the pinned source directly and does not use the rewriter.
 \subsection{Prompt independence}
 \label{sec:appendix-independence}
 
-A prompt author works from source documentation and records a source-to-sentence mapping for each prompt requirement.
+A prompt author uses an AI agent to synthesise a draft from source documentation.
+The source can include a README, a design document, or a paper.
+The author reviews the draft and records a source-to-sentence mapping for each prompt requirement.
 The author does not copy TLA+ text, comments, module identifiers, citations, protocol names, or distinctive source identifiers into the scored prompt.
 Generated aliases hide source names while preserving the observable contract.
 These checks establish prompt independence from the hidden module.
