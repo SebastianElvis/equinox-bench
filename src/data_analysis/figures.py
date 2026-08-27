@@ -667,8 +667,8 @@ def render_overlap(
     axis.grid(visible=False)
     axis.set_xlabel("Configurations that solve this task")
     axis.legend(
-        loc="upper left",
-        bbox_to_anchor=(0.03, 0.995),
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.735),
         bbox_transform=figure.transFigure,
         ncol=2,
         frameon=False,
