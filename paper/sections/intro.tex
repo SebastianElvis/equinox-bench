@@ -53,8 +53,8 @@ Each agent combines a model, an effort setting, and a harness, so the study meas
 Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\% across the four agents.
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
 Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all four solve \TasksSolvedByFourAgents{}, and no agent solves the other \NeverPassTasks{}.
-Repeated attempts by one agent rarely recover the failures.
-Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirmationAttempts{} new Sol executions, and only \RQThreeRecoveredTasks{} task recovers in the \RQThreeConfirmationRuns{} executions.
+Repeated attempts by one agent rarely solve the failed tasks.
+Each of the \RQThreeTasks{} selected baseline failures receives \RQThreeConfirmationAttempts{} new Sol executions, and only \RQThreeRecoveredTasks{} task is solved in the \RQThreeConfirmationRuns{} executions.
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other work can reproduce and extend the study.
 
@@ -65,4 +65,4 @@ An executable, nontrivial module is weak evidence of a correct formalisation.
 Second, different agents reach a similar capability boundary.
 They succeed and fail on substantially overlapping task sets.
 Third, more attempts rarely resolve modelling errors.
-Sol recovers \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further executions per task, which shows a capability gap for frontier AI agents on formalising protocols.
+Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further executions per task, which shows a capability gap for frontier AI agents on formalising protocols.
