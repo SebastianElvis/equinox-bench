@@ -52,11 +52,11 @@ Cancellation is not fair. The specification permits ordinary stuttering.
 
 ## Properties
 
-Type correctness and mutual exclusion must hold. Lock progress requires every
-locked state eventually to become unlocked. Termination requires every task
-eventually to be done or canceled. Under the restricted cancellation model,
-the all-canceled-waiters guard repairs the stale-waiter deadlock checked by
-those properties.
+`O1` requires every locked state eventually to become unlocked. `O2`
+prohibits two acquired tasks. `O3(f)` is the set of values in function `f`.
+`O4` requires every task eventually to be done or canceled. `O5` restricts
+task and lock states. The all-canceled-waiters guard repairs the stale-waiter
+deadlock checked by these properties.
 
 ## Observable Interface
 
@@ -70,5 +70,3 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+.
-Auxiliary state and helper operators are allowed, but preserve the observable
-interface exactly.

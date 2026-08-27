@@ -14,11 +14,12 @@ Expose `V4`, `V6`, `V7`, `V1`,
 `V11`, `V10`, `V2`, `V3`,
 `V5`, `V9`, and `V8`.
 
-The first three variables record requests, delivered application messages, and
-causal predecessors. Four variables are bags for the best-effort and network
-layers. `V5` is chosen initially as any subset of processes and
-then remains fixed. `V9` generates identifiers. `V8` records
-the identifiers already handled by each process.
+`V4`, `V6`, and `V7` map processes or messages to broadcast requests,
+delivered application messages, and causal predecessors. `V11` and `V10` map
+processes to network outbox and delivered bags. `V2` and `V3` map processes
+to best-effort broadcast and delivered bags. `V5` is chosen initially as any
+subset of processes and then remains fixed. `V9` generates identifiers. `V8`
+records the identifiers already handled by each process.
 
 Initially no message has been requested or delivered, every bag is empty, all
 messages are available, the next identifier is zero, and no identifier has
@@ -63,11 +64,15 @@ action. The client and incorrect-network action are not fair.
 
 ## Properties
 
-`O6` checks all observable state types. `O8` says a message requested
+`O5` is a record with a natural-number id and application message. `O3` adds a
+receiver and an `O5` message. `O4` is the generated process-id set for the
+client, the four per-process layers, and the two network processes. `O6`
+checks all observable state types. `O8` says a message requested
 at a correct process is eventually delivered at every correct process.
 `O1` says a message delivered at one correct process is eventually
-delivered at every correct process. The source also defines
-`O7` and `O2`, but the exact config checks only
+delivered at every correct process. `O7` applies that guarantee to a message
+delivered at any process. `O2` requires every causal predecessor of a
+delivered message to be delivered at the same process. The exact config checks only
 `O6`, `O1`, and `O8`. The finite scope has two processes and
 two messages.
 
@@ -82,5 +87,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact two-process, two-message checker described above.
+Write an executable module named `Solution` in direct TLA+.

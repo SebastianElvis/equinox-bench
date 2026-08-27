@@ -20,13 +20,14 @@ Multicast sends one kind with the sender identified to every destination.
 
 ## Transitions
 
-At control value "n0", only the initiator multicasts `"m"`. At control value
-"n1", a node consumes messages until the neighbor count is reached. A
-non-initiator's first message must be `"m"`. Its sender becomes the parent,
-and the node multicasts `"m"` to all other neighbors. A `"c"` sender is added
-to `V1`. At control value "n2", a non-initiator sends `"c"` to its parent and
-finishes. The initiator finishes without this send. `Next` schedules a node or
-uses a terminal stuttering step after completion.
+At control value "n0", each node advances to "n1". The initiator first
+multicasts `"m"`. At control value "n1", a node consumes messages until the
+neighbor count is reached. A non-initiator's first message must be `"m"`. Its
+sender becomes the parent, and the node multicasts `"m"` to all other
+neighbors. A `"c"` sender is added to `V1`. At control value "n2", a
+non-initiator sends `"c"` to its parent and finishes. The initiator finishes
+without this send. `Next` schedules a node or uses a terminal stuttering step
+after completion.
 
 ## Faults
 
@@ -55,4 +56,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+.
+Write an executable module named `Solution` in direct TLA+.

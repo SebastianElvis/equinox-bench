@@ -66,8 +66,9 @@ is chosen when one quorum has same-round, all-primed answers for that value.
 The consistency property requires any two chosen values to be equal. The
 stronger inductive invariant covers message provenance, value propagation,
 consenter state, and one answer per consenter per round. The bounded checker
-also requires `O11`: no round has two distinct primed offers. It requires
-`O3`: a chosen value must have an earlier unprimed offer of that value.
+also requires `O11`: no round has two distinct values in primed answers. It
+requires `O3`: a value chosen in one round must have an earlier quorum of
+unprimed answers for that value.
 
 ## Observable Interface
 
@@ -80,6 +81,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Keep the offer,
-answer, decision-marker, and bounded-termination transitions separate and
-retain the exact observable names and arities.
+Write an executable module named `Solution` in direct TLA+.

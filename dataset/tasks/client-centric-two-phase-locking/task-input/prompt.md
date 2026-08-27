@@ -8,8 +8,10 @@ strict locking behavior to produce serializable committed histories. Messages
 are stored in a shared set: they are not lost, but their handling order is
 nondeterministic.
 
-The exact finite wrapper uses transactions `t1` and `t2`, and resources `r1`
-and `r2`.
+The exact finite wrapper uses `O4 = {t1, t2}` for transactions and
+`O2 = {r1, r2}` for resources. The constants `t3`, `t4`, and `r3` are extra
+model values outside these two sets. `O3` is the union of all permutations of
+`O4` and all permutations of `O2`.
 
 ## State
 
@@ -17,8 +19,9 @@ Expose `V4`, `V5`, `V6`, `V3`, `V8`, `V2`, `V1`,
 and `V7`.
 
 `V4` is the set of all sent messages. `V5[t]` is the client-centric
-read/write history of transaction `t`. Each resource has a bounded loop
-counter, its vote set, commit set, abort set, and integer local state.
+read/write history of transaction `t`. `V6` maps every process to its control
+state. `V3`, `V8`, `V2`, `V1`, and `V7` map each resource to its bounded loop
+counter, vote set, commit set, abort set, and integer local state.
 
 Transaction-manager control values are "INIT", "WAIT", "ABORT", "COMMIT", and
 "Done". Resource-manager control values are "TR_INIT", "READY", "STEP", and
@@ -95,7 +98,9 @@ applies the source client-centric definition to the generated operation
 histories from an all-zero initial resource state.
 
 The source config checks all four invariants. Its termination property is
-present in the source but is not enabled by the config.
+present in the source but is not enabled by the config. `O1` prints all
+candidate serial executions and returns false only when the history is not
+serializable.
 
 ## Observable Interface
 
@@ -108,5 +113,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact source finite config and its four configured invariants.
+Write an executable module named `Solution` in direct TLA+.

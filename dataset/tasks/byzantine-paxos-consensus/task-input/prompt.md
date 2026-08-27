@@ -33,7 +33,7 @@ assumption that `Value` is nonempty it eventually chooses a value.
 
 ## Properties
 
-`O4` requires a finite subset of `Value`; `O1` additionally limits its
+`O4` requires a finite subset of `Value`. The transition relation limits its
 cardinality to one. `O3` says a value is eventually chosen.
 
 ## Observable Interface
@@ -47,4 +47,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable `Solution.tla` module implementing this abstract object.
+Write an executable module named `Solution` in direct TLA+.

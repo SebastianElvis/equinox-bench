@@ -43,6 +43,10 @@ exactly one applicable local reaction:
   distinct echoes, without sending another echo.
 
 `Next` chooses one correct process or stutters.
+`O20(self)`, `O19(self)`, `O17(self)`, and `O18(self)` are the four
+reaction branches in the order above. `O9(self, includeByz)` is the receive
+step. `O10(self)` includes faulty echoes, and `O11(self)` excludes them.
+`A1(self)` combines `O10(self)` with one reaction branch.
 
 ## Faults
 
@@ -58,12 +62,17 @@ no-broadcast safety behavior needs no fairness.
 
 ## Properties
 
-`O14` gives the state domains and `O3` records the partition and
-cardinality assumptions. Correctness requires that if all correct processes
-initially receive the value, eventually all accept. Relay requires that once
-one correct process accepts, eventually all correct processes accept.
-Unforgeability requires that when no correct process initially receives the
-value, no correct process ever accepts.
+`O8` is the process set, `O7` is the singleton echo-kind set, and `O1` is
+the set of echoes with faulty sender identities. `O14` gives the state
+domains. `O3` records the partition and cardinality assumptions. `O6` is
+the restricted initialization. `O13` combines it with the safety behavior.
+`O4` is its inductive invariant, and `O5` is the reordered TLC form.
+
+`O2` requires that if all correct processes initially receive the value,
+eventually all accept. `O12` requires that once one correct process accepts,
+eventually all correct processes accept. `O16` requires that when no correct
+process initially receives the value, no correct process ever accepts.
+`O15` is the corresponding state predicate.
 
 ## Observable Interface
 
@@ -76,6 +85,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It may
-introduce helpers and auxiliary state, but the required observable state and
-operators must retain the behavior above.
+Write an executable module named `Solution` in direct TLA+.

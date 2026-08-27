@@ -84,6 +84,16 @@ defined by the source but is not checked by the supplied config.
 no overflow, FIFO frame ordering, deterministic frozen value, and honest
 freeze-frame tracking.
 
+`O1` is the blank input. `O5`, `O11`, `O2`, and `O10` define the
+frame set, input-value set, ring-index set, and input-record set. `O13(n)`,
+`O17(i)`, and `O14(i)` define modulo, previous-index, and next-index
+operations. `O8(f)` tests for an exact non-null frame in its ring slot, and
+`O3(f)` returns that slot. `O12` relates a nonempty queue length to its head
+and tail. `O19`, `O18`, `O15`, `O16`, `O4`, `O7`, and `O6` state the
+length, index, overflow, frame-gap, FIFO, frozen-value, and freeze-frame
+properties. `O22` is the type invariant. `O21` is the finite state
+constraint.
+
 Frozen-value determinism requires a queue frozen at a present non-null frame
 to hold exactly the input record stored for that frame. Freeze-frame honesty
 requires a live queue to have no recorded freeze frame and every non-null
@@ -101,5 +111,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact finite config, constraint, and safety invariant above.
+Write an executable module named `Solution` in direct TLA+.

@@ -125,7 +125,7 @@ transactions must not coexist in confirmed or next-block state, or in
 confirmed and mempool state. Every sent transaction must satisfy its absolute
 or relative timelock. Abort, timeout, and success states must have the expected
 remaining transactions. Every fair behavior must eventually reach a finished
-outcome.
+outcome. `O1` and `O2` are both `1`. `O3` and `O4` are both false.
 
 ## Observable Interface
 
@@ -138,4 +138,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable `Solution.tla` module for this state machine.
+Write an executable module named `Solution` in direct TLA+.

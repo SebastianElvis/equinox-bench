@@ -25,7 +25,7 @@ wake one consumer. A successful consumer may wake one producer.
 
 ## Transitions
 
-Expose these exact source actions.
+Expose these exact transition helpers.
 
 `A3(t)` adds thread `t` to `V2` and does not change the buffer.
 
@@ -68,15 +68,13 @@ Expose exactly these source names:
 
 - Constants: `BUFFER_SIZE`, `PRODUCERS`, `CONSUMERS`
 - Variables: `V1`, `V2`
-- Actions: `A3(t)`, `O3(g)`, `A2(t)`, `A1(t)`
-- Operators: `O1`, `Init`, `Next`, `O4`,
-  `O2`
+- Actions: `A3(t)`, `A2(t)`, `A1(t)`
+- Operators: `O3(g)`, `O1`, `Init`, `Next`,
+  `O4`, `O2`
 
 Do not rename or omit these names. You may add helper operators and auxiliary
 variables.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the exact source finite configuration and both configured
-invariants.
+Write an executable module named `Solution` in direct TLA+.

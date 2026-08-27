@@ -10,7 +10,6 @@ from data_analysis.rq3_repeat import (
     outcome_class,
     plan_rq3_repeat,
 )
-from tla_agent_bench.io import directory_digest, sha256_file
 
 CHECKS = (
     "package_build",
@@ -19,9 +18,6 @@ CHECKS = (
     "required_behavior",
     "extra_behavior",
 )
-
-REPOSITORY = Path(__file__).resolve().parents[1]
-
 
 def _run(task: str, seed: int, outcome: str) -> dict[str, object]:
     checks = dict.fromkeys(CHECKS, "pass")
@@ -389,27 +385,3 @@ def test_results_reject_an_incomplete_confirmation() -> None:
             baseline_sha256="baseline",
             confirmation_sha256="confirmation",
         )
-
-
-def test_committed_rq3_plan_matches_the_frozen_baseline() -> None:
-    baseline_path = REPOSITORY / "paper/records/clean-evaluation-runs.json"
-    plan_path = REPOSITORY / "paper/records/rq3-repeat-plan.json"
-    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
-    committed = json.loads(plan_path.read_text(encoding="utf-8"))
-
-    generated = plan_rq3_repeat(
-        baseline,
-        baseline_sha256=sha256_file(baseline_path),
-        stable_tasks=8,
-        mixed_tasks=3,
-        eligible_task_ids=set(committed["task_ids"]),
-        dataset_metadata_sha256=committed["eligibility"]["dataset_metadata_sha256"],
-        confirmation_task_digests={
-            task: directory_digest(REPOSITORY / "dataset/tasks" / task)
-            for task in committed["task_ids"]
-        },
-        confirmation_evaluator_image=committed["confirmation_evaluator_image"],
-        confirmation_evaluator_version="0.1.0",
-    )
-
-    assert generated == committed

@@ -9,7 +9,9 @@ local endpoint and the distinct remote endpoint.
 
 The finite model-checking wrapper declares constants `A` and `B`, defines the
 two-peer set from them, and initializes one nondeterministically selected peer
-as the active opener while the other listens.
+as the active opener while the other listens. `O5` is `{A, B}` and replaces
+`Peers` in the finite configuration. `O4` is the set of all permutations of
+`O5`.
 
 ## State
 
@@ -105,5 +107,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+ that
-implements the protocol and finite wrapper behavior described above.
+Write an executable module named `Solution` in direct TLA+.

@@ -4,7 +4,10 @@
 
 Model values `Value`, acceptors `Acceptor`, natural ballots, and intersecting
 acceptor sets `Quorum`. Acceptors promise ballots and accept at most one value
-per ballot.
+per ballot. In the finite wrapper, `O7` is `{a1}`, `O16` is `{v1}`, `O14` is
+`{{a1}}`, `O13` is `1`, and `O8` is `0..O13`. `O15` is the union of all
+permutations of `O7` and `O16`. The exposed `a2`, `a3`, and `v2` constants do
+not belong to these finite sets.
 
 ## State
 
@@ -38,17 +41,22 @@ No Byzantine acceptor behavior occurs.
 
 ## Fairness
 
-The behavior specification has no fairness. `O11` combines protocol behavior
-with the source voting abstraction. `O12` requires an eventual nonempty chosen
-set under its configured assumptions.
+The behavior specification has no fairness. `O11` adds weak fairness for the
+phase-one request at ballot `O13`, every phase-two proposal at that ballot,
+and the combined response action for `a1` and `a2`. `O12` requires an eventual
+nonempty chosen set. `O17` is the source voting behavior under the refinement
+mapping.
 
 ## Properties
 
 The type invariant checks acceptor state and messages. The main invariant
 combines typing and agreement. The voting refinement records accepted votes
 and chosen values. It requires safe votes, one vote per acceptor and ballot,
-and one value per ballot. Checker invariants `O3` through `O6` and `O9`
-validate the refinement.
+and one value per ballot. `O2` is the checker form of the type predicate.
+`O1` combines `O2` with the last three conjuncts of the main invariant. `O10`
+uses `O1` as its initial predicate and then permits protocol steps. `O3`
+through `O6` expose the four main-invariant conjuncts separately. `O9` checks
+that each `O10` step implements a voting step or stutter.
 
 ## Observable Interface
 
@@ -61,4 +69,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+.
+Write an executable module named `Solution` in direct TLA+.

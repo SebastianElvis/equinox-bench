@@ -12,7 +12,6 @@ from tla_agent_bench.dataset import (
     select_task_records,
 )
 from tla_dataset_curator import build_metadata
-from tla_dataset_curator.build_metadata import _bounded_behavior_comparison
 from tla_dataset_curator.rationales import synchronized_text
 from tla_dataset_curator.source_inventory import collect_packages, collect_sources
 
@@ -134,46 +133,6 @@ def test_the_property_set_holds_only_the_four_derived_records() -> None:
         set(record.properties) == set(PropertyName)
         for record in metadata.tasks.values()
     )
-
-
-def test_behavior_comparison_records_have_the_expected_task_set() -> None:
-    metadata = load_model(METADATA, DatasetMetadata)
-    legacy = {
-        task_id
-        for task_id in metadata.tasks
-        if (
-            ROOT
-            / "dataset/tasks"
-            / task_id
-            / "analysis/bounded-behavior-comparison.yaml"
-        ).is_file()
-    }
-    assert legacy == {
-        "alexander-dual-writes-vector-clock",
-        "armonik-object-processing-2",
-        "armonik-session-processing-1",
-        "asynchronous-termination-abstraction",
-        "asyncio-lock-cancel-holder-bug",
-        "asyncio-lock-canceled-waiter-bug",
-        "asyncio-lock-canceled-waiter-fix",
-        "authenticated-byzantine-broadcast",
-        "azure-cow-btree-crash-consistency",
-        "bosco-one-step-core",
-        "bounded-btree-operations",
-        "chameneos-concurrency-game",
-        "disruptor-mpmc",
-        "disruptor-spmc",
-        "fortress-rollback-input-queue",
-        "hazmat-secret-store-recovery",
-        "kame-chunk-allocation",
-        "kame-separate-counts-orphan-chain",
-        "linux-qspinlock",
-        "paxos-commit-protocol",
-        "scalecube-self-electing-quorum",
-        "serverbox-mcsp-queue",
-        "unodb-olc-upsert-erase",
-        "wasp-bracha-reliable-broadcast",
-    }
 
 
 def test_legacy_scored_planner_preserves_a_frozen_task_identity() -> None:

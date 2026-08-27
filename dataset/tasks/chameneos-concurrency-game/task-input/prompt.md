@@ -61,10 +61,10 @@ Expose exactly:
 
 - Constants: `N`, `M`
 - Variables: `V1`, `V2`, `V3`
-- Action: `O5(cid)`
-- Operators: `O7(f, S)`, `O2`, `O4`, `O3(c1, c2)`,
-  `O1`, `O6`, `O9`, `Init`, `Next`, `Spec`,
-  `O8`
+- Actions: none
+- Operators: `O5(cid)`, `O7(f, S)`, `O2`, `O4`,
+  `O3(c1, c2)`, `O1`, `O6`, `O9`, `Init`, `Next`,
+  `Spec`, `O8`
 
 ## Deliverables
 

@@ -11,11 +11,12 @@ classic quorum intersects every pair of fast quorums.
 
 ## State
 
-Record the append-only message set, the learned decision or distinguished
-`none`, each acceptor's highest promised ballot, accepted ballot, and accepted
-value, and the coordinator's collision-resolution value. Initially the
-message set is empty, no decision or coordinator value exists, and every
-acceptor's ballot records are zero with accepted value `none`.
+`V6` is the append-only message set. `V2` is the learned decision or `none`.
+`V3`, `V4`, and `V5` map each acceptor to its highest promised ballot,
+accepted ballot, and accepted value. `V1` is the coordinator's
+collision-resolution value. Initially the message set is empty, no decision or
+coordinator value exists, and every acceptor's ballot records are zero with
+accepted value `none`.
 
 ## Communication
 
@@ -26,26 +27,30 @@ delivery and recipients are implicit in action guards.
 
 ## Transitions
 
-- The coordinator may start a fast ballot by adding a phase-2 request carrying
-  `any`.
-- An acceptor processing such a request chooses a proposal value consistent
+- `O5` lets the coordinator start a fast ballot by adding a phase-2 request
+  carrying `any`.
+- In `O11`, an acceptor processing such a request chooses a value consistent
   with any value it already accepted, advances its ballot records, and emits
   at most one phase-2 response for that ballot.
-- A value may be learned in a fast ballot after every member of some fast
+- In `O7`, a value may be learned in a fast ballot after every member of a fast
   quorum has responded in that ballot and all responses contain one value.
-- To resolve a fast-ballot collision, the coordinator chooses a later classic
+- In `O1`, the coordinator resolves a fast-ballot collision. It chooses a later classic
   ballot and a complete fast quorum of responses containing multiple values.
   If one value has a strict majority within those responses it must be
   selected; otherwise any represented value may be selected. At most one
   phase-2 request is added for the classic ballot.
-- Classic acceptor processing follows ordinary Paxos phase 2: an acceptor
+- `O2` is classic acceptor processing. An acceptor
   accepts a request at least as high as its promise, updates stable ballot and
   value state, and emits a response.
-- A classic value is learned after a complete classic quorum responds for one
+- In `O4`, a classic value is learned after a complete classic quorum responds for one
   classic ballot.
 
-`O9` contains only these fast and classic phase-2 actions; phase 1 is
-omitted because the coordinator is unique.
+`O3` is the set of ballots outside `FastBallots`. `O14(M, v)` tests whether
+messages with value `v` form a strict majority of `M`. `O6` states the fast
+quorum assumptions. `O8` is the initial predicate. `O9` contains only these
+fast and classic phase-2 actions. Phase 1 is omitted because the coordinator
+is unique. `O12` starts in `O8`, permits `O9` and stuttering, and applies the
+two strong-fairness conditions.
 
 ## Faults
 
@@ -75,6 +80,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It may
-introduce helpers and auxiliary state, but the required observable state and
-operators must retain the behavior above.
+Write an executable module named `Solution` in direct TLA+.

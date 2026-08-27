@@ -64,7 +64,13 @@ readers. `O4` requires `V3` and `V2` to be a disjoint partition.
 `O3` keeps every current root address in use and outside
 `V5`. `O10` precisely characterizes the rebuilt bitmap.
 `O1` checks publication ordering. `O14`
-separates failed reservations from committed and pending state.
+separates failed reservations from committed and pending state. `O6` is the
+union of registering and published readers. `O2` and `O13` are their used
+transaction and reader-identity sets. `O9(r)` returns the nonempty addresses
+in root view `r`. `O8(lba)` counts live reader views that contain `lba`.
+`O5` is the subset of `V5` with zero pins. `O11` bounds `V1` by
+`MaxTxn + 1`. `O12` is the union of all permutations of `Key`, `LBA`, and
+`Reader`.
 
 ## Observable Interface
 

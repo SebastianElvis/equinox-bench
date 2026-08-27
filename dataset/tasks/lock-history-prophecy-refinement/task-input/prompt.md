@@ -14,6 +14,7 @@ a record identifying an `"l1"` acquisition, its process context, and a
 remaining value of 1 or 2.
 
 Initially the abstract lock is initialized, `V1` is 1, and `V4` is `O20`.
+`O20` is a record with one field named "top" and value "top".
 
 ## Shared-memory interaction
 
@@ -25,14 +26,24 @@ first of those, history records that Peterson's turn is the other process.
 ## Transitions
 
 - `O7(A)` performs action `A` without changing `V1`.
+- `O8(A)` performs `A` only when `V4` is `O20` and leaves `V4` unchanged.
+- `O11` adds one or more post-stutter steps to an action. `O12` adds them
+  before an action. Their stutter record contains the supplied action id,
+  context, and initial value. Each stutter step leaves the inherited state
+  unchanged and applies `decr` until the value reaches `bot`.
+- `O4` and `O5` are the corresponding optional post-stutter and pre-stutter
+  operators. They execute `A` directly when `initVal` equals `bot`.
+- `O14` states that repeated `decr` applications from each member of `Sigma`
+  reach `bot`. `O1` is its equivalent finite-set recursion for TLC.
 - `O17(self)` wraps the inherited acquire action with two post-stutter steps.
   When the stutter record moves to remaining value 1, set `V1` to `O9(self)`;
   otherwise preserve it.
 - `O19(self)` combines the inherited noncritical step, the augmented acquire,
   the inherited critical step, and the inherited unlock step. The three
   inherited steps do not add stuttering.
-- `O6` chooses one of the two processes. `O13` initializes and permits
-  stuttering over inherited state, history, and stutter state.
+- `O2` is the augmented initial predicate. `O6` chooses one of the two
+  processes. `O13` initializes and permits stuttering over inherited state,
+  history, and stutter state. `Init` equals `O2`, and `Next` equals `O6`.
 
 The translation maps abstract controls to Peterson controls. During acquire
 stuttering, remaining values 2 and 1 correspond to Peterson controls "a2" and
@@ -67,5 +78,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. The
-supplied modules named "Lock" and "Stuttering" may be used locally.
+Write an executable module named `Solution` in direct TLA+.

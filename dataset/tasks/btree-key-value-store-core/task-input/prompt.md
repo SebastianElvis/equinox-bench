@@ -4,8 +4,8 @@
 
 Model an abstract single-operation key-value store. `Keys` and `Vals` are
 finite sets. `MISSING` denotes an absent mapping and `NIL` denotes no current
-operation, arguments, or result; both are distinct from values and operation
-names.
+operation, arguments, or result. `MISSING` is distinct from values. `NIL` is
+distinct from values, operation names, and `MISSING`.
 
 ## State
 

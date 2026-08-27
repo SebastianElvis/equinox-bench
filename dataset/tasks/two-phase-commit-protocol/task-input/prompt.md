@@ -9,12 +9,12 @@ manager and abort notifications from resource managers.
 
 ## State
 
-For each resource manager, record one of working, prepared, committed, or
-aborted. Record the transaction manager as initial, committed, or aborted;
-the set of resource managers whose prepared notifications the manager has
-received; and the set of all messages ever sent. Initially all resource
-managers are working, the transaction manager is initial, the received-
-prepared set is empty, and no messages have been sent.
+`V2` maps each resource manager to working, prepared, committed, or aborted.
+`V4` records the transaction manager as initial, committed, or aborted. `V3`
+is the set of resource managers whose prepared notifications the manager has
+received. `V1` is the set of all messages ever sent. Initially all resource
+managers are working, the transaction manager is initial, `V3` is empty, and
+no messages have been sent.
 
 ## Communication
 
@@ -26,22 +26,21 @@ messages to be ignored or received repeatedly.
 
 ## Transitions
 
-- A working resource manager may become prepared and add its prepared
+- `O3(rm)` makes a working resource manager prepared and adds its prepared
   notification.
-- A working resource manager may spontaneously become aborted without
-  sending a message.
-- While the transaction manager is initial, it may record a resource
-  manager's prepared notification.
-- Once it has recorded every resource manager as prepared, the transaction
-  manager may commit and add the commit decision.
-- While still initial, the transaction manager may instead abort
-  spontaneously and add the abort decision.
-- A resource manager may become committed after a commit decision exists, or
-  aborted after an abort decision exists.
+- `O2(rm)` makes a working resource manager abort without a message.
+- `O8(rm)` records an existing prepared notification while the transaction
+  manager is initial.
+- `O7` commits the initial transaction manager after it records every resource
+  manager, and adds the commit decision.
+- `O6` aborts the initial transaction manager and adds the abort decision.
+- `O5(rm)` applies an existing commit decision to a resource manager.
+  `O4(rm)` applies an existing abort decision.
 
-Each transition preserves all state not explicitly mentioned. `O10` is
-exactly the disjunction of these transitions; the behavior permits
-stuttering.
+Each transition preserves all state not explicitly mentioned. `O1` is the
+set of prepared-record messages and global decision messages. `O10` is exactly
+the disjunction of these transitions. `O9` is the initial predicate. `O11`
+starts in `O9`, repeatedly permits `O10`, and permits stuttering.
 
 The candidate `Init` must admit the same initial states as source operator
 `O9`; the candidate `Next` must implement the source `O10` transition
@@ -74,6 +73,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It may
-introduce helpers and auxiliary state, but the required observable state and
-operators must retain the behavior above.
+Write an executable module named `Solution` in direct TLA+.

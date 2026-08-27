@@ -8,11 +8,17 @@ paths can fail/recover; local execution rates and adaptive timeouts vary.
 
 ## State
 
-Environment state: `V4`, `V9`. Replication state: `V8`,
-`V10`, `V3`, and `V6`. Checkpoint state:
-`V2`, `V1`, `V5`,
-`V11`, and `V7`. A lease identifies holder, log
-position, and timeout evidence; a checkpoint records node/log position.
+`V4` records whether each node is up, and `V9` records each directed network
+path. `V8` is the leader. `V10`, `V3`, and `V6` are each node's replicated
+log, next execution index, and last vote payload. `V2`, `V1`, and `V5` are
+each node's lease, permission flag, and active-checkpoint flag. `V11` is the
+oldest lease index that has not timed out. `V7` is the latest checkpoint. A
+lease identifies a node and log index. A checkpoint contains a log prefix and
+the exclusive upper index of that prefix.
+
+Initially every node and path is live, there is no leader, every log and
+checkpoint log is blank, and every counter is the first log index. No node has
+a lease, permission, or active checkpoint.
 
 ## Communication
 
@@ -23,14 +29,22 @@ finish.
 
 ## Transitions
 
-Nodes and links fail and recover. A reachable quorum elects a leader. The
-leader proposes checkpoint permission according to a lease-replacement
-predicate. This predicate must not replace a still-valid lease merely because
-another node appears eligible. Requests propagate and are processed in log
-order. A permitted live node starts one checkpoint, finishes it at its
-execution position, and releases eligibility for later rotation. A timeout
-action advances and adapts timeout counters under varying execution rates.
-`Next` schedules every environment, replication, lease, and checkpoint action.
+Node failure resets that node's volatile counters, lease, and checkpoint
+flags. Recovery rebuilds its checkpoint prefix and retains its local log
+suffix. An up, connected quorum can elect a noncheckpointing node only when
+its execution index is the first open log index. The leader writes a lease at
+that open index to every node with a live outgoing path. The proposed node
+must differ from the leader and have a two-way connection to it. A current
+lease can be replaced only after timeout or after its connected holder reports
+a later completed index. Requests propagate by filling only missing log
+entries and are processed in index order.
+
+A permitted node starts one checkpoint. Finish records the prefix before its
+execution index, reports that index, and clears its local lease and flags. A
+timeout step increments `V11` only when some log has an entry at that index.
+It clears permission and active-checkpoint flags whose lease index is not
+greater than the old `V11`. `Next` schedules these actions and the node and
+link failure or recovery actions.
 
 ## Faults
 
@@ -40,16 +54,23 @@ no Byzantine nodes.
 
 ## Fairness
 
-The behavior specification includes the source fairness and environment
-conditions needed for progress.
+The behavior permits stuttering. It applies weak fairness to each node and
+link recovery. It applies strong fairness to each election, request,
+propagation, processing, checkpoint-start, and checkpoint-finish action.
 
 ## Properties
 
 The type invariant checks all state. The safety invariant ensures exclusive
-checkpointing, valid leases, monotonic log and checkpoint positions, and
-correct coordination. The temporal invariant covers rotation and progress.
-The checker also exposes `O5` and a deliberately incorrect optimized lease
-replacement for mutant discrimination.
+checkpointing, valid leases, and nonconflicting logs. The temporal invariant
+requires some permission and completed checkpoint eventually. It also
+requires each permission or active checkpoint eventually to start, finish,
+fail, or time out.
+
+`O2` is `1..MaxLog`, and `O3` is `0..MaxNat`. `O4` is the union of all
+permutations of `Node`. `O5` requires at least one unused log index.
+`O1(currentLease)` is the deliberately incorrect replacement predicate. It
+uses the correct timeout-or-reported-completion test, but also returns true
+when the current lease holder is the leader.
 
 ## Observable Interface
 
@@ -62,4 +83,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla`, preserving replicated lease grants.
+Write an executable module named `Solution` in direct TLA+.

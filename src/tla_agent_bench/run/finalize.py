@@ -148,18 +148,36 @@ def evaluator_source_commit(image: str) -> str:
     return evaluator_image_identity(image)[1]
 
 
-def evaluator_source_for_runs(
-    image: str, runs: list[dict[str, Any]]
-) -> str:
-    """Return the source commit after the run image identity agrees."""
+def evaluator_sources_for_runs(
+    image: str,
+    runs: list[dict[str, Any]],
+    plan: dict[str, Any],
+) -> dict[str, str]:
+    """Bind each recorded evaluator image to its source commit.
+
+    A prompt-only rerun can reuse unchanged runs from the prior campaign. The
+    plan supplies each approved prior image and source binding. The requested
+    image supplies the binding for the rerun.
+    """
 
     resolved_image, source_commit = evaluator_image_identity(image)
+    sources = {resolved_image: source_commit}
+    for value in plan.get("compatible_evaluator_images", []):
+        if not isinstance(value, dict):
+            raise ValueError("the evaluator compatibility record is invalid")
+        compatible_image = value.get("evaluator_image")
+        compatible_commit = value.get("evaluator_source_commit")
+        if not isinstance(compatible_image, str) or not isinstance(
+            compatible_commit, str
+        ):
+            raise ValueError("the evaluator compatibility record is invalid")
+        sources[compatible_image] = compatible_commit
+
     recorded_images = {str(run.get("evaluator_image")) for run in runs}
-    if recorded_images != {resolved_image}:
-        raise ValueError(
-            "the final runs do not use the requested evaluator image"
-        )
-    return source_commit
+    missing = recorded_images - set(sources)
+    if missing:
+        raise ValueError("the final runs use an unbound evaluator image")
+    return {name: sources[name] for name in sorted(recorded_images)}
 
 
 def snapshot_generation(
@@ -190,7 +208,13 @@ def snapshot_generation(
     raise RuntimeError(f"generation changed during {attempts} checkpoint attempts")
 
 
-def stamp_plan(*, plan_path: Path, runs_path: Path, source_commit: str) -> dict[str, Any]:
+def stamp_plan(
+    *,
+    plan_path: Path,
+    runs_path: Path,
+    evaluator_sources: dict[str, str],
+    primary_evaluator_image: str,
+) -> dict[str, Any]:
     """Refresh the plan constants from the records that the audit reads.
 
     A widened task set, a changed seed set, or a rebuilt evaluator image would
@@ -204,8 +228,8 @@ def stamp_plan(*, plan_path: Path, runs_path: Path, source_commit: str) -> dict[
     if not runs:
         raise ValueError("the public evaluation record contains no runs")
     images = {str(run["evaluator_image"]) for run in runs}
-    if len(images) != 1:
-        raise ValueError("the final runs do not use one evaluator image")
+    if images != set(evaluator_sources):
+        raise ValueError("the final runs do not match the evaluator bindings")
     passes = sorted(
         (run for run in runs if run.get("official_pass") is True),
         key=lambda run: (
@@ -247,8 +271,17 @@ def stamp_plan(*, plan_path: Path, runs_path: Path, source_commit: str) -> dict[
             ],
             "run_count": len(runs),
             "expected_artifacts": artifacts,
-            "validated_evaluator_image": next(iter(images)),
-            "evaluator_source_commit": source_commit,
+            "validated_evaluator_image": primary_evaluator_image,
+            "evaluator_source_commit": evaluator_sources[
+                primary_evaluator_image
+            ],
+            "compatible_evaluator_images": [
+                {
+                    "evaluator_image": image,
+                    "evaluator_source_commit": evaluator_sources[image],
+                }
+                for image in sorted(images - {primary_evaluator_image})
+            ],
             "docker_scoring_smoke": {
                 "agent": smoke["agent"],
                 "task": smoke["task"],
@@ -308,12 +341,15 @@ def finalize_campaign(
 
     dump_json(export_generation_retries(quarantine, roots), path["retries"])
     run_records = export_saved_records(roots, path["runs"])
+    plan = json.loads(path["plan"].read_text(encoding="utf-8"))
+    resolved_image, _ = evaluator_image_identity(evaluator_image)
     stamp_plan(
         plan_path=path["plan"],
         runs_path=path["runs"],
-        source_commit=evaluator_source_for_runs(
-            evaluator_image, run_records["runs"]
+        evaluator_sources=evaluator_sources_for_runs(
+            evaluator_image, run_records["runs"], plan
         ),
+        primary_evaluator_image=resolved_image,
     )
 
     summary = summarize_pilot(

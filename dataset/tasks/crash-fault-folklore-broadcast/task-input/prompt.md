@@ -56,8 +56,9 @@ no-broadcast initialization no correct process accepts. Correctness says that
 if all correct processes begin with the initial value, eventually some
 correct process accepts. Relay says that acceptance by one correct process
 leads eventually to acceptance by all correct processes. The reliable-channel
-property states that an echo sent by a correct process eventually remains in
-every correct process's received set.
+property requires a sender at every state. Either that sender's echo is not in
+the sent set, or it eventually remains in every correct process's received
+set.
 
 ## Observable Interface
 
@@ -70,6 +71,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It may
-introduce helpers and auxiliary state, but the required observable state and
-operators must retain the behavior above.
+Write an executable module named `Solution` in direct TLA+.

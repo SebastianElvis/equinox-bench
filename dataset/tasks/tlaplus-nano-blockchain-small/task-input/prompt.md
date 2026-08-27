@@ -14,7 +14,9 @@ no block.
 
 The checker gives hashing a finite executable meaning. A new block uses an
 unused hash. Recomputing the hash of an existing block returns its existing
-hash. Once no unused hash remains, the checker takes an explicit unchanged
+hash. `O7` reports whether an unused hash exists. `O1(block, oldLastHash,
+newLastHash)` applies the hash lookup, sets the new last hash, and stores the
+block. Once no unused hash remains, the checker takes an explicit unchanged
 step instead of creating another block.
 
 ## State
@@ -31,6 +33,10 @@ Expose four state variables.
 
 The model starts with every hash unused, no last hash, empty ledgers, and empty
 received sets.
+
+`O2` chooses a surjective private-to-public key mapping. `O3` chooses a node-to-
+private-key mapping that covers every private key. `O8` is the tuple of the
+four variables, and `O9` is the ledger-and-received-set view.
 
 ## Blocks and cryptographic checks
 
@@ -131,7 +137,7 @@ Expose the exact source properties.
 
 The source also defines a balance property, but the exact checker safety
 property does not include it. Do not silently add it to `O4`.
-The unchanged small configuration checks `O6` and
+The pinned source configuration checks `O6` and
 `O4`, uses `O9`, and runs `Spec`.
 
 ## Observable Interface
@@ -140,11 +146,9 @@ Expose exactly these required names and signatures.
 
 - Constants: `CalculateHash`, `GenesisBalance`, `Hash`, `NoBlockVal`, `NoHashVal`, `Node`, `PrivateKey`, `PublicKey`
 - Variables: `V1`, `V2`, `V3`, `V4`
-- Actions: `A1(block)`
+- Actions: none
 - Operators: `Init`, `Next`, `O1(block, oldLastHash, newLastHash)`, `O2`, `O3`, `O4`, `O5`, `O6`, `O7`, `O8`, `O9`, `Spec`
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. Preserve
-the exact observable names and action parameters. Auxiliary local modules are
-allowed.
+Write an executable module named `Solution` in direct TLA+.

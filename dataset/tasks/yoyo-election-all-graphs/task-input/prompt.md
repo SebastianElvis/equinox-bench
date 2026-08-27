@@ -24,7 +24,9 @@ plus a Boolean prune flag. At most one message per phase/neighbor is pending.
 Propagate minimum identities down. During up, preserve one path per distinct
 value, prune duplicates and one-input sinks, and reverse negative unpruned
 edges. Sources apply replies and begin new rounds until the minimum node is
-the isolated leader and all others inactive.
+the isolated leader and all others inactive. `A3`, `A2`, and `A1` are the
+source, nonsource, and combined down actions. `A6`, `A5`, and `A4` are the
+source, nonsource, and combined up actions.
 
 ## Faults
 
@@ -46,7 +48,10 @@ edge removal. `O9` requires the minimum-identity node to be the
 isolated leader, every other node to be inactive, and every mailbox to be
 empty. `O3` requires eventual `O9`.
 `O2` says that `Next` is disabled exactly in a termination
-state.
+state. `O8` is `1..N`. `O1` is the set of all two-node subsets of `O8`.
+`O5(S)` chooses a least member of `S`. `O11(s, v)` constructs a down record.
+`O13(s, r, p)` constructs an up record. `O4` is the union of the two message
+record sets.
 
 ## Observable Interface
 
@@ -66,4 +71,4 @@ Names, capitalization, and parameter order are exact.
 
 ## Deliverables
 
-Write executable `Solution.tla`, retaining nondeterministic topology choice.
+Write an executable module named `Solution` in direct TLA+.

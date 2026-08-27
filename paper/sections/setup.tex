@@ -35,7 +35,7 @@ This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned 
 We measure pass@3 i.e., a task passes a given gate when at least one attempt passes that gate.
 The executors set no temperature and expose no controlled sampling seed.
 
-For RQ3, we use \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the strict evaluator for the experiment, to stress test the capability for formalisation driven by AI agents.
+For RQ3, we use \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the fixed evaluator for the experiment, to stress test the capability for formalisation driven by AI agents.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).

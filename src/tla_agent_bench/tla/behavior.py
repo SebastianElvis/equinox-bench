@@ -65,23 +65,10 @@ _SIMPLE_CFG_ASSIGNMENT = re.compile(
 _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
-#: TLC raises these errors when the candidate and the source give the same
-#: observable variable two different value shapes. A candidate that models a
-#: state as a record where the source uses a tuple makes TLC stop on the first
-#: comparison. That is the candidate disagreeing with the source, so it is a
-#: behavior mismatch. It is not an evaluator failure, and it must not leave the
-#: denominator. The last alternative covers the whole `non-<kind>` family, for
-#: example "Attempted to check if non-record <<"blue", 0>> is in the set of
-#: records".
+#: TLC reports these operations when observable value shapes or function
+#: domains differ during the source comparison.
 _BEHAVIOR_VALUE_MISMATCH = re.compile(
-    r"Attempted\s+to\s+(?:"
-    r"check\s+equality\s+of|"
-    r"compare|"
-    r"check\s+if\s+the\s+non-enumerable\s+value|"
-    r"check\s+if\s+non-\w+|"
-    r"check\s+if\s+[\s\S]{1,512}?\s+which\s+is\s+not\s+a\s+TLC\s+function\s+value,"
-    r"\s+is\s+in\s+the\s+set\s+of\s+functions"
-    r")\b",
+    r"Attempted\s+to\s+(?:check|compare|apply|enumerate)\b",
     re.IGNORECASE,
 )
 _JAVA_HEAP_EXHAUSTION = re.compile(

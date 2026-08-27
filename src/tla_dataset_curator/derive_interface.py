@@ -54,8 +54,8 @@ def run(args: argparse.Namespace) -> int:
                 print(f"{package.name}: agrees", flush=True)
                 continue
             differed += 1
-            old = committed.get("interface", {})
-            new = record["interface"]
+            old = committed
+            new = record
             for field in ("constants", "variables", "actions", "operators"):
                 before, after = set(old.get(field, [])), set(new.get(field, []))
                 if before != after:
@@ -77,7 +77,7 @@ def run(args: argparse.Namespace) -> int:
         for note in notes:
             print(f"{package.name}: review: {note}", flush=True)
         print(
-            f"{package.name}: wrote {len(record['interface']['actions'])} actions",
+            f"{package.name}: wrote {len(record['actions'])} actions",
             flush=True,
         )
 

@@ -51,11 +51,10 @@ is not fair. The specification permits ordinary stuttering.
 
 ## Properties
 
-Type correctness and mutual exclusion must hold. Termination requires every
-task eventually to be done or canceled. The lock-progress property requires a
-locked state eventually to become unlocked; this removes the holder-cancel
-failure from the previous variant but does not prevent the stale-waiter
-deadlock while already unlocked.
+`O1` requires every locked state eventually to become unlocked. `O2`
+prohibits two acquired tasks. `O3` requires every task eventually to be done
+or canceled. `O4` restricts task and lock states. `O1` removes the prior
+holder-cancel failure but does not prevent deadlock while already unlocked.
 
 ## Observable Interface
 
@@ -69,5 +68,3 @@ Expose exactly these required names and signatures.
 ## Deliverables
 
 Write an executable module named `Solution` in direct TLA+.
-Auxiliary state and helper operators are allowed, but preserve the observable
-interface exactly.

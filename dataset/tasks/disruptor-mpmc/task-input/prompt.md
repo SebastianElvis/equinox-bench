@@ -39,9 +39,9 @@ published prefix: a later published producer must not make a gap readable.
 - `A3(reader)` unregisters the reader, returns it to Advance, and advances
   its cursor.
 
-`O3` identifies the highest contiguous readable
-sequence from the minimum claim and publication state, so an out-of-order
-publication cannot skip a hole.
+`O3` forms a candidate set from one less than the minimum claim and all
+producer claims. It chooses a member for which publication implies that no
+producer has published the next sequence.
 
 ## Faults
 
@@ -54,10 +54,15 @@ Producer actions are not fair.
 
 ## Properties
 
-`O12` bounds claims. `O9` forbids reader/writer overlap
-and multiple writers on a slot. `O14` checks all domains. `O6`
-requires every consumer eventually always to have consumed every sequence in
-the available contiguous prefix, in sequence order.
+`O1` and `O2` are the strings `"Access"` and `"Advance"`. `O4` is the
+reader-action fairness formula. `O5(sequence)` tests the parity bit for the
+ring revolution. `O7` and `O8` choose minimum producer and reader cursors.
+`O10(sequence)` flips its slot's publication bit. `O11(f)` returns the range
+of `f`. `O13(t, from, to)` changes `V4[t]` from `from` to `to`.
+`O15(A, B)` equals `A = ~B`. `O12` bounds claims. `O9` forbids
+reader/writer overlap and multiple writers on a slot. `O14` checks all
+domains. `O6` requires every consumer eventually always to have consumed
+every sequence selected by `O3`, in sequence order.
 
 ## Observable Interface
 

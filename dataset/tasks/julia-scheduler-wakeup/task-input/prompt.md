@@ -15,7 +15,9 @@ queue again, reduce the running-worker count, and then park.
 Use the concrete bounded instance from the source. `O11` contains workers
 1, 2, and 3. `O7` places worker 1 in pool A and workers 2 and 3 in pool B.
 `O3` gives pool A no initial tasks to produce and pool B two tasks to
-produce.
+produce. `O8` is the set of pool ids. `O12(p)` is the set of workers in pool
+`p`. `O5` is the number of workers. `O10(acc, S)` recursively adds the `O3`
+counts for the pools in `S`, and `O4` applies it to every pool from zero.
 
 ## State
 
@@ -89,11 +91,13 @@ fairness to the aggregate `Next` action over all state variables.
 
 ## Properties
 
-`O13` constrains all variables to the source's finite state types and bounds.
-`O6` requires that every pool with a nonempty queue has at least one
-worker in that pool that is not blocked at `parked`. `A2` means that all
-queues are empty and all production counts are zero. The supplied checker must
-also find no deadlock in the concrete instance.
+`O1(t)` means that worker `t` is at `parked`. `O2(p)` means that a sleeping
+worker exists in pool `p`. `O9` means that every queue is empty. `O13`
+constrains all variables to the source's finite state types and bounds. `O6`
+requires that every pool with a nonempty queue has at least one worker in that
+pool that is not blocked. `A2` combines `O9` with zero remaining production
+counts. The supplied checker must also find no deadlock in the concrete
+instance.
 
 ## Observable Interface
 
@@ -106,6 +110,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable module named `Solution` in direct TLA+. It must
-support the concrete bounded instance and the safety and deadlock checks
-described above.
+Write an executable module named `Solution` in direct TLA+.

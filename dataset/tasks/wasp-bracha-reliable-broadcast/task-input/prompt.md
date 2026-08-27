@@ -77,7 +77,8 @@ recovery steps, message removal, or cryptographic state.
 Allow stuttering. `Spec` applies weak fairness to `A1`,
 `A7`, correct-source proposal receipt, ECHO quorums made only of
 correct nodes, and both READY quorum actions when their witness quorums contain
-only correct nodes. Do not require fairness for Byzantine-message witnesses.
+only correct nodes. `A2` is this combined fairness formula. Do not require
+fairness for Byzantine-message witnesses.
 
 ## Properties
 
@@ -89,6 +90,8 @@ node eventually and permanently outputs that value.
 
 `O15` says that two messages with the same correct
 source and message type must carry the same value.
+`O5(n)` says node `n` has output a value. `O8` is the set of all valid
+message records.
 
 ## Observable Interface
 
@@ -101,6 +104,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Preserve the exact
-observable names and action parameters above. Auxiliary definitions are
-allowed, but do not strengthen or weaken the described transition system.
+Write an executable module named `Solution` in direct TLA+.

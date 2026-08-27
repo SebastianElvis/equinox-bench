@@ -51,9 +51,11 @@ specification includes these conditions.
 Preserve the type invariant. The agreement property forbids conflicting
 participant decisions. The commit-validity property requires unanimous yes
 votes for commit. The abort-validity property permits abort only after a no
-vote or a participant or coordinator fault. Decisions and faults are stable.
-The conditional liveness property holds. Simple broadcast intentionally does
-not guarantee eventual decision or fault for every participant.
+vote or a participant or coordinator fault. `O1` is the step form of decision
+stability. The other fault and vote stability properties also hold. The
+conditional liveness property holds. Simple broadcast intentionally does not
+guarantee eventual decision or fault for every participant. `O2` is the set of
+all permutations of `participants`.
 
 ## Observable Interface
 
@@ -66,4 +68,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write an executable `Solution.tla` module implementing this protocol.
+Write an executable module named `Solution` in direct TLA+.

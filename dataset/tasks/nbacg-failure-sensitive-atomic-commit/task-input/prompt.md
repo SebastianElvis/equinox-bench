@@ -9,12 +9,11 @@ process.
 
 ## State
 
-Use the exact variables `V3`, `V5`, `V4`, `V6`,
-`V2`, `V1`, `V8`, and `V7`. The send variables count votes
-sent by correct processes or the possible votes of processes that crash
-before sending. The receive variables map each process to its received vote
-counts. `V8` is a process-indexed Boolean map selected at initialization
-and then left unchanged. `V7` is the process control state.
+`V3` and `V5` count `NO` and `YES` votes sent by correct processes. `V4`
+and `V6` bound possible `NO` and `YES` votes from processes that crash before
+sending. `V2` and `V1` map each process to its received `YES` and `NO` vote
+counts. `V8` is a fixed process-indexed Boolean map. `V7` is the process
+control state.
 
 Initially, all counters are zero, all received-count maps contain zero, every
 control state is independently `YES` or `NO`, and every `V8` value is
@@ -31,6 +30,8 @@ no-change receive case after all available votes have been received.
 
 ## Transitions
 
+`A5` and `A6` are alternative initial predicates in which all processes vote
+`NO` and `YES`, respectively. They initialize all other state as `Init` does.
 `A4(i)` marks any process not already `BYZ` as `BYZ`. If its prior state is
 `YES` or `NO`, increase the matching failed-send bound. `A9(i)` and
 `A8(i)` require the matching initial vote and a false `V8[i]` value;
@@ -65,6 +66,7 @@ condition with restricted all-yes and all-no initial states.
 ## Properties
 
 `O9` types every counter, map, Boolean value, and control state.
+`O4` is the process set from one through `N`. `O7` is the set of status names.
 `O2` forbids one process at `COMMIT` while another is at `ABORT`.
 `O1` says that an initial `NO` prevents every commit.
 `O3` says that when all initial votes are `YES` and all initial
@@ -83,5 +85,4 @@ Expose exactly these required names and signatures.
 
 ## Deliverables
 
-Write executable `Solution.tla` in direct TLA+. Preserve the exact
-observable names and action parameters above. Auxiliary state is allowed.
+Write an executable module named `Solution` in direct TLA+.

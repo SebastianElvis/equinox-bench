@@ -62,10 +62,11 @@ No fairness condition is imposed.
 
 `O8` defines all state domains. `O5` retains each
 latest value in a live or archived location. `O1`
-forbids simultaneous runtime copies. Clean recovered idle states have no
-runtime residue and keep latest values host-owned. Active phases expose only
-the selected environment and require full prior recovery. Idle states clear every
-session baseline.
+forbids simultaneous runtime copies. `O2` says a clean recovered idle state
+has no runtime residue. `O3` says such a state keeps every latest value in the
+host or its archive. `O7` prevents runtime copies for any environment other
+than the selected one. `O6` requires full recovery in every active phase.
+`O4` clears every session baseline while idle.
 
 ## Observable Interface
 
