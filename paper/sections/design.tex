@@ -169,4 +169,7 @@ The public files describe the protocol, the observable variables, and the names 
 The benchmark replaces source-specific names with neutral names.
 The agent therefore receives the required interface but not the original names or source implementation.
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
-Curators derive the prompt and the comparison settings from the source records.
+
+Similar to TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to synthesise prompts from source documentation, such as a README, a design document, or a paper.
+The curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
+The imported executable specification remains as the reference solution.
