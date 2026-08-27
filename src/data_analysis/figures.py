@@ -54,19 +54,16 @@ AGENT_LABELS = {
     "gpt-5.6-terra": "Terra",
     "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
 }
+EFFECTIVENESS_LABELS = {
+    **AGENT_LABELS,
+    "zai-coding-plan/glm-5.3": "GLM-5.3",
+}
 CONFIGURATION_LABELS = {
     "claude-opus-5": "Claude Opus 5 + Claude Code",
     "claude-sonnet-5": "Claude Sonnet 5 + Claude Code",
     "gpt-5.6-sol": "GPT-5.6 Sol + Codex",
     "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
     "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
-}
-MODEL_LABELS = {
-    "claude-opus-5": "Claude Opus 5",
-    "claude-sonnet-5": "Claude Sonnet 5",
-    "gpt-5.6-sol": "GPT-5.6 Sol",
-    "gpt-5.6-terra": "GPT-5.6 Terra",
-    "zai-coding-plan/glm-5.3": "GLM-5.3",
 }
 
 # Draft figures need all four configurations before the Claude records arrive.
@@ -517,7 +514,7 @@ def render_effectiveness(
         )
         x_offset, y_offset, horizontal, vertical = ANNOTATIONS[point.name]
         axis.annotate(
-            AGENT_LABELS[point.name],
+            EFFECTIVENESS_LABELS[point.name],
             (
                 point.solve_rate_percent,
                 point.successful_runs_per_million_tokens,
@@ -856,7 +853,7 @@ def render_check_survival(
                 marker=marker,
                 markersize=4,
                 linewidth=1.0,
-                label=MODEL_LABELS[record.name],
+                label=CONFIGURATION_LABELS[record.name],
             )
 
     upper_axis.set_ylim(60, 85)
