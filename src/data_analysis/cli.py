@@ -9,6 +9,7 @@ source tables, and the figures. No other package writes into `paper/`.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 import json
 import sys
 from pathlib import Path
@@ -40,6 +41,34 @@ def _records(path: Path, key: str) -> list[dict[str, object]]:
     if not isinstance(payload, dict) or not isinstance(payload.get(key), list):
         raise SystemExit(f"expected a {key} list in {path}")
     return payload[key]
+
+
+def _merge_run_records(primary: object, supplemental: object | None) -> object:
+    """Return one run record with an optional supplemental campaign."""
+
+    if supplemental is None:
+        return primary
+    if not isinstance(primary, dict) or not isinstance(primary.get("runs"), list):
+        raise ValueError("the primary record must contain a runs list")
+    if not isinstance(supplemental, dict) or not isinstance(
+        supplemental.get("runs"), list
+    ):
+        raise ValueError("the supplemental record must contain a runs list")
+    return {**primary, "runs": primary["runs"] + supplemental["runs"]}
+
+
+def _figure_run_record(
+    args: argparse.Namespace, read_json: Callable[[Path, str], object]
+) -> object:
+    """Read the primary and optional supplemental figure records."""
+
+    primary = read_json(args.runs, "evaluation runs")
+    supplemental = (
+        read_json(args.supplemental_runs, "supplemental evaluation runs")
+        if args.supplemental_runs is not None
+        else None
+    )
+    return _merge_run_records(primary, supplemental)
 
 
 def _macros(args: argparse.Namespace) -> int:
@@ -163,7 +192,7 @@ def _figure_effectiveness(args: argparse.Namespace) -> int:
     )
 
     if args.runs is not None:
-        payload = read_json(args.runs, "evaluation runs")
+        payload = _figure_run_record(args, read_json)
         if args.draft_claude_placeholders:
             payload = add_draft_claude_placeholders(payload)
         points = parse_effectiveness_runs(payload)
@@ -186,7 +215,7 @@ def _figure_families(args: argparse.Namespace) -> int:
         render_families as render_figure,
     )
 
-    payload = read_json(args.runs, "evaluation runs")
+    payload = _figure_run_record(args, read_json)
     if args.draft_claude_placeholders:
         payload = add_draft_claude_placeholders(payload)
     if not isinstance(payload, dict) or not isinstance(payload.get("runs"), list):
@@ -212,7 +241,7 @@ def _figure_overlap(args: argparse.Namespace) -> int:
         render_overlap,
     )
 
-    payload = read_json(args.runs, "evaluation runs")
+    payload = _figure_run_record(args, read_json)
     if args.draft_claude_placeholders:
         payload = add_draft_claude_placeholders(payload)
     render_overlap(
@@ -231,7 +260,7 @@ def _figure_check_survival(args: argparse.Namespace) -> int:
         render_check_survival,
     )
 
-    payload = read_json(args.runs, "evaluation runs")
+    payload = _figure_run_record(args, read_json)
     if args.draft_claude_placeholders:
         payload = add_draft_claude_placeholders(payload)
     render_check_survival(
@@ -344,6 +373,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     effectiveness.add_argument("--findings", type=Path)
     effectiveness.add_argument("--runs", type=Path)
+    effectiveness.add_argument("--supplemental-runs", type=Path)
     effectiveness.add_argument("--legacy-summary", type=Path)
     effectiveness.add_argument("--output", type=Path, required=True)
     effectiveness.add_argument("--draft-claude-placeholders", action="store_true")
@@ -353,6 +383,7 @@ def _parser() -> argparse.ArgumentParser:
         "figure-families", help="write the protocol-family figure"
     )
     families.add_argument("--runs", type=Path, required=True)
+    families.add_argument("--supplemental-runs", type=Path)
     families.add_argument("--output", type=Path, required=True)
     families.add_argument("--draft-claude-placeholders", action="store_true")
     families.set_defaults(run=_figure_families)
@@ -361,6 +392,7 @@ def _parser() -> argparse.ArgumentParser:
         "figure-overlap", help="write the task-overlap figure"
     )
     overlap.add_argument("--runs", type=Path, required=True)
+    overlap.add_argument("--supplemental-runs", type=Path)
     overlap.add_argument("--output", type=Path, required=True)
     overlap.add_argument("--draft-claude-placeholders", action="store_true")
     overlap.set_defaults(run=_figure_overlap)
@@ -369,6 +401,7 @@ def _parser() -> argparse.ArgumentParser:
         "figure-check-survival", help="write the check-survival figure"
     )
     check_survival.add_argument("--runs", type=Path, required=True)
+    check_survival.add_argument("--supplemental-runs", type=Path)
     check_survival.add_argument("--output", type=Path, required=True)
     check_survival.add_argument("--draft-claude-placeholders", action="store_true")
     check_survival.set_defaults(run=_figure_check_survival)

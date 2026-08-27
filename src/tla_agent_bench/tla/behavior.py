@@ -65,10 +65,14 @@ _SIMPLE_CFG_ASSIGNMENT = re.compile(
 _BEHAVIOR_VIOLATION = re.compile(
     r"Invariant\s+BehaviorAgreement\s+is\s+violated", re.IGNORECASE
 )
-#: TLC reports these operations when observable value shapes or function
-#: domains differ during the source comparison.
+#: TLC reports these errors when the candidate cannot match a source step.
 _BEHAVIOR_VALUE_MISMATCH = re.compile(
-    r"Attempted\s+to\s+(?:check|compare|apply|enumerate)\b",
+    r"(?:Attempted\s+to\s+(?:check|compare|apply|enumerate)\b|"
+    r"In evaluation,\s+the identifier\s+[A-Za-z][A-Za-z0-9_]*\s+"
+    r"is either undefined or not an operator\.[\s\S]{0,32768}?"
+    r"\b(?:in|of module) Solution\b|"
+    r"TLC encountered a non-enumerable quantifier bound[\s\S]{0,32768}?"
+    r"\b(?:in|of module) Solution\b)",
     re.IGNORECASE,
 )
 _JAVA_HEAP_EXHAUSTION = re.compile(
@@ -136,6 +140,7 @@ class ModuleNames:
     constants: frozenset[str] = frozenset()
     definitions: frozenset[str] = frozenset()
     nullary_definitions: frozenset[str] = frozenset()
+    definition_identities: frozenset[tuple[str, str | None, int]] = frozenset()
 
     @classmethod
     def of(cls, module: Module) -> "ModuleNames":
@@ -148,6 +153,10 @@ class ModuleNames:
                 definition.name
                 for definition in module.definitions
                 if definition.arity == 0
+            ),
+            definition_identities=frozenset(
+                (definition.name, definition.module, definition.arity)
+                for definition in module.definitions
             ),
         )
 
@@ -209,6 +218,44 @@ def _overridden_modules(
             module_names.get(module, ModuleNames()).definitions
             if any_arity
             else module_names.get(module, ModuleNames()).nullary_definitions
+        )
+    ]
+
+
+def _matching_exported_operator_modules(
+    operator_name: str,
+    modules: Sequence[str],
+    module_names: Mapping[str, ModuleNames] | None,
+    reference_module: str | None,
+) -> list[str]:
+    """Keep overrides on definitions that match the source definition.
+
+    A candidate can use the same private name with a different meaning. Its
+    definition is not the exported source operator that the finite config
+    overrides. The definition origin and arity identify inherited operators
+    without using source text similarity.
+    """
+
+    if module_names is None or reference_module is None:
+        return _overridden_modules(
+            operator_name, modules, module_names, any_arity=True
+        )
+    reference = {
+        (origin, arity)
+        for name, origin, arity in module_names.get(
+            reference_module, ModuleNames()
+        ).definition_identities
+        if name == operator_name
+    }
+    return [
+        module
+        for module in modules
+        if reference.intersection(
+            (origin, arity)
+            for name, origin, arity in module_names.get(
+                module, ModuleNames()
+            ).definition_identities
+            if name == operator_name
         )
     ]
 
@@ -965,6 +1012,7 @@ def render_behavior_config(
     parameterized_constant_arities: dict[str, int] | None = None,
     instantiated_modules: Sequence[str] | None = None,
     exported_operator_substitutions: dict[str, str] | None = None,
+    exported_operator_reference_module: str | None = None,
     exported_constant_substitutions: dict[str, str] | None = None,
     config_model_value_substitutions: dict[str, str] | None = None,
     config_scope_substitutions: dict[str, str] | None = None,
@@ -1032,6 +1080,7 @@ def render_behavior_config(
             substitutions,
             modules=modules,
             module_names=module_names,
+            reference_module=exported_operator_reference_module,
         )
     if constant_substitutions:
         constants = _remove_exported_constant_substitutions(
@@ -1093,6 +1142,7 @@ def _rewrite_exported_operator_substitutions(
     *,
     modules: Sequence[str],
     module_names: Mapping[str, ModuleNames] | None = None,
+    reference_module: str | None = None,
 ) -> str:
     """Qualify audited config overrides for every instantiated module.
 
@@ -1111,8 +1161,11 @@ def _rewrite_exported_operator_substitutions(
                 "finite config must bind exported operator substitution "
                 f"{operator_name} to {target_name} exactly once with '<-'"
             )
-        overridden = _overridden_modules(
-            operator_name, modules, module_names, any_arity=True
+        overridden = _matching_exported_operator_modules(
+            operator_name,
+            modules,
+            module_names,
+            reference_module,
         )
         if not overridden:
             rewritten = _remove_exported_constant_substitutions(
@@ -2187,6 +2240,7 @@ def render_graph_config(
         parameterized_constant_arities=contract.parameterized_constant_arities,
         instantiated_modules=(protocol_module,),
         exported_operator_substitutions=contract.exported_operator_substitutions,
+        exported_operator_reference_module=contract.source_module,
         exported_constant_substitutions=contract.exported_constant_substitutions,
         config_model_value_substitutions=contract.config_model_value_substitutions,
         config_scope_substitutions=contract.config_scope_substitutions,
@@ -2639,6 +2693,9 @@ def evaluate_task_behavior(
                         ),
                         exported_operator_substitutions=(
                             contract.exported_operator_substitutions
+                        ),
+                        exported_operator_reference_module=(
+                            contract.source_module
                         ),
                         exported_constant_substitutions=(
                             contract.exported_constant_substitutions

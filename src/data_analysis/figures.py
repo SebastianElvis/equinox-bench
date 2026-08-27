@@ -1,7 +1,7 @@
 """Render the paper figures from the audited public records.
 
 One module holds the artwork, because the three figures share a type face, a
-palette, and a marker for each agent. A reader carries one key from the
+palette, and a marker for each configuration. A reader carries one key from the
 effectiveness figure to the family and overlap figures.
 
 `families` keeps the protocol-family grouping instead of this module, because
@@ -35,17 +35,35 @@ from .repeat import (  # noqa: E402
 )
 
 
-#: One color and one marker for each agent. Every generated figure reads this
+#: One color and one marker for each configuration. Every generated figure reads this
 #: map.
 #:
-#: The hue names the executor: blue for Claude Code, orange for Codex. The
-#: lightness names the tier inside that executor: the dark color is the larger
-#: model. The marker repeats the agent for a reader without color.
+#: The hue names the executor: blue for Claude Code, orange for Codex, and
+#: green for OpenCode. The marker repeats the agent for a reader without color.
 AGENT_STYLES = {
     "claude-opus-5": ("#08519C", "o"),
     "claude-sonnet-5": ("#6BAED6", "s"),
     "gpt-5.6-sol": ("#A63603", "^"),
     "gpt-5.6-terra": ("#FD8D3C", "D"),
+    "zai-coding-plan/glm-5.3": ("#238B45", "P"),
+}
+AGENT_LABELS = {
+    "claude-opus-5": "Opus",
+    "claude-sonnet-5": "Sonnet",
+    "gpt-5.6-sol": "Sol",
+    "gpt-5.6-terra": "Terra",
+    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+}
+EFFECTIVENESS_LABELS = {
+    **AGENT_LABELS,
+    "zai-coding-plan/glm-5.3": "GLM-5.3",
+}
+CONFIGURATION_LABELS = {
+    "claude-opus-5": "Claude Opus 5 + Claude Code",
+    "claude-sonnet-5": "Claude Sonnet 5 + Claude Code",
+    "gpt-5.6-sol": "GPT-5.6 Sol + Codex",
+    "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
+    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
 }
 
 # Draft figures need all four configurations before the Claude records arrive.
@@ -62,9 +80,10 @@ ANNOTATIONS = {
     "claude-sonnet-5": (6, 2, "left", "bottom"),
     "gpt-5.6-sol": (6, -4, "left", "top"),
     "gpt-5.6-terra": (-6, -2, "right", "top"),
+    "zai-coding-plan/glm-5.3": (6, -5, "left", "top"),
 }
 
-#: A vertical offset separates the four agent marks of one family. The family axis is
+#: A vertical offset separates the agent marks of one family. The family axis is
 #: categorical, so the offset displaces no value.
 ROW_DODGE = 0.17
 
@@ -177,7 +196,7 @@ def add_draft_claude_placeholders(payload: object) -> dict[str, Any]:
 
 @dataclass(frozen=True)
 class PlotPoint:
-    """One agent in the effectiveness and efficiency plane."""
+    """One configuration in the effectiveness and efficiency plane."""
 
     name: str
     solve_rate_percent: float
@@ -257,18 +276,18 @@ def _parse_by_agent(
     by_agent: object,
     location: str,
 ) -> list[PlotPoint]:
-    """Validate one all-task record for each agent."""
+    """Validate one all-task record for each configuration."""
 
     records = _mapping(by_agent, location)
-    expected_agents = set(AGENT_STYLES)
     actual_agents = set(records)
-    if actual_agents != expected_agents:
-        missing = sorted(expected_agents - actual_agents)
-        extra = sorted(actual_agents - expected_agents)
-        raise ValueError(f"unexpected agent set: missing={missing}, extra={extra}")
+    extra = sorted(actual_agents - set(AGENT_STYLES))
+    if not actual_agents or extra:
+        raise ValueError(f"unexpected agent set: extra={extra}")
 
     points: list[PlotPoint] = []
     for name in AGENT_STYLES:
+        if name not in records:
+            continue
         eligible, passed, tokens = _parse_record(
             records[name],
             f"{location}.{name}",
@@ -495,7 +514,7 @@ def render_effectiveness(
         )
         x_offset, y_offset, horizontal, vertical = ANNOTATIONS[point.name]
         axis.annotate(
-            point.name,
+            EFFECTIVENESS_LABELS[point.name],
             (
                 point.solve_rate_percent,
                 point.successful_runs_per_million_tokens,
@@ -579,8 +598,8 @@ def render_overlap(
         raise ValueError("expected at least one passed task")
 
     plt.rcParams.update(FIGURE_STYLE)
-    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 1.22))
-    figure.subplots_adjust(left=0.435, right=0.985, bottom=0.34, top=0.94)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
+    figure.subplots_adjust(left=0.52, right=0.985, bottom=0.185, top=0.72)
 
     model_sets = {column.models for column in columns}
     if len(model_sets) != 1:
@@ -619,6 +638,7 @@ def render_overlap(
             color=color,
             edgecolor="white",
             linewidth=0.4,
+            label=CONFIGURATION_LABELS[name],
             zorder=3,
         )
 
@@ -640,7 +660,7 @@ def render_overlap(
     axis.set_yticks(range(len(rows)))
     axis.set_yticklabels(
         [
-            f"{name} ({sum(name in column.passers for column in columns)})"
+            f"{AGENT_LABELS[name]} ({sum(name in column.passers for column in columns)})"
             for name in reversed(rows)
         ],
         family="monospace",
@@ -649,10 +669,22 @@ def render_overlap(
     axis.set_ylim(-0.6, len(rows) - 0.4)
     _apply_style(axis)
     axis.grid(visible=False)
-    axis.set_xlabel("Agents that solve this task")
+    axis.set_xlabel("Configurations that solve this task")
+    axis.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.735),
+        bbox_transform=figure.transFigure,
+        ncol=2,
+        frameon=False,
+        fontsize=6,
+        handlelength=1.0,
+        handletextpad=0.3,
+        columnspacing=0.5,
+        borderaxespad=0.0,
+    )
 
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Which tasks each agent passes")
+    _save(figure, output, "Which tasks each configuration passes")
 
 
 def render_families(
@@ -662,7 +694,7 @@ def render_families(
 
     plt.rcParams.update(FIGURE_STYLE)
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
-    figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.88)
+    figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.97)
 
     positions = list(range(len(rows)))
     models = [name for name in AGENT_STYLES if name in rows[0].groups_by_model]
@@ -690,7 +722,6 @@ def render_families(
             color=color,
             edgecolor="white",
             linewidth=0.5,
-            label=name,
             zorder=3,
         )
 
@@ -717,17 +748,6 @@ def render_families(
     if len(attempts) != 1:
         raise ValueError("protocol families do not use one attempt count")
     axis.set_xlabel(f"Pass@{attempts.pop()} inside the family")
-    axis.legend(
-        loc="lower left",
-        bbox_to_anchor=(0.0, 1.0),
-        ncol=2,
-        frameon=False,
-        handlelength=1.0,
-        handletextpad=0.3,
-        columnspacing=0.8,
-        borderaxespad=0.0,
-    )
-
     _mark_draft(figure, draft_claude)
     _save(figure, output, "Pass@k by protocol family")
 
@@ -833,11 +853,11 @@ def render_check_survival(
                 marker=marker,
                 markersize=4,
                 linewidth=1.0,
-                label=record.name,
+                label=CONFIGURATION_LABELS[record.name],
             )
 
-    upper_axis.set_ylim(65, 85)
-    upper_axis.set_yticks((70, 75, 80, 85))
+    upper_axis.set_ylim(60, 85)
+    upper_axis.set_yticks((60, 65, 70, 75, 80, 85))
     lower_axis.set_ylim(15, 40)
     lower_axis.set_yticks((15, 20, 25, 30, 35, 40))
     lower_axis.set_xticks(
@@ -896,7 +916,7 @@ def render_check_survival(
     figure.text(
         0.575,
         break_center_y,
-        "40-65% omitted",
+        "40-60% omitted",
         color=FIGURE_STYLE["axes.labelcolor"],
         fontsize=5.5,
         ha="center",
@@ -909,12 +929,14 @@ def render_check_survival(
         bbox_to_anchor=(0.0, 1.0),
         ncol=2,
         frameon=False,
-        handlelength=1.2,
-        columnspacing=0.8,
+        fontsize=6,
+        handlelength=1.0,
+        handletextpad=0.3,
+        columnspacing=0.5,
         borderaxespad=0.0,
     )
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Check survival by agent")
+    _save(figure, output, "Check survival by configuration")
 
 
 def render_repeat_robustness(
@@ -948,7 +970,7 @@ def render_repeat_robustness(
         )
         left = [start + value for start, value in zip(left, values)]
     multiplicity_axis.set_yticks(
-        positions, [record.name for record in series], family="monospace"
+        positions, [AGENT_LABELS[record.name] for record in series], family="monospace"
     )
     multiplicity_axis.set_xlabel("Agent–task groups")
     multiplicity_axis.set_title(

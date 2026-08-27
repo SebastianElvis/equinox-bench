@@ -10,6 +10,7 @@ RQ3_FIGURE := figures/rq3-repeat-results.pdf
 RQ3_RESULTS := records/rq3-repeat-results.json
 ANALYSIS := $(wildcard ../src/data_analysis/*.py)
 RUN_RECORD := records/clean-evaluation-runs.json
+GLM_RUN_RECORD := records/glm53/evaluation-runs.json
 INVENTORY_TABLE := tables/source-inventory.tex
 FAMILY_TABLE := tables/task-families.tex
 MANIFESTS := $(wildcard ../dataset/tasks/*/hidden-eval-data/manifest.yaml)
@@ -23,6 +24,7 @@ MACRO_INPUTS := records/clean-evaluation-audit.json \
 	records/clean-task-mix-findings.json \
 	records/clean-agent-behavior-insights.json \
 	$(RUN_RECORD) \
+	$(GLM_RUN_RECORD) \
 	records/clean-agent-process.json \
 	records/clean-candidate-structure.json \
 	records/reference-calibration.json \
@@ -70,24 +72,28 @@ $(EVALUATION_FIGURE): ../docs/assets/evaluation-flow.tex $(PANEL_STYLE)
 		evaluation-flow.tex
 	rm -f ../docs/assets/evaluation-flow.aux ../docs/assets/evaluation-flow.log
 
-$(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(RUN_RECORD)
+$(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-effectiveness \
 		--runs $(RUN_RECORD) \
+		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(EFFECTIVENESS_FIGURE)
 
-$(CHECK_FIGURE): $(ANALYSIS) $(RUN_RECORD)
+$(CHECK_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-check-survival \
 		--runs $(RUN_RECORD) \
+		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(CHECK_FIGURE)
 
-$(FAMILY_FIGURE): $(ANALYSIS) $(RUN_RECORD)
+$(FAMILY_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-families \
 		--runs $(RUN_RECORD) \
+		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(FAMILY_FIGURE)
 
-$(OVERLAP_FIGURE): $(ANALYSIS) $(RUN_RECORD)
+$(OVERLAP_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-overlap \
 		--runs $(RUN_RECORD) \
+		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(OVERLAP_FIGURE)
 
 $(RQ3_FIGURE): $(ANALYSIS) $(RQ3_RESULTS)

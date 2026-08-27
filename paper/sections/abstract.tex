@@ -5,9 +5,9 @@ However, a module can pass all three checks and still describe a different proto
 We present EQUINOX, \TaskCount{} protocol formalisation tasks scored by bounded trace equivalence.
 Each task uses a published module as a hidden reference.
 A private, network-isolated evaluator compares the agent output and the reference in both directions at one finite scope, and it passes no mutated reference.
-We benchmark four AI agents: Codex with \texttt{gpt-5.6-sol} and \texttt{gpt-5.6-terra}, and Claude Code with \texttt{claude-opus-5} and \texttt{claude-sonnet-5}.
+We benchmark five agent configurations: two Codex configurations, two Claude Code configurations, and GLM-5.3 + OpenCode.
 We report three results.
 First, execution is necessary but not sufficient for successful formalisation: nontrivial execution accepts \MultipleStateRate\% of \EligibleRuns{} eligible attempts, but only \EquivalenceRate\% reach semantic equivalence.
-Second, different agents reach a similar task boundary: no agent solves \TasksSolvedByZeroAgents{} of \TaskCount{} tasks, while all four agents solve \TasksSolvedByFourAgents{} tasks.
+Second, different configurations reach a similar task boundary: no configuration solves \TasksSolvedByZeroAgents{} of \TaskCount{} tasks, while all five configurations solve \TasksSolvedByFiveAgents{} tasks.
 Third, more attempts rarely resolve modelling errors: Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected failed tasks in \RQThreeConfirmationRuns{} further executions.
 Together, these results show a capability gap for frontier AI agents on formalising protocols.

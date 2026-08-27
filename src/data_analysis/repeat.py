@@ -13,6 +13,7 @@ DEFAULT_MODELS = (
     "claude-sonnet-5",
     "gpt-5.6-sol",
     "gpt-5.6-terra",
+    "zai-coding-plan/glm-5.3",
 )
 
 

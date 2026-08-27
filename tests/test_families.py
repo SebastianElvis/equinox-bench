@@ -122,10 +122,10 @@ def test_protocol_families_rejects_a_repeated_seed() -> None:
 
 def test_render_families_writes_a_pdf(tmp_path: Path) -> None:
     pytest.importorskip("matplotlib")
-    from data_analysis.figures import AGENT_STYLES, render_families
+    from data_analysis.figures import render_families
 
     output = tmp_path / "protocol-families.pdf"
 
-    render_families(protocol_families(_rows(), tuple(AGENT_STYLES)), output)
+    render_families(protocol_families(_rows(), MODELS), output)
 
     assert output.read_bytes().startswith(b"%PDF")

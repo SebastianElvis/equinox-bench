@@ -8,21 +8,21 @@ Every pass@3 rate uses \TaskCount{} planned tasks.
 \subsection{RQ1: End-to-end capability}
 \label{sec:appendix-rq1}
 
-\paragraph{Agent outcomes.}
-Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each agent.
-Each agent makes three attempts on each task.
+\paragraph{Configuration outcomes.}
+Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each configuration.
+Each configuration makes three attempts on each task.
 The ``Solved'' column therefore has the fixed denominator \TaskCount{}.
 
 \begin{table}[H]
 \centering
-\caption{Pass@3 and attempt outcomes for the four agents.
+\caption{Pass@3 and attempt outcomes for the five configurations.
 The interval is a 95\% Wilson interval over the \TaskCount{} planned task groups.}
 \label{tab:pass3}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrc}
 \toprule
-Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
+Configuration & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
@@ -36,17 +36,21 @@ Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount &
 \texttt{claude-sonnet-5} & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
   \SonnetSolved/\TaskCount & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
+GLM-5.3 + OpenCode & \GLMRuns & \GLMInvalid &
+  \GLMEvaluatorErrors & \GLMEquivalencePasses &
+  \GLMSolved/\TaskCount & \GLMPassAtK\% & [\GLMPassAtKLow, \GLMPassAtKHigh] \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-The four intervals overlap, so this sample does not separate the agents.
-The four agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
+The five intervals overlap, so this sample does not separate the configurations.
+The five configurations record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Terra produces \TerraEfficiency{}.
 Opus produces \OpusEfficiency{}.
 Sonnet produces \SonnetEfficiency{}.
+GLM-5.3 + OpenCode produces \GLMEfficiency{}.
 Provider token records can differ.
 
 \paragraph{Check survival.}
@@ -55,23 +59,26 @@ The behaviour checks cause the largest measured loss.
 
 \begin{table}[H]
 \centering
-\caption{Attempt-level check survival for the four agents.}
+\caption{Attempt-level check survival for the five configurations.}
 \label{tab:pass3-survival}
 \scriptsize
-\begin{tabular}{lrrrr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
 \toprule
-Cumulative criterion & Sol & Terra & Opus & Sonnet \\
+Cumulative criterion & Sol & Terra & Opus & Sonnet & GLM-5.3 + OpenCode \\
 \midrule
 G1 (package builds) & \SolBuildSurvivors & \TerraBuildSurvivors &
-\OpusBuildSurvivors & \SonnetBuildSurvivors \\
+\OpusBuildSurvivors & \SonnetBuildSurvivors & \GLMBuildSurvivors \\
 G1--G3 (executes, multiple states) & \SolMultipleStateSurvivors &
 \TerraMultipleStateSurvivors &
-\OpusMultipleStateSurvivors & \SonnetMultipleStateSurvivors \\
+\OpusMultipleStateSurvivors & \SonnetMultipleStateSurvivors &
+\GLMMultipleStateSurvivors \\
 G1--G5 (equivalence pass) & \SolEquivalencePasses &
 \TerraEquivalencePasses &
-\OpusEquivalencePasses & \SonnetEquivalencePasses \\
+\OpusEquivalencePasses & \SonnetEquivalencePasses & \GLMEquivalencePasses \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{RQ2: Task characteristics}
@@ -83,20 +90,20 @@ The following tables move from shared difficulty to observable task properties.
 Figure~\ref{fig:protocol-families} gives the secondary protocol-family view.
 
 \paragraph{Success concentration.}
-Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of agents that solve it.
+Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of configurations that solve it.
 
 \begin{table}[H]
 \centering
-\caption{Tasks by number of solving agents.}
+\caption{Tasks by number of solving configurations.}
 \label{tab:rq2-success-multiplicity}
 \scriptsize
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Successful agents & 0 & 1 & 2 & 3 & 4 \\
+Successful configurations & 0 & 1 & 2 & 3 & 4 & 5 \\
 \midrule
 Tasks & \TasksSolvedByZeroAgents & \TasksSolvedByOneAgent &
   \TasksSolvedByTwoAgents & \TasksSolvedByThreeAgents &
-  \TasksSolvedByFourAgents \\
+  \TasksSolvedByFourAgents & \TasksSolvedByFiveAgents \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -110,25 +117,32 @@ Table~\ref{tab:rq2-pairwise-overlap} gives the intersection and Jaccard similari
 Each cell gives the intersection and Jaccard similarity.}
 \label{tab:rq2-pairwise-overlap}
 \scriptsize
-\begin{tabular}{lrrrr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
 \toprule
- & Sol & Terra & Opus & Sonnet \\
+ & Sol & Terra & Opus & Sonnet & GLM-5.3 + OpenCode \\
 \midrule
 Sol & \SolSolved{} (100\%) & \SolTerraIntersection{} (\SolTerraJaccard\%) &
   \OpusSolIntersection{} (\OpusSolJaccard\%) &
-  \SonnetSolIntersection{} (\SonnetSolJaccard\%) \\
+  \SonnetSolIntersection{} (\SonnetSolJaccard\%) &
+  \SolGLMIntersection{} (\SolGLMJaccard\%) \\
 Terra & & \TerraSolved{} (100\%) &
   \OpusTerraIntersection{} (\OpusTerraJaccard\%) &
-  \SonnetTerraIntersection{} (\SonnetTerraJaccard\%) \\
+  \SonnetTerraIntersection{} (\SonnetTerraJaccard\%) &
+  \TerraGLMIntersection{} (\TerraGLMJaccard\%) \\
 Opus & & & \OpusSolved{} (100\%) &
-  \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) \\
-Sonnet & & & & \SonnetSolved{} (100\%) \\
+  \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) &
+  \OpusGLMIntersection{} (\OpusGLMJaccard\%) \\
+Sonnet & & & & \SonnetSolved{} (100\%) &
+  \SonnetGLMIntersection{} (\SonnetGLMJaccard\%) \\
+GLM-5.3 + OpenCode & & & & & \GLMSolved{} (100\%) \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \paragraph{Observable properties.}
-Table~\ref{tab:rq2-observable-properties} compares tasks that at least one agent solves with tasks that no agent solves.
+Table~\ref{tab:rq2-observable-properties} compares tasks that at least one configuration solves with tasks that no configuration solves.
 
 \begin{table}[H]
 \centering
@@ -154,7 +168,7 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 \paragraph{Contamination proxy.}
 Every source is public, so the benchmark reports a proxy instead of a contamination-free claim.
 Table~\ref{tab:rq2-exposure} splits the tasks by source group and by interface size.
-Pass@3 pooled over the four agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a gap of \SourceExposureGap{} points.
+Pass@3 pooled over the five configurations is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a gap of \SourceExposureGap{} points.
 Interface size gives a larger gap of \InterfaceSizeGap{} points.
 The two features move together, because the example-repository tasks are also the smaller tasks.
 The last four rows hold interface size fixed.
@@ -164,7 +178,7 @@ Interface size therefore accounts for more of the difference than source exposur
 
 \begin{table}[H]
 \centering
-\caption{Pass@3 by source group and interface size, pooled over the four agents.
+\caption{Pass@3 by source group and interface size, pooled over the five configurations.
 A small interface declares at most four observable variables.
 The last four rows hold interface size fixed.}
 \label{tab:rq2-exposure}
@@ -190,23 +204,23 @@ Large, other source      & \LargeOtherTasks     & \LargeOtherRate\% \\
 The complete collection has 207 packages in 12 protocol families.
 The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
 The family inventory keeps collection counts, bounded-execution counts, and the evaluation set distinct.
-Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one agent.
+Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one configuration.
 
 \input{tables/task-families}
 \subsection{RQ3: Repeated-attempt outcomes}
 \label{sec:appendix-rq3}
 
-Table~\ref{tab:pass3-multiplicity} counts agent--task groups by the number of successful attempts.
+Table~\ref{tab:pass3-multiplicity} counts configuration--task groups by the number of successful attempts.
 Each row sums to \TaskCount{}.
 
 \begin{table}[H]
 \centering
-\caption{Agent--task groups by number of successful attempts.}
+\caption{Configuration--task groups by number of successful attempts.}
 \label{tab:pass3-multiplicity}
 \scriptsize
 \begin{tabular}{lrrrr}
 \toprule
-Agent & 0 & 1 & 2 & 3 \\
+Configuration & 0 & 1 & 2 & 3 \\
 \midrule
 \texttt{gpt-5.6-sol} & \SolZeroPassGroups & \SolOnePassGroups &
 \SolTwoPassGroups & \SolThreePassGroups \\
@@ -217,6 +231,8 @@ Agent & 0 & 1 & 2 & 3 \\
 \texttt{claude-sonnet-5} & \SonnetZeroPassGroups &
   \SonnetOnePassGroups & \SonnetTwoPassGroups &
   \SonnetThreePassGroups \\
+GLM-5.3 + OpenCode & \GLMZeroPassGroups & \GLMOnePassGroups &
+  \GLMTwoPassGroups & \GLMThreePassGroups \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -224,7 +240,8 @@ Agent & 0 & 1 & 2 & 3 \\
 The first rejection is stable in \SolStableZeroPassGroups{} of the \SolZeroPassGroups{} zero-pass Sol groups.
 It is stable in \TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra groups.
 The corresponding counts are \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus and \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Sonnet.
-These counts use all \TaskCount{} planned task groups for each agent.
+For GLM-5.3 + OpenCode, the count is \GLMStableZeroPassGroups{} of \GLMZeroPassGroups{}.
+These counts use all \TaskCount{} planned task groups for each configuration.
 The record reports evaluator errors separately.
 
 \paragraph{Confirmation experiment.}
@@ -266,6 +283,7 @@ The result record reports this count instead of assuming that each row contains 
 \subsection{Record status}
 
 The released record binds the public source commit and the raw-result commit.
-It contains the complete process, retry, control, analysis, and audit records for all four agents.
-The audit validates all four agent roots together.
+It contains the complete process, retry, control, analysis, and audit records for the four Codex and Claude Code configurations.
+The GLM-5.3 + OpenCode record contains the complete public run matrix and generation checkpoint.
+The paper analysis validates the five run matrices together.
 The separate RQ3 result record binds the frozen plan, the baseline record, and the confirmation record by hash.

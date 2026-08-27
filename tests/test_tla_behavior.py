@@ -1271,6 +1271,38 @@ def test_exported_operator_keeps_every_override_a_module_defines() -> None:
     assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
 
 
+def test_exported_operator_uses_source_origin_and_arity() -> None:
+    """Keep inherited overrides and skip a private candidate collision."""
+
+    source = ("IsDenumerableSet", "Sets", 1)
+
+    def render(solution: tuple[str, str, int]) -> str:
+        return render_behavior_config(
+            EXPORTED_OPERATOR_CONFIG,
+            declared_constants=["Node"],
+            instantiated_modules=["Protocol", "Solution"],
+            exported_operator_substitutions={"IsDenumerableSet": "IsFiniteSet"},
+            exported_operator_reference_module="Protocol",
+            module_names={
+                module: ModuleNames(
+                    definitions=frozenset({"IsDenumerableSet"}),
+                    definition_identities=frozenset({identity}),
+                )
+                for module, identity in (
+                    ("Protocol", source),
+                    ("Solution", solution),
+                )
+            },
+        )
+
+    private = render(("IsDenumerableSet", "Solution", 0))
+    inherited = render(source)
+
+    assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in private
+    assert "[Solution]" not in private
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in inherited
+
+
 def test_exported_operator_override_goes_away_when_no_module_defines_it() -> None:
     """The graph path instantiates one module. It may bind the whole name."""
 
@@ -1671,6 +1703,39 @@ def test_tlc_result_classification_is_honest() -> None:
             "but the domain D cannot be enumerated."
         ),
     )
+    undefined_candidate_identifier = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "Error: In evaluation, the identifier V4 is either undefined "
+            "or not an operator.\n"
+            "Line 79, column 13 to line 79, column 40 in Solution"
+        ),
+    )
+    undefined_source_identifier = undefined_candidate_identifier.model_copy(
+        update={
+            "stdout": undefined_candidate_identifier.stdout.replace(
+                "in Solution", "in Protocol"
+            )
+        }
+    )
+    non_enumerable_candidate_bound = ProcessResult(
+        command=[],
+        exit_code=75,
+        duration_seconds=0.1,
+        stdout=(
+            "TLC encountered a non-enumerable quantifier bound\nNat.\n"
+            "line 14, col 40 to line 14, col 42 of module Solution"
+        ),
+    )
+    non_enumerable_source_bound = non_enumerable_candidate_bound.model_copy(
+        update={
+            "stdout": non_enumerable_candidate_bound.stdout.replace(
+                "module Solution", "module Protocol"
+            )
+        }
+    )
     unrelated_fingerprint_error = ProcessResult(
         command=[],
         exit_code=75,
@@ -1706,6 +1771,10 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(enumeration_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(undefined_candidate_identifier) == "behavior_mismatch"
+    assert _classify_tlc(undefined_source_identifier) == "infrastructure_error"
+    assert _classify_tlc(non_enumerable_candidate_bound) == "behavior_mismatch"
+    assert _classify_tlc(non_enumerable_source_bound) == "infrastructure_error"
     assert _classify_tlc(unrelated_fingerprint_error) == "infrastructure_error"
     assert _classify_tlc(parse_error) == "infrastructure_error"
     assert _classify_tlc(timeout) == "resource_limit"

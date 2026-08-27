@@ -1,7 +1,7 @@
 \subsection{Results and analysis}
 \label{sec:results}
 
-The public record includes all \CampaignRuns{} planned attempts from the four agents.
+The public records include all \CampaignRuns{} planned attempts from the five configurations.
 The attempt-level analysis includes \EligibleRuns{} eligible attempts.
 Package validation rejects \InvalidSubmissions{} submissions, and \OfficialPasses{} attempts record an equivalence pass.
 
@@ -9,13 +9,13 @@ Package validation rejects \InvalidSubmissions{} submissions, and \OfficialPasse
 \label{sec:results-effectiveness}
 
 \textbf{End-to-end semantic success remains low at pass@3.}
-Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all four agents.
+Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all five configurations.
 
 \input{figures/rq1-results}
 
-Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%), Terra \TerraSolved{} (\TerraPassAtK\%), Opus \OpusSolved{} (\OpusPassAtK\%), and Sonnet \SonnetSolved{} (\SonnetPassAtK\%).
-The four 95\% Wilson intervals overlap, so this sample does not separate the agents (Table~\ref{tab:pass3}).
-Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent over \TotalTokens{} recorded tokens (Appendix~\ref{sec:appendix-rq1} gives the values).
+Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%), Terra \TerraSolved{} (\TerraPassAtK\%), Opus \OpusSolved{} (\OpusPassAtK\%), Sonnet \SonnetSolved{} (\SonnetPassAtK\%), and GLM-5.3 + OpenCode \GLMSolved{} (\GLMPassAtK\%).
+The five 95\% Wilson intervals overlap, so this sample does not separate the configurations (Table~\ref{tab:pass3}).
+Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each configuration over \TotalTokens{} recorded tokens (Appendix~\ref{sec:appendix-rq1} gives the values).
 
 \textbf{The behaviour checks cause the largest measured loss.}
 G1 accepts \BuildSurvivors{} attempts.
@@ -31,7 +31,7 @@ If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismat
 A failing output therefore describes a different protocol, and not one small slip in one direction.
 
 \textbf{RQ1 answer.}
-Pass@3 ranges from \SonnetPassAtK\% to \OpusPassAtK\%, with overlapping intervals.
+Pass@3 ranges from \GLMPassAtK\% for GLM-5.3 + OpenCode to \OpusPassAtK\% for Opus, with overlapping intervals.
 Most outputs that reach the behaviour checks do not match the hidden reference.
 A criterion that stops after nontrivial execution substantially overstates semantic success.
 
@@ -41,8 +41,8 @@ A criterion that stops after nontrivial execution substantially overstates seman
 \textbf{Success concentrates on a shared subset of tasks.}
 Figure~\ref{fig:rq2} shows protocol-family rates and task-level success overlap.
 Appendix~\ref{sec:appendix-rq2} reports success multiplicity, pairwise solved-set overlap, and observable task properties.
-The agents solve \UnionPassTasks{} distinct tasks in total.
-\TasksSolvedByZeroAgents{} tasks are solved by no agent, \TasksSolvedByOneAgent{} by exactly one, \TasksSolvedByTwoAgents{} by two, \TasksSolvedByThreeAgents{} by three, and \TasksSolvedByFourAgents{} by all four.
+The configurations solve \UnionPassTasks{} distinct tasks in total.
+\TasksSolvedByZeroAgents{} tasks are solved by no configuration, \TasksSolvedByOneAgent{} by exactly one, \TasksSolvedByTwoAgents{} by two, \TasksSolvedByThreeAgents{} by three, \TasksSolvedByFourAgents{} by four, and \TasksSolvedByFiveAgents{} by all five.
 
 \input{figures/rq2-results}
 
@@ -58,8 +58,8 @@ Their pooled pass@3 rate is about twice the rate for other tasks.
 Appendix~\ref{sec:appendix-rq2} provides details.
 
 \textbf{RQ2 answer.}
-The agents succeed and fail on substantially overlapping task sets, and their pass@3 intervals overlap.
-Most tasks are never solved, and most solved tasks are solved by all four agents.
+The configurations succeed and fail on substantially overlapping task sets, and their pass@3 intervals overlap.
+Most tasks are never solved, and most solved tasks are solved by all five configurations.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}
@@ -67,7 +67,7 @@ Most tasks are never solved, and most solved tasks are solved by all four agents
 \input{figures/rq3-results}
 
 \textbf{Repeated attempts rarely solve the failed tasks.}
-Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
+Of \AttemptGroups{} configuration--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
 The confirmation experiment tests this stability with new executions.
 Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution: \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks passes in \RQThreeConfirmationRuns{} new executions.
 

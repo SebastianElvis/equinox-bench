@@ -43,15 +43,15 @@ The attempt-level analysis uses the \EligibleRuns{} attempts that return an eval
 An evaluator infrastructure error gives no attempt-level verdict.
 The record keeps each error and its attempt identity.
 
-Pass@3 uses one planned agent--task group as its unit.
-It retains all \TaskCount{} groups for each agent.
+Pass@3 uses one planned configuration--task group as its unit.
+It retains all \TaskCount{} groups for each configuration.
 A group is solved when any of its three attempts records an equivalence pass.
 An errored attempt records no success, but it does not remove its group.
-Thus, every agent rate has the same denominator of \TaskCount{}.
+Thus, every configuration rate has the same denominator of \TaskCount{}.
 
 \subsection{Token-efficiency measure}
 
-For agent \(a\), let \(S_a\) be its equivalence passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
+For configuration \(a\), let \(S_a\) be its equivalence passes and \(T_a\) be the recorded tokens from all of its eligible attempts.
 Token efficiency is
 \[
   E_a = 10^6 \frac{S_a}{T_a}.
@@ -59,18 +59,19 @@ Token efficiency is
 The total includes fresh input, cache creation, and output.
 It excludes cache reads.
 Failed and invalid eligible attempts remain in \(T_a\).
-We report this measure for each agent.
+We report this measure for each configuration.
 We do not combine token efficiency across providers.
 % source: paper/records/; src/data_analysis; docs/EVALUATION.md
 
 \subsection{Released evidence}
 
-The public record stores all \CampaignRuns{} planned run records and a hash for each scored input.
-It also stores the sanitised score process, control, analysis, and audit records.
+The public records store all \CampaignRuns{} planned run records and a hash for each scored input.
+They also store the sanitised score process, control, analysis, and audit records for the four Codex and Claude Code configurations.
+The GLM-5.3 + OpenCode record stores its run matrix and generation checkpoint.
 These records pin the task and submission digests, tool versions, container image, limits, usage, and public verdicts.
 They omit private TLC traces, hidden module names, private evaluator paths, and credentials.
 A reader can score a saved agent output again without a new generation run.
-The audit uses all planned attempts.
+The paper analysis uses all planned attempts.
 
 The archived run rows also retain old derived token fields for source-record continuity.
 This paper derives success from the five public checks.
