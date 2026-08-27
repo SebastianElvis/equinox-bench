@@ -4,9 +4,9 @@ This directory stores the public pass@3 evidence for the paper. The tracked
 files support independent analysis without access to a local result workspace.
 
 `pass3-codex/` stores the earlier checkpoint for the two Codex configurations.
-`glm53/` stores the separate OpenCode and GLM-5.3 campaign.
-The files in this directory store the final four-configuration campaign. The
-paper reads only the final records and macros.
+`glm53/` stores the separate GLM-5.3 + OpenCode campaign.
+The files in this directory store the final four-configuration campaign.
+The paper combines its run record with the GLM-5.3 + OpenCode run record.
 
 The final campaign reconciles two prompt experiments. It reuses the 47 task
 runs whose prompts did not change. It uses new runs for the 68 tasks whose
@@ -16,6 +16,9 @@ private [raw-results repository](https://github.com/SebastianElvis/equinox-exper
 keeps both complete prompt campaigns. Raw repository commit
 [`29ab6a41`](https://github.com/SebastianElvis/equinox-experimental-results/commit/29ab6a41a5fadce6de9b6af27fb6a98badefa33f)
 binds these records to the four final campaign roots and the RQ3 root.
+Raw repository commit
+[`1429ff8a`](https://github.com/SebastianElvis/equinox-experimental-results/commit/1429ff8a3f8f356fd3eab417b0624b23a684dd8b)
+binds the GLM-5.3 + OpenCode record to its final campaign root.
 
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the

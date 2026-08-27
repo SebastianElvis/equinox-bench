@@ -7,6 +7,7 @@ import pytest
 pytest.importorskip("matplotlib")
 
 from data_analysis import figures  # noqa: E402
+from data_analysis.cli import _merge_run_records  # noqa: E402
 
 
 def _record(eligible: int, passed: int, tokens: float) -> dict[str, object]:
@@ -31,6 +32,28 @@ def _findings() -> dict[str, object]:
             "by_model": records,
             "overall": _record(120, 34, 12_022_575),
         }
+    }
+
+
+def test_glm_style_names_the_model_and_harness() -> None:
+    assert (
+        figures.AGENT_LABELS["zai-coding-plan/glm-5.3"]
+        == "GLM-5.3 + OpenCode"
+    )
+
+
+def test_supplemental_runs_join_the_primary_figure_record() -> None:
+    combined = _merge_run_records(
+        {"kind": "primary", "runs": [{"model": "gpt-5.6-sol"}]},
+        {"runs": [{"model": "zai-coding-plan/glm-5.3"}]},
+    )
+
+    assert combined == {
+        "kind": "primary",
+        "runs": [
+            {"model": "gpt-5.6-sol"},
+            {"model": "zai-coding-plan/glm-5.3"},
+        ],
     }
 
 

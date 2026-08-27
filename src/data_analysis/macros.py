@@ -25,11 +25,15 @@ from .families import protocol_families
 from .outcomes import five_check_pass
 from .repeat import parse_repeat_robustness
 
-MODELS = {
+PRIMARY_MODELS = {
     "claude-opus-5": "Opus",
     "claude-sonnet-5": "Sonnet",
     "gpt-5.6-sol": "Sol",
     "gpt-5.6-terra": "Terra",
+}
+MODELS = {
+    **PRIMARY_MODELS,
+    "zai-coding-plan/glm-5.3": "GLM",
 }
 
 CHECK_ORDER = (
@@ -61,6 +65,7 @@ RECORD_INPUTS = {
     "findings": "clean-task-mix-findings.json",
     "insights": "clean-agent-behavior-insights.json",
     "runs": "clean-evaluation-runs.json",
+    "glm_runs": "glm53/evaluation-runs.json",
     "process": "clean-agent-process.json",
     "structure": "clean-candidate-structure.json",
     "positive_controls": "reference-calibration.json",
@@ -451,6 +456,7 @@ def generate(
     findings: dict[str, Any],
     insights: dict[str, Any],
     runs: dict[str, Any],
+    glm_runs: dict[str, Any],
     process: dict[str, Any],
     structure: dict[str, Any],
     positive_controls: dict[str, Any],
@@ -467,20 +473,41 @@ def generate(
     if audit.get("valid") is not True:
         raise ValueError("the clean evaluation audit is not valid")
 
-    run_count = _integer(audit.get("run_count"), "audit.run_count")
-    run_rows = [
+    primary_run_count = _integer(audit.get("run_count"), "audit.run_count")
+    primary_run_rows = [
         _mapping(row, "evaluation run")
         for row in _list(runs.get("runs"), "runs.runs")
     ]
-    if len(run_rows) != run_count:
+    if len(primary_run_rows) != primary_run_count:
         raise ValueError("the public run count does not match the audit")
 
-    evaluator_errors = sum(row.get("evaluator_error") is not None for row in run_rows)
-    if evaluator_errors != _integer(
+    primary_evaluator_errors = sum(
+        row.get("evaluator_error") is not None for row in primary_run_rows
+    )
+    if primary_evaluator_errors != _integer(
         audit.get("evaluator_infrastructure_errors"),
         "audit.evaluator_infrastructure_errors",
     ):
         raise ValueError("the evaluator error count does not match the audit")
+    glm_run_rows = [
+        _mapping(row, "GLM evaluation run")
+        for row in _list(glm_runs.get("runs"), "glm_runs.runs")
+    ]
+    if _integer(glm_runs.get("run_count"), "glm_runs.run_count") != len(
+        glm_run_rows
+    ):
+        raise ValueError(
+            "the GLM-5.3 + OpenCode run count does not match its record"
+        )
+    run_rows = primary_run_rows + glm_run_rows
+    identities = {
+        (str(row.get("model")), str(row.get("task")), int(row.get("seed") or 0))
+        for row in run_rows
+    }
+    if len(identities) != len(run_rows):
+        raise ValueError("the combined run record has duplicate identities")
+    run_count = len(run_rows)
+    evaluator_errors = sum(row.get("evaluator_error") is not None for row in run_rows)
     eligible_rows = [
         row
         for row in run_rows
@@ -512,7 +539,7 @@ def generate(
         raise ValueError("each planned group must contain every attempt identity")
     repeat = {
         record.name: record
-        for record in parse_repeat_robustness(runs, tuple(MODELS))
+        for record in parse_repeat_robustness({"runs": run_rows}, tuple(MODELS))
     }
     for model in MODELS:
         model_rows = [row for row in run_rows if row.get("model") == model]
@@ -535,7 +562,7 @@ def generate(
         _mapping(row, "process run")
         for row in _list(process.get("run_records"), "process.run_records")
     ]
-    if len(process_rows) != run_count:
+    if len(process_rows) != primary_run_count:
         raise ValueError("the process record does not cover the planned matrix")
     positive = _list(positive_controls.get("records"), "positive controls")
     negative = _list(negative_controls.get("records"), "negative controls")
@@ -644,6 +671,12 @@ def generate(
     multiple_state_survivors = stage_survivors["multiple_state"]
     extra_behavior_survivors = stage_survivors["extra_behavior"]
     gates = _behavior_gates(eligible_rows)
+    primary_eligible_rows = [
+        row
+        for row in primary_run_rows
+        if row.get("eligible_for_official_score") is not False
+    ]
+    primary_gates = _behavior_gates(primary_eligible_rows)
     recorded_gates = _mapping(
         _mapping(insights.get("overall"), "insights.overall").get(
             "behavior_gates"
@@ -659,7 +692,7 @@ def generate(
         ("omitted_source", "omitted_source_behavior"),
         ("bidirectional", "bidirectional_behavior_disagreement"),
     ):
-        if gates[key] != _integer(
+        if primary_gates[key] != _integer(
             recorded_gates.get(recorded), f"insights {recorded}"
         ):
             raise ValueError(
@@ -733,10 +766,16 @@ def generate(
         for row, signature in zip(process_rows, signatures)
         if signature != "ineligible"
     ]
+    primary_invalid = sum(
+        row.get("submission_valid") is not True for row in primary_eligible_rows
+    )
+    primary_extra_behavior_survivors = sum(
+        _passes_through(row, len(CHECK_ORDER)) for row in primary_eligible_rows
+    )
     for name, expected in (
-        ("invalid", invalid),
-        ("all_check", extra_behavior_survivors),
-        ("evaluator_error", evaluator_errors),
+        ("invalid", primary_invalid),
+        ("all_check", primary_extra_behavior_survivors),
+        ("evaluator_error", primary_evaluator_errors),
     ):
         if len(depth_groups[name]) != expected:
             raise ValueError(f"the process signatures disagree on the {name} runs")
@@ -746,9 +785,8 @@ def generate(
     )
     invalid_by_model = [
         sum(
-            row.get("model") == model
-            and row.get("failure_signature") == "no_check_reached"
-            for row in process_rows
+            row.get("model") == model and row.get("submission_valid") is not True
+            for row in eligible_rows
         )
         for model in MODELS
     ]
@@ -934,7 +972,10 @@ def generate(
     structure_overall = _mapping(structure.get("overall"), "structure.overall")
     paired = _mapping(structure.get("paired_outcome"), "structure.paired_outcome")
     paired_measures = _mapping(paired.get("measures"), "structure paired measures")
-    if _integer(structure.get("run_count"), "structure.run_count") != run_count:
+    if (
+        _integer(structure.get("run_count"), "structure.run_count")
+        != primary_run_count
+    ):
         raise ValueError("the structure record does not cover the planned matrix")
 
     def _group_measure(group: str, measure: str) -> float:
@@ -1048,7 +1089,9 @@ def generate(
             _format_number(_median(scored_process_rows, "tool_timeout_events")),
         ),
         _macro("CompleteProcessTraces", complete_process),
-        _macro("IncompleteProcessTraces", run_count - complete_process),
+        _macro(
+            "IncompleteProcessTraces", primary_run_count - complete_process
+        ),
         # The two behavior gates, measured on one shared input set: the runs
         # that pass the three prerequisite gates. A class name states the
         # direction that fails.
@@ -1124,6 +1167,7 @@ def generate(
         _macro("TasksSolvedByTwoAgents", task_multiplicity[2]),
         _macro("TasksSolvedByThreeAgents", task_multiplicity[3]),
         _macro("TasksSolvedByFourAgents", task_multiplicity[4]),
+        _macro("TasksSolvedByFiveAgents", task_multiplicity[5]),
         _macro(
             "MeanAgentsPerSolvedTask",
             f"{sum(len(tasks) for tasks in solved_sets.values()) / len(ever_solved):.2f}",

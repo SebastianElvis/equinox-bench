@@ -35,11 +35,11 @@ def test_rq2_feature_rates_use_pass_at_three() -> None:
         predicate=lambda feature: feature["selected"] is True,
     )
 
-    assert record["runs"] == 12
+    assert record["runs"] == 15
     assert record["passes"] == 1
-    assert record["groups"] == 4
+    assert record["groups"] == 5
     assert record["solved"] == 1
-    assert record["rate"] == 0.25
+    assert record["rate"] == 0.2
 
 
 def test_pass_at_three_keeps_a_planned_group_with_an_evaluator_error() -> None:
