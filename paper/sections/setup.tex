@@ -16,11 +16,11 @@ Attempt-level check survival shows where the evidence for correctness decreases.
 We analyse success multiplicity, pairwise solved-set overlap, differences between ever-solved and never-solved tasks, and protocol family.
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
-\emph{Do selected failures persist across new executions, and which behaviour check rejects the outputs?}
+\emph{Do selected failures persist across new attempts, and which behaviour check rejects the outputs?}
 We run a focused experiment with one agent, Codex + GPT-5.6 Sol (\S\ref{sec:experiment-shared}).
 The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the baseline experiment.
 For each task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
-We run \RQThreeConfirmationAttempts{} new executions for each task and measure task success, outcome stability, and behaviour-check failures.
+We run \RQThreeConfirmationAttempts{} new attempts for each task and measure task success, outcome stability, and behaviour-check failures.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}

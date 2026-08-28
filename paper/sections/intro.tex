@@ -12,7 +12,7 @@ Engineering teams use TLA+ and TLC to find concurrency defects overlooked by tes
 However, developing specifications requires substantial time and expertise.
 
 An AI agent can reduce this effort and make formal specification practical for more protocol designs.
-The domain also suits AI agents, because computers can check the results.
+The domain also suits AI agents, because an automated checker verifies the results.
 Recent work in formal mathematics shows that AI agents can produce machine-checked proofs.
 A proof checker verifies every step.
 This process enables training against checker feedback instead of human labels.
@@ -58,8 +58,8 @@ Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3 to \OpusPassAtK\% for Cl
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
 Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
 Repeated attempts by one agent rarely solve the failed tasks.
-We run \RQThreeConfirmationAttempts{} new executions of each selected baseline failure with Codex + GPT-5.6 Sol.
-The agent solves only \RQThreeRecoveredTasks{} task in the \RQThreeConfirmationRuns{} executions.
+We run \RQThreeConfirmationAttempts{} new attempts on each selected baseline failure with Codex + GPT-5.6 Sol.
+The agent solves only \RQThreeRecoveredTasks{} task in the \RQThreeConfirmationRuns{} attempts.
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other researchers can reproduce and extend the study.
 
@@ -70,5 +70,5 @@ An executable, nontrivial module is weak evidence of a correct formalisation.
 Second, different agents solve similar sets of tasks.
 They succeed and fail on substantially overlapping task sets.
 Third, more attempts rarely resolve modelling errors.
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further executions per task.
+Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further attempts per task.
 This result shows a capability gap for frontier AI agents on formalising protocols.

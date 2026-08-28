@@ -75,19 +75,19 @@ No agent solves most tasks, and all five agents solve most of the solved tasks.
 
 \textbf{Repeated attempts rarely solve the failed tasks.}
 Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
-The confirmation experiment tests this stability with new executions.
-Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution.
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new executions.
+The confirmation experiment tests this stability with new attempts.
+Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation attempt.
+Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
 
 \textbf{Almost every output that reaches the behaviour checks admits extra behaviour.}
-Of the confirmation executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
-The remaining executions include \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
-Of the executions that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
+Of the confirmation attempts, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
+The remaining attempts include \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
+Of the attempts that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
 Among these failures, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
 Appendix~\ref{sec:appendix-rq3} separates the experiment by baseline check stability and reports the results.
 
 \textbf{RQ3 answer.}
-Repeated attempts rarely solve the failed tasks: \RQThreeConfirmationAttempts{} new executions of each selected task solve \RQThreeRecoveredTasks{} of \RQThreeTasks{}.
+Repeated attempts rarely solve the failed tasks: \RQThreeConfirmationAttempts{} new attempts on each selected task solve \RQThreeRecoveredTasks{} of \RQThreeTasks{}.
 Sampling variance in this experiment therefore does not fully explain the measured limit.
 This result applies only to this experiment and one agent.

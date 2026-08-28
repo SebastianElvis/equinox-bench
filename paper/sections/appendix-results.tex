@@ -270,12 +270,12 @@ Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
 \end{tabular}
 \end{table}
 
-The stable-check count requires every failed confirmation execution to stop at the original baseline check.
-The mixed-check count requires every failed confirmation execution to stop at the same check.
-Both counts require at least two failed confirmation executions.
+The stable-check count requires every failed confirmation attempt to stop at the original baseline check.
+The mixed-check count requires every failed confirmation attempt to stop at the same check.
+Both counts require at least two failed confirmation attempts.
 Across both groups, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
 
-Across both groups, \RQThreeEquivalenceRuns{} executions reach both behaviour checks.
+Across both groups, \RQThreeEquivalenceRuns{} attempts reach both behaviour checks.
 Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check.
 
 The fixed plan records each task package digest.
