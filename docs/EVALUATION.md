@@ -235,7 +235,7 @@ TLC single-threaded and make a declared timeout depend on the invocation path.
 ### Repeated runs
 
 Report pass@k as the only result. The campaign runs three fixed seeds on each
-task, so k is 3. One configuration and one task make one attempt group, and the
+task, so k is 3. One agent and one task make one attempt group, and the
 group counts as solved when any of its three attempts passes. A group that
 holds fewer than three distinct seeds reaches no pass@k value, and the record
 counts it apart instead of dropping it in silence.
@@ -318,10 +318,10 @@ separate behavior evaluator process; that result is also not an official
 score. The batch belongs to `tlacurator` because it drives the dataset work,
 not because it scores a run.
 
-An agent combines one language-model configuration, one reasoning effort, and
-one harness. The agent executor invokes and supervises that agent. The
-`--agent` option selects the agent configuration. The `--model` and `--effort`
-options override its defaults. The runner records all three values in
+An agent combines one language model, one reasoning effort, and one agent harness.
+The agent executor invokes and supervises that agent. The `--agent` option
+selects the harness. The `--model` and `--effort` options override its defaults.
+The runner records all three values in
 `run.json`. Omit `--effort` to use the default for the agent: `max` for Codex
 and `high` for Claude.
 
@@ -371,7 +371,7 @@ for. A pilot run measured 255,960 tokens with cache reads and 61,014
 without, so the accounting rule decides eligibility more than the agent
 does. Report the rule with any token number.
 
-To score only selected agent configurations, pass only their result roots to
+To score only selected agents, pass only their result roots to
 `tlabench resume` and start at the score stage. This command does not
 start an agent and does not read another result root:
 
@@ -387,8 +387,8 @@ uv run tlabench resume \
   --evaluator-image IMAGE_ID
 ```
 
-Run scoring serially when wall-clock checks apply. Do not score one agent
-configuration at the same time as generation for another configuration.
+Run scoring serially when wall-clock checks apply. Do not score one agent at
+the same time as generation for another agent.
 
 The three harnesses report cache usage differently, so the evaluation system
 does not apply one rule to all event streams. Claude reports fresh input,
@@ -632,7 +632,7 @@ applies the official evaluator, so its record can claim `official_pass`.
 
 The reported pass@3 campaign uses frozen plans with the same 115 tasks and
 three attempt identities. Its migration removed three known unsuitable tasks
-from the old 118-task plan. One result root holds one configuration:
+from the old 118-task plan. One result root holds one agent:
 
 ```sh
 tlabench run results/k3-opus \

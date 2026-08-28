@@ -38,9 +38,8 @@ def _findings() -> dict[str, object]:
 def test_glm_style_names_the_model_and_harness() -> None:
     assert (
         figures.AGENT_LABELS["zai-coding-plan/glm-5.3"]
-        == "GLM-5.3 + OpenCode"
+        == "OpenCode + GLM-5.3"
     )
-    assert figures.EFFECTIVENESS_LABELS["zai-coding-plan/glm-5.3"] == "GLM-5.3"
 
 
 def test_supplemental_runs_join_the_primary_figure_record() -> None:

@@ -265,7 +265,7 @@ def _official_pass(record: dict[str, Any]) -> bool:
 def _attempt_groups(
     rows: list[dict[str, Any]],
 ) -> dict[tuple[str, str], list[dict[str, Any]]]:
-    """Group the runs by configuration and task. One group is one pass@k unit."""
+    """Group the runs by agent and task. One group is one pass@k unit."""
 
     groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for row in rows:
@@ -288,7 +288,7 @@ def _complete_attempt_groups(
 
 
 def _campaign_attempts(rows: list[dict[str, Any]]) -> int:
-    """Return the attempt count that every configuration and task shares.
+    """Return the attempt count that every agent and task shares.
 
     The paper states one pass@k, so the campaign must run the same number of
     attempts everywhere. A ragged matrix raises here instead of reaching a
@@ -435,7 +435,7 @@ def _task_outcome_counts(
     groups: dict[tuple[str, str], list[dict[str, Any]]],
     tasks: set[str],
 ) -> tuple[int, int, int]:
-    """Count tasks that all, some, or no configurations solve."""
+    """Count tasks that all, some, or no agents solve."""
 
     passers = {
         task: sum(
@@ -497,7 +497,7 @@ def generate(
         glm_run_rows
     ):
         raise ValueError(
-            "the GLM-5.3 + OpenCode run count does not match its record"
+            "the OpenCode + GLM-5.3 run count does not match its record"
         )
     run_rows = primary_run_rows + glm_run_rows
     identities = {
@@ -735,7 +735,7 @@ def generate(
     # A signature names every check the run does not pass, so its first name is
     # the check that rejects the run. These groups carry the process counters
     # only. They leave an evaluator error in its own class, because an
-    # infrastructure failure does not describe what the configuration did.
+    # infrastructure failure does not describe what the agent did.
     signatures = [str(row.get("failure_signature")) for row in process_rows]
     depth_groups: dict[str, list[dict[str, Any]]] = {
         name: []
@@ -1012,7 +1012,7 @@ def generate(
             _integer(audit.get("submissions_archived"), "archived submissions"),
         ),
         _macro("OfficialPasses", passes),
-        # The reported result. One attempt group is one configuration's k
+        # The reported result. One attempt group is one agent's k
         # attempts at one task, and it counts as solved when any attempt
         # passes.
         _macro("AttemptsPerTask", attempts),
@@ -1394,7 +1394,7 @@ def generate(
             _number(row.get("tokens_used"), f"{model} tokens")
             for row in eligible_model_rows
         )
-        # The reported result is pass@k over this configuration's planned
+        # The reported result is pass@k over this agent's planned
         # task groups. Each group holds one task's k attempt identities.
         model_groups = {
             key: group

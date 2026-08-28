@@ -3,10 +3,10 @@
 This directory stores the public pass@3 evidence for the paper. The tracked
 files support independent analysis without access to a local result workspace.
 
-`pass3-codex/` stores the earlier checkpoint for the two Codex configurations.
-`glm53/` stores the separate GLM-5.3 + OpenCode campaign.
-The files in this directory store the final four-configuration campaign.
-The paper combines its run record with the GLM-5.3 + OpenCode run record.
+`pass3-codex/` stores the earlier checkpoint for the two Codex agents.
+`glm53/` stores the separate OpenCode + GLM-5.3 campaign.
+The files in this directory store the final four-agent campaign.
+The paper combines its run record with the OpenCode + GLM-5.3 run record.
 
 The final campaign reconciles two prompt experiments. It reuses the 47 task
 runs whose prompts did not change. It uses new runs for the 68 tasks whose
@@ -18,13 +18,13 @@ keeps both complete prompt campaigns. Raw repository commit
 binds these records to the four final campaign roots and the RQ3 root.
 Raw repository commit
 [`1429ff8a`](https://github.com/SebastianElvis/equinox-experimental-results/commit/1429ff8a3f8f356fd3eab417b0624b23a684dd8b)
-binds the GLM-5.3 + OpenCode record to its final campaign root.
+binds the OpenCode + GLM-5.3 record to its final campaign root.
 
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the
 experiment did not use. The paper analysis ignores those fields when a public
 check record is present. It defines success as a pass on all five public checks.
-It uses all 115 planned task groups for each configuration. Evaluator errors do
+It uses all 115 planned task groups for each agent. Evaluator errors do
 not reduce this denominator.
 
 `rq3-repeat-plan.json` freezes the separate RQ3 experiment. It selects eight

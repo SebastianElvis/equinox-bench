@@ -9,11 +9,11 @@ A pass establishes bounded agreement, not unbounded correctness.
 A failure can also reflect an ambiguous description.
 
 \paragraph{Prompt sufficiency.}
-A failed task has two explanations that this study does not separate.
-The agent can lack the capability, or the prompt can underdetermine the protocol.
+Two factors can cause a task failure, and this study does not separate them.
+The agent may lack the capability, or the prompt may underdetermine the protocol.
 The positive controls test the evaluator with a rewritten source, so they establish that a correct submission passes.
 They do not establish that the prompt alone determines that submission.
-A curator reviews the prompt and its source mapping when no submission passes a task, but the paper reports no measured ceiling.
+A curator reviews the prompt and its source mapping when no submission passes a task, but the paper reports no measured upper limit on task difficulty.
 An expert baseline or an oracle run that also reads the hidden source would bound this explanation.
 We leave that measurement to future work, so every failure count in this paper is an upper bound on agent incapability.
 
@@ -24,10 +24,10 @@ The observed splits measure associations in this task set and do not identify ca
 
 \paragraph{Experimental scope.}
 The confirmation result applies to \RQThreeTasks{} tasks.
-Sol made three initial attempts on each task and passed none of them.
+Codex + GPT-5.6 Sol made three initial attempts on each task and passed none of them.
 For each task, the evaluator accepts a submission built directly from the published specification.
-The confirmation experiment uses one model (Sol), one effort setting, one harness, one evaluator, and one set of limits.
-The run seed identifies an execution.
+The confirmation experiment uses one agent (Codex + GPT-5.6 Sol), one evaluator, and one set of limits.
+The run seed identifies an attempt.
 It does not control model sampling.
 The result does not estimate the success rate for all tasks.
 It does not isolate one system component or rank model families.
@@ -37,13 +37,14 @@ It identifies the failed public check, not the source-level modelling error.
 Bounded equivalence is complete only for the declared finite state space and limits.
 A timeout or evaluator error is not evidence of protocol mismatch.
 The attempt-level analysis keeps a resource timeout and excludes an evaluator infrastructure error.
-The pass@3 analysis retains all \PlannedAttemptGroups{} planned configuration--task groups.
+The pass@3 analysis retains all \PlannedAttemptGroups{} planned agent--task groups.
 It records no success for an errored attempt.
 Thus, the \EvaluatorErrors{} evaluator errors can lower pass@3, but they cannot shrink its \TaskCount{}-task denominator.
 A rerun could increase a rate.
 Positive and negative controls test both behaviour directions, and they cover about two thirds of the tasks.
 Of \PositiveControlsBuilt{} positive controls, \PositiveControlsAssessed{} reach both behaviour checks, and all \PositiveControlsPassed{} pass.
-The source rewriter gives no verdict for the other \PositiveControlsNoVerdict{} positive controls.
+The source rewriter produces no verdict for the other \PositiveControlsNoVerdict{} positive controls.
 The evaluator rejects all \NegativeControlsDecided{} decided negative controls and accepts \NegativeControlsAccepted{}.
-The same rewriter limit gives no verdict for the other \NegativeControlsNoVerdict{} of \NegativeControls{} negative controls, which is \NegativeControlsDetectedRate\% decided.
+The same rewriter limit produces no verdict for the other \NegativeControlsNoVerdict{} of \NegativeControls{} negative controls.
+The rewriter therefore decides \NegativeControlsDetectedRate\% of the negative controls.
 A no-verdict control is a rewriter limit, not an evaluator failure, but it leaves the remaining tasks without control evidence.
