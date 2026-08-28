@@ -1,7 +1,7 @@
 # GLM-5.3 + OpenCode pass@3 result
 
 This directory stores the public records for the separate GLM-5.3 + OpenCode campaign.
-The paper combines this campaign with the four Codex and Claude Code configurations.
+The paper combines this campaign with the four Codex and Claude Code agents.
 
 The run used OpenCode 1.18.15 with `zai-coding-plan/glm-5.3` and high effort.
 It used 115 tasks and seeds 1, 2, and 3.

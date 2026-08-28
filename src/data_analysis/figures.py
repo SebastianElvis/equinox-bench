@@ -1,7 +1,7 @@
 """Render the paper figures from the audited public records.
 
 One module holds the artwork, because the three figures share a type face, a
-palette, and a marker for each configuration. A reader carries one key from the
+palette, and a marker for each agent. A reader carries one key from the
 effectiveness figure to the family and overlap figures.
 
 `families` keeps the protocol-family grouping instead of this module, because
@@ -35,7 +35,7 @@ from .repeat import (  # noqa: E402
 )
 
 
-#: One color and one marker for each configuration. Every generated figure reads this
+#: One color and one marker for each agent. Every generated figure reads this
 #: map.
 #:
 #: The hue names the executor: blue for Claude Code, orange for Codex, and
@@ -58,15 +58,15 @@ EFFECTIVENESS_LABELS = {
     **AGENT_LABELS,
     "zai-coding-plan/glm-5.3": "GLM-5.3",
 }
-CONFIGURATION_LABELS = {
-    "claude-opus-5": "Claude Opus 5 + Claude Code",
-    "claude-sonnet-5": "Claude Sonnet 5 + Claude Code",
-    "gpt-5.6-sol": "GPT-5.6 Sol + Codex",
-    "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
-    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+FULL_AGENT_LABELS = {
+    "claude-opus-5": "Claude Code + Claude Opus 5",
+    "claude-sonnet-5": "Claude Code + Claude Sonnet 5",
+    "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
+    "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
+    "zai-coding-plan/glm-5.3": "OpenCode + GLM-5.3",
 }
 
-# Draft figures need all four configurations before the Claude records arrive.
+# Draft figures need all four agents before the Claude records arrive.
 # These mappings keep every placeholder deterministic and visibly marked.
 DRAFT_CLAUDE_SOURCES = {
     "claude-opus-5": ("gpt-5.6-sol", 0.85),
@@ -196,7 +196,7 @@ def add_draft_claude_placeholders(payload: object) -> dict[str, Any]:
 
 @dataclass(frozen=True)
 class PlotPoint:
-    """One configuration in the effectiveness and efficiency plane."""
+    """One agent in the effectiveness and efficiency plane."""
 
     name: str
     solve_rate_percent: float
@@ -276,7 +276,7 @@ def _parse_by_agent(
     by_agent: object,
     location: str,
 ) -> list[PlotPoint]:
-    """Validate one all-task record for each configuration."""
+    """Validate one all-task record for each agent."""
 
     records = _mapping(by_agent, location)
     actual_agents = set(records)
@@ -548,7 +548,7 @@ class OverlapColumn:
 
 
 def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
-    """Collect the configurations that solve each planned task group."""
+    """Collect the agents that solve each planned task group."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")
@@ -592,7 +592,7 @@ def parse_overlap_runs(payload: object) -> list[OverlapColumn]:
 def render_overlap(
     columns: list[OverlapColumn], output: Path, *, draft_claude: bool = False
 ) -> None:
-    """Write the one-column figure of which tasks each configuration passes."""
+    """Write the one-column figure of which tasks each agent passes."""
 
     if not columns:
         raise ValueError("expected at least one passed task")
@@ -638,7 +638,7 @@ def render_overlap(
             color=color,
             edgecolor="white",
             linewidth=0.4,
-            label=CONFIGURATION_LABELS[name],
+            label=FULL_AGENT_LABELS[name],
             zorder=3,
         )
 
@@ -669,7 +669,7 @@ def render_overlap(
     axis.set_ylim(-0.6, len(rows) - 0.4)
     _apply_style(axis)
     axis.grid(visible=False)
-    axis.set_xlabel("Configurations that solve this task")
+    axis.set_xlabel("Agents that solve this task")
     axis.legend(
         loc="lower center",
         bbox_to_anchor=(0.5, 0.735),
@@ -684,7 +684,7 @@ def render_overlap(
     )
 
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Which tasks each configuration passes")
+    _save(figure, output, "Which tasks each agent passes")
 
 
 def render_families(
@@ -754,7 +754,7 @@ def render_families(
 
 @dataclass(frozen=True)
 class CheckSurvivalSeries:
-    """Hold one configuration's cumulative check-survival rates."""
+    """Hold one agent's cumulative check-survival rates."""
 
     name: str
     rates: tuple[float, ...]
@@ -771,7 +771,7 @@ CHECK_SURVIVAL_LABELS = (
 
 
 def parse_check_survival(payload: object) -> list[CheckSurvivalSeries]:
-    """Calculate cumulative check survival for each configuration."""
+    """Calculate cumulative check survival for each agent."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")
@@ -829,7 +829,7 @@ def render_check_survival(
     *,
     draft_claude: bool = False,
 ) -> None:
-    """Write the per-configuration check-survival figure."""
+    """Write the per-agent check-survival figure."""
 
     if not series:
         raise ValueError("expected at least one check-survival series")
@@ -853,7 +853,7 @@ def render_check_survival(
                 marker=marker,
                 markersize=4,
                 linewidth=1.0,
-                label=CONFIGURATION_LABELS[record.name],
+                label=FULL_AGENT_LABELS[record.name],
             )
 
     upper_axis.set_ylim(60, 85)
@@ -936,7 +936,7 @@ def render_check_survival(
         borderaxespad=0.0,
     )
     _mark_draft(figure, draft_claude)
-    _save(figure, output, "Check survival by configuration")
+    _save(figure, output, "Check survival by agent")
 
 
 def render_repeat_robustness(

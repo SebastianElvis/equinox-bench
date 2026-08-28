@@ -19,7 +19,7 @@ DEFAULT_MODELS = (
 
 @dataclass(frozen=True)
 class RepeatRobustnessSeries:
-    """Hold pass multiplicity and stable rejection for one configuration."""
+    """Hold pass multiplicity and stable rejection for one agent."""
 
     name: str
     multiplicity: tuple[int, int, int, int]
@@ -41,7 +41,7 @@ def _mapping(value: object, location: str) -> dict[str, Any]:
 def validate_pass3_groups(
     grouped: dict[str, list[dict[str, Any]]], models: tuple[str, ...]
 ) -> None:
-    """Require one complete pass@3 matrix for each present configuration."""
+    """Require one complete pass@3 matrix for each present agent."""
 
     expected_tasks: set[str] | None = None
     for model in models:
@@ -67,7 +67,7 @@ def parse_repeat_robustness(
     payload: object,
     models: tuple[str, ...] = DEFAULT_MODELS,
 ) -> list[RepeatRobustnessSeries]:
-    """Calculate pass multiplicity and stable rejection by configuration."""
+    """Calculate pass multiplicity and stable rejection by agent."""
 
     root = _mapping(payload, "runs")
     raw_rows = root.get("runs")

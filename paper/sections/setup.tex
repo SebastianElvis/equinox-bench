@@ -1,7 +1,7 @@
 \section{Experimental evaluation}
 \label{sec:setup}
 
-This section evaluates capability and task characteristics across five agent configurations.
+This section evaluates capability and task characteristics across five agents.
 It also reports one focused confirmation experiment.
 
 \subsection{Research questions}
@@ -25,14 +25,14 @@ We run \RQThreeConfirmationAttempts{} new executions for each task and measure t
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}
 
-\paragraph{Agent configurations.}
+\paragraph{Agents.}
 Codex runs \texttt{gpt-5.6-sol} (Sol) and \texttt{gpt-5.6-terra} (Terra) at \texttt{max} effort.
 Claude Code runs \texttt{claude-opus-5} (Opus) and \texttt{claude-sonnet-5} (Sonnet) at \texttt{high} effort.
 OpenCode runs \texttt{zai-coding-plan/glm-5.3} (GLM-5.3 + OpenCode) at \texttt{high} effort.
-Each configuration combines a model, an effort setting, and a harness.
+Each agent combines a model, an effort setting, and an agent harness.
 
-Each configuration makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
-This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned configuration--task groups.
+Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
+This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
 We measure pass@3 i.e., a task passes a given gate when at least one attempt passes that gate.
 The executors set no temperature and expose no controlled sampling seed.
 
@@ -46,9 +46,9 @@ A generation timeout, tool limit, or invalid submission remains a failed attempt
 
 \paragraph{Measures.}
 An equivalence pass satisfies all five benchmark checks.
-We report each configuration separately and do not pool them into one capability rate.
+We report each agent separately and do not pool them into one capability rate.
 Attempt-level check survival uses eligible attempts.
 All point estimates are descriptive statistics for this fixed benchmark.
 Each pass@3 value carries a 95\% Wilson interval over the \TaskCount{} planned task groups.
 The interval states the sampling uncertainty of one rate.
-We run no significance test between configurations.
+We run no significance test between agents.

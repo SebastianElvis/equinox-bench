@@ -9,7 +9,7 @@ pytest.importorskip("matplotlib")
 from data_analysis.figures import (  # noqa: E402
     AGENT_STYLES,
     CheckSurvivalSeries,
-    CONFIGURATION_LABELS,
+    FULL_AGENT_LABELS,
     parse_check_survival,
     parse_repeat_robustness,
     render_check_survival,
@@ -39,7 +39,7 @@ def _record() -> dict[str, object]:
     }
 
 
-def test_parse_check_survival_reports_each_configuration() -> None:
+def test_parse_check_survival_reports_each_agent() -> None:
     series = parse_check_survival(_record())
 
     assert [record.name for record in series] == list(AGENT_STYLES)
@@ -47,12 +47,12 @@ def test_parse_check_survival_reports_each_configuration() -> None:
 
 
 def test_check_survival_legend_names_each_model_and_harness() -> None:
-    assert CONFIGURATION_LABELS == {
-        "claude-opus-5": "Claude Opus 5 + Claude Code",
-        "claude-sonnet-5": "Claude Sonnet 5 + Claude Code",
-        "gpt-5.6-sol": "GPT-5.6 Sol + Codex",
-        "gpt-5.6-terra": "GPT-5.6 Terra + Codex",
-        "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+    assert FULL_AGENT_LABELS == {
+        "claude-opus-5": "Claude Code + Claude Opus 5",
+        "claude-sonnet-5": "Claude Code + Claude Sonnet 5",
+        "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
+        "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
+        "zai-coding-plan/glm-5.3": "OpenCode + GLM-5.3",
     }
 
 

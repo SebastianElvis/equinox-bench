@@ -149,7 +149,7 @@ and the required prompt sections.
 The `tla_agent_bench` package and the `tlabench` command run the benchmark.
 
 The evaluation plan records the dataset metadata hash and property filters.
-It also records the agent, language-model configuration, reasoning effort,
+It also records the agent harness, language model, reasoning effort,
 seeds, and agent budgets. The batch planner uses the property filters to
 select task packages. It creates one planned run for each selected task and
 seed under the fixed agent, model, and reasoning effort.
@@ -171,8 +171,8 @@ workspace, so concurrent runs stay independent. A thread pool bounds how many
 run at once. The batch record follows plan order whatever the completion order
 was, so a concurrent batch and a serial batch produce the same record.
 
-An **agent executor** invokes an agent. The agent combines one language-model
-configuration, one reasoning effort, and one harness. The harness builds the
+An **agent executor** invokes an agent. The agent combines one language model,
+one reasoning effort, and one agent harness. The harness builds the
 command line and reads the event stream of the agent CLI. The agent executor
 reports the token and tool counts. The supervision loop is the same for every
 agent executor. It writes the run log, stops the agent at the first
