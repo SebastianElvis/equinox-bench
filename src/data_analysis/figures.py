@@ -48,18 +48,18 @@ AGENT_STYLES = {
     "zai-coding-plan/glm-5.3": ("#238B45", "P"),
 }
 AGENT_LABELS = {
-    "claude-opus-5": "Opus 5 + Claude Code",
-    "claude-sonnet-5": "Sonnet 5 + Claude Code",
+    "claude-opus-5": "Claude Code + Opus 5",
+    "claude-sonnet-5": "Claude Code + Sonnet 5",
     "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
     "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
-    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+    "zai-coding-plan/glm-5.3": "OpenCode + GLM-5.3",
 }
 FULL_AGENT_LABELS = {
-    "claude-opus-5": "Opus 5 + Claude Code",
-    "claude-sonnet-5": "Sonnet 5 + Claude Code",
+    "claude-opus-5": "Claude Code + Opus 5",
+    "claude-sonnet-5": "Claude Code + Sonnet 5",
     "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
     "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
-    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+    "zai-coding-plan/glm-5.3": "OpenCode + GLM-5.3",
 }
 
 # Draft figures need all four agents before the Claude records arrive.

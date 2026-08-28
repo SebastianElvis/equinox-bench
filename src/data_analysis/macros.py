@@ -497,7 +497,7 @@ def generate(
         glm_run_rows
     ):
         raise ValueError(
-            "the GLM-5.3 + OpenCode run count does not match its record"
+            "the OpenCode + GLM-5.3 run count does not match its record"
         )
     run_rows = primary_run_rows + glm_run_rows
     identities = {

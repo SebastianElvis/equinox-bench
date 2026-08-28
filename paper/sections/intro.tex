@@ -54,7 +54,7 @@ The dataset records source provenance and reports potential contamination instea
 \paragraph{Evaluation (\S\ref{sec:setup}).}
 We evaluate five agents with three attempts on each of the \TaskCount{} tasks.
 Each agent combines a model, an effort setting, and an agent harness, so the study does not measure an isolated model.
-Pass@3 ranges from \GLMPassAtK\% for GLM-5.3 + OpenCode to \OpusPassAtK\% for Opus 5 + Claude Code.
+Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3 to \OpusPassAtK\% for Claude Code + Opus 5.
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
 Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
 Repeated attempts by one agent rarely solve the failed tasks.

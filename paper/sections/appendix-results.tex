@@ -30,13 +30,13 @@ Codex + GPT-5.6 Sol & \SolRuns & \SolInvalid &
 Codex + GPT-5.6 Terra & \TerraRuns & \TerraInvalid &
   \TerraEvaluatorErrors & \TerraEquivalencePasses &
   \TerraSolved/\TaskCount & \TerraPassAtK\% & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
-Opus 5 + Claude Code & \OpusRuns & \OpusInvalid &
+Claude Code + Opus 5 & \OpusRuns & \OpusInvalid &
   \OpusEvaluatorErrors & \OpusEquivalencePasses &
   \OpusSolved/\TaskCount & \OpusPassAtK\% & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
-Sonnet 5 + Claude Code & \SonnetRuns & \SonnetInvalid &
+Claude Code + Sonnet 5 & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
   \SonnetSolved/\TaskCount & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
-GLM-5.3 + OpenCode & \GLMRuns & \GLMInvalid &
+OpenCode + GLM-5.3 & \GLMRuns & \GLMInvalid &
   \GLMEvaluatorErrors & \GLMEquivalencePasses &
   \GLMSolved/\TaskCount & \GLMPassAtK\% & [\GLMPassAtKLow, \GLMPassAtKHigh] \\
 \bottomrule
@@ -48,9 +48,9 @@ The five intervals overlap, so this sample does not separate the agents.
 The five agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
 Codex + GPT-5.6 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Codex + GPT-5.6 Terra produces \TerraEfficiency{}.
-Opus 5 + Claude Code produces \OpusEfficiency{}.
-Sonnet 5 + Claude Code produces \SonnetEfficiency{}.
-GLM-5.3 + OpenCode produces \GLMEfficiency{}.
+Claude Code + Opus 5 produces \OpusEfficiency{}.
+Claude Code + Sonnet 5 produces \SonnetEfficiency{}.
+OpenCode + GLM-5.3 produces \GLMEfficiency{}.
 Provider token records use different reporting conventions.
 
 \paragraph{Check survival.}
@@ -65,7 +65,7 @@ The behaviour checks cause the largest measured loss.
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
-Cumulative criterion & \makecell{Codex +\\GPT-5.6 Sol} & \makecell{Codex +\\GPT-5.6 Terra} & \makecell{Opus 5 +\\Claude Code} & \makecell{Sonnet 5 +\\Claude Code} & \makecell{GLM-5.3 +\\OpenCode} \\
+Cumulative criterion & \makecell{Codex +\\GPT-5.6 Sol} & \makecell{Codex +\\GPT-5.6 Terra} & \makecell{Claude Code +\\Opus 5} & \makecell{Claude Code +\\Sonnet 5} & \makecell{OpenCode +\\GLM-5.3} \\
 \midrule
 G1 (package builds) & \SolBuildSurvivors & \TerraBuildSurvivors &
 \OpusBuildSurvivors & \SonnetBuildSurvivors & \GLMBuildSurvivors \\
@@ -120,7 +120,7 @@ Each cell gives the intersection and Jaccard similarity.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
- & \makecell{Codex +\\GPT-5.6 Sol} & \makecell{Codex +\\GPT-5.6 Terra} & \makecell{Opus 5 +\\Claude Code} & \makecell{Sonnet 5 +\\Claude Code} & \makecell{GLM-5.3 +\\OpenCode} \\
+ & \makecell{Codex +\\GPT-5.6 Sol} & \makecell{Codex +\\GPT-5.6 Terra} & \makecell{Claude Code +\\Opus 5} & \makecell{Claude Code +\\Sonnet 5} & \makecell{OpenCode +\\GLM-5.3} \\
 \midrule
 Codex + GPT-5.6 Sol & \SolSolved{} (100\%) & \SolTerraIntersection{} (\SolTerraJaccard\%) &
   \OpusSolIntersection{} (\OpusSolJaccard\%) &
@@ -130,12 +130,12 @@ Codex + GPT-5.6 Terra & & \TerraSolved{} (100\%) &
   \OpusTerraIntersection{} (\OpusTerraJaccard\%) &
   \SonnetTerraIntersection{} (\SonnetTerraJaccard\%) &
   \TerraGLMIntersection{} (\TerraGLMJaccard\%) \\
-Opus 5 + Claude Code & & & \OpusSolved{} (100\%) &
+Claude Code + Opus 5 & & & \OpusSolved{} (100\%) &
   \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) &
   \OpusGLMIntersection{} (\OpusGLMJaccard\%) \\
-Sonnet 5 + Claude Code & & & & \SonnetSolved{} (100\%) &
+Claude Code + Sonnet 5 & & & & \SonnetSolved{} (100\%) &
   \SonnetGLMIntersection{} (\SonnetGLMJaccard\%) \\
-GLM-5.3 + OpenCode & & & & & \GLMSolved{} (100\%) \\
+OpenCode + GLM-5.3 & & & & & \GLMSolved{} (100\%) \\
 \bottomrule
 \end{tabular}
 }
@@ -227,12 +227,12 @@ Codex + GPT-5.6 Sol & \SolZeroPassGroups & \SolOnePassGroups &
 \SolTwoPassGroups & \SolThreePassGroups \\
 Codex + GPT-5.6 Terra & \TerraZeroPassGroups &
 \TerraOnePassGroups & \TerraTwoPassGroups & \TerraThreePassGroups \\
-Opus 5 + Claude Code & \OpusZeroPassGroups & \OpusOnePassGroups &
+Claude Code + Opus 5 & \OpusZeroPassGroups & \OpusOnePassGroups &
   \OpusTwoPassGroups & \OpusThreePassGroups \\
-Sonnet 5 + Claude Code & \SonnetZeroPassGroups &
+Claude Code + Sonnet 5 & \SonnetZeroPassGroups &
   \SonnetOnePassGroups & \SonnetTwoPassGroups &
   \SonnetThreePassGroups \\
-GLM-5.3 + OpenCode & \GLMZeroPassGroups & \GLMOnePassGroups &
+OpenCode + GLM-5.3 & \GLMZeroPassGroups & \GLMOnePassGroups &
   \GLMTwoPassGroups & \GLMThreePassGroups \\
 \bottomrule
 \end{tabular}
@@ -240,9 +240,9 @@ GLM-5.3 + OpenCode & \GLMZeroPassGroups & \GLMOnePassGroups &
 
 For Codex + GPT-5.6 Sol, the first rejection is stable in \SolStableZeroPassGroups{} of the \SolZeroPassGroups{} zero-pass groups.
 For Codex + GPT-5.6 Terra, it is stable in \TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass groups.
-The corresponding count is \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus 5 + Claude Code.
-It is \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Sonnet 5 + Claude Code.
-For GLM-5.3 + OpenCode, the count is \GLMStableZeroPassGroups{} of \GLMZeroPassGroups{}.
+The corresponding count is \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Claude Code + Opus 5.
+It is \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Claude Code + Sonnet 5.
+For OpenCode + GLM-5.3, the count is \GLMStableZeroPassGroups{} of \GLMZeroPassGroups{}.
 These counts use all \TaskCount{} planned task groups for each agent.
 The record reports evaluator errors separately.
 
@@ -286,6 +286,6 @@ The result record reports this count instead of assuming that each row contains 
 
 The released record contains the public source commit and the raw-result commit.
 It contains the complete process, retry, control, analysis, and audit records for the four Codex and Claude Code agents.
-The GLM-5.3 + OpenCode record contains the complete public run matrix and generation checkpoint.
+The OpenCode + GLM-5.3 record contains the complete public run matrix and generation checkpoint.
 The paper analysis validates the five run matrices together.
 The separate RQ3 result record contains the hashes of the fixed plan, the baseline record, and the confirmation record.

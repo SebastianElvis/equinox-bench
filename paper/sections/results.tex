@@ -15,9 +15,9 @@ Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all fiv
 
 Codex + GPT-5.6 Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%).
 Codex + GPT-5.6 Terra solves \TerraSolved{} (\TerraPassAtK\%).
-Opus 5 + Claude Code solves \OpusSolved{} (\OpusPassAtK\%).
-Sonnet 5 + Claude Code solves \SonnetSolved{} (\SonnetPassAtK\%).
-GLM-5.3 + OpenCode solves \GLMSolved{} (\GLMPassAtK\%).
+Claude Code + Opus 5 solves \OpusSolved{} (\OpusPassAtK\%).
+Claude Code + Sonnet 5 solves \SonnetSolved{} (\SonnetPassAtK\%).
+OpenCode + GLM-5.3 solves \GLMSolved{} (\GLMPassAtK\%).
 The five 95\% Wilson intervals overlap, so this sample does not separate the agents (Table~\ref{tab:pass3}).
 Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent.
 The analysis includes \TotalTokens{} recorded tokens, and Appendix~\ref{sec:appendix-rq1} gives the values.
@@ -36,7 +36,7 @@ If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismat
 A failing output therefore describes a different protocol, not a limited mismatch in one direction.
 
 \textbf{RQ1 answer.}
-Pass@3 ranges from \GLMPassAtK\% for GLM-5.3 + OpenCode to \OpusPassAtK\% for Opus 5 + Claude Code, with overlapping intervals.
+Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3 to \OpusPassAtK\% for Claude Code + Opus 5, with overlapping intervals.
 Most outputs that reach the behaviour checks do not match the hidden reference.
 A criterion that stops after nontrivial execution substantially overstates semantic success.
 

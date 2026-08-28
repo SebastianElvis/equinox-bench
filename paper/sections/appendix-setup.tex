@@ -67,7 +67,7 @@ We do not combine token efficiency across providers.
 
 The public records store all \CampaignRuns{} planned run records and a hash for each scored input.
 They also store the sanitised score process, control, analysis, and audit records for the four Codex and Claude Code agents.
-The GLM-5.3 + OpenCode record stores its run matrix and generation checkpoint.
+The OpenCode + GLM-5.3 record stores its run matrix and generation checkpoint.
 These records pin the task and submission digests, tool versions, container image, limits, usage, and public verdicts.
 They omit private TLC traces, hidden module names, private evaluator paths, and credentials.
 A reader can score a saved agent output again without a new generation run.
