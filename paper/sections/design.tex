@@ -6,8 +6,8 @@
 \label{sec:design}
 
 A task asks an AI agent to write one TLA+ module from a protocol description.
-The design has three goals.
-It must test semantic correctness, keep the target behaviour outside the generation environment, and ground each target in an executable published source.
+The benchmark has three design goals.
+It tests semantic correctness, keeps the target behaviour outside the generation environment, and grounds each target in an executable published source.
 Figure~\ref{fig:architecture} gives the full architecture.
 The benchmark has three components: instructions to AI agents, an agent executor, and an evaluator.
 The instructions define the task, the agent executor runs one attempt, and the evaluator scores the saved submission after the attempt ends.
@@ -38,20 +38,20 @@ Let \Ssrc{} and \Sout{} be the hidden source and output behaviours after project
 Acceptance requires \(\Ssrc=\Sout\).
 The inclusion \(\Ssrc\subseteq\Sout\) fails when the output omits required behaviour.
 The inclusion \(\Sout\subseteq\Ssrc\) fails when the output admits extra behaviour.
-One direction alone can accept a system that allows too much or too little behaviour.
+One direction alone can accept a system that admits extra behaviour or omits required behaviour.
 
 Five checks implement this criterion.
 G1 validates the package and interface.
 G2 executes the output with TLC, and G3 requires at least two distinct reachable states.
 These checks establish nontrivial execution, not semantic agreement.
 The required-behaviour check G4 requires \(\Ssrc\subseteq\Sout\), and the no-extra-behaviour check G5 requires \(\Sout\subseteq\Ssrc\).
-G4 and G5 use the same G1--G3 survivors, so they are not a chain.
+G4 and G5 use the same outputs that pass G1--G3, so they are not a chain.
 
 Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
-First, the source takes a step, and the output must match what an observer can see.
+First, the source takes a step, and the output must match the resulting observable step.
 The evaluator then swaps their roles to find extra output behaviour.
 For modules with internal state, it compares finite graphs that contain only visible state.
-A submission passes only if both comparisons finish and match.
+A submission passes only if both comparisons complete without a mismatch.
 Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
 Passing selected properties alone does not guarantee equivalence.
 
@@ -125,7 +125,7 @@ Task metadata supplies aliases, substitutions, and scope.}
 \end{framedblock}
 \caption{One task package.
 The agent and evaluator read disjoint halves.
-Hidden data points to the byte-identical source; aliases hide source names.}
+Hidden data identifies the byte-identical source; aliases hide source names.}
 \label{fig:package}
 \end{minipage}
 \end{figure}
@@ -139,7 +139,7 @@ The benchmark never writes a new transition system from prose.
 
 \paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
 EQUINOX selects tasks from public repositories that maintain TLA+ specifications.
-For each task, we execute a bounded run using the model checker and reach every declared protocol action.
+For each task, we run the model checker at a finite scope and confirm that it reaches every declared protocol action.
 We admit only tasks that pass this run.
 We may add adapters and finite settings, but we do not add or repair protocol transitions.
 The evaluator checks whether each submission has the same behaviour as the imported specification.
@@ -154,7 +154,7 @@ This leaves \TaskCount{} evaluation tasks from 36 repositories.
 All source specifications are public.
 A model might have seen them during training.
 We report tasks from the TLA+ example repository separately from all other tasks.
-This comparison indicates possible source exposure.
+This comparison indicates potential contamination.
 It cannot show whether a model saw a specific source.
 
 \paragraph{Protocol coverage.}
@@ -164,12 +164,12 @@ The \TaskCount{} evaluation tasks cover 11 families.
 Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the number of tasks in each family.
 
 \paragraph{Public and hidden task data.}
-Each task package has public files for the agent and hidden files only visible to the evaluator (Figure~\ref{fig:package}).
+Each task package has public files for the agent and hidden files that only the evaluator can access (Figure~\ref{fig:package}).
 The public files describe the protocol, the observable variables, and the names that the submission must define.
 The benchmark replaces source-specific names with neutral names.
 The agent therefore receives the required interface but not the original names or source implementation.
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
 
-Similar to TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to synthesise prompts from source documentation, such as a README, a design document, or a paper.
+Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to synthesise prompts from source documentation, such as a README, a design document, or a paper.
 The curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
-The imported executable specification remains as the reference solution.
+The imported executable specification remains the reference solution.

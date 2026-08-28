@@ -13,25 +13,30 @@ Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all fiv
 
 \input{figures/rq1-results}
 
-Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%), Terra \TerraSolved{} (\TerraPassAtK\%), Opus \OpusSolved{} (\OpusPassAtK\%), Sonnet \SonnetSolved{} (\SonnetPassAtK\%), and GLM-5.3 + OpenCode \GLMSolved{} (\GLMPassAtK\%).
+Codex + GPT-5.6 Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%).
+Codex + GPT-5.6 Terra solves \TerraSolved{} (\TerraPassAtK\%).
+Opus 5 + Claude Code solves \OpusSolved{} (\OpusPassAtK\%).
+Sonnet 5 + Claude Code solves \SonnetSolved{} (\SonnetPassAtK\%).
+GLM-5.3 + OpenCode solves \GLMSolved{} (\GLMPassAtK\%).
 The five 95\% Wilson intervals overlap, so this sample does not separate the agents (Table~\ref{tab:pass3}).
-Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent over \TotalTokens{} recorded tokens (Appendix~\ref{sec:appendix-rq1} gives the values).
+Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent.
+The analysis includes \TotalTokens{} recorded tokens, and Appendix~\ref{sec:appendix-rq1} gives the values.
 
 \textbf{The behaviour checks cause the largest measured loss.}
 G1 accepts \BuildSurvivors{} attempts.
 G2 and G3 leave \MultipleStateSurvivors{} executable, nontrivial outputs.
 G3 rejects \MultipleStateFailures{} attempts: every output that runs already reaches two or more states.
 The two behaviour directions accept \EquivalencePasses{} attempts.
-Among the G1--G3 survivors, \BidirectionalMismatch{} attempts both omit required behaviour and admit extra behaviour.
+Among the attempts that pass G1--G3, \BidirectionalMismatch{} both omit required behaviour and admit extra behaviour.
 Another \ExtraBehaviorOnly{} admit extra behaviour only, and \RequiredBehaviorOnly{} omit required behaviour only.
 Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
 Most failures break both directions at once.
 If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismatch{} attempts would fail both.
 \BidirectionalMismatch{} attempts do.
-A failing output therefore describes a different protocol, and not one small slip in one direction.
+A failing output therefore describes a different protocol, not a limited mismatch in one direction.
 
 \textbf{RQ1 answer.}
-Pass@3 ranges from \GLMPassAtK\% for GLM-5.3 + OpenCode to \OpusPassAtK\% for Opus, with overlapping intervals.
+Pass@3 ranges from \GLMPassAtK\% for GLM-5.3 + OpenCode to \OpusPassAtK\% for Opus 5 + Claude Code, with overlapping intervals.
 Most outputs that reach the behaviour checks do not match the hidden reference.
 A criterion that stops after nontrivial execution substantially overstates semantic success.
 
@@ -42,7 +47,9 @@ A criterion that stops after nontrivial execution substantially overstates seman
 Figure~\ref{fig:rq2} shows protocol-family rates and task-level success overlap.
 Appendix~\ref{sec:appendix-rq2} reports success multiplicity, pairwise solved-set overlap, and observable task properties.
 The agents solve \UnionPassTasks{} distinct tasks in total.
-\TasksSolvedByZeroAgents{} tasks are solved by no agent, \TasksSolvedByOneAgent{} by exactly one, \TasksSolvedByTwoAgents{} by two, \TasksSolvedByThreeAgents{} by three, \TasksSolvedByFourAgents{} by four, and \TasksSolvedByFiveAgents{} by all five.
+No agent solves \TasksSolvedByZeroAgents{} tasks.
+Exactly one agent solves \TasksSolvedByOneAgent{} tasks, two agents solve \TasksSolvedByTwoAgents{}, three agents solve \TasksSolvedByThreeAgents{}, and four agents solve \TasksSolvedByFourAgents{}.
+All five agents solve \TasksSolvedByFiveAgents{} tasks.
 
 \input{figures/rq2-results}
 
@@ -51,7 +58,7 @@ The ever-solved and never-solved tasks also differ in observable features.
 The median ever-solved task has \EverSolvedMedianVariables{} observable variables, \EverSolvedMedianActions{} observable actions, and \EverSolvedMedianOperators{} required operators.
 The corresponding medians for the never-solved tasks are \NeverSolvedMedianVariables{}, \NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
 
-\textbf{Contamination of TLA+ example repository.}
+\textbf{Potential contamination.}
 Public sources create a risk of training-data contamination.
 Tasks from the TLA+ example repository form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
 Their pooled pass@3 rate is about twice the rate for other tasks.
@@ -59,7 +66,7 @@ Appendix~\ref{sec:appendix-rq2} provides details.
 
 \textbf{RQ2 answer.}
 The agents succeed and fail on substantially overlapping task sets, and their pass@3 intervals overlap.
-Most tasks are never solved, and most solved tasks are solved by all five agents.
+No agent solves most tasks, and all five agents solve most of the solved tasks.
 
 \subsubsection{RQ3 (Repeated-attempt robustness)}
 \label{sec:results-rq3}
@@ -69,13 +76,14 @@ Most tasks are never solved, and most solved tasks are solved by all five agents
 \textbf{Repeated attempts rarely solve the failed tasks.}
 Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
 The confirmation experiment tests this stability with new executions.
-Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution: \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks passes in \RQThreeConfirmationRuns{} new executions.
+Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation execution.
+Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new executions.
 
 \textbf{Almost every output that reaches the behaviour checks admits extra behaviour.}
-Of these executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
-The others are \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
-Of these executions, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
-Of these, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
+Of the confirmation executions, \RQThreeEquivalenceRuns{} pass G1--G3 and reach the behaviour checks.
+The remaining executions include \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
+Of the executions that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
+Among these failures, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
 Appendix~\ref{sec:appendix-rq3} separates the experiment by baseline check stability and reports the results.
 

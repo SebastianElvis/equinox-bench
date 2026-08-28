@@ -18,7 +18,7 @@ The curator can add a generated namespace, an adapter, and a finite configuratio
 The curator cannot add a new bound to make a source run and cannot add or repair protocol transitions.
 
 Curation uses three different execution checks.
-The source screening run gives the selected source module 120 seconds and applies 13 legal, execution, scope, and integrity checks.
+The source screening run applies a 120-second limit to the selected source module and performs 13 legal, execution, scope, and integrity checks.
 The dataset diagnostic then runs every committed package with 600 seconds per configuration and records the \texttt{bounded\_execution} property.
 An evaluation task uses the separate per-task limits in its manifest.
 A package can satisfy one check and fail another, so the records keep these results separate.
@@ -30,7 +30,7 @@ The 13 source checks group into four families:
 \item[Execution.] The package has a complete executable TLA+ root.
 The root can contain a PlusCal algorithm and its TLA+ translation.
 The package also has a complete dependency graph with unique module names, a source-selected finite scope, a meaningful property beyond \texttt{TypeOK}, an immutable revision, and a successful bounded source run.
-\item[Scope.] The source models concurrent or distributed behaviour, has an independent history, and has enough documentation for a standalone prompt that contains no TLA+ fragment or hidden assumption.
+\item[Scope.] The source models concurrent or distributed behaviour, has an independent history, and has sufficient documentation for a standalone prompt that contains no TLA+ fragment or hidden assumption.
 \item[Integrity.] The benchmark does not repair the protocol, and the source has auditable independent authorship.
 A source fails when an evaluated model family authored its TLA+ or configuration commits or when a fresh mirror hides the original path history.
 \end{description}
@@ -110,7 +110,7 @@ Total                               &  89 \\
 \end{table}
 
 A positive control does not admit or reject a task.
-A thin \texttt{INSTANCE} wrapper can prevent the control rewriter from building an agent output.
+A minimal \texttt{INSTANCE} wrapper can prevent the control rewriter from building an agent output.
 An incorrect initial-state or next-state operator in the task record can instead make the rewritten source disagree with itself.
 The first case is a rewriter limit, and the second is a dataset defect.
 Scoring uses the pinned source directly and does not use the rewriter.
@@ -162,8 +162,8 @@ The hidden reverse map restores source names during evaluation.}
 \end{figure}
 
 Prompt sufficiency is a separate release question.
-If no submission passes a task, the curators examine the prompt and its documentation mapping before they call the task hard.
-Reporting public-source contamination as a limitation does not replace these prompt controls.
+If no submission passes a task, the curators examine the prompt and its documentation mapping before they classify the task as difficult.
+Reporting potential contamination as a limitation does not replace these prompt controls.
 % source: docs/DATASET.md sections 1, 4, and 5
 
 \subsection{Evaluator isolation}
@@ -171,7 +171,7 @@ Reporting public-source contamination as a limitation does not replace these pro
 
 The executor stages only the prompt, public task files, tool wrappers, and the pinned TLA+ Tools JAR in a randomly named workspace outside the repository.
 Generation ends before the evaluator mounts the hidden source.
-The language model process cannot read or write the repository.
+The agent process cannot read or write the repository.
 % source: docs/ARCHITECTURE.md; docs/EVALUATION.md sections 1 and 2
 
 The G1 build check generates an interface module for the agent output.
@@ -185,7 +185,7 @@ Every TLC invocation uses its declared timeout.
 The execution check uses the host worker setting.
 Each two-model behaviour comparison uses one TLC worker to avoid contention for local TLC resources.
 The container launcher derives an outer deadline from the three declared TLC limits and a cleanup margin.
-The outer deadline cannot preempt a healthy inner stage.
+The outer deadline cannot preempt an inner stage that remains within its deadline.
 
 A package validator rejects symbolic links, path traversal, undeclared files, an incorrect entry module, and filename collisions with the evaluator.
 The scoring container has no network access, drops Linux capabilities, and bounds its processes, CPUs, and memory.
@@ -210,7 +210,7 @@ Section~\ref{sec:appendix-rq2} reports the narrower source split over the \TaskC
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 Table~\ref{tab:dataset-scale} reports the scale of the imported specifications and the prompts.
-The root can be a thin model-check adapter, so the table reports both root-module lines and all primary-source lines.
+The root can be a minimal model-checking adapter, so the table reports both root-module lines and all primary-source lines.
 
 \begin{table}[H]
 \centering

@@ -48,22 +48,18 @@ AGENT_STYLES = {
     "zai-coding-plan/glm-5.3": ("#238B45", "P"),
 }
 AGENT_LABELS = {
-    "claude-opus-5": "Opus",
-    "claude-sonnet-5": "Sonnet",
-    "gpt-5.6-sol": "Sol",
-    "gpt-5.6-terra": "Terra",
-    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
-}
-EFFECTIVENESS_LABELS = {
-    **AGENT_LABELS,
-    "zai-coding-plan/glm-5.3": "GLM-5.3",
-}
-FULL_AGENT_LABELS = {
-    "claude-opus-5": "Claude Code + Claude Opus 5",
-    "claude-sonnet-5": "Claude Code + Claude Sonnet 5",
+    "claude-opus-5": "Opus 5 + Claude Code",
+    "claude-sonnet-5": "Sonnet 5 + Claude Code",
     "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
     "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
-    "zai-coding-plan/glm-5.3": "OpenCode + GLM-5.3",
+    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
+}
+FULL_AGENT_LABELS = {
+    "claude-opus-5": "Opus 5 + Claude Code",
+    "claude-sonnet-5": "Sonnet 5 + Claude Code",
+    "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
+    "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
+    "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
 }
 
 # Draft figures need all four agents before the Claude records arrive.
@@ -71,16 +67,6 @@ FULL_AGENT_LABELS = {
 DRAFT_CLAUDE_SOURCES = {
     "claude-opus-5": ("gpt-5.6-sol", 0.85),
     "claude-sonnet-5": ("gpt-5.6-terra", 0.90),
-}
-
-#: The label of each effectiveness point sits at this offset and alignment.
-#: Sonnet and Terra are close, so their labels extend away from each other.
-ANNOTATIONS = {
-    "claude-opus-5": (-6, 0, "right", "center"),
-    "claude-sonnet-5": (6, 2, "left", "bottom"),
-    "gpt-5.6-sol": (6, -4, "left", "top"),
-    "gpt-5.6-terra": (-6, -2, "right", "top"),
-    "zai-coding-plan/glm-5.3": (6, -5, "left", "top"),
 }
 
 #: A vertical offset separates the agent marks of one family. The family axis is
@@ -473,33 +459,6 @@ def render_effectiveness(
     )
     axis.set_ylabel("Equivalence passes per million tokens")
 
-    # Both axes improve upward, so one arrow in the empty upper-left corner
-    # gives the reading direction and the caption does not have to state it.
-    axis.annotate(
-        "",
-        xy=(0.27, 0.84),
-        xytext=(0.06, 0.63),
-        xycoords="axes fraction",
-        textcoords="axes fraction",
-        arrowprops={
-            "arrowstyle": "-|>",
-            "color": RANGE_COLOR,
-            "linewidth": 0.9,
-            "shrinkA": 0,
-            "shrinkB": 0,
-        },
-    )
-    axis.text(
-        0.30,
-        0.83,
-        "better",
-        transform=axis.transAxes,
-        color="#55554F",
-        style="italic",
-        ha="left",
-        va="bottom",
-    )
-
     for point in points:
         color, marker = AGENT_STYLES[point.name]
         axis.scatter(
@@ -510,22 +469,17 @@ def render_effectiveness(
             color=color,
             edgecolor="white",
             linewidth=0.7,
+            label=FULL_AGENT_LABELS[point.name],
             zorder=3,
         )
-        x_offset, y_offset, horizontal, vertical = ANNOTATIONS[point.name]
-        axis.annotate(
-            EFFECTIVENESS_LABELS[point.name],
-            (
-                point.solve_rate_percent,
-                point.successful_runs_per_million_tokens,
-            ),
-            xytext=(x_offset, y_offset),
-            textcoords="offset points",
-            color=color,
-            family="monospace",
-            ha=horizontal,
-            va=vertical,
-        )
+    axis.legend(
+        loc="upper left",
+        frameon=False,
+        fontsize=5.2,
+        handlelength=1.0,
+        handletextpad=0.3,
+        borderaxespad=0.3,
+    )
 
     _mark_draft(figure, draft_claude)
     _save(figure, output, "Effectiveness and token efficiency on all planned tasks")
@@ -599,7 +553,7 @@ def render_overlap(
 
     plt.rcParams.update(FIGURE_STYLE)
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
-    figure.subplots_adjust(left=0.52, right=0.985, bottom=0.185, top=0.72)
+    figure.subplots_adjust(left=0.45, right=0.985, bottom=0.185, top=0.95)
 
     model_sets = {column.models for column in columns}
     if len(model_sets) != 1:
@@ -638,7 +592,6 @@ def render_overlap(
             color=color,
             edgecolor="white",
             linewidth=0.4,
-            label=FULL_AGENT_LABELS[name],
             zorder=3,
         )
 
@@ -660,29 +613,18 @@ def render_overlap(
     axis.set_yticks(range(len(rows)))
     axis.set_yticklabels(
         [
-            f"{AGENT_LABELS[name]} ({sum(name in column.passers for column in columns)})"
+            f"{AGENT_LABELS[name].replace(' + ', ' +\n')} "
+            f"({sum(name in column.passers for column in columns)})"
             for name in reversed(rows)
         ],
         family="monospace",
+        fontsize=6,
     )
     axis.set_xlim(-0.8, len(columns) - 0.2)
     axis.set_ylim(-0.6, len(rows) - 0.4)
     _apply_style(axis)
     axis.grid(visible=False)
     axis.set_xlabel("Agents that solve this task")
-    axis.legend(
-        loc="lower center",
-        bbox_to_anchor=(0.5, 0.735),
-        bbox_transform=figure.transFigure,
-        ncol=2,
-        frameon=False,
-        fontsize=6,
-        handlelength=1.0,
-        handletextpad=0.3,
-        columnspacing=0.5,
-        borderaxespad=0.0,
-    )
-
     _mark_draft(figure, draft_claude)
     _save(figure, output, "Which tasks each agent passes")
 

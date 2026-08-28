@@ -48,11 +48,11 @@ def test_parse_check_survival_reports_each_agent() -> None:
 
 def test_check_survival_legend_names_each_model_and_harness() -> None:
     assert FULL_AGENT_LABELS == {
-        "claude-opus-5": "Claude Code + Claude Opus 5",
-        "claude-sonnet-5": "Claude Code + Claude Sonnet 5",
+        "claude-opus-5": "Opus 5 + Claude Code",
+        "claude-sonnet-5": "Sonnet 5 + Claude Code",
         "gpt-5.6-sol": "Codex + GPT-5.6 Sol",
         "gpt-5.6-terra": "Codex + GPT-5.6 Terra",
-        "zai-coding-plan/glm-5.3": "OpenCode + GLM-5.3",
+        "zai-coding-plan/glm-5.3": "GLM-5.3 + OpenCode",
     }
 
 

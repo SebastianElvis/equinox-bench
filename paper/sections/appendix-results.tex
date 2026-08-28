@@ -24,16 +24,16 @@ The interval is a 95\% Wilson interval over the \TaskCount{} planned task groups
 \toprule
 Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
 \midrule
-\texttt{gpt-5.6-sol} & \SolRuns & \SolInvalid &
+Codex + GPT-5.6 Sol & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
   \SolSolved/\TaskCount & \SolPassAtK\% & [\SolPassAtKLow, \SolPassAtKHigh] \\
-\texttt{gpt-5.6-terra} & \TerraRuns & \TerraInvalid &
+Codex + GPT-5.6 Terra & \TerraRuns & \TerraInvalid &
   \TerraEvaluatorErrors & \TerraEquivalencePasses &
   \TerraSolved/\TaskCount & \TerraPassAtK\% & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
-\texttt{claude-opus-5} & \OpusRuns & \OpusInvalid &
+Opus 5 + Claude Code & \OpusRuns & \OpusInvalid &
   \OpusEvaluatorErrors & \OpusEquivalencePasses &
   \OpusSolved/\TaskCount & \OpusPassAtK\% & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
-\texttt{claude-sonnet-5} & \SonnetRuns & \SonnetInvalid &
+Sonnet 5 + Claude Code & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
   \SonnetSolved/\TaskCount & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
 GLM-5.3 + OpenCode & \GLMRuns & \GLMInvalid &
@@ -46,12 +46,12 @@ GLM-5.3 + OpenCode & \GLMRuns & \GLMInvalid &
 
 The five intervals overlap, so this sample does not separate the agents.
 The five agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
-Sol produces \SolEfficiency{} such passes per million recorded tokens.
-Terra produces \TerraEfficiency{}.
-Opus produces \OpusEfficiency{}.
-Sonnet produces \SonnetEfficiency{}.
+Codex + GPT-5.6 Sol produces \SolEfficiency{} such passes per million recorded tokens.
+Codex + GPT-5.6 Terra produces \TerraEfficiency{}.
+Opus 5 + Claude Code produces \OpusEfficiency{}.
+Sonnet 5 + Claude Code produces \SonnetEfficiency{}.
 GLM-5.3 + OpenCode produces \GLMEfficiency{}.
-Provider token records can differ.
+Provider token records use different reporting conventions.
 
 \paragraph{Check survival.}
 Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main evaluation stages.
@@ -65,7 +65,7 @@ The behaviour checks cause the largest measured loss.
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
-Cumulative criterion & Sol & Terra & Opus & Sonnet & GLM-5.3 + OpenCode \\
+Cumulative criterion & \makecell{Codex +\\GPT-5.6 Sol} & \makecell{Codex +\\GPT-5.6 Terra} & \makecell{Opus 5 +\\Claude Code} & \makecell{Sonnet 5 +\\Claude Code} & \makecell{GLM-5.3 +\\OpenCode} \\
 \midrule
 G1 (package builds) & \SolBuildSurvivors & \TerraBuildSurvivors &
 \OpusBuildSurvivors & \SonnetBuildSurvivors & \GLMBuildSurvivors \\
@@ -86,7 +86,7 @@ G1--G5 (equivalence pass) & \SolEquivalencePasses &
 
 The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
 It contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{} distributed tasks.
-The following tables move from shared difficulty to observable task properties.
+The following tables report shared difficulty and observable task properties.
 Figure~\ref{fig:protocol-families} gives the secondary protocol-family view.
 
 \paragraph{Success concentration.}
@@ -120,20 +120,20 @@ Each cell gives the intersection and Jaccard similarity.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
- & Sol & Terra & Opus & Sonnet & GLM-5.3 + OpenCode \\
+ & \makecell{Codex +\\GPT-5.6 Sol} & \makecell{Codex +\\GPT-5.6 Terra} & \makecell{Opus 5 +\\Claude Code} & \makecell{Sonnet 5 +\\Claude Code} & \makecell{GLM-5.3 +\\OpenCode} \\
 \midrule
-Sol & \SolSolved{} (100\%) & \SolTerraIntersection{} (\SolTerraJaccard\%) &
+Codex + GPT-5.6 Sol & \SolSolved{} (100\%) & \SolTerraIntersection{} (\SolTerraJaccard\%) &
   \OpusSolIntersection{} (\OpusSolJaccard\%) &
   \SonnetSolIntersection{} (\SonnetSolJaccard\%) &
   \SolGLMIntersection{} (\SolGLMJaccard\%) \\
-Terra & & \TerraSolved{} (100\%) &
+Codex + GPT-5.6 Terra & & \TerraSolved{} (100\%) &
   \OpusTerraIntersection{} (\OpusTerraJaccard\%) &
   \SonnetTerraIntersection{} (\SonnetTerraJaccard\%) &
   \TerraGLMIntersection{} (\TerraGLMJaccard\%) \\
-Opus & & & \OpusSolved{} (100\%) &
+Opus 5 + Claude Code & & & \OpusSolved{} (100\%) &
   \OpusSonnetIntersection{} (\OpusSonnetJaccard\%) &
   \OpusGLMIntersection{} (\OpusGLMJaccard\%) \\
-Sonnet & & & & \SonnetSolved{} (100\%) &
+Sonnet 5 + Claude Code & & & & \SonnetSolved{} (100\%) &
   \SonnetGLMIntersection{} (\SonnetGLMJaccard\%) \\
 GLM-5.3 + OpenCode & & & & & \GLMSolved{} (100\%) \\
 \bottomrule
@@ -165,15 +165,16 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 \end{tabular}
 \end{table}
 
-\paragraph{Contamination proxy.}
-Every source is public, so the benchmark reports a proxy instead of a contamination-free claim.
+\paragraph{Potential contamination.}
+Every source is public, so the benchmark reports potential contamination instead of claiming that the tasks are contamination-free.
 Table~\ref{tab:rq2-exposure} splits the tasks by source group and by interface size.
 Pass@3 pooled over the five agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a gap of \SourceExposureGap{} points.
 Interface size gives a larger gap of \InterfaceSizeGap{} points.
-The two features move together, because the example-repository tasks are also the smaller tasks.
-The last four rows hold interface size fixed.
-The source gap then falls from \SmallExposureGap{} points on the small tasks to \LargeExposureGap{} points on the large tasks.
-Interface size therefore accounts for more of the difference than source exposure does, and this task set cannot separate the two.
+The example-repository tasks also tend to have smaller interfaces, so the two features are related.
+The last four rows compare source groups within each interface-size group.
+Within these groups, the source gap falls from \SmallExposureGap{} points for small tasks to \LargeExposureGap{} points for large tasks.
+The interface-size gap is larger than the source-group gap.
+This task set cannot isolate the two effects.
 % source: paper/records/clean-evaluation-runs.json; src/data_analysis/macros.py
 
 \begin{table}[H]
@@ -222,13 +223,13 @@ Each row sums to \TaskCount{}.
 \toprule
 Agent & 0 & 1 & 2 & 3 \\
 \midrule
-\texttt{gpt-5.6-sol} & \SolZeroPassGroups & \SolOnePassGroups &
+Codex + GPT-5.6 Sol & \SolZeroPassGroups & \SolOnePassGroups &
 \SolTwoPassGroups & \SolThreePassGroups \\
-\texttt{gpt-5.6-terra} & \TerraZeroPassGroups &
+Codex + GPT-5.6 Terra & \TerraZeroPassGroups &
 \TerraOnePassGroups & \TerraTwoPassGroups & \TerraThreePassGroups \\
-\texttt{claude-opus-5} & \OpusZeroPassGroups & \OpusOnePassGroups &
+Opus 5 + Claude Code & \OpusZeroPassGroups & \OpusOnePassGroups &
   \OpusTwoPassGroups & \OpusThreePassGroups \\
-\texttt{claude-sonnet-5} & \SonnetZeroPassGroups &
+Sonnet 5 + Claude Code & \SonnetZeroPassGroups &
   \SonnetOnePassGroups & \SonnetTwoPassGroups &
   \SonnetThreePassGroups \\
 GLM-5.3 + OpenCode & \GLMZeroPassGroups & \GLMOnePassGroups &
@@ -237,9 +238,10 @@ GLM-5.3 + OpenCode & \GLMZeroPassGroups & \GLMOnePassGroups &
 \end{tabular}
 \end{table}
 
-The first rejection is stable in \SolStableZeroPassGroups{} of the \SolZeroPassGroups{} zero-pass Sol groups.
-It is stable in \TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass Terra groups.
-The corresponding counts are \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus and \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Sonnet.
+For Codex + GPT-5.6 Sol, the first rejection is stable in \SolStableZeroPassGroups{} of the \SolZeroPassGroups{} zero-pass groups.
+For Codex + GPT-5.6 Terra, it is stable in \TerraStableZeroPassGroups{} of the \TerraZeroPassGroups{} zero-pass groups.
+The corresponding count is \OpusStableZeroPassGroups{} of \OpusZeroPassGroups{} for Opus 5 + Claude Code.
+It is \SonnetStableZeroPassGroups{} of \SonnetZeroPassGroups{} for Sonnet 5 + Claude Code.
 For GLM-5.3 + OpenCode, the count is \GLMStableZeroPassGroups{} of \GLMZeroPassGroups{}.
 These counts use all \TaskCount{} planned task groups for each agent.
 The record reports evaluator errors separately.
@@ -247,18 +249,18 @@ The record reports evaluator errors separately.
 \paragraph{Confirmation experiment.}
 Before the confirmation experiment, we build a submission directly from each published specification.
 We include a task only if the evaluator accepts this submission with the fixed evaluator image and limits.
-Table~\ref{tab:rq3-repeat} reports the two baseline strata of the confirmation experiment.
-The stable-check stratum contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
-The mixed-check stratum contains \RQThreeMixedGateTasks{} tasks with different baseline rejecting checks.
+Table~\ref{tab:rq3-repeat} reports the two baseline groups of the confirmation experiment.
+The stable-check group contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
+The mixed-check group contains \RQThreeMixedGateTasks{} tasks with different baseline rejecting checks.
 
 \begin{table}[H]
 \centering
-\caption{Confirmation outcomes by baseline stratum.}
+\caption{Confirmation outcomes by baseline group.}
 \label{tab:rq3-repeat}
 \scriptsize
 \begin{tabular}{lrrr}
 \toprule
-Baseline stratum & Tasks & Evaluable & Consistent check \\
+Baseline group & Tasks & Evaluable & Consistent check \\
 \midrule
 Stable check & \RQThreeStableGateTasks & \RQThreeStableGateEvaluableTasks &
   \RQThreeRepeatedOriginalGateTasks \\
@@ -271,19 +273,19 @@ Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
 The stable-check count requires every failed confirmation execution to stop at the original baseline check.
 The mixed-check count requires every failed confirmation execution to stop at the same check.
 Both counts require at least two failed confirmation executions.
-Across both strata, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
+Across both groups, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
 
-Across both strata, \RQThreeEquivalenceRuns{} executions reach both behaviour checks.
+Across both groups, \RQThreeEquivalenceRuns{} executions reach both behaviour checks.
 Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check.
 
-The frozen plan binds each task package digest.
+The fixed plan records each task package digest.
 The public confirmation rows lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts.
 The result record reports this count instead of assuming that each row contains a digest.
 
 \subsection{Record status}
 
-The released record binds the public source commit and the raw-result commit.
+The released record contains the public source commit and the raw-result commit.
 It contains the complete process, retry, control, analysis, and audit records for the four Codex and Claude Code agents.
 The GLM-5.3 + OpenCode record contains the complete public run matrix and generation checkpoint.
 The paper analysis validates the five run matrices together.
-The separate RQ3 result record binds the frozen plan, the baseline record, and the confirmation record by hash.
+The separate RQ3 result record contains the hashes of the fixed plan, the baseline record, and the confirmation record.

@@ -17,8 +17,8 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new executions, and which behaviour check rejects the outputs?}
-We run a focused experiment with one agent, Sol (\S\ref{sec:experiment-shared}).
-The experiment contains \RQThreeTasks{} tasks which Sol did not solve for prior experiments.
+We run a focused experiment with one agent, Codex + GPT-5.6 Sol (\S\ref{sec:experiment-shared}).
+The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the baseline experiment.
 For each task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new executions for each task and measure task success, outcome stability, and behaviour-check failures.
 
@@ -26,21 +26,21 @@ We run \RQThreeConfirmationAttempts{} new executions for each task and measure t
 \label{sec:experiment-shared}
 
 \paragraph{Agents.}
-Codex runs \texttt{gpt-5.6-sol} (Sol) and \texttt{gpt-5.6-terra} (Terra) at \texttt{max} effort.
-Claude Code runs \texttt{claude-opus-5} (Opus) and \texttt{claude-sonnet-5} (Sonnet) at \texttt{high} effort.
-OpenCode runs \texttt{zai-coding-plan/glm-5.3} (GLM-5.3 + OpenCode) at \texttt{high} effort.
-Each agent combines a model, an effort setting, and an agent harness.
+We test Codex + GPT-5.6 Sol, Codex + GPT-5.6 Terra, Opus 5 + Claude Code, Sonnet 5 + Claude Code, and GLM-5.3 + OpenCode.
+The two Codex agents use \texttt{max} effort.
+The other three agents use \texttt{high} effort.
 
 Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
-We measure pass@3 i.e., a task passes a given gate when at least one attempt passes that gate.
+We measure pass@3: a task passes a given check when at least one attempt passes that check.
 The executors set no temperature and expose no controlled sampling seed.
 
-For RQ3, we use \texttt{gpt-5.6-sol} at \texttt{max} effort, the same harness, and the fixed evaluator for the experiment, to stress test the capability for formalisation driven by AI agents.
+For RQ3, Codex + GPT-5.6 Sol uses \texttt{max} effort with the fixed evaluator.
+This experiment tests whether repeated attempts overcome earlier failures.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).
-A 20,000,000-token safety ceiling stops an abnormal generation.
+A 20,000,000-token safety limit stops a generation with abnormal token use.
 Each TLA+ tool and scoring container receives 8 CPUs and 16\,GB of memory.
 A generation timeout, tool limit, or invalid submission remains a failed attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy).
 

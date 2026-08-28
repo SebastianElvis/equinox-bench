@@ -12,7 +12,7 @@ This section states the attempt policy, analysis units, token measure, and relea
 \begin{table}[H]
 \centering
 \caption{Per-attempt limits.
-The token ceiling stops abnormal generation; it does not define success.}
+The token limit stops abnormal generation; it does not define success.}
 \label{tab:experiment-limits}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -22,7 +22,7 @@ Limit & Value \\
 \midrule
 Generation wall clock & 5{,}400\,s \\
 AI agent tool calls & 300 \\
-Token safety ceiling & 20{,}000{,}000 \\
+Token safety limit & 20{,}000{,}000 \\
 TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
 \bottomrule
 \end{tabular}
@@ -31,8 +31,8 @@ TLA+ tool or scoring container & 8 CPUs, 16\,GB \\
 Claude Code reports usage between model calls.
 Codex reports usage in its terminal event.
 
-A provider or command-line failure before the final generation record permits a retry with the same run identity.
-The retry does not create another sample.
+The runner retries a provider or command-line failure that occurs before the final generation record.
+The retry uses the same run identity and does not create another sample.
 A generation timeout, tool limit, or invalid submission remains the final attempt.
 % source: docs/EVALUATION.md section 1; paper/records/
 
@@ -40,7 +40,7 @@ A generation timeout, tool limit, or invalid submission remains the final attemp
 \label{sec:metric-details}
 
 The attempt-level analysis uses the \EligibleRuns{} attempts that return an evaluator verdict.
-An evaluator infrastructure error gives no attempt-level verdict.
+An evaluator infrastructure error produces no attempt-level verdict.
 The record keeps each error and its attempt identity.
 
 Pass@3 uses one planned agent--task group as its unit.

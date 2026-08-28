@@ -1,14 +1,17 @@
 A TLA+ specification states a protocol's behaviour.
-The distributed computing community uses TLA+ as an effective tool for finding protocol defects before deployment.
-Developing specifications requires substantial time and specialised expertise, which motivates the use of AI agents.
+The distributed computing community uses TLA+ as a tool for finding protocol defects before deployment.
+Developing specifications requires substantial time and expertise, which motivates the use of AI agents.
 Current natural-language-to-TLA+ benchmarks accept a module that parses, runs, and satisfies its declared properties.
 However, a module can pass all three checks and still describe a different protocol, for example omitting required behaviour, allowing forbidden behaviour, or both.
 We present EQUINOX, \TaskCount{} protocol formalisation tasks scored by bounded trace equivalence.
 Each task uses a published module as a hidden reference.
-A private, network-isolated evaluator compares the agent output and the reference in both directions at one finite scope, and it passes no mutated reference.
-We benchmark five agents: Codex + GPT-5.6 Sol, Codex + GPT-5.6 Terra, Claude Code + Claude Opus 5, Claude Code + Claude Sonnet 5, and OpenCode + GLM-5.3.
+A private, network-isolated evaluator compares the agent output and the reference in both directions at one finite scope.
+It accepts no mutated reference.
+We benchmark five agents: Codex + GPT-5.6 Sol, Codex + GPT-5.6 Terra, Opus 5 + Claude Code, Sonnet 5 + Claude Code, and GLM-5.3 + OpenCode.
 We report three results.
-First, execution is necessary but not sufficient for successful formalisation: nontrivial execution accepts \MultipleStateRate\% of \EligibleRuns{} eligible attempts, but only \EquivalenceRate\% reach semantic equivalence.
-Second, different agents reach a similar task boundary: no agent solves \TasksSolvedByZeroAgents{} of \TaskCount{} tasks, while all five agents solve \TasksSolvedByFiveAgents{} tasks.
-Third, more attempts rarely resolve modelling errors: Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected failed tasks in \RQThreeConfirmationRuns{} further executions.
+First, execution is necessary but not sufficient for successful formalisation.
+Nontrivial execution accepts \MultipleStateRate\% of \EligibleRuns{} eligible attempts, but only \EquivalenceRate\% reach semantic equivalence.
+Second, the agents solve similar sets of tasks: no agent solves \TasksSolvedByZeroAgents{} of \TaskCount{} tasks, while all five agents solve \TasksSolvedByFiveAgents{} tasks.
+Third, more attempts rarely resolve modelling errors.
+Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected failed tasks in \RQThreeConfirmationRuns{} further executions.
 Together, these results show a capability gap for frontier AI agents on formalising protocols.
