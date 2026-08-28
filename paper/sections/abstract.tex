@@ -1,5 +1,6 @@
-A TLA+ specification states what a protocol may do, and the distributed computing community writes one to find design defects before deployment.
-Writing a specification is costly and requires rare expertise, which motivates the use of AI agents.
+A TLA+ specification states a protocol's behaviour.
+The distributed computing community uses TLA+ as an effective tool for finding protocol defects before deployment.
+Specification development requires substantial time and specialised expertise, which motivates the use of AI agents.
 Current natural-language-to-TLA+ benchmarks accept a module that parses, runs, and satisfies its declared properties.
 However, a module can pass all three checks and still describe a different protocol, for example omitting required behaviour, allowing forbidden behaviour, or both.
 We present EQUINOX, \TaskCount{} protocol formalisation tasks scored by bounded trace equivalence.
