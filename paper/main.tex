@@ -1,13 +1,16 @@
 \documentclass{article}
 
-% Use the numeric citation style that appears in many NeurIPS papers.
-\PassOptionsToPackage{numbers,compress}{natbib}
+% ICLR 2027 submission.
+% The workshop version of this paper is frozen at the git tag
+% `neurips-workshop-paper`. Do not edit that state from this branch.
+% The workshop had no proceedings, so it does not trigger the ICLR dual
+% submission policy.
+\usepackage{iclr2027_conference,times}
 
-% The workshop uses double-blind review.
-% Keep this option for submission.
-% Add `final` only after acceptance.
-\usepackage[dblblindworkshop]{neurips_2026}
-\workshoptitle{Who Verifies the Agents?}
+% Remove the grey line-number ruler that the style file draws in the left
+% margin. The ruler comes from an eso-pic shipout picture, so one command
+% clears it without a change to the vendored style file.
+\ClearShipoutPicture
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -91,14 +94,16 @@
   audited pass@3 result macros before this build.}
 \fi
 
-\title{EQUINOX: Benchmarking Natural-Language-to-TLA+ Formalisation\\
-by Bounded Trace Equivalence}
+\title{EQUINOX: Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence}
 
-% The submission style supplies the anonymous author block.
-% Do not add author names or affiliations here.
+% ICLR 2027 uses double-blind review.
+% The style file prints the anonymous author block while \iclrfinalcopy stays
+% commented out. Add author names only after acceptance.
+\author{Anonymous}
+
+%\iclrfinalcopy % Uncomment for the camera ready, but NOT for the submission.
 
 \begin{document}
-\nolinenumbers
 \maketitle
 
 \begin{abstract}
@@ -107,12 +112,12 @@ by Bounded Trace Equivalence}
 
 \input{figures/architecture}
 
-% Table 1 is declared here, right after Figure 1, so the float lands early.
-% Section 1 refers to it.
-% Section 2 discusses it.
-\input{tables/benchmark-comparison}
-
 \input{sections/intro}
+
+% Declare Table 1 after Section 1, so it does not share a page with Figure 1.
+% Section 1 refers to it and Section 2 discusses it, so a float at the top of
+% the next page still reads in order.
+\input{tables/benchmark-comparison}
 
 \input{sections/related}
 
@@ -124,23 +129,28 @@ by Bounded Trace Equivalence}
 
 \input{sections/discussion}
 
-\bibliographystyle{plainnat}
+% ICLR puts these three statements at the end of the main text, before the
+% references. None of them counts towards the 9-page limit.
+% Start them on a new page, so a reader sees that the main text stops at the
+% 9-page limit.
+\clearpage
+\input{sections/ai-use}
+\input{sections/ethics}
+\input{sections/reproducibility}
+
+\bibliographystyle{iclr2027_conference}
 \bibliography{refs}
 
 \appendix
 
 \input{sections/limitations}
-\input{sections/ethics}
 \input{sections/appendix-design}
 \input{sections/appendix-setup}
 \input{sections/appendix-results}
 
 % Put the full generated inventories after the analytical appendices.
-% The tables use dedicated float pages and land under Appendix E.
+% The tables use dedicated float pages and land under the last appendix.
 % Appendix C references them by label.
 \input{tables/source-inventory}
-
-\clearpage
-\input{checklist}
 
 \end{document}
