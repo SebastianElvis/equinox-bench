@@ -1,6 +1,6 @@
 # Build the ICLR 2027 submission PDF.
 # The NeurIPS 2026 workshop version is frozen at the git tag
-# `neurips-2026-workshop-submitted`.
+# `neurips-workshop-paper`.
 
 MAIN := main
 LATEXMK_FLAGS := -pdf -interaction=nonstopmode -halt-on-error
