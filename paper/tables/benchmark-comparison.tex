@@ -117,9 +117,13 @@ Columns state acceptance criteria and contamination control.
 A dash marks an inapplicable criterion.}
 \label{tab:benchmark-comparison}
 \scriptsize
-\setlength{\tabcolsep}{1.8pt}
+\setlength{\tabcolsep}{1.2pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.1cm}rcccccc@{}}
+% The Work column holds an author-year citation, so it must fit the longest
+% name plus its citation on one line: 104pt for "TLA+-Bench (Bisharat et al.,
+% 2026b)" at \scriptsize. The Formal output column must fit "Lean 4, statement
+% only", which needs 64pt. A small \tabcolsep pays for both.
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{3.75cm}>{\raggedright\arraybackslash}p{2.3cm}rcccccc@{}}
 \toprule
 \multicolumn{3}{c}{Benchmark} &
 \multicolumn{5}{c}{Evaluation criteria} &
