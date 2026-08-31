@@ -7,6 +7,11 @@
 % submission policy.
 \usepackage{iclr2027_conference,times}
 
+% Remove the grey line-number ruler that the style file draws in the left
+% margin. The ruler comes from an eso-pic shipout picture, so one command
+% clears it without a change to the vendored style file.
+\ClearShipoutPicture
+
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
