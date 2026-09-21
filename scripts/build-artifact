@@ -46,7 +46,7 @@ paper/main.fls paper/main.fdb_latexmk paper/main.out paper/main.blg"
 #                      sections/limitations.tex.
 #   .github            the pull-request template.
 internal="AGENTS.md CLAUDE.md paper/AGENTS.md paper/CLAUDE.md \
-docs/LIMITATIONS.md .github/* .git/* */.git/*"
+docs/LIMITATIONS.md .github/* .git .git/* */.git/*"
 
 # Noise. Upstream illustrations that no analysis reads, and editor or
 # operating-system files.
@@ -65,7 +65,7 @@ unzip -tqq "$output"
 
 # The exclusions above are the only guard against shipping private evidence,
 # so check the result rather than trusting the pattern list.
-leaked="$(unzip -Z1 "$output" | grep -E '^(results/|\.context/|\.git/)' || true)"
+leaked="$(unzip -Z1 "$output" | grep -E '^(results|\.context|\.git)(/|$)' || true)"
 if [ -n "$leaked" ]; then
   echo "build-artifact: the archive holds private paths:" >&2
   echo "$leaked" | head -20 >&2
