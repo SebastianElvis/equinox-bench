@@ -24,6 +24,12 @@ Follow https://www.asd-ste100.org/:
 - One consistent term per concept; no long noun strings.
 - Direct commands ("Run the tests"), not passive instructions.
 - Simple lists and tables; do not nest more than one level.
+- Reuse established terms and verbs. Do not add synonyms for variety.
+- Use familiar words when they preserve the technical meaning.
+- Use "specification" for a formal model. Use "module" only for a TLA+ code
+  unit, such as an entry module, imported module, or interface module.
+- Keep technical terms when a simpler word changes the meaning. Explain an
+  essential unfamiliar term when it first appears.
 
 ## Generated files
 

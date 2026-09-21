@@ -7,12 +7,12 @@
 
 A task asks an AI agent to write one TLA+ module from a protocol description.
 The benchmark has three design goals.
-It tests semantic correctness, keeps the target behaviour outside the generation environment, and grounds each target in an executable published source.
+It tests semantic correctness, keeps the target behaviour outside the generation environment, and derives each target from an executable published source.
 Figure~\ref{fig:architecture} gives the full architecture.
 The benchmark has three components: instructions to AI agents, an agent executor, and an evaluator.
 The instructions define the task, the agent executor runs one attempt, and the evaluator scores the saved submission after the attempt ends.
 Section~\ref{sec:design-evaluation} defines these components.
-Section~\ref{sec:design-curation} explains how a published specification becomes the instructions and hidden evaluation data.
+Section~\ref{sec:design-curation} explains how curators derive the instructions and hidden evaluation data from a published specification.
 
 \subsection{Benchmark components}
 \label{sec:design-evaluation}
@@ -30,27 +30,27 @@ A request service runs SANY and TLC in a separate network-disabled container.
 The executor invokes one agent, supervises its wall-clock, token, and tool-event budgets, and records its events.
 The agent cannot read the repository or the hidden evaluation data.
 After the agent exits, the executor saves the workspace and identifies the submission for evaluation.
-The execution record describes the attempt but makes no correctness claim.
+The execution record describes the attempt but does not establish correctness.
 
 \paragraph{Evaluator.}
 The evaluator applies bounded trace equivalence to transition systems at a declared finite scope.
-Let \Ssrc{} and \Sout{} be the hidden source and output behaviours after projection on the observable variables.
+Let \Ssrc{} and \Sout{} be the behaviours of the hidden source and the output after projection onto the observable variables.
 Acceptance requires \(\Ssrc=\Sout\).
 The inclusion \(\Ssrc\subseteq\Sout\) fails when the output omits required behaviour.
-The inclusion \(\Sout\subseteq\Ssrc\) fails when the output admits extra behaviour.
-One direction alone can accept a system that admits extra behaviour or omits required behaviour.
+The inclusion \(\Sout\subseteq\Ssrc\) fails when the output allows extra behaviour.
+Either direction alone can accept a system that allows extra behaviour or omits required behaviour.
 
 Five checks implement this criterion.
 G1 validates the package and interface.
 G2 executes the output with TLC, and G3 requires at least two distinct reachable states.
 These checks establish nontrivial execution, not semantic agreement.
 The required-behaviour check G4 requires \(\Ssrc\subseteq\Sout\), and the no-extra-behaviour check G5 requires \(\Sout\subseteq\Ssrc\).
-G4 and G5 use the same outputs that pass G1--G3, so they are not a chain.
+G4 and G5 independently check the same outputs that pass G1--G3.
 
 Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
-First, the source takes a step, and the output must match the resulting observable step.
+First, the source takes a step, and the output must match its observable effect.
 The evaluator then swaps their roles to find extra output behaviour.
-For modules with internal state, it compares finite graphs that contain only visible state.
+For specifications with internal state, it compares finite graphs that contain only visible state.
 A submission passes only if both comparisons complete without a mismatch.
 Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
 Passing selected properties alone does not guarantee equivalence.
@@ -134,19 +134,19 @@ Hidden data identifies the byte-identical source; aliases hide source names.}
 \label{sec:design-curation}
 
 EQUINOX builds each task around an existing executable specification.
-This artefact-derived method follows executable software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava}.
+This use of existing specifications follows executable software benchmarks~\citep{just2014defects4j,tomassi2019bugswarm,silva2024gitbugjava}.
 The benchmark never writes a new transition system from prose.
 
 \paragraph{Published source and validation (Appendix~\ref{sec:appendix-sources}).}
 EQUINOX selects tasks from public repositories that maintain TLA+ specifications.
 For each task, we run the model checker at a finite scope and confirm that it reaches every declared protocol action.
-We admit only tasks that pass this run.
+We include only tasks that pass this check.
 We may add adapters and finite settings, but we do not add or repair protocol transitions.
 The evaluator checks whether each submission has the same behaviour as the imported specification.
 Appendix~\ref{sec:appendix-admission} describes the full task curation process.
 
 We collected 207 task packages from 52 repositories.
-Among these, 118 satisfy bounded execution.
+Of these packages, 118 satisfy bounded execution.
 The evaluator then excludes one package without a complete private name map and two whose bounded behaviour comparisons fail.
 This leaves \TaskCount{} evaluation tasks from 36 repositories.
 
@@ -159,7 +159,7 @@ It cannot show whether a model saw a specific source.
 
 \paragraph{Protocol coverage.}
 Curators assign each task to one protocol family from a fixed taxonomy.
-The full collection of 207 packages covers 12 families.
+The full collection contains 207 packages across 12 families.
 The \TaskCount{} evaluation tasks cover 11 families.
 Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the number of tasks in each family.
 
@@ -170,6 +170,6 @@ The benchmark replaces source-specific names with neutral names.
 The agent therefore receives the required interface but not the original names or source implementation.
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
 
-Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to synthesise prompts from source documentation, such as a README, a design document, or a paper.
+Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to draft prompts from source documentation, such as a README, a design document, or a paper.
 The curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
 The imported executable specification remains the reference solution.

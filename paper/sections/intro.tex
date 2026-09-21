@@ -5,70 +5,69 @@
 \label{sec:intro}
 
 \paragraph{Background.}
-TLA+ specifies a protocol's behaviour.
-TLC explores the finite reachable state space of the specification \citep{lamport1994tla,lamport2002specifying,yu1999tlc}.
-PlusCal adds an algorithm-like syntax \citep{lamport2009pluscal}.
+TLA+ is a language for specifying a protocol's behaviour.
+Its model checker, TLC, explores the specification's finite reachable state space \citep{lamport1994tla,lamport2002specifying,yu1999tlc}.
+PlusCal provides an algorithm-like syntax for TLA+ \citep{lamport2009pluscal}.
 Engineering teams use TLA+ and TLC to find concurrency defects overlooked by testing and design review \citep{newcombe2015amazon}.
-However, developing specifications requires substantial time and expertise.
+However, writing these specifications requires substantial time and expertise.
 
 An AI agent can reduce this effort and make formal specification practical for more protocol designs.
-The domain also suits AI agents, because an automated checker verifies the results.
+The domain also provides automated checks that can guide an agent's work.
 Recent work in formal mathematics shows that AI agents can produce machine-checked proofs.
-A proof checker verifies every step.
-This process enables training against checker feedback instead of human labels.
+In these systems, a proof checker verifies every step.
+This feedback enables training against checker results instead of human labels.
 Such systems now reach olympiad-level performance \citep{trinh2024alphageometry,hubert2025alphaproof}.
-\citet{spencer2026tlaprover} run the same loop for TLA+, with TLC as the reward signal and no learned reward model.
-An AI agent is therefore useful in this domain only when the checker accepts semantically correct specifications.
+\citet{spencer2026tlaprover} apply this feedback loop to TLA+, with TLC as the reward signal and no learned reward model.
+The usefulness of an AI agent in this domain therefore depends on whether the checker accepts semantically correct specifications.
 
 \paragraph{The problem.}
 Current natural-language-to-TLA+ benchmarks check syntax, execution, or selected properties~\citep{bisharat2026tlaplus,spencer2026tlaprover,bisharat2026tlabench,cao2025informal}.
-Their criteria can therefore accept a nontrivial module for a different protocol (Table~\ref{tab:benchmark-comparison}).
-This mismatch extends beyond a single score: a leaderboard or a training loop can reward an incorrect specification.
-The limited pool of public TLA+ modules creates a second concern: a model can have seen a reference during training.
+These criteria can accept a nontrivial specification that describes a different protocol (Table~\ref{tab:benchmark-comparison}).
+This mismatch also affects leaderboards and training loops, which can reward an incorrect specification.
+The limited pool of public TLA+ specifications creates a second concern: a model can have seen a reference during training.
 An evaluation must report how it handles that risk.
 
 \paragraph{The EQUINOX benchmark (\S\ref{sec:design-evaluation}).}
-A specification denotes a set of behaviours, so it must contain the complete transition relation.
+A specification describes a set of behaviours, so it must contain the complete transition relation.
 One omitted action removes a required execution.
-One extra action admits behaviour that the protocol forbids.
+One extra action allows behaviour that the protocol forbids.
 Any single run can miss either fault.
-An acceptance criterion must therefore check the complete transition relation and not a sample of it.
+An acceptance criterion must therefore check the complete transition relation rather than a sample of it.
 
-EQUINOX closes this criterion gap by applying bounded trace equivalence, an established technique in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,
-thakur2025clever}, to natural-language-to-TLA+ evaluation (Figure~\ref{fig:architecture}).
-Let \Ssrc{} and \Sout{} be the behaviours of a hidden source module and an agent output over the declared observable variables at one finite scope.
+EQUINOX addresses this gap by applying bounded trace equivalence, an established technique in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,thakur2025clever}, to natural-language-to-TLA+ evaluation (Figure~\ref{fig:architecture}).
+Let \Ssrc{} and \Sout{} be the behaviours of a hidden source specification and an agent output over the declared observable variables at one finite scope.
 The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted behaviour and \(\Sout\subseteq\Ssrc\) for extra behaviour.
 It accepts only when both inclusions hold.
 A private evaluator applies this criterion after the agent session ends, so the reference never enters the generation environment.
 This paper makes three contributions.
 It defines bounded trace equivalence as an acceptance criterion for TLA+.
-It builds \TaskCount{} tasks from published modules that remain inaccessible to the agent.
+It builds \TaskCount{} tasks from published specifications that remain inaccessible to the agent.
 It evaluates five agents on those tasks.
 
 \paragraph{Dataset construction (\S\ref{sec:design-curation}).}
-EQUINOX contains \TaskCount{} tasks built from published executable modules.
+EQUINOX contains \TaskCount{} tasks built from published executable specifications.
 Each task gives the agent a protocol description, an observable interface, and finite configurations.
-The published module and all source-name mappings remain hidden.
+The published specification and all source-name mappings remain hidden.
 The dataset records source provenance and reports potential contamination instead of claiming that public sources are unseen.
 
 \paragraph{Evaluation (\S\ref{sec:setup}).}
-We evaluate five agents with three attempts on each of the \TaskCount{} tasks.
-Each agent combines a model, an effort setting, and an agent harness, so the study does not measure an isolated model.
+We evaluate five agents, each with three attempts on each of the \TaskCount{} tasks.
+Each agent combines a model, an effort setting, and the software that runs the agent, so the study does not measure an isolated model.
 Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3 to \OpusPassAtK\% for Claude Code + Opus 5.
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
-Success also concentrates: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
+Success also concentrates on a shared set: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
 Repeated attempts by one agent rarely solve the failed tasks.
-We run \RQThreeConfirmationAttempts{} new attempts on each selected baseline failure with Codex + GPT-5.6 Sol.
-The agent solves only \RQThreeRecoveredTasks{} task in the \RQThreeConfirmationRuns{} attempts.
+We run \RQThreeConfirmationAttempts{} new attempts with Codex + GPT-5.6 Sol on each selected task that it failed in the baseline experiment.
+The agent solves only \RQThreeRecoveredTasks{} task across these \RQThreeConfirmationRuns{} attempts.
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other researchers can reproduce and extend the study.
 
 \paragraph{Findings.}
 The results support three conclusions.
 First, execution is necessary but not sufficient for successful formalisation.
-An executable, nontrivial module is weak evidence of a correct formalisation.
+An executable, nontrivial specification is weak evidence of a correct formalisation.
 Second, different agents solve similar sets of tasks.
 They succeed and fail on substantially overlapping task sets.
 Third, more attempts rarely resolve modelling errors.
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further attempts per task.
-This result shows a capability gap for frontier AI agents on formalising protocols.
+These findings show a capability gap for frontier AI agents in protocol formalisation.
