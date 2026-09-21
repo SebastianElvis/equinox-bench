@@ -1,7 +1,7 @@
 \section{Experimental evaluation}
 \label{sec:setup}
 
-This section evaluates capability and task characteristics across five agents.
+This section evaluates five agents and examines task characteristics associated with their success.
 It also reports one focused confirmation experiment.
 
 \subsection{Research questions}
@@ -9,7 +9,7 @@ It also reports one focused confirmation experiment.
 \paragraph{RQ1 (Capability).}
 \emph{How capable are current AI agents at natural-language-to-TLA+ formalisation under semantic evaluation?}
 Pass@3 measures whether one of three attempts records an equivalence pass.
-Attempt-level check survival shows where the evidence for correctness decreases.
+Attempt-level check survival shows which checks reject the outputs.
 
 \paragraph{RQ2 (Task characteristics).}
 \emph{Which observable benchmark characteristics are associated with agent success or failure?}
@@ -19,7 +19,7 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 \emph{Do selected failures persist across new attempts, and which behaviour check rejects the outputs?}
 We run a focused experiment with one agent, Codex + GPT-5.6 Sol (\S\ref{sec:experiment-shared}).
 The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the baseline experiment.
-For each task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
+For each selected task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new attempts for each task and measure task success, outcome stability, and behaviour-check failures.
 
 \subsection{Shared experimental setup}
@@ -31,9 +31,9 @@ The two Codex agents use \texttt{max} effort.
 The other three agents use \texttt{high} effort.
 
 Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
-This gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
+This design gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
 We measure pass@3: a task passes a given check when at least one attempt passes that check.
-The executors set no temperature and expose no controlled sampling seed.
+The executors do not set a temperature or expose a controlled sampling seed.
 
 For RQ3, Codex + GPT-5.6 Sol uses \texttt{max} effort with the fixed evaluator.
 This experiment tests whether repeated attempts overcome earlier failures.
@@ -49,6 +49,6 @@ An equivalence pass satisfies all five benchmark checks.
 We report each agent separately and do not pool them into one capability rate.
 Attempt-level check survival uses eligible attempts.
 All point estimates are descriptive statistics for this fixed benchmark.
-Each pass@3 value carries a 95\% Wilson interval over the \TaskCount{} planned task groups.
+We report each pass@3 value with a 95\% Wilson interval over the \TaskCount{} planned task groups.
 The interval states the sampling uncertainty of one rate.
 We run no significance test between agents.

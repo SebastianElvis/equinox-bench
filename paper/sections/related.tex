@@ -7,29 +7,29 @@ This section compares EQUINOX with other natural-language-to-formal-specificatio
 
 \subsection{Natural language to TLA+}
 
-Evaluation for natural-language-to-TLA+ generation progressed from validity checks to property checks.
+Evaluation of natural-language-to-TLA+ generation progressed from validity checks to property checks.
 FormalLM separates parser acceptance from finite execution~\citep{bisharat2026tlaplus}.
 TLA-Prover adds a mutation check that requires TLC to reject a weakened invariant~\citep{spencer2026tlaprover}.
-TLA+-Bench applies these checks to 403 gold modules.
+TLA+-Bench applies these checks to 403 reference specifications.
 It explores the reachable state space, rejects weak properties, and tests whether each named property affects the result~\citep{bisharat2026tlabench}.
 
 EQUINOX changes the meaning of success from property satisfaction to equivalence with a hidden reference.
 A property set constrains behaviour but does not define the full transition relation.
-TLA+-Bench states this limit: its decision rule tests property satisfaction for one configuration, not equivalence.
+TLA+-Bench states this limitation: its decision rule tests property satisfaction for one configuration, not equivalence.
 EQUINOX checks both inclusions between the generated and reference behaviour sets.
 Thus, the progression is from execution to selected properties to bounded trace equivalence.
 Table~\ref{tab:benchmark-comparison} compares these criteria without ranking the systems that use them.
 
 \subsection{Natural language to other formal languages}
 
-Several benchmarks translate natural language to another formal target.
+Other benchmarks evaluate translation from natural language to different formal targets.
 nl2spec uses an LTL parser and expert review~\citep{cosler2023nl2spec}.
 nl2postcond executes assertions on hidden tests and uses incorrect programs to reject weak postconditions~\citep{endres2024postconditions}.
 FM-Bench uses verifier acceptance across five languages~\citep{cao2025informal}.
 Security-protocol work compares selected properties or security verdicts with a reference~\citep{mao2025protocolmodels,li2026crypformbench}.
 
 EQUINOX borrows three established ideas from this wider field.
-It uses the split between task input and hidden evaluation data from code benchmarks~\citep{chen2021humaneval,jimenez2024swebench}.
+It adopts the separation between task input and hidden evaluation data from code benchmarks~\citep{chen2021humaneval,jimenez2024swebench}.
 It adopts two-way equivalence from statement autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,thakur2025clever}.
 It also keeps validity checks as diagnostic stages before the semantic criterion.
 EQUINOX contributes a TLA+-specific method: TLC checks both behaviour inclusions at a finite scope, and the private evaluator contains the published reference.
@@ -38,10 +38,10 @@ EQUINOX contributes a TLA+-specific method: TLC checks both behaviour inclusions
 
 Executable benchmarks test programs or interactive actions against concrete outcomes~\citep{jimenez2024swebench,just2014defects4j,trivedi2024appworld,xie2024osworld}.
 Proof and verification benchmarks instead supply a claim and ask a system to prove it or implement it~\citep{loughridge2024dafnybench,lin2024fvel,zheng2022minif2f,liu2023verilogeval}.
-In each case, an external system checks evidence that is native to the generated artefact.
+In each case, an external system checks evidence specific to the generated output.
 External verification provides stronger evidence than a model that judges its own output, but only when the check matches the intended meaning.
 
 EQUINOX applies this principle to protocol specifications.
 The relevant meaning is the allowed set of observable behaviours, so syntax or selected properties are incomplete evaluation targets.
 Bounded trace equivalence aligns the acceptance criterion with that meaning.
-EQUINOX is therefore a domain-specific example of evaluation through artefact semantics.
+EQUINOX therefore evaluates protocol specifications by comparing their behaviour.

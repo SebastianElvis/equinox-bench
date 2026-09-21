@@ -109,7 +109,7 @@ Total                               &  89 \\
 \end{tabular}
 \end{table}
 
-A positive control does not admit or reject a task.
+A positive control does not determine whether a task enters the benchmark.
 A minimal \texttt{INSTANCE} wrapper can prevent the control rewriter from building an agent output.
 An incorrect initial-state or next-state operator in the task record can instead make the rewritten source disagree with itself.
 The first case is a rewriter limit, and the second is a dataset defect.
@@ -120,12 +120,12 @@ Scoring uses the pinned source directly and does not use the rewriter.
 \subsection{Prompt independence}
 \label{sec:appendix-independence}
 
-A prompt author uses an AI agent to synthesise a draft from source documentation.
+A prompt author uses an AI agent to draft a prompt from source documentation.
 The source can include a README, a design document, or a paper.
 The author reviews the draft and records a source-to-sentence mapping for each prompt requirement.
 The author does not copy TLA+ text, comments, module identifiers, citations, protocol names, or distinctive source identifiers into the scored prompt.
 Generated aliases hide source names while preserving the observable contract.
-These checks establish prompt independence from the hidden module.
+These checks establish prompt independence from the hidden specification.
 They cannot establish that a public source was absent from model training data.
 % source: docs/DATASET.md sections 1 and 5; docs/ARCHITECTURE.md
 

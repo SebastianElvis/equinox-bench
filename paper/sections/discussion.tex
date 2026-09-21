@@ -1,13 +1,13 @@
 \section{Discussion and conclusion}
 \label{sec:discussion}
 
-This paper presents EQUINOX, a benchmark of \TaskCount{} natural-language-to-TLA+ tasks derived from published executable modules.
-A private evaluator accepts a task output only when it is equivalent to the hidden reference under the bounded trace criterion.
+This paper presents EQUINOX, a benchmark of \TaskCount{} natural-language-to-TLA+ tasks derived from published executable specifications.
+A private evaluator accepts an output only when it satisfies bounded trace equivalence with the hidden reference.
 Three conclusions follow from the study.
 
 \paragraph{Execution is necessary but not sufficient for successful formalisation.}
-Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% reach semantic equivalence.
-Most executable, nontrivial outputs still omit required behaviour and admit extra behaviour.
+Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% satisfy bounded trace equivalence.
+Most executable, nontrivial outputs still omit required behaviour and allow extra behaviour.
 Execution-only checks therefore overstate semantic success.
 A benchmark or training loop needs a direct behaviour comparison to measure semantic equivalence.
 Future evaluations can add larger finite scopes, refinement mappings for hidden state, and liveness checks.
@@ -16,9 +16,9 @@ Future evaluations can add larger finite scopes, refinement mappings for hidden 
 At least one agent solves \UnionPassTasks{} tasks, and all five agents solve \TasksSolvedByFiveAgents{} of these tasks.
 The agents have overlapping pass@3 intervals and solve largely the same tasks.
 These results do not support a clear capability ranking between the agents.
-In addition, never-solved tasks expose more state and actions, but the observed task features vary together.
+The never-solved tasks also expose more state and actions, but these task features vary together.
 
 \paragraph{More attempts rarely resolve modelling errors.}
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
-Of the \RQThreeEquivalenceRuns{} outputs that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} admit extra behaviour.
-This result shows a capability gap for frontier AI agents on formalising protocols.
+Among the \RQThreeEquivalenceRuns{} outputs that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} allow extra behaviour.
+This result shows a capability gap for frontier AI agents in protocol formalisation.
