@@ -14,11 +14,23 @@ Future evaluations can add larger finite scopes, refinement mappings for hidden 
 
 \paragraph{Different agents solve similar sets of tasks.}
 At least one agent solves \UnionPassTasks{} tasks, and all five agents solve \TasksSolvedByFiveAgents{} of these tasks.
-The agents have overlapping pass@3 intervals and solve largely the same tasks.
-These results do not support a clear capability ranking between the agents.
+The agents solve largely the same tasks.
+A paired test separates \TaskLevelSeparatedPairs{} of \PairedTestPairs{} agent pairs when each task counts as independent.
+It separates \RepositoryLevelSeparatedPairs{} pairs when all tasks from one repository move together.
+These results do not support a robust capability ranking between the agents.
 In addition, never-solved tasks expose more state and actions, but the observed task features vary together.
 
-\paragraph{More attempts rarely resolve modelling errors.}
+\paragraph{For one agent, more attempts rarely resolve selected failures.}
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
 Of the \RQThreeEquivalenceRuns{} outputs that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} admit extra behaviour.
-This result shows a capability gap for frontier AI agents on formalising protocols.
+This result applies to one agent and \RQThreeTasks{} tasks.
+Together with RQ1 and RQ2, it shows a capability gap for frontier AI agents on formalising protocols.
+
+\paragraph{Limitations.}
+Appendix~\ref{sec:limitations} gives the full scope, and three limits matter most.
+First, a pass establishes bounded safety agreement at one finite scope, not unbounded correctness, fairness, or liveness.
+Second, the study does not separate agent incapability from a prompt that underdetermines the protocol.
+No expert baseline reads only the public prompt, so every failure count is an upper bound on agent incapability.
+Third, we do not apply the property-based criteria of earlier benchmarks to the same outputs.
+The paper therefore does not measure how many additional errors bounded trace equivalence finds.
+Future work can add an expert baseline, a property-based comparison on the same outputs, and the repeated-attempt experiment for more agents.

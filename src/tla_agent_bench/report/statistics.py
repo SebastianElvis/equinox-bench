@@ -124,3 +124,63 @@ def phi_coefficient(
     for margin in margins:
         denominator *= margin
     return numerator / sqrt(denominator)
+
+
+def exact_mcnemar_p(first_only: int, second_only: int) -> float:
+    """Report the two-sided exact McNemar p-value for two paired outcomes.
+
+    Only the discordant tasks carry evidence. Under the null hypothesis each
+    discordant task favours either side with probability one half, so the
+    test is an exact binomial test on the smaller discordant count.
+    """
+
+    if any(isinstance(value, bool) or value < 0 for value in (first_only, second_only)):
+        raise ValueError("each discordant count must be a non-negative integer")
+    discordant = first_only + second_only
+    if discordant == 0:
+        return 1.0
+    tail = sum(comb(discordant, i) for i in range(min(first_only, second_only) + 1))
+    return min(1.0, 2.0 * tail / 2**discordant)
+
+
+def cluster_sign_flip_p(differences: list[int], *, max_clusters: int = 20) -> float:
+    """Report the two-sided exact sign-flip p-value over paired clusters.
+
+    One value is the summed paired difference of one cluster, for example all
+    tasks from one source repository. The test flips the sign of whole
+    clusters, so related tasks never count as independent evidence. A zero
+    cluster does not change the statistic and leaves the enumeration.
+    """
+
+    nonzero = [value for value in differences if value != 0]
+    if len(nonzero) > max_clusters:
+        raise ValueError("too many nonzero clusters for exact enumeration")
+    observed = abs(sum(nonzero))
+    if observed == 0:
+        return 1.0
+    extreme = 0
+    for signs in range(2 ** len(nonzero)):
+        total = sum(
+            -value if signs >> index & 1 else value
+            for index, value in enumerate(nonzero)
+        )
+        extreme += abs(total) >= observed
+    return extreme / 2 ** len(nonzero)
+
+
+def holm_adjust(p_values: list[float]) -> list[float]:
+    """Return the Holm step-down adjusted p-values in the input order.
+
+    The adjustment controls the family-wise error rate over all comparisons
+    without an independence assumption.
+    """
+
+    if any(not 0.0 <= value <= 1.0 for value in p_values):
+        raise ValueError("each p-value must lie between 0 and 1")
+    order = sorted(range(len(p_values)), key=lambda index: p_values[index])
+    adjusted = [0.0] * len(p_values)
+    running = 0.0
+    for rank, index in enumerate(order):
+        running = max(running, min(1.0, (len(p_values) - rank) * p_values[index]))
+        adjusted[index] = running
+    return adjusted

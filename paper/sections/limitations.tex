@@ -4,7 +4,7 @@
 
 \paragraph{Acceptance scope.}
 The criterion checks equivalence with one published module, at one finite configuration, over one observable interface.
-It does not check larger scopes, hidden state, fairness, termination, or every reasonable interpretation of the prompt.
+It does not check larger scopes, agreement on internal state, fairness, termination, or every reasonable interpretation of the prompt.
 A pass establishes bounded agreement, not unbounded correctness.
 A failure can also reflect an ambiguous description.
 
@@ -16,6 +16,12 @@ They do not establish that the prompt alone determines that submission.
 A curator reviews the prompt and its source mapping when no submission passes a task, but the paper reports no measured upper limit on task difficulty.
 An expert baseline or an oracle run that also reads the hidden source would bound this explanation.
 We leave that measurement to future work, so every failure count in this paper is an upper bound on agent incapability.
+
+\paragraph{Comparison with property checks.}
+Earlier benchmarks accept a module that satisfies declared properties or survives mutation tests (Table~\ref{tab:benchmark-comparison}).
+This paper compares bounded trace equivalence with nontrivial execution, not with those property-based criteria.
+It therefore does not measure how many additional errors bounded trace equivalence finds beyond the strongest property-based criterion.
+An evaluation that applies both criteria to the same outputs would measure this difference.
 
 \paragraph{Dataset and association scope.}
 Every source is public, so the benchmark cannot establish that a model did not see a reference during training.
@@ -32,6 +38,8 @@ It does not control model sampling.
 The result does not estimate the success rate for all tasks.
 It does not isolate one system component or rank model families.
 It identifies the failed public check, not the source-level modelling error.
+The paired agent comparison treats the \TaskCount{} tasks as a fixed sample.
+Its repository-level form has little power, because few repositories supply the tasks that separate two agents.
 
 \paragraph{Evaluator coverage.}
 Bounded equivalence is complete only for the declared finite state space and limits.

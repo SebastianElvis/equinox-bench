@@ -1,6 +1,9 @@
 import pytest
 
 from tla_agent_bench.report.statistics import (
+    cluster_sign_flip_p,
+    exact_mcnemar_p,
+    holm_adjust,
     pass_at_k,
     task_cluster_bootstrap_ci,
     wilson_interval,
@@ -73,3 +76,30 @@ def test_wilson_interval_rejects_an_impossible_count() -> None:
         wilson_interval(1, 0)
     with pytest.raises(ValueError):
         wilson_interval(1, 115, confidence=1.0)
+
+
+def test_exact_mcnemar_uses_only_the_discordant_tasks() -> None:
+    assert exact_mcnemar_p(0, 0) == 1.0
+    # 15 discordant tasks all favour one side: 2 * 0.5**15.
+    assert exact_mcnemar_p(15, 0) == pytest.approx(2 / 2**15)
+    assert exact_mcnemar_p(2, 6) == exact_mcnemar_p(6, 2)
+    assert exact_mcnemar_p(3, 3) == 1.0
+    with pytest.raises(ValueError):
+        exact_mcnemar_p(-1, 2)
+
+
+def test_cluster_sign_flip_counts_one_cluster_as_one_unit() -> None:
+    # Fifteen tasks in one cluster are one unit: two sign patterns, both extreme.
+    assert cluster_sign_flip_p([15, 0, 0]) == 1.0
+    # Four equal clusters: only the all-positive and all-negative patterns reach 4.
+    assert cluster_sign_flip_p([1, 1, 1, 1]) == pytest.approx(2 / 16)
+    assert cluster_sign_flip_p([0, 0]) == 1.0
+    with pytest.raises(ValueError):
+        cluster_sign_flip_p([1] * 21)
+
+
+def test_holm_adjustment_is_monotone_in_the_input_order() -> None:
+    assert holm_adjust([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    assert holm_adjust([]) == []
+    with pytest.raises(ValueError):
+        holm_adjust([1.5])

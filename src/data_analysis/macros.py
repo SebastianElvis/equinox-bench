@@ -19,7 +19,13 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Callable
 
-from tla_agent_bench.report.statistics import phi_coefficient, wilson_interval
+from tla_agent_bench.report.statistics import (
+    cluster_sign_flip_p,
+    exact_mcnemar_p,
+    holm_adjust,
+    phi_coefficient,
+    wilson_interval,
+)
 
 from .families import protocol_families
 from .outcomes import five_check_pass
@@ -462,6 +468,7 @@ def generate(
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
     rq3_repeat: dict[str, Any],
+    repositories: dict[str, str],
     preview: bool = False,
 ) -> str:
     """Return a validated LaTe macro file.
@@ -910,6 +917,47 @@ def generate(
     highest_pair = max(pairwise_overlap, key=lambda pair: pairwise_overlap[pair][1])
     lowest_pair = min(pairwise_overlap, key=lambda pair: pairwise_overlap[pair][1])
 
+    # Two agents attempt the same tasks, so the comparison is paired. The
+    # per-task test treats tasks as independent. The cluster test flips all
+    # tasks of one source repository together, because tasks from one
+    # repository share authors and modelling style.
+    missing_repositories = set(features) - set(repositories)
+    if missing_repositories:
+        raise ValueError(
+            "the repository map omits tasks: " + ", ".join(sorted(missing_repositories))
+        )
+    paired_tests: dict[tuple[str, str], tuple[int, int, int]] = {}
+    for left, right in combinations(MODELS, 2):
+        repository_difference: Counter[str] = Counter()
+        for task in features:
+            repository_difference[repositories[task]] += (
+                (task in solved_sets[left]) - (task in solved_sets[right])
+            )
+        paired_tests[left, right] = (
+            len(solved_sets[left] - solved_sets[right]),
+            len(solved_sets[right] - solved_sets[left]),
+            sum(value != 0 for value in repository_difference.values()),
+        )
+    pair_order = list(paired_tests)
+    task_level_p = holm_adjust(
+        [exact_mcnemar_p(*paired_tests[pair][:2]) for pair in pair_order]
+    )
+    cluster_level_p = holm_adjust(
+        [
+            cluster_sign_flip_p(
+                [
+                    sum(
+                        (task in solved_sets[left]) - (task in solved_sets[right])
+                        for task in features
+                        if repositories[task] == repository
+                    )
+                    for repository in sorted({repositories[task] for task in features})
+                ]
+            )
+            for left, right in pair_order
+        ]
+    )
+
     def _feature_median(tasks: set[str], name: str) -> float:
         return float(
             median(
@@ -1322,6 +1370,36 @@ def generate(
             ]
         )
 
+    lines.extend(
+        [
+            _macro("PairedTestPairs", len(pair_order)),
+            _macro(
+                "TaskLevelSeparatedPairs",
+                sum(value < 0.05 for value in task_level_p),
+            ),
+            _macro(
+                "RepositoryLevelSeparatedPairs",
+                sum(value < 0.05 for value in cluster_level_p),
+            ),
+            _macro(
+                "MaxDiscordantRepositories",
+                max(value[2] for value in paired_tests.values()),
+            ),
+        ]
+    )
+    for pair, task_p, cluster_p in zip(pair_order, task_level_p, cluster_level_p):
+        prefix = f"{MODELS[pair[0]]}{MODELS[pair[1]]}"
+        first_only, second_only, discordant_repositories = paired_tests[pair]
+        lines.extend(
+            [
+                _macro(f"{prefix}FirstOnly", first_only),
+                _macro(f"{prefix}SecondOnly", second_only),
+                _macro(f"{prefix}DiscordantRepositories", discordant_repositories),
+                _macro(f"{prefix}TaskLevelP", f"{task_p:.3f}"),
+                _macro(f"{prefix}RepositoryLevelP", f"{cluster_p:.2f}"),
+            ]
+        )
+
     for measure, prefix in (
         ("definitions", "PairedDefinitions"),
         ("action_definitions", "PairedActions"),
@@ -1369,6 +1447,25 @@ def generate(
             [
                 _macro(f"{prefix}Tasks", record["tasks"]),
                 _macro(f"{prefix}Rate", f"{100 * float(record['rate']):.1f}"),
+            ]
+        )
+
+    # The headline equivalence rate uses eligible attempts, so the source
+    # split of that rate uses the same attempt population.
+    for canonical_source, prefix in ((True, "Canonical"), (False, "OtherSource")):
+        group_rows = [
+            row
+            for row in eligible_rows
+            if (features[str(row.get("task"))].get("canonical_example") is True)
+            == canonical_source
+        ]
+        lines.extend(
+            [
+                _macro(f"{prefix}EligibleRuns", len(group_rows)),
+                _macro(
+                    f"{prefix}EquivalenceRate",
+                    f"{100 * sum(_official_pass(row) for row in group_rows) / len(group_rows):.1f}",
+                ),
             ]
         )
 
