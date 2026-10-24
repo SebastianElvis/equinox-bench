@@ -3,11 +3,12 @@
 % Use the numeric citation style that appears in many NeurIPS papers.
 \PassOptionsToPackage{numbers,compress}{natbib}
 
-% The workshop uses double-blind review.
-% Keep this option for submission.
-% Add `final` only after acceptance.
-\usepackage[dblblindworkshop]{neurips_2026}
-\workshoptitle{Who Verifies the Agents?}
+% The workshop organisers require the unmodified style with the final option.
+% They also require this workshop notice in the footer.
+\usepackage[final]{neurips_2026}
+\makeatletter
+\renewcommand{\@noticestring}{Workshop on Who Verifies the Agents? Toward Reliable Agent Development, NeurIPS 2026.}
+\makeatother
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -98,7 +99,6 @@ by Bounded Trace Equivalence}
 % Do not add author names or affiliations here.
 
 \begin{document}
-\nolinenumbers
 \maketitle
 
 \begin{abstract}
