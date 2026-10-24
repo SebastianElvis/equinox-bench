@@ -51,7 +51,4 @@ Attempt-level check survival uses eligible attempts.
 All point estimates are descriptive statistics for this fixed benchmark.
 Each pass@3 value carries a 95\% Wilson interval over the \TaskCount{} planned task groups.
 The interval states the sampling uncertainty of one rate.
-Overlapping intervals do not show that two agents are equal, so we also compare agents with paired tests over the same tasks.
-An exact McNemar test treats each task as independent.
-A sign-flip test flips all tasks of one source repository together, because tasks from one repository are related.
-Both tests apply a Holm correction over the \PairedTestPairs{} agent pairs.
+We run no significance test between agents.

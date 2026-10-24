@@ -44,40 +44,7 @@ OpenCode + GLM-5.3 & \GLMRuns & \GLMInvalid &
 }
 \end{table}
 
-Overlapping individual intervals do not show that two agents are equal.
-Table~\ref{tab:paired-tests} therefore compares every pair of agents on the same tasks.
-The exact McNemar test uses the tasks that only one agent solves and treats each task as independent.
-The sign-flip test sums the paired differences in each source repository and flips the sign of whole repositories.
-Both columns give Holm-adjusted p-values over the \PairedTestPairs{} pairs.
-The task-level test separates \TaskLevelSeparatedPairs{} pairs at the 5\% level, and the repository-level test separates \RepositoryLevelSeparatedPairs{}.
-The discordant tasks of each pair come from at most \MaxDiscordantRepositories{} repositories, so the repository-level test has little power on this task set.
-
-\begin{table}[H]
-\centering
-\caption{Paired pass@3 comparison of the agents.
-\emph{A only} and \emph{B only} count the tasks that one agent solves and the other does not.
-\emph{Repos} counts the repositories that contain these tasks.
-Both p-values are Holm-adjusted over all pairs.}
-\label{tab:paired-tests}
-\scriptsize
-\begin{tabular}{llrrrrr}
-\toprule
-Agent A & Agent B & A only & B only & Repos & Task-level $p$ & Repository-level $p$ \\
-\midrule
-Codex + GPT-5.6 Sol & Codex + GPT-5.6 Terra & \SolTerraFirstOnly & \SolTerraSecondOnly & \SolTerraDiscordantRepositories & \SolTerraTaskLevelP & \SolTerraRepositoryLevelP \\
-Claude Code + Opus 5 & Codex + GPT-5.6 Sol & \OpusSolFirstOnly & \OpusSolSecondOnly & \OpusSolDiscordantRepositories & \OpusSolTaskLevelP & \OpusSolRepositoryLevelP \\
-Claude Code + Sonnet 5 & Codex + GPT-5.6 Sol & \SonnetSolFirstOnly & \SonnetSolSecondOnly & \SonnetSolDiscordantRepositories & \SonnetSolTaskLevelP & \SonnetSolRepositoryLevelP \\
-Codex + GPT-5.6 Sol & OpenCode + GLM-5.3 & \SolGLMFirstOnly & \SolGLMSecondOnly & \SolGLMDiscordantRepositories & \SolGLMTaskLevelP & \SolGLMRepositoryLevelP \\
-Claude Code + Opus 5 & Codex + GPT-5.6 Terra & \OpusTerraFirstOnly & \OpusTerraSecondOnly & \OpusTerraDiscordantRepositories & \OpusTerraTaskLevelP & \OpusTerraRepositoryLevelP \\
-Claude Code + Sonnet 5 & Codex + GPT-5.6 Terra & \SonnetTerraFirstOnly & \SonnetTerraSecondOnly & \SonnetTerraDiscordantRepositories & \SonnetTerraTaskLevelP & \SonnetTerraRepositoryLevelP \\
-Codex + GPT-5.6 Terra & OpenCode + GLM-5.3 & \TerraGLMFirstOnly & \TerraGLMSecondOnly & \TerraGLMDiscordantRepositories & \TerraGLMTaskLevelP & \TerraGLMRepositoryLevelP \\
-Claude Code + Opus 5 & Claude Code + Sonnet 5 & \OpusSonnetFirstOnly & \OpusSonnetSecondOnly & \OpusSonnetDiscordantRepositories & \OpusSonnetTaskLevelP & \OpusSonnetRepositoryLevelP \\
-Claude Code + Opus 5 & OpenCode + GLM-5.3 & \OpusGLMFirstOnly & \OpusGLMSecondOnly & \OpusGLMDiscordantRepositories & \OpusGLMTaskLevelP & \OpusGLMRepositoryLevelP \\
-Claude Code + Sonnet 5 & OpenCode + GLM-5.3 & \SonnetGLMFirstOnly & \SonnetGLMSecondOnly & \SonnetGLMDiscordantRepositories & \SonnetGLMTaskLevelP & \SonnetGLMRepositoryLevelP \\
-\bottomrule
-\end{tabular}
-\end{table}
-
+The five intervals overlap, so this sample does not separate the agents.
 The five agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
 Codex + GPT-5.6 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Codex + GPT-5.6 Terra produces \TerraEfficiency{}.

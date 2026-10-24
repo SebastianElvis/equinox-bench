@@ -80,7 +80,8 @@
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The supplementary material contains the tasks, code, run records, and reproduction commands.
+    \item[] Justification: The repository contains the tasks, code, run records, and reproduction commands.
+    We will provide an anonymised artefact link with the submission.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that paper does not include experiments requiring code.
@@ -112,10 +113,10 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Table~\ref{tab:pass3} reports a 95\% Wilson interval for each agent's pass@3 over the \TaskCount{} planned task groups, and \S\ref{sec:results} compares the agents.
+    \item[] Justification: Table~\ref{tab:pass3} reports a 95\% Wilson interval for each agent's pass@3 over the \TaskCount{} planned task groups, and \S\ref{sec:results} states that the five intervals overlap.
     The interval treats one planned task group as one binary trial, which is the sampling unit of the reported rate.
     Table~\ref{tab:pass3-multiplicity} in Appendix~\ref{sec:appendix-rq3} reports each agent's attempt-outcome distribution, showing the variability across attempts that a single-attempt rate would hide.
-    Table~\ref{tab:paired-tests} compares every pair of agents with an exact McNemar test and a repository-level sign-flip test, both with a Holm correction, and \S\ref{sec:setup} defines both tests.
+    We run no significance test between agents, and \S\ref{sec:setup} states this.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.

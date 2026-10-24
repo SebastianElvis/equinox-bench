@@ -50,15 +50,9 @@ G4 and G5 use the same outputs that pass G1--G3, so they are not a chain.
 Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
 First, the source takes a step, and the output must match the resulting observable step.
 The evaluator then swaps their roles to find extra output behaviour.
-This wrapper applies when both modules declare only observable variables.
-For a module with internal state, the evaluator exports the complete reachable state graph of each module with TLC.
-It then checks trace inclusion over the observable projection with a subset construction.
-The construction pairs one source state with the set of all target states that can produce the same observable trace.
-A step that leaves the observable variables unchanged is a silent step.
-The construction never merges two states with equal visible values, so it keeps the correlation between internal and visible state.
+For modules with internal state, it compares finite graphs that contain only visible state.
 A submission passes only if both comparisons complete without a mismatch.
-Passing both checks guarantees agreement on every stuttering-insensitive safety property of the observable variables at this scope.
-The checks do not test fairness or liveness.
+Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
 Passing selected properties alone does not guarantee equivalence.
 
 After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).

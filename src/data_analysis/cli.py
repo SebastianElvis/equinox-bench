@@ -76,9 +76,6 @@ def _macros(args: argparse.Namespace) -> int:
     args.output.write_text(
         generate(
             **{name: load_record(getattr(args, name)) for name in RECORD_INPUTS},
-            repositories={
-                row.task_id: row.project for row in collect_packages()
-            },
             preview=args.preview,
         ),
         encoding="utf-8",
