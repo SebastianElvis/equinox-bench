@@ -5,7 +5,7 @@ import tempfile
 import yaml
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Any, Literal, Mapping, Sequence
+from typing import Any, Callable, Literal, Mapping, Sequence
 
 from pydantic import Field, StrictInt, model_validator
 
@@ -95,6 +95,10 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "behaviorViolation",
 }
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
+_SYMBOLIC_CONSTANT_BINDING_PREFIX = "BehaviorSymbol_"
+# A TLA+ string literal without a line break. The scorer binds only such a
+# literal, because a string names a state label rather than protocol data.
+_STRING_LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 _MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
 
 
@@ -121,6 +125,90 @@ def _copy_behavior_modules(
 
 def _operator_override_binding(operator_name: str) -> str:
     return f"{_OPERATOR_OVERRIDE_BINDING_PREFIX}{operator_name}"
+
+
+def _symbolic_constant_binding(alias: str) -> str:
+    return f"{_SYMBOLIC_CONSTANT_BINDING_PREFIX}{alias}"
+
+
+def derive_symbolic_constant_bindings(
+    contract: "ObservableBehaviorContract",
+    *,
+    source_module: Module,
+    candidate_module: Module,
+    source_texts: Sequence[str],
+) -> dict[str, str]:
+    """Return the interface-named string constants that the candidate defines.
+
+    A prompt names a state label through an alias such as ``O12`` and does not
+    state its spelling. The source defines that label as one string literal.
+    The candidate must define the alias, but its spelling is not protocol
+    content, so the comparison gives the alias the source value.
+
+    The reader binds a name only when SANY resolves a nullary source definition
+    and exactly one pinned module text defines it as one string literal. A
+    number, a set, or an expression stays the candidate's own definition, so
+    the binding cannot hide a protocol difference.
+    """
+
+    source_nullary = {
+        definition.name
+        for definition in source_module.definitions
+        if definition.arity == 0
+    }
+    candidate_nullary = {
+        definition.name
+        for definition in candidate_module.definitions
+        if definition.arity == 0
+    }
+    occupied = {
+        *contract.nullary_operator_overrides,
+        *contract.module_scoped_operator_overrides,
+        *contract.exported_operator_substitutions,
+        *contract.config_model_values,
+    }
+    bindings: dict[str, str] = {}
+    for source_name, alias in sorted(contract.source_operators.items()):
+        if (
+            source_name not in source_nullary
+            or alias not in candidate_nullary
+            or alias in occupied
+        ):
+            continue
+        pattern = re.compile(
+            rf"^[ \t]*{re.escape(source_name)}[ \t]*==[ \t]*"
+            rf"({_STRING_LITERAL.pattern})[ \t]*(?:\\\*.*)?$",
+            re.MULTILINE,
+        )
+        values = [
+            match.group(1)
+            for text in source_texts
+            for match in pattern.finditer(text)
+        ]
+        if len(values) == 1:
+            bindings[alias] = values[0]
+    return bindings
+
+
+def _symbolic_constant_definitions(
+    contract: "ObservableBehaviorContract",
+) -> str:
+    return "".join(
+        f"{_symbolic_constant_binding(alias)} == {value}\n"
+        for alias, value in sorted(contract.symbolic_constant_bindings.items())
+    )
+
+
+def _symbolic_constant_overrides(
+    contract: "ObservableBehaviorContract",
+    modules: Sequence[str],
+    module_names: Mapping[str, ModuleNames] | None,
+) -> list[str]:
+    return [
+        f"  {alias} <- [{module}] {_symbolic_constant_binding(alias)}"
+        for alias in sorted(contract.symbolic_constant_bindings)
+        for module in _overridden_modules(alias, modules, module_names)
+    ]
 
 
 @dataclass(frozen=True)
@@ -347,6 +435,13 @@ class ObservableBehaviorContract(StrictModel):
     shared_scope_module: ModuleIdentifier | None = None
     shared_scope_state_constraint: Identifier | None = None
     allow_stuttering: bool = True
+    #: Public operator aliases whose source definition is one string literal.
+    #: The scorer derives this map from the pinned source. The candidate's
+    #: definition of each alias takes the source value, so an interface-named
+    #: state label compares by name, not by its spelling.
+    symbolic_constant_bindings: dict[Identifier, str] = Field(
+        default_factory=dict
+    )
 
     @model_validator(mode="after")
     def unique_and_disjoint_names(self) -> "ObservableBehaviorContract":
@@ -848,6 +943,41 @@ class ObservableBehaviorContract(StrictModel):
             raise ValueError(
                 "the symmetry operators must match one source operator alias"
             )
+        unaliased_symbols = sorted(
+            set(self.symbolic_constant_bindings).difference(
+                self.source_operators.values()
+            )
+        )
+        if unaliased_symbols:
+            raise ValueError(
+                "symbolic constant bindings must name source operator aliases: "
+                + ", ".join(unaliased_symbols)
+            )
+        unsafe_symbols = sorted(
+            name
+            for name, value in self.symbolic_constant_bindings.items()
+            if _STRING_LITERAL.fullmatch(value) is None
+        )
+        if unsafe_symbols:
+            raise ValueError(
+                "symbolic constant bindings must be string literals: "
+                + ", ".join(unsafe_symbols)
+            )
+        overlapping_symbols = sorted(
+            set(self.symbolic_constant_bindings).intersection(
+                {
+                    *self.nullary_operator_overrides,
+                    *self.module_scoped_operator_overrides,
+                    *self.exported_operator_substitutions,
+                    *self.config_model_values,
+                }
+            )
+        )
+        if overlapping_symbols:
+            raise ValueError(
+                "symbolic constant bindings must be disjoint from other "
+                "overrides: " + ", ".join(overlapping_symbols)
+            )
         return self
 
 
@@ -1019,6 +1149,7 @@ def render_behavior_config(
     configured_behavior_substitutions: dict[str, str] | None = None,
     module_names: Mapping[str, ModuleNames] | None = None,
     symmetry_operator: str | None = None,
+    symbolic_constant_overrides: Sequence[str] = (),
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
@@ -1093,6 +1224,10 @@ def render_behavior_config(
         )
     if scope_substitutions:
         _validate_config_scope_substitutions(constants, scope_substitutions)
+    if symbolic_constant_overrides:
+        constants = "\n".join(
+            [constants or "CONSTANTS", *symbolic_constant_overrides]
+        )
     sections = [constants] if constants else []
     sections.extend(["SPECIFICATION Spec", "INVARIANT BehaviorAgreement"])
     if state_constraint is not None:
@@ -2019,6 +2154,7 @@ def render_refinement_wrapper(
         f"VARIABLES {variables}\n\n"
         f"{scope_operators}"
         f"{scope_separator}"
+        f"{_symbolic_constant_definitions(contract)}"
         f"observableVars == <<{observable}>>\n"
         f"allVars == <<{observable}, behaviorViolation>>\n\n"
         f"{_instance('Source', source_module, contract, module_names=module_names)}\n\n"
@@ -2210,6 +2346,7 @@ def render_graph_wrapper(
         f"{scope_extends}{constants}"
         f"VARIABLES {all_variables}\n\n"
         f"{scope_operators}"
+        f"{_symbolic_constant_definitions(contract)}"
         f"graphVars == <<{all_variables}>>\n\n"
         f"{_instance('Model', protocol_module, contract, state_variables=state_variables, module_names=module_names)}\n\n"
         f"{symmetry}"
@@ -2250,6 +2387,9 @@ def render_graph_config(
             "BehaviorSymmetry"
             if _symmetry_operator(contract, protocol_module) is not None
             else None
+        ),
+        symbolic_constant_overrides=_symbolic_constant_overrides(
+            contract, (protocol_module,), module_names
         ),
     )
     lines = base.splitlines()
@@ -2438,12 +2578,17 @@ def evaluate_task_behavior(
     package_root: Path | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     workers: int = 1,
+    graph_sink: Callable[[str, RawGraph | None], None] | None = None,
 ) -> dict[str, Any]:
     """Compare finite source and wrapper behavior in both directions.
 
     This prototype establishes equality of the complete contract state vector
     under a finite TLC configuration. It intentionally does not issue an
     official benchmark verdict.
+
+    A curator check can pass ``graph_sink`` to read the finite source state
+    graph. The call then extracts only that graph, gives it to the sink under
+    the name ``source``, and returns without a comparison verdict.
     """
 
     _validate_timeout(timeout_seconds)
@@ -2538,7 +2683,22 @@ def evaluate_task_behavior(
         contract.source_module: ModuleNames.of(source_root),
         contract.wrapper_module: ModuleNames.of(wrapper_root_module),
     }
-    auxiliary_projection = (
+    symbolic_bindings = derive_symbolic_constant_bindings(
+        contract,
+        source_module=source_root,
+        candidate_module=wrapper_root_module,
+        source_texts=[
+            path.read_text(encoding="utf-8") for path, _ in module_files
+        ],
+    )
+    if symbolic_bindings:
+        contract = ObservableBehaviorContract.model_validate(
+            {
+                **contract.model_dump(mode="json"),
+                "symbolic_constant_bindings": symbolic_bindings,
+            }
+        )
+    auxiliary_projection = graph_sink is not None or (
         set(source_variables) != set(source_variable_names)
         or set(wrapper_variables) != set(contract.variables)
     )
@@ -2599,6 +2759,14 @@ def evaluate_task_behavior(
                 workers=workers,
                 module_names=module_names,
             )
+            if graph_sink is not None:
+                graph_sink("source", source_graph)
+                return {
+                    "schema_version": "1.0",
+                    "kind": "source_observable_graph",
+                    "task_id": task.task_id,
+                    "source_graph": source_graph_result,
+                }
             wrapper_graph, wrapper_graph_result = _extract_full_graph(
                 toolchain=toolchain,
                 work=work,
@@ -2714,6 +2882,13 @@ def evaluate_task_behavior(
                             "BehaviorSymmetry"
                             if _symmetry_operator(contract, source) is not None
                             else None
+                        ),
+                        symbolic_constant_overrides=(
+                            _symbolic_constant_overrides(
+                                contract,
+                                (contract.source_module, contract.wrapper_module),
+                                module_names,
+                            )
                         ),
                     ),
                     encoding="utf-8",

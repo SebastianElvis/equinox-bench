@@ -91,6 +91,16 @@ the other one.
 
 There is no separate property check, because equivalence subsumes it.
 
+Gates 4 and 5 compare the observable variables by value. A prompt can name a
+state label only through an interface alias, such as `O12`, and leave its
+spelling open. When the source defines that alias as one string literal, both
+comparisons bind the candidate's definition of the alias to the source
+literal. The candidate must still define the alias, and it must still use it
+where the protocol uses the label. The binding covers only a single string
+literal, so a number, a set, or an expression stays the candidate's own
+definition. The behavior record lists every binding in
+`contract.symbolic_constant_bindings`.
+
 A task passes only when all five gates pass. Gate 4 and gate 5 together require
 equivalence at the declared finite scope. Report the two markers
 separately. A cumulative order over the five gates counts gate 5 only over the

@@ -17,6 +17,7 @@ from tla_agent_bench.tla.behavior import (
     _trace_inclusion_verdict,
     evaluate_task_behavior,
     extract_config_model_values,
+    derive_symbolic_constant_bindings,
     extract_config_self_assignments,
     extract_constant_config,
     extract_nullary_operator_overrides,
@@ -30,6 +31,7 @@ from tla_agent_bench.tla.behavior import (
 )
 from tla_dataset_curator.cli import _parser
 from tla_agent_bench.models import ProcessResult
+from tla_toolkit.semantics import Definition, Module
 
 
 def _contract() -> ObservableBehaviorContract:
@@ -2004,3 +2006,109 @@ def test_cli_exposes_bounded_behavior_evaluator() -> None:
 
     assert args.command == "check-behavior"
     assert args.timeout_seconds == 45
+
+
+def _symbol_contract() -> ObservableBehaviorContract:
+    return ObservableBehaviorContract(
+        source_module="Protocol",
+        constants=["Node"],
+        variables=["state"],
+        source_operators={
+            "UNKNOWN": "O1",
+            "Quorum": "O2",
+            "States": "O3",
+            "TWICE": "O4",
+        },
+    )
+
+
+def _nullary(*names: str) -> tuple[Definition, ...]:
+    return tuple(
+        Definition(
+            name=name, arity=0, parameters=(), local=False, module="M", line=1
+        )
+        for name in names
+    )
+
+
+def test_symbolic_bindings_take_only_single_string_literals() -> None:
+    """Only an alias-named string label takes the source value.
+
+    A number, a set, or a name that two modules define stays the candidate's
+    own definition, so the binding cannot hide a protocol difference.
+    """
+
+    bindings = derive_symbolic_constant_bindings(
+        _symbol_contract(),
+        source_module=Module(
+            name="Protocol",
+            definitions=_nullary("UNKNOWN", "Quorum", "States", "TWICE"),
+        ),
+        candidate_module=Module(
+            name="Solution", definitions=_nullary("O1", "O2", "O3", "O4")
+        ),
+        source_texts=[
+            'UNKNOWN == "UNKNOWN"   \\* not yet known\n'
+            "Quorum == 2\n"
+            "States == {UNKNOWN}\n"
+            'TWICE == "a"\n',
+            'TWICE == "b"\n',
+        ],
+    )
+
+    assert bindings == {"O1": '"UNKNOWN"'}
+
+
+def test_symbolic_bindings_skip_an_undefined_candidate_alias() -> None:
+    bindings = derive_symbolic_constant_bindings(
+        _symbol_contract(),
+        source_module=Module(name="Protocol", definitions=_nullary("UNKNOWN")),
+        candidate_module=Module(name="Solution"),
+        source_texts=['UNKNOWN == "UNKNOWN"\n'],
+    )
+
+    assert bindings == {}
+
+
+def test_symbolic_bindings_override_only_the_defining_module() -> None:
+    contract = _symbol_contract().model_copy(
+        update={"symbolic_constant_bindings": {"O1": '"UNKNOWN"'}}
+    )
+    module_names = {
+        "Protocol": ModuleNames(nullary_definitions=frozenset({"UNKNOWN"})),
+        "Solution": ModuleNames(nullary_definitions=frozenset({"O1"})),
+    }
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+        module_names=module_names,
+    )
+    graph = render_graph_config(
+        "CONSTANTS\n  Node = {n1}\n",
+        contract=contract,
+        protocol_module="Solution",
+        state_constraint=None,
+        module_names=module_names,
+    )
+
+    assert 'BehaviorSymbol_O1 == "UNKNOWN"' in wrapper
+    assert "O1 <- [Solution] BehaviorSymbol_O1" in graph
+    assert "[Protocol]" not in graph
+
+
+def test_contract_rejects_an_unsafe_symbolic_binding() -> None:
+    with pytest.raises(ValueError, match="string literals"):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            source_operators={"UNKNOWN": "O1"},
+            symbolic_constant_bindings={"O1": "1 + 1"},
+        )
+    with pytest.raises(ValueError, match="source operator aliases"):
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+            symbolic_constant_bindings={"O9": '"x"'},
+        )
