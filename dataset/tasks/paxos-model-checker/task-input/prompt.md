@@ -22,6 +22,21 @@ exists.
 Messages are persistent set elements: phase-1 prepare, phase-1 promise with
 prior accepted data, phase-2 proposal, and phase-2 acceptance.
 
+Each message in `V4` is a record. Its `"type"` field holds the message kind:
+`"1a"` for a prepare, `"1b"` for a promise, `"2a"` for a proposal, and `"2b"`
+for an acceptance. Every message has a `"bal"` field that holds its ballot.
+
+- A `"1a"` message has only the fields `"type"` and `"bal"`.
+- A `"1b"` message has the fields `"type"`, `"acc"`, `"bal"`, `"mbal"`, and
+  `"mval"`. The `"acc"` field holds the responding acceptor. The `"mbal"` and
+  `"mval"` fields hold that acceptor's highest accepted ballot and value at the
+  time of the response.
+- A `"2a"` message has the fields `"type"`, `"bal"`, and `"val"`. The `"val"`
+  field holds the proposed value.
+- A `"2b"` message has the fields `"type"`, `"acc"`, `"bal"`, and `"val"`. The
+  `"acc"` field holds the accepting acceptor, and the `"val"` field holds the
+  accepted value.
+
 ## Transitions
 
 A phase-one request action takes a ballot and broadcasts a preparation. A

@@ -16,6 +16,10 @@ key to its left child, `V6` gives its rightmost child, and `V12` stores
 leaf values. `V3` is the leaf being changed, and `V11` is the ordered
 bottom-up split worklist. `V7` is the operation name, `V1` is its argument
 sequence, `V8` is its return value, and `V10` is its control state.
+The operation name is the string `"get"` (a get request), `"insert"` (an
+insert request), or `"update"` (an update request). Before the first request,
+`V7` is `O17`. A request sets `V7`, and `V7` keeps the last operation name
+after the operation completes.
 
 Initially all nodes are empty leaves, one free node is chosen as root, all
 links and values are absent, no operation is active, and state is `READY`.

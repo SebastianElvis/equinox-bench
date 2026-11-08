@@ -3,15 +3,18 @@
 ## Model
 
 Augment the supplied two-process abstract lock with a history variable and a
-stuttering variable so its atomic acquire behavior refines Peterson's
+stuttering variable so its atomic acquire behavior refines the two-process turn lock's
 three-step acquire protocol. Process identities are 1 and 2.
 
 ## State
 
 The inherited abstract lock state contains `V3` and `V2`. `V1` remembers
-Peterson's turn value. `V4` is either the stuttering module's `O20` sentinel or
+the two-process turn lock's turn value. `V4` is either the stuttering module's `O20` sentinel or
 a record identifying an `"l1"` acquisition, its process context, and a
-remaining value of 1 or 2.
+remaining value of 1 or 2. This stutter record has the fields `"id"`,
+`"ctxt"`, and `"val"`. The `"id"` field holds the action id `"l1"`, the
+`"ctxt"` field holds the acquiring process, and the `"val"` field holds the
+remaining value.
 
 Initially the abstract lock is initialized, `V1` is 1, and `V4` is `O20`.
 `O20` is a record with one field named "top" and value "top".
@@ -21,7 +24,7 @@ Initially the abstract lock is initialized, `V1` is 1, and `V4` is `O20`.
 Ordinary noncritical, critical, and unlock actions take one abstract-lock step
 without changing history and without post-stuttering. Acquisition uses the
 abstract acquire step followed by two explicit stuttering steps. During the
-first of those, history records that Peterson's turn is the other process.
+first of those, history records that the two-process turn lock's turn is the other process.
 
 ## Transitions
 
@@ -45,10 +48,10 @@ first of those, history records that Peterson's turn is the other process.
   processes. `O13` initializes and permits stuttering over inherited state,
   history, and stutter state. `Init` equals `O2`, and `Next` equals `O6`.
 
-The translation maps abstract controls to Peterson controls. During acquire
-stuttering, remaining values 2 and 1 correspond to Peterson controls "a2" and
+The translation maps abstract controls to turn-lock controls. During acquire
+stuttering, remaining values 2 and 1 correspond to turn-lock controls "a2" and
 "a3". Otherwise, abstract controls "l0", "l1", "cs", and "l2" map to
-"a0", "a1", "cs", and "a4". Peterson intent flags are derived from the
+"a0", "a1", "cs", and "a4". Turn-lock intent flags are derived from the
 translated controls. The turn value is `V1`.
 
 ## Faults
@@ -65,7 +68,7 @@ No fairness condition is imposed.
 `O15` extends abstract typing with the history and stutter domains.
 `O3` relates an active stutter to the process in the abstract critical
 control and constrains `V1` during critical, unlock, and final acquire
-stutter states. `O10` is the translated Peterson behavior.
+stutter states. `O10` is the translated turn-lock behavior.
 
 ## Observable Interface
 

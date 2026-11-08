@@ -16,15 +16,24 @@ kernel operation interrupted by another skip-list operation on the same CPU.
 
 Track four sets of keys:
 
-- logically present keys;
-- soft-deleted keys whose bottom link is still present;
-- physically unlinked keys on the retired list; and
-- retired keys whose upper links are fully removed.
+- `V7` holds the logically present keys;
+- `V13` holds the soft-deleted keys whose bottom link is still present;
+- `V10` holds the physically unlinked keys on the retired list; and
+- `V1` holds the retired keys whose upper links are fully removed.
 
-For each key, track its retirement epoch. Track the bounded global epoch. For
-each CPU, track nested read depth and the epoch captured by its outermost read
-section. For each thread, track the current operation, key, control phase,
-level, and retry count.
+`V11` maps each key to its retirement epoch. A key that was never retired has
+retirement epoch zero. `V2` is the bounded global epoch, a number. `V8` maps
+each CPU to its nested read depth. `V9` maps each CPU to the epoch captured by
+its outermost read section. It is zero before the first capture, and it keeps
+its value when the read section ends. Five functions from threads hold the
+per-thread state:
+
+- `V4` holds the current operation, one value of `O23`;
+- `V5` holds the operation key; initially it is one fixed key chosen from
+  `Keys`, and it keeps the last key when the operation finishes;
+- `V6` holds the control phase, one value of `O24`;
+- `V3` holds the level, a number; and
+- `V12` holds the retry count, a number.
 
 The model uses keys as stand-ins for node instances. Therefore an old retired
 node and a newly inserted node may have the same key. Do not require the

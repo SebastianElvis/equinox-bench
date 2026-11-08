@@ -2,15 +2,33 @@
 
 ## Model
 
-Model a bounded single-node Microsoft CCF service with no view changes. Client
+Model a bounded single-node replicated transactional ledger service with no view changes. Client
 read-write transactions execute against one append-only ledger. Bound the
 external history length by `HistoryLimit`.
 
 ## State
 
 `V1` is an ordered trace of read-write requests, responses, and committed
-status replies. `V2` contains the single-node ledger branch. It
-begins empty.
+status replies. `V2` contains the single-node ledger branch.
+
+`V2` is a sequence of ledger branches indexed by view. It has `FirstBranch`
+branches, and each branch is initially an empty sequence. The position of a
+ledger entry in its branch is its sequence number. Each ledger entry is a
+record with fields `"view"` and `"tx"`. The `"view"` field holds the branch
+view, and the `"tx"` field holds the transaction number.
+
+`V1` is initially empty. Each event in `V1` is a record. Its `"type"` field holds the event-kind
+constant.
+
+- A request has the fields `"type"` and `"tx"`. The `"tx"` field holds the
+  transaction number. The first request gets zero, and each later request gets
+  the number of the last request plus one.
+- A response has the fields `"type"`, `"tx"`, `"observed"`, and `"tx_id"`.
+  The `"observed"` field holds the sequence of transaction numbers in the
+  ledger prefix up to and including the executed entry. The `"tx_id"` field
+  holds the pair of the entry view and its sequence number.
+- A status reply has the fields `"type"`, `"tx_id"`, and `"status"`. The
+  `"status"` field holds `CommittedStatus`.
 
 ## Communication
 

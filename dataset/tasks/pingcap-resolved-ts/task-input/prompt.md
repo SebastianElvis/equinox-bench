@@ -17,6 +17,17 @@ queue. `V1` is the event channel, and `V2` is its handled offset.
 Initially all keys are committed at timestamp zero with empty logs, resolver
 minimums are zero, `V3` is 100, and all queues are empty.
 
+Each `V7` entry is a record with fields `"state"`, `"pTS"`, `"cTS"`,
+`"msgs"`, and `"appliedOffset"`. The `"state"` field is `"prewrited"` while
+the key has an active prewrite and `"committed"` otherwise. The `"pTS"` and
+`"cTS"` fields hold the prewrite and commit timestamps. The `"msgs"` field
+holds the key's event log, and `"appliedOffset"` holds the number of applied
+log events. Each `V5` entry is a record with the single field `"minPTS"`.
+
+Each element of `V6` is a record with fields `"ts"` and `"index"`. The
+`"ts"` field holds the resolved timestamp, and `"index"` holds the output
+index. `V4` is a sequence of timestamps.
+
 ## Communication
 
 Prewrite, commit, and rollback events are appended to each key's local log.
@@ -24,9 +35,21 @@ An application action forwards them to the global channel in arbitrary
 interleaving while it preserves each key's order. Fetch-timestamp requests
 share that channel, and the resolver handles only its next message.
 
+Each event is a record. Its `"type"` field holds the event kind: `"Prewrite"`,
+`"Commit"`, `"Rollback"`, or `"FetchTS"`.
+
+- A `"Prewrite"`, `"Commit"`, or `"Rollback"` event has the fields `"type"`,
+  `"rm"`, and `"ts"`. The `"rm"` field holds the key. The `"ts"` field holds
+  the prewrite or commit timestamp, and it is zero for a rollback.
+- A `"FetchTS"` event has the fields `"type"` and `"ts"`. The `"ts"` field
+  holds the fetched timestamp.
+
 ## Transitions
 
-- A prewrite allocates a new start timestamp.
+- A prewrite allocates a new start timestamp. The new timestamp is `V3` plus
+  one, and `V3` increases by one. Commit and fetch also increase `V3` by one.
+  Commit uses the new `V3` value as its commit timestamp. Fetch sends the old
+  `V3` value. Rollback does not change `V3`.
 - Commit or rollback is enabled only after the key's latest prewrite event has
   been applied. Commit allocates a later commit timestamp; rollback clears the
   active prewrite.
@@ -38,12 +61,14 @@ share that channel, and the resolver handles only its next message.
   nondecreasing maximum of the prior resolved timestamp and the minimum of
   active prewrites plus the fetched timestamp, recording the corresponding
   future output index.
+- Resolution publishes only when the new resolved timestamp differs from the
+  prior one. It then appends the new timestamp to `V4`. It also appends to
+  `V6` a record whose `"index"` is the new length of `V4` plus one.
 
 ## Faults
 
 Cross-key events may be arbitrarily reordered by application. Fetch timestamps
-may be stale, and pessimistic starts may precede the current timestamp service
-value. Per-key
+may be stale. The selected `Next` relation has no pessimistic prewrite. Per-key
 event order is reliable.
 
 ## Fairness

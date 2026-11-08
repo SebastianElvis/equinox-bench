@@ -10,10 +10,14 @@ in a local state saying whether it received the broadcaster's initial value.
 
 ## State
 
-Partition the processes into immutable correct and faulty sets. For every
-process, record a local state: did not receive the initial value, received the
-initial value, echoed but not accepted, or accepted. Record each process's set
-of received authenticated echo messages and the global set of echo messages
+Partition the processes into immutable correct and faulty sets. `V1` is the
+set of correct processes, and `V2` is the set of faulty processes. `V3` maps
+every process to its local state. The local state is one of four strings:
+`"V0"` (did not receive the initial value), `"V1"` (received the initial
+value), `"SE"` (echoed but not accepted), or `"AC"` (accepted). These strings
+are values; they are not the variables. An echo message is a pair of the
+sender process and the string `"ECHO"`. `V4` maps every process to its set of
+received authenticated echo messages. `V5` is the global set of echo messages
 sent by correct processes. Initially no echo is sent or received; the local
 initial-receipt state is chosen independently for every process. Also provide
 the restricted initialization in which every process starts without the

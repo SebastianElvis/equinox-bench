@@ -2,7 +2,7 @@
 
 ## Model
 
-Model LeapFrog, an offline consistency checker for two active datastore
+Model an offline consistency checker for two active datastore
 replicas. Each replica has a write-ahead log of committed key updates. Every
 log record contains a key, value, and vector of source-replica counters. These
 counters give causal coordinates and identify where each write originated.
@@ -10,8 +10,8 @@ The checker does not model or judge the datastore's conflict-resolution or
 consensus algorithm.
 
 Use finite sets `COLOS`, `KEYS`, and `VALUES`, and bound submitted data writes
-with `MAX_WRITES`. The compared replicas are the fixed names `coloA` and
-`coloB`. A control key and value represent a capstone or heartbeat write.
+with `MAX_WRITES`. The compared replicas are the fixed strings `"coloA"` and
+`"coloB"`. A control key and value represent a capstone or heartbeat write.
 
 ## State
 
@@ -32,6 +32,22 @@ Initially there are no submitted data writes or divergence flags. Each
 source-replica counter starts at one. Both logs contain one zero-vector control
 record. Scan indexes start at one, high-water marks start at zero, and all key
 records start with the value `"null"` and zero counters.
+
+`V2`, `V7`, `V8`, `V9`, and `V10` are functions with the domain
+`{"coloA", "coloB"}`. A counter vector is a function from `COLOS` to
+natural numbers. Each log record in `V2` is a record with fields `"key"`,
+`"value"`, and `"replicaCounters"`. The field `"key"` holds the key, the
+field `"value"` holds the written value, and the field `"replicaCounters"`
+holds the counter vector. Each entry of `V7` and `V10` is a record with only
+the fields `"value"` and `"replicaCounters"`, with the same meanings.
+
+The control key is the string `"controlKey"` and the control value is the
+string `"controlValue"`. `V1` is `KEYS` together with `"controlKey"`. The
+initial control record in each log has the key `"controlKey"`, the value
+`"controlValue"`, and a zero counter vector. The poison value of an
+asymmetric write is the string `"EVILPOISONPILLVALUE"`. The temporary
+conflicting value of an eventually consistent write is the string
+`"temporaryRecord"`.
 
 ## Communication
 

@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Dijkstra's first mutual-exclusion algorithm over finite process set
+Model a classic shared-variable mutual-exclusion algorithm over finite process set
 `Proc`. The official liveness checker uses three processes. Processes
 coordinate with Boolean intent arrays `V1` and `V2` and shared favored process
 `V3`.
@@ -25,9 +25,10 @@ consistent, with arbitrary interleaving between control locations.
 
 - At "Li0", a process lowers `V1[self]`. At "Li1", a nonfavored process
   enters contention. A favored process enters the competitor scan.
-- At "Li2", a process restores `V2[self]`. The four steps from "Li3a"
-  through "Li3d" sample `V3`, check the sampled process's `V1`, possibly
-  select the current process as favored, and retry.
+- At "Li2", a process restores `V2[self]`. At `"Li3a"`, it samples `V3`
+  into `V5[self]`. At `"Li3b"`, it checks the sampled process's `V1`. It goes
+  to `"Li3c"` if that flag is true, and to `"Li3d"` otherwise. At `"Li3c"`,
+  it sets `V3` to itself. At `"Li3d"`, it returns to "Li1".
 - At "Li4a", a process lowers `V2[self]` and initializes the competitor set.
   At "Li4b", it removes competitors in arbitrary order. It retries if it
   finds a lowered `V2` flag. It enters "cs" after a complete clear scan.

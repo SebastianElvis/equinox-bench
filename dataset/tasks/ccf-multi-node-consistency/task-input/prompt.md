@@ -3,7 +3,7 @@
 ## Model
 
 Model the externally visible transaction consistency of a bounded multi-node
-Microsoft CCF service. Transaction values and views are finite. Bound history
+replicated transactional ledger service. Transaction values and views are finite. Bound history
 length and the number of view changes with `HistoryLimit` and `ViewLimit`.
 Each view has an append-only ledger branch; a leader change may create a new
 branch from a committed prefix.
@@ -14,6 +14,28 @@ branch from a committed prefix.
 transaction-status replies. `V2` is the sequence of ledger
 branches, each containing entries tagged by view and optionally a transaction.
 The first `FirstBranch` branches begin empty.
+
+Each ledger entry is a record. A transaction entry has fields `"view"` and
+`"tx"`. An unrelated entry has only the field `"view"`. The `"view"` field
+holds the index of the branch that appended the entry. The `"tx"` field holds
+the transaction value. The position of an entry in its branch is its sequence
+number.
+
+Each event in `V1` is a record, and its `"type"` field holds the event kind:
+
+- A request has fields `"type"` (equal to `RwTxRequest`) and `"tx"` (the
+  transaction value).
+- A response has fields `"type"` (equal to `RwTxResponse`), `"tx"` (the
+  transaction value), `"observed"`, and `"tx_id"`. The `"observed"` field is
+  the sequence of transaction values in the transaction entries of the branch
+  prefix that ends at the executed entry. The `"tx_id"` field is the pair of
+  the entry's `"view"` value and its sequence number.
+- A status reply has fields `"type"` (equal to `TxStatusReceived`),
+  `"tx_id"` (the transaction ID of the response), and `"status"` (equal to
+  `CommittedStatus` or `InvalidStatus`).
+
+The first request carries transaction value 0. Each later request carries the
+transaction value of the last request plus one.
 
 ## Communication
 

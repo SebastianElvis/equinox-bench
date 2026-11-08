@@ -8,10 +8,10 @@ atomic state changes.
 
 ## State
 
-Record whether each node is active and a Boolean saying whether global
-termination has been detected. Initially node activity is arbitrary. Detection
-is initially false, except that it may already be true when every node is
-inactive.
+`V1` maps each node to a Boolean that says whether the node is active. `V2` is
+a Boolean that says whether global termination has been detected. Initially
+node activity is arbitrary. Detection is initially false, except that it may
+already be true when every node is inactive.
 
 ## Communication
 

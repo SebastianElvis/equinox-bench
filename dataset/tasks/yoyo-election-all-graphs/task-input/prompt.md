@@ -19,6 +19,15 @@ Down messages have phase string `"down"` and carry sender/candidate; up
 messages have phase string `"up"` and carry reply string `"yes"` or `"no"`
 plus a Boolean prune flag. At most one message per phase/neighbor is pending.
 
+Each message in `V3` is a record. Its `"phase"` field holds `"down"` or
+`"up"`, and its `"sndr"` field holds the sending node.
+
+- A `"down"` message has the fields `"phase"`, `"sndr"`, and `"val"`. The
+  `"val"` field holds the candidate value.
+- An `"up"` message has the fields `"phase"`, `"sndr"`, `"reply"`, and
+  `"prune"`. The `"reply"` field holds `"yes"` or `"no"`, and the `"prune"`
+  field holds the prune flag.
+
 ## Transitions
 
 Propagate minimum identities down. During up, preserve one path per distinct

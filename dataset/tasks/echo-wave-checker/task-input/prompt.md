@@ -8,7 +8,13 @@ a rooted spanning tree.
 
 ## State
 
-`V2[n]` is a set of messages with kind `"m"` or `"c"` and a sender. Per
+The checker uses the three nodes `"a"`, `"b"`, and `"c"`, and every pair of
+distinct nodes is adjacent. Thus `V1` through `V6` map the node strings `"a"`,
+`"b"`, and `"c"` to per-node values.
+
+`V2[n]` is a set of messages with kind `"m"` or `"c"` and a sender. Each
+message is a record with the fields `"kind"` and `"sndr"`. The `"kind"` field
+holds `"m"` or `"c"`, and the `"sndr"` field holds the sending node. Per
 node, record `V5`, `V4`, `V1`, received count `V6`, and immutable
 neighbors `V3`. Initially inboxes and children are empty, counts are zero,
 parents are an out-of-domain sentinel, and nodes are at `"n0"`.

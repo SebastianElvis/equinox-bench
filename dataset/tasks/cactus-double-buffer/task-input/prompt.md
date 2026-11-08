@@ -20,15 +20,37 @@ generated local state that has not yet been assigned by a process.
 
 `V1` is initially either slot index. `V2` is the two-slot shared
 buffer. Both slots initially contain an object whose cells are zero. `V3` is
-the shared control record with fields `idx`, `newdata`, and `busy`; it initially
-selects `V1` and has both flags false. `V4` starts at
-zero and records the last complete value produced by the writer.
+the shared control record with fields `"idx"`, `"newdata"`, and `"busy"`.
+The `"idx"` field holds a slot index, and the other two fields hold booleans.
+It initially selects `V1` and has both flags false. `V4` starts at zero and
+records the last complete value produced by the writer.
 
-The generated process-control map is `V5`. The reader locals are `V6`,
+The generated process-control map is `V5`. Its domain is the two process
+identifiers `"reader"` and `"writer"`. Each entry holds the control label of
+the next step of that process.
+
+- The reader labels are `"ReaderOuterLoop"` (iteration start, `A1`),
+  `"ReaderLoadIndex"` (load of the control record, `A2`),
+  `"ReaderCheckNewData"` (test of the new-data flag, `A3`), `"ReaderCASPrep"`
+  (compare-and-swap preparation, `A4`), `"ReaderCAS"` (compare-and-swap,
+  `A5`), `"ReaderReadDataLoop"` (one cell read, `A6`), and
+  `"ReaderAfterReadData"` (checks after the copy, `A7`).
+- The writer labels are `"WriterOuterLoop"` (iteration start, `A8`),
+  `"WriterLoadIdx"` (load of the index and set of the busy flag, `A9`),
+  `"WriterWriteDataLoop"` (one cell write, `A10`), and
+  `"WriterAfterWriteData"` (publication of the object, `A11`).
+- The label `"Done"` means that the process finished all iterations.
+
+Initially, the reader is at `"ReaderOuterLoop"` and the writer is at
+`"WriterOuterLoop"`. A process moves to `"Done"` when its iteration start finds
+that the outer-loop counter exceeds `kTotalIterationsCount`.
+
+The reader locals are `V6`,
 `V7`, `V8`, `V9`,
 `V10`, `V11`, and
-`V12`. The writer locals are `V13`, `V14`, and
-`V15`. Both outer-loop indexes start at one, and the reader's
+`V12`. After the reader loads or prepares a value, `V6` and `V7` hold
+records with the same three fields as `V3`. The writer locals are `V13`,
+`V14`, and `V15`. Both outer-loop indexes start at one, and the reader's
 and writer's maximum values start at zero. Other locals start with
 `defaultInitValue`.
 

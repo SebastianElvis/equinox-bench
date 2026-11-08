@@ -16,9 +16,24 @@ set, key, and consistency level. `V11` is the bag of write-history records.
 `V2` is the fixed write consistency level. `V1` selects one scripted trace,
 and `V10` is its interpretation index.
 
+Each entry of `V5` is a record with fields `"key"` and `"value"`. Each element
+of `V6` is a read result: a record with fields `"value"` and `"logIndex"`.
+`"logIndex"` is the log position of the value read; the not-found result has
+log index zero. Each element of the bag `V11` is a record with fields
+`"token"`, `"key"`, `"value"`, and `"state"`. `"token"` is the session token
+of the write: a record with fields `"epoch"` and `"checkpoint"`, where
+`"checkpoint"` is the log position of the write. `"state"` is `"init"` while
+the write is in progress, `"succeeded"` after the client sees success, and
+`"failed"` after the client sees failure. `V1` is one of the strings
+`"StrongConsistencyDirtyReads"`, `"BoundedStalenessAllowsDirtyReads"`,
+`"ReadNonEquivalencies"`, `"DurableDirtyRead"`,
+`"BoundedStalenessAtStrongConsistencyDoesNotEnforceBounds"`, and
+`"PastedFromTrace"`. These strings name the six scripted traces in the order
+of the Properties section.
+
 ## Communication
 
-A write appends one key/value/version entry. Reads return a value or not-found
+A write appends one key/value entry. Reads return a value or not-found
 plus log index, epoch, and session token. Strong, bounded-staleness, session,
 consistent-prefix, and eventual reads impose different lower bounds on the
 eligible log prefix. Commit/read indices may advance independently within
@@ -54,9 +69,11 @@ of its trace index. Do not add stronger service fairness.
 `O11`, `O2`, `O10`, `O5`, `O3`, and `O9` are the scripted traces for strong
 dirty reads, bounded-staleness dirty reads, read non-equivalences, durable
 dirty reads, bounded-staleness reads under strong writes, and the pasted
-regression trace. `O1` maps each of these six sequences to itself. `O8` is the
-not-found record with value `NoValue` and log index zero. `O12` is the tuple of
-the nine database variables, selected trace, and trace index. `O4` requires
+regression trace. `O1` is a record with one field for each trace. The field
+name is the string for that trace in `V1`, and the field value is the trace.
+`O8` is the not-found record with value `NoValue` and log index zero. `O12` is
+the tuple of the nine database variables, selected trace, and trace index.
+`O4` requires
 the interpreted behavior to satisfy the general Cosmos behavior.
 
 ## Observable Interface

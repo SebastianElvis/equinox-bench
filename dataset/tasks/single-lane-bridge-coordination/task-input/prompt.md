@@ -11,8 +11,13 @@ same bridge position.
 ## State
 
 `Positions` is a finite ordered set containing the proper bridge subset
-`Bridge`, with positions before and after the bridge. `V1` maps every
-car to a position. `V2` is a first-in-first-out sequence of
+`Bridge`, with positions before and after the bridge. The configuration
+fixes the constants as follows. `CarsRight` holds the two cars `"r1"` and
+`"r2"`. `CarsLeft` holds the two cars `"l1"` and `"l2"`. `Bridge` holds the
+positions 4 and 5. `Positions` holds the integers 1 through 8. Each car is
+identified by its string name. `V1` maps every car to a position, so its
+domain is exactly `"l1"`, `"l2"`, `"r1"`, and `"r2"`. `V2` holds these car
+names. `V2` is a first-in-first-out sequence of
 cars queued at bridge entrances. Initially right-moving cars are at the
 maximum position and left-moving cars are at the minimum position. The
 initial queue is a deterministic sequence of the cars immediately before a

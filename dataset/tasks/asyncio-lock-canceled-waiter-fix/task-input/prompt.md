@@ -16,9 +16,10 @@ tasks are running, the lock is unlocked, and the sequence is empty.
 
 ## Shared-memory interaction
 
-A running task may acquire immediately when no task is currently marked for
-wakeup, the lock is unlocked, and every task named in `V3` is canceled.
-Otherwise it becomes waiting and is appended.
+While any task is marked for wakeup, no running task can attempt to acquire.
+Otherwise, a running task acquires immediately when the lock is unlocked and
+every task named in `V3` is canceled. If either condition fails, it becomes
+waiting and is appended.
 
 Release unlocks and completes the holder, marking the first noncanceled waiter
 for wakeup without changing the sequence. A woken task subsequently acquires,

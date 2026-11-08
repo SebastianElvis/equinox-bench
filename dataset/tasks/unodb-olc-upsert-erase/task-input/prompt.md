@@ -23,6 +23,21 @@ function in `V2`, and that observation's version in `V1`. The
 concurrent writer has phase `V7` and its selected replacement value in
 `V6`.
 
+`V3` is one of these strings. `"idle"` means the upserter has no operation in
+progress. `"observed"` means it saved an observation. `"released"` means it
+released its read state. `"retraversing"` means it arrived at the node again.
+`"write_locked"` means validation succeeded and it holds the write lock.
+`"erased"` means it erased the value and still holds the lock. `"key_absent"`
+means it found the key absent and takes the insert path. `"insert_unlock"`
+means it inserted a value and still holds the lock. `"done"` means it
+unlocked after an erase or an insert. Every restart sets `V3` to `"idle"`.
+
+`V7` is one of these strings. `"idle"` means the writer has no operation in
+progress. `"locked"` means it holds the write lock. `"written"` means it
+installed its selected value. `"erased_w"` means it erased the key. `"done"`
+means it unlocked. The writer chooses its next value when it moves from
+`"done"` to `"idle"`.
+
 Initially the key exists with any value, the version is zero, both processes
 are idle, the upserter's saved observation is empty at version zero, and the
 writer has selected any allowed value.

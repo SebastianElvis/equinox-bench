@@ -19,6 +19,42 @@ pending adds, last-add-pushed and confirmed, per-entry acknowledgers,
 confirmed fences, and recovery-phase read/write state. Communication uses an
 asynchronous message bag `V5`.
 
+Each entry is a record with fields `"id"` and `"data"`. Each fragment in `V6`
+is a record with fields `"id"`, `"ensemble"`, and `"first_entry_id"`. The
+`"id"` field holds the position of the fragment in the sequence. Each pending
+add is a record with fields `"entry"`, `"fragment_id"`, and `"ensemble"`.
+
+Each client state in `V4` is a record with these fields:
+
+- `"id"` holds the client.
+- `"meta_version"` and `"status"` hold the metadata version and the status.
+  Both are `Nil` initially.
+- `"fragments"` and `"curr_fragment"` hold the known fragments and the current
+  fragment.
+- `"pending_add_ops"` holds the set of pending adds.
+- `"lap"` and `"lac"` hold the last-add-pushed and last-add-confirmed.
+- `"confirmed"` maps each entry id to the set of bookies that confirmed it.
+- `"fenced"` holds the bookies that confirmed a fence.
+- `"recovery_ensemble"` holds the last fragment ensemble at recovery start.
+- `"curr_read_entry"` holds the entry id under a recovery read, or `Nil`.
+- `"read_responses"` holds the read-response messages for that entry id.
+- `"recovery_phase"` holds the recovery phase.
+- `"last_recoverable_entry"` holds the last recoverable entry id, or `Nil`.
+
+`V5` maps each sent message record to a delivery count. The count is `1` for
+a deliverable message, `-1` for a lost message, and `0` for a processed or
+discarded message. Every message has the fields `"type"`, `"bookie"`, and
+`"cid"`. The `"type"` field holds the message-kind constant. The other fields
+depend on the kind:
+
+- An add request also has `"entry"`, `"lac"`, and `"recovery"`.
+- An add response also has `"entry"`, `"recovery"`, and `"success"`.
+- A fencing-read request has no other fields.
+- A fencing-read response also has `"lac"`.
+- A recovery-read request also has `"entry_id"` and `"fence"`.
+- A recovery-read response also has `"entry"`, `"fence"`, and `"code"`. The
+  `"code"` field is `OK` or `NoSuchEntry`.
+
 Initially all bookies are empty and unfenced, metadata is uninitialized, every
 client is inactive, and the network is empty. One client can create the open
 ledger with a valid write ensemble.

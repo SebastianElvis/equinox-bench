@@ -16,8 +16,9 @@ Once chosen, the slot's value never changes.
 ## State
 
 `V4` is a partial map from slots to sets of pending proposal records.
-Each proposal contains a value and a Boolean saying whether it exercised
-privilege. A value is a triple: command, proposer-or-`Null`, and
+Each proposal is a record with fields `"val"` and `"priv"`. `"val"` holds
+the proposed value. `"priv"` is a Boolean that says whether the proposal
+exercised privilege. A value is a triple: command, proposer-or-`Null`, and
 epoch-or-`Null`. `V1` is a partial map from slots to chosen values.
 `V5[p]` is proposer `p`'s current epoch. `V3[p]` is its greatest
 proposed slot, when defined, and `V2[p]` is its greatest learned slot
@@ -36,8 +37,9 @@ proposal or self-promotion behavior.
 
 ## Transitions
 
-The consensus step for a slot chooses an arbitrary pending proposal in an
-uncommitted slot. It stores the proposal value permanently in `V1` at that
+The consensus step for an uncommitted slot picks one pending proposal of that
+slot by an unconstrained deterministic choice: the same proposal set always
+yields the same proposal, and the step does not branch over proposals. It stores the proposal value permanently in `V1` at that
 slot.
 
 A self-promotion step applies while a proposer has no learned privileged slot.

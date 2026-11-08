@@ -19,30 +19,52 @@ irrationally.
 
 Track:
 
-- the sequence of confirmed blocks;
-- the set selected for the next block;
-- the public mempool;
-- signatures and secrets learned from published transactions;
-- the signatures or secrets currently known by Alice and Bob; and
-- for each block height, the transactions that first became enabled there.
+- `V1`, the sequence of confirmed blocks; each block is a set of transaction
+  records;
+- `V3`, the set of transaction records selected for the next block;
+- `V2`, the public mempool, a set of transaction records;
+- `V5`, the set of published or directly shared transaction records; their
+  signatures and secrets are the learned knowledge;
+- `V6`, a function from `"Alice"` and `"Bob"` to the set of signatures or
+  secrets that each participant currently knows; and
+- `V4`, a sequence of sets of transaction records, one entry for each block
+  height. Its entry at position h + 1 holds the transactions that first became
+  enabled while h blocks were confirmed.
 
-A transaction records its identity, supplied signatures or secrets, sender,
-destination, and whether it came from the mempool, the miner, fee bumping, or
-direct information sharing.
+A transaction is a record with five fields:
+
+- `"id"`: its identity, a string;
+- `"ss"`: its set of supplied signatures or secrets;
+- `"by"`: its sender, `"Alice"` or `"Bob"`;
+- `"to"`: its destination, `"Contract"` for a contract-stage transaction or
+  the paid participant for a terminal spend; and
+- `"via"`: its origin, `"mempool"`, `"miner"`, `"fee-bump"`, or `"direct"`
+  for direct information sharing. Records in `V4` use `"enabled"`.
+
+The signatures and secrets are `"sigAlice"`, `"sigBob"`, `"secretAlice"`, and
+`"secretBob"`. Alice knows `"sigAlice"` and `"secretAlice"` initially. Bob
+knows `"sigBob"` and `"secretBob"` initially.
 
 The contract transaction graph contains these stages:
 
-1. Alice locks A. From this output the protocol may proceed through success,
-   first refund, revoke, or a direct spend of A.
-2. Bob locks B. This output can be spent by presenting Alice's or Bob's secret.
-3. The success branch requires both ordinary signatures and Bob's secret. It
-   pays A to Bob.
-4. The first refund branch has an absolute delay. It can pay Bob immediately
-   with both signatures, or pay Alice after one additional relative day.
-5. The revoke branch has a later absolute delay. It may directly spend A,
-   enter a second refund branch, or enter a timeout branch.
-6. The second refund branch has a one-day relative delay and pays A to Alice.
-7. The timeout branch has a two-day relative delay and pays A to Bob.
+1. Alice locks A with `"tx_lock_A"`. From this output the protocol may
+   proceed through success, first refund, revoke, or a direct spend of A with
+   `"tx_spend_A"`.
+2. Bob locks B with `"tx_lock_B"`. This output can be spent by presenting
+   Alice's or Bob's secret with `"tx_spend_B"`.
+3. The success branch `"tx_success"` requires both ordinary signatures and
+   Bob's secret. It pays A to Bob with `"tx_spend_success"`.
+4. The first refund branch `"tx_refund_1"` has an absolute delay. It can pay
+   Bob immediately with both signatures through `"tx_spend_refund_1_bob"`, or
+   pay Alice after one additional relative day through
+   `"tx_spend_refund_1_alice"`.
+5. The revoke branch `"tx_revoke"` has a later absolute delay. It may directly
+   spend A with `"tx_spend_revoke"`, enter a second refund branch, or enter a
+   timeout branch.
+6. The second refund branch `"tx_refund_2"` has a one-day relative delay and
+   pays A to Alice with `"tx_spend_refund_2"`.
+7. The timeout branch `"tx_timeout"` has a two-day relative delay and pays A
+   to Bob with `"tx_spend_timeout"`.
 
 Conflicting children spend the same parent output. A confirmed conflicting
 transaction permanently invalidates the other branch and its descendants.

@@ -2,24 +2,41 @@
 
 ## Model
 
-Model the Moses-Patkin Boulangerie mutual-exclusion algorithm for `N`
+Model a ticket-based mutual-exclusion algorithm for `N`
 processes, sequentializing its examination of peers. Safe registers permit
 arbitrary intermediate values during a write. `MaxNat` supplies the finite
 checker domain and bounds each ticket.
 
 ## State
 
-`V3`, `V1`, `V5`, `V7`, `V2`, and `V4` have the bakery meanings.
-`V6` additionally remembers the last ticket observed while waiting on a
-peer, or -1 before the first observation. Initially tickets and flags are
-zero/false, previous values are -1, and processes are noncritical.
+`V3` is each process's ticket and `V1` says it is choosing. `V5` is the
+control location. Per-process locals are `V7`, the set of peers still to
+examine; `V2`, the largest observed ticket; and `V4`, the peer currently
+examined. `V6` additionally remembers the last ticket observed while waiting
+on a peer, or -1 before the first observation. Initially tickets and flags
+are zero/false, `V7` is empty, `V2` is zero, `V4` is 1, previous values are
+-1, and processes are noncritical.
+
+`V5` maps each process to one of nine control labels. `"ncs"` is the
+noncritical control. `"e1"` is the arbitrary flag writes before the flag
+settles to true. `"e2"` is the ticket scan that computes the maximum. `"e3"`
+is the arbitrary ticket writes before the ticket settles. `"e4"` is the
+arbitrary flag writes before the flag settles to false. `"w1"` selects a
+peer and waits for its choosing flag to clear. `"w2"` waits on that peer's
+ticket. `"cs"` is the critical section. `"exit"` is the arbitrary ticket
+writes before the ticket settles to zero. The step at `"ncs"` only moves the
+process to `"e1"`. The critical step moves the process from `"cs"` to
+`"exit"`, and the final exit write returns it to `"ncs"`. When the scan set
+is empty, `"e2"` moves to `"e3"`. When the peer set is empty, `"w1"` moves to
+`"cs"`. A dismissal at `"w2"` moves to `"cs"` if no peer remains, and to
+`"w1"` otherwise. A re-read at `"w2"` stays at `"w2"`.
 
 ## Shared-memory interaction
 
 Entry chooses `V2 + 1`. A process with ticket 1 checks only smaller process
 ids; otherwise it checks every peer. While waiting, a peer may be dismissed if
 its ticket is zero, self has lexicographic priority, or two successive reads
-observe a change. This last rule captures the Boulangerie safe-register
+observe a change. This last rule captures the safe-register
 argument.
 
 ## Transitions

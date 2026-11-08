@@ -23,13 +23,22 @@ read/write history of transaction `t`. `V6` maps every process to its control
 state. `V3`, `V8`, `V2`, `V1`, and `V7` map each resource to its bounded loop
 counter, vote set, commit set, abort set, and integer local state.
 
-Transaction-manager control values are "INIT", "WAIT", "ABORT", "COMMIT", and
-"Done". Resource-manager control values are "TR_INIT", "READY", "STEP", and
-"Done".
+Transaction-manager control values are `"INIT"`, `"WAIT"`, `"ABORT"`,
+`"COMMIT"`, and `"Done"`. Resource-manager control values are `"TR_INIT"`,
+`"READY"`, `"STEP"`, and `"Done"`. Initially every transaction manager is at
+`"INIT"` and every resource manager is at `"TR_INIT"`.
 
-Messages use these exact type strings: `VoteRequest`, `VoteCommit`,
-`VoteAbort`, `GlobalCommit`, and `GlobalAbort`. Vote replies also identify the
-resource manager.
+Each message in `V4` is a record. Its field `"id"` holds the transaction,
+and its field `"type"` holds the message type. Messages use these exact type
+strings: `"VoteRequest"`, `"VoteCommit"`, `"VoteAbort"`, `"GlobalCommit"`,
+and `"GlobalAbort"`. A vote request and a global result have only the fields
+`"id"` and `"type"`. A vote reply (`"VoteCommit"` or `"VoteAbort"`) also has
+the field `"rm"`, which holds the resource manager that voted.
+
+Each element of a `V5[t]` sequence is a record with fields `"op"`, `"key"`,
+and `"value"`. The field `"op"` is `"read"` for a read and `"write"` for a
+write. The field `"key"` holds the resource, and the field `"value"` holds the
+integer read or written.
 
 Initially the message set is empty, each operation history is empty, every
 resource loop counter is five, all resource vote and result sets are empty,

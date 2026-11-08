@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a finite historical version of the Nano block lattice. Two nodes each
+Model a finite historical version of a block-lattice cryptocurrency ledger. Two nodes each
 own one private key, and each private key maps to one public key. Every node
 keeps a local ledger indexed by block hash and a set of signed blocks that it
 has received but not yet processed.
@@ -54,6 +54,25 @@ The protocol supports five block kinds.
   representative.
 - A receive block adds the value of one source send to an existing account.
 - A change block changes an account's representative without changing funds.
+
+Represent every block as a record. Its `"type"` field holds the block kind:
+`"genesis"`, `"send"`, `"open"`, `"receive"`, or `"change"`. The other fields
+depend on the kind.
+
+- A genesis block has the fields `"type"`, `"account"`, and `"balance"`.
+- A send block has the fields `"previous"`, `"balance"`, `"destination"`, and
+  `"type"`.
+- An open block has the fields `"account"`, `"source"`, `"rep"`, and
+  `"type"`. The `"source"` field holds the hash of the send block, and the
+  `"rep"` field holds the representative public key.
+- A receive block has the fields `"previous"`, `"source"`, and `"type"`.
+- A change block has the fields `"previous"`, `"rep"`, and `"type"`.
+
+A signature is a record with the fields `"data"` and `"signedWith"`. The
+`"data"` field holds the signed hash, and the `"signedWith"` field holds the
+private key. A signed block is a record with the fields `"block"` and
+`"signature"`. `V2` stores the protocol block without its signature. Every
+ledger entry in `V1` and every element of a `V4` set is a signed block.
 
 Account ownership follows the chain of previous hashes back to its genesis or
 open block. An account's top block is the block with no later block that names

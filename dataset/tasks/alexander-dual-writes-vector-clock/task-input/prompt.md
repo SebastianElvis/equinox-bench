@@ -19,13 +19,34 @@ Use the exact variables `V3`, `V4`, `V2`, `V1`, `V7`,
 `V9`, and `V5`.
 
 `V3` maps every client and storage host to a FIFO sequence. Each queued
-message records its destination, source, vector clock, and value.
+message is a record with the fields `"destination"`, `"source"`, `"clock"`,
+and `"value"`. These fields hold the destination host, the source host, the
+vector clock of the sender, and the value.
+
+`V7` maps every client and storage to its control label. A client starts at
+`"SendDatabase"` before its database write. It is at `"GetAckDatabase"` while
+it waits for the database acknowledgement. It is at `"SendCache"` before its
+cache write. It is at `"GetAckCache"` while it waits for the cache
+acknowledgement. It is at `"Done"` after it receives that acknowledgement. A
+storage starts at `"Receive"` before it receives a message. It is at
+`"SendAck"` before it sends the acknowledgement. It is at `"Done"` after its
+second acknowledgement.
 
 Every client and storage has a local vector clock whose domain is all clients
 and storages. All clock entries start at zero. `V2` is the acting host, `V1`
 is its source action label, and `V4` is the JSON form of its updated local
 clock. Initially `V4` is the all-zero host clock, and `V2` and `V1` are
 `Null`.
+
+After each send or receive step, `V1` is the control label of the acting host
+before that step. Thus `V1` is one of `"SendDatabase"`, `"GetAckDatabase"`,
+`"SendCache"`, `"GetAckCache"`, `"Receive"`, and `"SendAck"`. After each such
+step, `V4` is a string. The string is a JSON object with one key for each host.
+Each key is the host name in double quotes, followed by `:` and the clock
+entry. A comma and one space separate the entries. With the checker hosts, the
+key order is `"ClientA"`, `"ClientB"`, `"Database"`, `"Cache"`. For example,
+the first database write of the second client gives the text
+`{"ClientA":0, "ClientB":1, "Database":0, "Cache":0}`.
 
 `V10` and `V6` map each client to its received-message slot and local clock.
 `V11`, `V8`, `V9`, and `V5` map each storage to its current value, receive

@@ -38,7 +38,6 @@ from tla_agent_bench.tla.behavior import (
 )
 from tla_agent_bench.tla.probe import pinned_toolchain
 from tla_toolkit.signatures import strip_comments
-from tla_toolkit.trace_basis import RawGraph
 
 from .validate_public_inputs import evaluation_task_ids
 
@@ -64,14 +63,37 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 def prompt_body(task_root: Path) -> str:
-    """Return the prompt text that describes the protocol.
+    """Return the public text that states observable values.
 
     The Observable Interface section only lists the aliases, so a name that
-    appears only there has no stated role.
+    appears only there has no stated role. The public finite configurations
+    give the agent every model value and constant, so their text counts as
+    stated.
     """
 
     text = (task_root / PROMPT).read_text(encoding="utf-8")
-    return _INTERFACE_HEADING.split(text, maxsplit=1)[0]
+    configurations = sorted((task_root / "task-input/configurations").glob("*.cfg"))
+    return "\n".join(
+        [
+            _INTERFACE_HEADING.split(text, maxsplit=1)[0],
+            *(path.read_text(encoding="utf-8") for path in configurations),
+        ]
+    )
+
+
+def _stated_literal(body: str, literal: str) -> bool:
+    """Return whether the public text states one string value.
+
+    TLC prints a typed model value such as ``p1`` as ``p1_OF_PROC``, so the
+    model value name itself counts.
+    """
+
+    value = literal[1:-1]
+    # A typed model value comes from the evaluator's own finite configuration,
+    # which binds it in both modules, so no prompt needs to state it.
+    if re.fullmatch(r"[A-Za-z0-9_]+_OF_[A-Z][A-Z0-9_]*", value):
+        return True
+    return _mentions(body, value)
 
 
 def _mentions(body: str, word: str) -> bool:
@@ -95,17 +117,42 @@ def bound_literals(task_root: Path, task: TaskSpec, contract) -> dict[str, str]:
     return bound
 
 
-def observable_values(graph: RawGraph, observable: dict[str, str]) -> dict[str, set[str]]:
-    """Return every reachable value of each observable alias."""
+_DUMP_ASSIGNMENT = re.compile(r"^/\\ ([A-Za-z][A-Za-z0-9_]*) = ")
 
-    values: dict[str, set[str]] = {alias: set() for alias in observable.values()}
-    for state in graph.states.values():
-        for name, alias in observable.items():
-            # The graph wrapper names a state variable by its public alias.
-            value = state.get(alias, state.get(name))
-            if value is not None:
-                values[alias].add(value)
-    return values
+
+def scan_state_dump(
+    path: Path, observable: dict[str, str]
+) -> tuple[int, dict[str, set[str]], dict[str, set[str]]]:
+    """Stream one plain TLC state dump and collect observable tokens.
+
+    The dump can hold millions of states, so the reader keeps only the string
+    literals and record fields of each observable alias. A value can span
+    several lines; a line belongs to the last assignment above it.
+    """
+
+    aliases = {name: alias for name, alias in observable.items()}
+    aliases.update({alias: alias for alias in observable.values()})
+    literals: dict[str, set[str]] = {}
+    fields: dict[str, set[str]] = {}
+    states = 0
+    current: str | None = None
+    with path.open(encoding="utf-8") as dump:
+        for line in dump:
+            if line.startswith("State "):
+                states += 1
+                current = None
+                continue
+            match = _DUMP_ASSIGNMENT.match(line)
+            if match is not None:
+                current = aliases.get(match.group(1))
+                line = line[match.end():]
+            if current is None:
+                continue
+            for literal in _STRING_LITERAL.findall(line):
+                literals.setdefault(literal, set()).add(current)
+            for field in _RECORD_FIELD.findall(line):
+                fields.setdefault(field, set()).add(current)
+    return states, literals, fields
 
 
 def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
@@ -117,7 +164,12 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
     observable = contract.source_variables or {
         name: name for name in contract.variables
     }
-    graphs: dict[str, RawGraph | None] = {}
+    scans: dict[str, tuple[int, dict[str, set[str]], dict[str, set[str]]]] = {}
+
+    def sink(name: str, dump: Path | None) -> None:
+        if dump is not None:
+            scans[name] = scan_state_dump(dump, observable)
+
     with tempfile.TemporaryDirectory(prefix="tlacurator-encoding-") as raw:
         candidate = Path(raw)
         (candidate / "Solution.tla").write_text(
@@ -130,9 +182,9 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
             config_path,
             toolchain,
             timeout_seconds=timeout_seconds,
-            graph_sink=graphs.__setitem__,
+            graph_sink=sink,
         )
-    graph = graphs.get("source")
+    scan = scans.get("source")
     record: dict = {
         "task": task_root.name,
         "task_digest": directory_digest(task_root),
@@ -145,27 +197,28 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
     bound = bound_literals(task_root, task, contract)
     literals: dict[str, set[str]] = {}
     fields: dict[str, set[str]] = {}
-    if graph is None:
+    if scan is None:
         # The finite graph exceeded its budget. The source text then gives an
         # upper bound: it lists every literal and field that any value can
         # hold, including values of hidden variables.
         for text in source_closure_module_texts(task, task_root):
             code = strip_comments(text)
             for literal in _STRING_LITERAL.findall(code):
-                literals.setdefault(literal, set()).add("source text")
-            for field in _RECORD_FIELD.findall(code):
-                fields.setdefault(field, set()).add("source text")
+                # A message with spaces is an assertion or print text, not a
+                # state value.
+                if not re.search(r"\s", literal):
+                    literals.setdefault(literal, set()).add("source text")
+            for match in _RECORD_FIELD.finditer(code):
+                # `[x \in S |-> e]` builds a function over S; S is no field.
+                if re.search(r"\\in\s*$", code[: match.start()]):
+                    continue
+                fields.setdefault(match.group(1), set()).add("source text")
     else:
-        for alias, values in observable_values(graph, observable).items():
-            for value in values:
-                for literal in _STRING_LITERAL.findall(value):
-                    literals.setdefault(literal, set()).add(alias)
-                for field in _RECORD_FIELD.findall(value):
-                    fields.setdefault(field, set()).add(alias)
+        _, literals, fields = scan
     record.update(
         {
-            "graph": "complete" if graph is not None else "source_text",
-            "reachable_states": len(graph.states) if graph is not None else None,
+            "graph": "complete" if scan is not None else "source_text",
+            "reachable_states": scan[0] if scan is not None else None,
             "bound_literals": sorted(
                 literal
                 for literal in literals
@@ -174,13 +227,25 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
             "unstated_literals": {
                 literal: sorted(aliases)
                 for literal, aliases in sorted(literals.items())
-                if not _mentions(body, literal[1:-1])
+                if not _stated_literal(body, literal)
                 and not (literal in bound and _mentions(body, bound[literal]))
+            },
+            "literals_by_alias": {
+                alias: sorted(
+                    literal for literal, owners in literals.items() if alias in owners
+                )
+                for alias in sorted({a for owners in literals.values() for a in owners})
+            },
+            "fields_by_alias": {
+                alias: sorted(
+                    field for field, owners in fields.items() if alias in owners
+                )
+                for alias in sorted({a for owners in fields.values() for a in owners})
             },
             "unstated_fields": {
                 field: sorted(aliases)
                 for field, aliases in sorted(fields.items())
-                if not _mentions(body, field)
+                if not _stated_literal(body, f'"{field}"')
             },
         }
     )

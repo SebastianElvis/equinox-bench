@@ -17,7 +17,13 @@ leader, source, sink, or internal.
 ## Communication
 
 `O13(s, v)` constructs a down record with sender and value. `O15(s, r, p)`
-constructs an up record with sender, yes/no reply, and prune flag. `O4` is the
+constructs an up record with sender, yes/no reply, and prune flag. Every
+message in `V3` is a record. A down record has the fields `"phase"`, `"sndr"`,
+and `"val"`: `"phase"` is `"down"`, `"sndr"` is the sending node, and `"val"`
+is the candidate identity. An up record has the fields `"phase"`, `"sndr"`,
+`"reply"`, and `"prune"`: `"phase"` is `"up"`, `"sndr"` is the sending node,
+`"reply"` is `"yes"` or `"no"`, and `"prune"` is a boolean. `V5` gives each
+node the phase `"down"` or `"up"`, and every node starts at `"down"`. `O4` is the
 union of both record sets. At most one phase message per neighbor is pending.
 Down evidence is retained until up processing.
 

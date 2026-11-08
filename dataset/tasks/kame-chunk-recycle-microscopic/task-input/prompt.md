@@ -16,7 +16,14 @@ locates the chunk base. At bases, `V11` is a generation identity and
 ghosts the generation of a live slot.
 
 Per thread, `V12`, `V9`, `V6`, `V5`, `V8`, and `V7`
-represent the split lookup. `V14` records resolving an old address to a
+represent the split lookup. `V12` holds the control label of each thread.
+A thread at `"idle"` has no lookup in progress and can allocate, reclaim, or
+start a lookup. `A5(t)` moves the thread to `"d_loadback"`. At
+`"d_loadback"`, the next step is the back-offset load of `A2(t)`, which moves
+the thread to `"d_loadpal"`. At `"d_loadpal"`, the next step is the identity
+load of `A3(t)`, which moves the thread to `"d_resolve"`. At `"d_resolve"`,
+the next step is the resolution of `A4(t)`, which returns the thread to
+`"idle"`. `V14` records resolving an old address to a
 different nonzero generation. Initially the region and registers are empty,
 generation is 1, threads are idle, and the flag is false.
 

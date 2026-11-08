@@ -2421,10 +2421,11 @@ def _extract_full_graph(
     timeout_seconds: int,
     workers: int,
     module_names: Mapping[str, ModuleNames] | None = None,
+    states_only: bool = False,
 ) -> tuple[RawGraph | None, dict[str, Any]]:
     wrapper = work / f"{module_name}.tla"
     config = work / f"{module_name}.cfg"
-    graph_name = f"{module_name}.dot"
+    graph_name = f"{module_name}.{'dump' if states_only else 'dot'}"
     wrapper.write_text(
         render_graph_wrapper(
             module_name=module_name,
@@ -2462,7 +2463,8 @@ def _extract_full_graph(
         timeout_seconds,
         workers=workers,
         check_deadlocks=False,
-        dump_graph=graph_name,
+        dump_graph=None if states_only else graph_name,
+        dump_states=graph_name if states_only else None,
     )
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
     summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
@@ -2481,6 +2483,13 @@ def _extract_full_graph(
     graph_path = work / graph_name
     if not graph_path.is_file():
         summary["verdict"] = "infrastructure_error"
+        return None, summary
+    if states_only:
+        # A curator check reads only the reachable states, so it takes the
+        # plain state dump, which has no edges and no size cap. The caller
+        # streams the file while the work directory exists.
+        summary["verdict"] = "pass"
+        summary["state_dump"] = graph_path
         return None, summary
     graph_bytes = graph_path.stat().st_size
     if graph_bytes > _MAX_GRAPH_BYTES:
@@ -2578,7 +2587,7 @@ def evaluate_task_behavior(
     package_root: Path | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     workers: int = 1,
-    graph_sink: Callable[[str, RawGraph | None], None] | None = None,
+    graph_sink: Callable[[str, Path | None], None] | None = None,
 ) -> dict[str, Any]:
     """Compare finite source and wrapper behavior in both directions.
 
@@ -2586,9 +2595,10 @@ def evaluate_task_behavior(
     under a finite TLC configuration. It intentionally does not issue an
     official benchmark verdict.
 
-    A curator check can pass ``graph_sink`` to read the finite source state
-    graph. The call then extracts only that graph, gives it to the sink under
-    the name ``source``, and returns without a comparison verdict.
+    A curator check can pass ``graph_sink`` to read the reachable source
+    states. The call then writes only a plain TLC state dump of the source,
+    gives the dump path to the sink under the name ``source`` while the file
+    exists, and returns without a comparison verdict.
     """
 
     _validate_timeout(timeout_seconds)
@@ -2747,6 +2757,7 @@ def evaluate_task_behavior(
 
         if auxiliary_projection:
             source_graph, source_graph_result = _extract_full_graph(
+                states_only=graph_sink is not None,
                 toolchain=toolchain,
                 work=work,
                 module_name="BehaviorUpstreamGraph",
@@ -2760,7 +2771,7 @@ def evaluate_task_behavior(
                 module_names=module_names,
             )
             if graph_sink is not None:
-                graph_sink("source", source_graph)
+                graph_sink("source", source_graph_result.pop("state_dump", None))
                 return {
                     "schema_version": "1.0",
                     "kind": "source_observable_graph",

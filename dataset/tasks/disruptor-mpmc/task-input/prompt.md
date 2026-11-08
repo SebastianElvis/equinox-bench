@@ -4,12 +4,17 @@
 
 Model a multi-producer, multicast-consumer Disruptor ring buffer. `Writers`
 and `Readers` are nonempty finite thread sets. `Size` and `MaxPublished` are
-positive bounds, and `NULL` is distinct from integer event values. Each ring
-slot stores a value and the reader/writer sets currently accessing it.
+positive bounds, and `NULL` is distinct from integer event values. The ring
+has slots `0` through `Size - 1`. For each slot, the ring records a value and
+the reader/writer sets currently accessing it.
 
 ## State
 
-`V7` is the instrumented ring. `V3` is the shared claim
+`V7` is the instrumented ring. It is a record with fields `"slots"`,
+`"readers"`, and `"writers"`. Each field is a function on the slot indices.
+`"slots"` maps a slot to its value, `"readers"` maps a slot to the set of
+readers that access it, and `"writers"` maps a slot to the set of writers that
+access it. Sequence number `s` uses slot `s % Size`. `V3` is the shared claim
 counter and `V1` is each producer's current claim. `V5`
 stores one Boolean per slot whose polarity alternates each ring revolution.
 `V6` is each consumer's completed cursor, `V2` its ordered history,
@@ -17,6 +22,7 @@ and `V4` places every producer and consumer in `"Advance"` or `"Access"`.
 
 Initially the next claim is zero, claims and reader cursors are -1, all
 publication bits are false, histories are empty, and threads are advancing.
+Initially every slot holds `NULL` and has empty reader and writer sets.
 
 ## Shared-memory interaction
 

@@ -9,11 +9,27 @@ vote. Failure detection is abstract and exact.
 
 ## State
 
-Each participant records vote, alive/faulty flags, decision, and whether its
-vote was sent. The coordinator records per-participant vote-request flags,
-received votes, per-participant broadcast outcome, its decision, and
-alive/faulty flags. Initially everyone is alive and nonfaulty, no request,
-vote, or decision message has been sent, and all decisions are undecided.
+`V2` maps each participant to a record with these fields:
+
+- `"vote"`: its vote, `yes` or `no`;
+- `"alive"` and `"faulty"`: its alive and faulty flags, both Booleans;
+- `"decision"`: its decision, `undecided`, `commit`, or `abort`; and
+- `"voteSent"`: a Boolean that says whether its vote was sent.
+
+`V1` is the coordinator record with these fields:
+
+- `"request"`: a function from participants to Booleans, the vote-request
+  flags;
+- `"vote"`: a function from participants to `waiting`, `yes`, or `no`, the
+  received votes;
+- `"broadcast"`: a function from participants to `commit`, `abort`, or
+  `notsent`, the broadcast outcome;
+- `"decision"`: its decision, `commit`, `abort`, or `undecided`; and
+- `"alive"` and `"faulty"`: its alive and faulty flags, both Booleans.
+
+Initially everyone is alive and nonfaulty, no request, vote, or decision
+message has been sent, and all decisions are undecided. Each received-vote
+entry is initially `waiting`, and each broadcast entry is initially `notsent`.
 
 ## Communication
 

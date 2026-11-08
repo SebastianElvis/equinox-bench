@@ -16,9 +16,10 @@ and the waiter sequence is empty.
 
 ## Shared-memory interaction
 
-A running task may acquire immediately only when no task is already marked
-for wakeup, the waiter sequence is empty, and the lock is unlocked. Otherwise
-it becomes waiting and is appended to `V3`.
+While any task is marked for wakeup, no running task can attempt to acquire.
+Otherwise, a running task acquires immediately when the waiter sequence is
+empty and the lock is unlocked. If either condition fails, it becomes waiting
+and is appended to `V3`.
 
 Release unlocks the lock and marks the holder done. It filters the waiter
 sequence conceptually to find the first waiter that is not canceled and marks

@@ -2,7 +2,7 @@
 
 ## Model
 
-Model simplified Fast Paxos with a unique coordinator. Replicas communicate
+Model a simplified fast-round consensus protocol with a unique coordinator. Replicas communicate
 directly and stable acceptor state survives failure, so failures are
 indistinguishable from pauses. Constants define replicas, proposal values,
 ballots, classic quorums, fast ballots, and fast quorums. Classic quorums
@@ -20,9 +20,16 @@ accepted value `none`.
 
 ## Communication
 
-Use phase-1 request/response and phase-2 request/response records from classic
-Paxos. A special phase-2 value `any`, distinct from proposal values and
-`none`, opens a fast ballot. Sending adds a record to the message set;
+Use phase-1 request/response and phase-2 request/response records of a classic
+ballot-based consensus protocol. A special phase-2 value `any`, distinct from proposal values and
+`none`, opens a fast ballot. Only phase-2 records are sent. Each message in
+`V6` is a record, and its `"type"` field holds the message kind:
+
+- A phase-2 request has fields `"type"` (equal to `"P2a"`), `"ballot"` (the
+  ballot), and `"value"` (a proposal value or `any`).
+- A phase-2 response has fields `"type"` (equal to `"P2b"`), `"ballot"` (the
+  ballot), `"acceptor"` (the responding acceptor), and `"value"` (the
+  accepted proposal value). Sending adds a record to the message set;
 delivery and recipients are implicit in action guards.
 
 ## Transitions
@@ -64,7 +71,7 @@ actions.
 
 ## Properties
 
-`O13` gives all inherited Paxos and coordinator-value state domains.
+`O13` gives all inherited consensus and coordinator-value state domains.
 `O10` requires a learned fast value to have appeared in a
 fast-ballot phase-2 response. The consistency property requires at most one
 learned value across the behavior.

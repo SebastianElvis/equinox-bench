@@ -14,9 +14,12 @@ operation and the about-to-start signal.
 
 ## State
 
-`V3` maps each oplog-applier type to `INIT`, `UPDATED`, or
-`COMMITTED`. `V1` is `ONGOING` or `COMMITTED`. `V5` is
-`RESTORE_START`, `SNAPSHOT_ADVANCED`, `DONE_OK`, or `KILLED`.
+`V3` is a record with exactly two fields, one for each oplog-applier type.
+The field `"RangeDeletionDeleteOp"` holds the state of the range-delete
+operation applier. The field `"RangeDeletionAboutToStartSignal"` holds the
+state of the about-to-start signal applier. Each field holds `"INIT"`,
+`"UPDATED"`, or `"COMMITTED"`. `V1` is `"ONGOING"` or `"COMMITTED"`. `V5` is
+`"RESTORE_START"`, `"SNAPSHOT_ADVANCED"`, `"DONE_OK"`, or `"KILLED"`.
 `V4` is the set of documents visible to the query.
 `V6` records whether the query may still use its protected
 range. `V2` is the document set seen by an operation after it
