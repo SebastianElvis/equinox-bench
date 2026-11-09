@@ -171,6 +171,8 @@ def execute(
     # point and must not count against the wall-clock budget.
     duration = time.monotonic() - started
     finished_wall = datetime.now(UTC)
+    if termination_reason == "completed" and tracker.output_limited:
+        termination_reason = "output_token_limit"
     if termination_reason == "completed" and (
         exit_code != 0 or tracker.failed or not tracker.completed
     ):

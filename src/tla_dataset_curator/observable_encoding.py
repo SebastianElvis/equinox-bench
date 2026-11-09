@@ -19,6 +19,7 @@ benchmark score.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import tempfile
@@ -188,6 +189,7 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
     record: dict = {
         "task": task_root.name,
         "task_digest": directory_digest(task_root),
+        "prompt_sha256": hashlib.sha256((task_root / PROMPT).read_bytes()).hexdigest(),
         "unnamed_aliases": sorted(
             alias for alias in interface.variables if not _mentions(body, alias)
         )

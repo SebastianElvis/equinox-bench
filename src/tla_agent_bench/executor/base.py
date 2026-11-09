@@ -40,7 +40,7 @@ OFFICIAL_CPUS = 8
 OFFICIAL_MEMORY_GB = 16
 
 LIMIT_TERMINATIONS = frozenset(
-    {"wall_time_limit", "token_limit", "tool_call_limit"}
+    {"wall_time_limit", "token_limit", "tool_call_limit", "output_token_limit"}
 )
 
 
@@ -121,6 +121,9 @@ class UsageTracker(ABC):
         self.usage_verified = False
         self.completed = False
         self.failed = False
+        #: True when the provider stopped one response at its output cap. The
+        #: agent produced that response, so the attempt ends at a limit.
+        self.output_limited = False
 
     @property
     def tool_calls(self) -> int:
