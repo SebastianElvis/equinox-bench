@@ -137,6 +137,7 @@ def derive_symbolic_constant_bindings(
     source_module: Module,
     candidate_module: Module,
     source_texts: Sequence[str],
+    candidate_texts: Sequence[str],
 ) -> dict[str, str]:
     """Return the interface-named string constants that the candidate defines.
 
@@ -149,6 +150,12 @@ def derive_symbolic_constant_bindings(
     and exactly one pinned module text defines it as one string literal. A
     number, a set, or an expression stays the candidate's own definition, so
     the binding cannot hide a protocol difference.
+
+    The candidate must also define the alias as one string literal, so the
+    alias is a label in both specifications. A candidate that gives the alias
+    another meaning keeps its own definition. A candidate literal that equals
+    another source label also keeps its definition, because the two aliases
+    may only have swapped names.
     """
 
     source_nullary = {
@@ -167,6 +174,21 @@ def derive_symbolic_constant_bindings(
         *contract.exported_operator_substitutions,
         *contract.config_model_values,
     }
+
+    def literal_definitions(name: str, texts: Sequence[str]) -> list[str]:
+        pattern = re.compile(
+            rf"^[ \t]*{re.escape(name)}[ \t]*==[ \t]*"
+            rf"({_STRING_LITERAL.pattern})[ \t]*(?:\\\*.*)?$",
+            re.MULTILINE,
+        )
+        return [match.group(1) for text in texts for match in pattern.finditer(text)]
+
+    source_values: dict[str, str] = {}
+    for source_name, alias in sorted(contract.source_operators.items()):
+        values = literal_definitions(source_name, source_texts)
+        if len(values) == 1:
+            source_values[alias] = values[0]
+    labels = set(source_values.values())
     bindings: dict[str, str] = {}
     for source_name, alias in sorted(contract.source_operators.items()):
         if (
@@ -175,18 +197,14 @@ def derive_symbolic_constant_bindings(
             or alias in occupied
         ):
             continue
-        pattern = re.compile(
-            rf"^[ \t]*{re.escape(source_name)}[ \t]*==[ \t]*"
-            rf"({_STRING_LITERAL.pattern})[ \t]*(?:\\\*.*)?$",
-            re.MULTILINE,
-        )
-        values = [
-            match.group(1)
-            for text in source_texts
-            for match in pattern.finditer(text)
-        ]
-        if len(values) == 1:
-            bindings[alias] = values[0]
+        candidate_values = literal_definitions(alias, candidate_texts)
+        if (
+            alias in source_values
+            and len(candidate_values) == 1
+            and candidate_values[0] != source_values[alias]
+            and candidate_values[0] not in labels
+        ):
+            bindings[alias] = source_values[alias]
     return bindings
 
 
@@ -2699,6 +2717,9 @@ def evaluate_task_behavior(
         candidate_module=wrapper_root_module,
         source_texts=[
             path.read_text(encoding="utf-8") for path, _ in module_files
+        ],
+        candidate_texts=[
+            path.read_text(encoding="utf-8") for path, _ in wrapper_modules
         ],
     )
     if symbolic_bindings:

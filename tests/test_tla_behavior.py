@@ -2054,9 +2054,39 @@ def test_symbolic_bindings_take_only_single_string_literals() -> None:
             'TWICE == "a"\n',
             'TWICE == "b"\n',
         ],
+        candidate_texts=[
+            'O1 == "unknown"\nO2 == "two"\nO3 == {O1}\nO4 == "a"\n'
+        ],
     )
 
     assert bindings == {"O1": '"UNKNOWN"'}
+
+
+def test_symbolic_bindings_keep_a_candidate_meaning() -> None:
+    """A candidate keeps an alias that it does not define as a new label.
+
+    An alias that the candidate uses for another expression, or whose literal
+    is another source label, keeps the candidate definition.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="Protocol",
+        variables=["state"],
+        source_operators={"WHITE": "O1", "BLACK": "O2", "NONE": "O3"},
+    )
+    bindings = derive_symbolic_constant_bindings(
+        contract,
+        source_module=Module(
+            name="Protocol", definitions=_nullary("WHITE", "BLACK", "NONE")
+        ),
+        candidate_module=Module(
+            name="Solution", definitions=_nullary("O1", "O2", "O3")
+        ),
+        source_texts=['WHITE == "white"\nBLACK == "black"\nNONE == "none"\n'],
+        candidate_texts=['O1 == "black"\nO2 == "white"\nO3 == <<state>>\n'],
+    )
+
+    assert bindings == {}
 
 
 def test_symbolic_bindings_skip_an_undefined_candidate_alias() -> None:
@@ -2065,6 +2095,7 @@ def test_symbolic_bindings_skip_an_undefined_candidate_alias() -> None:
         source_module=Module(name="Protocol", definitions=_nullary("UNKNOWN")),
         candidate_module=Module(name="Solution"),
         source_texts=['UNKNOWN == "UNKNOWN"\n'],
+        candidate_texts=[],
     )
 
     assert bindings == {}
