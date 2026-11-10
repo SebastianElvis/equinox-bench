@@ -35,6 +35,8 @@ class OpenCodeUsageTracker(UsageTracker):
             )
             self.usage_verified = True
         reason = part.get("reason")
+        if reason == "length":
+            self.output_limited = True
         if reason not in {"stop", "tool-calls"}:
             self.failed = True
         elif reason == "stop":

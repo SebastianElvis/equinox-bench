@@ -421,3 +421,18 @@ def test_claude_output_cap_marks_an_output_limited_attempt() -> None:
 
     assert tracker.output_limited
     assert not tracker.completed
+
+
+def test_opencode_length_stop_marks_an_output_limited_attempt() -> None:
+    tracker = OpenCodeExecutor().new_tracker()
+    tracker.consume(
+        json.dumps(
+            {
+                "type": "step_finish",
+                "part": {"reason": "length", "tokens": {"output": 131072}},
+            }
+        )
+    )
+
+    assert tracker.output_limited
+    assert tracker.failed
