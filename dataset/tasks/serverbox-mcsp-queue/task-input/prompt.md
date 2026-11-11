@@ -15,18 +15,66 @@ consumer to observe.
 
 ## State
 
-`V5` is a sequence of block records. Each block stores its data, write,
-read, and flush indexes, and an optional pending value. `V6` is the
-separately maintained number of visible queued items. `V2` is the mutex
-ownership count.
+`V5` is a sequence of block records. Each block in `V5` is a record with
+exactly the fields `"data"`, `"write_idx"`, `"read_idx"`, `"flush_idx"`, and
+`"pending"`.
 
-`V4` records the producer phase. `V3` counts values
-written but not yet published. `V8` and `V7` count sent and
-received values. `V1` maps each consumer to its phase, current block,
-and optional saved read index.
+- The `"data"` field is a sequence of `BlockSize` plus one entries. Each entry
+  is `NULL`, `GARBAGE`, or a sent value.
+- The `"write_idx"` field holds the index of the next entry that the producer
+  writes.
+- The `"read_idx"` field holds the index of the next entry that a consumer
+  claims.
+- The `"flush_idx"` field holds the index of the `NULL` entry that ends the
+  data visible to consumers.
+- The `"pending"` field holds the first unpublished pending value, or `NULL`
+  when the block has no pending value.
+
+An empty block has `"write_idx"`, `"read_idx"`, and `"flush_idx"` equal to 1
+and `"pending"` equal to `NULL`. Its first data entry is `NULL`, and every
+other data entry is `GARBAGE`. The producer writes the new value of `V8` as
+each sent value, so the sent values are 1 through `Count`.
+
+`V6` is the separately maintained number of visible queued items. `V2` is the
+mutex ownership count.
+
+`V4` records the producer phase as one of these strings:
+
+- `"idle"`: the producer runs no multi-phase operation.
+- `"push_prepare"`: a normal push has incremented `V6` and must write the new
+  `NULL` boundary.
+- `"push_end"`: a normal push must write the value and advance the write and
+  flush indexes.
+- `"flush_block_do"`: a flush has moved the pending count into `V6` and must
+  write the new `NULL` boundary.
+- `"flush_block_end"`: a flush must publish the pending value, move the
+  flush index to the write index, and clear the `"pending"` field.
+- `"push_next_block_locked"`: the producer holds the mutex and must append a
+  new block.
+- `"push_next_block_unlock"`: the producer has appended a block and must
+  release the mutex.
+
+`V3` counts values written but not yet published. `V8` and `V7` count sent
+and received values.
+
+`V1` maps each consumer to a record with exactly the fields `"state"`,
+`"block_idx"`, and `"read_idx"`. The `"block_idx"` field holds the index in
+`V5` of the current block of the consumer. The `"read_idx"` field holds the
+saved read index, or `NULL` when the consumer has no saved read index. The
+`"state"` field holds one of these strings:
+
+- `"idle"`: the consumer runs no multi-phase operation.
+- `"pop_check_value"`: the consumer has saved the block read index and must
+  check the indexed value.
+- `"pop_check_idx"`: the consumer has seen a non-`NULL` value and must try
+  to claim it.
+- `"next_block_locked"`: the consumer holds the mutex and must move to the
+  next block when it exists.
+- `"next_block_unlock"`: the consumer must release the mutex.
 
 Initially there is one empty block, all counters are zero, the mutex is free,
-the producer is idle, and every consumer is idle at the first block.
+the producer is `"idle"`, and every consumer is `"idle"` at block 1 with
+`"read_idx"` equal to `NULL`.
 
 ## Communication
 

@@ -2,20 +2,48 @@
 
 ## Model
 
-Model the TiKV Percolator protocol with collapseable rollback records. Finite
-keys and clients are given, each client has one primary, and a monotone
-timestamp service allocates unique start and commit timestamps.
+Model a lock-based two-phase-commit transaction protocol over a multi-version
+key-value store, with collapsible rollback records. Finite keys and clients
+are given, each client has one primary, and a monotone timestamp service
+allocates unique start and commit timestamps.
 
 ## State
 
 `V1`, `V2`, and `V3` map each client to its keys, lifecycle state, and
-timestamps. The key record contains its configured primary, all other keys as
-secondaries, and all keys as pending. `V4`, `V6`, and `V8` map each key to its
-provisional versions, lock set, and ordered write history. A write record has
-commit timestamp, type `"write"`, start timestamp, and deletion flag. A
-rollback has its start timestamp as `ts`, type `"rollback"`, and a deletion
-flag. `V5` and `V7` map each key to its greatest read timestamp and
-snapshot-isolation flag. `V9` is the next timestamp.
+timestamps. Each value in `V1` is a record with fields `"primary"`,
+`"secondary"`, and `"pending"`. The `"primary"` field holds the configured
+primary key. The `"secondary"` field holds the set of all other keys. The
+`"pending"` field holds the set of keys that the client has not yet locked;
+it initially holds all keys. Each value in `V3` is a record with fields
+`"start_ts"` and `"commit_ts"`.
+
+`V2` maps each client to one of six string values:
+
+- `"init"`: the client has no start timestamp yet.
+- `"working"`: `A6(c)` allocated the start timestamp. The client can read
+  keys, clean stale locks, or enter prewrite (`A4(c)`).
+- `"prewriting"`: the client locks pending keys (`A5(c)`).
+- `"committing"`: the client locked all keys and allocated the commit
+  timestamp. It waits to commit the primary (`A3(c)`).
+- `"committed"`: the client committed the primary.
+- `"aborted"`: `A1(c)` stopped the client.
+
+`V4`, `V6`, and `V8` map each key to its provisional versions, lock set, and
+ordered write history. Each provisional version in `V4` is a record with the
+single field `"ts"`, which holds the transaction start timestamp. Each lock
+in `V6` is a record with fields `"ts"` and `"primary"`. The `"ts"` field holds
+the transaction start timestamp, and the `"primary"` field holds the primary
+key of the transaction.
+
+Each element of `V8` is a write record or a rollback record. A write record
+has fields `"ts"`, `"type"`, `"start_ts"`, and `"is_deleted"`. Its `"ts"`
+field holds the commit timestamp, its `"type"` field is `"write"`, its
+`"start_ts"` field holds the start timestamp, and its `"is_deleted"` field is
+the deletion flag. A rollback record has fields `"ts"`, `"type"`, and
+`"is_deleted"`. Its `"ts"` field holds the start timestamp of the rolled-back
+transaction, its `"type"` field is `"rollback"`, and its `"is_deleted"` field
+is the deletion flag. `V5` and `V7` map each key to its greatest read
+timestamp and snapshot-isolation flag. `V9` is the next timestamp.
 
 Initially `V9` is zero, all clients are in `"init"`, all timestamps are zero,
 and every key history, lock set, and provisional-data set is empty. Every read
@@ -23,7 +51,7 @@ timestamp is zero, and every snapshot-isolation flag is true.
 
 ## Communication
 
-Operations are atomic shared-state abstractions of TiKV RPCs. A stopped client
+Operations are atomic shared-state abstractions of storage-server requests. A stopped client
 may leave locks and provisional data. Later reads or writes clean them through
 the primary-lock protocol.
 
@@ -43,7 +71,9 @@ the primary-lock protocol.
   logically deletes that record only when the record is a rollback.
 - If a deleted rollback already has the same timestamp, the source update
   keeps that record and reconstructs every other record with its `ts`, type,
-  and a false deletion flag.
+  and a false deletion flag. A reconstructed record has only the fields
+  `"ts"`, `"type"`, and `"is_deleted"`, so a reconstructed write record has no
+  `"start_ts"` field. The update appends no new record in this case.
 - Reads and lock cleanup ignore logically deleted rollbacks but preserve
   visible committed-version ordering.
 - Secondary resolution follows the primary: commit if a primary write exists,

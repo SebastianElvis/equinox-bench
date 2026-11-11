@@ -21,6 +21,14 @@ to best-effort broadcast and delivered bags. `V5` is chosen initially as any
 subset of processes and then remains fixed. `V9` generates identifiers. `V8`
 records the identifiers already handled by each process.
 
+Each bag maps each item that it contains to the positive number of copies of
+that item. Each item in a `V2`, `V3`, or `V10` bag is a record with exactly
+the fields `"mid"` and `"msg"`. The `"mid"` field holds the numeric
+identifier. The `"msg"` field holds the application message. Each item in a
+`V11` bag is a record with exactly the fields `"rcv"` and `"msg"`. The
+`"rcv"` field holds the receiver process. The `"msg"` field holds the
+identified record with fields `"mid"` and `"msg"`.
+
 Initially no message has been requested or delivered, every bag is empty, all
 messages are available, the next identifier is zero, and no identifier has
 been handled.
@@ -30,7 +38,10 @@ been handled.
 The best-effort layer converts each broadcast bag item into one addressed
 network item per process. The correct network fairly transfers traffic only
 when both sender and receiver are correct. A separate network action can
-transfer traffic when either endpoint is incorrect. Receiving moves an item
+transfer traffic when either endpoint is incorrect. A transfer removes one copy
+of an addressed item from the outbox bag of the sender. It adds the
+identified record in the `"msg"` field of that item to the network-delivered
+bag of the process in the `"rcv"` field. Receiving moves one copy of an item
 from the network-delivered bag to the best-effort-delivered bag.
 
 ## Transitions
@@ -41,8 +52,10 @@ messages already delivered at that process as causal predecessors.
 
 `A5(self)` removes one local request, delivers it locally,
 allocates a fresh identifier, records that identifier locally, and sends it to
-best-effort broadcast. `A6(self)` handles one unseen identifier,
-delivers its application message, and rebroadcasts it.
+best-effort broadcast. `A6(self)` takes one item with an unseen identifier
+from the local best-effort-delivered bag. It removes one copy of that item,
+records the identifier locally, delivers its application message, and
+rebroadcasts the same item.
 
 `A3(self)` creates addressed network items for every process.
 `A4(self)` moves one received network message into the

@@ -23,12 +23,63 @@ and `V8` counts task signals sent but not consumed. Initially all
 tasks are free and pending with count zero, threads are idle, queues and
 waiting set are empty, flags are false, and the signal count is zero.
 
+Each task record in `V7` has exactly the fields `"status"`, `"do_wait"`, and
+`"exec_count"`. The `"status"` field is one of these strings:
+
+- `"pending"`: the task is free or posted and has no wakeup or signal.
+- `"waiting"`: the scheduler role put the task in the delayed set `V10`.
+- `"ready"`: a wakeup or the scheduler role made the task ready to run.
+- `"signaled"`: a task signal arrived and a worker has not consumed it.
+
+The `"do_wait"` field holds the wait choice of the last post. It is `FALSE`
+initially, a Boolean after a post, and `NULL` after an execution. The
+`"exec_count"` field holds the number of completed executions of the task.
+
+Each thread record in `V9` and `V11` has exactly the fields `"state"` and
+`"task_id"`. The `"task_id"` field holds the local task identifier or
+`NULL`. A new thread record has state `"idle"` and task identifier `NULL`.
+
+The `"state"` field of a user thread record in `V9` is one of these strings:
+
+- `"idle"`: the user thread is free for a post, a wakeup, or a signal.
+- `"push_front"`: `A8` or `A7` found the task waiting and stored its
+  identifier. The next step of the `A6` family appends that task to `V1`.
+- `"push_front_signal"`: a push found `V1` empty. The next step of the `A6`
+  family sets `V2` and resets the thread record to a new record.
+
+A post from `A5` sets `"do_wait"` and appends the task to `V1` in one step. A
+push onto a nonempty `V1` resets the thread record to a new record. A wakeup
+or signal on a task that is not waiting leaves the user thread `"idle"`.
+
+The `"state"` field of a worker thread record in `V11` is one of these
+strings:
+
+- `"idle"`: the worker is between rounds and can try for the scheduler role.
+- `"sched_check_waiting"`: `O17` took the role, or `O22` retried. `O16` is
+  next.
+- `"sched_check_front"`: `O16` found front work. `O15` is next.
+- `"sched_wait_front"`: `O16` found `V1` empty, or `O15` consumed the last
+  front item. `O21` is next.
+- `"sched_wait_front_signal"`: `O21` found `V5` empty. `O22` is next.
+- `"sched_exit"`: `O21` found ready work. `O18` is next.
+- `"sched_signal_ready"`: `O18` released the role. `O19` is next.
+- `"worker_execute"`: `O41`, `O19`, or `O42` put the worker in the execution
+  loop. `O43` is next.
+- `"worker_execute_one"`: `O43` took the head of `V5` into `"task_id"`. `O42`
+  is next.
+- `"worker_wait"`: `O43` found `V5` empty. `O44` is next and returns the
+  worker to `"idle"`.
+
+`O16` keeps the state `"sched_check_waiting"` when it processes an expired
+waiting task. `O15` keeps the state `"sched_check_front"` when more front
+items remain.
+
 ## Shared-memory interaction
 
-Task records have `status`, `do_wait`, and `exec_count`; thread records have
-`state` and `task_id`. The `Set` and `Arr` helper families update record fields
-and sequence or function entries. `O29`, `O45`, and
-`O39` construct initial records. `O14` provides symmetry
+Task records and thread records have the fields given in the State section.
+Helper operators `O23` through `O27` update one record field. Helper
+operators `O1` through `O12` read or update sequence or function entries.
+`O29`, `O45`, and `O39` construct initial records. `O14` provides symmetry
 permutations.
 
 Task status is atomically changed among pending, waiting, ready, and signaled.
@@ -60,8 +111,9 @@ ready work; `O22` consumes a wake condition and retries.
 `O43` takes the ready-queue head or waits.
 `O44` consumes a ready notification and retries role election.
 `O42` executes its local task, consumes a pending task signal,
-increments the execution count, resets the task, returns it to `V6`,
-and continues as a worker. `A9(wid)` combines these phases.
+increments the execution count, sets the status to `"pending"` and
+`"do_wait"` to `NULL`, returns the task to `V6`, clears its local task
+identifier, and continues as a worker. `A9(wid)` combines these phases.
 `A1`, `A2`, and `Next` select a participant action.
 
 ## Faults

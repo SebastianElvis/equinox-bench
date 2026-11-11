@@ -2,21 +2,27 @@
 
 ## Model
 
-Model a bounded completion registry, an io_uring submitted counter, reusable
+Model a bounded completion registry, a kernel submission-ring counter, reusable
 request slots, zero-copy buffer lifetime, and connection teardown/reconnect.
 `Ids` is the finite reusable slot set. `MaxInflight` bounds simultaneous live
 registry entries and `MaxOps` bounds all issues across slot reuse.
 
 ## State
 
-`V2` is Connecting, Handshaking, Established, TearingDown, or Down. For each
-id, `V11` is Unused, Issued, Completed, or Failed; `V7` is None, Zc, or
-NonZc; `V3` counts zero through two completions; `V9` records delivery
+`V2` is one of the strings `"Connecting"`, `"Handshaking"`, `"Established"`,
+`"TearingDown"`, or `"Down"`; each value names the connection phase of the
+same name. For each id, `V11` is one of the strings `"Unused"`, `"Issued"`,
+`"Completed"`, or `"Failed"`, which name the slot status. For each id, `V7`
+is one of the strings `"None"`, `"Zc"`, or `"NonZc"`. `"None"` marks a slot
+with no operation kind yet, `"Zc"` marks a zero-copy send, and `"NonZc"`
+marks an ordinary operation; `V3` counts zero through two completions; `V9` records delivery
 of the result; `V1` records buffer ownership; and `V4` is the reuse
 generation. `V5` is the registry live counter, `V6` is the total
 issue count, `V10` is the kernel submitted counter, and `V8`
-contains id/generation records for zero-copy notifications still owed after
-failure.
+contains one record for each zero-copy notification still owed after
+failure. Each record in `V8` has exactly the fields `"id"` and `"gen"`.
+The `"id"` field holds the failed slot id. The `"gen"` field holds the
+generation of that slot at the failure.
 
 Initially the connection is Connecting, all slots are unused at generation
 zero, every Boolean is false, and every counter and set is empty.
@@ -49,8 +55,9 @@ old generation.
   record to `V8` and leaves the ring counter unchanged; every other
   failure decrements the ring counter.
 - `A5(lc)` removes one recorded stale notification and decrements only
-  `V10`. `A11(i)` resets a completed or failed slot to Unused and
-  increments its generation without changing either live counter.
+  `V10`. `A11(i)` resets a completed or failed slot to `"Unused"` with kind
+  `"None"`, zero completions, and both Booleans false. It increments the
+  slot generation and changes neither live counter.
 
 ## Faults
 

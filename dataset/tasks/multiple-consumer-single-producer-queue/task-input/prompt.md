@@ -18,8 +18,58 @@ read index.
 `V6` separately tracks visible items. `V2` is the rare block-list
 mutex count. `V1` maps ids to consumer records.
 
-Initially there is one empty block, all counts are zero, the producer and every
-consumer are idle, and consumers point to the first block.
+Each block in `V5` is a record with exactly the fields `"data"`,
+`"write_idx"`, `"read_idx"`, `"flush_idx"`, and `"pending"`. The `"data"`
+field is a sequence of `BlockSize` plus one entries. Each entry holds an item
+number, `NULL`, or `GARBAGE`. The `"write_idx"` field holds the next data
+position that the producer writes. The `"read_idx"` field holds the shared
+read position of the consumers. The `"flush_idx"` field holds the data
+position of the null sentinel that separates visible items from the pending
+batch. The `"pending"` field holds the first item of the pending batch, or
+`NULL` when the block has no pending batch. A block is full when its
+`"write_idx"` equals `BlockSize` plus one.
+
+A new block has all three indices equal to 1 and `"pending"` equal to
+`NULL`. Its first data entry is `NULL` and every other data entry is
+`GARBAGE`.
+
+Each consumer record in `V1` has exactly the fields `"state"`,
+`"block_idx"`, and `"read_idx"`. The `"state"` field holds the consumer
+lifecycle state. The `"block_idx"` field holds the position in `V5` of the
+current block. The `"read_idx"` field holds the tentative read index, or
+`NULL` when the consumer has no snapshot.
+
+`V4` is one of these strings:
+
+- `"idle"`: the producer is between operations.
+- `"push_prepare"`: `A23` incremented the visible size, and `A22` is next.
+- `"push_end"`: `A22` prepared the null sentinel, and `A12` is next.
+- `"flush_block_do"`: `A16` made the pending count visible, and `A14` is
+  next.
+- `"flush_block_end"`: `A14` moved the sentinel, and `A15` is next.
+- `"push_next_block_locked"`: `A19` acquired the lock, and `A18` is next.
+- `"push_next_block_unlock"`: `A18` appended a fresh block, and `A20` is
+  next.
+
+`A12`, `A15`, and `A20` return `V4` to `"idle"`. `A21` requires and keeps
+`"idle"`.
+
+The `"state"` field of a consumer record is one of these strings:
+
+- `"idle"`: the consumer is between operations.
+- `"pop_check_value"`: `A9(i)` took the read index snapshot, and `A4(i)` is
+  next.
+- `"pop_check_idx"`: `A4(i)` found a value, and `A3(i)` is next.
+- `"next_block_locked"`: `A7(i)` acquired the lock, and `A6(i)` is next.
+- `"next_block_unlock"`: `A6(i)` finished the block advance, and `A8(i)` is
+  next.
+
+`A4(i)` on a null sentinel, `A3(i)`, and `A8(i)` return the consumer to
+`"idle"`. `A4(i)` on a null sentinel and `A3(i)` also set the consumer
+`"read_idx"` to `NULL`.
+
+Initially there is one new block, all counts are zero, `V4` is `"idle"`, and
+every consumer has state `"idle"`, block index 1, and read index `NULL`.
 
 ## Shared-memory interaction
 

@@ -17,6 +17,57 @@ that no intermediate wakeup state can race with task deletion.
 to its status, wait choice, and execution count. `V11` and
 `V9` map thread identifiers to their control phases and current task.
 
+Each value in `V7` is a record with fields `"status"`, `"do_wait"`, and
+`"exec_count"`. The `"status"` field holds one of four string values:
+
+- `"pending"`: the task is not ready and not waiting. Every task starts in
+  this status and returns to it after each execution.
+- `"waiting"`: the scheduler role put the task in `V10` to wait for its
+  deadline.
+- `"ready"`: the task can execute. The scheduler role or a user wakeup sets
+  this status.
+- `"signaled"`: a user signaled the task. This status is stronger than
+  `"ready"` and also lets the task execute.
+
+The `"do_wait"` field holds the wait choice. It is `FALSE` initially. A user
+sets it to `TRUE` or `FALSE` when the user posts the task. A worker sets it to
+`NULL` after it executes the task. The `"exec_count"` field holds the number
+of completed executions. It is 0 initially.
+
+Each value in `V9` and `V11` is a record with fields `"state"` and
+`"task_id"`. The `"task_id"` field holds the current task of the thread, or
+`NULL` when the thread has no current task. The `"state"` field of a user
+thread in `V9` holds one of three string values:
+
+- `"idle"`: the user thread has no operation in progress.
+- `"push_front"`: the user thread changed the status of a waiting task and
+  must still push that task to `V1` (`A6(uid)`).
+- `"push_front_signal"`: the user thread pushed a task to an empty `V1` and
+  must still raise the front signal (`A6(uid)`).
+
+The `"state"` field of a worker thread in `V11` holds one of ten string
+values. The worker holds the scheduler role in every value from
+`"sched_check_waiting"` to `"sched_exit"`:
+
+- `"idle"`: the worker has no role. It can take the scheduler role or enter
+  worker mode.
+- `"sched_check_waiting"`: the worker expires one waiting task, or moves on
+  to the front queue.
+- `"sched_check_front"`: the worker pops tasks from `V1`.
+- `"sched_wait_front"`: the worker checks whether `V5` is empty. If `V5` is
+  empty, the worker waits for the front signal. Otherwise, it releases the
+  role.
+- `"sched_wait_front_signal"`: the worker waits for the front signal or for a
+  nonempty `V10`, then consumes the front signal.
+- `"sched_exit"`: the worker releases the scheduler role.
+- `"sched_signal_ready"`: the worker raises the ready signal after it
+  releases the role.
+- `"worker_execute"`: the worker polls `V5` for a task.
+- `"worker_wait"`: `V5` was empty. The worker waits for the ready signal,
+  consumes it, and returns to `"idle"`.
+- `"worker_execute_one"`: the worker executes the task in its `"task_id"`
+  field.
+
 `V1` is the multi-producer, single-consumer queue from users to the
 scheduler role. `V5` is the single-producer, multi-consumer queue from
 the scheduler role to workers. `V10` is the scheduler-owned set of

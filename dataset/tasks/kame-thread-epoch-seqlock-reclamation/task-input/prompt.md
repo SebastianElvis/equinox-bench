@@ -17,7 +17,13 @@ counter. Each claimed unit atomically stores a base offset and epoch.
 `V2` and `V12` are per-unit pair-atomic metadata fields. At each chunk
 base, `V14`, `V3`, and `V4` describe the chunk.
 `V13` is each thread's allocation counter and `V1` ghosts the
-epoch owning a live slot. `V15` is the thread control state.
+epoch owning a live slot. `V15` is the thread control state. `V15` maps each
+thread to one of four string values. The value `"idle"` means that the thread
+has no deallocation in flight. The value `"d_loadmeta"` means that the thread
+waits to snapshot the selected unit's metadata pair (`A2(t)`). The value
+`"d_loadpal"` means that the thread waits to snapshot the base header
+(`A3(t)`). The value `"d_resolve"` means that the thread waits to reread the
+unit epoch and resolve the lookup (`A4(t)`).
 
 For an in-flight deallocation, `V11`, `V7`, `V8`,
 `V9`, `V5`, `V10`, and `V6` are per-thread saved

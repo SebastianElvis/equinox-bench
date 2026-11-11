@@ -11,7 +11,10 @@ contains every lower natural number for each index it contains.
 
 Expose `V1`, `V3`, and `V2`. `V1` is the current set of correct nodes.
 `V3` maps every node to its current log index. `V2` is a set of published
-log-index reports. Each report has tag `LI`, a source node, and a log index.
+log-index reports. Each report in `V2` is a record with exactly the fields
+`"t"`, `"src"`, and `"li"`. The `"t"` field holds the tag string `"LI"`. The
+`"src"` field holds the publishing node. The `"li"` field holds the log index
+of that node when it publishes.
 
 Initially every node is correct, every node is at index zero, and there are no
 reports.
