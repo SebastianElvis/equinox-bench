@@ -101,10 +101,20 @@ def _mentions(body: str, word: str) -> bool:
     return re.search(rf"(?<![A-Za-z0-9_]){re.escape(word)}(?![A-Za-z0-9_])", body) is not None
 
 
+def source_texts(task_root: Path, task: TaskSpec) -> list[str]:
+    """Return the pinned root module and every module that it reaches."""
+
+    root = task_root / "upstream" / task.source_record.root
+    return [
+        root.read_text(encoding="utf-8"),
+        *source_closure_module_texts(task, task_root),
+    ]
+
+
 def bound_literals(task_root: Path, task: TaskSpec, contract) -> dict[str, str]:
     """Return each source literal that an alias-named constant defines."""
 
-    texts = source_closure_module_texts(task, task_root)
+    texts = source_texts(task_root, task)
     bound: dict[str, str] = {}
     for source_name, alias in contract.source_operators.items():
         pattern = re.compile(
@@ -203,7 +213,7 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
         # The finite graph exceeded its budget. The source text then gives an
         # upper bound: it lists every literal and field that any value can
         # hold, including values of hidden variables.
-        for text in source_closure_module_texts(task, task_root):
+        for text in source_texts(task_root, task):
             code = strip_comments(text)
             for literal in _STRING_LITERAL.findall(code):
                 # A message with spaces is an assertion or print text, not a
