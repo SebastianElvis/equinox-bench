@@ -95,8 +95,10 @@ Gates 4 and 5 compare the observable variables by value. A prompt can name a
 state label only through an interface alias, such as `O12`, and leave its
 spelling open. When the source defines that alias as one string literal, both
 comparisons bind the candidate's definition of the alias to the source
-literal. The candidate must still define the alias, and it must still use it
-where the protocol uses the label. The binding covers only a single string
+literal. The binding applies only when the candidate also defines the alias as
+one string literal, and that literal is not another source label. A candidate
+that gives the alias another meaning keeps its own definition, and two aliases
+that only swap names keep their definitions. The binding covers only a single string
 literal, so a number, a set, or an expression stays the candidate's own
 definition. The behavior record lists every binding in
 `contract.symbolic_constant_bindings`.
