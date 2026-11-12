@@ -57,8 +57,9 @@ Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3 to \OpusPassAtK\% for Cl
 Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
 Success also concentrates on a shared set: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
 Repeated attempts by one agent rarely solve the failed tasks.
-We run \RQThreeConfirmationAttempts{} new attempts with Codex + GPT-5.6 Sol on each selected task that it failed in the baseline experiment.
+We run \RQThreeConfirmationAttempts{} new attempts with Codex + GPT-5.6 Sol on each selected task that it failed in the first campaign.
 The agent solves only \RQThreeRecoveredTasks{} task across these \RQThreeConfirmationRuns{} attempts.
+With the revised prompts, the agent solves \RQThreeMainSolvedTasks{} of these tasks in the main campaign, so a prompt defect explains part of these failures.
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other researchers can reproduce and extend the study.
 
@@ -68,6 +69,6 @@ First, execution is necessary but not sufficient for successful formalisation.
 An executable, nontrivial specification is weak evidence of a correct formalisation.
 Second, different agents solve similar sets of tasks.
 They succeed and fail on substantially overlapping task sets.
-Third, more attempts rarely resolve modelling errors.
+Third, more attempts rarely resolve a persistent failure.
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further attempts per task.
 These findings show a capability gap for frontier AI agents in protocol formalisation.

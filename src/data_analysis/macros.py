@@ -1535,6 +1535,26 @@ def generate(
     )
 
     lines.extend(_rq3_repeat_macros(rq3_repeat))
+    # RQ3 keeps the earlier prompts. Count the RQ3 tasks that the same agent
+    # now solves in the main campaign with the revised prompts.
+    rq3_tasks = {
+        str(_mapping(row, "RQ3 task")["task"])
+        for row in _list(rq3_repeat.get("tasks"), "RQ3 tasks")
+    }
+    lines.append(
+        _macro(
+            "RQThreeMainSolvedTasks",
+            len(
+                {
+                    str(row.get("task"))
+                    for row in run_rows
+                    if row.get("model") == "gpt-5.6-sol"
+                    and str(row.get("task")) in rq3_tasks
+                    and _official_pass(row)
+                }
+            ),
+        )
+    )
     if encoding_audit is not None:
         lines.extend(_encoding_macros(encoding_audit))
 

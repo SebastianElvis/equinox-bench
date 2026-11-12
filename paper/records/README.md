@@ -20,6 +20,16 @@ Raw repository commit
 [`1429ff8a`](https://github.com/SebastianElvis/equinox-experimental-results/commit/1429ff8a3f8f356fd3eab417b0624b23a684dd8b)
 binds the OpenCode + GLM-5.3 record to its final campaign root.
 
+The observable-encoding check then revised the prompts of 56 tasks. Every
+agent made new attempts on these tasks, and the other attempts come from the
+campaign above. The evaluator image
+`tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07`
+scored every attempt again. The controls for the 13 tasks of the second
+revision round were calibrated again and merged into the control records. The
+raw repository does not yet hold these local result roots. RQ3 keeps its
+first-campaign prompts; `rq3-repeat-plan.json` binds only the new evaluator
+image.
+
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the
 experiment did not use. The paper analysis ignores those fields when a public

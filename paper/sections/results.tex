@@ -78,6 +78,9 @@ Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful att
 The confirmation experiment tests whether these failures persist across new attempts.
 Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation attempt.
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
+These attempts use the first-campaign prompts.
+With the revised prompts, the agent solves \RQThreeMainSolvedTasks{} of these tasks in the main campaign.
+A persistent failure can therefore come from a prompt defect, not only from a modelling error.
 
 \textbf{Almost every output that reaches the behaviour checks allows extra behaviour.}
 In the confirmation experiment, \RQThreeEquivalenceRuns{} attempts pass G1--G3 and reach the behaviour checks.
@@ -85,9 +88,10 @@ The remaining attempts include \RQThreeInvalidSubmissions{} invalid submissions,
 Of the attempts that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
 Among these failures, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
-Appendix~\ref{sec:appendix-rq3} reports these results by the stability of the first failed check in the baseline experiment.
+Appendix~\ref{sec:appendix-rq3} reports these results by the stability of the first failed check in the first campaign.
 
 \textbf{RQ3 answer.}
 Repeated attempts rarely solve the failed tasks: the agent solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks with \RQThreeConfirmationAttempts{} new attempts per task.
 Sampling variance in this experiment therefore does not fully explain the measured limit.
+The revised prompts let the agent solve \RQThreeMainSolvedTasks{} of these tasks, so the experiment does not separate agent capability from prompt defects.
 This result applies only to this experiment and one agent.
