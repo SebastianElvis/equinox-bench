@@ -221,8 +221,8 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
                 if not re.search(r"\s", literal):
                     literals.setdefault(literal, set()).add("source text")
             for match in _RECORD_FIELD.finditer(code):
-                # `[x \in S |-> e]` builds a function over S; S is no field.
-                if re.search(r"\\in\s*$", code[: match.start()]):
+                # `[x \in DOMAIN s |-> e]` builds a function; s is no field.
+                if re.search(r"\[[^\[\]|]*\\in[^\[\]|]*$", code[: match.start()]):
                     continue
                 fields.setdefault(match.group(1), set()).add("source text")
     else:
