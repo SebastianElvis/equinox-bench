@@ -166,6 +166,28 @@ def scan_state_dump(
     return states, literals, fields
 
 
+def scan_source_text(
+    texts: list[str],
+) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """Collect every string literal and record field in the source text."""
+
+    literals: dict[str, set[str]] = {}
+    fields: dict[str, set[str]] = {}
+    for text in texts:
+        code = strip_comments(text)
+        for literal in _STRING_LITERAL.findall(code):
+            # A message with spaces is an assertion or print text, not a
+            # state value.
+            if not re.search(r"\s", literal):
+                literals.setdefault(literal, set()).add("source text")
+        for match in _RECORD_FIELD.finditer(code):
+            # `[x \in DOMAIN s |-> e]` builds a function; s is no field.
+            if re.search(r"\[[^\[\]|]*\\in[^\[\]|]*$", code[: match.start()]):
+                continue
+            fields.setdefault(match.group(1), set()).add("source text")
+    return literals, fields
+
+
 def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
     task = load_model(task_root / TASK_MANIFEST, TaskSpec)
     contract_path, config_path = behavior_reference(task_root)
@@ -207,24 +229,11 @@ def report_task(task_root: Path, toolchain, timeout_seconds: int) -> dict:
         else [],
     }
     bound = bound_literals(task_root, task, contract)
-    literals: dict[str, set[str]] = {}
-    fields: dict[str, set[str]] = {}
     if scan is None:
         # The finite graph exceeded its budget. The source text then gives an
         # upper bound: it lists every literal and field that any value can
         # hold, including values of hidden variables.
-        for text in source_texts(task_root, task):
-            code = strip_comments(text)
-            for literal in _STRING_LITERAL.findall(code):
-                # A message with spaces is an assertion or print text, not a
-                # state value.
-                if not re.search(r"\s", literal):
-                    literals.setdefault(literal, set()).add("source text")
-            for match in _RECORD_FIELD.finditer(code):
-                # `[x \in DOMAIN s |-> e]` builds a function; s is no field.
-                if re.search(r"\[[^\[\]|]*\\in[^\[\]|]*$", code[: match.start()]):
-                    continue
-                fields.setdefault(match.group(1), set()).add("source text")
+        literals, fields = scan_source_text(source_texts(task_root, task))
     else:
         _, literals, fields = scan
     record.update(

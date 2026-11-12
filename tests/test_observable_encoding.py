@@ -4,6 +4,7 @@ from pathlib import Path
 
 from tla_dataset_curator.observable_encoding import (
     _stated_literal,
+    scan_source_text,
     scan_state_dump,
 )
 
@@ -44,3 +45,18 @@ def test_a_value_is_stated_only_as_a_whole_word() -> None:
     assert _stated_literal(body, '"lost"')
     assert not _stated_literal(body, '"cand"')
     assert _stated_literal(body, '"p1_OF_PROC"')
+
+
+def test_source_text_scan_skips_function_constructors() -> None:
+    text = (
+        "F(seq) == [i \\in DOMAIN seq |-> i]\n"
+        "G(l) == [ i \\in 1 .. l |-> 0]\n"
+        'Msg == [type |-> "req", body |-> [x \\in S |-> 0]]\n'
+        'Fail == Assert(FALSE, "a message with spaces")\n'
+        '\\* note |-> "comment"\n'
+    )
+
+    literals, fields = scan_source_text([text])
+
+    assert set(literals) == {'"req"'}
+    assert set(fields) == {"type", "body"}
