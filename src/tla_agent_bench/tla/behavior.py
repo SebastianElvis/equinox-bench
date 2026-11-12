@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import tempfile
 import yaml
 from dataclasses import dataclass
@@ -2947,6 +2948,10 @@ def evaluate_task_behavior(
                     check["tlc"] = _check_summary(tlc, work)
                     check["verdict"] = check["tlc"]["verdict"]
                     check["passed"] = check["verdict"] == "pass"
+                    # TLC keeps its state queue in `states/`. A direction that
+                    # stops at a limit can leave it large enough to fill the
+                    # container's temporary space before the next direction.
+                    shutil.rmtree(work / "states", ignore_errors=True)
                 checks[check_name] = check
 
     behavior_pass = all(check["passed"] for check in checks.values())

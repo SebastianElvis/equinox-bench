@@ -2143,3 +2143,35 @@ def test_contract_rejects_an_unsafe_symbolic_binding() -> None:
             variables=["state"],
             symbolic_constant_bindings={"O9": '"x"'},
         )
+
+
+class _StateWritingToolchain(_FakeToolchain):
+    def __init__(self, jar: Path) -> None:
+        super().__init__(jar)
+        self.leftovers: list[bool] = []
+
+    def tlc(self, module: str, cwd: Path, config: str | None, timeout: int,
+            workers: int = 1, **kwargs: object) -> ProcessResult:
+        self.leftovers.append((cwd / "states").exists())
+        (cwd / "states/run").mkdir(parents=True)
+        (cwd / "states/run/queue").write_bytes(b"queue")
+        return super().tlc(module, cwd, config, timeout, workers, **kwargs)
+
+
+def test_each_direction_starts_without_the_previous_tlc_states(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest, wrapper, contract, config = _behavior_package(tmp_path)
+    jar = tmp_path / "tla2tools.jar"
+    jar.write_bytes(b"behavior test jar")
+    monkeypatch.setattr(
+        "tla_agent_bench.tla.probe.TLAPLUS_TOOLS_SHA256",
+        hashlib.sha256(b"behavior test jar").hexdigest(),
+    )
+    toolchain = _StateWritingToolchain(jar)
+
+    evaluate_task_behavior(
+        manifest, wrapper, contract, config, toolchain, timeout_seconds=11
+    )
+
+    assert toolchain.leftovers == [False, False]
