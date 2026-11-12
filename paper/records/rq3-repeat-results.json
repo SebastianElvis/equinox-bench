@@ -89,16 +89,16 @@
     "stable_gate": {
       "equivalence_stage": {
         "extra_behavior_failures": 67,
-        "required_behavior_failures": 38,
+        "required_behavior_failures": 32,
         "runs": 68
       },
       "gate_evaluable_tasks": 8,
       "identical_outcome_tasks": 5,
       "outcome_class_counts": {
-        "both behavior checks fail": 38,
+        "both behavior checks fail": 32,
         "build fails": 10,
         "execution fails": 2,
-        "extra-behavior check fails": 29,
+        "extra-behavior check fails": 35,
         "pass": 1
       },
       "pass_count_distribution": {
@@ -190,23 +190,23 @@
   "confirmation_attempts": 10,
   "inputs": {
     "baseline_runs_sha256": "3890e262dfabfc210177fb6503b5f36a867fca27aee91dbb2a80d94511b0a55a",
-    "confirmation_runs_sha256": "b3ab372fd168410b3b11944508dbe4df8fe9c378aae8fed5bc444bd5df1cb67e",
-    "plan_sha256": "0d0b43bc61a3a426b43cf8c7e9900d5565733cb3c5fd352b228cf958d6c883ba"
+    "confirmation_runs_sha256": "ad0a0c538754e9a51cd1cfef244060ccaa90d8c75933085c4eb46363ecf91f78",
+    "plan_sha256": "4ba5ff748ffff2e7df6d31b025395ba1f47b2c52811b9e70c79163d060d9a01d"
   },
   "kind": "rq3_repeat_experiment_results",
   "overall": {
     "equivalence_stage": {
       "extra_behavior_failures": 87,
-      "required_behavior_failures": 48,
+      "required_behavior_failures": 42,
       "runs": 88
     },
     "gate_evaluable_tasks": 11,
     "identical_outcome_tasks": 7,
     "outcome_class_counts": {
-      "both behavior checks fail": 48,
+      "both behavior checks fail": 42,
       "build fails": 10,
       "execution fails": 9,
-      "extra-behavior check fails": 39,
+      "extra-behavior check fails": 45,
       "invalid submission": 3,
       "pass": 1
     },
@@ -783,26 +783,26 @@
       "confirmation_outcomes": [
         "both behavior checks fail",
         "both behavior checks fail",
+        "extra-behavior check fails",
         "both behavior checks fail",
-        "both behavior checks fail",
-        "both behavior checks fail",
-        "both behavior checks fail",
-        "both behavior checks fail",
-        "both behavior checks fail",
-        "both behavior checks fail",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
+        "extra-behavior check fails",
         "extra-behavior check fails"
       ],
       "confirmation_passes": 0,
       "confirmation_rejections": [
         "required_behavior",
         "required_behavior",
+        "extra_behavior",
         "required_behavior",
-        "required_behavior",
-        "required_behavior",
-        "required_behavior",
-        "required_behavior",
-        "required_behavior",
-        "required_behavior",
+        "extra_behavior",
+        "extra_behavior",
+        "extra_behavior",
+        "extra_behavior",
+        "extra_behavior",
         "extra_behavior"
       ],
       "confirmation_seeds": [
@@ -823,13 +823,13 @@
       "extra_behavior_failures": 10,
       "identical_confirmation_outcome": false,
       "modal_confirmation_gates": [
-        "required_behavior"
+        "extra_behavior"
       ],
-      "modal_gate_share": 0.9,
+      "modal_gate_share": 0.7,
       "passed_seeds": [],
       "repeated_failure": true,
       "repeated_original_gate": false,
-      "required_behavior_failures": 9,
+      "required_behavior_failures": 3,
       "stratum": "stable_gate",
       "task": "scalecube-self-electing-quorum"
     },

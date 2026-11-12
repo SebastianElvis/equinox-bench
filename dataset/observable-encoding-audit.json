@@ -1,0 +1,3498 @@
+{
+  "kind": "observable_encoding_report",
+  "records": [
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "6e1f6efccd8e40df51f3f69cc8288b713ff9066adb92af7164fe78da00302e41",
+      "reachable_states": 64,
+      "task": "abstract-thread-barrier",
+      "task_digest": "sha256:20a5d1c14faed940eb88cd016e999dd3e9c3a371cae8cc33a40df708206adb0f",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V10": [
+          "clock",
+          "destination",
+          "source",
+          "value"
+        ],
+        "V3": [
+          "clock",
+          "destination",
+          "source",
+          "value"
+        ],
+        "V9": [
+          "clock",
+          "destination",
+          "source",
+          "value"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"GetAckCache\"",
+          "\"GetAckDatabase\"",
+          "\"Receive\"",
+          "\"SendAck\"",
+          "\"SendCache\"",
+          "\"SendDatabase\""
+        ],
+        "V4": [
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":1, \\\"Database\\\":0, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":1, \\\"Database\\\":1, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":1, \\\"Database\\\":2, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":2, \\\"Database\\\":2, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":3, \\\"Database\\\":2, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":3, \\\"Database\\\":2, \\\"Cache\\\":1}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":3, \\\"Database\\\":2, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":4, \\\"Database\\\":2, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":0, \\\"Database\\\":0, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":0, \\\"Database\\\":1, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":1, \\\"Database\\\":3, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":2, \\\"Database\\\":4, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":1}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":4, \\\"Database\\\":4, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":2, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":2, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":1}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":0}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":1}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":3}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":4}\"",
+          "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":4, \\\"Database\\\":4, \\\"Cache\\\":4}\"",
+          "\"{\\\"ClientA\\\":4, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":4, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":2}\"",
+          "\"{\\\"ClientA\\\":4, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":4}\""
+        ],
+        "V7": [
+          "\"Done\"",
+          "\"GetAckCache\"",
+          "\"GetAckDatabase\"",
+          "\"Receive\"",
+          "\"SendAck\"",
+          "\"SendCache\"",
+          "\"SendDatabase\""
+        ]
+      },
+      "prompt_sha256": "949d8b11da2b8e2308847a958210bf32695c3999dc60f12fdf67d4ae09dea0bd",
+      "reachable_states": 201,
+      "task": "alexander-dual-writes-vector-clock",
+      "task_digest": "sha256:671f18283c7d52bbac7f698d4959a3a956b4666d6812f3567104001d8be87f0f",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":1, \\\"Database\\\":0, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":1, \\\"Database\\\":1, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":1, \\\"Database\\\":2, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":2, \\\"Database\\\":2, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":3, \\\"Database\\\":2, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":3, \\\"Database\\\":2, \\\"Cache\\\":1}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":3, \\\"Database\\\":2, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":0, \\\"ClientB\\\":4, \\\"Database\\\":2, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":0, \\\"Database\\\":0, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":0, \\\"Database\\\":1, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":1, \\\"Database\\\":3, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":2, \\\"Database\\\":4, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":1}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":1, \\\"ClientB\\\":4, \\\"Database\\\":4, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":2, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":2, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":1}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":0}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":1}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":3}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":4}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":3, \\\"ClientB\\\":4, \\\"Database\\\":4, \\\"Cache\\\":4}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":4, \\\"ClientB\\\":0, \\\"Database\\\":2, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":4, \\\"ClientB\\\":1, \\\"Database\\\":4, \\\"Cache\\\":2}\"": [
+          "V4"
+        ],
+        "\"{\\\"ClientA\\\":4, \\\"ClientB\\\":3, \\\"Database\\\":4, \\\"Cache\\\":4}\"": [
+          "V4"
+        ]
+      }
+    },
+    {
+      "bound_literals": [
+        "\"OBJECT_FINALIZED\"",
+        "\"OBJECT_REGISTERED\"",
+        "\"OBJECT_UNKNOWN\""
+      ],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"OBJECT_FINALIZED\"",
+          "\"OBJECT_REGISTERED\"",
+          "\"OBJECT_UNKNOWN\""
+        ]
+      },
+      "prompt_sha256": "cfe0c4094d5cd3279d8eef5d21dd3426cfbc88049221dc413926c10330ff9b03",
+      "reachable_states": 125,
+      "task": "armonik-object-processing-1",
+      "task_digest": "sha256:6935be36bb5c33ad27b260cd234c8dafef365b0e803cb78adc3cea4329375b8d",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [
+        "\"OBJECT_ABORTED\"",
+        "\"OBJECT_COMPLETED\"",
+        "\"OBJECT_REGISTERED\"",
+        "\"OBJECT_UNKNOWN\""
+      ],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"OBJECT_ABORTED\"",
+          "\"OBJECT_COMPLETED\"",
+          "\"OBJECT_REGISTERED\"",
+          "\"OBJECT_UNKNOWN\""
+        ]
+      },
+      "prompt_sha256": "05ad020f6a28fae9401581b7e27453e8cb07efbca015c6b431989d3b9e91af5f",
+      "reachable_states": 343,
+      "task": "armonik-object-processing-2",
+      "task_digest": "sha256:36f98bcbb7180a574de32802bad26489f19b92ebed279a89445c4febc37b402e",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [
+        "\"OBJECT_ABORTED\"",
+        "\"OBJECT_COMPLETED\"",
+        "\"OBJECT_PURGED\"",
+        "\"OBJECT_REGISTERED\"",
+        "\"OBJECT_UNKNOWN\""
+      ],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"OBJECT_ABORTED\"",
+          "\"OBJECT_COMPLETED\"",
+          "\"OBJECT_PURGED\"",
+          "\"OBJECT_REGISTERED\"",
+          "\"OBJECT_UNKNOWN\""
+        ]
+      },
+      "prompt_sha256": "dc177411dfffc7a0aef1ad5f137573a14a35b1dec0ad4c3fe2501f0b9a2cce3d",
+      "reachable_states": 2744,
+      "task": "armonik-object-processing-3",
+      "task_digest": "sha256:a33a26660723b8c18af7a06a51558c87c633a7cb9151b12a560f9c073ef63a5b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "a9a91606ca80c6bf2de49f90967102712ed656441d11a25d8267b24c8d5ecbad",
+      "reachable_states": 343,
+      "task": "armonik-session-processing-1",
+      "task_digest": "sha256:8300d14ae7187eb76ce39b22bb977e1a85e81a2a59b64ed400b435687e4921c8",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "469b628182ad9b51003c79e2842bcc2ef1057eede309ceaaf860c6fad7ae936b",
+      "reachable_states": 216,
+      "task": "armonik-task-processing-1",
+      "task_digest": "sha256:25e3a5544d0219eef9c0d62a8d24a9a827d7ba1bab6ea39dd7b1f21c0d53b0ae",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "8189908f16de0faea12baf15338101ec0354daba2a952aadc53cb183b8812f7f",
+      "reachable_states": 4097,
+      "task": "asynchronous-termination-abstraction",
+      "task_digest": "sha256:e850ccdf8790e93724bfdf221cd48c2b99ab62391fcdfb4830251ab40a14b7a0",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "40e5f09595ae7325a9a3a1fc78ac4bdbcb5158ad09a9b89464916f3cbece4cdf",
+      "reachable_states": 295,
+      "task": "asyncio-lock-cancel-holder-bug",
+      "task_digest": "sha256:ba86b7d2b51ca61c338479cc41d2b91fd830b0761ac47b65cbd6636fce10f243",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "173f9c4e541d4ad42a61fd89726f5b55aeb1336bb6ebb06e00fa84c072c196cc",
+      "reachable_states": 116,
+      "task": "asyncio-lock-canceled-waiter-bug",
+      "task_digest": "sha256:9708a04b6dc8e41165b7476f117cd61da545b6465cdb09e2f36fe4446d81a681",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "7b21306d3b82aa39dd9df9968acdc2ccfe1df8e0d17869d972a0bd5ba86cf9e7",
+      "reachable_states": 110,
+      "task": "asyncio-lock-canceled-waiter-fix",
+      "task_digest": "sha256:279d84df64f2efe7eaad56ea4ff6e68556f4800b6b8bec19e3e3206718c7972a",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"AC\"",
+          "\"SE\"",
+          "\"V0\"",
+          "\"V1\""
+        ],
+        "V4": [
+          "\"ECHO\""
+        ],
+        "V5": [
+          "\"ECHO\""
+        ]
+      },
+      "prompt_sha256": "d3c9fc1605128c5dedd1a75df2a7b25dd4129df0ca50dcb022792c6e13554f98",
+      "reachable_states": 14424,
+      "task": "authenticated-byzantine-broadcast",
+      "task_digest": "sha256:d520974e075ec42f6b4dfbbb3512a2e0f442b191411a0ffa805fdac4ce340cfc",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"cs\"",
+          "\"l0\"",
+          "\"l1\"",
+          "\"l2\""
+        ]
+      },
+      "prompt_sha256": "501d4c7f01fd76fc1ccb5584657595ce2bc99986f38d806bcb7e28064c98cb62",
+      "reachable_states": 12,
+      "task": "auxiliary-variable-lock",
+      "task_digest": "sha256:ee70cd57d50cac214c4ee8cbf8e793869e38226b60aef4328874056cbbd2a5d5",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "entries",
+          "kind",
+          "ok",
+          "root",
+          "txn"
+        ],
+        "V3": [
+          "entries",
+          "kind",
+          "lba",
+          "ok",
+          "page",
+          "root",
+          "txn"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"leaf\"",
+          "\"meta\""
+        ],
+        "V3": [
+          "\"leaf\"",
+          "\"meta\""
+        ]
+      },
+      "prompt_sha256": "ed9171e8b0354bd9ecd6947d68a288d3c2185496345fde98282abbc4b9d157d8",
+      "reachable_states": 20,
+      "task": "azure-cow-btree-crash-consistency",
+      "task_digest": "sha256:0f6850d7ec536995c34ef33a9d8e22637addc99808329327ba25007326eb2c64",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V6": [
+          "rid",
+          "txn",
+          "view"
+        ],
+        "V8": [
+          "rid",
+          "txn",
+          "view"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "a2c06e8819302cb8bbc2400ddda622dcb464f758ef2963da3487640e848e3888",
+      "reachable_states": 11425,
+      "task": "azure-engine-reclamation-recovery",
+      "task_digest": "sha256:6ddebaa0b7dc2ce2d53c6d117ce4ee9ad68519bbeb481cc081e4d7754f9d2a8d",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V8": [
+          "gen",
+          "id"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V11": [
+          "\"Completed\"",
+          "\"Failed\"",
+          "\"Issued\"",
+          "\"Unused\""
+        ],
+        "V2": [
+          "\"Connecting\"",
+          "\"Down\"",
+          "\"Established\"",
+          "\"Handshaking\"",
+          "\"TearingDown\""
+        ],
+        "V7": [
+          "\"NonZc\"",
+          "\"None\"",
+          "\"Zc\""
+        ]
+      },
+      "prompt_sha256": "d2b7e421191682a3a567a7ffd40165f1952a17e3d6f89131cf93d03a627b4d20",
+      "reachable_states": 11625,
+      "task": "azure-fabric-completion-recovery",
+      "task_digest": "sha256:596c867d71796b0bf6ce6e61de66018b3ddb7d473d70737b170d2ced67940d94",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "bookie",
+          "cid",
+          "code",
+          "confirmed",
+          "curr_fragment",
+          "curr_read_entry",
+          "data",
+          "ensemble",
+          "entry",
+          "entry_id",
+          "fence",
+          "fenced",
+          "first_entry_id",
+          "fragment_id",
+          "fragments",
+          "id",
+          "lac",
+          "lap",
+          "last_recoverable_entry",
+          "meta_version",
+          "pending_add_ops",
+          "read_responses",
+          "recovery",
+          "recovery_ensemble",
+          "recovery_phase",
+          "status",
+          "success",
+          "type"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {},
+      "prompt_sha256": "06bda99bb1c871ed2653f2508eb707d6f4422c0bcd953d5fb47c3e41bf998bef",
+      "reachable_states": null,
+      "task": "bookkeeper-ledger-recovery",
+      "task_digest": "sha256:15df75e747df48ca36f72935a2591d918b4bff3a006eb1f86c8cd9f0cb743f61",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"cs\"",
+          "\"e1\"",
+          "\"e2\"",
+          "\"e3\"",
+          "\"e4\"",
+          "\"exit\"",
+          "\"ncs\"",
+          "\"w1\"",
+          "\"w2\""
+        ]
+      },
+      "prompt_sha256": "25a8fa2e31abc68b682e2e28a1543da5de895aa809d8c82119d73a0d53b9b81d",
+      "reachable_states": null,
+      "task": "boulangerie-model-checker",
+      "task_digest": "sha256:696d683bea9f9ce8001af40c2f71a6887a5ca7061c70e4c5bd0876461d77b687",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "51ed0333c62091db379cf3a5db83170d4197ecc5e3961a120fac5845c404aa9f",
+      "reachable_states": 1600,
+      "task": "bounded-blocking-queue",
+      "task_digest": "sha256:e8bef2900269779dd12db15f0a5c3bc6fa45468633b69584ce0b64538e2dcfaa",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V7": [
+          "\"get\"",
+          "\"insert\"",
+          "\"update\""
+        ],
+        "V8": [
+          "\"error\"",
+          "\"ok\""
+        ]
+      },
+      "prompt_sha256": "bf847dde835410ea300871162199497d56947a9a93f3e162d7b5be005e06a4e2",
+      "reachable_states": 374727,
+      "task": "bounded-btree-operations",
+      "task_digest": "sha256:f395d7e38c7d4e0b323ded0754d512247472d5e2bfb7ba8363e70f2132a36c29",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"A\"",
+          "\"B\"",
+          "\"C\""
+        ],
+        "V2": [
+          "\"missing\""
+        ],
+        "V3": [
+          "\"delete\"",
+          "\"get\"",
+          "\"insert\"",
+          "\"update\""
+        ],
+        "V4": [
+          "\"error\"",
+          "\"missing\"",
+          "\"ok\""
+        ],
+        "V5": [
+          "\"ready\"",
+          "\"working\""
+        ]
+      },
+      "prompt_sha256": "034e0c82084d27ad2863b8016bc98a973b30e847c51f4678b39eb32c76d45e02",
+      "reachable_states": 2641,
+      "task": "btree-key-value-store-core",
+      "task_digest": "sha256:5ae871bd779c9dcabdc1e2b44d354fd89fb3fc301eb0d05546c69dbef0ff9f99",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "1cc1d0d60bfe75ccb87e61e3894d3d5273017144dc33a2c44ac4078a9fb9e4ed",
+      "reachable_states": 4,
+      "task": "byzantine-paxos-consensus",
+      "task_digest": "sha256:14a23e1c5f923462acd7dd6a19113e03ea159dd735c7b96a740dd659fd849424",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "bc187af3abbd3a0edc25d5eb51289cce70e6c14d7a0718beeb6600a3378165f5",
+      "reachable_states": 6962,
+      "task": "byzantine-paxos-vote-proof",
+      "task_digest": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V3": [
+          "busy",
+          "idx",
+          "newdata"
+        ],
+        "V5": [
+          "reader",
+          "writer"
+        ],
+        "V6": [
+          "busy",
+          "idx",
+          "newdata"
+        ],
+        "V7": [
+          "busy",
+          "idx",
+          "newdata"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V5": [
+          "\"Done\"",
+          "\"ReaderAfterReadData\"",
+          "\"ReaderCAS\"",
+          "\"ReaderCASPrep\"",
+          "\"ReaderCheckNewData\"",
+          "\"ReaderLoadIndex\"",
+          "\"ReaderOuterLoop\"",
+          "\"ReaderReadDataLoop\"",
+          "\"WriterAfterWriteData\"",
+          "\"WriterLoadIdx\"",
+          "\"WriterOuterLoop\"",
+          "\"WriterWriteDataLoop\""
+        ]
+      },
+      "prompt_sha256": "0d64a22ea8f9a55a7800c757de70a9e59bb02660a36e3ec6706bac4396b04f34",
+      "reachable_states": 4904,
+      "task": "cactus-double-buffer",
+      "task_digest": "sha256:cc5d0b5e389bfa26ea90cbcee666b6ade6c1023edabb8588cee473993005fcbf",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "278f71d2fd19b2ef4708287e16080ad5b200259382af92ffbec1de80dfc70c2b",
+      "reachable_states": 1253,
+      "task": "ccf-abstract-consensus",
+      "task_digest": "sha256:a6ccdfeae4c95009945d019d8ae89ad248c1f70e809e7dbadb074633b105d8b4",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "observed",
+          "status",
+          "tx",
+          "tx_id",
+          "type"
+        ],
+        "V2": [
+          "tx",
+          "view"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "01a295c186673b51c66c6ba847ca83075142414627b13bd55213c8211ea75a4a",
+      "reachable_states": 1546226,
+      "task": "ccf-multi-node-consistency",
+      "task_digest": "sha256:135c422b1303b1d786c97cf274268c1f6a152a37adce890c51fe3894e3db70b0",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "observed",
+          "status",
+          "tx",
+          "tx_id",
+          "type"
+        ],
+        "V2": [
+          "tx",
+          "view"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "fb7de14044baaf2bef05ec81d3fa20c342080b88fdd4b03e04c78d841420dbb3",
+      "reachable_states": 63449,
+      "task": "ccf-single-node-consistency",
+      "task_digest": "sha256:9f25ec9fb24afd40a138f5f84e1dbee9cd8b27fa30029447c3764a7726529db8",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V8": [
+          "\"BYZ\"",
+          "\"D0\"",
+          "\"D1\"",
+          "\"S0\"",
+          "\"S1\"",
+          "\"U0\"",
+          "\"U1\"",
+          "\"V0\"",
+          "\"V1\""
+        ]
+      },
+      "prompt_sha256": "9b63204aad018c887e5291558fea0c037ff1212ea68eade6de2b7491bc24f3f9",
+      "reachable_states": 2057174,
+      "task": "cf1s-one-step-crash-consensus",
+      "task_digest": "sha256:659ca482e1ca54cf3f8ed2aa2d86d1120d525973aaf215402c55b555db8653ff",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"blue\"",
+          "\"red\"",
+          "\"yellow\""
+        ]
+      },
+      "prompt_sha256": "c9ca0f5d6412adb925ae049de65fb231c72aaeb97ebec0ffb2001e8931f86c2e",
+      "reachable_states": 34534,
+      "task": "chameneos-concurrency-game",
+      "task_digest": "sha256:c963368f8ffdb0615eff9d6d72257bbc7ed5f029a73596c54f8d24c8ca3d1323",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"n0\"",
+          "\"n1\""
+        ],
+        "V4": [
+          "\"cand\"",
+          "\"lost\"",
+          "\"won\""
+        ]
+      },
+      "prompt_sha256": "8fdb0d5cd15fc5739dab072fe9c5a3fdcf5706a05b92da98df26711a1e6ad9d2",
+      "reachable_states": 137,
+      "task": "chang-roberts-apalache-instance",
+      "task_digest": "sha256:1a06c8dcfb1e4e932957119a9778f4301670b56d932cfc2be6b17b36096b9884",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"n0\"",
+          "\"n1\""
+        ],
+        "V4": [
+          "\"cand\"",
+          "\"lost\"",
+          "\"won\""
+        ]
+      },
+      "prompt_sha256": "6d15f127837113d52aa19c795a873f3153299f58825f9556f7eb67a4a1a467d9",
+      "reachable_states": 137,
+      "task": "chang-roberts-ring-election-checker",
+      "task_digest": "sha256:64d18cbee1b0813b7f29c27fe1369baf2a2f05b73bd6c93ebf7c6878826c1824",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "matches_OF_INGREDIENT",
+          "paper_OF_INGREDIENT",
+          "smoking",
+          "tobacco_OF_INGREDIENT"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"matches_OF_INGREDIENT\"",
+          "\"paper_OF_INGREDIENT\"",
+          "\"tobacco_OF_INGREDIENT\""
+        ]
+      },
+      "prompt_sha256": "5338332c5fe632ac2b24d00d77f06d5a6c5ce152f6ed26a706faf89fea644055",
+      "reachable_states": 6,
+      "task": "cigarette-smokers-synchronization",
+      "task_digest": "sha256:0fc8459e81d4f03118900079309ef695c6f959b75dc45741f75fd881607cfd8f",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V4": [
+          "id",
+          "rm",
+          "type"
+        ],
+        "V5": [
+          "key",
+          "op",
+          "value"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V4": [
+          "\"GlobalAbort\"",
+          "\"GlobalCommit\"",
+          "\"VoteAbort\"",
+          "\"VoteCommit\"",
+          "\"VoteRequest\""
+        ],
+        "V5": [
+          "\"read\"",
+          "\"write\""
+        ],
+        "V6": [
+          "\"ABORT\"",
+          "\"COMMIT\"",
+          "\"Done\"",
+          "\"INIT\"",
+          "\"READY\"",
+          "\"STEP\"",
+          "\"TR_INIT\"",
+          "\"WAIT\""
+        ]
+      },
+      "prompt_sha256": "c85149dde75bb608e8018218da3ea49c2ceb3bf99dd5ec1b4eee1c01e2f66cc1",
+      "reachable_states": 194243,
+      "task": "client-centric-two-phase-locking",
+      "task_digest": "sha256:fb6759094cebc70ef3fc050f8f1ab42a171631e9d1252bc709d0212e12cf4c81",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V11": [
+          "checkpoint",
+          "epoch",
+          "key",
+          "state",
+          "token",
+          "value"
+        ],
+        "V5": [
+          "key",
+          "value"
+        ],
+        "V6": [
+          "logIndex",
+          "value"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"BoundedStalenessAllowsDirtyReads\"",
+          "\"BoundedStalenessAtStrongConsistencyDoesNotEnforceBounds\"",
+          "\"DurableDirtyRead\"",
+          "\"PastedFromTrace\"",
+          "\"ReadNonEquivalencies\"",
+          "\"StrongConsistencyDirtyReads\""
+        ],
+        "V11": [
+          "\"failed\"",
+          "\"init\"",
+          "\"succeeded\""
+        ]
+      },
+      "prompt_sha256": "8a162e35db6ff39ff1a76439b410f1b21a670586ba0b2e1a855d8af486bd2d31",
+      "reachable_states": 32,
+      "task": "cosmos-anomalies",
+      "task_digest": "sha256:1db04f881cf80f23b9047ec8f7bff77dc9a748c4b2c36bab40c15a7e5029b486",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"AC\"",
+          "\"CR\"",
+          "\"V0\"",
+          "\"V1\""
+        ],
+        "V4": [
+          "\"ECHO\""
+        ],
+        "V5": [
+          "\"ECHO\""
+        ]
+      },
+      "prompt_sha256": "96f30b914ef47be91f64d1c80667ad50dbdc600acfded5d6037ec58a268efdf7",
+      "reachable_states": 501552,
+      "task": "crash-fault-folklore-broadcast",
+      "task_digest": "sha256:aa2b44b04395be350d039596433a4db0dced050e747d985d8045ef9dde0a12fd",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V10": [
+          "amount",
+          "user"
+        ],
+        "V14": [
+          "caller",
+          "result",
+          "status"
+        ],
+        "V15": [
+          "account",
+          "amount",
+          "caller",
+          "from",
+          "to",
+          "type"
+        ],
+        "V16": [
+          "amount",
+          "caller",
+          "from",
+          "to",
+          "type"
+        ],
+        "V2": [
+          "amount",
+          "transfer_started",
+          "transfer_succeeded"
+        ],
+        "V4": [
+          "caller",
+          "result",
+          "status"
+        ],
+        "V6": [
+          "amount",
+          "transfer_started",
+          "transfer_succeeded"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V14": [
+          "\"Err\"",
+          "\"Ok\""
+        ],
+        "V15": [
+          "\"acc_bal\"",
+          "\"xfer\""
+        ],
+        "V16": [
+          "\"xfer\""
+        ],
+        "V4": [
+          "\"Err\"",
+          "\"Ok\""
+        ],
+        "V9": [
+          "\"Abort_\"",
+          "\"Commit_\"",
+          "\"Done\"",
+          "\"End_ICP_Sweep_Loop\"",
+          "\"End_SNS_Sweep_Loop\"",
+          "\"Finalize_Swap_Loop\"",
+          "\"ICP_Ledger_Error_Loop\"",
+          "\"ICP_Ledger_Loop\"",
+          "\"ICP_Sweep_Loop\"",
+          "\"ICP_Sweep_Receive_Answer\"",
+          "\"ICP_User_Transfer_Loop\"",
+          "\"Refresh_Await_Ledger_Answer\"",
+          "\"Refresh_Loop\"",
+          "\"Refund_Await_Response\"",
+          "\"Refund_Icp_Loop\"",
+          "\"SNS_Ledger_Error_Loop\"",
+          "\"SNS_Ledger_Loop\"",
+          "\"SNS_Sweep_Loop\"",
+          "\"SNS_Sweep_Receive_Answer\""
+        ]
+      },
+      "prompt_sha256": "6067b569bec6eb873a6b2a68eb81ef51b013bca000fa8f5d5a4bb575ba0cdf6f",
+      "reachable_states": 180369,
+      "task": "dfinity-sns-swap",
+      "task_digest": "sha256:26fe665ac28e9937577865c5d2cfe5427ca6becb8b68d1aa51ea98cd4bbaa5f9",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V4": [
+          "\"Li0\"",
+          "\"Li1\"",
+          "\"Li2\"",
+          "\"Li3a\"",
+          "\"Li3b\"",
+          "\"Li3c\"",
+          "\"Li3d\"",
+          "\"Li4a\"",
+          "\"Li4b\"",
+          "\"Li5\"",
+          "\"Li6\"",
+          "\"cs\"",
+          "\"ncs\""
+        ]
+      },
+      "prompt_sha256": "0c8aee1baa512a2e176ed693059cd13c64d67d16a91183cfb2111df500d56b5c",
+      "reachable_states": 90882,
+      "task": "dijkstra-mutual-exclusion",
+      "task_digest": "sha256:ef0741e50a8a1944b58922884483f9cb6069e6611e5d20782475c8202648e655",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "clean",
+          "holder"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"Eat\"",
+          "\"Loop\"",
+          "\"Think\""
+        ]
+      },
+      "prompt_sha256": "3cfc591b86ea47f32136d4faead05d990da38afe1172010bc1b6b1a3aedf2414",
+      "reachable_states": 67,
+      "task": "dining-philosophers",
+      "task_digest": "sha256:5bb3ac5138babf0ebd61f6f718a94c2c1b1b1d063d2fa5dd4e9f386b18867015",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [
+        "\"Access\"",
+        "\"Advance\""
+      ],
+      "fields_by_alias": {
+        "V7": [
+          "readers",
+          "slots",
+          "writers"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V4": [
+          "\"Access\"",
+          "\"Advance\""
+        ]
+      },
+      "prompt_sha256": "ab80beb09d00e19838c30062623d8c98488374d9b6fcbcb70d01354ffd83fc6d",
+      "reachable_states": 112929,
+      "task": "disruptor-mpmc",
+      "task_digest": "sha256:f5b9f657f4610ca9e49dbefc751df699ab145bb33aa6cee76ebb3a96fcfc5d0d",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [
+        "\"Access\"",
+        "\"Advance\""
+      ],
+      "fields_by_alias": {
+        "V5": [
+          "readers",
+          "slots",
+          "writers"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"Access\"",
+          "\"Advance\""
+        ]
+      },
+      "prompt_sha256": "29311360121e1912b704eb8db00791b97119aed5d68b8ad7c7d48c8b58e881e0",
+      "reachable_states": 8496,
+      "task": "disruptor-spmc",
+      "task_digest": "sha256:03f50e42198be384d1b5a95d2dd8688f38126ae37cdadd181ca63e5e2d7ce2b5",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "p1_OF_PROC",
+          "p2_OF_PROC",
+          "p3_OF_PROC"
+        ],
+        "V3": [
+          "p1_OF_PROC",
+          "p2_OF_PROC",
+          "p3_OF_PROC"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"p1_OF_PROC\"",
+          "\"p2_OF_PROC\"",
+          "\"p3_OF_PROC\""
+        ],
+        "V2": [
+          "\"noprnt_OF_PROC\"",
+          "\"p1_OF_PROC\"",
+          "\"p2_OF_PROC\""
+        ]
+      },
+      "prompt_sha256": "ddf0bbb1a24894a5124dbaaf8ea51c7e7967c9cb8576b98bd7cdd107fd31939a",
+      "reachable_states": 26,
+      "task": "distributed-spanning-tree",
+      "task_digest": "sha256:889fb06a6eb0f854ef9dcefb7857009948d6eb0440a02079dcf094a8312afd54",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "a",
+          "b",
+          "c"
+        ],
+        "V2": [
+          "a",
+          "b",
+          "c",
+          "kind",
+          "sndr"
+        ],
+        "V3": [
+          "a",
+          "b",
+          "c"
+        ],
+        "V4": [
+          "a",
+          "b",
+          "c"
+        ],
+        "V5": [
+          "a",
+          "b",
+          "c"
+        ],
+        "V6": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"b\"",
+          "\"c\""
+        ],
+        "V2": [
+          "\"a\"",
+          "\"b\"",
+          "\"c\"",
+          "\"m\""
+        ],
+        "V3": [
+          "\"a\"",
+          "\"b\"",
+          "\"c\""
+        ],
+        "V4": [
+          "\"a\"",
+          "\"b\"",
+          "\"c\""
+        ],
+        "V5": [
+          "\"Done\"",
+          "\"n0\"",
+          "\"n1\"",
+          "\"n2\""
+        ]
+      },
+      "prompt_sha256": "e035d28740a394698feca11b871a7571adc9a6f117414f79416b3a55839c3d33",
+      "reachable_states": 75,
+      "task": "echo-wave-checker",
+      "task_digest": "sha256:59c8f568f0d2ee97641008673234d8132d20e8294174a8ceb82457e57df2a544",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"black\"",
+          "\"white\""
+        ],
+        "V3": [
+          "\"black\"",
+          "\"white\""
+        ]
+      },
+      "prompt_sha256": "d108f576a73d9a2c6e95eb4045ff65c77c0a517edde03815f8591eb1e31a3bf5",
+      "reachable_states": 302,
+      "task": "ewd840-apalache-instance",
+      "task_digest": "sha256:54f44754b1e882198d940360b36c0c4fa117b88817a198867cf95e6ef26bd428",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"black\"",
+          "\"white\""
+        ],
+        "V4": [
+          "\"black\"",
+          "\"white\""
+        ]
+      },
+      "prompt_sha256": "540a1a2d0ba75afed66777be91bfd5c1b07dad20ee2e90f8cb7c851d22b0e46e",
+      "reachable_states": 302,
+      "task": "ewd840-ring-termination",
+      "task_digest": "sha256:1b0b19f1aefdba3b7a85f955fdf8c6764f5f78249c4cf580ff032485e2c24d90",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V6": [
+          "frame",
+          "value"
+        ],
+        "V8": [
+          "frame",
+          "value"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "772568eaa794630c99c0bc4ea81ced0347945217244963bdbeb66626966c728a",
+      "reachable_states": 56540,
+      "task": "fortress-rollback-input-queue",
+      "task_digest": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V8": [
+          "\"harvesting\"",
+          "\"idle\"",
+          "\"materializing\"",
+          "\"recovering\"",
+          "\"removing\"",
+          "\"running\""
+        ]
+      },
+      "prompt_sha256": "c8bbc17eadb508b356d3282bf3318cecfdda9b9a7924662fc672998ac1027d71",
+      "reachable_states": 17002,
+      "task": "hazmat-secret-store-recovery",
+      "task_digest": "sha256:237c0c9c5e3f1e7e0442287dc21f8e7df2ee0e6cae1d48a2dba98b851eb2d2da",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "A",
+          "B"
+        ],
+        "V4": [
+          "A",
+          "B"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"park\"",
+          "\"parked\"",
+          "\"recheck\"",
+          "\"run\""
+        ],
+        "V5": [
+          "\"running\"",
+          "\"sleeping\""
+        ]
+      },
+      "prompt_sha256": "eab7a6b054ea86fcbc2598da576f7404ca1728e4c233e0e999312fab462f303b",
+      "reachable_states": 1248,
+      "task": "julia-scheduler-wakeup",
+      "task_digest": "sha256:ca6f79d37631d423465372f17e2958a7a2dc4cc41757e3b6f252f07959da3378",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "alive",
+          "count",
+          "owned"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V10": [
+          "\"alloc_bump\"",
+          "\"alloc_done\"",
+          "\"alloc_pick\"",
+          "\"alloc_read\"",
+          "\"exited\"",
+          "\"flush_check_rel\"",
+          "\"free_cross_enq\"",
+          "\"free_owner_push\"",
+          "\"idle\"",
+          "\"owner_exit_check\"",
+          "\"reclaim\""
+        ]
+      },
+      "prompt_sha256": "7f0cc24e765f551bc97187cbf531657556ba1095b3fdbf3e09cc004e610dbbeb",
+      "reachable_states": 2250,
+      "task": "kame-chunk-allocation",
+      "task_digest": "sha256:5c10a24f8b1cebe51bd1845794b19e351c7e190258a5a6d2bcc7d5d97a680492",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V12": [
+          "\"d_loadback\"",
+          "\"d_loadpal\"",
+          "\"d_resolve\"",
+          "\"idle\""
+        ]
+      },
+      "prompt_sha256": "4fc7d1de01212c8fb092a98ecfda13168a8d155bb173afbee15c64ab5794f284",
+      "reachable_states": 3922,
+      "task": "kame-chunk-recycle-microscopic",
+      "task_digest": "sha256:bc4dd9e59446575a55388ef66376e50883128be1f1a6efe641d6807448731445",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "03d0ce70218560cac9f1671c7cf3a06ff5e8344dd6c6af89743b1f57eb450d2f",
+      "reachable_states": 1715,
+      "task": "kame-orphan-chain-adoption",
+      "task_digest": "sha256:7cec2c54d67a4c15cf640a5e99365fd1414ad4358a15701cd3859393e03830f4",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "14ed8fea2c231789023fc42cd91eb3ad0963c6f21cc0371e31fb2f418790ca85",
+      "reachable_states": 1944,
+      "task": "kame-separate-counts-orphan-chain",
+      "task_digest": "sha256:2e72010d8cf783114dbde92de162e2a8173239cf2b1e485dcd93f79035511097",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V15": [
+          "\"d_loadmeta\"",
+          "\"d_loadpal\"",
+          "\"d_resolve\"",
+          "\"idle\""
+        ]
+      },
+      "prompt_sha256": "a361d498de361ac40c982c0875bad2e76af1f3cb7c49f3798fbe857a8c513dc7",
+      "reachable_states": 1445052,
+      "task": "kame-thread-epoch-seqlock-reclamation",
+      "task_digest": "sha256:006f82189e1a2f08dda86fa5bfb2e9e0ff40f8cac58ef4be7a30a0b9787b17b2",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"recovered\"",
+          "\"running\""
+        ]
+      },
+      "prompt_sha256": "e981b302ec7a6f6c631e27f5499605435c53ca9b46f6348dc951b438f09cbbf3",
+      "reachable_states": 30,
+      "task": "kayadb-wal-crash-recovery",
+      "task_digest": "sha256:8b87b5c3ddd6967e98452e7b696e06ed4a0bf1b4c5be325551a6e094bdcf6bbe",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V5": [
+          "\"cs\"",
+          "\"e1\"",
+          "\"e2\"",
+          "\"e3\"",
+          "\"e4\"",
+          "\"exit\"",
+          "\"ncs\"",
+          "\"w1\"",
+          "\"w2\""
+        ]
+      },
+      "prompt_sha256": "d59cbae6429d25832d2ad84501249e622a26ff46588ae61b1fef7d13e583eef7",
+      "reachable_states": 2303,
+      "task": "lamport-bakery-model-checker",
+      "task_digest": "sha256:451d727a3b1ef2acacde3bd3bf27b7088b5c4ff94040340b49167eed8f9aa783",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "clock",
+          "type"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"ack\"",
+          "\"rel\"",
+          "\"req\""
+        ]
+      },
+      "prompt_sha256": "d571fc1f75df079e95d3e2ee6e167f725a8d5174de17be59bf15c5b2bc9b44db",
+      "reachable_states": null,
+      "task": "lamport-fast-mutual-exclusion",
+      "task_digest": "sha256:d3a4927ea3aa9862a352cd9ad5fd56ef92a153a2dcfa00d46c8b6a0735960f00",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V4": [
+          "ctxt",
+          "id",
+          "top",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"cs\"",
+          "\"l0\"",
+          "\"l1\"",
+          "\"l2\""
+        ],
+        "V4": [
+          "\"l1\"",
+          "\"top\""
+        ]
+      },
+      "prompt_sha256": "48e671047412c7118f04e20ec6d91961be9e8f7abfeb0ec6e30482a1a3ec010e",
+      "reachable_states": 28,
+      "task": "lock-history-prophecy-refinement",
+      "task_digest": "sha256:12db517d306be305fa7f104c1d9359f9ba0c3ee5a228c38fa84c1c3c46028af9",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V4": [
+          "\"find\"",
+          "\"gc\"",
+          "\"insert\"",
+          "\"none\"",
+          "\"remove\""
+        ],
+        "V6": [
+          "\"find_scan\"",
+          "\"gc_scan\"",
+          "\"idle\"",
+          "\"insert_find\"",
+          "\"insert_link0\"",
+          "\"insert_link_upper\"",
+          "\"remove_bottom\"",
+          "\"remove_find\"",
+          "\"remove_mark\""
+        ]
+      },
+      "prompt_sha256": "f3dcc1043f3815296aa4a484060d3277e1e3f3cec77d22fa3b8b1e185e69f0dd",
+      "reachable_states": 12487,
+      "task": "minimalstdlib-lockfree-skiplist-reclamation",
+      "task_digest": "sha256:dbd34799ae96dcb63325dc6ae9542277d76d55dffba0271947eaf0a0ce487c3e",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V3": [
+          "RangeDeletionAboutToStartSignal",
+          "RangeDeletionDeleteOp"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"COMMITTED\"",
+          "\"ONGOING\""
+        ],
+        "V3": [
+          "\"COMMITTED\"",
+          "\"INIT\"",
+          "\"UPDATED\""
+        ],
+        "V5": [
+          "\"DONE_OK\"",
+          "\"KILLED\"",
+          "\"RESTORE_START\"",
+          "\"SNAPSHOT_ADVANCED\""
+        ]
+      },
+      "prompt_sha256": "c631c2fd2c75154f348e1b62d6bf28d4616180b2ac6da00a76746b6dc93b009a",
+      "reachable_states": 39,
+      "task": "mongodb-range-deletion-secondary-safety",
+      "task_digest": "sha256:5563bd959a89ace03dc00ef1c3ba9029b7251c44775461937536c5c39b06caf1",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "e9480d5b884674cb5945718c1f09d2a51b0108d89cc19bd1e6cb06bb5c63e0ff",
+      "reachable_states": 10,
+      "task": "mpmc-condition-variable-queue",
+      "task_digest": "sha256:5a08b66c908d6df8d7d49c07fe462dbeb17452cf6b1898de5c5780360283a44e",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "block_idx",
+          "read_idx",
+          "state"
+        ],
+        "V5": [
+          "data",
+          "flush_idx",
+          "pending",
+          "read_idx",
+          "write_idx"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"idle\"",
+          "\"next_block_locked\"",
+          "\"next_block_unlock\"",
+          "\"pop_check_idx\"",
+          "\"pop_check_value\""
+        ],
+        "V4": [
+          "\"flush_block_do\"",
+          "\"flush_block_end\"",
+          "\"idle\"",
+          "\"push_end\"",
+          "\"push_next_block_locked\"",
+          "\"push_next_block_unlock\"",
+          "\"push_prepare\""
+        ]
+      },
+      "prompt_sha256": "ba7ab2ba0d669abd41f3f71eb6bd4f1ba98446eb5bcdef5e3d3ce3d9087b83b4",
+      "reachable_states": 78347,
+      "task": "multiple-consumer-single-producer-queue",
+      "task_digest": "sha256:c417113632d1efab0013e8a3020c2cf5eb64415b286fc5a1ecd68c24da8505aa",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "tr",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V4": [
+          "\"-\"",
+          "\"a\"",
+          "\"c\"",
+          "\"r\"",
+          "\"s\"",
+          "\"w\""
+        ]
+      },
+      "prompt_sha256": "c7cd3f8ecc277bddab8dea7f24dc1e4fa6261cd387f46b9643947b1f65ddb9d7",
+      "reachable_states": 56585,
+      "task": "mvcc-transaction-termination",
+      "task_digest": "sha256:e810fcd52cbc85076f8688b5ac2b4f3f24e82ccde79348185a9efbe37a20e846",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V7": [
+          "\"ABORT\"",
+          "\"BYZ\"",
+          "\"COMMIT\"",
+          "\"NO\"",
+          "\"SENT\"",
+          "\"YES\""
+        ]
+      },
+      "prompt_sha256": "418be8449a786b452687eba1c9bfcaadf5fbc531308026ee3c85f230840f57b1",
+      "reachable_states": 24922,
+      "task": "nbacg-failure-sensitive-atomic-commit",
+      "task_digest": "sha256:76463788e6e095377d51ed977005cbd5b1f244b1f1db9c25607d8ce955b7e206",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "alive",
+          "broadcast",
+          "decision",
+          "faulty",
+          "request",
+          "vote"
+        ],
+        "V2": [
+          "alive",
+          "decision",
+          "faulty",
+          "forward",
+          "vote",
+          "voteSent"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "ae52769b2dab4ecf51425fa4f3536065a6bc0c4ede48289a65164f448235abf2",
+      "reachable_states": 4284,
+      "task": "nonblocking-atomic-commit",
+      "task_digest": "sha256:2e97f1d8557e03dbe981d3c376b7465e8198b5e914d7c13a134c1ed12aa37cd5",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "alive",
+          "broadcast",
+          "decision",
+          "faulty",
+          "request",
+          "vote"
+        ],
+        "V2": [
+          "alive",
+          "decision",
+          "faulty",
+          "vote",
+          "voteSent"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "5c8f116434ffb4776e677079b9b9f4a383d37b95bd841add7726c997c2c0e459",
+      "reachable_states": 54944,
+      "task": "nonblocking-atomic-commit-state-model",
+      "task_digest": "sha256:e649c0642a0e4704bf90eac299509e1ad30360fa5284850f7cd198df19061b31",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [
+        "\"n1_OF_NODE\""
+      ],
+      "fields_by_alias": {
+        "V2": [
+          "p1_OF_PROC",
+          "p2_OF_PROC"
+        ],
+        "V3": [
+          "p1_OF_PROC",
+          "p2_OF_PROC"
+        ],
+        "V4": [
+          "p1_OF_PROC",
+          "p2_OF_PROC"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"n1_OF_NODE\"",
+          "\"n2_OF_NODE\"",
+          "\"n3_OF_NODE\""
+        ],
+        "V2": [
+          "\"Done\"",
+          "\"a\"",
+          "\"b\"",
+          "\"c\""
+        ],
+        "V3": [
+          "\"n1_OF_NODE\"",
+          "\"n2_OF_NODE\"",
+          "\"n3_OF_NODE\""
+        ],
+        "V4": [
+          "\"n1_OF_NODE\"",
+          "\"n2_OF_NODE\"",
+          "\"n3_OF_NODE\""
+        ],
+        "V5": [
+          "\"n1_OF_NODE\"",
+          "\"n2_OF_NODE\"",
+          "\"n3_OF_NODE\""
+        ]
+      },
+      "prompt_sha256": "928ddcd4962efab7f93c22516fee5bb5f856968445f99042c197c422604c398b",
+      "reachable_states": 2094,
+      "task": "parallel-misra-reachability",
+      "task_digest": "sha256:6e9779135cf18b4d63816c3df18368c8eaee1d4461282f4ed98dbc982526a64b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "bal",
+          "mbal",
+          "val"
+        ],
+        "V2": [
+          "acc",
+          "bal",
+          "ins",
+          "mbal",
+          "type",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"aborted\"",
+          "\"none\"",
+          "\"prepared\""
+        ],
+        "V2": [
+          "\"Abort\"",
+          "\"Commit\"",
+          "\"aborted\"",
+          "\"none\"",
+          "\"phase1a\"",
+          "\"phase1b\"",
+          "\"phase2a\"",
+          "\"phase2b\"",
+          "\"prepared\""
+        ],
+        "V3": [
+          "\"aborted\"",
+          "\"committed\"",
+          "\"prepared\"",
+          "\"working\""
+        ]
+      },
+      "prompt_sha256": "2ab23da5ce8e284e151edb3f7e4cd208b5092908f7aa599e78cdbe4fd67b0d7f",
+      "reachable_states": 1321761,
+      "task": "paxos-commit-protocol",
+      "task_digest": "sha256:a5f55e634dc9d14b1fbf733acaef16fcc4df289ad718c3e4ab188d3ed25abb1b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V4": [
+          "acc",
+          "bal",
+          "mbal",
+          "mval",
+          "type",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V4": [
+          "\"1a\"",
+          "\"1b\"",
+          "\"2a\"",
+          "\"2b\""
+        ]
+      },
+      "prompt_sha256": "8f692dd8ea610bc90336cb9c70fa96b1bca5b08fa60c9cf580981f0153f60880",
+      "reachable_states": 25,
+      "task": "paxos-model-checker",
+      "task_digest": "sha256:9e7db32bcd98e77870bf9c8249384735f8590d45b5da21b792c35f2443d7c987",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "fe08bbe7245e620c574726dd09edb9e9b5e08726999463a9337c528e29e7fc62",
+      "reachable_states": 10108,
+      "task": "pduarte-refined-gossip",
+      "task_digest": "sha256:16df2aa04a5e211902846af9a68617bd9a36decbd0b4e76cc99fa289c1788d5a",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "data",
+          "from",
+          "to"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "78fba0278e2c6e94c8e561b3096139f9b0f70252d24f8550ccd5153f11190400",
+      "reachable_states": 563212,
+      "task": "pduarte-vector-clocks",
+      "task_digest": "sha256:801a0df129db83652d28f30103b14e7427ae1aa5b26da6f224e92917e9b406f5",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V10": [
+          "mid",
+          "msg",
+          "p1",
+          "p2"
+        ],
+        "V11": [
+          "mid",
+          "msg",
+          "p1",
+          "p2",
+          "rcv"
+        ],
+        "V2": [
+          "mid",
+          "msg",
+          "p1",
+          "p2"
+        ],
+        "V3": [
+          "mid",
+          "msg",
+          "p1",
+          "p2"
+        ],
+        "V4": [
+          "p1",
+          "p2"
+        ],
+        "V6": [
+          "p1",
+          "p2"
+        ],
+        "V7": [
+          "m1",
+          "m2"
+        ],
+        "V8": [
+          "p1",
+          "p2"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"m1\"",
+          "\"m2\""
+        ],
+        "V10": [
+          "\"m1\"",
+          "\"m2\""
+        ],
+        "V11": [
+          "\"m1\"",
+          "\"m2\"",
+          "\"p1\"",
+          "\"p2\""
+        ],
+        "V2": [
+          "\"m1\"",
+          "\"m2\""
+        ],
+        "V3": [
+          "\"m1\"",
+          "\"m2\""
+        ],
+        "V4": [
+          "\"m1\"",
+          "\"m2\""
+        ],
+        "V5": [
+          "\"p1\"",
+          "\"p2\""
+        ],
+        "V6": [
+          "\"m1\"",
+          "\"m2\""
+        ],
+        "V7": [
+          "\"m1\"",
+          "\"m2\""
+        ]
+      },
+      "prompt_sha256": "2101df391fd5a0cb79dec39ee0a7b4fd55cf070c7e29400e12926021cc3434fd",
+      "reachable_states": 84532,
+      "task": "peter-zeller-reliable-broadcast",
+      "task_digest": "sha256:70477467fb617943704cab2dd60b0998bc90e021edc89f15f515297d3677b88c",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"a0\"",
+          "\"a1\"",
+          "\"a2\"",
+          "\"a3\"",
+          "\"a4\"",
+          "\"cs\""
+        ]
+      },
+      "prompt_sha256": "02ef99f36a1d9ebadbe12dde4d5a4fa6b2480d768cdd9ed7179f87f343d92580",
+      "reachable_states": 42,
+      "task": "peterson-lock-refinement",
+      "task_digest": "sha256:2085714ab13ca59003ecc5381a1ef9d3fea7eef76de8f98dd4e544c751085b42",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "Empty",
+          "HardReference",
+          "Operation",
+          "Reference",
+          "Section",
+          "SectionId",
+          "SoftReference",
+          "Thread"
+        ],
+        "V2": [
+          "Complete",
+          "Empty",
+          "HardReference",
+          "Operation",
+          "Reference",
+          "Section",
+          "SectionId",
+          "SoftReference"
+        ],
+        "V3": [
+          "Empty",
+          "Operation",
+          "Thread"
+        ],
+        "V4": [
+          "Empty",
+          "HardReference",
+          "Operation",
+          "Reference",
+          "Section",
+          "SectionId",
+          "SoftReference",
+          "Thread"
+        ],
+        "V5": [
+          "SectionId",
+          "Thread"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V5": [
+          "\"Done\"",
+          "\"SectionDestructor\"",
+          "\"SectionEnd\"",
+          "\"SectionRemoveThreadReferences\"",
+          "\"ThreadEnd\"",
+          "\"ThreadLoop\"",
+          "\"ThreadRefreshConvertOperationToHardReference\"",
+          "\"ThreadRefreshOperation\"",
+          "\"ThreadRefreshUpdateOperation\"",
+          "\"ThreadRefreshUpdateThreadLocal\"",
+          "\"ThreadWriteOperation\"",
+          "\"ThreadWriteUpdateSection\""
+        ]
+      },
+      "prompt_sha256": "9a92f5db419dfa22fad80ff43cf274e1e46ac1c22411c25d95dadd342e5b746c",
+      "reachable_states": 311988,
+      "task": "phantom-read-copy-update-memory-safety",
+      "task_digest": "sha256:551c35914b81d9b14ed16a02ab03a68d23329b8cc44c27d02b92200ab697f888",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "commit_ts",
+          "is_deleted",
+          "pending",
+          "primary",
+          "secondary",
+          "start_ts",
+          "ts",
+          "type"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"aborted\"",
+          "\"committed\"",
+          "\"committing\"",
+          "\"init\"",
+          "\"prewriting\"",
+          "\"rollback\"",
+          "\"working\"",
+          "\"write\""
+        ]
+      },
+      "prompt_sha256": "0f0cab04df659f310a6fb90c4c3e09e3c702858d663c6304b05b6a70f85c1e7b",
+      "reachable_states": null,
+      "task": "pingcap-collapse-rollbacks",
+      "task_digest": "sha256:861b9f1560fbe820b6c930f80330b28a6227d4b4e7288b3560292f8db53cd741",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "pending",
+          "primary",
+          "secondary"
+        ],
+        "V3": [
+          "commit_ts",
+          "start_ts"
+        ],
+        "V4": [
+          "ts"
+        ],
+        "V6": [
+          "primary",
+          "ts"
+        ],
+        "V8": [
+          "start_ts",
+          "ts"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"aborted\"",
+          "\"committed\"",
+          "\"committing\"",
+          "\"init\"",
+          "\"prewriting\"",
+          "\"working\""
+        ]
+      },
+      "prompt_sha256": "21786328b9c70ec4797bf2c18ff224f69c1e683c2b54a965f235a05b07d4015a",
+      "reachable_states": 4641620,
+      "task": "pingcap-percolator",
+      "task_digest": "sha256:c4136cf560b935bbfde754ba93f41e6fb27a7d940fdb65cef1564a6c5a037398",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "appliedOffset",
+          "cTS",
+          "index",
+          "minPTS",
+          "msgs",
+          "pTS",
+          "rm",
+          "state",
+          "ts",
+          "type"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"Commit\"",
+          "\"FetchTS\"",
+          "\"Prewrite\"",
+          "\"Rollback\"",
+          "\"committed\"",
+          "\"prewrited\""
+        ]
+      },
+      "prompt_sha256": "7d8a18cecbb055c5470a2f703069c130cf2b75d2498608f08ea9dd1aa29dfd26",
+      "reachable_states": null,
+      "task": "pingcap-resolved-ts",
+      "task_digest": "sha256:e696f3a1f3d29b26282f5ea7e80cb40bcfafa75e2f8ad5a3f153034137746c9d",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"read\"",
+          "\"write\""
+        ]
+      },
+      "prompt_sha256": "04ecbd51f872c318eed1b426881c781454bd0c6b20904a3efc351e11ffbe75f5",
+      "reachable_states": 21527,
+      "task": "readers-writers-lock",
+      "task_digest": "sha256:f4e5571fc6722f49e8fb5979654c5b42dcc48589afe9a07ed36df2380cf98466",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V3": [
+          "clt",
+          "rsrc",
+          "type"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"allocate\"",
+          "\"request\"",
+          "\"return\""
+        ]
+      },
+      "prompt_sha256": "5bea5136fab360c1d75c257fae1fd2e559421d5d0f4d73ec62aad3c9af6f449f",
+      "reachable_states": 17701,
+      "task": "resource-allocator-implementation",
+      "task_digest": "sha256:40920be89dafa5b7d23d2f0bdaedd68b5da35b9e385c633833b01ee4bb3c3a4b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "004e182b7a05cbebd91e80bcdc3661bddafc7ba75a47eb9195add10bf7797b1d",
+      "reachable_states": 1690,
+      "task": "resource-allocator-refinement",
+      "task_digest": "sha256:924a4574f348c21c50b92c395e7e56f7239d796731b9e821c0b898569b0588a1",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "52b6c6eab02710ca1bd4e988365fbc435e860ce842c518125ba224ef015d8096",
+      "reachable_states": 64,
+      "task": "reusable-thread-barrier-core",
+      "task_digest": "sha256:14cb724482c7724095992e4c378039aa2af8b27c12de4971afca8722a1b568df",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "counter",
+          "log",
+          "node"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {},
+      "prompt_sha256": "3d788fa898d620f0e191fdd434dd01da5ade24aba0058d862d342e3afe82ac0f",
+      "reachable_states": null,
+      "task": "ringmaster-checkpoint-coordination",
+      "task_digest": "sha256:bea9f3e36a8d96d94a7057ae57ae04977e0920481a8db480d8170b680d17bc26",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "5d7c054c568882c1b69841c2d88856fc852aed5fa37fd2a41252f00a2de724d9",
+      "reachable_states": 15,
+      "task": "safeatomic-atomic-visibility",
+      "task_digest": "sha256:2cdd13212763ec689d92c32d727504469fd39888d692144877ae8a8a0135b3e7",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "3d909bff859ce78099282a6ee88999982c3bbf052897d3126fb6d666ea55da29",
+      "reachable_states": 259,
+      "task": "safeatomic-checksum-sidecar",
+      "task_digest": "sha256:be531bc3c36264c711ade9cda27d71a9bf6a2fbe3cbace435a167767e2fef07b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "Alice",
+          "Bob",
+          "by",
+          "days",
+          "ds",
+          "id",
+          "lk",
+          "ss",
+          "to",
+          "tx_lock_A",
+          "tx_lock_B",
+          "tx_refund_1",
+          "tx_refund_2",
+          "tx_revoke",
+          "tx_spend_A",
+          "tx_spend_B",
+          "tx_spend_refund_1_alice",
+          "tx_spend_refund_1_bob",
+          "tx_spend_refund_2",
+          "tx_spend_revoke",
+          "tx_spend_success",
+          "tx_spend_timeout",
+          "tx_success",
+          "tx_timeout",
+          "type",
+          "via"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"Abort\"",
+          "\"Alice\"",
+          "\"Bob\"",
+          "\"Contract\"",
+          "\"LBB\"",
+          "\"Success\"",
+          "\"Timeout\"",
+          "\"Unnatural\"",
+          "\"direct\"",
+          "\"enabled\"",
+          "\"fee-bump\"",
+          "\"lk\"",
+          "\"mempool\"",
+          "\"miner\"",
+          "\"nLockTime\"",
+          "\"nSequence\"",
+          "\"secretAlice\"",
+          "\"secretBob\"",
+          "\"sigAlice\"",
+          "\"sigBob\"",
+          "\"tx_lock_A\"",
+          "\"tx_lock_B\"",
+          "\"tx_refund_1\"",
+          "\"tx_refund_2\"",
+          "\"tx_revoke\"",
+          "\"tx_spend_A\"",
+          "\"tx_spend_B\"",
+          "\"tx_spend_refund_1_alice\"",
+          "\"tx_spend_refund_1_bob\"",
+          "\"tx_spend_refund_2\"",
+          "\"tx_spend_revoke\"",
+          "\"tx_spend_success\"",
+          "\"tx_spend_timeout\"",
+          "\"tx_success\"",
+          "\"tx_timeout\""
+        ]
+      },
+      "prompt_sha256": "006f2c4dcf4c442af7374a8ab3403d49768ce195720d2522b901c26a8ec8be72",
+      "reachable_states": null,
+      "task": "saswap-succinct-atomic-swap",
+      "task_digest": "sha256:6b1f0cada918747302139aa34e3c261406ad6cd2fa76c87c64d770a31bfada32",
+      "unnamed_aliases": [],
+      "unstated_fields": {
+        "ds": [
+          "source text"
+        ],
+        "lk": [
+          "source text"
+        ],
+        "type": [
+          "source text"
+        ]
+      },
+      "unstated_literals": {
+        "\"LBB\"": [
+          "source text"
+        ],
+        "\"Success\"": [
+          "source text"
+        ],
+        "\"Timeout\"": [
+          "source text"
+        ],
+        "\"Unnatural\"": [
+          "source text"
+        ],
+        "\"lk\"": [
+          "source text"
+        ],
+        "\"nLockTime\"": [
+          "source text"
+        ],
+        "\"nSequence\"": [
+          "source text"
+        ]
+      }
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "epoch",
+          "owner"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "01bfd2923fb4ec61aab361b1956ad000e8bee34c203fb6a9c9b6ef5569667b49",
+      "reachable_states": 614330,
+      "task": "scalecube-self-electing-quorum",
+      "task_digest": "sha256:262e7f6fe0e633b737b1569f9fce2cd07087c1c4c1711c0f94abd6695d3a8007",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "epoch",
+          "owner"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "ce34cb0da52535defc7d6d73a0214d0a355aa62cd482a4c6d5012ee1b4e0129b",
+      "reachable_states": 12333,
+      "task": "scalecube-static-lease-election",
+      "task_digest": "sha256:c9948e4f5ab1dd02ca3f2fc6a3d576f0d8a1261e3e0a3c0d0c8ad5f8d8b6bf62",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"acquiring\"",
+          "\"critical\"",
+          "\"idle\""
+        ],
+        "V4": [
+          "\"free\"",
+          "\"out\"",
+          "\"worker\""
+        ],
+        "V5": [
+          "\"holding\"",
+          "\"idle\""
+        ]
+      },
+      "prompt_sha256": "e4dece79ce92366ad2d11f310f953e8ced338f2b996902adb5a734d7b3519426",
+      "reachable_states": 72,
+      "task": "scalene-lock-queue-topology",
+      "task_digest": "sha256:6215dc901fed4172b29668d7c37689e41f3d399cfcde06d2fb21e6915e776b8e",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "ff317c36b03856b382a3572c87993b4cd9a126d86b94a468fcc958a9fe7878df",
+      "reachable_states": 1690,
+      "task": "scheduling-resource-allocator",
+      "task_digest": "sha256:3a1c2e9db80a167a8ff65d480e6cd12d379ce41bfe0bb2fc1bb0ff38f285c9cc",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "block_idx",
+          "read_idx",
+          "state"
+        ],
+        "V5": [
+          "data",
+          "flush_idx",
+          "pending",
+          "read_idx",
+          "write_idx"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"idle\"",
+          "\"next_block_locked\"",
+          "\"next_block_unlock\"",
+          "\"pop_check_idx\"",
+          "\"pop_check_value\""
+        ],
+        "V4": [
+          "\"flush_block_do\"",
+          "\"flush_block_end\"",
+          "\"idle\"",
+          "\"push_end\"",
+          "\"push_next_block_locked\"",
+          "\"push_next_block_unlock\"",
+          "\"push_prepare\""
+        ]
+      },
+      "prompt_sha256": "fd02802efa8e190e3b99ece25989b4032779247e1fbb7b4adf8264d94f9c3335",
+      "reachable_states": 78347,
+      "task": "serverbox-mcsp-queue",
+      "task_digest": "sha256:c7dd58beb406f5ae1b8c8539cb5660b67f18c416dd82c9d80ddc119221122ab6",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V11": [
+          "state",
+          "task_id"
+        ],
+        "V7": [
+          "do_wait",
+          "exec_count",
+          "status"
+        ],
+        "V9": [
+          "state",
+          "task_id"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V11": [
+          "\"idle\"",
+          "\"sched_check_front\"",
+          "\"sched_check_waiting\"",
+          "\"sched_exit\"",
+          "\"sched_signal_ready\"",
+          "\"sched_wait_front\"",
+          "\"sched_wait_front_signal\"",
+          "\"worker_execute\"",
+          "\"worker_execute_one\"",
+          "\"worker_wait\""
+        ],
+        "V7": [
+          "\"pending\"",
+          "\"ready\"",
+          "\"signaled\"",
+          "\"waiting\""
+        ],
+        "V9": [
+          "\"idle\"",
+          "\"push_front\"",
+          "\"push_front_signal\""
+        ]
+      },
+      "prompt_sha256": "268afce8e3c99c4213fa90bce3e228303a4e407426b9287775d229f8540d60b6",
+      "reachable_states": 2240171,
+      "task": "serverbox-task-scheduler",
+      "task_digest": "sha256:27d81544c1cd62f930df1481bc47ed13db6e82d36d14f3f9d0399f7ccbec81d2",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "3e115ad1adc7e6b5b8037ca25a01eea47e5f1cf02400e70b7947b92ce30ea869",
+      "reachable_states": 400,
+      "task": "simple-resource-allocator",
+      "task_digest": "sha256:1d6bfa4299cf4498ccd45233816418c0d0bd015a2bd416f4a70b9ddfa58e804d",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "acceptor",
+          "ballot",
+          "maxVBallot",
+          "maxValue",
+          "type",
+          "value"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"P1a\"",
+          "\"P1b\"",
+          "\"P2a\"",
+          "\"P2b\""
+        ]
+      },
+      "prompt_sha256": "82541d78852204eebff8838a83f6609fedb822dd26a67ec3478486f33b9985aa",
+      "reachable_states": null,
+      "task": "simplified-fast-paxos",
+      "task_digest": "sha256:154a60973667f99af7e8c06719ed861d59747e872dac8a2b85829b10dc4cfb20",
+      "unnamed_aliases": [],
+      "unstated_fields": {
+        "maxVBallot": [
+          "source text"
+        ],
+        "maxValue": [
+          "source text"
+        ]
+      },
+      "unstated_literals": {
+        "\"P1a\"": [
+          "source text"
+        ],
+        "\"P1b\"": [
+          "source text"
+        ]
+      }
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "l1",
+          "l2",
+          "r1",
+          "r2"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"l1\"",
+          "\"l2\"",
+          "\"r1\"",
+          "\"r2\""
+        ]
+      },
+      "prompt_sha256": "e9d021561e4b1056b064eeb1cef21dbccc448914836e9aecca7b2179bf70b5f0",
+      "reachable_states": 3605,
+      "task": "single-lane-bridge-coordination",
+      "task_digest": "sha256:11c17b44449f9422a361b36047c989974076d29d65cfc17fda2645e2f27ed23e",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "0b353dc0c29568e2a025f4dd3d03c07c43c211ee4141bec703896e90efaba70d",
+      "reachable_states": 16,
+      "task": "spanning-algorithm-checker",
+      "task_digest": "sha256:cffb0c7f4a3019993e5675a83fcff4721c8303358aad652455c3684e2e6e638b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V4": [
+          "priv",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "f2327af0548dd10b0e866f7529e81d2bcdb4c437a11f41ae437349091897839b",
+      "reachable_states": 8488,
+      "task": "spanning-privilege-multivalue-safety",
+      "task_digest": "sha256:e9d977e2681882135949ec79967778dd03f053782ba7627eeaa3525a7c114efc",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "bb5d1391f0189ba947b3999aede9c8535b4602097ff7778df4b43271babd0de3",
+      "reachable_states": 3984,
+      "task": "spanning-tree-all-topologies",
+      "task_digest": "sha256:4909d6f45e26e3524725e8fe5c65f3fa2eb16eaffecb2cdcc088c8ccc86595b6",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "b077c1da35812d10e42c086b2729511c2dad4595a737fb6f6d1b6e4ef2b91c26",
+      "reachable_states": 1236,
+      "task": "spanning-tree-topology",
+      "task_digest": "sha256:d23a91557c6434ec69cbaf7d66859e130c7d8c00b9ce035d0d5dc92e1e18638a",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "source text": [
+          "cons",
+          "lastPrimed",
+          "lastRound",
+          "lastVal",
+          "primed",
+          "round",
+          "type",
+          "val"
+        ]
+      },
+      "graph": "source_text",
+      "literals_by_alias": {
+        "source text": [
+          "\"Answer\"",
+          "\"Offer\""
+        ]
+      },
+      "prompt_sha256": "791c691a4b1f4b061d4bc707638e4291b95a12c233410029ede737360d8844aa",
+      "reachable_states": null,
+      "task": "spire-single-value-safety",
+      "task_digest": "sha256:0e311084a759012fd020cf696bc85ebc0a01d990b4494f6e05032515c5922ce6",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "c9a54c9a49fd76bb1ff9e078b28e964638c9ec32b81cdd31a87451e349c7e26c",
+      "reachable_states": 1600,
+      "task": "split-waitset-blocking-queue",
+      "task_digest": "sha256:814315c28640550c50710fc5b4076c109ba70fa3638d30859565b6684d20f846",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "d1c891b96ce4ce08fc54ff89630d51cccef3d9398236797c6bab71fb0fd83e6d",
+      "reachable_states": 129,
+      "task": "synchronous-termination-abstraction",
+      "task_digest": "sha256:3f55e888d84db30be853e150e0c9e0e0c1e2f5303e427ec3172d624bb3ddb430",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "caf3e1050de5d019b4c4da0fb1875928b04682b69e5b14431fe92c523b0d2092",
+      "reachable_states": 129,
+      "task": "synchronous-termination-apalache-instance",
+      "task_digest": "sha256:0f6669b80f66fce4300d2d6ab380e54f0167afc0dad4c2ce55e62a6d5a927bd6",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"CLOSE-WAIT\"",
+          "\"CLOSED\"",
+          "\"CLOSING\"",
+          "\"ESTABLISHED\"",
+          "\"FIN-WAIT-1\"",
+          "\"FIN-WAIT-2\"",
+          "\"LAST-ACK\"",
+          "\"LISTEN\"",
+          "\"SYN-RECEIVED\"",
+          "\"SYN-SENT\"",
+          "\"TIME-WAIT\""
+        ],
+        "V2": [
+          "\"ACK\"",
+          "\"ACKofFIN\"",
+          "\"FIN\"",
+          "\"RST\"",
+          "\"SYN\"",
+          "\"SYN,ACK\""
+        ]
+      },
+      "prompt_sha256": "b5d5bbb8dbc2da15182a7b58c504013f6fb62a465b80fedf7e386f7cb693d662",
+      "reachable_states": 1182,
+      "task": "tcp-connection-establishment",
+      "task_digest": "sha256:67ff5e9be0c0c700ab2197628f18f8f14aa36f7ae825f3d6d4b3157ad47724c9",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"Done\"",
+          "\"a1\"",
+          "\"a2\"",
+          "\"b\""
+        ]
+      },
+      "prompt_sha256": "a1dcf0d9456d4565b71dad3694a671646c113685223705c62babca5aebe3a6c8",
+      "reachable_states": 277726,
+      "task": "teaching-concurrency-simple-regular",
+      "task_digest": "sha256:402417f0cecb59a1b5562d8093fb2ba1f3aaf8ae6c80bf6959f3dbfbd49b8791",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "account",
+          "balance",
+          "block",
+          "data",
+          "destination",
+          "previous",
+          "rep",
+          "signature",
+          "signedWith",
+          "type"
+        ],
+        "V2": [
+          "account",
+          "balance",
+          "destination",
+          "previous",
+          "rep",
+          "source",
+          "type"
+        ],
+        "V4": [
+          "account",
+          "balance",
+          "block",
+          "data",
+          "destination",
+          "previous",
+          "rep",
+          "signature",
+          "signedWith",
+          "source",
+          "type"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"change\"",
+          "\"genesis\"",
+          "\"send\""
+        ],
+        "V2": [
+          "\"change\"",
+          "\"genesis\"",
+          "\"open\"",
+          "\"receive\"",
+          "\"send\""
+        ],
+        "V4": [
+          "\"change\"",
+          "\"open\"",
+          "\"receive\"",
+          "\"send\""
+        ]
+      },
+      "prompt_sha256": "0b21032ee6d4239fbd170a1235736c40c62648c596c860274dc0b9e54b79c9b6",
+      "reachable_states": 3003,
+      "task": "tlaplus-nano-blockchain-small",
+      "task_digest": "sha256:12d8ed5dbc1d05695d998cf5dbaf532143a030bec10a9374979f96ddaab9dd80",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"Idle\"",
+          "\"Reading\"",
+          "\"Writing\""
+        ]
+      },
+      "prompt_sha256": "11315425d9ee84931db6f1cdc01ff3a8aa57bf03e1de59dd31126f5132d1dd29",
+      "reachable_states": 1750336,
+      "task": "turso-sqlite-wal-transactions",
+      "task_digest": "sha256:fdeab638deae8bf8dde1d9fc90874ccd52018461eff5abc20327c833ef72d425",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V1": [
+          "rm",
+          "type"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"Abort\"",
+          "\"Commit\"",
+          "\"Prepared\""
+        ],
+        "V2": [
+          "\"aborted\"",
+          "\"committed\"",
+          "\"prepared\"",
+          "\"working\""
+        ],
+        "V4": [
+          "\"aborted\"",
+          "\"committed\"",
+          "\"init\""
+        ]
+      },
+      "prompt_sha256": "c6d74cc667061ebf0f9adae236ab7e4b6b2073724437c10a4dfcb4fb91da27e0",
+      "reachable_states": 288,
+      "task": "two-phase-commit-protocol",
+      "task_digest": "sha256:7f7ddeb599e6e3ac710031e131c2ae55e2b148ecbf205c1f007582201d9079fc",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V11": [
+          "state",
+          "task_id"
+        ],
+        "V7": [
+          "do_wait",
+          "exec_count",
+          "status"
+        ],
+        "V9": [
+          "state",
+          "task_id"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V11": [
+          "\"idle\"",
+          "\"sched_check_front\"",
+          "\"sched_check_waiting\"",
+          "\"sched_exit\"",
+          "\"sched_signal_ready\"",
+          "\"sched_wait_front\"",
+          "\"sched_wait_front_signal\"",
+          "\"worker_execute\"",
+          "\"worker_execute_one\"",
+          "\"worker_wait\""
+        ],
+        "V7": [
+          "\"pending\"",
+          "\"ready\"",
+          "\"signaled\"",
+          "\"waiting\""
+        ],
+        "V9": [
+          "\"idle\"",
+          "\"push_front\"",
+          "\"push_front_signal\""
+        ]
+      },
+      "prompt_sha256": "9d606f1ed677ded571fbfe96bb2a0bcefeb6ddfccc172124e3fca184c9cf728c",
+      "reachable_states": 1761885,
+      "task": "ubisoft-task-scheduler",
+      "task_digest": "sha256:cb34e247364d78ec34c247325e9080742268c163d75a95e118d4428d94aa078b",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"done\"",
+          "\"erased\"",
+          "\"idle\"",
+          "\"insert_unlock\"",
+          "\"key_absent\"",
+          "\"observed\"",
+          "\"released\"",
+          "\"retraversing\"",
+          "\"write_locked\""
+        ],
+        "V7": [
+          "\"done\"",
+          "\"erased_w\"",
+          "\"idle\"",
+          "\"locked\"",
+          "\"written\""
+        ]
+      },
+      "prompt_sha256": "798ac94f60fb1480aed978ae1f393660bb6b248eacf7739e752d6e340df26eae",
+      "reachable_states": 3592,
+      "task": "unodb-olc-upsert-erase",
+      "task_digest": "sha256:5f9ea0a566ca8609a72431f5e39a65c896587c6e82368337c7d75da7e2d423d2",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V10": [
+          "coloA",
+          "coloB",
+          "controlKey",
+          "key1",
+          "key2",
+          "lor1",
+          "ltx1",
+          "replicaCounters",
+          "value"
+        ],
+        "V2": [
+          "coloA",
+          "coloB",
+          "key",
+          "lor1",
+          "ltx1",
+          "replicaCounters",
+          "value"
+        ],
+        "V4": [
+          "lor1",
+          "ltx1"
+        ],
+        "V7": [
+          "coloA",
+          "coloB",
+          "controlKey",
+          "key1",
+          "key2",
+          "lor1",
+          "ltx1",
+          "replicaCounters",
+          "value"
+        ],
+        "V8": [
+          "coloA",
+          "coloB",
+          "lor1",
+          "ltx1"
+        ],
+        "V9": [
+          "coloA",
+          "coloB"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"controlKey\"",
+          "\"key1\"",
+          "\"key2\""
+        ],
+        "V10": [
+          "\"EVILPOISONPILLVALUE\"",
+          "\"controlValue\"",
+          "\"elephant\"",
+          "\"null\"",
+          "\"squirrel\"",
+          "\"temporaryRecord\""
+        ],
+        "V2": [
+          "\"EVILPOISONPILLVALUE\"",
+          "\"controlKey\"",
+          "\"controlValue\"",
+          "\"elephant\"",
+          "\"key1\"",
+          "\"key2\"",
+          "\"squirrel\"",
+          "\"temporaryRecord\""
+        ],
+        "V7": [
+          "\"EVILPOISONPILLVALUE\"",
+          "\"controlValue\"",
+          "\"elephant\"",
+          "\"null\"",
+          "\"squirrel\""
+        ]
+      },
+      "prompt_sha256": "ecbd252e2776448af45d4cbea47bd6e000017efbfdee29e04f5335eb62942f08",
+      "reachable_states": 52917,
+      "task": "venice-leapfrog-divergence-detection",
+      "task_digest": "sha256:bc2b34b1e1e9050e12eb1f0537c321595ceecc9cc6bc6b2ac3d86f8b70bf85c1",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {},
+      "graph": "complete",
+      "literals_by_alias": {
+        "V1": [
+          "\"cancelled\"",
+          "\"phantom\"",
+          "\"redeemed\"",
+          "\"valid\""
+        ],
+        "V2": [
+          "\"done\"",
+          "\"init\"",
+          "\"working\""
+        ]
+      },
+      "prompt_sha256": "6f01da79214e8843de15a6a9bd295370e8ad23132772b2043cede32f9dd54e8d",
+      "reachable_states": 64,
+      "task": "voucher-transaction-lifecycle",
+      "task_digest": "sha256:6b75d4d50a02267bd8afe191425e27be2e2de8162f9c21560c7dd62679c2d2d0",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V11": [
+          "client_id",
+          "commit_number",
+          "dest",
+          "last_normal_vn",
+          "log",
+          "op_number",
+          "operation",
+          "source",
+          "type",
+          "view_number"
+        ],
+        "V3": [
+          "client_id",
+          "commit_number",
+          "dest",
+          "last_normal_vn",
+          "log",
+          "message",
+          "op_number",
+          "operation",
+          "source",
+          "type",
+          "view_number"
+        ],
+        "V8": [
+          "client_id",
+          "operation",
+          "view_number"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {},
+      "prompt_sha256": "19a4e71c82c93c2918a292c196742d9c5f0b14d230e72926f458fc341e42a63a",
+      "reachable_states": 52635,
+      "task": "vsr-view-change-incremental-resend",
+      "task_digest": "sha256:64f025274b592346bb64e049df16f647bf8813befe316e3d82bf731e3609ecae",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V3": [
+          "src",
+          "t",
+          "v"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"ECHO\"",
+          "\"PROPOSE\"",
+          "\"READY\""
+        ]
+      },
+      "prompt_sha256": "fc229511fc34c685db7dac05dd476997b417e1d680cb1704d55a540ae582d2df",
+      "reachable_states": 2444,
+      "task": "wasp-bracha-reliable-broadcast",
+      "task_digest": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "li",
+          "src",
+          "t"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"LI\""
+        ]
+      },
+      "prompt_sha256": "6f80118c19459ca8e6cae4a33f83bb3c4501172325fd48804228eb31c2171559",
+      "reachable_states": 66240,
+      "task": "wasp-consensus-journal-recovery",
+      "task_digest": "sha256:c7f47c1bbf94db8aaceebdd782cdd35a655447e25d0e8cb15828963fd768941a",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V3": [
+          "phase",
+          "prune",
+          "reply",
+          "sndr",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"down\"",
+          "\"no\"",
+          "\"up\"",
+          "\"yes\""
+        ],
+        "V5": [
+          "\"down\"",
+          "\"up\""
+        ]
+      },
+      "prompt_sha256": "7eb559c7dcafc9ddccbed579dec4c709c1dbfec104b6112c56f73254584a6fcb",
+      "reachable_states": 26731,
+      "task": "yoyo-election-all-graphs",
+      "task_digest": "sha256:4829c42fd5437860a3dde4244d98ab7daa6b4fcc806a53ffef51b83b590ec771",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V3": [
+          "phase",
+          "prune",
+          "reply",
+          "sndr",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V3": [
+          "\"down\"",
+          "\"no\"",
+          "\"up\"",
+          "\"yes\""
+        ],
+        "V5": [
+          "\"down\"",
+          "\"up\""
+        ]
+      },
+      "prompt_sha256": "9612fb5c4e2183b620b9cfd20e39814e5aa20cfb9ca805fc286865d77361140c",
+      "reachable_states": 102,
+      "task": "yoyo-election-with-pruning",
+      "task_digest": "sha256:8f4178c267a50a3da294dd820fac6910c5602abec8775eb52e5e7bad4b687a98",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    },
+    {
+      "bound_literals": [],
+      "fields_by_alias": {
+        "V2": [
+          "phase",
+          "reply",
+          "sndr",
+          "val"
+        ]
+      },
+      "graph": "complete",
+      "literals_by_alias": {
+        "V2": [
+          "\"down\"",
+          "\"no\"",
+          "\"up\"",
+          "\"yes\""
+        ],
+        "V4": [
+          "\"down\"",
+          "\"up\""
+        ]
+      },
+      "prompt_sha256": "1f228ce6c517773a02faa415315a79a2f9600a7419f1e016267ac6b0ed6e0820",
+      "reachable_states": 60,
+      "task": "yoyo-election-without-pruning",
+      "task_digest": "sha256:4dee8b23e4c6c10dda5aa5ae31bf1b41a3e2e957f06d0fb913fe74d1403c4d71",
+      "unnamed_aliases": [],
+      "unstated_fields": {},
+      "unstated_literals": {}
+    }
+  ],
+  "schema_version": "1.0"
+}

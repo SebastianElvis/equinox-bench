@@ -133,6 +133,13 @@ A scored prompt uses nine sections: Model, State, Communication, Transitions, Fa
 Figure~\ref{fig:task-example} shows one evaluation task.
 The release check normalises identifiers, removes names and citations, and compares short prompt phrases with source documentation, papers, public specifications, and public TLA+ datasets.
 A curator performs this comparison manually.
+The observable-encoding check then reads every reachable observable value of the reference at the finite behaviour configuration.
+It reports each variable alias that the prompt does not describe, each string value that the prompt does not state, and each record field that the prompt does not name.
+A label that the interface names through an alias needs no spelling, because the evaluator binds the alias to the source value.
+The check enumerates the reachable states of \EncodingEnumeratedTasks{} of the \EncodingCheckedTasks{} evaluation tasks.
+For the other \EncodingSourceTextTasks{}, the state space exceeds the check budget, so the check bounds the values from the source text and a curator reviews each reported item.
+After this check, we revised the prompts of \EncodingRevisedPrompts{} tasks.
+Among the enumerated tasks, \EncodingOpenTasks{} still reports values: its observable value is a computed text, and its prompt states the exact text format with an example.
 
 \begin{figure}[H]
 \centering

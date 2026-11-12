@@ -64,24 +64,19 @@
     "required_behavior_rejection_rate",
     "extra_behavior_rejection_rate"
   ],
-  "validated_evaluator_image": "tla-agent-bench:local@sha256:7321cadf284de86727ad7e69c62423f6387d1c3a44f43e2a31eeb84e477f3273",
-  "evaluator_source_commit": "9f149c37e94c34ba904cb208465512cdf2f8899a",
+  "validated_evaluator_image": "tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07",
+  "evaluator_source_commit": "d7a11de8b010b9e62a01eba8dd326ffe7d5d2f1f",
   "docker_scoring_smoke": {
     "agent": "claude",
     "task": "abstract-thread-barrier",
     "model": "claude-opus-5",
     "seed": 1,
     "all_five_checks": "pass",
-    "evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
+    "evaluator_image": "tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07",
     "evaluator_version": "0.1.0",
-    "task_digest": "sha256:7a5770262439055343a2681714490befe004b653b4418d0b5ad778178b410f8e",
+    "task_digest": "sha256:20a5d1c14faed940eb88cd016e999dd3e9c3a371cae8cc33a40df708206adb0f",
     "submission_digest": "sha256:2a2e6fbb6dd6f17f1fc00793bb69786bfc7b2cfb5e82fb4e81fa15c9af89f9a7"
   },
-  "compatible_evaluator_images": [
-    {
-      "evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
-      "evaluator_source_commit": "b6ad7e8c2731311600ab82ebcadc5a61ddb36dfb"
-    }
-  ],
+  "compatible_evaluator_images": [],
   "completion_audit": "paper/records/clean-evaluation-audit.json"
 }

@@ -14,6 +14,7 @@ Two factors can cause a task failure, and this study does not separate them.
 The agent may lack the capability, or the prompt may underdetermine the protocol.
 The positive controls test the evaluator with a rewritten source, so they establish that a correct submission passes.
 They do not establish that the prompt alone determines that submission.
+The observable-encoding check confirms that the prompt states every observable value, but it does not confirm that the prompt determines every transition.
 A curator reviews the prompt and its source mapping when no submission passes a task, but the paper reports no measured upper limit on task difficulty.
 An expert baseline or an oracle run that also reads the hidden source would bound this explanation.
 We leave that measurement to future work, so every failure count in this paper is an upper bound on agent incapability.

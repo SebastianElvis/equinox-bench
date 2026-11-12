@@ -51,6 +51,8 @@ Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
 First, the source takes a step, and the output must match its observable effect.
 The evaluator then swaps their roles to find extra output behaviour.
 For specifications with internal state, it compares finite graphs that contain only visible state.
+The interface can name a state label only through an alias and leave its spelling open.
+When the source defines such a label as one string literal, both comparisons give the alias the source value, so the spelling of a label cannot fail a submission.
 A submission passes only if both comparisons complete without a mismatch.
 Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
 Passing selected properties alone does not guarantee equivalence.
@@ -171,5 +173,7 @@ The agent therefore receives the required interface but not the original names o
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
 
 Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to draft prompts from source documentation, such as a README, a design document, or a paper.
+A human expert in distributed computing curates each prompt.
 The curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
+One release check runs the reference at its finite configuration and confirms that the prompt states every alias role, string value, and record field that an observable variable can hold.
 The imported executable specification remains the reference solution.
