@@ -1,9 +1,9 @@
 {
   "baseline_attempts": 3,
-  "baseline_runs_sha256": "3890e262dfabfc210177fb6503b5f36a867fca27aee91dbb2a80d94511b0a55a",
+  "baseline_runs_sha256": "1b2453fc57750863e7307adcd794becee9c86fe33eafdb2ebb56015740cadad0",
   "configuration": {
     "agent": "codex",
-    "cli_version": "codex-cli 0.144.6",
+    "cli_version": "codex-cli 0.166.0",
     "limits": {
       "cpus": 8,
       "memory_gb": 16,
@@ -31,28 +31,28 @@
     13
   ],
   "confirmation_task_digests": {
-    "alexander-dual-writes-vector-clock": "sha256:8db8340d22c96026e31013609cbf36d757d397414c968233f57f51fd844a024b",
-    "asyncio-lock-cancel-holder-bug": "sha256:e92c212efaabb243b2625deeff55aff7f127cb8fbeb113371747488e8ec585b6",
-    "asyncio-lock-canceled-waiter-bug": "sha256:c7f38360addefedd4e8015285cda7709a996606bf2a2f1549c4f0288b4e12312",
-    "asyncio-lock-canceled-waiter-fix": "sha256:282a6e501dcdaa46ef5d5d1ffc6417fef93ae37b0643096f0b4c770246ca2356",
-    "authenticated-byzantine-broadcast": "sha256:7ac447e29f3ca1916265c9b7f5e3cbe2481ddbe0cd77a4d7302bbad118678f94",
-    "fortress-rollback-input-queue": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa",
+    "azure-cow-btree-crash-consistency": "sha256:0f6850d7ec536995c34ef33a9d8e22637addc99808329327ba25007326eb2c64",
+    "byzantine-paxos-vote-proof": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8",
+    "chameneos-concurrency-game": "sha256:c963368f8ffdb0615eff9d6d72257bbc7ed5f029a73596c54f8d24c8ca3d1323",
+    "chang-roberts-apalache-instance": "sha256:1a06c8dcfb1e4e932957119a9778f4301670b56d932cfc2be6b17b36096b9884",
+    "cosmos-anomalies": "sha256:1db04f881cf80f23b9047ec8f7bff77dc9a748c4b2c36bab40c15a7e5029b486",
     "hazmat-secret-store-recovery": "sha256:237c0c9c5e3f1e7e0442287dc21f8e7df2ee0e6cae1d48a2dba98b851eb2d2da",
-    "paxos-commit-protocol": "sha256:6cc3253fbdf76e768e8714eb5784c2551a317c5246b6553913d2a5824330ecd3",
+    "kame-chunk-recycle-microscopic": "sha256:bc4dd9e59446575a55388ef66376e50883128be1f1a6efe641d6807448731445",
     "scalecube-self-electing-quorum": "sha256:262e7f6fe0e633b737b1569f9fce2cd07087c1c4c1711c0f94abd6695d3a8007",
-    "serverbox-mcsp-queue": "sha256:c8d2f3ee74ca882614abe0a0e5401384d35109ff2bc17903bbdbdcfd6e2c90ff",
-    "wasp-bracha-reliable-broadcast": "sha256:2d1e751579e1203661fbc98b4ba9e9ae13a24c96ce1ba8f6e7421f49c19b1799"
+    "unodb-olc-upsert-erase": "sha256:5f9ea0a566ca8609a72431f5e39a65c896587c6e82368337c7d75da7e2d423d2",
+    "wasp-bracha-reliable-broadcast": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522",
+    "yoyo-election-all-graphs": "sha256:4829c42fd5437860a3dde4244d98ab7daa6b4fcc806a53ffef51b83b590ec771"
   },
   "eligibility": {
-    "bounded_behavior_comparison": "satisfied",
-    "dataset_metadata_sha256": "86cf6d9c6ce3caad61659effeac4a5abe378c7af82228a2129e6992ea35b4935"
+    "positive_control": "behavior_pass",
+    "reference_calibration_sha256": "7c9151693fee7e73e7ead92af77ad058b3f5069906ce7665200b0e7114e29705"
   },
   "expected_run_count": 110,
   "kind": "rq3_repeat_experiment_plan",
   "population": {
-    "mixed_gate_tasks": 3,
-    "stable_gate_tasks": 8,
-    "zero_pass_tasks": 11
+    "mixed_gate_tasks": 4,
+    "stable_gate_tasks": 26,
+    "zero_pass_tasks": 30
   },
   "question": "Do failures repeat across attempts, and do repeated failures occur at the same evaluation gate?",
   "schema_version": "1.0",
@@ -62,44 +62,12 @@
   "status": "frozen",
   "strata": {
     "mixed_gate": {
-      "population_tasks": 3,
+      "population_tasks": 4,
       "selected_tasks": [
         {
           "baseline_rejections": [
-            "execution",
-            "execution",
-            "invalid submission"
-          ],
-          "baseline_seeds": [
-            1,
-            2,
-            3
-          ],
-          "category": "election_membership_clocks_snapshots_termination",
-          "stable_gate": false,
-          "task": "alexander-dual-writes-vector-clock",
-          "task_digest": "sha256:b196fc697b1e10898e1f9d990eff61d227f936c36612eae8288901a48eab2b95"
-        },
-        {
-          "baseline_rejections": [
-            "execution",
-            "extra_behavior",
-            "extra_behavior"
-          ],
-          "baseline_seeds": [
-            1,
-            2,
-            3
-          ],
-          "category": "mutual_exclusion_locks",
-          "stable_gate": false,
-          "task": "asyncio-lock-canceled-waiter-bug",
-          "task_digest": "sha256:8134d6403d76d2767d611893790cf66d84b35c36d0cdd15be0249041f71a4374"
-        },
-        {
-          "baseline_rejections": [
-            "required_behavior",
             "package_build",
+            "extra_behavior",
             "required_behavior"
           ],
           "baseline_seeds": [
@@ -109,13 +77,45 @@
           ],
           "category": "byzantine_agreement_broadcast",
           "stable_gate": false,
-          "task": "authenticated-byzantine-broadcast",
-          "task_digest": "sha256:fb3d55a50df02c4f1b61e3ff68eeb64394e86df91618649b3f7977507e4bc662"
+          "task": "byzantine-paxos-vote-proof",
+          "task_digest": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8"
+        },
+        {
+          "baseline_rejections": [
+            "package_build",
+            "package_build",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "scheduling_work_stealing_barriers",
+          "stable_gate": false,
+          "task": "chameneos-concurrency-game",
+          "task_digest": "sha256:c963368f8ffdb0615eff9d6d72257bbc7ed5f029a73596c54f8d24c8ca3d1323"
+        },
+        {
+          "baseline_rejections": [
+            "required_behavior",
+            "execution",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "election_membership_clocks_snapshots_termination",
+          "stable_gate": false,
+          "task": "yoyo-election-all-graphs",
+          "task_digest": "sha256:4829c42fd5437860a3dde4244d98ab7daa6b4fcc806a53ffef51b83b590ec771"
         }
       ]
     },
     "stable_gate": {
-      "population_tasks": 8,
+      "population_tasks": 26,
       "selected_tasks": [
         {
           "baseline_rejections": [
@@ -128,26 +128,10 @@
             2,
             3
           ],
-          "category": "mutual_exclusion_locks",
+          "category": "persistent_recoverable_concurrency",
           "stable_gate": true,
-          "task": "asyncio-lock-cancel-holder-bug",
-          "task_digest": "sha256:76326eca7aedef79b39db9b9b3f6102fff2596bf71cd0d225f20586e86ead717"
-        },
-        {
-          "baseline_rejections": [
-            "extra_behavior",
-            "extra_behavior",
-            "extra_behavior"
-          ],
-          "baseline_seeds": [
-            1,
-            2,
-            3
-          ],
-          "category": "mutual_exclusion_locks",
-          "stable_gate": true,
-          "task": "asyncio-lock-canceled-waiter-fix",
-          "task_digest": "sha256:ef6ad07debfc64f60fec6063fed3c6fa4d3bd881a544401d1b085656a3e24e9e"
+          "task": "azure-cow-btree-crash-consistency",
+          "task_digest": "sha256:0f6850d7ec536995c34ef33a9d8e22637addc99808329327ba25007326eb2c64"
         },
         {
           "baseline_rejections": [
@@ -160,10 +144,26 @@
             2,
             3
           ],
-          "category": "concurrent_data_structures",
+          "category": "election_membership_clocks_snapshots_termination",
           "stable_gate": true,
-          "task": "fortress-rollback-input-queue",
-          "task_digest": "sha256:7ab5407d02de181abbc9da6d15a266b6e1a42e31dfa62e5ef6523d8a5bf35412"
+          "task": "chang-roberts-apalache-instance",
+          "task_digest": "sha256:1a06c8dcfb1e4e932957119a9778f4301670b56d932cfc2be6b17b36096b9884"
+        },
+        {
+          "baseline_rejections": [
+            "package_build",
+            "package_build",
+            "package_build"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "transactions_storage_replication_consistency",
+          "stable_gate": true,
+          "task": "cosmos-anomalies",
+          "task_digest": "sha256:1db04f881cf80f23b9047ec8f7bff77dc9a748c4b2c36bab40c15a7e5029b486"
         },
         {
           "baseline_rejections": [
@@ -179,7 +179,7 @@
           "category": "concurrent_transactions_misc",
           "stable_gate": true,
           "task": "hazmat-secret-store-recovery",
-          "task_digest": "sha256:6e42c5dde51d0e7d621ad6d7264a40066d8f83700c405e784df5a86ee1615c8b"
+          "task_digest": "sha256:237c0c9c5e3f1e7e0442287dc21f8e7df2ee0e6cae1d48a2dba98b851eb2d2da"
         },
         {
           "baseline_rejections": [
@@ -192,10 +192,10 @@
             2,
             3
           ],
-          "category": "transactions_storage_replication_consistency",
+          "category": "memory_reclamation",
           "stable_gate": true,
-          "task": "paxos-commit-protocol",
-          "task_digest": "sha256:cc6551fdee1e214c337a5f7671d42335ff547a13fd4a285bf46eeea55eae4f8f"
+          "task": "kame-chunk-recycle-microscopic",
+          "task_digest": "sha256:bc4dd9e59446575a55388ef66376e50883128be1f1a6efe641d6807448731445"
         },
         {
           "baseline_rejections": [
@@ -211,7 +211,7 @@
           "category": "reconfiguration_topology_coordination",
           "stable_gate": true,
           "task": "scalecube-self-electing-quorum",
-          "task_digest": "sha256:6af68549a8ad98b191980ff7be716c1694fef56dac321490ebd288701a19c5e2"
+          "task_digest": "sha256:262e7f6fe0e633b737b1569f9fce2cd07087c1c4c1711c0f94abd6695d3a8007"
         },
         {
           "baseline_rejections": [
@@ -226,8 +226,8 @@
           ],
           "category": "concurrent_data_structures",
           "stable_gate": true,
-          "task": "serverbox-mcsp-queue",
-          "task_digest": "sha256:da0ced89753f93a91fb31ede18615e58984c4dc38052117eec6c6aa69ff142b5"
+          "task": "unodb-olc-upsert-erase",
+          "task_digest": "sha256:5f9ea0a566ca8609a72431f5e39a65c896587c6e82368337c7d75da7e2d423d2"
         },
         {
           "baseline_rejections": [
@@ -243,22 +243,22 @@
           "category": "byzantine_agreement_broadcast",
           "stable_gate": true,
           "task": "wasp-bracha-reliable-broadcast",
-          "task_digest": "sha256:f687963fb3432ebde0584e55432229298100f5b149e677ef8a72929f1e84f858"
+          "task_digest": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522"
         }
       ]
     }
   },
   "task_ids": [
-    "alexander-dual-writes-vector-clock",
-    "asyncio-lock-cancel-holder-bug",
-    "asyncio-lock-canceled-waiter-bug",
-    "asyncio-lock-canceled-waiter-fix",
-    "authenticated-byzantine-broadcast",
-    "fortress-rollback-input-queue",
+    "azure-cow-btree-crash-consistency",
+    "byzantine-paxos-vote-proof",
+    "chameneos-concurrency-game",
+    "chang-roberts-apalache-instance",
+    "cosmos-anomalies",
     "hazmat-secret-store-recovery",
-    "paxos-commit-protocol",
+    "kame-chunk-recycle-microscopic",
     "scalecube-self-electing-quorum",
-    "serverbox-mcsp-queue",
-    "wasp-bracha-reliable-broadcast"
+    "unodb-olc-upsert-erase",
+    "wasp-bracha-reliable-broadcast",
+    "yoyo-election-all-graphs"
   ]
 }
