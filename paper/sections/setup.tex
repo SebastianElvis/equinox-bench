@@ -18,7 +18,7 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 \paragraph{RQ3 (Repeated-attempt robustness).}
 \emph{Do selected failures persist across new attempts, and which behaviour check rejects the outputs?}
 We run a focused experiment with one agent, Codex + GPT-5.6 Sol (\S\ref{sec:experiment-shared}).
-The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the first campaign.
+The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the baseline experiment.
 For each selected task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new attempts for each task and measure task success, outcome stability, and behaviour-check failures.
 
@@ -41,7 +41,7 @@ The evaluator scores every attempt again.
 The new Codex attempts use a later Codex command-line version, because the version that the host had installed could not run shell commands.
 
 For RQ3, Codex + GPT-5.6 Sol uses \texttt{max} effort with the fixed evaluator.
-RQ3 keeps the task selection, prompts, and attempts of the first campaign, and the current evaluator scores them again.
+RQ3 selects its tasks from the attempts of this agent on the revised prompts.
 This experiment tests whether repeated attempts overcome earlier failures.
 
 \paragraph{Limits and attempt policy.}

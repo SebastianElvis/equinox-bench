@@ -26,9 +26,7 @@ campaign above. The evaluator image
 `tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07`
 scored every attempt again. The controls for the 13 tasks of the second
 revision round were calibrated again and merged into the control records. The
-raw repository does not yet hold these local result roots. RQ3 keeps its
-first-campaign prompts; `rq3-repeat-plan.json` binds only the new evaluator
-image.
+raw repository does not yet hold these local result roots.
 
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the
@@ -38,8 +36,10 @@ It uses all 115 planned task groups for each agent. Evaluator errors do
 not reduce this denominator.
 
 `rq3-repeat-plan.json` freezes the separate RQ3 experiment. It selects eight
-stable-gate failures and three mixed-gate failures from the frozen Sol results.
-Each task passed the fixed behavior-suitability control.
+stable-gate failures and three mixed-gate failures from the Sol results on the
+revised prompts. Each task has a passing positive control in
+`reference-calibration.json`. The plan pins Codex 0.166.0, because the
+baseline used several Codex versions.
 It plans ten new attempts for each task. It does not change the RQ1 or RQ2
 campaign.
 
@@ -52,13 +52,18 @@ prompts, event text, logs, workspaces, and submitted bytes.
 Create and review the scored run plan before generation:
 
 ```sh
+uv run tlaanalysis rq3-plan \
+  --baseline paper/records/rq3-repeat-baseline-runs.json \
+  --positive-controls paper/records/reference-calibration.json \
+  --stable-tasks 8 --mixed-tasks 3 --cli-version "codex-cli 0.166.0" \
+  --evaluator-image tla-agent-bench:encoding-fix4 --evaluator-version 0.1.0 \
+  --output paper/records/rq3-repeat-plan.json
 uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --require-behavior-suitability \
-  --evaluator-image tla-agent-bench:local \
+  --k 10 --evaluator-image tla-agent-bench:encoding-fix4 \
   --through plan
 ```
 
@@ -69,8 +74,7 @@ uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --require-behavior-suitability \
-  --evaluator-image tla-agent-bench:local \
+  --k 10 --evaluator-image tla-agent-bench:encoding-fix4 \
   --preserve-existing-plan --from generate
 ```
 

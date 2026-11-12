@@ -491,6 +491,7 @@ def analyze_rq3_repeat(
         baseline_payload,
         model=model,
         expected_attempts=baseline_attempts,
+        eligible_task_ids=set(selected),
     )
     if (agent, effort) != (
         str(configuration.get("agent")),
