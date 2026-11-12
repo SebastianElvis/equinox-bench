@@ -88,8 +88,8 @@ def _encoding_macros(record: dict[str, Any]) -> list[str]:
     """Return the observable-encoding release-check counts.
 
     A task passes when the check finds no unstated alias role, string value,
-    or record field. The revised count compares each current prompt with the
-    hash that the earlier prompt audit recorded.
+    or record field. The revised count reads the prompt audit, which keeps the
+    earlier digest of each revised prompt.
     """
 
     import yaml
@@ -98,7 +98,8 @@ def _encoding_macros(record: dict[str, Any]) -> list[str]:
         _mapping(row, "encoding record")
         for row in _list(record.get("records"), "encoding_audit.records")
     ]
-    audited = yaml.safe_load(PROMPT_AUDIT.read_text(encoding="utf-8"))["satisfied"]
+    audit = yaml.safe_load(PROMPT_AUDIT.read_text(encoding="utf-8"))
+    revised = len(_mapping(audit.get("revised_after_encoding_check"), "revised prompts"))
 
     def gaps(row: dict[str, Any]) -> int:
         return (
@@ -107,9 +108,6 @@ def _encoding_macros(record: dict[str, Any]) -> list[str]:
             + len(row.get("unstated_fields") or {})
         )
 
-    revised = sum(
-        row.get("prompt_sha256") != audited[str(row["task"])][1] for row in rows
-    )
     return [
         _macro("EncodingCheckedTasks", len(rows)),
         _macro(
