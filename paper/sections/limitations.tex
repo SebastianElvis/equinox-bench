@@ -19,6 +19,18 @@ A curator reviews the prompt and its source mapping when no submission passes a 
 An expert baseline or an oracle run that also reads the hidden source would bound this explanation.
 We leave that measurement to future work, so every failure count in this paper is an upper bound on agent incapability.
 
+\paragraph{Prompt revision and rescoring.}
+The observable-encoding check found prompts that did not state every observable value, so we revised the prompts of \EncodingRevisedPrompts{} tasks.
+Every agent made new attempts on these tasks, and RQ3 selects its tasks from the new attempts.
+One evaluator image with the label binding scores every attempt again.
+On the 59 tasks with unchanged prompts, this image changes 30 of 885 verdicts for the same submissions.
+Of these, 29 change from fail to pass, because the spelling of a label no longer fails a submission.
+One changes from pass to fail, and an earlier evaluator repair, not the label binding, causes that change.
+The positive and negative control verdicts do not change.
+A second evaluator repair removes the model checker state files between the two behaviour comparisons.
+Without it, five attempts filled the temporary space of the scoring container, and the repaired image scores these attempts again.
+The new attempts use later Codex and OpenCode command-line versions, so the two sets of attempts also differ in agent software.
+
 \paragraph{Dataset and association scope.}
 Every source is public, so the benchmark cannot establish that a model did not see a reference during training.
 Protocol family, interface size, domain, and source group vary together.
@@ -41,7 +53,8 @@ A timeout or evaluator error is not evidence of protocol mismatch.
 The attempt-level analysis keeps a resource timeout and excludes an evaluator infrastructure error.
 The pass@3 analysis retains all \PlannedAttemptGroups{} planned agent--task groups.
 It records no success for an errored attempt.
-Thus, the \EvaluatorErrors{} evaluator errors can lower pass@3, but they cannot shrink its \TaskCount{}-task denominator.
+Thus, an evaluator error can lower pass@3, but it cannot shrink its \TaskCount{}-task denominator.
+The final records contain \EvaluatorErrors{} evaluator errors.
 A rerun could increase a rate.
 Positive and negative controls test both behaviour directions, and they cover about two thirds of the tasks.
 Of \PositiveControlsBuilt{} positive controls, \PositiveControlsAssessed{} reach both behaviour checks, and all \PositiveControlsPassed{} pass.

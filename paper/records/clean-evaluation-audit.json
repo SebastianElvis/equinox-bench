@@ -1,30 +1,36 @@
 {
-  "agent_behavior_insight_runs": 1375,
-  "complete_model_task_groups": 457,
+  "agent_behavior_insight_runs": 1380,
+  "compatible_evaluator_images": [
+    {
+      "evaluator_image": "tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07",
+      "evaluator_source_commit": "d7a11de8b010b9e62a01eba8dd326ffe7d5d2f1f"
+    }
+  ],
+  "complete_model_task_groups": 460,
   "complete_process_traces": 1379,
   "configuration_count": 4,
   "docker_scoring_smoke": "pass",
-  "eligible_runs": 1375,
+  "eligible_runs": 1380,
   "eligible_runs_per_configuration": {
-    "claude-opus-5": 344,
-    "claude-sonnet-5": 342,
-    "gpt-5.6-sol": 344,
+    "claude-opus-5": 345,
+    "claude-sonnet-5": 345,
+    "gpt-5.6-sol": 345,
     "gpt-5.6-terra": 345
   },
-  "evaluator_image": "tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07",
-  "evaluator_infrastructure_errors": 5,
-  "evaluator_source_commit": "d7a11de8b010b9e62a01eba8dd326ffe7d5d2f1f",
+  "evaluator_image": "tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e",
+  "evaluator_infrastructure_errors": 0,
+  "evaluator_source_commit": "727ba2d846d488302ce63716e698239e051dabe3",
   "evidence_digests": {
-    "agent_behavior_insights": "sha256:496b6dc0d98b82822cf153784b37afa9d897e7535aefde6d0d37bcdf4704ab19",
-    "agent_process": "sha256:f869acd2525066ff3212b68c67773d24bb9633495048176ad1a45f3397f044a0",
+    "agent_behavior_insights": "sha256:245dceb5c62f715c33988a138a9679ccfb01d012081192f046ebfba72db2993b",
+    "agent_process": "sha256:396ff4fe814b7547cbad59bd4cd19d728063108b86b57bfd2a9e02ad7c2fe778",
     "agent_submissions": "sha256:5b74c95f5645952c565eb3672cbd9654892529b8461381d24b347ba7c6ac7be8",
     "generation_checkpoint": "sha256:467afb7ae6d81e84c5d86c580b267623231173edc12767f4ab63e38466247ff0",
     "generation_retries": "sha256:41ee61cb8ad56ab70e41f011632bd8ff02374677df3714c1cb8c2847b9e8756f",
     "negative_controls": "sha256:98b45d71d251c570cabd25c9ba5abbaa891f8b5173cb7f4928cf1bd0fedf995f",
     "positive_controls": "sha256:7c9151693fee7e73e7ead92af77ad058b3f5069906ce7665200b0e7114e29705",
-    "public_runs": "sha256:3dbc3ead6a3a597e7a08939073e72a685137d4d63e4f90ab4c0d05cdbb4d20b1",
-    "summary": "sha256:089ab0c51cceb1310530dabfcc6fd4a2d6d97137e2dfd9cabc4ddf3648ead332",
-    "task_findings": "sha256:b5f8666b6e111b96645b09f5f69309f97c2a6ceebb9b45e503dd34ee68236340",
+    "public_runs": "sha256:6b5364a7d7fb57d0a850d4c24c3a76e4ecb472e6c92c2d019e2e9bfe5db6fe75",
+    "summary": "sha256:0327ec5f031415783ef96cfbdcbcf1a709a31e7b0af0386a8c5cd48098bdfc35",
+    "task_findings": "sha256:12cfd04738508f13e97e27c9adc8260d84f8b481018f304ed68bcd59019539e9",
     "task_set": "sha256:ad3a642c1b46d17a38b712226d623c626074871ae46e4c8d10bf91b8b1d7b37e"
   },
   "excluded_process_traces": 1,
@@ -167,7 +173,7 @@
     "gpt-5.6-terra": 345
   },
   "schema_version": "1.1",
-  "scored_runs": 1327,
+  "scored_runs": 1332,
   "submission_invalid_runs": 48,
   "submissions_archived": 1380,
   "task_count": 115,
