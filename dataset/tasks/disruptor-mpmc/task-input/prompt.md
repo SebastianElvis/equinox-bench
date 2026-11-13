@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a multi-producer, multicast-consumer Disruptor ring buffer. `Writers`
+Model a multi-producer, multicast-consumer ring buffer. `Writers`
 and `Readers` are nonempty finite thread sets. `Size` and `MaxPublished` are
 positive bounds, and `NULL` is distinct from integer event values. The ring
 has slots `0` through `Size - 1`. For each slot, the ring records a value and
