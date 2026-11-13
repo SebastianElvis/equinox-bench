@@ -23,9 +23,36 @@ operations, whether an owner clear or cross-side decrement reached zero.
 queued slots. `V8` is the budget and `V11` is the ordered reclaim
 history.
 
-Initially no bits are set, the count is zero, the owner and alive flags are
-true, threads are idle, local state and holding sets are empty, budgets equal
-`MaxOps`, and no reclaim occurred.
+The helper operators and value shapes are as follows:
+
+- `O13` is the set of word indices, the integers from 0 through
+  `NumWords - 1`. `O1` is the set of bit positions in a word, the integers
+  from 0 through `BitsPerWord - 1`.
+- `O10` is the set of all slots. Each slot is a two-element tuple
+  `<<w, b>>`, where `w` is in `O13` and `b` is in `O1`.
+- `O12(s)` returns the word index of slot `s`, the first tuple element.
+  `O11(set, w)` returns the slots in `set` whose word index is `w`.
+  `O7(set)` returns the number of word indices that have at least one slot
+  in `set`.
+- `V7` is a set of slots.
+- `V2` is a record with exactly three fields. The field names are count,
+  owned, and alive. The count field is an integer. The owned field is the
+  owner bit, a Boolean. The alive field is a Boolean.
+- `V10` is a function from `Threads` to one control-location string from
+  `O8`.
+- `V6` is a function from `Threads` to a set of slots.
+- `V3` is a function from `Threads` to one slot or `Null`.
+- `V4` and `V5` are each a function from `Threads` to a Boolean.
+- `V9`, `V12`, and `V1` are each a function from `Threads` to a set of
+  slots.
+- `V8` is a function from `Threads` to an integer.
+- `V11` is a sequence of thread identifiers in reclaim order.
+
+Initially `V7` is the empty set, and `V2` has count zero, owned true, and
+alive true. Every thread is at `"idle"`. For every thread, `V6` is the
+empty set, `V3` is `Null`, and `V4` and `V5` are false. For every thread,
+the `V9`, `V12`, and `V1` sets are empty, and `V8` equals `MaxOps`. `V11` is
+the empty sequence.
 
 ## Shared-memory interaction
 
@@ -42,15 +69,17 @@ count.
   compare-and-swap one owner allocation. CAS observes changes only within the
   chosen word and retries on mismatch.
 - `A1(t)` separately increments the count if the claimed word was
-  empty in the saved snapshot. `A3(t)` consumes one operation budget.
+  empty in the saved snapshot. `A3(t)` consumes one operation budget and
+  resets `V3[t]` to `Null`.
 - `A10(t)` and `A11(t)` move an owner-held slot to its TLS
   free list without changing bitmap accounting.
 - `A6(u)` transfers a slot from its holder into a nonowner's cross
   batch; `A7(u)` returns the freer to idle.
-- `A8(u)` clears one queued bit. If its word becomes empty, it
-  decrements the count and records whether count reached zero while the owner
-  bit was clear. `A9(u)` sends that unique releaser to reclaim or
-  back to idle.
+- `A8(u)` clears one queued bit and stores that slot in `V3[u]`. If its
+  word becomes empty, it decrements the count and records in `V5[u]` whether
+  count reached zero while the owner bit was clear. Otherwise it sets
+  `V5[u]` to false. `A9(u)` sends that unique releaser to reclaim or
+  back to idle, and resets `V3[u]` to `Null`.
 - `A14(t)` may clear the owner bit from an idle, owner-marked,
   zero-count chunk. `A12(t)` performs the same atomic owner-bit clear
   after the owner's budget is exhausted. Both capture whether the atomic

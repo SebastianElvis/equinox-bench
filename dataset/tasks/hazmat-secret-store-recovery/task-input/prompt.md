@@ -5,7 +5,10 @@
 Model crash recovery for one host-owned authentication module per environment.
 `Harnesses` and `Versions` are nonempty finite sets. `NoSecret` is not a
 version, and `NoHarness` is not an environment. A session has an idle, recovering,
-materializing, running, harvesting, or removing phase.
+materializing, running, harvesting, or removing phase. Each phase is one of the
+literal strings `"idle"`, `"recovering"`, `"materializing"`, `"running"`,
+`"harvesting"`, and `"removing"`. The materializing, running, harvesting, and
+removing phases are the active phases.
 
 ## State
 
@@ -16,9 +19,24 @@ versions. `V7` tracks the last known live value. `V9` is the set of
 environments reconciled since the last crash. `V3` records each active
 session's starting host value.
 
-Initially the phase is idle, no environment is active, host/runtime/latest values
-are arbitrary well-typed values consistent with `V7`, file and keychain
-copies are never both live, no environment is recovered, and baselines are empty.
+The value shapes are as follows:
+
+- `V8` is one phase string.
+- `V1` is a member of `Harnesses`, or `NoHarness` when no environment is
+  active.
+- `V5`, `V2`, `V6`, `V7`, and `V3` are each a function from `Harnesses` to
+  a member of `Versions` or `NoSecret`. `NoSecret` means that the location
+  holds no value.
+- `V4` is a function from `Harnesses` to a set of members of `Versions`.
+  Each environment has its own archive set.
+- `V9` is a subset of `Harnesses`.
+
+Initially the phase is `"idle"` and `V1` is `NoHarness`. Host, runtime, and
+latest values are arbitrary well-typed values. For each environment, the
+latest value is `NoSecret` or equals the host, file, or keychain value. For
+each environment, the file copy or the keychain copy is `NoSecret`. `V4` maps
+every environment to the empty set. `V9` is the empty set. `V3` maps every
+environment to `NoSecret`.
 
 ## Shared-memory interaction
 

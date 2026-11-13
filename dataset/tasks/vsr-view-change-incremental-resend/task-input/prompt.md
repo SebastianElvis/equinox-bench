@@ -31,12 +31,30 @@ message records to natural pending-delivery counts; and
 For every replica, `V11` is a set whose elements are exactly
 do-view-change message records.
 
+`V15` holds the status of each replica. `V8` holds the log of each replica.
+`V16` holds the current view number of each replica. `V9` holds the
+operation number of each replica. `V6` holds the commit number of each
+replica. `V7` holds the last normal view of each replica. `V10` maps each
+replica to the operation number that each peer acknowledged to it.
+`V14`, `V12`, and `V13` are the sent-start-view-change,
+sent-do-view-change, and sent-start-view flags, in that order. Each flag
+is TRUE when the replica sent that message kind for its current view.
+`V11` holds the do-view-change records that each replica received. `V4`
+maps each replica to TRUE when that replica is paused. `V4` maps each
+replica to FALSE when that replica can make progress. `V5` is the
+progress-change counter, as one natural number. `V5` counts the `A7`
+steps. `V2` is the timer-change counter, as one natural number. `V2`
+counts the timer-triggered start-view-change steps. `V1` maps each command
+that a primary accepted to a Boolean. The primary adds the entry with the
+value FALSE when it appends the command to its log. A primary changes the
+entry to TRUE when it executes that operation.
+
 Initially, `V17` contains the positive integers through `ReplicaCount`.
 Every replica is `Normal`, has view number and last-normal-view one, operation
 and commit numbers zero, an empty log, a zero peer-operation number for every
 replica, false sent-start-view-change, sent-do-view-change, and sent-start-view
-flags, and an empty received-do-view-change set. Every replica can make
-progress, the progress-change counter and timer-change counter are zero, and
+flags, and an empty received-do-view-change set. Every `V4` entry is
+FALSE, so every replica can make progress. The progress-change counter and timer-change counter are zero, and
 the message bag and acknowledged-command map are empty.
 
 ## Communication
@@ -157,9 +175,10 @@ operation and paused-or-has-operation predicates. `O30` is the diagnostic
 same-view predicate for tracked reports. `O31` tests whether a replica log
 contains a value.
 
-`O43`, `O44`, `O41`, and `O42` are the replica-state, view-change, auxiliary,
-and progress-control tuples in the order given in State. `O46` combines the
-replica-state, view-change, progress-control, replica-set, and message values.
+`O43` is the replica-state tuple `<<V15, V8, V16, V9, V10, V6, V7>>`. `O44`
+is the view-change tuple `<<V14, V12, V13, V11>>`. `O41` is the auxiliary
+tuple `<<V2, V1>>`. `O42` is the progress-control tuple `<<V4, V5>>`. `O46`
+is the tuple `<<O43, O44, O42, V17, V3>>`.
 `O45` is the set of all permutations of `Values`.
 
 ## Observable Interface

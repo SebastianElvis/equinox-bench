@@ -10,18 +10,22 @@ until it fades, and the meeting place can hold at most one waiting creature.
 
 ## State
 
-`V1` maps every creature identifier from 1 through `M` to its current
-color and its personal meeting count from zero through `N`. `V2`
-contains either one creature identifier or the distinguished empty value.
+`O1` is the set of creature identifiers, the integers from 1 through `M`.
+`V1` is a function from `O1` to a two-element tuple `<<color, count>>`.
+The first tuple element is the creature's current color. This color is a
+member of `O2`, or `O4` after the creature fades. The second tuple element
+is the creature's personal meeting count, an integer from zero through `N`.
+`O6` is the distinguished empty value, and `O6` is not a creature
+identifier. `V2` is either one creature identifier or `O6`.
 `V3` is the total number of completed pairwise meetings.
 
-Initially every creature has an arbitrary non-faded color and personal count
-zero, the meeting place is empty, and the total meeting count is zero.
+Initially every creature has an arbitrary color from `O2` and personal count
+zero, `V2` is `O6`, and the total meeting count is zero.
 
 ## Shared-memory interaction
 
-`O2` is the set of the three ordinary colors and `O4` is outside that
-set. `O3(c1, c2)` returns the common color when the arguments agree
+`O2` is the set of the three ordinary colors. `O4` is the faded color, and
+`O4` is outside that set. `O3(c1, c2)` returns the common color when the arguments agree
 and otherwise returns the unique third ordinary color. A creature may act
 only while it has not faded.
 
@@ -32,8 +36,8 @@ meeting place waits there without changing creature state. If the meeting
 place is occupied by a different creature, the entrant and waiter both adopt
 the complement of their current colors, both personal counts increase, the
 total count increases, and the place becomes empty. Once `N` meetings have
-completed, a creature acting at an empty meeting place fades while retaining
-its personal count.
+completed, a creature acting at an empty meeting place fades. Its color
+becomes `O4`, and it keeps its personal count.
 
 `Next` chooses any non-faded creature and applies `O5`. `Spec` permits
 stuttering.

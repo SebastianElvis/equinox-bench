@@ -19,6 +19,16 @@ all acceptors store `NONE` at epoch zero, no lease is valid, the two
 configurations are the same minimum-size configuration, and the committed
 high-water mark is zero.
 
+`V1` maps each acceptor in `Nodes` to a record with exactly the fields
+`"owner"` and `"epoch"`. The `"owner"` field holds an owner or `NONE`. The
+`"epoch"` field holds a natural number from zero through `MaxEpoch`.
+Initially every entry is `[owner |-> NONE, epoch |-> 0]`. `V5` is the set of
+acceptors whose stored lease is valid. `V2` is the current configuration, as
+a set of acceptors. `V4` is the previous configuration, as a set of
+acceptors. `V3` is the committed high-water mark, as one natural number.
+Every subset of `Nodes` with exactly `MinQuorum` members is an allowed
+initial value of `V2`. `V4` initially equals `V2`.
+
 ## Communication
 
 There is no explicit message network. An acquisition nondeterministically
@@ -41,7 +51,8 @@ epoch.
   its current leader epoch to a permitted majority of the new configuration.
   Otherwise the acceptor state and valid set do not change. The old current
   configuration becomes the previous configuration.
-- `Next` selects one of those actions.
+- `Next` selects one of those actions. `A1` uses an owner from `Owners` and
+  an epoch from one through `MaxEpoch`. `A2` uses an acceptor from `Nodes`.
 
 ## Faults
 
