@@ -14,7 +14,8 @@ same time.
 ## State
 
 `V2` maps each acceptor to the set of ballot-and-value pairs for which it
-has voted. It is initially empty for every acceptor.
+has voted. A vote for value `v` in ballot `b` is the pair `<<b, v>>`. `V2` is
+initially empty for every acceptor.
 
 `V1` maps each acceptor to its highest ballot. Its initial value is -1 for
 every acceptor.
@@ -25,9 +26,19 @@ This abstraction has no messages or channels. The shared vote sets represent
 the information needed to decide whether a later vote is safe.
 
 A value is chosen in a ballot when every member of some quorum voted for that
-value in that ballot. A value is safe at a ballot when earlier ballots and
-the current highest-ballot values prevent a conflicting value from becoming
-chosen.
+value in that ballot.
+
+The safety test `O7(b, v)` uses this exact definition. Every value is safe
+at ballot 0. At a ballot `b` above 0, value `v` is safe when some quorum `Q`
+satisfies two conditions. First, every member of `Q` has a highest ballot of
+at least `b`. Second, some ballot `c` from -1 through `b - 1` satisfies these
+conditions:
+
+- No member of `Q` voted in any ballot strictly between `c` and `b`.
+- When `c` is not -1, `v` is safe at ballot `c`.
+- When `c` is not -1, every vote by a member of `Q` in ballot `c` is for `v`.
+
+When `c` is -1, only the first condition on `c` applies.
 
 ## Transitions
 
@@ -42,10 +53,13 @@ of these atomic changes:
   is safe at that ballot. Add the vote and set the highest ballot to that
   ballot.
 
-`Next` chooses any enabled `A5(self)` action.
-`A2(self, b)` is the highest-ballot change. `A4(self, b, v)` is the vote
-change. `A1(self, b)` is their disjunction. `A3` is the separate liveness
-assumption used by `O4`.
+The bounded ballots are 0, 1, and 2. `Next` chooses any enabled `A5(self)`
+action. `A2(self, b)` is the highest-ballot change. `A4(self, b, v)` is the
+vote change. `A1(self, b)` is the disjunction of `A2(self, b)` and a vote
+change in ballot `b` for some value. `A3` is the separate liveness assumption
+used by `O4`. `A3` states that some quorum `Q` and ballot `b` exist with two
+conditions. Every member of `Q` has weak fairness on `A1` for ballot `b`. No
+member of `Q` ever takes an `A1` step in a ballot higher than `b`.
 
 ## Faults
 
@@ -60,16 +74,16 @@ source Byzantine Paxos proof. Do not add other behavior.
 ## Properties
 
 `O1` is the bounded ballot set. `O5` is the acceptor process set.
-`O14(a, b, v)` tests for one vote, `O3(a, b)` tests for no vote in a
-ballot, and `O7(b, v)` is the recursive safety test. `O2(b, v)` tests
+`O14(a, b, v)` tests whether `<<b, v>>` is in the vote set of `a`.
+`O3(a, b)` tests that `a` voted for no value in ballot `b`, and `O7(b, v)` is the recursive safety test. `O2(b, v)` tests
 whether a quorum chose a value in one ballot, and `O15` collects all chosen
 values.
 
 `O8` checks the domains of both state variables. `O10` says one
 acceptor cannot vote for two values in one ballot. `O11` says every vote is
 safe at its ballot. `O12` says two acceptors cannot vote for different
-values in one ballot. `O13` connects an acceptor's highest ballot to the
-absence of votes in higher ballots. `O6` checks refinement to the
+values in one ballot. `O13` says an acceptor did not vote in any ballot above its highest
+ballot. `O6` checks refinement to the
 source abstract consensus specification. `O9` combines `O8`, `O11`,
 `O12`, and `O13`. `O4` combines `Spec` with `A3`.
 

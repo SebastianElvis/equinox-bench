@@ -24,6 +24,10 @@ last added frame, greatest requested frame, and first wrong prediction.
 `V4` stops additions. `V3` records an agreed frame only after a
 successful roll to an input still present in the ring.
 
+The blank input is the record with `frame` 999 and `value` 0. The null frame
+999 is an ordinary number in every frame comparison, so it is greater than
+every real frame.
+
 Initially the ring contains blank inputs, indices and length are zero, tracked
 frames are null, the last confirmed input is blank, delay is zero, and the
 queue is not frozen.
@@ -36,33 +40,47 @@ Do not model locks or weak memory.
 
 ## Transitions
 
-`A1(input)` adds a non-frozen local input. Its delayed frame must be in
-range and directly follow the last added frame, unless it is the first input.
-It writes at `V5`, advances the ring, updates the last confirmed input, and
-advances `V11` if a full buffer is overwritten.
+`A1(input)` adds a local input with fields `frame` and `value`. It is enabled
+when the queue is not frozen, the input frame is in `0..4`, and the input
+frame plus `V2` is at most 4. The delayed frame, the input frame plus `V2`,
+must also be one more than `V7`, unless `V7` is null. `A1` writes the record
+with the delayed frame and the input value at index `V5`. It sets `V8` to the
+same record and sets `V7` to the delayed frame. It advances `V5` by one
+modulo 3. When `V10` is less than 3, it increments `V10`. When `V10` is
+already 3, it keeps `V10` and advances `V11` by one modulo 3.
 
-`A2(input)` performs the same update. If no incorrect frame is
-recorded and the new value differs from the old prediction basis, it records
-the delayed frame as the first incorrect prediction.
+`A2(input)` performs the same update. In addition, if `V1` is null and the
+input value differs from the value of the old `V8`, it sets `V1` to the
+delayed frame. Otherwise it keeps `V1`.
 
-`A6(frame)` raises `V9` when needed without changing the
-ring. `A3(upToFrame)` removes one oldest entry when it is no
-later than the bound and the bound is strictly before the last requested
-frame. `A7` clears a recorded incorrect frame after rollback.
+`A6(frame)` is enabled for every frame in `0..4` and does not change the
+ring. It sets `V9` to `frame` only when `frame` is numerically greater than
+`V9`. Thus `A6` never raises a null `V9`. `A3(upToFrame)` is enabled when
+`upToFrame` is in `0..4`, `upToFrame` is strictly less than `V9`, `V10` is
+positive, and the frame of the entry at `V11` is at most `upToFrame`. A null
+`V9` therefore never blocks a discard. `A3` advances `V11` by one modulo 3
+and decrements `V10`. It does not change the ring contents. `A7` is enabled
+when `V1` is not null, and it sets `V1` to null.
 
-`A8(newDelay)` may set any valid delay before the first input. Equal
-delay and every change on a frozen queue are no-ops. After input starts, a
-one-step increase appends one copy of the latest confirmed value when capacity
-and frame range permit. A larger increase on a full queue and every decrease
-are no-ops. Repeated one-step actions model larger accepted increases.
+`A8(newDelay)` takes a delay in `0..2`. When `newDelay` equals `V2`, `A8` is a
+no-op. On a frozen queue, `A8` may always act as a no-op. While `V7` is null,
+`A8` may set `V2` to `newDelay`, even on a frozen queue. After input starts, a
+one-step increase on a live queue is enabled when `V7` plus 1 is at most 4
+and `V10` is less than 3. It writes the record with frame `V7` plus 1 and the
+value of `V8` at index `V5`, and it sets `V8` to that record. It advances
+`V5`, increments `V10` and `V7`, keeps `V11`, and sets `V2` to `newDelay`.
+After input starts, every increase on a live full queue is a no-op, and every
+decrease is a no-op. No other case of `A8` is enabled. Repeated one-step
+actions model larger accepted increases.
 
-`A4` freezes a live queue while keeping its current confirmed value and a
-null `V3`. `A5(f)` freezes a live queue at an agreed frame. If
-the exact frame is present, it rolls the confirmed value to that record and
-records the frame. A null or missing frame freezes without making a frame
-claim. `A9(f)` re-rolls an already-frozen queue when the exact
-frame is present. A missing or null frame leaves its value and earlier frame
-claim unchanged.
+A frame `f` is present when `f` is not null and the ring entry at index
+`f % 3` has frame `f`. `A4` freezes a live queue while it keeps its current
+`V8` and a null `V3`. `A5(f)` takes any frame, including null. It is enabled
+on a live queue and freezes it. If `f` is present, it sets `V8` to the ring
+entry at index `f % 3` and sets `V3` to `f`. Otherwise it keeps `V8` and
+sets `V3` to null. `A9(f)` takes any frame, including null. It is enabled on a
+frozen queue. If `f` is present, it sets `V8` to the ring entry at index
+`f % 3` and sets `V3` to `f`. Otherwise it keeps `V8` and `V3`.
 
 `Next` chooses any enabled operation above with bounded arguments.
 

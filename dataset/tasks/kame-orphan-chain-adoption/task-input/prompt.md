@@ -10,49 +10,81 @@ contribute to lifetime. Each transition is one atomic operation.
 ## State
 
 The distinct nodes are `N1`, `N2`, and `N3`, with `NIL` outside that set.
-`GateOnOwned` controls whether smart-pointer disposal refuses to reclaim an
-owned node; `OwnerRef` controls whether ownership contributes a reference;
-and natural number `MaxGen` bounds adoptions. `V5` and `V6` encode the
-chain, `V3` records zero or one live-slot indication, `V7` records
-ownership, and `V9` records reclamation. `V8` is the adopter's
-temporary hold, `V10` is the scrubber's temporary reference, `V4`
-counts adoptions, and `V2` and `V1` are sticky error
-flags.
+`O9` is the set of the three nodes. `GateOnOwned` controls whether
+smart-pointer disposal refuses to reclaim an owned node; `OwnerRef` controls
+whether ownership contributes a reference; and natural number `MaxGen` bounds
+adoptions. `V5` is the chain head, a node or `NIL`. `V6` maps each node to
+its successor, a node or `NIL`. `V3` maps each node to 0 (empty) or 1
+(nonempty). `V7` maps each node to its ownership flag, and `V9` maps each node
+to its reclamation flag. `V8` is the adopter's temporary hold, and `V10` is
+the scrubber's temporary pin. Each of them is a node or `NIL`, and `NIL`
+means that no such reference exists. `V4` counts adoptions, and `V2` and `V1`
+are sticky error flags.
 
-Initially the chain is N1 followed by empty N2 followed by N3. No node is
-owned or released, no temporary reference exists, and all counters and error
-flags are reset.
+Initially `V5` is N1, N1's successor is N2, N2's successor is N3, and N3's
+successor is `NIL`. N2 is empty, and N1 and N3 are nonempty. No node is owned
+or reclaimed. `V8` and `V10` are `NIL`, `V4` is 0, and both error flags are
+false.
 
 ## Shared-memory interaction
 
-`O1(n)` counts incoming chain links. `O10(n, ownd)` contributes
-an owner reference only when `OwnerRef` is enabled. `O11(n)` combines
-chain, adoption-hold, scrub-pin, and optional owner references.
-`O12(n, h, nx, pr, sp, ownd)` computes the corresponding count for a
-hypothetical post-state and excludes a node's own outgoing link.
+`O1(n)` counts the nodes whose successor is `n`, plus one when the head is
+`n`. `O10(n, ownd)` is 1 when `OwnerRef` is enabled and the ownership map
+`ownd` marks `n` owned; otherwise it is 0. `O11(n)` adds to `O1(n)` one for
+an adopter hold on `n`, one for a scrubber pin on `n`, and `O10(n, V7)`.
+`O12(n, h, nx, pr, sp, ownd)` computes the same count for head `h`,
+successor map `nx`, hold `pr`, pin `sp`, and ownership map `ownd`.
+`O12` does not count a successor link from `n` to itself.
 
 Dropping a smart-pointer reference synchronously reclaims an unreferenced
-node when the ownership condition permits it. Reclamation clears the node's
-successor. Adoption is deliberately split into pop, ownership claim, and
-temporary-reference drop. Empty-owner exit either drops the owner reference
-and follows normal disposal, or, when `OwnerRef` is disabled, directly
-reclaims without consulting residual references.
+node when the ownership condition permits it. Each disposal uses `O12` on the
+post-state of the transition. A gated disposal reclaims the node when that
+count is 0 and, if `GateOnOwned` is enabled, the node is unowned. A gated
+disposal sets `V2` when it reclaims a node that is nonempty or owned.
+Reclamation marks the node reclaimed and sets its successor to `NIL`, except
+for the direct owner reclamation in `A7`. Adoption is deliberately split into
+pop, ownership claim, and temporary-reference drop.
 
 ## Transitions
 
-`A5(n)` empties a node and `A4(n)` fills an empty owned node.
-`A9(n)` acquires the one scrubber pin; `A11` drops it and performs
-any synchronous disposal. `A10(p)` bypasses a dead, unowned successor
-and disposes it if the last reference vanished. `A6` similarly
-bypasses a dead, unowned head.
+`A5(n)` is enabled when `n` is nonempty and not reclaimed. It makes `n`
+empty. `A4(n)` is enabled when `n` is owned, empty, and not reclaimed. It
+makes `n` nonempty.
 
-`A3(n)` exchanges the head reference for `V8`, clears the popped
-node's successor, and increments `V4`. `A1(n)` marks that held node
-owned. `A2(n)` drops the temporary hold and applies gated
-synchronous disposal. `A7(n)` releases an empty owned node using
-the selected owner-reference design. `A8(n)` transfers a
-nonempty owned node to the chain head. `Next` chooses any enabled transition,
-and `Spec` permits stuttering.
+`A9(n)` is enabled when no scrubber pin exists, `n` is not reclaimed, and
+`O1(n)` is positive. It pins `n`. `A11` is enabled when a scrubber pin
+exists. It clears the pin and applies gated disposal to the pinned node.
+
+`A10(p)` is enabled when the successor `c` of `p` is a node, `c` is empty and
+unowned, and neither `p` nor `c` is reclaimed. `A10` does not require `p` to
+be on the chain. It sets the successor of `p` to the successor of `c`. When
+the post-state count of `c` is 0, it also reclaims `c`. `A10` does not change
+`V2`.
+
+`A6` is enabled when the head is a node that is empty, unowned, and not
+reclaimed. It moves the head to the successor of the old head. When the
+post-state count of the old head is 0, it also reclaims the old head.
+Otherwise the old head keeps its successor link. `A6` does not change `V2`.
+
+`A3(n)` is enabled when `V4` is less than `MaxGen`, the head is `n`, `n` is
+a node that is neither reclaimed nor owned, and no adopter hold exists. It
+sets the head to the successor of `n`, sets the successor of `n` to `NIL`,
+sets `V8` to `n`, and increments `V4`. `A1(n)` is enabled when `V8` is `n`
+and `n` is neither owned nor reclaimed. It marks `n` owned. `A2(n)` is
+enabled only when `V8` is `n` and `n` is owned, so it follows the claim by
+`A1(n)`. It sets `V8` to `NIL` and applies gated disposal to `n`.
+
+`A7(n)` is enabled when `n` is owned, empty, and not reclaimed, and `V8` does
+not refer to `n`. It clears the ownership of `n` and does not change `V2`.
+When `OwnerRef` is enabled, `A7` reclaims `n` only if the post-state count of
+`n` is 0, and it leaves `V1` unchanged. When `OwnerRef` is disabled, `A7`
+always marks `n` reclaimed and keeps the successor of `n`. In that case it
+sets `V1` when `O11(n)` is positive in the pre-state.
+
+`A8(n)` is enabled when `n` is owned, nonempty, and not reclaimed, `V8` does
+not refer to `n`, and `O1(n)` is 0. It clears the ownership of `n`, sets the
+successor of `n` to the old head, and makes `n` the head. `Next` chooses any
+enabled transition, and `Spec` permits stuttering.
 
 ## Faults
 
@@ -67,12 +99,13 @@ No fairness or liveness assumption is imposed.
 
 ## Properties
 
-`O13` checks state domains. `O5` prevents gated disposal of
-nonempty or owned nodes, while `O4` prevents direct owner
-reclamation with remaining references. `O7` states the
-strong ownership-separation condition. `O6` and
-`O8` express reference safety. `O2(n, i)` follows a bounded
-chain traversal and `O3` requires it to terminate at `NIL`.
+`O13` checks the state domains above, with `V4` in `0..MaxGen`. `O5` states
+that `V2` is false, and `O4` states that `V1` is false. `O7` states that
+every owned node `n` has `O1(n)` equal to 0. `O6` states that the successor of
+every unreclaimed node is `NIL` or an unreclaimed node. `O8` states that
+every reclaimed node `n` has `O11(n)` equal to 0. `O2(n, i)` returns `n` when
+`i` is 0 or `n` is `NIL`; otherwise it returns `O2` of the successor of `n`
+and `i - 1`. `O3` states that `O2(n, 3)` is `NIL` for every node `n`.
 
 ## Observable Interface
 
