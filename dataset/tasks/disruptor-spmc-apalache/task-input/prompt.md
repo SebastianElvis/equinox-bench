@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a bounded Disruptor ring buffer with a single producer in `Writers`,
+Model a bounded ring buffer with a single producer in `Writers`,
 multiple multicast consumers in `Readers`, `Size` slots, and publication
 bounded by `MaxPublished`. The producer publishes consecutive sequence
 numbers as values. `NULL` is not a published value.
