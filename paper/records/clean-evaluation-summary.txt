@@ -1,14 +1,14 @@
-eligible runs: 1380   reached a score: 1336
-overall: pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
+eligible runs: 1380   reached a score: 1337
+overall: pass@3  50.9% (234 of 460 groups)   task-clustered 95% CI [42.6, 59.1]
 
 == By evaluation group ==
-  None             pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
+  None             pass@3  50.9% (234 of 460 groups)   task-clustered 95% CI [42.6, 59.1]
 
 == By agent ==
-  claude-opus-5    pass@3  53.0% (61 of 115 groups)   task-clustered 95% CI [44.3, 61.7]  success/Mtoken=4.69
-  claude-sonnet-5  pass@3  42.6% (49 of 115 groups)   task-clustered 95% CI [33.9, 51.3]  success/Mtoken=2.80
-  gpt-5.6-sol      pass@3  50.4% (58 of 115 groups)   task-clustered 95% CI [41.7, 59.1]  success/Mtoken=5.25
-  gpt-5.6-terra    pass@3  42.6% (49 of 115 groups)   task-clustered 95% CI [33.9, 51.3]  success/Mtoken=2.45
+  claude-opus-5    pass@3  57.4% (66 of 115 groups)   task-clustered 95% CI [48.7, 66.1]  success/Mtoken=5.12
+  claude-sonnet-5  pass@3  47.0% (54 of 115 groups)   task-clustered 95% CI [38.3, 55.7]  success/Mtoken=3.07
+  gpt-5.6-sol      pass@3  53.0% (61 of 115 groups)   task-clustered 95% CI [43.5, 61.7]  success/Mtoken=5.91
+  gpt-5.6-terra    pass@3  46.1% (53 of 115 groups)   task-clustered 95% CI [37.4, 54.8]  success/Mtoken=2.74
 
 == By task ==
   abstract-thread-barrier          unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
@@ -31,9 +31,9 @@ overall: pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
   boulangerie-model-checker        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   bounded-blocking-queue           unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   bounded-btree-operations         unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  btree-key-value-store-core       unrecorded      pass@k  25.0%   (1 of 12 attempts passed)
+  btree-key-value-store-core       unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
   byzantine-paxos-consensus        unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
-  byzantine-paxos-vote-proof       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  byzantine-paxos-vote-proof       unrecorded      pass@k  50.0%   (4 of 12 attempts passed)
   cactus-double-buffer             unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   ccf-abstract-consensus           unrecorded      pass@k  50.0%   (5 of 12 attempts passed)
   ccf-multi-node-consistency       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
@@ -55,13 +55,13 @@ overall: pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
   echo-wave-checker                unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   ewd840-apalache-instance         unrecorded      pass@k 100.0%   (10 of 12 attempts passed)
   ewd840-ring-termination          unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
-  fortress-rollback-input-queue    unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  fortress-rollback-input-queue    unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
   hazmat-secret-store-recovery     unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   julia-scheduler-wakeup           unrecorded      pass@k 100.0%   (8 of 12 attempts passed)
   kame-chunk-allocation            unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   kame-chunk-recycle-microscopic   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  kame-orphan-chain-adoption       unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  kame-separate-counts-orphan-chain unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  kame-orphan-chain-adoption       unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
+  kame-separate-counts-orphan-chain unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   kame-thread-epoch-seqlock-reclamation unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   kayadb-wal-crash-recovery        unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
   lamport-bakery-model-checker     unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
@@ -128,19 +128,19 @@ overall: pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
   yoyo-election-without-pruning    unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
 
 == Check rejections, including consequential failures ==
-  package_build          237
-  execution              271
-  multiple_state         271
-  required_behavior      726
-  extra_behavior         727
+  package_build          239
+  execution              274
+  multiple_state         274
+  required_behavior      684
+  extra_behavior         683
 
 == Failure signatures ==
-  passed every check                                       536
-  required_behavior, extra_behavior                        404
-  package_build, execution, multiple_state, required_behavior, extra_behavior 237
-  extra_behavior                                           64
-  required_behavior                                        61
-  no check reached                                         44
+  passed every check                                       584
+  required_behavior, extra_behavior                        364
+  package_build, execution, multiple_state, required_behavior, extra_behavior 239
+  extra_behavior                                           58
+  required_behavior                                        57
+  no check reached                                         43
   execution, multiple_state, required_behavior, extra_behavior 22
-  execution, multiple_state                                10
+  execution, multiple_state                                11
   execution, multiple_state, required_behavior             2
