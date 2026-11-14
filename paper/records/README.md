@@ -20,13 +20,16 @@ Raw repository commit
 [`1429ff8a`](https://github.com/SebastianElvis/equinox-experimental-results/commit/1429ff8a3f8f356fd3eab417b0624b23a684dd8b)
 binds the OpenCode + GLM-5.3 record to its final campaign root.
 
-The observable-encoding check then revised the prompts of 56 tasks. Every
-agent made new attempts on these tasks, and the other attempts come from the
-campaign above. The evaluator image
+The observable-encoding check and a value-shape review then revised the
+prompts of 62 tasks. Every agent made new attempts on these tasks, and the
+other attempts come from the campaign above. Two evaluator images scored every
+attempt again with the scored profile, including its 8 TLC workers:
+`tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e`
+(source `727ba2d8`) and the compatible
 `tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07`
-scored every attempt again. The controls for the 13 tasks of the second
-revision round were calibrated again and merged into the control records. The
-raw repository does not yet hold these local result roots.
+(source `d7a11de8`). The controls for every task with a later prompt revision
+were calibrated again and merged into the control records. The raw repository
+does not yet hold these local result roots.
 
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the
@@ -56,14 +59,14 @@ uv run tlaanalysis rq3-plan \
   --baseline paper/records/rq3-repeat-baseline-runs.json \
   --positive-controls paper/records/reference-calibration.json \
   --stable-tasks 8 --mixed-tasks 3 --cli-version "codex-cli 0.166.0" \
-  --evaluator-image tla-agent-bench:encoding-fix4 --evaluator-version 0.1.0 \
+  --evaluator-image tla-agent-bench:encoding-fix5 --evaluator-version 0.1.0 \
   --output paper/records/rq3-repeat-plan.json
 uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --task-set paper/records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --evaluator-image tla-agent-bench:encoding-fix4 \
+  --k 10 --evaluator-image tla-agent-bench:encoding-fix5 \
   --through plan
 ```
 
@@ -74,7 +77,7 @@ uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
-  --k 10 --evaluator-image tla-agent-bench:encoding-fix4 \
+  --k 10 --evaluator-image tla-agent-bench:encoding-fix5 \
   --preserve-existing-plan --from generate
 ```
 

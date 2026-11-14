@@ -34,7 +34,7 @@ Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This design gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
 We measure pass@3: a task passes a given check when at least one attempt passes that check.
 The executors do not set a temperature or expose a controlled sampling seed.
-After the observable-encoding check (Appendix~\ref{sec:appendix-independence}), we revised the prompts of \EncodingRevisedPrompts{} tasks.
+After the observable-encoding check and a review of value shapes (Appendix~\ref{sec:appendix-independence}), we revised the prompts of \EncodingRevisedPrompts{} tasks.
 Every agent made new attempts on these tasks.
 The attempts on the other tasks come from the first campaign.
 The evaluator scores every attempt again.

@@ -243,6 +243,10 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
             outcomes.get("extra-behavior check fails", 0),
             "RQ3 overall.outcome_class_counts",
         ),
+        "RQThreeBothBehaviorFailures": _integer(
+            outcomes.get("both behavior checks fail", 0),
+            "RQ3 overall.outcome_class_counts",
+        ),
         "RQThreeInvalidSubmissions": _integer(
             outcomes.get("invalid submission", 0),
             "RQ3 overall.outcome_class_counts",
@@ -296,7 +300,8 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
         or values["RQThreeRequiredBehaviorFailures"]
         > values["RQThreeEquivalenceRuns"]
         or values["RQThreeExtraBehaviorOnlyRuns"]
-        > values["RQThreeExtraBehaviorFailures"]
+        + values["RQThreeBothBehaviorFailures"]
+        != values["RQThreeExtraBehaviorFailures"]
     ):
         raise ValueError("an RQ3 equivalence count exceeds its denominator")
     if values["RQThreeIdenticalOutcomeTasks"] > values["RQThreeTasks"]:

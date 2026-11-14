@@ -36,7 +36,7 @@ The observed count is \BidirectionalMismatch{}.
 A failing output therefore describes a different protocol, not a limited mismatch in one direction.
 
 \textbf{RQ1 answer.}
-Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3 to \OpusPassAtK\% for Claude Code + Opus 5, with overlapping intervals.
+Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3, Codex + GPT-5.6 Terra, and Claude Code + Sonnet 5 to \OpusPassAtK\% for Claude Code + Opus 5, with overlapping intervals.
 Most outputs that reach the behaviour checks do not match the hidden reference.
 A criterion that stops after nontrivial execution substantially overstates semantic success.
 
@@ -83,7 +83,7 @@ Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selec
 In the confirmation experiment, \RQThreeEquivalenceRuns{} attempts pass G1--G3 and reach the behaviour checks.
 The remaining attempts include \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
 Of the attempts that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
-Among these failures, \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
+Among these failures, \RQThreeBothBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
 This concentration identifies control of extra behaviour as the dominant measured weakness.
 Appendix~\ref{sec:appendix-rq3} reports these results by the stability of the first failed check in the baseline experiment.
 

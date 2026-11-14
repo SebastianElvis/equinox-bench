@@ -139,6 +139,7 @@ A label that the interface names through an alias needs no spelling, because the
 The check enumerates the reachable states of \EncodingEnumeratedTasks{} of the \EncodingCheckedTasks{} evaluation tasks.
 For the other \EncodingSourceTextTasks{}, the state space exceeds the check budget, so the check bounds the values from the source text and a curator reviews each reported item.
 After this check, we revised the prompts of \EncodingRevisedPrompts{} tasks.
+The check does not read value shapes, so a curator also reviewed failed outputs and stated the shape of each observable value in six prompts: tuple or record, field names, function domains, and Boolean meaning.
 Among the enumerated tasks, \EncodingOpenTasks{} still reports values: its observable value is a computed text, and its prompt states the exact text format with an example.
 
 \begin{figure}[H]
