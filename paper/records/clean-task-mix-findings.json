@@ -3,62 +3,62 @@
     "by_model": {
       "claude-opus-5": {
         "eligible": 345,
-        "pass_at_k": 0.5130434782608696,
-        "passed": 148,
+        "pass_at_k": 0.5304347826086957,
+        "passed": 153,
         "recorded_token_runs": 345,
-        "successful_runs_per_million_tokens": 4.59061542969122,
+        "successful_runs_per_million_tokens": 4.692346745655117,
         "tasks": 115,
-        "total_tokens": 32239686.0
+        "total_tokens": 32606286.0
       },
       "claude-sonnet-5": {
         "eligible": 345,
-        "pass_at_k": 0.41739130434782606,
-        "passed": 109,
+        "pass_at_k": 0.4260869565217391,
+        "passed": 112,
         "recorded_token_runs": 345,
-        "successful_runs_per_million_tokens": 2.7311348115704903,
+        "successful_runs_per_million_tokens": 2.802897846010544,
         "tasks": 115,
-        "total_tokens": 39910150.0
+        "total_tokens": 39958645.0
       },
       "gpt-5.6-sol": {
         "eligible": 345,
-        "pass_at_k": 0.4956521739130435,
-        "passed": 144,
+        "pass_at_k": 0.5043478260869565,
+        "passed": 147,
         "recorded_token_runs": 345,
-        "successful_runs_per_million_tokens": 4.9126592302879635,
+        "successful_runs_per_million_tokens": 5.246406960718616,
         "tasks": 115,
-        "total_tokens": 29312027.0
+        "total_tokens": 28019176.0
       },
       "gpt-5.6-terra": {
         "eligible": 345,
-        "pass_at_k": 0.41739130434782606,
-        "passed": 117,
+        "pass_at_k": 0.4260869565217391,
+        "passed": 121,
         "recorded_token_runs": 345,
-        "successful_runs_per_million_tokens": 2.354694423455687,
+        "successful_runs_per_million_tokens": 2.4531213576976536,
         "tasks": 115,
-        "total_tokens": 49687976.0
+        "total_tokens": 49324914.0
       }
     },
     "overall": {
       "eligible": 1380,
-      "pass_at_k": 0.5565217391304348,
-      "passed": 518,
+      "pass_at_k": 0.5739130434782609,
+      "passed": 533,
       "recorded_token_runs": 1380,
-      "successful_runs_per_million_tokens": 3.427062863097062,
+      "successful_runs_per_million_tokens": 3.5554898327299465,
       "tasks": 115,
-      "total_tokens": 151149839.0
+      "total_tokens": 149909021.0
     }
   },
   "by_domain": {
     "concurrent": {
       "eligible": 660,
-      "pass_at_k": 0.5454545454545454,
-      "passed": 252,
+      "pass_at_k": 0.5636363636363636,
+      "passed": 265,
       "tasks": 55
     },
     "distributed": {
       "eligible": 720,
-      "pass_at_k": 0.5666666666666667,
-      "passed": 266,
+      "pass_at_k": 0.5833333333333334,
+      "passed": 268,
       "tasks": 60
     }
   },
@@ -66,22 +66,22 @@
     "claude-opus-5": {
       "canonical_example": {
         "eligible": 165,
-        "pass_at_k": 0.5818181818181818,
-        "passed": 87,
+        "pass_at_k": 0.6,
+        "passed": 90,
         "tasks": 55
       },
       "other_public_source": {
         "eligible": 180,
-        "pass_at_k": 0.45,
-        "passed": 61,
+        "pass_at_k": 0.4666666666666667,
+        "passed": 63,
         "tasks": 60
       }
     },
     "claude-sonnet-5": {
       "canonical_example": {
         "eligible": 165,
-        "pass_at_k": 0.45454545454545453,
-        "passed": 63,
+        "pass_at_k": 0.4727272727272727,
+        "passed": 66,
         "tasks": 55
       },
       "other_public_source": {
@@ -94,8 +94,8 @@
     "gpt-5.6-sol": {
       "canonical_example": {
         "eligible": 165,
-        "pass_at_k": 0.5272727272727272,
-        "passed": 75,
+        "pass_at_k": 0.5454545454545454,
+        "passed": 78,
         "tasks": 55
       },
       "other_public_source": {
@@ -108,8 +108,8 @@
     "gpt-5.6-terra": {
       "canonical_example": {
         "eligible": 165,
-        "pass_at_k": 0.4909090909090909,
-        "passed": 67,
+        "pass_at_k": 0.509090909090909,
+        "passed": 71,
         "tasks": 55
       },
       "other_public_source": {
@@ -123,8 +123,8 @@
   "by_observable_variables": {
     "at_least_five": {
       "eligible": 696,
-      "pass_at_k": 0.3448275862068966,
-      "passed": 136,
+      "pass_at_k": 0.3793103448275862,
+      "passed": 151,
       "tasks": 58
     },
     "at_most_four": {
@@ -137,14 +137,14 @@
   "by_source_exposure": {
     "canonical_example": {
       "eligible": 660,
-      "pass_at_k": 0.6181818181818182,
-      "passed": 292,
+      "pass_at_k": 0.6363636363636364,
+      "passed": 305,
       "tasks": 55
     },
     "other_public_source": {
       "eligible": 720,
-      "pass_at_k": 0.5,
-      "passed": 226,
+      "pass_at_k": 0.5166666666666667,
+      "passed": 228,
       "tasks": 60
     }
   },
@@ -154,33 +154,33 @@
   "failure_signatures": {
     "execution__multiple_state": 10,
     "execution__multiple_state__required_behavior": 2,
-    "execution__multiple_state__required_behavior__extra_behavior": 25,
-    "extra_behavior": 58,
-    "no_check_reached": 48,
-    "package_build__execution__multiple_state__required_behavior__extra_behavior": 242,
-    "passed_every_check": 521,
-    "required_behavior": 63,
-    "required_behavior__extra_behavior": 411
+    "execution__multiple_state__required_behavior__extra_behavior": 22,
+    "extra_behavior": 64,
+    "no_check_reached": 44,
+    "package_build__execution__multiple_state__required_behavior__extra_behavior": 237,
+    "passed_every_check": 536,
+    "required_behavior": 61,
+    "required_behavior__extra_behavior": 404
   },
   "failure_signatures_by_model": {
     "claude-opus-5": {
       "execution__multiple_state": 4,
-      "execution__multiple_state__required_behavior__extra_behavior": 3,
-      "extra_behavior": 13,
-      "no_check_reached": 16,
-      "package_build__execution__multiple_state__required_behavior__extra_behavior": 57,
-      "passed_every_check": 148,
+      "execution__multiple_state__required_behavior__extra_behavior": 1,
+      "extra_behavior": 16,
+      "no_check_reached": 14,
+      "package_build__execution__multiple_state__required_behavior__extra_behavior": 56,
+      "passed_every_check": 153,
       "required_behavior": 13,
-      "required_behavior__extra_behavior": 91
+      "required_behavior__extra_behavior": 88
     },
     "claude-sonnet-5": {
       "execution__multiple_state": 4,
       "execution__multiple_state__required_behavior__extra_behavior": 9,
-      "extra_behavior": 8,
-      "no_check_reached": 21,
-      "package_build__execution__multiple_state__required_behavior__extra_behavior": 56,
-      "passed_every_check": 110,
-      "required_behavior": 16,
+      "extra_behavior": 10,
+      "no_check_reached": 19,
+      "package_build__execution__multiple_state__required_behavior__extra_behavior": 54,
+      "passed_every_check": 113,
+      "required_behavior": 15,
       "required_behavior__extra_behavior": 121
     },
     "gpt-5.6-sol": {
@@ -188,21 +188,21 @@
       "execution__multiple_state__required_behavior__extra_behavior": 5,
       "extra_behavior": 22,
       "no_check_reached": 5,
-      "package_build__execution__multiple_state__required_behavior__extra_behavior": 59,
-      "passed_every_check": 144,
+      "package_build__execution__multiple_state__required_behavior__extra_behavior": 57,
+      "passed_every_check": 147,
       "required_behavior": 14,
-      "required_behavior__extra_behavior": 95
+      "required_behavior__extra_behavior": 94
     },
     "gpt-5.6-terra": {
       "execution__multiple_state": 1,
       "execution__multiple_state__required_behavior": 2,
-      "execution__multiple_state__required_behavior__extra_behavior": 8,
-      "extra_behavior": 15,
+      "execution__multiple_state__required_behavior__extra_behavior": 7,
+      "extra_behavior": 16,
       "no_check_reached": 6,
       "package_build__execution__multiple_state__required_behavior__extra_behavior": 70,
-      "passed_every_check": 119,
-      "required_behavior": 20,
-      "required_behavior__extra_behavior": 104
+      "passed_every_check": 123,
+      "required_behavior": 19,
+      "required_behavior__extra_behavior": 101
     }
   },
   "noncanonical_by_domain": {
@@ -214,123 +214,123 @@
     },
     "distributed": {
       "eligible": 360,
-      "pass_at_k": 0.5,
-      "passed": 95,
+      "pass_at_k": 0.5333333333333333,
+      "passed": 97,
       "tasks": 30
     }
   },
   "outcome_concentration": {
-    "always_pass": 19,
-    "mixed": 45,
-    "never_pass": 51
+    "always_pass": 20,
+    "mixed": 46,
+    "never_pass": 49
   },
-  "pass_at_k": 0.5565217391304348,
+  "pass_at_k": 0.5739130434782609,
   "planned_runs": 1380,
   "primary_noncanonical_effectiveness_efficiency": {
     "by_model": {
       "claude-opus-5": {
         "eligible": 180,
-        "pass_at_k": 0.45,
-        "passed": 61,
+        "pass_at_k": 0.4666666666666667,
+        "passed": 63,
         "recorded_token_runs": 180,
-        "successful_runs_per_million_tokens": 3.117907399581403,
+        "successful_runs_per_million_tokens": 3.1648785688841095,
         "tasks": 60,
-        "total_tokens": 19564404.0
+        "total_tokens": 19905977.0
       },
       "claude-sonnet-5": {
         "eligible": 180,
         "pass_at_k": 0.38333333333333336,
         "passed": 46,
         "recorded_token_runs": 180,
-        "successful_runs_per_million_tokens": 1.9338576946431973,
+        "successful_runs_per_million_tokens": 1.9433852994562408,
         "tasks": 60,
-        "total_tokens": 23786652.0
+        "total_tokens": 23670036.0
       },
       "gpt-5.6-sol": {
         "eligible": 180,
         "pass_at_k": 0.4666666666666667,
         "passed": 69,
         "recorded_token_runs": 180,
-        "successful_runs_per_million_tokens": 4.319862395478895,
+        "successful_runs_per_million_tokens": 4.6156461172081125,
         "tasks": 60,
-        "total_tokens": 15972731.0
+        "total_tokens": 14949153.0
       },
       "gpt-5.6-terra": {
         "eligible": 180,
         "pass_at_k": 0.35,
         "passed": 50,
         "recorded_token_runs": 180,
-        "successful_runs_per_million_tokens": 1.856120654376079,
+        "successful_runs_per_million_tokens": 1.869537119061247,
         "tasks": 60,
-        "total_tokens": 26937904.0
+        "total_tokens": 26744588.0
       }
     },
     "overall": {
       "eligible": 720,
-      "pass_at_k": 0.5,
-      "passed": 226,
+      "pass_at_k": 0.5166666666666667,
+      "passed": 228,
       "recorded_token_runs": 720,
-      "successful_runs_per_million_tokens": 2.6199347286155104,
+      "successful_runs_per_million_tokens": 2.673867219084507,
       "tasks": 60,
-      "total_tokens": 86261691.0
+      "total_tokens": 85269754.0
     }
   },
-  "primary_noncanonical_pass_at_k": 0.5,
+  "primary_noncanonical_pass_at_k": 0.5166666666666667,
   "repeated_run_stability": {
-    "all_fail": 248,
-    "all_pass": 132,
-    "at_least_one_pass": 212,
+    "all_fail": 243,
+    "all_pass": 136,
+    "at_least_one_pass": 217,
     "complete_model_task_pairs": 460,
     "expected_attempts": 3,
     "incomplete_model_task_pairs": 0,
-    "mixed": 80,
+    "mixed": 81,
     "model_task_pairs": 460,
-    "pass_at_3": 0.4608695652173913
+    "pass_at_3": 0.4717391304347826
   },
   "repeated_run_stability_by_model": {
     "claude-opus-5": {
-      "all_fail": 56,
-      "all_pass": 38,
-      "at_least_one_pass": 59,
+      "all_fail": 54,
+      "all_pass": 39,
+      "at_least_one_pass": 61,
       "complete_model_task_pairs": 115,
       "expected_attempts": 3,
       "incomplete_model_task_pairs": 0,
-      "mixed": 21,
+      "mixed": 22,
       "model_task_pairs": 115,
-      "pass_at_3": 0.5130434782608696
+      "pass_at_3": 0.5304347826086957
     },
     "claude-sonnet-5": {
-      "all_fail": 67,
-      "all_pass": 25,
-      "at_least_one_pass": 48,
+      "all_fail": 66,
+      "all_pass": 26,
+      "at_least_one_pass": 49,
       "complete_model_task_pairs": 115,
       "expected_attempts": 3,
       "incomplete_model_task_pairs": 0,
       "mixed": 23,
       "model_task_pairs": 115,
-      "pass_at_3": 0.41739130434782606
+      "pass_at_3": 0.4260869565217391
     },
     "gpt-5.6-sol": {
-      "all_fail": 58,
-      "all_pass": 39,
-      "at_least_one_pass": 57,
+      "all_fail": 57,
+      "all_pass": 40,
+      "at_least_one_pass": 58,
       "complete_model_task_pairs": 115,
       "expected_attempts": 3,
       "incomplete_model_task_pairs": 0,
       "mixed": 18,
       "model_task_pairs": 115,
-      "pass_at_3": 0.4956521739130435
+      "pass_at_3": 0.5043478260869565
     },
     "gpt-5.6-terra": {
-      "all_fail": 67,
-      "all_pass": 30,
-      "at_least_one_pass": 48,
+      "all_fail": 66,
+      "all_pass": 31,
+      "at_least_one_pass": 49,
       "complete_model_task_pairs": 115,
       "expected_attempts": 3,
       "incomplete_model_task_pairs": 0,
       "mixed": 18,
       "model_task_pairs": 115,
-      "pass_at_3": 0.41739130434782606
+      "pass_at_3": 0.4260869565217391
     }
   },
   "source": "paper/records/clean-evaluation-runs.json",
@@ -2348,8 +2348,7 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "execution__multiple_state__required_behavior__extra_behavior": 1,
-            "required_behavior__extra_behavior": 2
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -2391,9 +2390,9 @@
       "domain": "concurrent",
       "eligible": 12,
       "failure_signatures": {
-        "execution__multiple_state__required_behavior__extra_behavior": 2,
+        "execution__multiple_state__required_behavior__extra_behavior": 1,
         "required_behavior": 2,
-        "required_behavior__extra_behavior": 8
+        "required_behavior__extra_behavior": 9
       },
       "observable_actions": 0,
       "observable_variables": 7,
@@ -2983,8 +2982,7 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "package_build__execution__multiple_state__required_behavior__extra_behavior": 1,
-            "required_behavior__extra_behavior": 2
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -2993,7 +2991,8 @@
         "claude-sonnet-5": {
           "eligible": 3,
           "failure_signatures": {
-            "package_build__execution__multiple_state__required_behavior__extra_behavior": 3
+            "package_build__execution__multiple_state__required_behavior__extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -3002,8 +3001,7 @@
         "gpt-5.6-sol": {
           "eligible": 3,
           "failure_signatures": {
-            "package_build__execution__multiple_state__required_behavior__extra_behavior": 2,
-            "required_behavior__extra_behavior": 1
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -3024,8 +3022,8 @@
       "domain": "concurrent",
       "eligible": 12,
       "failure_signatures": {
-        "package_build__execution__multiple_state__required_behavior__extra_behavior": 9,
-        "required_behavior__extra_behavior": 3
+        "package_build__execution__multiple_state__required_behavior__extra_behavior": 4,
+        "required_behavior__extra_behavior": 8
       },
       "observable_actions": 0,
       "observable_variables": 3,
@@ -3372,8 +3370,7 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "execution__multiple_state__required_behavior__extra_behavior": 1,
-            "required_behavior__extra_behavior": 2
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -3392,8 +3389,7 @@
         "gpt-5.6-sol": {
           "eligible": 3,
           "failure_signatures": {
-            "execution__multiple_state__required_behavior__extra_behavior": 1,
-            "required_behavior__extra_behavior": 2
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -3402,7 +3398,8 @@
         "gpt-5.6-terra": {
           "eligible": 3,
           "failure_signatures": {
-            "execution__multiple_state__required_behavior__extra_behavior": 3
+            "execution__multiple_state__required_behavior__extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -3414,8 +3411,8 @@
       "domain": "distributed",
       "eligible": 12,
       "failure_signatures": {
-        "execution__multiple_state__required_behavior__extra_behavior": 6,
-        "required_behavior__extra_behavior": 6
+        "execution__multiple_state__required_behavior__extra_behavior": 3,
+        "required_behavior__extra_behavior": 9
       },
       "observable_actions": 21,
       "observable_variables": 16,
@@ -3552,8 +3549,8 @@
         "claude-sonnet-5": {
           "eligible": 3,
           "failure_signatures": {
-            "passed_every_check": 2,
-            "required_behavior": 1
+            "no_check_reached": 1,
+            "passed_every_check": 2
           },
           "pass_at_k": 1.0,
           "passed": 2,
@@ -3571,11 +3568,11 @@
         "gpt-5.6-terra": {
           "eligible": 3,
           "failure_signatures": {
-            "passed_every_check": 1,
-            "required_behavior": 2
+            "passed_every_check": 2,
+            "required_behavior": 1
           },
           "pass_at_k": 1.0,
-          "passed": 1,
+          "passed": 2,
           "tasks": 1
         }
       },
@@ -3584,13 +3581,14 @@
       "domain": "concurrent",
       "eligible": 12,
       "failure_signatures": {
-        "passed_every_check": 9,
-        "required_behavior": 3
+        "no_check_reached": 1,
+        "passed_every_check": 10,
+        "required_behavior": 1
       },
       "observable_actions": 4,
       "observable_variables": 7,
       "pass_at_k": 1.0,
-      "passed": 9,
+      "passed": 10,
       "required_operators": 18,
       "task_id": "disruptor-mpmc",
       "tasks": 1
@@ -3600,37 +3598,37 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "passed_every_check": 3
           },
-          "pass_at_k": 0.0,
-          "passed": 0,
+          "pass_at_k": 1.0,
+          "passed": 3,
           "tasks": 1
         },
         "claude-sonnet-5": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "passed_every_check": 3
           },
-          "pass_at_k": 0.0,
-          "passed": 0,
+          "pass_at_k": 1.0,
+          "passed": 3,
           "tasks": 1
         },
         "gpt-5.6-sol": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "passed_every_check": 3
           },
-          "pass_at_k": 0.0,
-          "passed": 0,
+          "pass_at_k": 1.0,
+          "passed": 3,
           "tasks": 1
         },
         "gpt-5.6-terra": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "passed_every_check": 3
           },
-          "pass_at_k": 0.0,
-          "passed": 0,
+          "pass_at_k": 1.0,
+          "passed": 3,
           "tasks": 1
         }
       },
@@ -3639,12 +3637,12 @@
       "domain": "concurrent",
       "eligible": 12,
       "failure_signatures": {
-        "required_behavior__extra_behavior": 12
+        "passed_every_check": 12
       },
       "observable_actions": 4,
       "observable_variables": 5,
-      "pass_at_k": 0.0,
-      "passed": 0,
+      "pass_at_k": 1.0,
+      "passed": 12,
       "required_operators": 13,
       "task_id": "disruptor-spmc",
       "tasks": 1
@@ -3930,7 +3928,8 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -3970,8 +3969,8 @@
       "domain": "concurrent",
       "eligible": 12,
       "failure_signatures": {
-        "extra_behavior": 5,
-        "required_behavior__extra_behavior": 7
+        "extra_behavior": 7,
+        "required_behavior__extra_behavior": 5
       },
       "observable_actions": 15,
       "observable_variables": 9,
@@ -4063,7 +4062,8 @@
         "gpt-5.6-sol": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "execution__multiple_state__required_behavior__extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -4084,7 +4084,8 @@
       "domain": "concurrent",
       "eligible": 12,
       "failure_signatures": {
-        "required_behavior__extra_behavior": 12
+        "execution__multiple_state__required_behavior__extra_behavior": 1,
+        "required_behavior__extra_behavior": 11
       },
       "observable_actions": 15,
       "observable_variables": 12,
@@ -6079,16 +6080,18 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "extra_behavior": 1,
+            "passed_every_check": 2
           },
-          "pass_at_k": 0.0,
-          "passed": 0,
+          "pass_at_k": 1.0,
+          "passed": 2,
           "tasks": 1
         },
         "claude-sonnet-5": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "extra_behavior": 2,
+            "required_behavior__extra_behavior": 1
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -6106,7 +6109,8 @@
         "gpt-5.6-terra": {
           "eligible": 3,
           "failure_signatures": {
-            "required_behavior__extra_behavior": 3
+            "extra_behavior": 1,
+            "required_behavior__extra_behavior": 2
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -6118,13 +6122,14 @@
       "domain": "distributed",
       "eligible": 12,
       "failure_signatures": {
-        "extra_behavior": 3,
-        "required_behavior__extra_behavior": 9
+        "extra_behavior": 7,
+        "passed_every_check": 2,
+        "required_behavior__extra_behavior": 3
       },
       "observable_actions": 3,
       "observable_variables": 5,
-      "pass_at_k": 0.0,
-      "passed": 0,
+      "pass_at_k": 1.0,
+      "passed": 2,
       "required_operators": 13,
       "task_id": "scalecube-self-electing-quorum",
       "tasks": 1
@@ -7533,8 +7538,7 @@
         "claude-opus-5": {
           "eligible": 3,
           "failure_signatures": {
-            "no_check_reached": 2,
-            "required_behavior__extra_behavior": 1
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -7543,7 +7547,7 @@
         "claude-sonnet-5": {
           "eligible": 3,
           "failure_signatures": {
-            "no_check_reached": 3
+            "required_behavior__extra_behavior": 3
           },
           "pass_at_k": 0.0,
           "passed": 0,
@@ -7573,8 +7577,7 @@
       "domain": "distributed",
       "eligible": 12,
       "failure_signatures": {
-        "no_check_reached": 5,
-        "required_behavior__extra_behavior": 7
+        "required_behavior__extra_behavior": 12
       },
       "observable_actions": 23,
       "observable_variables": 17,

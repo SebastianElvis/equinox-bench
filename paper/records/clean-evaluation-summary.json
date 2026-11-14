@@ -4,8 +4,108 @@
       "by_cohort": {
         "None": {
           "eligible": 345,
-          "passed": 148,
-          "rate": 0.4289855072463768
+          "passed": 153,
+          "rate": 0.4434782608695652
+        }
+      },
+      "check_progress": {
+        "None": [
+          {
+            "check": "package_build",
+            "eligible": 345,
+            "rate": 0.7971014492753623,
+            "survivors": 275
+          },
+          {
+            "check": "execution",
+            "eligible": 345,
+            "rate": 0.782608695652174,
+            "survivors": 270
+          },
+          {
+            "check": "multiple_state",
+            "eligible": 345,
+            "rate": 0.782608695652174,
+            "survivors": 270
+          },
+          {
+            "check": "required_behavior",
+            "eligible": 345,
+            "rate": 0.48985507246376814,
+            "survivors": 169
+          },
+          {
+            "check": "extra_behavior",
+            "eligible": 345,
+            "rate": 0.4434782608695652,
+            "survivors": 153
+          }
+        ]
+      },
+      "check_rejections": {
+        "execution": 61,
+        "extra_behavior": 161,
+        "multiple_state": 61,
+        "package_build": 56,
+        "required_behavior": 158
+      },
+      "eligible": 345,
+      "failure_signatures": {
+        "execution, multiple_state": 4,
+        "execution, multiple_state, required_behavior, extra_behavior": 1,
+        "extra_behavior": 16,
+        "no check reached": 14,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 56,
+        "passed every check": 153,
+        "required_behavior": 13,
+        "required_behavior, extra_behavior": 88
+      },
+      "pass_at_k": {
+        "complete_groups": 115,
+        "incomplete_groups": 0,
+        "k": 3,
+        "pass_at_k": 0.5304347826086957,
+        "solved_groups": 61,
+        "task_cluster_95_ci": [
+          0.4434782608695652,
+          0.6173913043478261
+        ]
+      },
+      "passed": 153,
+      "rate": 0.4434782608695652,
+      "resources": {
+        "budget_noncompliant_runs": 11,
+        "duration_seconds": {
+          "count": 345,
+          "median": 595.975,
+          "q1": 371.442,
+          "q3": 950.443
+        },
+        "failed_run_tokens": {
+          "count": 192,
+          "median": 100781.5,
+          "q1": 67084.75,
+          "q3": 149206.75
+        },
+        "recorded_duration_runs": 345,
+        "recorded_token_runs": 345,
+        "successful_run_tokens": {
+          "count": 153,
+          "median": 57142.0,
+          "q1": 38571.0,
+          "q3": 80643.0
+        },
+        "successful_runs_per_million_tokens": 4.692346745655117,
+        "total_duration_seconds": 309249.964,
+        "total_tokens": 32606286.0
+      }
+    },
+    "claude-sonnet-5": {
+      "by_cohort": {
+        "None": {
+          "eligible": 345,
+          "passed": 112,
+          "rate": 0.32463768115942027
         }
       },
       "check_progress": {
@@ -19,193 +119,93 @@
           {
             "check": "execution",
             "eligible": 345,
-            "rate": 0.7681159420289855,
-            "survivors": 265
+            "rate": 0.7507246376811594,
+            "survivors": 259
           },
           {
             "check": "multiple_state",
             "eligible": 345,
-            "rate": 0.7681159420289855,
-            "survivors": 265
+            "rate": 0.7507246376811594,
+            "survivors": 259
           },
           {
             "check": "required_behavior",
             "eligible": 345,
-            "rate": 0.4666666666666667,
-            "survivors": 161
+            "rate": 0.3565217391304348,
+            "survivors": 123
           },
           {
             "check": "extra_behavior",
             "eligible": 345,
-            "rate": 0.4289855072463768,
-            "survivors": 148
+            "rate": 0.32753623188405795,
+            "survivors": 113
           }
         ]
       },
       "check_rejections": {
-        "execution": 64,
-        "extra_behavior": 164,
-        "multiple_state": 64,
-        "package_build": 57,
-        "required_behavior": 164
-      },
-      "eligible": 345,
-      "failure_signatures": {
-        "execution, multiple_state": 4,
-        "execution, multiple_state, required_behavior, extra_behavior": 3,
-        "extra_behavior": 13,
-        "no check reached": 16,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 57,
-        "passed every check": 148,
-        "required_behavior": 13,
-        "required_behavior, extra_behavior": 91
-      },
-      "pass_at_k": {
-        "complete_groups": 115,
-        "incomplete_groups": 0,
-        "k": 3,
-        "pass_at_k": 0.5130434782608696,
-        "solved_groups": 59,
-        "task_cluster_95_ci": [
-          0.4260869565217391,
-          0.6
-        ]
-      },
-      "passed": 148,
-      "rate": 0.4289855072463768,
-      "resources": {
-        "budget_noncompliant_runs": 12,
-        "duration_seconds": {
-          "count": 345,
-          "median": 599.347,
-          "q1": 375.007,
-          "q3": 941.1
-        },
-        "failed_run_tokens": {
-          "count": 197,
-          "median": 99711.0,
-          "q1": 65067.0,
-          "q3": 145167.0
-        },
-        "recorded_duration_runs": 345,
-        "recorded_token_runs": 345,
-        "successful_run_tokens": {
-          "count": 148,
-          "median": 55226.0,
-          "q1": 38062.25,
-          "q3": 80644.0
-        },
-        "successful_runs_per_million_tokens": 4.59061542969122,
-        "total_duration_seconds": 316210.596,
-        "total_tokens": 32239686.0
-      }
-    },
-    "claude-sonnet-5": {
-      "by_cohort": {
-        "None": {
-          "eligible": 345,
-          "passed": 109,
-          "rate": 0.3159420289855073
-        }
-      },
-      "check_progress": {
-        "None": [
-          {
-            "check": "package_build",
-            "eligible": 345,
-            "rate": 0.7768115942028986,
-            "survivors": 268
-          },
-          {
-            "check": "execution",
-            "eligible": 345,
-            "rate": 0.7391304347826086,
-            "survivors": 255
-          },
-          {
-            "check": "multiple_state",
-            "eligible": 345,
-            "rate": 0.7391304347826086,
-            "survivors": 255
-          },
-          {
-            "check": "required_behavior",
-            "eligible": 345,
-            "rate": 0.34202898550724636,
-            "survivors": 118
-          },
-          {
-            "check": "extra_behavior",
-            "eligible": 345,
-            "rate": 0.3188405797101449,
-            "survivors": 110
-          }
-        ]
-      },
-      "check_rejections": {
-        "execution": 69,
+        "execution": 67,
         "extra_behavior": 194,
-        "multiple_state": 69,
-        "package_build": 56,
-        "required_behavior": 202
+        "multiple_state": 67,
+        "package_build": 54,
+        "required_behavior": 199
       },
       "eligible": 345,
       "failure_signatures": {
         "execution, multiple_state": 4,
         "execution, multiple_state, required_behavior, extra_behavior": 9,
-        "extra_behavior": 8,
-        "no check reached": 21,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 56,
-        "passed every check": 110,
-        "required_behavior": 16,
+        "extra_behavior": 10,
+        "no check reached": 19,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 54,
+        "passed every check": 113,
+        "required_behavior": 15,
         "required_behavior, extra_behavior": 121
       },
       "pass_at_k": {
         "complete_groups": 115,
         "incomplete_groups": 0,
         "k": 3,
-        "pass_at_k": 0.41739130434782606,
-        "solved_groups": 48,
+        "pass_at_k": 0.4260869565217391,
+        "solved_groups": 49,
         "task_cluster_95_ci": [
-          0.33043478260869563,
-          0.5043478260869565
+          0.3391304347826087,
+          0.5130434782608696
         ]
       },
-      "passed": 109,
-      "rate": 0.3159420289855073,
+      "passed": 112,
+      "rate": 0.32463768115942027,
       "resources": {
-        "budget_noncompliant_runs": 42,
+        "budget_noncompliant_runs": 41,
         "duration_seconds": {
           "count": 345,
-          "median": 445.105,
+          "median": 458.602,
           "q1": 241.987,
-          "q3": 870.444
+          "q3": 879.249
         },
         "failed_run_tokens": {
-          "count": 236,
-          "median": 104644.5,
-          "q1": 60982.0,
-          "q3": 175118.0
+          "count": 233,
+          "median": 108585.0,
+          "q1": 62027.0,
+          "q3": 174197.0
         },
         "recorded_duration_runs": 345,
         "recorded_token_runs": 345,
         "successful_run_tokens": {
-          "count": 109,
-          "median": 56520.0,
-          "q1": 27323.0,
-          "q3": 89622.0
+          "count": 112,
+          "median": 53775.0,
+          "q1": 27622.25,
+          "q3": 89331.0
         },
-        "successful_runs_per_million_tokens": 2.7311348115704903,
-        "total_duration_seconds": 280942.377,
-        "total_tokens": 39910150.0
+        "successful_runs_per_million_tokens": 2.802897846010544,
+        "total_duration_seconds": 276583.603,
+        "total_tokens": 39958645.0
       }
     },
     "gpt-5.6-sol": {
       "by_cohort": {
         "None": {
           "eligible": 345,
-          "passed": 144,
-          "rate": 0.41739130434782606
+          "passed": 147,
+          "rate": 0.4260869565217391
         }
       },
       "check_progress": {
@@ -213,41 +213,41 @@
           {
             "check": "package_build",
             "eligible": 345,
-            "rate": 0.8144927536231884,
-            "survivors": 281
+            "rate": 0.8202898550724638,
+            "survivors": 283
           },
           {
             "check": "execution",
             "eligible": 345,
-            "rate": 0.7971014492753623,
-            "survivors": 275
+            "rate": 0.8028985507246377,
+            "survivors": 277
           },
           {
             "check": "multiple_state",
             "eligible": 345,
-            "rate": 0.7971014492753623,
-            "survivors": 275
+            "rate": 0.8028985507246377,
+            "survivors": 277
           },
           {
             "check": "required_behavior",
             "eligible": 345,
-            "rate": 0.4811594202898551,
-            "survivors": 166
+            "rate": 0.48985507246376814,
+            "survivors": 169
           },
           {
             "check": "extra_behavior",
             "eligible": 345,
-            "rate": 0.41739130434782606,
-            "survivors": 144
+            "rate": 0.4260869565217391,
+            "survivors": 147
           }
         ]
       },
       "check_rejections": {
-        "execution": 65,
-        "extra_behavior": 181,
-        "multiple_state": 65,
-        "package_build": 59,
-        "required_behavior": 173
+        "execution": 63,
+        "extra_behavior": 178,
+        "multiple_state": 63,
+        "package_build": 57,
+        "required_behavior": 170
       },
       "eligible": 345,
       "failure_signatures": {
@@ -255,57 +255,57 @@
         "execution, multiple_state, required_behavior, extra_behavior": 5,
         "extra_behavior": 22,
         "no check reached": 5,
-        "package_build, execution, multiple_state, required_behavior, extra_behavior": 59,
-        "passed every check": 144,
+        "package_build, execution, multiple_state, required_behavior, extra_behavior": 57,
+        "passed every check": 147,
         "required_behavior": 14,
-        "required_behavior, extra_behavior": 95
+        "required_behavior, extra_behavior": 94
       },
       "pass_at_k": {
         "complete_groups": 115,
         "incomplete_groups": 0,
         "k": 3,
-        "pass_at_k": 0.4956521739130435,
-        "solved_groups": 57,
+        "pass_at_k": 0.5043478260869565,
+        "solved_groups": 58,
         "task_cluster_95_ci": [
-          0.40869565217391307,
-          0.5826086956521739
+          0.41739130434782606,
+          0.591304347826087
         ]
       },
-      "passed": 144,
-      "rate": 0.41739130434782606,
+      "passed": 147,
+      "rate": 0.4260869565217391,
       "resources": {
-        "budget_noncompliant_runs": 10,
+        "budget_noncompliant_runs": 7,
         "duration_seconds": {
           "count": 345,
-          "median": 490.3,
-          "q1": 337.153,
-          "q3": 780.621
+          "median": 477.819,
+          "q1": 326.5,
+          "q3": 747.615
         },
         "failed_run_tokens": {
-          "count": 201,
-          "median": 87529.0,
-          "q1": 60545.0,
-          "q3": 106937.0
+          "count": 198,
+          "median": 85691.5,
+          "q1": 56633.25,
+          "q3": 105097.0
         },
         "recorded_duration_runs": 345,
         "recorded_token_runs": 345,
         "successful_run_tokens": {
-          "count": 144,
-          "median": 60126.5,
-          "q1": 37982.25,
-          "q3": 85597.5
+          "count": 147,
+          "median": 56826.0,
+          "q1": 37804.0,
+          "q3": 82153.0
         },
-        "successful_runs_per_million_tokens": 4.9126592302879635,
-        "total_duration_seconds": 236532.894,
-        "total_tokens": 29312027.0
+        "successful_runs_per_million_tokens": 5.246406960718616,
+        "total_duration_seconds": 230849.531,
+        "total_tokens": 28019176.0
       }
     },
     "gpt-5.6-terra": {
       "by_cohort": {
         "None": {
           "eligible": 345,
-          "passed": 117,
-          "rate": 0.3391304347826087
+          "passed": 121,
+          "rate": 0.3507246376811594
         }
       },
       "check_progress": {
@@ -319,86 +319,86 @@
           {
             "check": "execution",
             "eligible": 345,
-            "rate": 0.7478260869565218,
-            "survivors": 258
+            "rate": 0.7507246376811594,
+            "survivors": 259
           },
           {
             "check": "multiple_state",
             "eligible": 345,
-            "rate": 0.7478260869565218,
-            "survivors": 258
+            "rate": 0.7507246376811594,
+            "survivors": 259
           },
           {
             "check": "required_behavior",
             "eligible": 345,
-            "rate": 0.3884057971014493,
-            "survivors": 134
+            "rate": 0.4028985507246377,
+            "survivors": 139
           },
           {
             "check": "extra_behavior",
             "eligible": 345,
-            "rate": 0.34492753623188405,
-            "survivors": 119
+            "rate": 0.3565217391304348,
+            "survivors": 123
           }
         ]
       },
       "check_rejections": {
-        "execution": 81,
-        "extra_behavior": 197,
-        "multiple_state": 81,
+        "execution": 80,
+        "extra_behavior": 194,
+        "multiple_state": 80,
         "package_build": 70,
-        "required_behavior": 204
+        "required_behavior": 199
       },
       "eligible": 345,
       "failure_signatures": {
         "execution, multiple_state": 1,
         "execution, multiple_state, required_behavior": 2,
-        "execution, multiple_state, required_behavior, extra_behavior": 8,
-        "extra_behavior": 15,
+        "execution, multiple_state, required_behavior, extra_behavior": 7,
+        "extra_behavior": 16,
         "no check reached": 6,
         "package_build, execution, multiple_state, required_behavior, extra_behavior": 70,
-        "passed every check": 119,
-        "required_behavior": 20,
-        "required_behavior, extra_behavior": 104
+        "passed every check": 123,
+        "required_behavior": 19,
+        "required_behavior, extra_behavior": 101
       },
       "pass_at_k": {
         "complete_groups": 115,
         "incomplete_groups": 0,
         "k": 3,
-        "pass_at_k": 0.41739130434782606,
-        "solved_groups": 48,
+        "pass_at_k": 0.4260869565217391,
+        "solved_groups": 49,
         "task_cluster_95_ci": [
-          0.33043478260869563,
-          0.5043478260869565
+          0.3391304347826087,
+          0.5130434782608696
         ]
       },
-      "passed": 117,
-      "rate": 0.3391304347826087,
+      "passed": 121,
+      "rate": 0.3507246376811594,
       "resources": {
-        "budget_noncompliant_runs": 33,
+        "budget_noncompliant_runs": 34,
         "duration_seconds": {
           "count": 345,
-          "median": 783.222,
+          "median": 796.779,
           "q1": 458.025,
           "q3": 1228.987
         },
         "failed_run_tokens": {
-          "count": 228,
-          "median": 158771.5,
-          "q1": 111405.25,
-          "q3": 205019.0
+          "count": 224,
+          "median": 157314.0,
+          "q1": 110621.5,
+          "q3": 204486.25
         },
         "recorded_duration_runs": 345,
         "recorded_token_runs": 345,
         "successful_run_tokens": {
-          "count": 117,
-          "median": 80141.0,
-          "q1": 51658.0,
-          "q3": 111097.0
+          "count": 121,
+          "median": 80199.0,
+          "q1": 52061.0,
+          "q3": 116320.0
         },
-        "successful_runs_per_million_tokens": 2.354694423455687,
-        "total_duration_seconds": 334777.12,
-        "total_tokens": 49687976.0
+        "successful_runs_per_million_tokens": 2.4531213576976536,
+        "total_duration_seconds": 345422.475,
+        "total_tokens": 49324914.0
       }
     }
   },
@@ -408,32 +408,32 @@
         {
           "check": "package_build",
           "eligible": 1380,
-          "rate": 0.7898550724637681,
-          "survivors": 1090
+          "rate": 0.7963768115942029,
+          "survivors": 1099
         },
         {
           "check": "execution",
           "eligible": 1380,
-          "rate": 0.7630434782608696,
-          "survivors": 1053
+          "rate": 0.7717391304347826,
+          "survivors": 1065
         },
         {
           "check": "multiple_state",
           "eligible": 1380,
-          "rate": 0.7630434782608696,
-          "survivors": 1053
+          "rate": 0.7717391304347826,
+          "survivors": 1065
         },
         {
           "check": "required_behavior",
           "eligible": 1380,
-          "rate": 0.41956521739130437,
-          "survivors": 579
+          "rate": 0.43478260869565216,
+          "survivors": 600
         },
         {
           "check": "extra_behavior",
           "eligible": 1380,
-          "rate": 0.377536231884058,
-          "survivors": 521
+          "rate": 0.3884057971014493,
+          "survivors": 536
         }
       ],
       "eligible": 1380,
@@ -441,15 +441,15 @@
         "complete_groups": 460,
         "incomplete_groups": 0,
         "k": 3,
-        "pass_at_k": 0.4608695652173913,
-        "solved_groups": 212,
+        "pass_at_k": 0.4717391304347826,
+        "solved_groups": 217,
         "task_cluster_95_ci": [
-          0.3782608695652174,
-          0.5434782608695652
+          0.38913043478260867,
+          0.5543478260869565
         ]
       },
-      "passed": 518,
-      "rate": 0.3753623188405797,
+      "passed": 533,
+      "rate": 0.38623188405797104,
       "tasks": [
         "abstract-thread-barrier",
         "alexander-dual-writes-vector-clock",
@@ -840,15 +840,15 @@
       "cohort": "unrecorded",
       "eligible": 12,
       "pass_at_k": 1.0,
-      "passed": 9,
-      "rate": 0.75
+      "passed": 10,
+      "rate": 0.8333333333333334
     },
     "disruptor-spmc": {
       "cohort": "unrecorded",
       "eligible": 12,
-      "pass_at_k": 0.0,
-      "passed": 0,
-      "rate": 0.0
+      "pass_at_k": 1.0,
+      "passed": 12,
+      "rate": 1.0
     },
     "distributed-spanning-tree": {
       "cohort": "unrecorded",
@@ -1154,9 +1154,9 @@
     "scalecube-self-electing-quorum": {
       "cohort": "unrecorded",
       "eligible": 12,
-      "pass_at_k": 0.0,
-      "passed": 0,
-      "rate": 0.0
+      "pass_at_k": 0.25,
+      "passed": 2,
+      "rate": 0.16666666666666666
     },
     "scalecube-static-lease-election": {
       "cohort": "unrecorded",
@@ -1377,23 +1377,23 @@
     }
   },
   "check_rejections": {
-    "execution": 279,
-    "extra_behavior": 736,
-    "multiple_state": 279,
-    "package_build": 242,
-    "required_behavior": 743
+    "execution": 271,
+    "extra_behavior": 727,
+    "multiple_state": 271,
+    "package_build": 237,
+    "required_behavior": 726
   },
   "eligible_runs": 1380,
   "failure_signatures": {
     "execution, multiple_state": 10,
     "execution, multiple_state, required_behavior": 2,
-    "execution, multiple_state, required_behavior, extra_behavior": 25,
-    "extra_behavior": 58,
-    "no check reached": 48,
-    "package_build, execution, multiple_state, required_behavior, extra_behavior": 242,
-    "passed every check": 521,
-    "required_behavior": 63,
-    "required_behavior, extra_behavior": 411
+    "execution, multiple_state, required_behavior, extra_behavior": 22,
+    "extra_behavior": 64,
+    "no check reached": 44,
+    "package_build, execution, multiple_state, required_behavior, extra_behavior": 237,
+    "passed every check": 536,
+    "required_behavior": 61,
+    "required_behavior, extra_behavior": 404
   },
   "generated_runs": 1380,
   "overall": {
@@ -1402,42 +1402,42 @@
       "complete_groups": 460,
       "incomplete_groups": 0,
       "k": 3,
-      "pass_at_k": 0.4608695652173913,
-      "solved_groups": 212,
+      "pass_at_k": 0.4717391304347826,
+      "solved_groups": 217,
       "task_cluster_95_ci": [
-        0.3782608695652174,
-        0.5434782608695652
+        0.38913043478260867,
+        0.5543478260869565
       ]
     },
-    "passed": 518,
-    "rate": 0.3753623188405797,
+    "passed": 533,
+    "rate": 0.38623188405797104,
     "resources": {
-      "budget_noncompliant_runs": 97,
+      "budget_noncompliant_runs": 93,
       "duration_seconds": {
         "count": 1380,
-        "median": 560.3389999999999,
-        "q1": 342.52625,
-        "q3": 972.2172499999999
+        "median": 559.384,
+        "q1": 337.077,
+        "q3": 976.261
       },
       "failed_run_tokens": {
-        "count": 862,
-        "median": 107862.0,
-        "q1": 71238.0,
-        "q3": 165733.5
+        "count": 847,
+        "median": 108537.0,
+        "q1": 71294.0,
+        "q3": 166118.0
       },
       "recorded_duration_runs": 1380,
       "recorded_token_runs": 1380,
       "successful_run_tokens": {
-        "count": 518,
-        "median": 61060.0,
-        "q1": 38299.75,
-        "q3": 89733.75
+        "count": 533,
+        "median": 60440.0,
+        "q1": 38317.0,
+        "q3": 89622.0
       },
-      "successful_runs_per_million_tokens": 3.427062863097062,
-      "total_duration_seconds": 1168462.987,
-      "total_tokens": 151149839.0
+      "successful_runs_per_million_tokens": 3.5554898327299465,
+      "total_duration_seconds": 1162105.573,
+      "total_tokens": 149909021.0
     }
   },
-  "runs_that_reached_a_score": 1332,
+  "runs_that_reached_a_score": 1336,
   "source": "paper/records/clean-evaluation-runs.json"
 }

@@ -1,14 +1,14 @@
-eligible runs: 1380   reached a score: 1332
-overall: pass@3  46.1% (212 of 460 groups)   task-clustered 95% CI [37.8, 54.3]
+eligible runs: 1380   reached a score: 1336
+overall: pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
 
 == By evaluation group ==
-  None             pass@3  46.1% (212 of 460 groups)   task-clustered 95% CI [37.8, 54.3]
+  None             pass@3  47.2% (217 of 460 groups)   task-clustered 95% CI [38.9, 55.4]
 
 == By agent ==
-  claude-opus-5    pass@3  51.3% (59 of 115 groups)   task-clustered 95% CI [42.6, 60.0]  success/Mtoken=4.59
-  claude-sonnet-5  pass@3  41.7% (48 of 115 groups)   task-clustered 95% CI [33.0, 50.4]  success/Mtoken=2.73
-  gpt-5.6-sol      pass@3  49.6% (57 of 115 groups)   task-clustered 95% CI [40.9, 58.3]  success/Mtoken=4.91
-  gpt-5.6-terra    pass@3  41.7% (48 of 115 groups)   task-clustered 95% CI [33.0, 50.4]  success/Mtoken=2.35
+  claude-opus-5    pass@3  53.0% (61 of 115 groups)   task-clustered 95% CI [44.3, 61.7]  success/Mtoken=4.69
+  claude-sonnet-5  pass@3  42.6% (49 of 115 groups)   task-clustered 95% CI [33.9, 51.3]  success/Mtoken=2.80
+  gpt-5.6-sol      pass@3  50.4% (58 of 115 groups)   task-clustered 95% CI [41.7, 59.1]  success/Mtoken=5.25
+  gpt-5.6-terra    pass@3  42.6% (49 of 115 groups)   task-clustered 95% CI [33.9, 51.3]  success/Mtoken=2.45
 
 == By task ==
   abstract-thread-barrier          unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
@@ -49,8 +49,8 @@ overall: pass@3  46.1% (212 of 460 groups)   task-clustered 95% CI [37.8, 54.3]
   dfinity-sns-swap                 unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   dijkstra-mutual-exclusion        unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   dining-philosophers              unrecorded      pass@k  75.0%   (6 of 12 attempts passed)
-  disruptor-mpmc                   unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
-  disruptor-spmc                   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  disruptor-mpmc                   unrecorded      pass@k 100.0%   (10 of 12 attempts passed)
+  disruptor-spmc                   unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   distributed-spanning-tree        unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
   echo-wave-checker                unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
   ewd840-apalache-instance         unrecorded      pass@k 100.0%   (10 of 12 attempts passed)
@@ -94,7 +94,7 @@ overall: pass@3  46.1% (212 of 460 groups)   task-clustered 95% CI [37.8, 54.3]
   safeatomic-atomic-visibility     unrecorded      pass@k 100.0%   (12 of 12 attempts passed)
   safeatomic-checksum-sidecar      unrecorded      pass@k  50.0%   (6 of 12 attempts passed)
   saswap-succinct-atomic-swap      unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
-  scalecube-self-electing-quorum   unrecorded      pass@k   0.0%   (0 of 12 attempts passed)
+  scalecube-self-electing-quorum   unrecorded      pass@k  25.0%   (2 of 12 attempts passed)
   scalecube-static-lease-election  unrecorded      pass@k  50.0%   (4 of 12 attempts passed)
   scalene-lock-queue-topology      unrecorded      pass@k 100.0%   (7 of 12 attempts passed)
   scheduling-resource-allocator    unrecorded      pass@k 100.0%   (11 of 12 attempts passed)
@@ -128,19 +128,19 @@ overall: pass@3  46.1% (212 of 460 groups)   task-clustered 95% CI [37.8, 54.3]
   yoyo-election-without-pruning    unrecorded      pass@k 100.0%   (9 of 12 attempts passed)
 
 == Check rejections, including consequential failures ==
-  package_build          242
-  execution              279
-  multiple_state         279
-  required_behavior      743
-  extra_behavior         736
+  package_build          237
+  execution              271
+  multiple_state         271
+  required_behavior      726
+  extra_behavior         727
 
 == Failure signatures ==
-  passed every check                                       521
-  required_behavior, extra_behavior                        411
-  package_build, execution, multiple_state, required_behavior, extra_behavior 242
-  required_behavior                                        63
-  extra_behavior                                           58
-  no check reached                                         48
-  execution, multiple_state, required_behavior, extra_behavior 25
+  passed every check                                       536
+  required_behavior, extra_behavior                        404
+  package_build, execution, multiple_state, required_behavior, extra_behavior 237
+  extra_behavior                                           64
+  required_behavior                                        61
+  no check reached                                         44
+  execution, multiple_state, required_behavior, extra_behavior 22
   execution, multiple_state                                10
   execution, multiple_state, required_behavior             2
