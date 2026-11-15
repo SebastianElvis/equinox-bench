@@ -34,9 +34,10 @@ second acknowledgement.
 
 Every client and storage has a local vector clock whose domain is all clients
 and storages. All clock entries start at zero. `V2` is the acting host, `V1`
-is its source action label, and `V4` is the JSON form of its updated local
-clock. Initially `V4` is the all-zero host clock, and `V2` and `V1` are
-`Null`.
+is its source action label, and `V4` is the trace form of its updated local
+clock. Initially `V4` is not a string. Initially `V4` is a function that maps
+every client and every storage to zero. Initially `V2` and `V1` are `Null`.
+`V4` becomes a JSON string only at the first send or receive step.
 
 After each send or receive step, `V1` is the control label of the acting host
 before that step. Thus `V1` is one of `"SendDatabase"`, `"GetAckDatabase"`,
@@ -50,8 +51,9 @@ the first database write of the second client gives the text
 
 `V10` and `V6` map each client to its received-message slot and local clock.
 `V11`, `V8`, `V9`, and `V5` map each storage to its current value, receive
-count, received-message slot, and local clock. Storage values and received
-messages start at `Null`; receive counts start at zero.
+count, received-message slot, and local clock. Storage values start at `Null`.
+Every received-message slot of a client or a storage starts at `Null`.
+Receive counts start at zero.
 
 ## Communication
 

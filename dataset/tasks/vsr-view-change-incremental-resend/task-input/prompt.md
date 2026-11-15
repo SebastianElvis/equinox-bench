@@ -38,7 +38,8 @@ replica. `V7` holds the last normal view of each replica. `V10` maps each
 replica to the operation number that each peer acknowledged to it.
 `V14`, `V12`, and `V13` are the sent-start-view-change,
 sent-do-view-change, and sent-start-view flags, in that order. Each flag
-is TRUE when the replica sent that message kind for its current view.
+records whether the replica sent that message kind. The Transitions section
+states exactly which steps set and clear each flag.
 `V11` holds the do-view-change records that each replica received. `V4`
 maps each replica to TRUE when that replica is paused. `V4` maps each
 replica to FALSE when that replica can make progress. `V5` is the
@@ -90,30 +91,117 @@ finite function from natural indices to log entries.
 
 ## Transitions
 
+Every replica step below requires that the acting replica `r` can make
+progress, so `V4[r]` is FALSE. A step that receives a message `m` requires
+that `m` is addressed to `r`, has the stated type, and has a positive count
+in `V3`. Receiving `m` decrements its count by one. A message with count zero
+stays in the domain of `V3`. A broadcast goes to every replica except the
+sender. The primary of a view `v` is `O29(v)`.
+
 During normal operation, the primary appends a numbered command and sends
-prepare; replicas accept only the next consistent operation, acknowledge,
-and execute after majority commitment.
+prepare. Replicas accept only the next consistent operation, acknowledge, and
+the primary executes after commitment.
 
-Timer and higher-view messages move replicas to view change. A timer may start
-a new round only before start-view-change has been sent or after
-do-view-change has been sent. Start-view-change is sent separately;
-`A18` sends another start-view-change to a peer only when the sender has
-no matching message whose count is exactly one and has never observed the
-corresponding start-view-change from that peer. Start-view itself is not
-re-sent.
+- `A9`: a replica `r` that is the primary of its current view and has status
+  `Normal` accepts a command `v` that is not yet in the domain of `V1`. It
+  appends the entry `[view_number |-> V16[r], operation |-> v, client_id |->
+  Nil]` to its log and sets `V9[r]` to the new log length. It broadcasts a
+  prepare with that entry, that operation number, its commit number, and its
+  current view. It adds `v` to `V1` with the value FALSE.
+- `A14`: a replica in status `Normal` receives a prepare whose view equals its
+  current view and whose operation number is one more than its `V9` value. It
+  appends the prepared entry to its log, sets `V9` to the operation number,
+  and sets `V6` to the commit number in the prepare. In the same step, it
+  sends an acknowledgment with its current view and that operation number to
+  the prepare's source.
+- `A15`: the `Normal` primary of its current view receives an acknowledgment
+  whose view equals its current view. The operation number of the
+  acknowledgment must be one more than the value that `V10` records for that
+  source. The step sets that `V10` value to the operation number.
+- `A4`: the `Normal` primary of its current view executes the next operation
+  when its commit number is below its operation number. The operation number
+  `n` is its commit number plus one. The step requires that at least
+  `ReplicaCount div 2` replicas `p` have `V10[r][p]` at or above `n`. The
+  primary sends no prepare to itself, so with three replicas one peer
+  acknowledgment is enough. The step sets the commit number to `n` and sets
+  the `V1` entry of the command at log position `n` to TRUE. It sends no
+  message.
 
-A replica sends do-view-change after sufficient evidence. On receipt, its
-per-replica tracker first discards reports below the supplied tracking view and
-any existing report from the same source, then adds the new report. A
-higher-view do-view-change advances the receiver by exactly one view rather
-than jumping to the message's view. A tracked report is valid when its view is
-at least the receiver's current view. Given a majority of valid reports,
-`A22` independently chooses the greatest valid view number, the log with
-greatest last-normal-view and then operation number, and the greatest commit
-number; these choices need not come from the same report. It installs those
-three results, sends one start-view, and clears the tracker.
-`A7` controls schedulable replicas. `Next` includes all normal,
-view-change, network, and progress actions.
+Timer and higher-view messages move replicas to view change.
+
+- `A23`: it is enabled only while `V2` is below `StartViewOnTimerLimit`. It
+  applies only to a replica that is not the primary of its current view. A
+  timer may start a new round only before start-view-change has been sent or
+  after do-view-change has been sent. So `V14` must be FALSE, or both `V14`
+  and `V12` must be TRUE. The step advances the replica's view by one, sets
+  its status to `ViewChange`, sets `V14` to TRUE, and sets `V12` and `V13` to
+  FALSE. It increases `V2` by one. In the same step, it broadcasts a
+  start-view-change for the new view.
+- `A11` receives a start-view-change, and `A10` receives a do-view-change.
+  Each requires that the message view is greater than the receiver's view.
+  Each has no status guard. Each consumes the message, advances the
+  receiver's view by exactly one, sets its status to `ViewChange`, sets `V14`
+  to TRUE, and sets `V12` and `V13` to FALSE. In the same step, each
+  broadcasts a start-view-change for the new view. `A10` also updates the
+  receiver's tracker with the received message for the new view. `A11` does
+  not change `V11`.
+- `A13` is enabled only when the receiver has status `ViewChange` and the
+  message view equals the receiver's view. It only decrements that message's
+  count.
+- `A18` resends a start-view-change for the sender's current view to one
+  other peer. It requires that `V14` is TRUE for the sender. It has no status
+  guard. The sender must have no start-view-change to that peer for its
+  current view whose count is exactly one. `A18` is also blocked when any
+  start-view-change from that peer to the sender for the sender's current
+  view exists in `V3` with any count, delivered or pending. Start-view itself
+  is not re-sent.
+
+A replica sends do-view-change after sufficient evidence.
+
+- `A20` is enabled for a replica with status `ViewChange` and `V12` FALSE. At
+  least `ReplicaCount div 2` distinct start-view-change records addressed to
+  it for its current view must have count zero in `V3`. The step sets `V12`
+  to TRUE. It sends a do-view-change with its current view, log, last normal
+  view, operation number, and commit number to the primary of its current
+  view. When the sender is not that primary, the message gets count one, and
+  `V11` does not change. When the sender is that primary, the step records
+  the message in `V3` with count zero. In the same step, it adds the message
+  to the sender's `V11` through the tracker update for its current view.
+- `A12` receives a do-view-change whose view equals the receiver's view. It
+  has no status guard. It updates the receiver's tracker with the message for
+  the receiver's view and consumes the message.
+
+On receipt, a per-replica tracker update first discards reports below the
+supplied tracking view and any existing report from the same source, then
+adds the new report. A higher-view do-view-change advances the receiver by
+exactly one view rather than jumping to the message's view. A tracked report
+is valid when its view is at least the receiver's current view.
+
+- `A22` is enabled for a replica with status `ViewChange` and `V13` FALSE that
+  holds at least `(ReplicaCount div 2) + 1` valid reports. It has no primary
+  guard. It independently chooses the greatest valid view number, the log
+  with greatest last-normal-view and then operation number, and the greatest
+  commit number. These choices need not come from the same report. The step
+  sets the status to `Normal`, the view and `V7` to the chosen view, the log
+  to the chosen log, `V9` to the length of that log, and `V6` to the chosen
+  commit number. It sets every entry of the replica's `V10` function to zero,
+  sets `V13` to TRUE, and clears `V11`. It does not change `V14` or `V12`. In
+  the same step, it broadcasts one start-view with the chosen view, log,
+  operation number, and commit number.
+- `A16` is enabled when a start-view addressed to the receiver has a view at
+  least the receiver's view. It has no status guard. It adopts the message's
+  view, log, operation number, and commit number. It sets the status to
+  `Normal`, sets `V7` to the message view, clears `V11`, and sets `V14`,
+  `V12`, and `V13` to FALSE. It does not change `V10`. It consumes the
+  message. In the same step, it sends one acknowledgment to the primary of
+  the message view only when the receiver's previous commit number is below
+  the message's operation number. That acknowledgment carries the message
+  view and the message operation number.
+
+`A7` controls schedulable replicas. It is enabled only while `V5` is below
+`NoProgressChangeLimit`. It selects a set of at most `ReplicaCount div 2`
+replicas, sets `V4` to TRUE exactly for those replicas, and increases `V5` by
+one. `Next` includes all normal, view-change, network, and progress actions.
 
 `O40(r)` and `O17(r)` return the current and last normal views. `O29(v)`
 selects replica `1 + ((v - 1) % ReplicaCount)`. `O16(r)` tests whether `r` is
@@ -122,8 +210,9 @@ smaller value. `O20` constructs a start-view-change record. `O38` updates the
 do-view-change tracker as described above. `O39` tests whether a tracked
 report has at least the current view.
 
-`O32` sends one message with count one. `O33` records a locally received
-message with count zero. `A21` sends only when the message is absent. `O34`,
+`O32` adds one to the count of a message, and it adds an absent message with
+count one. `O33` adds an absent message with count zero, and it adds one to
+the count of a present message. `A21` sends only when the message is absent. `O34`,
 `O5`, and `O9` are the pure send, broadcast, and decrement functions. `O4`
 broadcasts. `O8` decrements one message. `A2` decrements and broadcasts. `A3`
 decrements and sends. `A8` tests message type, destination, and positive

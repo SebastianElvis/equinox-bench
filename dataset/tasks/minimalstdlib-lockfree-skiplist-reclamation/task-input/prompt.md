@@ -8,7 +8,8 @@ keys. Compare-and-swap contention is nondeterministic. Retry counts, skip-list
 levels, epochs, and nested read depth are bounded by supplied parameters.
 
 Each thread uses one CPU reader slot. A thread whose identifier is also a CPU
-identifier uses that CPU; any other thread may map to any CPU. Threads that
+identifier uses that CPU. Every other thread uses one fixed CPU chosen
+deterministically from `Cpus`, the least CPU for numeric identifiers. Threads that
 share a CPU also share its reader-depth and epoch record. This represents a
 kernel operation interrupted by another skip-list operation on the same CPU.
 
@@ -29,8 +30,9 @@ its value when the read section ends. Five functions from threads hold the
 per-thread state:
 
 - `V4` holds the current operation, one value of `O23`;
-- `V5` holds the operation key; initially it is one fixed key chosen from
-  `Keys`, and it keeps the last key when the operation finishes;
+- `V5` holds the operation key; initially it is one fixed key chosen
+  deterministically from `Keys`, the least key for numeric keys, and it keeps
+  the last key when the operation finishes;
 - `V6` holds the control phase, one value of `O24`;
 - `V3` holds the level, a number; and
 - `V12` holds the retry count, a number.
@@ -53,66 +55,114 @@ The general initial state has no present, soft-deleted, retired, or fully
 unlinked keys. The global epoch starts at one. Every CPU is outside a read
 section, and every thread is idle with zero retry and level counters.
 
-Also provide the source remove-only initial scenario. It starts with one
-chosen key present and otherwise uses the same initial values.
+Also provide the source remove-only initial scenario. It starts with the same
+fixed key that initializes `V5` present, and otherwise uses the same initial
+values.
 
 ## Transitions
 
 ### Read sections and epochs
 
-Starting any operation enters the caller's CPU read section. Increase the
-nested depth. When the old depth was zero, capture the current global epoch.
-When the entry is nested, keep the outer operation's epoch. Finishing an
-operation returns the thread to idle, clears its operation counters, and
-decreases the shared CPU depth.
+Starting any operation enters the caller's CPU read section. A start step is
+enabled only when the thread is idle and the depth of its CPU is below
+`MaxReadDepth`. The start step sets `V4` to `"insert"`, `"remove"`, `"find"`, or `"gc"`.
+It chooses any key of `Keys` and sets `V5` to it.
+It increases the nested depth. When the old depth was zero, it captures the
+current global epoch in `V9`. When the entry is nested, it keeps the outer
+operation's epoch. It sets `V12` to 0. Starting an insert or a find sets `V3`
+to 0. Starting a remove or a garbage collection sets `V3` to `MaxLevels`.
+Finishing an operation returns the thread to idle, sets `V4` to `"none"`,
+sets `V3` and `V12` to 0, keeps `V5`, and decreases the shared CPU depth.
 
-The caller may advance the global epoch when every CPU is one of these cases:
+The epoch work uses the state before the step. The advance condition holds
+when every CPU is one of these cases:
 
-- the caller's own slot has no other nested reader;
-- the slot is idle; or
-- the slot's captured epoch is at least the current epoch.
+- the CPU is the caller's CPU and its depth is at most one;
+- the CPU depth is zero; or
+- the CPU's captured epoch is at least the current global epoch.
 
-Do not increase the epoch beyond the configured maximum.
+Every remove success and every garbage-collection step increases `V2` by one,
+capped at `MaxEpoch`, whenever the advance condition holds. Otherwise these
+steps keep `V2` unchanged. No other step changes `V2`.
 
-A retired key is old enough to reclaim only after the configured epoch lag and
-only after it is fully unlinked. Reclamation also requires every CPU to be the
-caller-only slot, idle, or strictly newer than the reclaim epoch. Remove the
-eligible keys from the retired and fully-unlinked sets.
+The reclaim epoch is the global epoch after the advance in the same step
+minus `EpochLag`, or zero when that epoch is not greater than `EpochLag`.
+Reclamation is allowed when every CPU is one of these cases:
+
+- the CPU is the caller's CPU and its depth is at most one;
+- the CPU depth is zero; or
+- the CPU's captured epoch is strictly greater than the reclaim epoch.
+
+A key in `V1` is eligible exactly when its `V11` value is positive and its
+`V11` value plus `EpochLag` is at most the global epoch after the advance in
+the same step. When reclamation is allowed, the step removes every eligible
+key from `V10` and `V1`. When reclamation is not allowed, the step removes no
+key. Reclamation never changes `V11`.
 
 ### Insert
 
-An insert enters a read section and scans for its key. It fails if the key is
-already present or soft-deleted. Otherwise it tries to link level zero.
-Nondeterministically model success or compare-and-swap failure. A failure
-restarts the scan while retries remain and aborts at the retry bound. After a
-successful bottom link, finish the bounded upper-level work and return.
+An insert enters a read section at `"insert_find"`. At `"insert_find"`, the
+insert fails and finishes if its key is in `V7` or `V13`. Otherwise it moves
+to `"insert_link0"` and changes nothing else. At `"insert_link0"`, model
+three steps:
+
+- success: needs the key outside `V7` and `V13`; it adds the key to `V7`,
+  moves to `"insert_link_upper"`, sets `V3` to 1, and keeps `V12`;
+- compare-and-swap failure: needs `V12` below `MaxRetryTicks`; it increments
+  `V12` and moves back to `"insert_find"`; or
+- abort: needs `V12` equal to `MaxRetryTicks`; it finishes the operation.
+
+At `"insert_link_upper"`, the insert finishes the bounded upper-level work and
+returns in one step.
 
 ### Remove
 
-A remove enters a read section and scans for its key. It fails if the key is
-not logically present. For a found key, mark upper levels from the configured
-maximum down toward the bottom. Marking makes the key soft-deleted. A bounded
+A remove enters a read section at `"remove_find"`. At `"remove_find"`, the
+remove fails and finishes if its key is not in `V7`. For a found key, it moves
+to `"remove_mark"`, sets `V3` to `MaxLevels`, and sets `V12` to 0. Each mark
+step at `"remove_mark"` needs `V3` above zero. It removes the key from `V7`
+and adds it to `V13`, so marking makes the key soft-deleted. It sets `V12` to
+0. When `V3` is 1, the mark step moves to `"remove_bottom"` and sets `V3` to
+0. Otherwise it decreases `V3` by one and stays at `"remove_mark"`. A bounded
 marking-failure branch restarts the whole remove scan only when its retry
 counter is already at `MaxRetryTicks`; no marking action increments that
-counter.
+counter. That branch moves to `"remove_find"`, sets `V12` to 0, and keeps
+`V3`.
 
-At the bottom link, model three cases:
+At `"remove_bottom"`, model these steps:
 
-- success: physically unlink the key, mark it fully unlinked, record its
-  retirement epoch, then try epoch advance and reclamation;
-- another thread already won: return without retiring the key again; or
-- compare-and-swap failure: retry at the bottom, then restart the whole remove
-  when the retry bound is reached.
+- success: needs the key in `V13`. It removes the key from `V13` and adds it
+  to `V10` and `V1`. It sets the key's `V11` value to the global epoch before
+  the advance. It then does the epoch advance and reclamation, and finishes
+  the operation. For this step only, the eligible set uses `V1` and `V11` as
+  they were before the step, so the key retired in this step is eligible only
+  through an earlier retirement record. The step removes the eligible keys
+  from `V10` and `V1` after it adds the new key;
+- another thread already won: needs the key outside `V13`; it finishes the
+  operation without retiring the key again;
+- compare-and-swap failure: needs the key in `V13` and `V12` below
+  `MaxRetryTicks`; it increments `V12` and stays at `"remove_bottom"`; or
+- restart: needs the key in `V13` and `V12` equal to `MaxRetryTicks`; it moves
+  to `"remove_find"`, sets `V12` to 0, and keeps `V3` and the key sets.
 
 ### Find and garbage collection
 
-A find runs inside a read section. It may finish normally or help unlink and
-retire one soft-deleted key that it encounters.
+A find runs inside a read section at `"find_scan"`. It has two steps. Each
+step finishes the operation. The normal step changes nothing else and is
+always enabled. The assisting step needs `V13` to be nonempty. It retires one
+fixed key of `V13`, chosen deterministically from `V13` alone, the least key
+for numeric keys. It does not use `V5` to choose the key. It removes that key
+from `V13`, adds it to `V10` and `V1`, and sets its `V11` value to the current
+`V2`. The assisting step does not advance `V2` and does not reclaim.
 
-Garbage collection runs inside a read section. Model one full scan as one
-bounded transition. It may fully unlink and retire its chosen soft-deleted key,
-then try to advance the epoch and reclaim all eligible retired keys before it
-leaves the read section.
+Garbage collection runs inside a read section at `"gc_scan"`. Model one full
+scan as one bounded transition. When `V5` is in `V13`, the step retires `V5`:
+it removes `V5` from `V13`, adds it to `V10` and `V1`, and sets its `V11`
+value to the global epoch before the advance. When `V5` is not in `V13`, the
+step leaves `V13`, `V10`, `V1`, and `V11` unchanged before the epoch work.
+The step then does the epoch advance and reclamation. For this step, the
+eligible set uses `V1` and `V11` after the retirement. Finally it finishes
+the operation and leaves the read section.
 
 ## Faults
 

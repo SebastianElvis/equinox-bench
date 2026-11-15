@@ -44,7 +44,8 @@ The `"state"` field of a user thread record in `V9` is one of these strings:
 - `"idle"`: the user thread is free for a post, a wakeup, or a signal.
 - `"push_front"`: `A8` or `A7` found the task waiting and stored its
   identifier. The next step of the `A6` family appends that task to `V1`.
-- `"push_front_signal"`: a push found `V1` empty. The next step of the `A6`
+- `"push_front_signal"`: a push found `V1` empty. The push changes only the
+  `"state"` field, so `"task_id"` keeps its value. The next step of the `A6`
   family sets `V2` and resets the thread record to a new record.
 
 A post from `A5` sets `"do_wait"` and appends the task to `V1` in one step. A
@@ -93,27 +94,37 @@ work.
 The `A6` family appends a prepared task and, when needed,
 signals the front queue. The `A5` family takes a task from
 `V6`, chooses immediate or delayed posting, and starts that push.
-`A8` atomically makes an eligible nonsignaled task ready and
-requeues it when it was waiting. `A7` atomically marks an
-eligible task signaled, increments `V8`, and requeues a waiting
-task. `A4(uid)` combines all user actions.
+`A8` atomically makes a task ready and requeues it when it was waiting.
+`A7` atomically marks a task signaled, increments `V8`, and requeues a
+waiting task. Each of `A5`, `A8`, and `A7` requires an `"idle"` user thread.
+Each applies only to a task whose execution count is below `ExecTarget`. `A8`
+also excludes a task whose status is `"signaled"` or `"ready"`. `A7` excludes
+a task whose status is `"signaled"`. `A4(uid)` combines all user actions.
 
 `O17` acquires the unique scheduler role. `O16`
 nondeterministically processes an expired waiting task or moves toward front
-processing or waiting. `O15` consumes one front item, placing a
-normal delayed post in `V10` or an immediate, woken, or signaled task
-in `V5`. `O21` decides whether to sleep or exit based on
-ready work; `O22` consumes a wake condition and retries.
-`O18` releases the role before `O19` notifies workers.
+processing or waiting. To process an expired waiting task, `O16` removes any
+one task from `V10`. It appends that task to `V5` and sets its status to
+`"ready"` only when its status is `"waiting"`. Otherwise the task only leaves
+`V10`. The waiting branch is available whether or not `V1` is empty.
+
+`O15` consumes the head item of `V1`. When the task's wait choice is true and
+its status is `"pending"`, `O15` sets its status to `"waiting"` and adds it to
+`V10`. Otherwise `O15` appends the task to `V5` and removes it from `V10`. In
+that case, `O15` sets the status to `"ready"` only if the status was
+`"pending"`. When `O15` consumes the last item of `V1`, it also sets `V2` to
+false. `O21` decides whether to sleep or exit based on ready work. `O22` is
+enabled when `V2` is true or `V10` is nonempty. `O22` sets `V2` to false and
+retries. `O18` releases the role before `O19` notifies workers.
 `A3(wid)` combines these phases.
 
 `O41` joins execution while another worker schedules.
 `O43` takes the ready-queue head or waits.
-`O44` consumes a ready notification and retries role election.
-`O42` executes its local task, consumes a pending task signal,
-increments the execution count, sets the status to `"pending"` and
-`"do_wait"` to `NULL`, returns the task to `V6`, clears its local task
-identifier, and continues as a worker. `A9(wid)` combines these phases.
+`O44` is enabled only when `V3` is true. It sets `V3` to false and retries
+role election. `O42` executes its local task. It decrements `V8` only when
+the task status is `"signaled"`. It increments the execution count, sets
+the status to `"pending"` and `"do_wait"` to `NULL`, returns the task to
+`V6`, clears its local task identifier, and continues as a worker. `A9(wid)` combines these phases.
 `A1`, `A2`, and `Next` select a participant action.
 
 ## Faults

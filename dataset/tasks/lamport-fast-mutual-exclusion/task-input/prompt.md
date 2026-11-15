@@ -49,7 +49,7 @@ No fairness condition is imposed.
 
 ## Properties
 
-The type invariant checks all domains. The clock constraint bounds clocks.
+The type invariant checks all domains. `O2` is the clock constraint. It holds when the clock of every process in `V2` is at most `maxClock`.
 The network constraint bounds every channel length by three. The
 mutual-exclusion invariant requires the critical set to contain at most one
 process. `O1` is `0..MaxNat` and replaces the natural-number set in the finite
@@ -62,7 +62,7 @@ Expose exactly these required names and signatures.
 - Constants: `MaxNat`, `N`, `maxClock`
 - Variables: `V1`, `V2`, `V3`, `V4`, `V5`
 - Actions: none
-- Operators: `Init`, `Next`, `O1`
+- Operators: `Init`, `Next`, `O1`, `O2`
 
 ## Deliverables
 

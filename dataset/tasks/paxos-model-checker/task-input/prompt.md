@@ -9,13 +9,20 @@ per ballot. In the finite wrapper, `O7` is `{a1}`, `O16` is `{v1}`, `O14` is
 permutations of `O7` and `O16`. The exposed `a2`, `a3`, and `v2` constants do
 not belong to these finite sets.
 
+Define the ballot set as one nullary operator. Use the name that the
+supplied configuration replaces with the finite ballot set. The operator is
+the set of natural numbers. Every ballot quantifier in `Next` ranges over this
+operator. The finite configuration replaces it with `O8`.
+
 ## State
 
 `V1[a]` is the greatest ballot promised by acceptor `a`; `V2[a]`
 and `V3[a]` record its highest accepted ballot/value; `V4` is a set of
-phase records. Initially promises and accepted ballots are -1. Accepted values
-use a distinguished absent-value marker outside `Value`, and no message
-exists.
+phase records. Accepted values use a distinguished absent-value marker
+outside `Value`. Define this marker as one nullary operator. Use the name to
+which the supplied configuration assigns a model value of the same name.
+Initially, `V1` and `V2` map every acceptor to -1, `V3` maps every acceptor to
+this marker, and `V4` is empty.
 
 ## Communication
 
@@ -39,15 +46,30 @@ for an acceptance. Every message has a `"bal"` field that holds its ballot.
 
 ## Transitions
 
-A phase-one request action takes a ballot and broadcasts a preparation. A
-phase-one response action takes an acceptor. It responds to a higher prepare,
-raises `V1` for that acceptor, and reports the acceptor's prior vote. A
-phase-two proposal action takes a ballot and a value. It requires phase-one
-responses from a quorum at that ballot. It must select the value from the
-greatest reported accepted ballot, or any value if no value was reported. A
-phase-two response action takes an acceptor. It accepts a phase-two proposal
-whose ballot is at least the acceptor promise and updates the promise and
-accepted state. `Next` chooses any enabled phase action.
+Each action adds at most one message to `V4` and never removes a message.
+Each action changes only the variables that it names.
+
+- The phase-one request action takes a ballot `b` in the ballot set. It has no
+  other guard. It adds the `"1a"` message with ballot `b` to `V4`.
+- The phase-one response action takes an acceptor `a`. It requires a `"1a"`
+  message in `V4` whose ballot is greater than `V1[a]`. It sets `V1[a]` to
+  that ballot. It adds a `"1b"` message with `"acc"` equal to `a`, that
+  ballot, `"mbal"` equal to `V2[a]`, and `"mval"` equal to `V3[a]`.
+- The phase-two proposal action takes a ballot `b` in the ballot set and a value
+  `v` in `Value`. It requires that `V4` contains no `"2a"` message with
+  ballot `b`. It also requires a quorum `Q` in `Quorum` such that every
+  acceptor in `Q` has a `"1b"` message with ballot `b` in `V4`. Consider the
+  `"1b"` messages with ballot `b` from acceptors in `Q` whose `"mbal"` is at
+  least 0. Either no such message exists, or one such message has `"mval"`
+  equal to `v` and an `"mbal"` that is at least the `"mbal"` of every other
+  such message. The action adds the `"2a"` message with ballot `b` and value
+  `v` to `V4`.
+- The phase-two response action takes an acceptor `a`. It requires a `"2a"`
+  message in `V4` whose ballot is at least `V1[a]`. It sets `V1[a]` and
+  `V2[a]` to that ballot and sets `V3[a]` to the message value. It adds a
+  `"2b"` message with `"acc"` equal to `a` and the same ballot and value.
+
+`Next` chooses any enabled phase action.
 
 ## Faults
 

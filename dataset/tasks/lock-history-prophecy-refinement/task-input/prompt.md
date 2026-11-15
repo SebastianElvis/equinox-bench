@@ -8,7 +8,10 @@ three-step acquire protocol. Process identities are 1 and 2.
 
 ## State
 
-The inherited abstract lock state contains `V3` and `V2`. `V1` remembers
+The inherited abstract lock state contains `V3` and `V2`. `V2` is an integer
+in `{0, 1}`. The value 1 means that the lock is free, and the value 0 means
+that the lock is held. `V3` is a function from `{1, 2}` to the control strings
+`"l0"`, `"l1"`, `"cs"`, and `"l2"`. `V1` remembers
 the two-process turn lock's turn value. `V4` is either the stuttering module's `O20` sentinel or
 a record identifying an `"l1"` acquisition, its process context, and a
 remaining value of 1 or 2. This stutter record has the fields `"id"`,
@@ -16,7 +19,8 @@ remaining value of 1 or 2. This stutter record has the fields `"id"`,
 `"ctxt"` field holds the acquiring process, and the `"val"` field holds the
 remaining value.
 
-Initially the abstract lock is initialized, `V1` is 1, and `V4` is `O20`.
+Initially `V2` is 1, `V3` maps both processes to `"l0"`, `V1` is 1, and `V4`
+is `O20`.
 `O20` is a record with one field named "top" and value "top".
 
 ## Shared-memory interaction
@@ -34,6 +38,14 @@ first of those, history records that the two-process turn lock's turn is the oth
   before an action. Their stutter record contains the supplied action id,
   context, and initial value. Each stutter step leaves the inherited state
   unchanged and applies `decr` until the value reaches `bot`.
+- When `V4` is not `O20`, a step of `O11`, `O12`, `O4`, or `O5` is enabled
+  only when the `"id"` field of `V4` equals the given action id and the
+  `"ctxt"` field of `V4` equals the given context. Thus only the acquiring
+  process takes its two stutter steps.
+- When `V4` is `O20`, an `O11` step performs `A` and sets `V4` to the stutter
+  record. When `V4` is not `O20`, an `O11` step leaves `V2` and `V3`
+  unchanged. It sets `V4` to `O20` when the `"val"` field equals `bot`.
+  Otherwise it replaces the `"val"` field with `decr` of that field.
 - `O4` and `O5` are the corresponding optional post-stutter and pre-stutter
   operators. They execute `A` directly when `initVal` equals `bot`.
 - `O14` states that repeated `decr` applications from each member of `Sigma`
@@ -43,7 +55,18 @@ first of those, history records that the two-process turn lock's turn is the oth
   otherwise preserve it.
 - `O19(self)` combines the inherited noncritical step, the augmented acquire,
   the inherited critical step, and the inherited unlock step. The three
-  inherited steps do not add stuttering.
+  inherited steps do not add stuttering. Each of them needs `V4` equal to
+  `O20`, and each of them keeps `V1` and `V4` unchanged.
+- The inherited noncritical step moves `V3[self]` from `"l0"` to `"l1"` and
+  keeps `V2` unchanged.
+- The inherited acquire step moves `V3[self]` from `"l1"` to `"cs"`. It needs
+  `V2` equal to 1, and it sets `V2` to 0.
+- The inherited critical step moves `V3[self]` from `"cs"` to `"l2"` and keeps
+  `V2` unchanged.
+- The inherited unlock step moves `V3[self]` from `"l2"` to `"l0"` and sets
+  `V2` to 1. It has no condition on `V2`.
+- Among the `V3` entries, each inherited step changes only the entry of
+  `self`.
 - `O2` is the augmented initial predicate. `O6` chooses one of the two
   processes. `O13` initializes and permits stuttering over inherited state,
   history, and stutter state. `Init` equals `O2`, and `Next` equals `O6`.

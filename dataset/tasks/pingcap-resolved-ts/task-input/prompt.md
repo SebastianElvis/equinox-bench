@@ -2,7 +2,7 @@
 
 ## Model
 
-Model TiKV region-level resolved timestamps over a finite set `RM` of keys in
+Model region-level resolved timestamps over a finite set `RM` of keys in
 one region. A timestamp service increases monotonically. Region transaction
 events are applied asynchronously to a resolver through one ordered channel.
 
@@ -46,24 +46,42 @@ Each event is a record. Its `"type"` field holds the event kind: `"Prewrite"`,
 
 ## Transitions
 
-- A prewrite allocates a new start timestamp. The new timestamp is `V3` plus
-  one, and `V3` increases by one. Commit and fetch also increase `V3` by one.
-  Commit uses the new `V3` value as its commit timestamp. Fetch sends the old
-  `V3` value. Rollback does not change `V3`.
-- Commit or rollback is enabled only after the key's latest prewrite event has
-  been applied. Commit allocates a later commit timestamp; rollback clears the
-  active prewrite.
-- Applying advances one key's offset and forwards its next event.
-- Handling prewrite installs that key's minimum active timestamp. Handling
-  commit clears it and appends the commit timestamp. The selected `Next`
-  relation does not handle rollback messages.
-- Fetch obtains a possibly stale current timestamp. Resolution publishes the
-  nondecreasing maximum of the prior resolved timestamp and the minimum of
-  active prewrites plus the fetched timestamp, recording the corresponding
-  future output index.
+- A prewrite on a key is enabled only when the key's `"state"` field in `V7`
+  is `"committed"`. The new start timestamp is `V3` plus one, and `V3`
+  increases by one. The prewrite sets `"state"` to `"prewrited"`, sets
+  `"pTS"` to the new timestamp, and appends a `"Prewrite"` event to the key's
+  log.
+- Commit or rollback on a key is enabled only when the key's `"state"` field
+  is `"prewrited"`, every event in the key's log has been applied, and the
+  last event in the log is a `"Prewrite"` event.
+- Commit sets `"state"` to `"committed"`, sets `"cTS"` to `V3` plus one,
+  appends a `"Commit"` event with that timestamp, and increases `V3` by one.
+  Commit keeps the `"pTS"` field unchanged.
+- Rollback sets `"state"` to `"committed"`, sets `"pTS"` to zero, and appends
+  a `"Rollback"` event. Rollback keeps the `"cTS"` field unchanged. Rollback
+  does not change `V3`.
+- Fetch appends a `"FetchTS"` event with the current `V3` value to `V1`, and
+  then `V3` increases by one. Fetch has no guard.
+- Apply selects one key with an unapplied log event. It increases that key's
+  `"appliedOffset"` by one and appends that next event to `V1`.
+- The resolver handles only the next unhandled message in `V1`, at position
+  `V2` plus one. Each handling step increases `V2` by one.
+- Handling a `"Prewrite"` event sets that key's `"minPTS"` in `V5` to the
+  event timestamp. Handling a `"Commit"` event sets that key's `"minPTS"` to
+  zero and appends the commit timestamp to `V4`.
+- The selected `Next` relation does not handle `"Rollback"` events. When the
+  next unhandled message is a `"Rollback"` event, the resolver handles no
+  further message.
+- Handling a `"FetchTS"` event tries a resolution with the event timestamp.
+  The resolution takes the minimum over the set of nonzero `"minPTS"` values
+  in `V5` together with the fetched timestamp. The resolution then takes the
+  larger of that minimum and the prior resolved timestamp. The prior resolved
+  timestamp is the `"ts"` field of the last element of `V6`, and it is zero
+  when `V6` is empty.
 - Resolution publishes only when the new resolved timestamp differs from the
   prior one. It then appends the new timestamp to `V4`. It also appends to
-  `V6` a record whose `"index"` is the new length of `V4` plus one.
+  `V6` a record whose `"index"` is the new length of `V4` plus one. When the
+  value does not change, the step changes only `V2`.
 
 ## Faults
 

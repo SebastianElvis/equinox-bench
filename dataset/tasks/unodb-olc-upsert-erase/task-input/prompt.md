@@ -50,24 +50,61 @@ If the key is still present and the version still matches, it acquires the
 write lock by making the version odd. A version mismatch restarts the
 operation. Encountering a write-locked node also restarts it. If the key was
 removed, it restarts and then follows the absent-key insert path. That path
-locks the node, inserts a selected value, unlocks, and completes.
+locks the node, inserts the writer's current `V6`, unlocks, and completes.
 
 After successful validation, the upserter erases the value while holding the
 write lock, then increments the version to unlock. It later returns to idle.
 
-The writer may acquire the write lock from idle. While holding it, the writer
-either installs its selected value or erases the key. It then increments the
-version to unlock, chooses a value for a later operation, and returns to idle.
+The writer may acquire the write lock from idle while the version is even.
+While holding it, the writer either installs its selected value or erases the
+key. It then increments the version to unlock, chooses a value for a later
+operation, and returns to idle.
 
 ## Transitions
 
-Keep the following source action boundaries:
+Each step below changes only the variables that it names. Every other
+variable keeps its value. Only `O12` changes `V1` and `V2`. Restarts, the
+absent-key path, and the return to `"idle"` keep the previous `V1` and `V2`.
 
-- Upserter: `O12`, `O13`, `O9`,
-  `O10`, `O14`, `O16`, `O18`,
-  `O15`, `O11`, `O8`, `O17`, and `O7`.
-- Writer: `O23`, `O26`, `O22`, `O25`, `O24`, and
-  `O21`.
+Upserter steps:
+
+- `O12`: `V3` is `"idle"`, `V5` is even, and `V4` is not `Empty`. The step
+  sets `V2` to `V4`, sets `V1` to `V5`, and sets `V3` to `"observed"`.
+- `O13`: `V3` is `"idle"`, `V5` is even, and `V4` is `Empty`. The step sets
+  `V3` to `"key_absent"`.
+- `O9`: `V3` is `"key_absent"` and `V5` is even. The step adds 1 to `V5`,
+  sets `V4` to the current `V6`, and sets `V3` to `"insert_unlock"`.
+- `O10`: `V3` is `"insert_unlock"`. The step adds 1 to `V5` and sets `V3` to
+  `"done"`.
+- `O14`: `V3` is `"observed"`. The step sets `V3` to `"released"`.
+- `O16`: `V3` is `"released"`. The step sets `V3` to `"retraversing"`.
+- `O18`: `V3` is `"retraversing"`, `V5` is even, and `V4` is not `Empty`. If
+  `V1` equals `V5`, the step adds 1 to `V5` and sets `V3` to
+  `"write_locked"`. Otherwise, the step sets `V3` to `"idle"`.
+- `O15`: `V3` is `"retraversing"` and `V5` is odd. The step sets `V3` to
+  `"idle"`.
+- `O11`: `V3` is `"retraversing"`, `V5` is even, and `V4` is `Empty`. The
+  step sets `V3` to `"idle"`.
+- `O8`: `V3` is `"write_locked"`. The step sets `V4` to `Empty` and sets `V3`
+  to `"erased"`.
+- `O17`: `V3` is `"erased"`. The step adds 1 to `V5` and sets `V3` to
+  `"done"`.
+- `O7`: `V3` is `"done"`. The step sets `V3` to `"idle"`.
+
+Writer steps:
+
+- `O23`: `V7` is `"idle"` and `V5` is even. The step adds 1 to `V5` and sets
+  `V7` to `"locked"`.
+- `O26`: `V7` is `"locked"`. The step sets `V4` to `V6` and sets `V7` to
+  `"written"`.
+- `O22`: `V7` is `"locked"`. The step sets `V4` to `Empty` and sets `V7` to
+  `"erased_w"`.
+- `O25`: `V7` is `"written"`. The step adds 1 to `V5` and sets `V7` to
+  `"done"`.
+- `O24`: `V7` is `"erased_w"`. The step adds 1 to `V5` and sets `V7` to
+  `"done"`.
+- `O21`: `V7` is `"done"`. The step sets `V6` to any member of `Values` and
+  sets `V7` to `"idle"`.
 
 `O5` is their disjunction, and `Next` is the same relation. `Spec` starts with
 `Init`, permits stuttering, and applies weak fairness to `O5`.
@@ -86,7 +123,8 @@ authoritative source evidence.
 
 ## Properties
 
-`O6` checks all state domains. `O1` requires the value at a
+`O6` checks all state domains. It also allows the unused `V3` label
+`"validate"`. `O1` requires the value at a
 successful erase to equal the upserter's saved observation. `O2`
 forbids the upserter and writer from both holding the write lock.
 `O20` relates odd versions to exactly one write-lock owner.

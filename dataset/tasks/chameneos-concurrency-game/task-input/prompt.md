@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the Chameneos concurrency game with `M` creatures and exactly `N`
+Model a concurrency game with `M` creatures and exactly `N`
 completed pairwise meetings, where both constants are positive natural
 numbers. `O2` is exactly the set of literal strings
 `{"blue", "red", "yellow"}`. Each creature has one of those three colors
@@ -16,7 +16,9 @@ The first tuple element is the creature's current color. This color is a
 member of `O2`, or `O4` after the creature fades. The second tuple element
 is the creature's personal meeting count, an integer from zero through `N`.
 `O6` is the distinguished empty value, and `O6` is not a creature
-identifier. `V2` is either one creature identifier or `O6`.
+identifier. The supplied configuration assigns a model value to one name for the empty
+meeting place. Define that name as one nullary operator, and define `O6` as
+that name. Do not use a number or a string for `O6`. `V2` is either one creature identifier or `O6`.
 `V3` is the total number of completed pairwise meetings.
 
 Initially every creature has an arbitrary color from `O2` and personal count
@@ -25,7 +27,9 @@ zero, `V2` is `O6`, and the total meeting count is zero.
 ## Shared-memory interaction
 
 `O2` is the set of the three ordinary colors. `O4` is the faded color, and
-`O4` is outside that set. `O3(c1, c2)` returns the common color when the arguments agree
+`O4` is outside that set. The supplied configuration assigns a model value to one name for the faded
+color. Define that name as one nullary operator, and define `O4` as that name.
+Do not use a string for `O4`. `O3(c1, c2)` returns the common color when the arguments agree
 and otherwise returns the unique third ordinary color. A creature may act
 only while it has not faded.
 
@@ -34,8 +38,9 @@ only while it has not faded.
 `O5(cid)` has three cases. Before `N` meetings, a creature entering an empty
 meeting place waits there without changing creature state. If the meeting
 place is occupied by a different creature, the entrant and waiter both adopt
-the complement of their current colors, both personal counts increase, the
-total count increases, and the place becomes empty. Once `N` meetings have
+the color `O3(entrant color, waiter color)`, both personal counts increase, the
+total count increases, and the place becomes empty. The creature in `V2` cannot take a step while
+it waits. Once `N` meetings have
 completed, a creature acting at an empty meeting place fades. Its color
 becomes `O4`, and it keeps its personal count.
 

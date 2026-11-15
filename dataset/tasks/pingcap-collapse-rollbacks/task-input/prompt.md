@@ -57,27 +57,77 @@ the primary-lock protocol.
 
 ## Transitions
 
-- `A6(c)` allocates the start timestamp. `A4(c)` either enters prewrite,
-  cleans one stale lock, or updates one key's read timestamp. `A5(c)` locks any
-  pending key, or allocates the commit timestamp when none remain. `A3(c)`
-  commits only the primary. `A1(c)` only moves a noncommitted client to
-  `"aborted"`; it leaves cleanup to later clients. `A2(c)` is the disjunction
-  of these five actions.
-- Locking requires an empty lock set and no write or rollback whose `ts` is at
-  least the transaction start timestamp.
-- Erasing a stale lock removes its provisional data and lock. It also records
-  a rollback at the lock timestamp. Before it appends this rollback, it finds
-  the active record with greatest `ts` no greater than that timestamp. It
-  logically deletes that record only when the record is a rollback.
+- `A6(c)` requires `"init"`. It increases `V9` by one, stores the new `V9`
+  value as the start timestamp of `c`, and moves `c` to `"working"`. The first
+  allocated timestamp is therefore 1.
+- `A4(c)` requires `"working"`. It takes exactly one of three branches. The
+  prewrite branch only moves `c` to `"prewriting"`. The cleanup branch cleans
+  one stale lock, as described below. The read branch picks one key of `c`
+  that has no lock with `ts` at most the start timestamp of `c` and whose `V5`
+  value is below that start timestamp. It sets the `V5` value of that key to
+  the start timestamp. The cleanup and read branches leave `V1`, `V2`, `V3`,
+  and `V9` unchanged.
+- `A5(c)` requires `"prewriting"`. If the pending set of `c` is empty, it
+  increases `V9` by one, stores the new `V9` value as the commit timestamp of
+  `c`, and moves `c` to `"committing"`. Otherwise it locks one pending key
+  that can lock, as described below, and leaves `V2`, `V3`, and `V9`
+  unchanged.
+- `A3(c)` requires `"committing"`. It also requires that the primary key of
+  `c` still holds a lock whose `ts` equals the start timestamp of `c`. It
+  removes that lock, appends a write record with the commit and start
+  timestamps of `c` and deletion flag false to the primary history, applies
+  the snapshot check below, and moves `c` to `"committed"`. It commits only
+  the primary.
+- `A1(c)` requires a client state other than `"committed"`. It only moves the
+  client to `"aborted"`; it leaves cleanup to later clients.
+- `A2(c)` is the disjunction of these five actions.
+- A key can lock at a start timestamp when its lock set is empty and its
+  history has no record, deleted or not, whose `ts` is at least that start
+  timestamp. Locking removes the key from the pending set. It adds a lock with
+  the start timestamp and the primary key of `c` to `V6`, and it adds a
+  provisional version with the start timestamp to `V4`.
+- The snapshot check for key `k` at a commit timestamp sets `V7[k]` to false
+  when `V5[k]` is at least that commit timestamp. Otherwise it leaves `V7`
+  unchanged. Only `A3(c)` and the commit branch of secondary resolution apply
+  the snapshot check. Every other step leaves `V7` unchanged.
+
+Cleanup:
+
+- A lock is stale for `c` exactly when its `ts` is at most the start
+  timestamp of `c`. The state of the client that owns the lock does not
+  matter.
+- The cleanup branch picks one key of `c` and one stale lock on that key.
+- A lock whose `"primary"` field equals its own key is a primary lock. The
+  step erases it on that key.
+- For a secondary lock, the step looks for a write record on the primary key
+  of the lock whose `"start_ts"` equals the lock `ts`. If such a write exists,
+  the step removes the secondary lock, appends that same write record to the
+  secondary history, and applies the snapshot check at the write `ts`. It
+  leaves `V4` unchanged.
+- If no such write exists, and the primary key of the lock has no rollback
+  with deletion flag false at the lock `ts`, the step erases the same lock
+  record on the primary key. A primary lock of the same transaction is equal
+  to that record. The secondary lock stays in place.
+- If no such write exists, and the primary key already has such an active
+  rollback, the step erases the lock on the secondary key.
+- Erasing lock `l` on key `k` removes the provisional version with
+  `ts = l.ts` from `V4[k]`, removes `l` from `V6[k]`, and records a rollback
+  at `l.ts` in the history of `k`. Each removal has no effect when the item is
+  absent. Erasure leaves `V5` and `V7` unchanged.
+- Recording a rollback at timestamp `ts` first checks for a deleted rollback
+  with the same `ts`. If none exists, the step finds the record with deletion
+  flag false and greatest `ts` among the records whose `ts` is no greater
+  than `ts`. It logically deletes that record only when the record is a
+  rollback. Then it appends a new rollback record at `ts` with deletion flag
+  false.
+- Logical deletion replaces each occurrence of the record with a record that
+  has only the fields `"ts"`, `"type"`, and `"is_deleted"`, the same `ts` and
+  type, and deletion flag true.
 - If a deleted rollback already has the same timestamp, the source update
   keeps that record and reconstructs every other record with its `ts`, type,
   and a false deletion flag. A reconstructed record has only the fields
   `"ts"`, `"type"`, and `"is_deleted"`, so a reconstructed write record has no
   `"start_ts"` field. The update appends no new record in this case.
-- Reads and lock cleanup ignore logically deleted rollbacks but preserve
-  visible committed-version ordering.
-- Secondary resolution follows the primary: commit if a primary write exists,
-  otherwise roll back.
 
 ## Faults
 

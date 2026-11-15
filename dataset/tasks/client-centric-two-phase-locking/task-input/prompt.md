@@ -68,21 +68,35 @@ transaction-manager action chooses between these four steps.
 
 ### Resource managers
 
-At its initial loop control state, a resource manager either skips the current
-loop iteration or handles a vote request from a transaction not yet voted on.
-It may send a commit vote and move to "READY". It may instead send an abort
-vote, record the abort, and move to "STEP". When its loop count is below zero,
-it moves to `Done`.
+At `"TR_INIT"`, the enabled steps of a resource manager depend on its loop
+counter in `V3`.
+
+When its loop counter is at least zero, a resource manager has two choices.
+The skip step only moves the resource manager from `"TR_INIT"` to `"STEP"`.
+The skip step changes no other variable. The vote step chooses a
+transaction that is not in the vote set of the resource. A vote request for
+that transaction must be in `V4`. The vote step adds the transaction to the
+vote set of the resource. It then either sends a commit vote and moves to
+`"READY"`, or sends an abort vote, adds the transaction to the abort set of
+the resource, and moves to `"STEP"`.
+
+When its loop counter is below zero, the only step at `"TR_INIT"` moves the
+resource manager to `Done`. This step changes no other variable.
 
 At "READY", a resource manager handles a global result for one voted
-transaction. A global commit records the transaction as committed. It appends
-a read of the resource's current value and then a write of the next value to
-that transaction's operation history. It also increments the resource state.
-A global abort records the transaction as aborted. Both cases move to "STEP".
+transaction. A global commit step chooses a transaction in the vote set but
+not in the commit set of the resource. A global commit message for that
+transaction must be in `V4`. The step adds the transaction to the commit set.
+It appends a read of the resource's current value and then a write of the
+next value to that transaction's operation history. It also increments the
+resource state. A global abort step chooses a transaction in the vote set
+but not in the abort set of the resource. A global abort message for that
+transaction must be in `V4`. The step adds the transaction to the abort set.
+Both cases move to "STEP". Neither case adds a message.
 
-At "STEP", a resource manager decreases its loop counter and returns to its
-initial loop control state. One resource-manager action chooses between these
-three steps.
+At "STEP", a resource manager decreases its loop counter by one and returns
+to `"TR_INIT"`. One resource-manager action chooses between these three
+control states.
 
 A terminal action permits stuttering after every process is done. `Next`
 chooses a transaction-manager action, a resource-manager action, or this
