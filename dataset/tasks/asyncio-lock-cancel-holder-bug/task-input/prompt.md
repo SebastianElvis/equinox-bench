@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the historical Python asyncio lock with a fixed set `Tasks`. Each task
+Model the historical asynchronous lock with a fixed set `Tasks`. Each task
 attempts to acquire and release the lock once, but cancellation may occur in
 any task state, including while the task holds the lock.
 

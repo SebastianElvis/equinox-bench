@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Lamport's atomic bakery algorithm for `N` processes using safe-register
+Model an atomic mutual-exclusion algorithm for `N` processes using safe-register
 behavior. Process identities are 1 through `N`. `MaxNat` bounds naturals only
 in the checker wrapper. The state constraint bounds every ticket below it.
 

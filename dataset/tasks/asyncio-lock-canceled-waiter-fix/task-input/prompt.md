@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the historical Python asyncio lock after the canceled-waiter fix.
+Model the historical asynchronous lock after the canceled-waiter fix.
 Cancellation remains restricted to waiting tasks, and canceled entries remain
 in the waiter sequence, but they no longer prevent immediate acquisition of
 an otherwise available lock.

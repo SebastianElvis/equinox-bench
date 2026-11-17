@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the historical Python asyncio lock variant in which cancellation is
+Model the historical asynchronous lock variant in which cancellation is
 restricted to tasks already waiting for the lock. A canceled waiter remains
 in the ordered waiter sequence, reproducing the documented stale-waiter
 deadlock.

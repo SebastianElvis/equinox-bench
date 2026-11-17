@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the RFC 3506 lifecycle of every voucher in finite set `V`. Voucher
+Model the lifecycle of every voucher in finite set `V`. Voucher
 identity and tuple contents are abstracted away; only issue, transfer,
 redemption, and cancellation status is modeled.
 

@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the connection lifecycle of TCP for exactly two peers, abstracting away
+Model the connection lifecycle for exactly two peers, abstracting away
 sequence numbers and payload data while retaining the endpoint state machine
 for opening, establishment, reset, and orderly close. Each transition names a
 local endpoint and the distinct remote endpoint.
@@ -76,15 +76,14 @@ System actions implement the endpoint state machine:
 - In `TIME-WAIT`, an endpoint whose `V3` entry is `TRUE` sets that entry to
   `FALSE` and enters `CLOSED`. This step needs no message, and it sends
   nothing.
-- The RFC note-two action also permits a `FIN-WAIT-1` endpoint whose queue
+- An additional action permits a `FIN-WAIT-1` endpoint whose queue
   starts with `FIN` followed by `ACKofFIN` to remove both messages, emit
   `ACKofFIN`, and enter `TIME-WAIT`.
 
 Each "emits" above appends the message to the remote peer's queue.
 
 One aggregate action groups user commands. A second aggregate action groups
-ordinary protocol reactions. A third aggregate action groups the note-three
-reset behavior. `Next` is their disjunction.
+ordinary protocol reactions. A third aggregate action groups reset behavior. `Next` is their disjunction.
 
 The finite wrapper's `O3` action constraint forbids further
 active opens, passive opens, or sends; the one active open is represented by
@@ -96,7 +95,7 @@ There are no Byzantine or crash failures. Reset behavior is explicit. In any
 state, an endpoint whose `V3` entry is `TRUE` may send `RST` and enter
 `TIME-WAIT`. In any state, an endpoint whose queue starts with `RST` may
 remove it and nondeterministically enter `LISTEN` or `CLOSED`. Both reset
-transitions leave `V3` unchanged. The model intentionally abstracts from TCP sequence
+transitions leave `V3` unchanged. The model intentionally abstracts from sequence
 numbers and the concrete two-MSL timer.
 
 ## Fairness

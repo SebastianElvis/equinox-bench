@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the sleep and wake handshake used by Julia's task scheduler. A finite set
+Model the sleep and wake handshake used by a task scheduler. A finite set
 of worker threads is divided into thread pools. Each worker consumes tasks only
 from its own pool. A running worker may also produce a task for any pool,
 including a different pool.

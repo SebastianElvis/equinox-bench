@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Peterson mutual exclusion for exactly processes 1 and 2, together with a
+Model mutual exclusion for exactly processes 1 and 2, together with a
 refinement to a supplied abstract lock. `O3(p)` swaps the two identities.
 
 ## State

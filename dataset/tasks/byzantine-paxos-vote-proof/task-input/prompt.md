@@ -64,8 +64,7 @@ member of `Q` ever takes an `A1` step in a ballot higher than `b`.
 ## Faults
 
 The model does not contain messages, crashes, recovery, authentication, or an
-explicit Byzantine process. It models the constrained vote layer used by the
-source Byzantine Paxos proof. Do not add other behavior.
+explicit Byzantine process. Do not add other behavior.
 
 ## Fairness
 

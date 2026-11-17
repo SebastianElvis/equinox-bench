@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Lamport's 1978 distributed mutual-exclusion protocol for `N` processes
+Model a distributed mutual-exclusion protocol for `N` processes
 using pairwise FIFO channels. `maxClock` bounds local clocks for model checking.
 
 ## State

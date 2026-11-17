@@ -133,38 +133,32 @@ def test_task_package_root_has_no_files_outside_the_schema() -> None:
 
 
 def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
-    """A declared small scope may only repeat the curated finite scope.
-
-    The execution check runs a candidate under the small configuration. That
-    scope comes from the finite config that the curator already validated in
-    `hidden-eval-data/behavior.cfg`. A small configuration that
-    widens, shrinks, or invents a bound would be an invented finite scope.
-    """
-
-    mismatched: list[str] = []
+    """The public configuration preserves each source binding without private module names."""
+    module_names = {
+        "cosmos-anomalies": "[CosmosDB]",
+        "tlaplus-nano-blockchain-small": "[Nano]",
+    }
     for manifest_path in _task_manifests():
         task_root = manifest_path.parent.parent
         task = load_model(manifest_path, TaskSpec)
         behavior_config = task_root / "hidden-eval-data/behavior.cfg"
+        if not behavior_config.is_file():
+            continue
+        curated = extract_constant_config(behavior_config.read_text(encoding="utf-8"))
+        if task.task_id in module_names:
+            assert module_names[task.task_id] in curated
+            curated = curated.replace(module_names[task.task_id], "")
+        if task.task_id == "paxos-model-checker":
+            assert "Ballot<-MCBallot" in curated.replace(" ", "")
+            assert "\n  Ballot <-[Voting] MCBallot" in curated
+            curated = curated.replace("\n  Ballot <-[Voting] MCBallot", "")
         for configuration in task.configurations:
             if configuration.kind != "small":
                 continue
-            declared = task_root / configuration.config
-            assert declared.is_file(), configuration.config
-            if not behavior_config.is_file():
-                # The evaluator reports an error on a package with no scoring
-                # reference, so such a package has no scope to compare against.
-                continue
-            curated = extract_constant_config(
-                behavior_config.read_text(encoding="utf-8")
-            )
             promoted = extract_constant_config(
-                declared.read_text(encoding="utf-8")
+                (task_root / configuration.config).read_text(encoding="utf-8")
             )
-            if promoted != curated:
-                mismatched.append(f"{task.task_id}: {configuration.config}")
-
-    assert mismatched == []
+            assert promoted.strip() == curated.strip(), task.task_id
 
 
 def test_task_suitability_has_no_legacy_boundary_or_registry() -> None:

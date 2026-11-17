@@ -150,7 +150,7 @@ def test_prompt_owner_release_guard_matches_pinned_source() -> None:
     )[0]
 
     assert "slot pairs" not in prompt
-    assert "idle, owner-marked" in prompt
+    assert '`A12(t)` requires `"idle"`, `V8[t] = 0`, and a true owned field' in prompt
     assert "/\\ flagsPacked.owned" in owner_release
     assert "flagsPacked.alive" not in owner_release
 
