@@ -20,6 +20,17 @@ EQUINOX checks both inclusions between the generated and reference behaviour set
 Thus, the progression is from execution to selected properties to bounded trace equivalence.
 Table~\ref{tab:benchmark-comparison} compares these criteria without ranking the systems that use them.
 
+\subsection{System code to formal models}
+
+SysMoBench evaluates models of existing systems~\citep{cheng2026sysmobench}.
+Its agents can use source code, documentation, or execution traces.
+Its evaluator checks syntax, runtime correctness, conformance to captured system traces, and invariants.
+The task requires an abstraction of an implementation at a specified level of detail.
+EQUINOX instead asks an agent to formalise a protocol description against a declared observable interface.
+This task supports design review before an implementation exists.
+System-trace conformance therefore cannot replace the reference comparison for this task.
+The two benchmarks address different inputs and uses.
+
 \subsection{Natural language to other formal languages}
 
 Other benchmarks evaluate translation from natural language to different formal targets.
