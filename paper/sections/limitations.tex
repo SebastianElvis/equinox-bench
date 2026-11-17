@@ -50,6 +50,7 @@ It identifies the failed public check, not the source-level modelling error.
 \paragraph{Evaluator coverage.}
 Bounded equivalence is complete only for the declared finite state space and limits.
 A timeout or evaluator error is not evidence of protocol mismatch.
+Host throughput can change an outcome under these wall-clock limits.
 The attempt-level analysis keeps a resource timeout and excludes an evaluator infrastructure error.
 The pass@3 analysis retains all \PlannedAttemptGroups{} planned agent--task groups.
 It records no success for an errored attempt.
