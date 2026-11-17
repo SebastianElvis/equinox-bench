@@ -1,6 +1,6 @@
 {
   "baseline_attempts": 3,
-  "baseline_runs_sha256": "68952c15953303b0db90edd692c71bed982acd21ef5e0df30e176bc2ed5f39c5",
+  "baseline_runs_sha256": "3397d70355903a02555c076a69bd220b6cfb1b5a06caf50a30c0a85778f78bb2",
   "configuration": {
     "agent": "codex",
     "cli_version": "codex-cli 0.166.0",
@@ -31,28 +31,28 @@
     13
   ],
   "confirmation_task_digests": {
-    "alexander-dual-writes-vector-clock": "sha256:671f18283c7d52bbac7f698d4959a3a956b4666d6812f3567104001d8be87f0f",
+    "alexander-dual-writes-vector-clock": "sha256:29f6985c50d397ca23ec04e60fdf6deadc1a5c396ed2c7922b64b90c345acc8e",
+    "asynchronous-termination-abstraction": "sha256:e850ccdf8790e93724bfdf221cd48c2b99ab62391fcdfb4830251ab40a14b7a0",
     "azure-cow-btree-crash-consistency": "sha256:0f6850d7ec536995c34ef33a9d8e22637addc99808329327ba25007326eb2c64",
-    "byzantine-paxos-vote-proof": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8",
-    "cosmos-anomalies": "sha256:1db04f881cf80f23b9047ec8f7bff77dc9a748c4b2c36bab40c15a7e5029b486",
-    "fortress-rollback-input-queue": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa",
-    "hazmat-secret-store-recovery": "sha256:b0fafd689dfd5e9f942e992aa4b843fa55304b1fb6c98abf362a214b7586a3dd",
-    "kame-orphan-chain-adoption": "sha256:7cec2c54d67a4c15cf640a5e99365fd1414ad4358a15701cd3859393e03830f4",
+    "chang-roberts-ring-election-checker": "sha256:64d18cbee1b0813b7f29c27fe1369baf2a2f05b73bd6c93ebf7c6878826c1824",
+    "cosmos-anomalies": "sha256:056f839da36ec3b45484c4ff8cbdb29dd2e9e4d9e10acc5dc647c1990aa56346",
+    "dining-philosophers": "sha256:a3c3e016bfce77b25eb09648742f4157d1a96153264b1bb04bc4762738bf6731",
+    "pingcap-collapse-rollbacks": "sha256:73346ec0029011d6d62d2741571c994b63170ab2f8322dd10e8c171135d8e777",
+    "pingcap-percolator": "sha256:abe84efafa5add2d29514a080390ecdf563ee97bd86e4797e4340c98334df1fd",
     "scalecube-self-electing-quorum": "sha256:451a000e6ff41f6b561163d2d812e7b7d38b7316e66692f8bce83f82e7202687",
-    "wasp-bracha-reliable-broadcast": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522",
-    "yoyo-election-all-graphs": "sha256:4829c42fd5437860a3dde4244d98ab7daa6b4fcc806a53ffef51b83b590ec771",
-    "yoyo-election-with-pruning": "sha256:8f4178c267a50a3da294dd820fac6910c5602abec8775eb52e5e7bad4b687a98"
+    "tlaplus-nano-blockchain-small": "sha256:e344fd43eaf1ade48a72262d2587c15826e33149461f335197181b1ad2573265",
+    "wasp-bracha-reliable-broadcast": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522"
   },
   "eligibility": {
     "positive_control": "behavior_pass",
-    "reference_calibration_sha256": "dc198363d73af788271ef084222596a36ef1fcee210467eca2e01c5d72919292"
+    "reference_calibration_sha256": "b091afee3cbfb0efbee891fe44f018f456fdb9dc6ca62853126dbbd3e86a29f2"
   },
   "expected_run_count": 110,
   "kind": "rq3_repeat_experiment_plan",
   "population": {
-    "mixed_gate_tasks": 4,
-    "stable_gate_tasks": 25,
-    "zero_pass_tasks": 29
+    "mixed_gate_tasks": 1,
+    "stable_gate_tasks": 10,
+    "zero_pass_tasks": 11
   },
   "question": "Do failures repeat across attempts, and do repeated failures occur at the same evaluation gate?",
   "schema_version": "1.0",
@@ -62,13 +62,13 @@
   "status": "frozen",
   "strata": {
     "mixed_gate": {
-      "population_tasks": 4,
+      "population_tasks": 1,
       "selected_tasks": [
         {
           "baseline_rejections": [
             "invalid submission",
-            "invalid submission",
-            "execution"
+            "execution",
+            "invalid submission"
           ],
           "baseline_seeds": [
             1,
@@ -78,28 +78,17 @@
           "category": "election_membership_clocks_snapshots_termination",
           "stable_gate": false,
           "task": "alexander-dual-writes-vector-clock",
-          "task_digest": "sha256:671f18283c7d52bbac7f698d4959a3a956b4666d6812f3567104001d8be87f0f"
-        },
-        {
-          "baseline_rejections": [
-            "package_build",
-            "extra_behavior",
-            "required_behavior"
-          ],
-          "baseline_seeds": [
-            1,
-            2,
-            3
-          ],
-          "category": "byzantine_agreement_broadcast",
-          "stable_gate": false,
-          "task": "byzantine-paxos-vote-proof",
-          "task_digest": "sha256:f86e77a792bc3b79b64e52fd830eb91d43768608abdf0e239c93a5b3b6071eb8"
-        },
+          "task_digest": "sha256:29f6985c50d397ca23ec04e60fdf6deadc1a5c396ed2c7922b64b90c345acc8e"
+        }
+      ]
+    },
+    "stable_gate": {
+      "population_tasks": 10,
+      "selected_tasks": [
         {
           "baseline_rejections": [
             "required_behavior",
-            "execution",
+            "required_behavior",
             "required_behavior"
           ],
           "baseline_seeds": [
@@ -108,15 +97,10 @@
             3
           ],
           "category": "election_membership_clocks_snapshots_termination",
-          "stable_gate": false,
-          "task": "yoyo-election-all-graphs",
-          "task_digest": "sha256:4829c42fd5437860a3dde4244d98ab7daa6b4fcc806a53ffef51b83b590ec771"
-        }
-      ]
-    },
-    "stable_gate": {
-      "population_tasks": 25,
-      "selected_tasks": [
+          "stable_gate": true,
+          "task": "asynchronous-termination-abstraction",
+          "task_digest": "sha256:e850ccdf8790e93724bfdf221cd48c2b99ab62391fcdfb4830251ab40a14b7a0"
+        },
         {
           "baseline_rejections": [
             "extra_behavior",
@@ -135,6 +119,22 @@
         },
         {
           "baseline_rejections": [
+            "required_behavior",
+            "required_behavior",
+            "required_behavior"
+          ],
+          "baseline_seeds": [
+            1,
+            2,
+            3
+          ],
+          "category": "election_membership_clocks_snapshots_termination",
+          "stable_gate": true,
+          "task": "chang-roberts-ring-election-checker",
+          "task_digest": "sha256:64d18cbee1b0813b7f29c27fe1369baf2a2f05b73bd6c93ebf7c6878826c1824"
+        },
+        {
+          "baseline_rejections": [
             "package_build",
             "package_build",
             "package_build"
@@ -147,7 +147,7 @@
           "category": "transactions_storage_replication_consistency",
           "stable_gate": true,
           "task": "cosmos-anomalies",
-          "task_digest": "sha256:1db04f881cf80f23b9047ec8f7bff77dc9a748c4b2c36bab40c15a7e5029b486"
+          "task_digest": "sha256:056f839da36ec3b45484c4ff8cbdb29dd2e9e4d9e10acc5dc647c1990aa56346"
         },
         {
           "baseline_rejections": [
@@ -160,42 +160,42 @@
             2,
             3
           ],
-          "category": "concurrent_data_structures",
+          "category": "mutual_exclusion_locks",
           "stable_gate": true,
-          "task": "fortress-rollback-input-queue",
-          "task_digest": "sha256:9c80c70c1f540bf242420a1c9d099f5f3334140c7b12016672b256b5e27a57aa"
+          "task": "dining-philosophers",
+          "task_digest": "sha256:a3c3e016bfce77b25eb09648742f4157d1a96153264b1bb04bc4762738bf6731"
         },
         {
           "baseline_rejections": [
-            "extra_behavior",
-            "extra_behavior",
-            "extra_behavior"
+            "package_build",
+            "package_build",
+            "package_build"
           ],
           "baseline_seeds": [
             1,
             2,
             3
           ],
-          "category": "concurrent_transactions_misc",
+          "category": "transactions_storage_replication_consistency",
           "stable_gate": true,
-          "task": "hazmat-secret-store-recovery",
-          "task_digest": "sha256:b0fafd689dfd5e9f942e992aa4b843fa55304b1fb6c98abf362a214b7586a3dd"
+          "task": "pingcap-collapse-rollbacks",
+          "task_digest": "sha256:73346ec0029011d6d62d2741571c994b63170ab2f8322dd10e8c171135d8e777"
         },
         {
           "baseline_rejections": [
-            "required_behavior",
-            "required_behavior",
-            "required_behavior"
+            "package_build",
+            "package_build",
+            "package_build"
           ],
           "baseline_seeds": [
             1,
             2,
             3
           ],
-          "category": "memory_reclamation",
+          "category": "transactions_storage_replication_consistency",
           "stable_gate": true,
-          "task": "kame-orphan-chain-adoption",
-          "task_digest": "sha256:7cec2c54d67a4c15cf640a5e99365fd1414ad4358a15701cd3859393e03830f4"
+          "task": "pingcap-percolator",
+          "task_digest": "sha256:abe84efafa5add2d29514a080390ecdf563ee97bd86e4797e4340c98334df1fd"
         },
         {
           "baseline_rejections": [
@@ -224,41 +224,41 @@
             2,
             3
           ],
-          "category": "byzantine_agreement_broadcast",
+          "category": "transactions_storage_replication_consistency",
           "stable_gate": true,
-          "task": "wasp-bracha-reliable-broadcast",
-          "task_digest": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522"
+          "task": "tlaplus-nano-blockchain-small",
+          "task_digest": "sha256:e344fd43eaf1ade48a72262d2587c15826e33149461f335197181b1ad2573265"
         },
         {
           "baseline_rejections": [
-            "required_behavior",
-            "required_behavior",
-            "required_behavior"
+            "package_build",
+            "package_build",
+            "package_build"
           ],
           "baseline_seeds": [
             1,
             2,
             3
           ],
-          "category": "election_membership_clocks_snapshots_termination",
+          "category": "byzantine_agreement_broadcast",
           "stable_gate": true,
-          "task": "yoyo-election-with-pruning",
-          "task_digest": "sha256:8f4178c267a50a3da294dd820fac6910c5602abec8775eb52e5e7bad4b687a98"
+          "task": "wasp-bracha-reliable-broadcast",
+          "task_digest": "sha256:5a491094037d7559af8d7882cf7316af61c48b962869e323b31ed4d90b94b522"
         }
       ]
     }
   },
   "task_ids": [
     "alexander-dual-writes-vector-clock",
+    "asynchronous-termination-abstraction",
     "azure-cow-btree-crash-consistency",
-    "byzantine-paxos-vote-proof",
+    "chang-roberts-ring-election-checker",
     "cosmos-anomalies",
-    "fortress-rollback-input-queue",
-    "hazmat-secret-store-recovery",
-    "kame-orphan-chain-adoption",
+    "dining-philosophers",
+    "pingcap-collapse-rollbacks",
+    "pingcap-percolator",
     "scalecube-self-electing-quorum",
-    "wasp-bracha-reliable-broadcast",
-    "yoyo-election-all-graphs",
-    "yoyo-election-with-pruning"
+    "tlaplus-nano-blockchain-small",
+    "wasp-bracha-reliable-broadcast"
   ]
 }
