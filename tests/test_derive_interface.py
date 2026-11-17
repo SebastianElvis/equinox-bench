@@ -78,8 +78,8 @@ def test_a_derived_record_names_the_actions_that_tlc_reports(task_id: str) -> No
         (package / "analysis/bounded-execution.yaml").read_text(encoding="utf-8")
     )
     reported: set[str] = set()
-    for run in report.get("tlc") or []:
-        reported.update((run.get("action_counts") or {}).keys())
+    for run in report["executions"]:
+        reported.update(run["action_counts"])
     # TLC reports the source names. A scored task hides them, so map each one
     # through the alias map that the behavior contract carries.
     contract_path = package / "hidden-eval-data/source-adapter.yaml"
@@ -89,8 +89,7 @@ def test_a_derived_record_names_the_actions_that_tlc_reports(task_id: str) -> No
         for field in ("source_actions", "source_operators", "source_variables"):
             aliases.update(contract.get(field) or {})
         reported = {aliases.get(name, name) for name in reported}
-    if not reported:
-        pytest.skip("the stored record holds no coverage counts")
+    assert reported
     # TLC names an action that an INSTANCE supplies anonymously, so a derived
     # name may be absent from a coverage report. The opposite may not happen:
     # a name that TLC reports must appear in the interface, or the record
