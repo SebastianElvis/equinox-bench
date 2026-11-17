@@ -971,7 +971,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
     plt.rcParams.update(FIGURE_STYLE)
     attempts = len(data.outcomes[0])
     figure, axis = plt.subplots(figsize=(5.50, 2.55))
-    figure.subplots_adjust(left=0.30, right=0.99, bottom=0.34, top=0.99)
+    figure.subplots_adjust(left=0.34, right=0.99, bottom=0.34, top=0.99)
     order = {name: index for index, (name, _, _) in enumerate(RQ3_OUTCOME_STYLES)}
     colors = [color for _, color, _ in RQ3_OUTCOME_STYLES]
     grid = [[order[outcome] for outcome in row] for row in data.outcomes]
