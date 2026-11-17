@@ -1,20 +1,49 @@
 # Limitations and open work
 
 This file audits the limitations of the evaluation against the current
-records. Date of the audit: 2026-08-06.
+records. The original audit date is 2026-08-06.
+The campaign update below records the findings from 2026-11-17.
 
 The paper states the same limitations in `paper/sections/limitations.tex` and
-states the next steps in `paper/sections/conclusion.tex`. Keep the three
+states the next steps in `paper/sections/discussion.tex`. Keep the three
 consistent. An item that you close here also changes those two files.
 
 | ID | Limitation | State | Closes when |
 |----|------------|-------|-------------|
 | L1 | No admitted task declares a liveness property | open | The five packages satisfy bounded execution. |
 | L2 | The evaluator reported 73 infrastructure errors | closed | — |
-| L3 | Six tasks exceed the behavior comparison budget | open | Strict controls replace the six legacy records. |
-| L4 | The evaluator cannot score 60 of the 200 negative controls | open | All 200 controls report a verdict. |
+| L3 | Scored tasks lack current behavior-comparison suitability records | open | Strict controls support every scored task. |
+| L4 | The source rewriter gives no verdict for 72 negative controls | open | All 230 controls report a verdict. |
 | L5 | Public sources and task properties vary together | open | Interface size varies inside one protocol family. |
 | L6 | The process evidence is post-hoc | open | The plan declares the process measures before the run. |
+| L7 | Prompt defects prevent attribution of every rejection to agent capability | open | An independent review measures prompt sufficiency. |
+| L8 | One prompt omits the relation's function shape | closed | The prompt states the source shape, and new attempts produce decided scores. |
+
+## Campaign update: 2026-11-17
+
+The current calibration decides 79 of 115 positive controls.
+All 79 controls pass.
+The current calibration decides 158 of 230 negative controls.
+The evaluator rejects all 158 controls.
+The source rewriter produces no verdict for the other controls.
+The calibration runs trusted controls directly with TLC.
+It tests the two behavior checks.
+It does not test the complete submission pipeline in Docker.
+
+The source review finds missing encodings, value shapes, guards, and state updates.
+The review also finds source identifiers in 12 prompts.
+The revised campaign uses new attempts on 78 revised prompts.
+The repairs substantially increase success.
+The remaining rejections do not isolate agent capability.
+The paper must report this limit under L7.
+
+Source review resolves the two earlier OpenCode + GLM-5.3 errors on `echo-wave-checker`.
+The source relation maps ordered node pairs to Boolean values.
+The two outputs instead use nested functions, and the earlier prompt does not state this distinction.
+The revised prompt states the tuple domain.
+The GLM campaign uses three new attempts on this prompt.
+No new attempt has an evaluator infrastructure error.
+L8 is closed.
 
 ## L1 — No admitted task declares a liveness property
 
@@ -29,7 +58,7 @@ records.
 - [ ] Run the admission probe again on the five packages.
 - [ ] Repair the stale bounded-execution records.
 - [ ] Confirm that a repaired package enters the score plan.
-- [ ] Update `paper/sections/conclusion.tex`.
+- [ ] Update `paper/sections/discussion.tex`.
 
 ## L2 — The evaluator reported 73 infrastructure errors
 
@@ -57,54 +86,38 @@ One risk stays open. Nothing statically checks that every name in a task's
 - [ ] Add a curator lint over the rendered wrapper and config. It catches this
       whole defect family without running TLC.
 
-## L3 — Six tasks exceed the behavior comparison budget
+## L3 — Scored tasks lack current behavior-comparison suitability records
 
-Open until strict controls replace the six legacy records. The dataset now
-records the `bounded_behavior_comparison` property. A new scored plan uses
-`--require-behavior-suitability`. The first frozen plan keeps its historical
-task identities. It does not change after scoring.
+The dataset index records no satisfied bounded behavior comparison property.
+It records two not-satisfied properties and 205 unknown properties.
+The two negative records exclude `linux-qspinlock` and `bosco-one-step-core`.
+The frozen campaign also excludes one package without a complete source-state alias map.
+It retains 115 tasks.
 
-The behavior comparison enumerates the whole state graph of the source and of
-the candidate, then compares the observable traces. Six tasks declare a finite
-scope that bounded execution satisfies but that this comparison does not.
+The first campaign identified six control comparisons that exceeded the budget.
+The current task set excludes the two tasks above.
+The other four now pass the native positive controls:
+`asynchronous-termination-abstraction`, `disruptor-mpmc`, `disruptor-spmc`, and
+`unodb-olc-upsert-erase`.
+The native calibration and the package suitability property are separate records.
+The calibration does not close this limitation.
 
-`linux-qspinlock` shows the shape. SANY accepts both modules. Both TLC runs
-then reach the 600-second budget and stop, the source graph at 30,764 distinct
-states with 4,893 states still on the queue and the queue still growing. A
-larger budget does not close that gap, and the candidate graph behaves the
-same way, so caching the source graph would not help either. The other five
-are `asynchronous-termination-abstraction`, `bosco-one-step-core`,
-`disruptor-mpmc`, `disruptor-spmc`, and `unodb-olc-upsert-erase`, which time
-out on their positive controls.
-
-This is a dataset-suitability defect, not an evaluator defect, and it predates
-the repairs. Three of the four `linux-qspinlock` runs of the reported campaign
-recorded the same infrastructure error. Every attempt on these tasks stays in
-the denominator as a failed attempt, so the reported rate never counts them as
-passes.
-
+- [ ] Build strict behavior-comparison suitability records for every scored task.
 - [ ] Require `bounded_behavior_comparison=satisfied` in each new experiment.
-- [ ] Complete the records of the 113 bounded tasks that remain `unknown`.
-- [ ] Do not shrink a declared finite bound to make a task fit. A bound
-      invented to satisfy a check is not a bound that the source states.
+- [ ] Keep source-defined finite bounds. Do not shrink a bound to make a check finish.
 
-## L4 — The evaluator cannot score 60 of the 200 negative controls
+## L4 — The source rewriter gives no verdict for 72 negative controls
 
-The evaluator detects 102 of the 200 generated negative controls and misses
-38. The other 60 controls end with an execution error and never reach a
-verdict. Over the 140 controls that ran, detection is 102/140. This is the
-same error class as L3.
+The current calibration generates 230 negative controls for 115 tasks.
+The evaluator rejects all 158 controls with a verdict.
+The source rewriter gives no verdict for the other 72 controls.
+These limits leave 36 tasks without control evidence.
+They do not establish that the evaluator accepts an incorrect control.
 
-- [ ] Repair the same root cause and run the 200 controls again.
-- [ ] Replace the two rates in the paper with one detection rate over all 200
-      controls.
-
-Two parts stay open after that repair.
-
-- [ ] Have an independent expert formalization check the private behavior
-      witnesses.
-- [ ] Add a blinded review of those witnesses. A failure direction identifies
-      extra or omitted behavior. It does not identify a root cause.
+- [ ] Extend the source rewriter and run the controls again.
+- [ ] Report verdict coverage beside the rejection rate.
+- [ ] Have an independent expert check the private behavior witnesses.
+- [ ] Add a blinded review of those witnesses. A failure direction does not identify a root cause.
 
 ## L5 — Public sources and task properties vary together
 
@@ -158,9 +171,11 @@ threshold would define a different check. It would not show that TLC completed
 the declared finite model. The project therefore keeps the execution check as
 normal exhaustive termination under a declared wall-clock profile.
 
-The evaluator uses a different accounting rule for behavior-comparison
-timeouts. It reports them as `infrastructure_error`, not as candidate
-failures. The experiment must score one submission at a time on one declared
-host profile. The paper must report host dependence as a limitation. The
-source-derived positive control detects a task whose comparison cannot
-complete under that profile.
+The evaluator records a behavior-comparison timeout as `resource_limit`.
+This verdict fails the check, and the attempt stays in the denominator.
+An evaluator process or container failure gives `infrastructure_error`.
+The attempt-level analysis excludes that infrastructure error.
+The pass@3 analysis retains every planned task group.
+The experiment must score one submission at a time on one declared host profile.
+The paper must report host dependence as a limitation.
+A source-derived positive control tests whether a task comparison finishes under that profile.
