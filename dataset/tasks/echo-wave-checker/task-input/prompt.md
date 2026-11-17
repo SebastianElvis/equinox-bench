@@ -5,6 +5,7 @@
 Model a finite connected, undirected, loop-free graph on `Node`, represented
 by Boolean adjacency `R`, with one `initiator`. Nodes asynchronously construct
 a rooted spanning tree.
+`R` maps each two-element tuple over `Node` to one Boolean.
 
 ## State
 
