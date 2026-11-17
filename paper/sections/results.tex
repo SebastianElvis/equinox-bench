@@ -31,7 +31,7 @@ Among the attempts that pass G1--G3, \BidirectionalMismatch{} both omit required
 Another \ExtraBehaviorOnly{} allow extra behaviour only, and \RequiredBehaviorOnly{} omit required behaviour only.
 Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
 Most outputs that fail the behaviour checks fail both directions.
-If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismatch{} attempts would fail both.
+Under independent check outcomes, we expect \ExpectedBidirectionalMismatch{} attempts to fail both checks.
 The observed count is \BidirectionalMismatch{}.
 A failing output therefore describes a different protocol, not a limited mismatch in one direction.
 
