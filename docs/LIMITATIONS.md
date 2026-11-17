@@ -13,7 +13,7 @@ consistent. An item that you close here also changes those two files.
 | L1 | No admitted task declares a liveness property | open | The five packages satisfy bounded execution. |
 | L2 | The evaluator reported 73 infrastructure errors | closed | — |
 | L3 | Scored tasks lack current behavior-comparison suitability records | open | Strict controls support every scored task. |
-| L4 | The source rewriter gives no verdict for 72 negative controls | open | All 230 controls report a verdict. |
+| L4 | The calibration gives no verdict for 72 negative controls | open | All 230 controls report a verdict. |
 | L5 | Public sources and task properties vary together | open | Interface size varies inside one protocol family. |
 | L6 | The process evidence is post-hoc | open | The plan declares the process measures before the run. |
 | L7 | Prompt defects prevent attribution of every rejection to agent capability | open | An independent review measures prompt sufficiency. |
@@ -25,7 +25,7 @@ The current calibration decides 79 of 115 positive controls.
 All 79 controls pass.
 The current calibration decides 158 of 230 negative controls.
 The evaluator rejects all 158 controls.
-The source rewriter produces no verdict for the other controls.
+The calibration gives no comparison verdict for the other controls.
 The calibration runs trusted controls directly with TLC.
 It tests the two behavior checks.
 It does not test the complete submission pipeline in Docker.
@@ -106,15 +106,15 @@ The calibration does not close this limitation.
 - [ ] Require `bounded_behavior_comparison=satisfied` in each new experiment.
 - [ ] Keep source-defined finite bounds. Do not shrink a bound to make a check finish.
 
-## L4 — The source rewriter gives no verdict for 72 negative controls
+## L4 — The calibration gives no verdict for 72 negative controls
 
 The current calibration generates 230 negative controls for 115 tasks.
 The evaluator rejects all 158 controls with a verdict.
-The source rewriter gives no verdict for the other 72 controls.
+The calibration gives no comparison verdict for the other 72 controls.
 These limits leave 36 tasks without control evidence.
 They do not establish that the evaluator accepts an incorrect control.
 
-- [ ] Extend the source rewriter and run the controls again.
+- [ ] Repair control generation and comparison. Run the calibration again.
 - [ ] Report verdict coverage beside the rejection rate.
 - [ ] Have an independent expert check the private behavior witnesses.
 - [ ] Add a blinded review of those witnesses. A failure direction does not identify a root cause.
