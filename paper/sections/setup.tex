@@ -48,7 +48,7 @@ This experiment tests whether repeated attempts overcome earlier failures.
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).
 A 20,000,000-token safety limit stops a generation with abnormal token use.
 Each TLA+ tool and scoring container receives 8 CPUs and 16\,GB of memory.
-A generation timeout, tool limit, or invalid submission remains a failed attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy).
+A generation timeout, tool limit, or invalid submission remains the final attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy). The evaluator scores any submission saved at a generation limit.
 A response that exceeds the output limit of the model provider also ends the attempt at a limit.
 
 \paragraph{Measures.}

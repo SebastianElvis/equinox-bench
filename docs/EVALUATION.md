@@ -257,14 +257,14 @@ follow-up campaign whose plan contains 20 attempt identities for each selected
 task. Keep that campaign in separate result roots. Do not change the frozen
 pass@3 plans.
 
-Do not report an attempt-level rate as a second result. The runs of one task
-are correlated, so a rate over attempts answers a different question and two
-reported rates invite the reader to pick one.
+Report pass@k for agent capability. Use pooled check survival only as a
+diagnostic comparison of the acceptance checks.
 
-Confidence intervals use `task_cluster_bootstrap_ci` in `statistics.py`. It
+CLI agent summaries use `task_cluster_bootstrap_ci` in `statistics.py`. It
 resamples tasks and holds each task's outcome fixed, because the seeds of one
 task already produced that outcome. The task is the independent unit. The
 interval measures sensitivity to task selection within this benchmark.
+The paper analysis reports Wilson intervals over the planned task groups.
 
 The archived two-seed pilot predates this rule. Its repeated-run agreement is a
 historical diagnostic. Do not report it as pass@3 or as reliability.
@@ -373,9 +373,8 @@ eligibility criterion. The evaluation system limits only agent behavior: wall-cl
 tokens, and tool events. Give the Docker daemon enough capacity for the
 declared profile before you start a batch.
 
-Post-generation scoring forwards the same declared CPU limit as the TLC
-worker count inside the evaluator container; it does not silently revert
-official agent submissions to the scorer's one-worker library default. The
+Post-generation scoring uses the scored profile of eight TLC workers. The
+runner forwards that value into the evaluator container. The
 wall-clock and tool-event limits are supervised live. The recorded token
 total counts fresh input, cache creation, and output. It excludes cache
 reads, because a cache read repeats computation that the run already paid
@@ -423,7 +422,7 @@ Codex run can therefore exceed the limit before the runner can observe it.
 Each `run.json` records `token_enforcement` as `per_invocation` or
 `post_hoc`; older records default to `unrecorded`.
 
-An official run must have all of the following:
+The retained `official_pass` accounting flag requires all of the following:
 
 - exact requested model, reasoning effort, and CLI version recorded;
 - exact filesystem sandbox profile recorded;
@@ -435,10 +434,15 @@ An official run must have all of the following:
 
 Provider capacity failures and missing provider responses are ineligible and
 must be rerun with the same agent, model, reasoning effort, and run seed.
-Budget terminations,
-malformed packages, and behavior failures are eligible failed attempts and
-remain in the denominator. No failure is silently replaced by a fallback
-model.
+Budget terminations remain eligible final attempts. The evaluator scores any
+submission saved at a generation limit. A malformed package or a failed
+behavior check fails the five-check criterion. No failure is silently
+replaced by a fallback model.
+
+`tlabench summarize` preserves the `official_pass` accounting rule. The paper
+analysis derives an equivalence pass from the five public check verdicts. A
+generation limit can therefore leave a submission that earns an equivalence
+pass. The paper does not use the retained accounting flag.
 
 Use `tlabench summarize --kind agents RESULTS` to audit generation eligibility.
 Store run records under `results/`. Every batch result records the dataset
@@ -686,14 +690,14 @@ tlabench run results/k3-glm53 \
 ```
 
 Each frozen plan contains 345 runs, one for each task and attempt identity.
-Every run takes the
-official limits: 5,400 seconds, 300 agent tool calls, a 20,000,000-token
-ceiling, and a 250,000-token accounting limit.
+The generation limits are 5,400 seconds, 300 agent tool calls, and a
+20,000,000-token safety ceiling. The retained `official_pass` field also
+applies the earlier 250,000-token accounting rule. The paper uses the
+five-check outcome instead of that field.
 
-Add `--behavior-timeout-seconds 600` to every command. The source state graph of
-a large task needs more than the 120-second default, and a source that runs out
-of budget produces an evaluator infrastructure error rather than a verdict. The
-budget is a ceiling, so a small task still finishes in seconds.
+Use `--behavior-timeout-seconds 600` to match the scored profile. A comparison
+that reaches its declared limit gives `resource_limit`. An evaluator process
+or container failure gives `infrastructure_error`.
 
 Do not score while generation runs. Generation holds the processors, every
 check timeout is a wall-clock value, and a starved container reports an
