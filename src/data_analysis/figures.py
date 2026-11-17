@@ -437,7 +437,7 @@ def render_effectiveness(
 
     plt.rcParams.update(FIGURE_STYLE)
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
-    figure.subplots_adjust(left=0.155, right=0.97, bottom=0.215, top=0.97)
+    figure.subplots_adjust(left=0.18, right=0.97, bottom=0.215, top=0.97)
 
     x_values = [point.solve_rate_percent for point in points]
     y_values = [point.successful_runs_per_million_tokens for point in points]
@@ -457,7 +457,7 @@ def render_effectiveness(
     axis.set_xlabel(
         f"Pass@{points[0].reported_k} over {points[0].task_count} planned tasks"
     )
-    axis.set_ylabel("Equivalence passes per million tokens")
+    axis.set_ylabel("Equivalence passes per $10^6$ tokens")
 
     for point in points:
         color, marker = AGENT_STYLES[point.name]
@@ -776,44 +776,31 @@ def render_check_survival(
     if not series:
         raise ValueError("expected at least one check-survival series")
     plt.rcParams.update(FIGURE_STYLE)
-    figure, (upper_axis, lower_axis) = plt.subplots(
-        2,
-        1,
-        figsize=(PANEL_WIDTH, 2.10),
-        sharex=True,
-        gridspec_kw={"height_ratios": (4, 5), "hspace": 0.42},
-    )
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
     figure.subplots_adjust(left=0.17, right=0.98, bottom=0.25, top=0.78)
     positions = list(range(len(CHECK_SURVIVAL_LABELS)))
     for record in series:
         color, marker = AGENT_STYLES[record.name]
-        for axis in (upper_axis, lower_axis):
-            axis.plot(
-                positions,
-                record.rates,
-                color=color,
-                marker=marker,
-                markersize=4,
-                linewidth=1.0,
-                label=FULL_AGENT_LABELS[record.name],
-            )
+        axis.plot(
+            positions,
+            record.rates,
+            color=color,
+            marker=marker,
+            markersize=4,
+            linewidth=1.0,
+            label=FULL_AGENT_LABELS[record.name],
+        )
 
-    upper_axis.set_ylim(60, 85)
-    upper_axis.set_yticks((60, 65, 70, 75, 80, 85))
-    lower_axis.set_ylim(15, 40)
-    lower_axis.set_yticks((15, 20, 25, 30, 35, 40))
-    lower_axis.set_xticks(
+    axis.set_ylim(0, 100)
+    axis.set_yticks((0, 20, 40, 60, 80, 100))
+    axis.set_xticks(
         positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right"
     )
-    for axis in (upper_axis, lower_axis):
-        axis.yaxis.set_major_formatter(
-            FuncFormatter(lambda value, _: f"{value:.0f}%")
-        )
-        _apply_style(axis)
-        axis.grid(axis="x", visible=False)
-    upper_axis.spines["bottom"].set_visible(False)
-    lower_axis.spines["top"].set_visible(False)
-    upper_axis.tick_params(axis="x", which="both", bottom=False)
+    axis.yaxis.set_major_formatter(
+        FuncFormatter(lambda value, _: f"{value:.0f}%")
+    )
+    _apply_style(axis)
+    axis.grid(axis="x", visible=False)
     figure.supylabel(
         "Eligible attempts that pass",
         x=0.015,
@@ -821,52 +808,7 @@ def render_check_survival(
         fontsize=FIGURE_STYLE["axes.labelsize"],
     )
 
-    break_size = 0.025
-    break_style = {
-        "color": FIGURE_STYLE["axes.edgecolor"],
-        "clip_on": False,
-        "linewidth": 0.8,
-    }
-    for x_position in (0, 1):
-        upper_axis.plot(
-            (x_position - break_size, x_position + break_size),
-            (-break_size, break_size),
-            transform=upper_axis.transAxes,
-            **break_style,
-        )
-        lower_axis.plot(
-            (x_position - break_size, x_position + break_size),
-            (1 - break_size, 1 + break_size),
-            transform=lower_axis.transAxes,
-            **break_style,
-        )
-    break_center_y = (
-        upper_axis.get_position().y0 + lower_axis.get_position().y1
-    ) / 2
-    break_band = Rectangle(
-        (lower_axis.get_position().x0, lower_axis.get_position().y1),
-        lower_axis.get_position().width,
-        upper_axis.get_position().y0 - lower_axis.get_position().y1,
-        transform=figure.transFigure,
-        facecolor="white",
-        edgecolor="#D9D9D6",
-        hatch="//",
-        linewidth=0,
-        zorder=1,
-    )
-    figure.add_artist(break_band)
-    figure.text(
-        0.575,
-        break_center_y,
-        "40-60% omitted",
-        color=FIGURE_STYLE["axes.labelcolor"],
-        fontsize=5.5,
-        ha="center",
-        va="center",
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5},
-        zorder=2,
-    )
-    upper_axis.legend(
+    axis.legend(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.0),
         ncol=2,
@@ -977,9 +919,9 @@ RQ3_OUTCOME_STYLES = (
     ("evaluator error", "#969696", "Evaluator error"),
     ("build fails", "#DEEBF7", "Build fails"),
     ("execution fails", "#C6DBEF", "Execution fails"),
-    ("both behavior checks fail", "#9ECAE1", "Both directions fail"),
-    ("required-behavior check fails", "#6BAED6", "Omits required behaviour"),
-    ("extra-behavior check fails", "#4292C6", "Admits extra behaviour"),
+    ("both behavior checks fail", "#9ECAE1", "Both checks fail"),
+    ("required-behavior check fails", "#6BAED6", "G4 fails"),
+    ("extra-behavior check fails", "#4292C6", "G5 fails"),
     ("pass", "#08306B", "Pass"),
 )
 

@@ -6,6 +6,7 @@ import pytest
 
 pytest.importorskip("matplotlib")
 
+from data_analysis import figures  # noqa: E402
 from data_analysis.figures import (  # noqa: E402
     AGENT_STYLES,
     CheckSurvivalSeries,
@@ -75,10 +76,21 @@ def test_check_survival_requires_three_attempts_per_task() -> None:
         parse_check_survival(payload)
 
 
-def test_render_check_survival_writes_a_pdf(tmp_path: Path) -> None:
+def test_render_check_survival_writes_a_pdf(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     output = tmp_path / "check-survival.pdf"
+    rates = (90, 80, 70, 65, 55, 50)
+    save_figure = figures._save
+
+    def save(figure: figures.plt.Figure, output: Path, title: str) -> None:
+        limits = [axis.get_ylim() for axis in figure.axes]
+        assert all(any(low <= rate <= high for low, high in limits) for rate in rates)
+        save_figure(figure, output, title)
+
+    monkeypatch.setattr(figures, "_save", save)
     render_check_survival(
-        [CheckSurvivalSeries("gpt-5.6-sol", (90, 80, 70, 40, 35, 30))],
+        [CheckSurvivalSeries("gpt-5.6-sol", rates)],
         output,
         draft_claude=True,
     )
