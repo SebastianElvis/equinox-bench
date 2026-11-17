@@ -273,8 +273,8 @@ remove the negative record. Read [File layout](#file-layout) for the interface.
 The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
 records 118 tasks with `bounded_execution: satisfied`, 81 with
-`not_satisfied`, and 8 with `unknown`. It records 15 tasks with
-`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 190 with
+`not_satisfied`, and 8 with `unknown`. It records 0 tasks with
+`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 205 with
 `unknown`.
 This state does not mean that they are suitable. It records 205 tasks with
 `task_definition: satisfied`, 1 with `not_satisfied`, and 1 with `unknown`.
