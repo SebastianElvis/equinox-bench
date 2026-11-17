@@ -89,7 +89,7 @@ the other one.
 5. Equivalence check, extra behavior: the candidate permits no behavior that
    the source module forbids.
 
-There is no separate property check, because equivalence subsumes it.
+The two directions cover visible safety properties at the declared scope.
 
 Gates 4 and 5 compare the observable variables by value. A prompt can name a
 state label only through an interface alias, such as `O12`, and leave its

@@ -19,7 +19,7 @@ We analyse success multiplicity, pairwise solved-set overlap, differences betwee
 \emph{Do selected failures persist across new attempts, and which behaviour check rejects the outputs?}
 We run a focused experiment with one agent, Codex + GPT-5.6 Sol (\S\ref{sec:experiment-shared}).
 The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the baseline experiment.
-For each selected task, the evaluator accepts a submission built directly from the published specification (Appendix~\ref{sec:appendix-rq3}).
+For each selected task, both behaviour checks accept a control built from the published specification (Appendix~\ref{sec:appendix-rq3}).
 We run \RQThreeConfirmationAttempts{} new attempts for each task and measure task success, outcome stability, and behaviour-check failures.
 
 \subsection{Shared experimental setup}
@@ -34,14 +34,15 @@ Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This design gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
 We measure pass@3: a task passes a given check when at least one attempt passes that check.
 The executors do not set a temperature or expose a controlled sampling seed.
-After the observable-encoding check and a review of value shapes (Appendix~\ref{sec:appendix-independence}), we revised the prompts of \EncodingRevisedPrompts{} tasks.
+After checks of observable encodings, value shapes, transitions, and source identifiers (Appendix~\ref{sec:appendix-independence}), we revised the prompts of \EncodingRevisedPrompts{} tasks.
 Every agent made new attempts on these tasks.
 The attempts on the other tasks come from the first campaign.
 The evaluator scores every attempt again.
 The new Codex attempts use a later Codex command-line version, because the version that the host had installed could not run shell commands.
 
 For RQ3, Codex + GPT-5.6 Sol uses \texttt{max} effort with the fixed evaluator.
-RQ3 selects its tasks from the attempts of this agent on the revised prompts.
+RQ3 selects its tasks from this agent's complete revised baseline.
+The experiment includes all remaining zero-pass tasks with a passing positive control.
 This experiment tests whether repeated attempts overcome earlier failures.
 
 \paragraph{Limits and attempt policy.}
