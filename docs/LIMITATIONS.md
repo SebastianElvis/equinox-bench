@@ -33,7 +33,7 @@ It does not test the complete submission pipeline in Docker.
 The source review finds missing encodings, value shapes, guards, and state updates.
 The review also finds source identifiers in 12 prompts.
 The revised campaign uses new attempts on 78 revised prompts.
-The repairs substantially increase success.
+The revised campaign records higher success.
 The remaining rejections do not isolate agent capability.
 The paper must report this limit under L7.
 
