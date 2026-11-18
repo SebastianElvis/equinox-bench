@@ -33,7 +33,7 @@ Codex reports usage in its terminal event.
 
 The runner retries a provider or command-line failure that occurs before the final generation record.
 The retry uses the same run identity and does not create another sample.
-A generation timeout, tool limit, or invalid submission remains the final attempt.
+A generation timeout, tool limit, or invalid submission remains the final attempt. The evaluator scores any submission saved at a generation limit.
 % source: docs/EVALUATION.md section 1; paper/records/
 
 \subsection{Analysis units and denominator}
@@ -67,13 +67,13 @@ We do not combine token efficiency across providers.
 
 The public records store all \CampaignRuns{} planned run records and a hash for each scored input.
 They also store the sanitised score process, control, analysis, and audit records for the four Codex and Claude Code agents.
-The OpenCode + GLM-5.3 record stores its run matrix and generation checkpoint.
+The OpenCode + GLM-5.3 record stores its run matrix, generation checkpoint, and retry records.
 These records pin the task and submission digests, tool versions, container image, limits, usage, and public verdicts.
 They omit private TLC traces, hidden module names, private evaluator paths, and credentials.
 A reader can score a saved agent output again without a new generation run.
 The paper analysis uses all planned attempts.
 
-The archived run rows also retain old derived token fields for source-record continuity.
+The run rows retain the legacy \texttt{official\_pass} and \texttt{budget\_compliant} accounting fields for continuity.
 This paper derives success from the five public checks.
 It does not use those old fields.
 Appendix~\ref{sec:appendix-results} gives the supporting result tables.

@@ -13,7 +13,11 @@ snapshot. The sender and receiver must be different for a send.
 
 Expose `V2`, `V1`, and `V3`. `V2` maps each node to its current
 vector clock. `V3` stores the vector-clock map before the last event so
-monotonicity can be checked. Initially every component is zero, `V3`
+monotonicity can be checked. `V1` is the network: a set of messages. Each
+message in `V1` is a record with fields `"from"`, `"to"`, and `"data"`. The
+`"from"` field holds the sender node. The `"to"` field holds the receiver
+node. The `"data"` field holds the vector-clock snapshot of the sender after
+the send. Initially every component is zero, `V3`
 equals `V2`, and the network is empty.
 
 ## Communication

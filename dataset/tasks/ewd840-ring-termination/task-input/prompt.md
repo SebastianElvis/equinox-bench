@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Dijkstra's synchronous termination-detection algorithm on a nonempty
+Model a synchronous termination-detection algorithm on a nonempty
 ring of `N` nodes numbered 0 through `N-1`. The termination token moves from a
 node to its predecessor; node 0 initiates each probe round. The application
 environment may activate and deactivate nodes independently of the detector.

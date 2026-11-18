@@ -2,8 +2,8 @@
 
 ## Model
 
-Model TiKV's Percolator transaction protocol over finite `KEY` and `CLIENT`
-sets. Each client has a designated primary key. A single monotonically
+Model a distributed snapshot-isolation transaction protocol with a primary
+lock over finite `KEY` and `CLIENT` sets. Each client has a designated primary key. A single monotonically
 increasing timestamp service assigns unique transaction start and commit
 timestamps. Values are abstracted away; only their version timestamps matter.
 
@@ -16,8 +16,23 @@ provisional versions, lock set, and committed-version sequence. `V5` and `V7`
 map each key to its greatest read timestamp and snapshot-isolation flag. `V9`
 is the next timestamp.
 
+Each `V1` entry is a record with exactly the fields `"primary"`,
+`"secondary"`, and `"pending"`. Each `V3` entry is a record with exactly the
+fields `"start_ts"` and `"commit_ts"`. Each element of a `V4` set is a record
+with the single field `"ts"`, which holds the start timestamp of the writing
+transaction. Each lock in a `V6` set is a record with exactly the fields
+`"ts"` and `"primary"`. The field `"ts"` holds the start timestamp, and the
+field `"primary"` holds the primary key of the transaction. Primary and
+secondary locks have the same form. A lock is a primary lock when its
+`"primary"` field equals the key that holds it. Each element of a `V8`
+sequence is a record with exactly the fields `"ts"` and `"start_ts"`. The
+field `"ts"` holds the commit timestamp.
+
 Initially `V9` is zero, all clients are in `"init"`, all timestamps are zero,
-and every key history and lock set is empty. Every read timestamp is zero, and
+and every key history and lock set is empty. Initially the `"primary"` field
+of a client's `V1` entry is the client's designated primary key. The
+`"secondary"` field holds every other key in `KEY`. The `"pending"` field
+holds every key in `KEY`. Every read timestamp is zero, and
 every snapshot-isolation flag is true.
 
 ## Communication
@@ -28,24 +43,50 @@ secondary operations, leaving locks for another transaction to resolve.
 
 ## Transitions
 
-- `A6(c)` increments `V9`, stores that value as the start timestamp, and moves
-  a client from `"init"` to `"working"`.
-- `A4(c)` either moves a working client to `"prewriting"`, cleans one stale
-  primary or secondary lock, or updates one key's greatest read timestamp.
-- `A5(c)` locks one pending key when pending keys remain. It locks the primary
-  first. A key can lock only when it has no lock and no committed version with
-  a commit timestamp at least equal to the transaction start timestamp. When
-  no key remains, the action allocates the commit timestamp and moves the
-  client to `"committing"`.
-- `A3(c)` commits only the primary. It removes the primary lock, appends the
-  write record, updates the snapshot flag, and moves the client to
-  `"committed"`.
+A lock is stale for a client when the lock's `"ts"` is at most the client's
+start timestamp. When a commit appends a record with commit timestamp `t` to
+the `V8` sequence of a key `k`, the commit sets `V7[k]` to `FALSE` if `V5[k]`
+is at least `t`. Otherwise `V7[k]` does not change.
+
+- `A6(c)` moves a client from `"init"` to `"working"`. It increments `V9` and
+  stores the new value as the start timestamp.
+- `A4(c)` needs a `"working"` client. It does one of three things. It can
+  move the client to `"prewriting"`. It can clean one stale lock. It can read
+  one key.
+- The read step picks the client's primary key or one of its secondary keys.
+  The key must have no stale lock for the client, and its `V5` entry must be
+  below the client's start timestamp. The read step sets that `V5` entry to
+  the client's start timestamp.
+- The cleanup step picks the client's primary key or one of its secondary
+  keys that holds a stale lock `l` for the client. When `l` is a primary
+  lock, the step removes `l` and the `V4` version with `"ts"` equal to the
+  `"ts"` of `l` from that key. When `l` is a secondary lock, the step looks
+  for `V8` records of the primary key of `l` whose `"start_ts"` equals the
+  `"ts"` of `l`. If such a record exists, the step removes `l`, appends that
+  record to the `V8` sequence of the locked key, and updates `V7` as above.
+  If no such record exists and the primary key of `l` still holds a lock with
+  the same `"ts"`, the step removes that primary lock and the matching `V4`
+  version from the primary key. The secondary lock stays. Otherwise the step
+  removes `l` and the matching `V4` version from the locked key.
+- `A5(c)` needs a `"prewriting"` client. When pending keys remain, it locks
+  one pending key. When the primary key is pending, only the primary key can
+  lock. Otherwise any pending key can lock. A key can lock only when it has no
+  lock and no committed version with a commit timestamp at least equal to the
+  transaction start timestamp. A lock step adds the lock with the client's
+  start timestamp and primary key to `V6`. It adds the record with the start
+  timestamp to `V4`. It removes the key from the pending keys. When no key
+  remains, the action increments `V9`, stores the new value as the commit
+  timestamp, and moves the client to `"committing"`.
+- `A3(c)` needs a `"committing"` client. The primary key must still hold a
+  lock whose `"ts"` equals the client's start timestamp. `A3(c)` commits only
+  the primary. It removes the client's primary lock and appends the record
+  with the commit timestamp and the start timestamp to the primary's `V8`
+  sequence. It updates `V7` as above and moves the client to `"committed"`.
 - `A1(c)` moves any client that is not committed to `"aborted"`. It leaves
   all provisional data and locks for later cleanup.
 - `A2(c)` is the disjunction of `A1(c)` and `A3(c)` through `A6(c)`.
-- Resolving a secondary lock commits it if the primary write exists;
-  otherwise it rolls the secondary back. Resolving an uncommitted primary
-  always rolls back.
+- Each step changes only the variables and entries that its description
+  names.
 
 ## Faults
 

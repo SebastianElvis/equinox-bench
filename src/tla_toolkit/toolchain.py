@@ -167,6 +167,7 @@ class TlaToolchain:
         simulation_depth: int | None = None,
         check_deadlocks: bool = True,
         dump_graph: str | None = None,
+        dump_states: str | None = None,
     ) -> ProcessResult:
         args = ["tlc2.TLC", "-cleanup", "-workers", str(workers)]
         if not check_deadlocks:
@@ -181,6 +182,17 @@ class TlaToolchain:
             ):
                 raise ValueError("dump_graph must be a local .dot filename")
             args.extend(["-dump", "dot,actionlabels,snapshot", dump_graph])
+        if dump_states is not None:
+            if dump_graph is not None:
+                raise ValueError("dump_graph and dump_states are exclusive")
+            if (
+                not dump_states
+                or Path(dump_states).name != dump_states
+                or not dump_states.endswith(".dump")
+            ):
+                raise ValueError("dump_states must be a local .dump filename")
+            # TLC appends the suffix itself.
+            args.extend(["-dump", dump_states.removesuffix(".dump")])
         if config:
             args.extend(["-config", config])
         if simulation_seed is not None:

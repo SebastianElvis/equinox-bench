@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a single-producer, multicast-consumer Disruptor ring buffer. `Writers`
+Model a single-producer, multicast-consumer ring buffer. `Writers`
 and `Readers` are nonempty finite thread sets, with one producer intended.
 `Size` is a positive ring size, `MaxPublished` is a positive sequence bound,
 and `NULL` is distinct from integer event values. Each slot stores a value plus
@@ -10,10 +10,16 @@ the sets of readers and writers currently accessing it.
 
 ## State
 
-`V5` contains slot values and access sets. `V3` is the
-producer's last published sequence. `V4` is each consumer's last completed
-sequence. `V1` records, per consumer, the values read in order. `V2`
-places each thread in `"Advance"` or `"Access"`.
+`V5` contains slot values and access sets. `V5` is one record with exactly
+the fields `"slots"`, `"readers"`, and `"writers"`. Each field is a function
+with the domain `0 .. Size - 1` of slot indices. The `"slots"` field maps each
+slot index to the slot value or `NULL`. The `"readers"` field maps each slot
+index to the set of readers that access the slot. The `"writers"` field maps
+each slot index to the set of writers that access the slot. `V3` is the
+producer's last published sequence, as one integer. `V4` maps each reader to
+its last completed sequence. `V1` maps each reader to the sequence of values
+that the reader read, in order. `V2` maps every writer and every reader to
+`"Advance"` or `"Access"`.
 
 Initially every slot is null with no accessors, all sequence cursors are -1,
 consumption histories are empty, and all threads are advancing.

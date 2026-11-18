@@ -20,9 +20,9 @@ Start with tier 1. It reproduces every number the paper prints.
 | `tests/fixtures/submissions/` | Saved output for a local score test. |
 | `docker/` | The network-disabled evaluator image. |
 
-`results/` is absent. That path is a symlink to a private repository that
-holds the raw campaign evidence with Git LFS: prompts, event text, logs,
-workspaces, and submitted bytes. The released records in `paper/records/`
+The archive omits `results/`. Local campaigns use private result roots for
+prompts, event text, logs, workspaces, and submitted bytes.
+The released records in `paper/records/`
 carry the verdicts, counts, and digests that the paper needs, with private
 traces and hidden module names removed. Tier 1 does not read `results/`.
 

@@ -47,11 +47,8 @@ configurations, the cited source documentation, and the MIT license
 byte-for-byte. `hidden-eval-data/manifest.yaml` records the immutable commit and SHA-256
 digest of every copied file.
 
-Package status: `imported`. No `task-input/prompt.md` is included because the local
-source documentation and metadata have not yet been independently certified as a
-complete operational natural-language specification. Promotion to
-`prompt_ready` requires prompt curation based on source documentation; the executable TLA+
-source module must not be used as hidden prose.
+The package contains a scored prompt and a public interface.
+Do not use the executable TLA+ source module as hidden prose.
 
 **References.**
 

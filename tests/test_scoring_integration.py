@@ -282,6 +282,47 @@ def test_permissive_candidate_fails_extra_behavior(tmp_path: Path) -> None:
     assert _verdicts(result)["required_behavior"] == "pass"
 
 
+ARMONIK = ROOT / "dataset/tasks/armonik-object-processing-1"
+RENAMED_LABELS = (
+    ROOT / "tests/fixtures/submissions/armonik-object-processing-1-renamed-labels"
+)
+
+
+def test_interface_named_state_labels_compare_by_name() -> None:
+    """A faithful candidate spells the alias-named state labels its own way.
+
+    The prompt names each lifecycle state only through an alias such as
+    ``O12``. The comparison binds each alias to the source literal, so the
+    spelling alone cannot fail a faithful candidate.
+    """
+
+    result = score_task(ARMONIK, RENAMED_LABELS, _toolchain())
+
+    assert _verdicts(result) == {check.value: "pass" for check in Check}
+
+
+def test_symbolic_label_binding_keeps_a_behaviour_difference(
+    tmp_path: Path,
+) -> None:
+    """The label binding does not hide a different transition relation."""
+
+    submission = tmp_path / "permissive"
+    shutil.copytree(RENAMED_LABELS, submission)
+    module = submission / "Solution.tla"
+    source = module.read_text(encoding="utf-8")
+    old = "    /\\ O /= {} /\\ O \\subseteq O18\n"
+    assert old in source
+    module.write_text(
+        source.replace(old, "    /\\ O /= {} /\\ O \\subseteq (O18 \\union O21)\n", 1),
+        encoding="utf-8",
+    )
+
+    result = score_task(ARMONIK, submission, _toolchain())
+
+    assert _verdicts(result)["required_behavior"] == "pass"
+    assert _verdicts(result)["extra_behavior"] == "fail"
+
+
 def test_stuttering_candidate_fails_multiple_state(tmp_path: Path) -> None:
     """One distinct state proves nothing, so the candidate is vacuous."""
 

@@ -174,7 +174,11 @@ def execute(
     if termination_reason == "completed" and (
         exit_code != 0 or tracker.failed or not tracker.completed
     ):
-        termination_reason = "agent_error"
+        # A failed run that reached the provider output cap ended at a limit
+        # that the agent caused. Any other failed run is an agent error.
+        termination_reason = (
+            "output_token_limit" if tracker.output_limited else "agent_error"
+        )
 
     budget_compliant = accounting_budget_compliant(
         duration_seconds=duration,

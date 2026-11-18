@@ -50,9 +50,12 @@ G4 and G5 independently check the same outputs that pass G1--G3.
 Figure~\ref{fig:wrapper} shows how the evaluator checks both directions.
 First, the source takes a step, and the output must match its observable effect.
 The evaluator then swaps their roles to find extra output behaviour.
-For specifications with internal state, it compares finite graphs that contain only visible state.
+For specifications with internal state, it compares finite traces after projection onto visible state.
+The interface can name a state label only through an alias and leave its spelling open.
+Both specifications must define the alias as one string literal.
+The comparisons bind a different candidate spelling to the source value only when that spelling names no other source label.
 A submission passes only if both comparisons complete without a mismatch.
-Passing both checks guarantees agreement on every visible property that ignores repeated states at this scope.
+Both checks establish agreement on visible safety properties that ignore repeated states at this scope.
 Passing selected properties alone does not guarantee equivalence.
 
 After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).
@@ -171,5 +174,6 @@ The agent therefore receives the required interface but not the original names o
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
 
 Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to draft prompts from source documentation, such as a README, a design document, or a paper.
-The curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
+A curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
+One release check runs the reference at its finite configuration and confirms that the prompt states every alias role, string value, and record field that an observable variable can hold.
 The imported executable specification remains the reference solution.

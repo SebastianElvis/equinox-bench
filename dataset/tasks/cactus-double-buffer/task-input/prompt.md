@@ -18,49 +18,117 @@ generated local state that has not yet been assigned by a process.
 
 ## State
 
-`V1` is initially either slot index. `V2` is the two-slot shared
-buffer. Both slots initially contain an object whose cells are zero. `V3` is
-the shared control record with fields `idx`, `newdata`, and `busy`; it initially
-selects `V1` and has both flags false. `V4` starts at
-zero and records the last complete value produced by the writer.
+The slot indexes are `1` and `2`. `V1` is initially either slot index, and
+no action changes `V1`. `V2` is the shared buffer. It is a two-element
+sequence of objects, and `V2[k]` is the object in slot `k`. An object is a
+sequence of `kObjectSize` cells with the cell indexes `1` to `kObjectSize`.
+Both slots initially contain an object whose cells are zero. `V3` is the shared
+control record with fields `"idx"`, `"newdata"`, and `"busy"`. The `"idx"`
+field holds a slot index, and the other two fields hold booleans. It initially
+selects `V1` and has both flags false. `V4` starts at zero and records the last
+complete value produced by the writer.
 
-The generated process-control map is `V5`. The reader locals are `V6`,
-`V7`, `V8`, `V9`,
-`V10`, `V11`, and
-`V12`. The writer locals are `V13`, `V14`, and
-`V15`. Both outer-loop indexes start at one, and the reader's
-and writer's maximum values start at zero. Other locals start with
-`defaultInitValue`.
+The generated process-control map is `V5`. Its domain is the two process
+identifiers `"reader"` and `"writer"`. Each entry holds the control label of
+the next step of that process.
 
-`O1(value)` builds an object of `kObjectSize` equal cells.
-`O2(index)` maps either slot index to the other. `O3(data)`
-holds exactly when every cell of the object has the same value.
+- The reader labels are `"ReaderOuterLoop"` (iteration start, `A1`),
+  `"ReaderLoadIndex"` (load of the control record, `A2`),
+  `"ReaderCheckNewData"` (test of the new-data flag, `A3`), `"ReaderCASPrep"`
+  (compare-and-swap preparation, `A4`), `"ReaderCAS"` (compare-and-swap,
+  `A5`), `"ReaderReadDataLoop"` (one cell read, `A6`), and
+  `"ReaderAfterReadData"` (checks after the copy, `A7`).
+- The writer labels are `"WriterOuterLoop"` (iteration start, `A8`),
+  `"WriterLoadIdx"` (load of the index and set of the busy flag, `A9`),
+  `"WriterWriteDataLoop"` (one cell write, `A10`), and
+  `"WriterAfterWriteData"` (publication of the object, `A11`).
+- The label `"Done"` means that the process finished all iterations.
+
+Initially, the reader is at `"ReaderOuterLoop"` and the writer is at
+`"WriterOuterLoop"`. Each action is enabled only when the entry of its process
+in `V5` holds its own label.
+
+The reader locals have these roles:
+
+- `V6` is the current control value of the reader.
+- `V7` is the new control value that the reader prepares.
+- `V8` is the reader cell index.
+- `V9` is the reader local object.
+- `V10` is the reader outer-loop counter.
+- `V11` is the reader new-data observation.
+- `V12` is the reader maximum value.
+
+After the reader loads or prepares a value, `V6` and `V7` hold records with the
+same three fields as `V3`.
+
+The writer locals have these roles:
+
+- `V13` is the slot index that the writer loaded.
+- `V14` is the writer cell index.
+- `V15` is the writer outer-loop counter.
+
+Both outer-loop counters `V10` and `V15` start at one. The reader maximum `V12`
+starts at zero. All other locals (`V6`, `V7`, `V8`, `V9`, `V11`, `V13`, and
+`V14`) start with `defaultInitValue`.
+
+`O1(value)` builds an object of `kObjectSize` cells that all hold `value`.
+`O2(index)` maps slot `1` to slot `2` and every other index to slot `1`.
+`O3(data)` holds exactly when every cell of the object has the same value.
 
 ## Shared-memory interaction
 
-At the start of a reader iteration, reset its cell index and local object, clear
-its new-data observation, and advance its outer-loop counter. The reader then
-loads the shared control record into `V6`.
+Each step below is one action. A step changes only the variables that it
+names and the entry of its own process in `V5`.
 
-If the loaded record says that new data exists, prepare a compare-and-swap by
-clearing the local busy field. Build `V7` by flipping the selected
-index and clearing both flags. If the shared record no longer equals the
-prepared current value, reload it and repeat the preparation. Otherwise,
-atomically install `V7`, retain that value in `V6`, and record
-that new data was obtained.
+`A1` starts a reader iteration. If `V10` is at most `kTotalIterationsCount`,
+`A1` sets `V8` to `1`, sets `V9` to `O1(0)`, sets `V11` to `FALSE`, increases
+`V10` by one, and moves to `"ReaderLoadIndex"`. Otherwise, `A1` only moves the
+reader to `"Done"`.
 
-The reader reads the slot opposite `V6.idx`, one cell per step. Before
-each cell read, the shared slot must not be torn. After all cells have been
-copied, the local object must not be torn. If the reader obtained new data,
-every copied cell must be greater than `V12`, after which the
-first copied cell becomes the new reader maximum.
+`A2` copies `V3` into `V6` and moves to `"ReaderCheckNewData"`.
 
-At the start of a writer iteration, advance its outer-loop counter and reset
-its cell index. The writer loads the selected index into `V13` while setting
-the shared busy flag. It then writes one cell at a time into that slot. Every
-cell receives one more than `V4`. After the object is complete,
-the writer clears the busy flag, sets the new-data flag, and increments its
-maximum value.
+`A3` changes only the reader label. If `V6.newdata` is `TRUE`, `A3` moves to
+`"ReaderCASPrep"`. Otherwise, `A3` moves directly to `"ReaderReadDataLoop"`.
+
+`A4` prepares a compare-and-swap. It sets `V6` to a record with the same
+`"idx"` and `"newdata"` fields and a `"busy"` field of `FALSE`. In the same
+step, it sets `V7` to `[idx |-> O2(i), newdata |-> FALSE, busy |-> FALSE]`,
+where `i` is the `"idx"` field of the new `V6`. `A4` then moves to
+`"ReaderCAS"`.
+
+`A5` compares `V3` with `V6`. If `V3` differs from `V6`, `A5` copies `V3` into
+`V6` and moves back to `"ReaderCASPrep"` in the same step. This path does not
+go back to `A2` or `A3`. If `V3` equals `V6`, `A5` sets both `V3` and `V6` to
+`V7`, sets `V11` to `TRUE`, and moves to `"ReaderReadDataLoop"`.
+
+`A6` reads the slot `O2(V6.idx)`, which is opposite `V6.idx`. If `V8` is at
+most `kObjectSize`, `A6` first asserts that this shared slot is not torn. It
+then copies cell `V8` of that slot into cell `V8` of `V9`, increases `V8` by
+one, and stays at `"ReaderReadDataLoop"`. If `V8` is greater than
+`kObjectSize`, `A6` takes one separate step. That step changes only the reader
+label, to `"ReaderAfterReadData"`.
+
+`A7` asserts that `V9` is not torn. It also asserts that, if `V11` is `TRUE`,
+every cell of `V9` is greater than `V12`. If `V11` is `TRUE`, `A7` sets `V12`
+to cell `1` of `V9`. Otherwise, `V12` does not change. `A7` then moves back to
+`"ReaderOuterLoop"`.
+
+`A8` starts a writer iteration. If `V15` is at most `kTotalIterationsCount`,
+`A8` increases `V15` by one, sets `V14` to `1`, and moves to
+`"WriterLoadIdx"`. Otherwise, `A8` only moves the writer to `"Done"`.
+
+`A9` copies `V3.idx` into `V13` and sets `V3.busy` to `TRUE` in the same step.
+It then moves to `"WriterWriteDataLoop"`.
+
+`A10` writes the slot `V13`. If `V14` is at most `kObjectSize`, `A10` sets
+cell `V14` of slot `V13` in `V2` to `V4 + 1`, increases `V14` by one, and stays
+at `"WriterWriteDataLoop"`. If `V14` is greater than `kObjectSize`, `A10` takes
+one separate step. That step changes only the writer label, to
+`"WriterAfterWriteData"`.
+
+`A11` sets `V3.busy` to `FALSE` and `V3.newdata` to `TRUE` in one step. It
+keeps `V3.idx`. It also increases `V4` by one and moves back to
+`"WriterOuterLoop"`.
 
 ## Transitions
 

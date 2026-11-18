@@ -14,16 +14,33 @@ counter. Each claimed unit atomically stores a base offset and epoch.
 
 ## State
 
-`V2` and `V12` are per-unit pair-atomic metadata fields. At each chunk
-base, `V14`, `V3`, and `V4` describe the chunk.
-`V13` is each thread's allocation counter and `V1` ghosts the
-epoch owning a live slot. `V15` is the thread control state.
+The units are the integers 0 through `NumUnits` minus 1. `O8` is this set.
+Every per-unit variable is a function on `O8`. Every per-thread variable is a
+function on `Threads`.
 
-For an in-flight deallocation, `V11`, `V7`, `V8`,
-`V9`, `V5`, `V10`, and `V6` are per-thread saved
-registers. `V16` records an accepted stale identity. Initially every
-unit is released, counters are 1, threads are idle, registers are null, and
-`V16` is false.
+`V2` maps each unit to its base offset. `V12` maps each unit to its epoch.
+`V2` and `V12` form the pair-atomic per-unit metadata. At each chunk base,
+`V14`, `V3`, and `V4` describe the chunk. `V14` maps each unit to the header
+allocator identity. `V3` maps each unit to the header epoch. `V4` maps each
+unit to the chunk span. `V13` is each thread's allocation counter. `V1`
+ghosts the epoch that owns a live slot at each base. `V15` is the thread
+control state. `V15` maps each thread to one of four string values. The
+value `"idle"` means that the thread has no deallocation in flight. The value
+`"d_loadmeta"` means that the thread waits to snapshot the selected unit's
+metadata pair (`A2(t)`). The value `"d_loadpal"` means that the thread waits
+to snapshot the base header (`A3(t)`). The value `"d_resolve"` means that the
+thread waits to reread the unit epoch and resolve the lookup (`A4(t)`).
+
+For an in-flight deallocation, seven per-thread saved registers hold the
+lookup state. `V11` is the selected unit. `V7` is the expected epoch. `V8` is
+the loaded offset. `V9` is the loaded unit epoch. `V5` is the computed base.
+`V10` is the loaded allocator identity. `V6` is the loaded header epoch.
+`V16` records an accepted stale identity.
+
+A released unit has offset 0 in `V2`, epoch `Null` in `V12`, `Null` in `V14`
+and `V3`, and span 0 in `V4`. Initially every unit is released, every `V1`
+entry is `Null`, every `V13` entry is 1, every `V15` entry is `"idle"`, every
+saved register is `Null`, and `V16` is `FALSE`.
 
 ## Shared-memory interaction
 
@@ -35,23 +52,44 @@ lookup steps.
 
 ## Transitions
 
-- `A1(t)` chooses a free span, forms an epoch from `t` and its local
-  counter, writes offsets and that epoch to every span unit, publishes the same
-  epoch in the base header and live-slot ghost, and advances the local counter.
-  Counter wrap to 1 occurs only when `AllowWrap` is true.
-- `A6(t)` chooses a base whose slot is no longer live, clears its header
-  and span metadata, and marks every unit in its span released.
-- `A5(t)` selects a live unit, optionally excludes another deallocator of
-  that unit, saves its expected epoch, logically frees the live slot, and
-  enters lookup.
-- `A2(t)` atomically snapshots the selected unit's offset and epoch and
-  computes its base. `A3(t)` snapshots that base's allocator identity
-  and header epoch.
-- `A4(t)` rereads the unit epoch. Null metadata, null allocator, or a
-  reread mismatch rejects the lookup. Otherwise, identity is accepted only
-  when the loaded epoch equals the start epoch; an inconsistent base header or
-  allocator identity sets `V16`. The action then clears every saved
-  register and returns the thread to idle.
+Each action changes only the variables that it names. `Next` is the
+disjunction of the six actions for some thread `t` in `Threads`.
+
+- `A1(t)` is enabled only when `V15[t]` is `"idle"` and `V13[t]` is at most
+  `MaxLocalEpoch` or `AllowWrap` is `TRUE`. It chooses a base unit `u` and a
+  span of 1 or 2 such that `u` plus the span is at most `NumUnits` and every
+  unit in the span has `V12` entry `Null`. It forms the epoch `<<t, V13[t]>>`.
+  For each unit `k` in the span, it sets `V2[k]` to `k - u` and `V12[k]` to
+  the new epoch. It sets `V14[u]`, `V3[u]`, and `V1[u]` to the new epoch, and
+  it sets `V4[u]` to the span. It sets `V13[t]` to `O5(t)`. `O5(t)` is 1 when
+  `V13[t]` is at least `MaxLocalEpoch` and `AllowWrap` is `TRUE`. Otherwise,
+  `O5(t)` is `V13[t] + 1`. Without wrap, `V13[t]` can thus reach
+  `MaxLocalEpoch + 1`.
+- `A6(t)` is enabled only when `V15[t]` is `"idle"`. It chooses a unit `u`
+  that satisfies `O6(u)`: `V14[u]` is not `Null` and `V1[u]` is `Null`. Let
+  the span be `V4[u]`. It sets `V14[u]` and `V3[u]` to `Null` and `V4[u]` to
+  0. For each unit in the span starting at `u`, it sets the `V2` entry to 0
+  and the `V12` entry to `Null`. It does not change `V1`.
+- `A5(t)` is enabled only when `V15[t]` is `"idle"`. It can select exactly
+  the units `u` whose `V1` entry is not `Null`, for any owner. When
+  `SinglePayout` is `TRUE`, no other thread may have `V11` equal to `u`. It
+  sets `V11[t]` to `u`, sets `V7[t]` to `V12[u]`, sets `V1[u]` to `Null`, and
+  sets `V15[t]` to `"d_loadmeta"`.
+- `A2(t)` is enabled when `V15[t]` is `"d_loadmeta"`. Let `u` be `V11[t]`. It
+  sets `V8[t]` to `V2[u]`, `V9[t]` to `V12[u]`, and `V5[t]` to `u - V2[u]`.
+  It sets `V15[t]` to `"d_loadpal"`.
+- `A3(t)` is enabled when `V15[t]` is `"d_loadpal"`. Let `b` be `V5[t]`. It
+  sets `V10[t]` to `V14[b]` and `V6[t]` to `V3[b]`. It sets `V15[t]` to
+  `"d_resolve"`.
+- `A4(t)` is enabled when `V15[t]` is `"d_resolve"`. It rereads the current
+  `V12` entry of `V11[t]`. If `V9[t]` is `Null`, `V10[t]` is `Null`, or
+  `V9[t]` differs from the reread epoch, the lookup is rejected and `V16`
+  does not change. Otherwise, if `V9[t]` differs from `V7[t]`, the lookup is
+  rejected and `V16` does not change. Otherwise, the action compares the
+  current `V3` and `V14` entries at base `V5[t]` with `V7[t]`. If both are
+  equal to `V7[t]`, `V16` does not change. If either differs, the action sets
+  `V16` to `TRUE`. In every case, the action sets all seven saved registers of
+  `t` to `Null` and sets `V15[t]` to `"idle"`.
 
 ## Faults
 
@@ -70,6 +108,11 @@ No fairness condition is imposed.
 `O3` requires every live slot to have non-null unit and
 header identities with matching epochs. `O2` requires each
 claimed unit's computed base to remain in the region.
+
+`O1` is the set that contains `Null` and every pair `<<t, c>>` with `t` in
+`Threads` and `c` in 1 through `MaxLocalEpoch`. `O7(u, span)` is true when
+`u + span` is at most `NumUnits` and every unit from `u` to `u + span - 1`
+has `V12` entry `Null`.
 
 ## Observable Interface
 

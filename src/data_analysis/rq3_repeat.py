@@ -92,6 +92,7 @@ def _baseline_zero_pass_tasks(
     *,
     model: str,
     expected_attempts: int,
+    eligible_task_ids: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], str, str]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in _scored_rows(payload, "baseline"):
@@ -103,6 +104,9 @@ def _baseline_zero_pass_tasks(
     tasks: list[dict[str, Any]] = []
     configurations: set[tuple[str, str]] = set()
     for task, values in sorted(grouped.items()):
+        # An ineligible task is outside the cohort, so its attempts need no check.
+        if eligible_task_ids is not None and task not in eligible_task_ids:
+            continue
         eligible = [
             row for row in values if row.get("eligible_for_official_score") is True
         ]
@@ -149,8 +153,14 @@ def _pattern(task: dict[str, Any]) -> str:
     return "|".join(sorted(set(task["baseline_rejections"])))
 
 
-def _generation_contract(payload: object, model: str) -> dict[str, Any]:
-    """Return the constant generation fields for one baseline model."""
+def _generation_contract(
+    payload: object, model: str, cli_version: str | None = None
+) -> dict[str, Any]:
+    """Return the constant generation fields for one baseline model.
+
+    An explicit CLI version pins the confirmation runs when the baseline
+    used more than one version.
+    """
 
     contract: dict[str, Any] = {}
     rows = [
@@ -159,6 +169,9 @@ def _generation_contract(payload: object, model: str) -> dict[str, Any]:
         if row.get("model") == model
     ]
     for field in ("cli_version", "limits", "token_enforcement"):
+        if field == "cli_version" and cli_version is not None:
+            contract[field] = cli_version
+            continue
         values = {json.dumps(row.get(field), sort_keys=True) for row in rows}
         if len(values) != 1:
             raise ValueError(f"the baseline has multiple {field} values for {model}")
@@ -211,9 +224,11 @@ def plan_rq3_repeat(
     selection_seed: int = 20260821,
     eligible_task_ids: set[str] | None = None,
     dataset_metadata_sha256: str | None = None,
+    eligibility: dict[str, str] | None = None,
     confirmation_task_digests: dict[str, str] | None = None,
     confirmation_evaluator_image: str | None = None,
     confirmation_evaluator_version: str | None = None,
+    cli_version: str | None = None,
 ) -> dict[str, Any]:
     """Select the frozen RQ3 cohort from the frozen baseline record."""
 
@@ -223,9 +238,8 @@ def plan_rq3_repeat(
         baseline,
         model=model,
         expected_attempts=baseline_attempts,
+        eligible_task_ids=eligible_task_ids,
     )
-    if eligible_task_ids is not None:
-        tasks = [task for task in tasks if task["task"] in eligible_task_ids]
     stable = [task for task in tasks if task["stable_gate"]]
     mixed = [task for task in tasks if not task["stable_gate"]]
     selected_stable = _balanced_sample(stable, stable_tasks, seed=selection_seed)
@@ -253,7 +267,7 @@ def plan_rq3_repeat(
             "agent": agent,
             "model": model,
             "reasoning_effort": effort,
-            **_generation_contract(baseline, model),
+            **_generation_contract(baseline, model, cli_version),
         },
         "baseline_attempts": baseline_attempts,
         "confirmation_attempts": confirmation_attempts,
@@ -283,7 +297,7 @@ def plan_rq3_repeat(
         },
     }
     if eligible_task_ids is not None:
-        plan["eligibility"] = {
+        plan["eligibility"] = eligibility or {
             "bounded_behavior_comparison": "satisfied",
             "dataset_metadata_sha256": dataset_metadata_sha256,
         }
@@ -477,6 +491,7 @@ def analyze_rq3_repeat(
         baseline_payload,
         model=model,
         expected_attempts=baseline_attempts,
+        eligible_task_ids=set(selected),
     )
     if (agent, effort) != (
         str(configuration.get("agent")),

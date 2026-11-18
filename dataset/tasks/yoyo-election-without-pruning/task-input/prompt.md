@@ -16,7 +16,12 @@ neighbors of `n`. `O13(n)` classifies `n` as source, sink, or internal.
 
 `O12(s, v)` constructs a down record with sender `s` and value `v`.
 `O14(s, r)` constructs an up record with sender `s` and reply `r`.
-`O3` is the union of both record sets. Each phase has at most one pending
+A down record has fields `"phase"`, `"sndr"`, and `"val"`. Its `"phase"` is
+`"down"`, `"sndr"` is the sending node, and `"val"` is the node identity that
+it carries. An up record has fields `"phase"`, `"sndr"`, and `"reply"`. Its
+`"phase"` is `"up"`, `"sndr"` is the sending node, and `"reply"` is `"yes"`
+or `"no"`. Each node phase in `V4` is `"down"` or `"up"`, and every node
+starts in `"down"`. `O3` is the union of both record sets. Each phase has at most one pending
 message per neighbor. Down messages remain through the corresponding up phase.
 
 ## Transitions

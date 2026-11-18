@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the connection lifecycle of TCP for exactly two peers, abstracting away
+Model the connection lifecycle for exactly two peers, abstracting away
 sequence numbers and payload data while retaining the endpoint state machine
 for opening, establishment, reset, and orderly close. Each transition names a
 local endpoint and the distinct remote endpoint.
@@ -20,10 +20,12 @@ control block exists. `V1` maps every peer to one of `LISTEN`, `CLOSED`,
 `SYN-SENT`, `SYN-RECEIVED`, `ESTABLISHED`, `FIN-WAIT-1`, `FIN-WAIT-2`,
 `CLOSING`, `CLOSE-WAIT`, `LAST-ACK`, or `TIME-WAIT`. `V2` maps each peer
 to its FIFO sequence of pending inbound messages. Message kinds are `SYN`,
-`SYN,ACK`, `ACK`, `RST`, `FIN`, and `ACKofFIN`.
+`SYN,ACK`, `ACK`, `RST`, `FIN`, and `ACKofFIN`. Encode each state and each
+message kind as a string, for example `"SYN-SENT"` and `"SYN,ACK"`. `V3` holds
+Boolean values.
 
-The general `Init` has no control blocks, both endpoints closed, and empty
-queues. The wrapper's `O1` instead gives both peers control blocks, places
+The general `Init` maps every peer to `FALSE` in `V3` and to `"CLOSED"` in
+`V1`, and gives every peer an empty queue. The wrapper's `O1` instead gives both peers control blocks, places
 one peer in `SYN-SENT` and the other in `LISTEN`, and puts the active peer's
 initial `SYN` in the listener's inbound queue.
 
@@ -37,12 +39,24 @@ identical adjacent messages in either inbound queue.
 
 ## Transitions
 
-User-command actions provide passive open, active open, send while listening,
-and close from `SYN-SENT`, `SYN-RECEIVED`, `LISTEN`, `ESTABLISHED`, or
-`CLOSE-WAIT`. Opening creates a control block and enters the corresponding
-listen or synchronization state. Active open and send emit `SYN`. Closing a
-listening or synchronization-sent endpoint can return it to closed; other
-close paths emit `FIN` and enter the appropriate waiting state.
+Every transition has a local peer and a distinct remote peer. A transition
+changes only the variables that its description names. In particular, `V3`
+becomes `FALSE` only through a close from `LISTEN` or `SYN-SENT` and through
+the `TIME-WAIT` deletion. Every other transition leaves `V3` unchanged. This
+rule also applies to the `LAST-ACK` close and to both reset transitions.
+
+User-command actions:
+
+- Passive open: a `CLOSED` endpoint sets its `V3` entry to `TRUE` and enters
+  `LISTEN`. It sends nothing.
+- Active open: a `CLOSED` endpoint sets its `V3` entry to `TRUE`, sends `SYN`,
+  and enters `SYN-SENT`.
+- Send: a `LISTEN` endpoint sends `SYN` and enters `SYN-SENT`.
+- Close from `SYN-SENT` or from `LISTEN`: the endpoint sets its `V3` entry to
+  `FALSE` and enters `CLOSED`. It sends nothing.
+- Close from `SYN-RECEIVED` or from `ESTABLISHED`: the endpoint sends `FIN`
+  and enters `FIN-WAIT-1`.
+- Close from `CLOSE-WAIT`: the endpoint sends `FIN` and enters `LAST-ACK`.
 
 System actions implement the endpoint state machine:
 
@@ -51,19 +65,25 @@ System actions implement the endpoint state machine:
 - In `LISTEN`, receipt of `SYN` emits `SYN,ACK` and enters `SYN-RECEIVED`.
   In `SYN-RECEIVED`, receipt of `ACK` establishes the connection, while
   receipt of `RST` returns to listening.
-- In `ESTABLISHED`, receipt of `FIN` emits its acknowledgement and enters
+- In `ESTABLISHED`, receipt of `FIN` emits `ACKofFIN` and enters
   `CLOSE-WAIT`.
-- `FIN-WAIT-1` moves to `CLOSING` on a peer `FIN`, or to `FIN-WAIT-2` when
-  the local `FIN` is acknowledged. `FIN-WAIT-2` moves to `TIME-WAIT` on
-  `FIN`; `CLOSING` also moves there when its `FIN` is acknowledged.
-- `LAST-ACK` closes after its `FIN` acknowledgement. `TIME-WAIT` eventually
-  deletes the control block and closes. The RFC note-two action also permits
-  `FIN-WAIT-1` to consume consecutive `FIN` and `ACKofFIN` messages, emit the
-  peer acknowledgement, and move directly to `TIME-WAIT`.
+- In `FIN-WAIT-1`, receipt of `FIN` emits `ACKofFIN` and enters `CLOSING`.
+  Receipt of `ACKofFIN` emits nothing and enters `FIN-WAIT-2`.
+- In `FIN-WAIT-2`, receipt of `FIN` emits `ACKofFIN` and enters `TIME-WAIT`.
+- In `CLOSING`, receipt of `ACKofFIN` emits nothing and enters `TIME-WAIT`.
+- In `LAST-ACK`, receipt of `ACKofFIN` emits nothing and enters `CLOSED`.
+  The `V3` entry stays unchanged.
+- In `TIME-WAIT`, an endpoint whose `V3` entry is `TRUE` sets that entry to
+  `FALSE` and enters `CLOSED`. This step needs no message, and it sends
+  nothing.
+- An additional action permits a `FIN-WAIT-1` endpoint whose queue
+  starts with `FIN` followed by `ACKofFIN` to remove both messages, emit
+  `ACKofFIN`, and enter `TIME-WAIT`.
+
+Each "emits" above appends the message to the remote peer's queue.
 
 One aggregate action groups user commands. A second aggregate action groups
-ordinary protocol reactions. A third aggregate action groups the note-three
-reset behavior. `Next` is their disjunction.
+ordinary protocol reactions. A third aggregate action groups reset behavior. `Next` is their disjunction.
 
 The finite wrapper's `O3` action constraint forbids further
 active opens, passive opens, or sends; the one active open is represented by
@@ -71,10 +91,11 @@ active opens, passive opens, or sends; the one active open is represented by
 
 ## Faults
 
-There are no Byzantine or crash failures. Reset behavior is explicit: an
-endpoint with a control block may send `RST` and enter `TIME-WAIT`, while an
-endpoint receiving `RST` consumes it and nondeterministically moves to
-`LISTEN` or `CLOSED`. The model intentionally abstracts from TCP sequence
+There are no Byzantine or crash failures. Reset behavior is explicit. In any
+state, an endpoint whose `V3` entry is `TRUE` may send `RST` and enter
+`TIME-WAIT`. In any state, an endpoint whose queue starts with `RST` may
+remove it and nondeterministically enter `LISTEN` or `CLOSED`. Both reset
+transitions leave `V3` unchanged. The model intentionally abstracts from sequence
 numbers and the concrete two-MSL timer.
 
 ## Fairness

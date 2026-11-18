@@ -18,6 +18,62 @@ reference.
 control map for section-destructor and worker processes.
 `V3` is each worker's selected operation id or empty.
 
+Use these exact record shapes:
+
+- A section identifier is a record with the single field `"SectionId"`. The
+  field holds a number from 1 to `SectionCount`.
+- An operation identifier is a record with the single field `"Operation"`.
+  The field holds a number from 1 to `OperationCount`.
+- A thread identifier is a record with the single field `"Thread"`. The field
+  holds a number from 1 to `ThreadCount`.
+- The empty identifier is a record with the single field `"Empty"`, which
+  holds `TRUE`.
+- A value is a record with fields `"Section"` and `"Operation"`. The
+  `"Section"` field holds a section identifier or the empty identifier. The
+  `"Operation"` field holds an operation identifier or the empty identifier.
+  The empty value has the empty identifier in both fields.
+- A reference is a record with fields `"SoftReference"` and
+  `"HardReference"`. Each field holds a value. The empty reference has the
+  empty value in both fields.
+- `V2` maps each section identifier to a record with fields `"Complete"` (the
+  Boolean completion flag) and `"Reference"` (the section reference).
+- `V1` maps each operation identifier to a record with fields `"Section"`
+  (the section identifier), `"Thread"` (the owning thread identifier), and
+  `"Reference"` (the operation reference). An empty operation has the empty
+  identifier in `"Section"` and `"Thread"` and the empty reference in
+  `"Reference"`.
+- `V4` maps each thread identifier to a record with the single field
+  `"Reference"` (the thread-local reference).
+- `V3` maps each thread identifier to an operation identifier or the empty
+  identifier.
+- `V5` maps each section identifier and each thread identifier to a control
+  label string.
+
+A section process uses these labels:
+
+- `"SectionDestructor"`: wait until no operation names the section, then mark
+  it complete.
+- `"SectionRemoveThreadReferences"`: clear one thread-local reference into
+  the section in each step. When none remains, clear the section reference.
+- `"SectionEnd"`: assert that no hard reference remains.
+- `"Done"`: the process is finished.
+
+A worker process uses these labels:
+
+- `"ThreadLoop"`: the worker loop. Starting an operation selects it and goes
+  to `"ThreadRefreshOperation"`.
+- `"ThreadRefreshOperation"`: compare the local soft value with the section
+  soft value.
+- `"ThreadRefreshConvertOperationToHardReference"`: convert one same-thread
+  operation in each step.
+- `"ThreadRefreshUpdateThreadLocal"`: copy the section reference to the local
+  state.
+- `"ThreadRefreshUpdateOperation"`: the operation-refresh update.
+- `"ThreadWriteOperation"`: the operation write.
+- `"ThreadWriteUpdateSection"`: the publication step.
+- `"ThreadEnd"`: the worker-end step.
+- `"Done"`: the process is finished.
+
 Initially every section is incomplete with an empty reference, every operation
 is empty, every thread reference and selected operation is empty, section
 processes begin destruction, and worker processes begin their loop.

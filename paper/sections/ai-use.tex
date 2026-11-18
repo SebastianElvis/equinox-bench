@@ -5,17 +5,15 @@
 \section*{AI use statement}
 \label{sec:ai-use}
 
-We used generative AI tools for three tasks in this work.
+We used generative AI tools in this work.
 First, AI agents drafted the natural-language prompts of the benchmark tasks from public source documentation.
 Second, AI agents wrote and refactored parts of the harness code and the analysis code.
 Third, AI agents drafted and edited parts of this paper.
-
-We did not use generative AI tools to develop the acceptance test, to formulate the research questions, to design the experiments, or to interpret the results.
+AI agents also reviewed the evaluator, planned repair experiments, and analysed the results.
 The AI agents did not write or modify the imported specifications that define the scoring reference.
-We generated no synthetic data: every task comes from a public, human-written specification.
+Every task derives from a published specification.
 
-We reviewed all AI-assisted work.
-A curator reviewed each prompt draft against its source mapping.
-Appendix~\ref{sec:limitations} states what that review does and does not establish.
-Automated tests and human review cover the harness code, and every number in this paper comes from an audited record set rather than from a language model.
+Automated checks validate the prompt records, task packages, and evaluator behaviour.
+The paper derives its numbers from audited result records.
+Appendix~\ref{sec:limitations} states the limits of the prompt review and evaluation.
 We take responsibility for the final content of this work, including the text, the claims, and the released artefacts.

@@ -1,24 +1,20 @@
 \section{Discussion and conclusion}
 \label{sec:discussion}
 
-This paper presents EQUINOX, a benchmark of \TaskCount{} natural-language-to-TLA+ tasks derived from published executable specifications.
-A private evaluator accepts an output only when it satisfies bounded trace equivalence with the hidden reference.
-Three conclusions follow from the study.
+EQUINOX evaluates natural-language-to-TLA+ formalisation by bounded trace equivalence with a hidden published specification.
 
 \paragraph{Execution is necessary but not sufficient for successful formalisation.}
-Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, but only \EquivalenceRate\% satisfy bounded trace equivalence.
-Most executable, nontrivial outputs still omit required behaviour and allow extra behaviour.
-Execution-only checks therefore overstate semantic success.
 A benchmark or training loop needs a direct behaviour comparison to measure semantic equivalence.
 Future evaluations can add larger finite scopes, refinement mappings for hidden state, and liveness checks.
 
 \paragraph{Different agents solve similar sets of tasks.}
-At least one agent solves \UnionPassTasks{} tasks, and all five agents solve \TasksSolvedByFiveAgents{} of these tasks.
-The agents have overlapping pass@3 intervals and solve largely the same tasks.
-These results do not support a clear capability ranking between the agents.
-The never-solved tasks also expose more state and actions, but these task features vary together.
+Claude Code + Opus 5 has the highest observed pass@3.
+We run no significance test between agents.
+The never-solved tasks have more observable variables.
+Other task features also vary.
 
-\paragraph{More attempts rarely resolve modelling errors.}
+\paragraph{Further attempts test failure persistence.}
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
-Among the \RQThreeEquivalenceRuns{} outputs that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} allow extra behaviour.
-This result shows a capability gap for frontier AI agents in protocol formalisation.
+This result applies to one agent and the remaining eligible failures.
+The revised campaign records higher success.
+The remaining failures do not isolate agent capability.

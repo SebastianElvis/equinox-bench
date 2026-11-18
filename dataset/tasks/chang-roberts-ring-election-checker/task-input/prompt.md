@@ -4,16 +4,18 @@
 
 Model a nonempty unidirectional ring of `N` nodes. Node positions are numbered
 from 1 through `N`; the successor of the last position is position 1. The
-checker assigns each node a distinct natural-number identity. Any subset of
+checker assigns each node the identity equal to its position. Any subset of
 nodes may initiate the election.
 
 ## State
 
-For every node, record whether it is an initiator and an election state from
-candidate, lost, or won. Record a control location for each node and a set of
-identity messages waiting at each node. Initially every inbox is empty,
-initiators are candidates, non-initiators have lost, and every node is at its
-initial send location.
+`V1` maps each node position to a Boolean that says whether the node is an
+initiator. `V4` maps each node position to its election state: `"cand"`
+(candidate), `"lost"`, or `"won"`. `V3` maps each node position to its control
+location: `"n0"` before the initial send step and `"n1"` after it. `V2` maps
+each node position to its set of waiting identity messages. Initially every
+inbox is empty, initiators are candidates, non-initiators have lost, and every
+node is at its initial send location.
 
 ## Communication
 

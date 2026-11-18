@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Dijkstra's first mutual-exclusion algorithm over finite process set
+Model a classic shared-variable mutual-exclusion algorithm over finite process set
 `Proc`. The official liveness checker uses three processes. Processes
 coordinate with Boolean intent arrays `V1` and `V2` and shared favored process
 `V3`.
@@ -23,17 +23,32 @@ consistent, with arbitrary interleaving between control locations.
 
 ## Transitions
 
-- At "Li0", a process lowers `V1[self]`. At "Li1", a nonfavored process
-  enters contention. A favored process enters the competitor scan.
-- At "Li2", a process restores `V2[self]`. The four steps from "Li3a"
-  through "Li3d" sample `V3`, check the sampled process's `V1`, possibly
-  select the current process as favored, and retry.
-- At "Li4a", a process lowers `V2[self]` and initializes the competitor set.
-  At "Li4b", it removes competitors in arbitrary order. It retries if it
-  finds a lowered `V2` flag. It enters "cs" after a complete clear scan.
-- At "cs", a process proceeds to cleanup. The "Li5" and "Li6" steps restore
-  `V2[self]` and `V1[self]`. The "ncs" step returns to "Li0". One
-  per-process action combines these steps. `Next` interleaves all processes.
+Each step below is one atomic step of one process. Each step changes only the
+named values and `V4[self]`.
+
+- At "Li0", a process sets `V1[self]` to false and moves to "Li1".
+- At "Li1", a process whose identity differs from `V3` moves to "Li2". A
+  process equal to `V3` moves to "Li4a".
+- At "Li2", a process sets `V2[self]` to true and moves to `"Li3a"`.
+- At `"Li3a"`, a process copies `V3` into `V5[self]` and moves to `"Li3b"`.
+- At `"Li3b"`, a process reads `V1[V5[self]]`. It moves to `"Li3c"` if that
+  flag is true. It moves to `"Li3d"` if that flag is false.
+- At `"Li3c"`, a process sets `V3` to itself and moves to `"Li3d"`.
+- At `"Li3d"`, a process moves to "Li1".
+- At "Li4a", a process sets `V2[self]` to false, sets `V5[self]` to the set of
+  all other processes, and moves to "Li4b".
+- At "Li4b", when `V5[self]` is not empty, one step removes exactly one
+  competitor `j`, in arbitrary order, from `V5[self]`. If `V2[j]` is true, the
+  process stays at "Li4b". If `V2[j]` is false, the process moves to "Li1",
+  and `j` stays removed from `V5[self]`.
+- At "Li4b", when `V5[self]` is empty, a separate step moves the process to
+  "cs". This step does not change `V5[self]`.
+- At "cs", a process moves to "Li5".
+- At "Li5", a process sets `V2[self]` to true and moves to "Li6".
+- At "Li6", a process sets `V1[self]` to true and moves to "ncs".
+- At "ncs", a process moves to "Li0".
+- One per-process action combines these steps. `Next` interleaves all
+  processes.
 
 ## Faults
 

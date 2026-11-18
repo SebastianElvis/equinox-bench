@@ -9,8 +9,9 @@ manager and abort notifications from resource managers.
 
 ## State
 
-`V2` maps each resource manager to working, prepared, committed, or aborted.
-`V4` records the transaction manager as initial, committed, or aborted. `V3`
+`V2` maps each resource manager to `"working"`, `"prepared"`, `"committed"`,
+or `"aborted"`. `V4` records the transaction manager as `"init"` (initial),
+`"committed"`, or `"aborted"`. `V3`
 is the set of resource managers whose prepared notifications the manager has
 received. `V1` is the set of all messages ever sent. Initially all resource
 managers are working, the transaction manager is initial, `V3` is empty, and
@@ -19,7 +20,12 @@ no messages have been sent.
 ## Communication
 
 Messages are either a prepared notification naming its resource manager, or a
-global commit/abort decision. The message set is append-only. Receipt is not a
+global commit/abort decision. Each message in `V1` is a record. Its field
+`"type"` holds the message type. A prepared notification has the fields
+`"type"` and `"rm"`: `"type"` is `"Prepared"` and `"rm"` holds the resource
+manager that sent it. A commit decision has only the field `"type"`, with the
+value `"Commit"`. An abort decision has only the field `"type"`, with the
+value `"Abort"`. The message set is append-only. Receipt is not a
 separate channel action: a receive transition is enabled whenever the
 corresponding message is already in the set. This safety abstraction permits
 messages to be ignored or received repeatedly.

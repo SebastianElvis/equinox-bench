@@ -14,13 +14,25 @@ consenter, `V2` stores its highest accepted round, `V3` stores the
 value accepted in that round, and `V1` says whether that accepted offer
 was primed. Initially the message set is empty, every last round is minus one,
 every last value is an absent-value marker outside `Values`, and every primed
-flag is false.
+flag is false. The finite configuration sets the absent-value marker to the
+string `"none"`.
 
 ## Communication
 
 An offer carries a value, round, and primed flag. An answer carries the
 consenter identity and repeats the accepted offer's value, round, and primed
 flag. Sending adds a new record to `V4`; messages are never removed.
+
+Each message in `V4` is a record. Its `"type"` field is `"Offer"` for an offer
+and `"Answer"` for an answer.
+
+- An `"Offer"` message has the fields `"type"`, `"val"`, `"round"`, and
+  `"primed"`. These fields hold the offered value, the round, and the primed
+  flag.
+- An `"Answer"` message has the fields `"type"`, `"cons"`, `"lastVal"`,
+  `"lastRound"`, and `"lastPrimed"`. The `"cons"` field holds the answering
+  consenter. The other fields repeat the `"val"`, `"round"`, and `"primed"`
+  fields of the accepted offer.
 
 A quorum-answer set contains one answer from each consenter in one quorum.
 When selecting a successor, consider answers in the greatest observed round.

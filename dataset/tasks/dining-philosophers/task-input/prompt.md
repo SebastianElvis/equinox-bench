@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the Chandy-Misra dining-philosophers solution on a ring of `NP` positive
+Model the dining-philosophers solution on a ring of `NP` positive
 numbered philosophers and forks.
 
 ## State

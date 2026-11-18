@@ -11,14 +11,32 @@ distinct from values, operation names, and `MISSING`.
 
 `V2` is a total map from keys to values or `MISSING`. `O2` is exactly the
 set of literal strings `{"get", "insert", "delete", "update"}`, and `V3`
-ranges over `O2` or `NIL`; `V1` holds one key or a key/value pair; `V4` is
-a value, status, missing, or nil; and `V5` is `"ready"` or `"working"`.
-Initially every key is missing and no operation is active.
+ranges over `O2` or `NIL`. `V4` is a value, `"ok"`, `"error"`, `MISSING`, or
+`NIL`, and `V5` is `"ready"` or `"working"`.
+
+`V1` holds the request arguments as a tuple. A get or delete request for key
+`k` sets `V1` to the one-element tuple `<<k>>`. An insert or update request
+for key `k` and value `v` sets `V1` to the two-element tuple `<<k, v>>`.
+Before the first request, `V1` is `NIL`.
+
+Initially every key is missing, `V3`, `V1`, and `V4` are `NIL`, and `V5` is
+`"ready"`.
+
+`O3(key)` is true when the key maps to a value. `O1(key)` is true when the
+key maps to `MISSING`.
 
 ## Shared-memory interaction
 
 Only one request is in flight. Each operation consists of a request transition
 followed by its matching response transition.
+
+Every request transition is enabled only when `V5` is `"ready"`. It sets `V3`
+to its operation name, sets `V1` to its arguments, sets `V4` to `NIL`, sets
+`V5` to `"working"`, and keeps `V2`. Every response transition reads the key
+and value from `V1`, sets `V5` to `"ready"`, and keeps `V3` and `V1`. A
+response transition is enabled when `V3` names its operation. Only the insert
+response also requires `V5` to be `"working"`. So the get, update, and delete
+responses stay enabled after they return ready, until the next request.
 
 ## Transitions
 

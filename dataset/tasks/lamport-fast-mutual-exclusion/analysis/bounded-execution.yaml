@@ -1,6 +1,6 @@
 inputs:
   source_record_sha256: fa1743e533078787a22711183392787492321691df0872543dbdaaaf0da59d87
-  interface_sha256: 52737fbf332ae9dceb38ea0b7bf2beacdb44b744ba6ad2d60180845074184ddd
+  interface_sha256: 27a3849d05065fb1ad1812d4901e471ee883a85d022f66ce9a2f4ca1ee264914
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
@@ -19,11 +19,11 @@ executions:
   states_found: 2729079
   distinct_states: 724274
   action_counts:
+    Init: 1
+    Request: 299011
+    ReceiveRequest: 811133
+    ReceiveAck: 751401
     Enter: 89142
     Exit: 44571
-    Init: 1
-    ReceiveAck: 751401
     ReceiveRelease: 733820
-    ReceiveRequest: 811133
-    Request: 299011
 interface_result: passed

@@ -18,6 +18,7 @@ from . import (
     calibrate_reference_candidates,
     derive_behavior_contract,
     derive_interface,
+    observable_encoding,
     refresh_bounded_execution,
 )
 
@@ -31,6 +32,7 @@ COMMANDS = (
     ("anonymize-interface", anonymize_scored_interface),
     ("calibrate-references", calibrate_reference_candidates),
     ("calibrate-controls", calibrate_behavior_controls),
+    ("observable-encoding", observable_encoding),
 )
 
 

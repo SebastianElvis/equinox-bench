@@ -210,6 +210,7 @@ def test_rq3_repeat_macros_use_the_result_counts() -> None:
         r"\newcommand{\RQThreeExtraBehaviorFailures}{70}",
         r"\newcommand{\RQThreeRequiredBehaviorFailures}{30}",
         r"\newcommand{\RQThreeExtraBehaviorOnlyRuns}{40}",
+        r"\newcommand{\RQThreeBothBehaviorFailures}{30}",
         r"\newcommand{\RQThreeInvalidSubmissions}{6}",
         r"\newcommand{\RQThreeBuildFailures}{20}",
         r"\newcommand{\RQThreeExecutionFailures}{10}",

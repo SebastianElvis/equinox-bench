@@ -23,13 +23,22 @@ read/write history of transaction `t`. `V6` maps every process to its control
 state. `V3`, `V8`, `V2`, `V1`, and `V7` map each resource to its bounded loop
 counter, vote set, commit set, abort set, and integer local state.
 
-Transaction-manager control values are "INIT", "WAIT", "ABORT", "COMMIT", and
-"Done". Resource-manager control values are "TR_INIT", "READY", "STEP", and
-"Done".
+Transaction-manager control values are `"INIT"`, `"WAIT"`, `"ABORT"`,
+`"COMMIT"`, and `"Done"`. Resource-manager control values are `"TR_INIT"`,
+`"READY"`, `"STEP"`, and `"Done"`. Initially every transaction manager is at
+`"INIT"` and every resource manager is at `"TR_INIT"`.
 
-Messages use these exact type strings: `VoteRequest`, `VoteCommit`,
-`VoteAbort`, `GlobalCommit`, and `GlobalAbort`. Vote replies also identify the
-resource manager.
+Each message in `V4` is a record. Its field `"id"` holds the transaction,
+and its field `"type"` holds the message type. Messages use these exact type
+strings: `"VoteRequest"`, `"VoteCommit"`, `"VoteAbort"`, `"GlobalCommit"`,
+and `"GlobalAbort"`. A vote request and a global result have only the fields
+`"id"` and `"type"`. A vote reply (`"VoteCommit"` or `"VoteAbort"`) also has
+the field `"rm"`, which holds the resource manager that voted.
+
+Each element of a `V5[t]` sequence is a record with fields `"op"`, `"key"`,
+and `"value"`. The field `"op"` is `"read"` for a read and `"write"` for a
+write. The field `"key"` holds the resource, and the field `"value"` holds the
+integer read or written.
 
 Initially the message set is empty, each operation history is empty, every
 resource loop counter is five, all resource vote and result sets are empty,
@@ -59,21 +68,35 @@ transaction-manager action chooses between these four steps.
 
 ### Resource managers
 
-At its initial loop control state, a resource manager either skips the current
-loop iteration or handles a vote request from a transaction not yet voted on.
-It may send a commit vote and move to "READY". It may instead send an abort
-vote, record the abort, and move to "STEP". When its loop count is below zero,
-it moves to `Done`.
+At `"TR_INIT"`, the enabled steps of a resource manager depend on its loop
+counter in `V3`.
+
+When its loop counter is at least zero, a resource manager has two choices.
+The skip step only moves the resource manager from `"TR_INIT"` to `"STEP"`.
+The skip step changes no other variable. The vote step chooses a
+transaction that is not in the vote set of the resource. A vote request for
+that transaction must be in `V4`. The vote step adds the transaction to the
+vote set of the resource. It then either sends a commit vote and moves to
+`"READY"`, or sends an abort vote, adds the transaction to the abort set of
+the resource, and moves to `"STEP"`.
+
+When its loop counter is below zero, the only step at `"TR_INIT"` moves the
+resource manager to `Done`. This step changes no other variable.
 
 At "READY", a resource manager handles a global result for one voted
-transaction. A global commit records the transaction as committed. It appends
-a read of the resource's current value and then a write of the next value to
-that transaction's operation history. It also increments the resource state.
-A global abort records the transaction as aborted. Both cases move to "STEP".
+transaction. A global commit step chooses a transaction in the vote set but
+not in the commit set of the resource. A global commit message for that
+transaction must be in `V4`. The step adds the transaction to the commit set.
+It appends a read of the resource's current value and then a write of the
+next value to that transaction's operation history. It also increments the
+resource state. A global abort step chooses a transaction in the vote set
+but not in the abort set of the resource. A global abort message for that
+transaction must be in `V4`. The step adds the transaction to the abort set.
+Both cases move to "STEP". Neither case adds a message.
 
-At "STEP", a resource manager decreases its loop counter and returns to its
-initial loop control state. One resource-manager action chooses between these
-three steps.
+At "STEP", a resource manager decreases its loop counter by one and returns
+to `"TR_INIT"`. One resource-manager action chooses between these three
+control states.
 
 A terminal action permits stuttering after every process is done. `Next`
 chooses a transaction-manager action, a resource-manager action, or this

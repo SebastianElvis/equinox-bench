@@ -19,6 +19,18 @@ nonfaulty. Participants are undecided with unsent votes and all forwarding
 entries not-sent. The coordinator is undecided with no requests, votes, or
 broadcasts.
 
+Each participant entry of `V2` is a record with fields `"vote"`, `"alive"`,
+`"decision"`, `"faulty"`, `"voteSent"`, and `"forward"`. `"vote"` is `yes` or
+`no`. `"alive"`, `"faulty"`, and `"voteSent"` are Booleans. `"voteSent"` is
+true after the participant sends its vote. `"decision"` is `undecided`,
+`commit`, or `abort`. `"forward"` maps each participant to `notsent`,
+`commit`, or `abort`; its entry for the participant itself is the
+predecision slot. `V1` is a record with fields `"request"`, `"vote"`,
+`"broadcast"`, `"decision"`, `"alive"`, and `"faulty"`. `"request"` maps each
+participant to a Boolean. `"vote"` maps each participant to `waiting`, `yes`,
+or `no`. `"broadcast"` maps each participant to `commit`, `abort`, or
+`notsent`.
+
 ## Communication
 
 Requests, votes, and coordinator decisions are represented by sender/receiver

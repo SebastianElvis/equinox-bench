@@ -23,9 +23,36 @@ operations, whether an owner clear or cross-side decrement reached zero.
 queued slots. `V8` is the budget and `V11` is the ordered reclaim
 history.
 
-Initially no bits are set, the count is zero, the owner and alive flags are
-true, threads are idle, local state and holding sets are empty, budgets equal
-`MaxOps`, and no reclaim occurred.
+The helper operators and value shapes are as follows:
+
+- `O13` is the set of word indices, the integers from 0 through
+  `NumWords - 1`. `O1` is the set of bit positions in a word, the integers
+  from 0 through `BitsPerWord - 1`.
+- `O10` is the set of all slots. Each slot is a two-element tuple
+  `<<w, b>>`, where `w` is in `O13` and `b` is in `O1`.
+- `O12(s)` returns the word index of slot `s`, the first tuple element.
+  `O11(set, w)` returns the slots in `set` whose word index is `w`.
+  `O7(set)` returns the number of word indices that have at least one slot
+  in `set`.
+- `V7` is a set of slots.
+- `V2` is a record with exactly three fields. The field names are count,
+  owned, and alive. The count field is an integer. The owned field is the
+  owner bit, a Boolean. The alive field is a Boolean.
+- `V10` is a function from `Threads` to one control-location string from
+  `O8`.
+- `V6` is a function from `Threads` to a set of slots.
+- `V3` is a function from `Threads` to one slot or `Null`.
+- `V4` and `V5` are each a function from `Threads` to a Boolean.
+- `V9`, `V12`, and `V1` are each a function from `Threads` to a set of
+  slots.
+- `V8` is a function from `Threads` to an integer.
+- `V11` is a sequence of thread identifiers in reclaim order.
+
+Initially `V7` is the empty set, and `V2` has count zero, owned true, and
+alive true. Every thread is at `"idle"`. For every thread, `V6` is the
+empty set, `V3` is `Null`, and `V4` and `V5` are false. For every thread,
+the `V9`, `V12`, and `V1` sets are empty, and `V8` equals `MaxOps`. `V11` is
+the empty sequence.
 
 ## Shared-memory interaction
 
@@ -38,25 +65,68 @@ count.
 
 ## Transitions
 
-- `A5(t)`, `A4(t)`, and `A2(t)` snapshot, choose, and
-  compare-and-swap one owner allocation. CAS observes changes only within the
-  chosen word and retries on mismatch.
-- `A1(t)` separately increments the count if the claimed word was
-  empty in the saved snapshot. `A3(t)` consumes one operation budget.
-- `A10(t)` and `A11(t)` move an owner-held slot to its TLS
-  free list without changing bitmap accounting.
-- `A6(u)` transfers a slot from its holder into a nonowner's cross
-  batch; `A7(u)` returns the freer to idle.
-- `A8(u)` clears one queued bit. If its word becomes empty, it
-  decrements the count and records whether count reached zero while the owner
-  bit was clear. `A9(u)` sends that unique releaser to reclaim or
-  back to idle.
-- `A14(t)` may clear the owner bit from an idle, owner-marked,
-  zero-count chunk. `A12(t)` performs the same atomic owner-bit clear
-  after the owner's budget is exhausted. Both capture whether the atomic
-  result reached zero. `A13(t)` proceeds to reclaim only for that
-  captured result, otherwise exits.
-- `A15(t)` appends the reclaimer, marks the chunk dead, and exits.
+Each action names its thread. Each action changes only the variables that
+its description names. Each action requires the stated `V10` label for its
+thread and sets the stated new label. Actions `A1` to `A5`, `A10` to `A14`
+require that the thread is `OwnerThread`. Actions `A6` to `A9` require that
+the thread is not `OwnerThread`. `A15` applies to any thread.
+
+Allocation:
+
+- `A5(t)` requires `"idle"`, `V8[t] > 0`, and `V2.alive`. It copies `V7`
+  into `V6[t]` and sets `"alloc_read"`.
+- `A4(t)` requires `"alloc_read"`. If some slot is not in `V6[t]`, it sets
+  `V3[t]` to one such slot and sets `"alloc_pick"`. If every slot is in
+  `V6[t]`, it sets `"idle"` and leaves `V3[t]` unchanged.
+- `A2(t)` requires `"alloc_pick"`. Let `w` be the word of `V3[t]`. The
+  compare-and-swap succeeds when the slots of word `w` in `V7` equal the
+  slots of word `w` in `V6[t]`, and `V3[t]` is not in `V7`. Changes in other
+  words do not matter. On success, it adds `V3[t]` to `V7` and to `V9[t]`,
+  and it sets `"alloc_bump"`. On failure, it sets `"alloc_read"` and keeps
+  `V6[t]` and `V3[t]` unchanged. The next `A4(t)` therefore chooses again
+  from the slots not in the old `V6[t]`.
+- `A1(t)` requires `"alloc_bump"`. It increments `V2.count` by one if word
+  `w` of `V3[t]` has no slot in `V6[t]`. Otherwise it leaves `V2` unchanged.
+  It sets `"alloc_done"`.
+- `A3(t)` requires `"alloc_done"`. It decrements `V8[t]` by one, resets
+  `V3[t]` to `Null`, and sets `"idle"`.
+
+Frees:
+
+- `A10(t)` requires `"idle"`. It adds to `V12[t]` one slot that is in
+  `V9[t]` and not in `V12[t]`. The slot also stays in `V9[t]`. It sets
+  `"free_owner_push"`.
+- `A11(t)` requires `"free_owner_push"` and only sets `"idle"`.
+- `A6(u)` requires `"idle"`. It chooses another thread `t` and a slot that is
+  in `V9[t]`, not in `V12[t]`, and not in `V1[u]`. It removes the slot from
+  `V9[t]`, adds the slot to `V1[u]`, and sets `"free_cross_enq"`.
+- `A7(u)` requires `"free_cross_enq"` and only sets `"idle"`.
+- `A8(u)` requires `"idle"`. It chooses a slot in `V1[u]` that is also in
+  `V7`. It removes the slot from `V7` and from `V1[u]`, stores the slot in
+  `V3[u]`, and sets `"flush_check_rel"`. If the word of the slot becomes
+  empty in `V7`, it decrements `V2.count` by one. It then sets `V5[u]` to
+  true exactly when the new count is zero and the owned field of `V2` is
+  false. If the
+  word does not become empty, it leaves `V2` unchanged and sets `V5[u]` to
+  false.
+- `A9(u)` requires `"flush_check_rel"`. It sets `"reclaim"` if `V5[u]` is
+  true, and `"idle"` otherwise. It resets `V3[u]` to `Null`.
+
+Owner release, exit, and reclaim:
+
+- `A14(t)` requires `"idle"`, a true owned field in `V2`, and
+  `V2.count = 0`. It sets the owned field of `V2` to false. It sets `V4[t]` to whether `V2.count` is zero at this
+  step. It sets `"owner_exit_check"`.
+- `A12(t)` requires `"idle"`, `V8[t] = 0`, and a true owned field in `V2`. It performs the
+  same atomic owner-bit clear. It sets `V4[t]` to whether `V2.count` is zero
+  at this step, and it sets `"owner_exit_check"`.
+- `A13(t)` requires `"owner_exit_check"`. It sets `"reclaim"` if `V4[t]` is
+  true, and `"exited"` otherwise.
+- `A15(t)` requires `"reclaim"`. It appends `t` to `V11`, sets `V2.alive` to
+  false, and sets `"exited"`.
+
+No action ever sets the labels `"alloc_cas"`, `"flush_cas"`, or
+`"owner_exit_and"`. These labels appear only in `O8`.
 
 ## Faults
 

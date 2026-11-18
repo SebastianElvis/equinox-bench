@@ -2,7 +2,7 @@
 
 ## Model
 
-Model Lamport's atomic bakery algorithm for `N` processes using safe-register
+Model an atomic mutual-exclusion algorithm for `N` processes using safe-register
 behavior. Process identities are 1 through `N`. `MaxNat` bounds naturals only
 in the checker wrapper. The state constraint bounds every ticket below it.
 
@@ -11,8 +11,21 @@ in the checker wrapper. The state constraint bounds every ticket below it.
 `V3` is each process's ticket and `V1` says it is choosing. `V5` is the
 control location. Per-process locals are `V6`, the set still to inspect;
 `V2`, the largest observed ticket; and `V4`, the currently inspected process.
-Initially tickets and flags are zero/false, locals are empty or zero, and all
-processes are noncritical.
+Initially tickets and flags are zero/false, `V6` is empty, `V2` is zero, `V4`
+is 1, and all processes are noncritical.
+
+`V5` maps each process to one of nine control labels. `"ncs"` is the
+noncritical control. `"e1"` is the arbitrary flag writes before the flag
+settles to true. `"e2"` is the ticket scan that computes the maximum. `"e3"`
+is the arbitrary ticket writes before the ticket settles. `"e4"` is the
+arbitrary flag writes before the flag settles to false. `"w1"` selects
+another process and waits for its choosing flag to clear. `"w2"` waits for
+that process's ticket to be zero or for lexicographic priority. `"cs"` is the
+critical section. `"exit"` is the arbitrary ticket writes before the ticket
+settles to zero. The step at `"ncs"` only moves the process to `"e1"`. The
+critical step moves the process from `"cs"` to `"exit"`, and the final exit
+write returns it to `"ncs"`. When the scan or wait set is empty, `"e2"` moves
+to `"e3"` and `"w1"` moves to `"cs"`.
 
 ## Shared-memory interaction
 

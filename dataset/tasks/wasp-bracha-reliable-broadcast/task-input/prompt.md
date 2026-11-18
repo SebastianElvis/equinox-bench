@@ -21,7 +21,10 @@ which is outside `Value`.
 `V5` maps every correct node to a Boolean. `V4` maps every correct
 node to either a value or `O10`. `V3` is a set of message records. Each
 message has a type in `PROPOSE`, `ECHO`, or `READY`, a source in `O1`, and a
-value in `Value`.
+value in `Value`. Each message is a record with exactly the fields `"t"`,
+`"src"`, and `"v"`. The `"t"` field holds the type as one of the strings
+`"PROPOSE"`, `"ECHO"`, and `"READY"`. The `"src"` field holds the source node,
+and the `"v"` field holds the value.
 
 Initially, predicates are chosen independently, every correct output is
 `O10`, and `V3` contains every possible message of every type and value

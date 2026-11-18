@@ -5,6 +5,9 @@
 Model processes `Proc` connected by directed relation `nbrs`, with
 distinguished `root` and non-process sentinel `NoPrnt`.
 
+`O1` is the finite relation `{<<1, 2>>, <<1, 3>>}`. The finite configuration
+replaces `nbrs` with this relation.
+
 ## State
 
 `V2` maps each process to a process or `NoPrnt`; `V3` maps processes to
@@ -15,19 +18,26 @@ exists.
 ## Communication
 
 Messages are persistent ordered pairs, at most one per directed link. The
+message from process `i` to process `k` is the pair `<<i, k>>`, with the
+sender first. The
 root may initiate sending; another process may send only after acquiring a
 parent.
 
 ## Transitions
 
-A send-permission helper takes two processes. It tests their adjacency and
-whether the first process is the root or has a parent. A send action takes one
-process and chooses an eligible unused link. A parent-update action takes two
-processes and assigns the second process as the first process's parent. A
-parent-report action takes one process and raises `V3` for it after parent
-acquisition. For two selected processes, `Next` prioritizes the parent-update
-action when a non-root parentless process has the other process's message.
-Otherwise, it permits the send action, the parent-report action, or stuttering.
+A send-permission helper takes two processes `i` and `k`. It tests that
+`<<i, k>>` is in `nbrs` and that `i` is the root or has a parent. A send
+action takes one process `i`. It chooses a process `k` such that the helper
+permits the send and `<<i, k>>` is not in `V1`, and it adds `<<i, k>>` to
+`V1`. A parent-update action takes two processes and assigns the second
+process as the first process's parent. A parent-report action takes one
+process that has a parent and whose `V3` entry is false, and it sets that
+entry to true. Each action changes only the variable that it names.
+
+`Next` selects two processes `i` and `j`. If `i` is not the root, `i` has no
+parent, and `<<j, i>>` is in `V1`, then `Next` performs only the
+parent-update action for `i` and `j`. Otherwise, it permits the send action
+for `i`, the parent-report action for `i`, or stuttering.
 
 ## Faults
 

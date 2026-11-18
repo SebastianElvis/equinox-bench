@@ -1,45 +1,44 @@
 {
-  "agent_behavior_insight_runs": 1378,
+  "agent_behavior_insight_runs": 1380,
   "compatible_evaluator_images": [
     {
-      "evaluator_image": "tla-agent-bench:local@sha256:61ff8de2d0dd9e663f03020179d749e84e24fa4101b692810185526eb0e11659",
-      "evaluator_source_commit": "b6ad7e8c2731311600ab82ebcadc5a61ddb36dfb"
+      "evaluator_image": "tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07",
+      "evaluator_source_commit": "d7a11de8b010b9e62a01eba8dd326ffe7d5d2f1f"
     }
   ],
-  "complete_model_task_groups": 458,
-  "complete_process_traces": 1380,
+  "complete_model_task_groups": 460,
+  "complete_process_traces": 1379,
   "configuration_count": 4,
   "docker_scoring_smoke": "pass",
-  "eligible_runs": 1378,
+  "eligible_runs": 1380,
   "eligible_runs_per_configuration": {
-    "claude-opus-5": 344,
+    "claude-opus-5": 345,
     "claude-sonnet-5": 345,
     "gpt-5.6-sol": 345,
-    "gpt-5.6-terra": 344
+    "gpt-5.6-terra": 345
   },
-  "evaluator_image": "tla-agent-bench:local@sha256:7321cadf284de86727ad7e69c62423f6387d1c3a44f43e2a31eeb84e477f3273",
-  "evaluator_infrastructure_errors": 2,
-  "evaluator_source_commit": "9f149c37e94c34ba904cb208465512cdf2f8899a",
+  "evaluator_image": "tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e",
+  "evaluator_infrastructure_errors": 0,
+  "evaluator_source_commit": "727ba2d846d488302ce63716e698239e051dabe3",
   "evidence_digests": {
-    "agent_behavior_insights": "sha256:2306c4a323f62496f9fdf0f80944e3e2806dbf85fc28d01fb501e251151fd862",
-    "agent_process": "sha256:45e36a79478a55863aba871acf4a6baf2fd1c7a725c1f70d7d403f06d80452c9",
-    "agent_submissions": "sha256:bc1b3e9102f9721ae5f780cbe1fa8d15f5e2c3947c2de6786caa4541daca5fd3",
-    "generation_checkpoint": "sha256:3b616d6e52bdd9dc4901021a8010c66bb84f9f9530143fb2d2187d5c0e78a2c0",
-    "generation_retries": "sha256:ed722fd8404a4cfadef6e6ca76d71a565572e4f0d71f9c42a4210929917e2721",
-    "negative_controls": "sha256:423c7db4e67574504363a518d8a033296f23fb7e6ad4a352b637559840f7cbb0",
-    "positive_controls": "sha256:1ce9cb2d76171d2bab9fe4a6389469cb096c5f1b68c775bb170aa6cef12ed370",
-    "public_runs": "sha256:bf65c0c51d82caf42f2a053f9712dfc38caec60ae3f61683b6ffaf3e3d7a2440",
-    "summary": "sha256:074057dcbbedaf0e50ca281c2255f4cc946edf47bdbdecc3136e1de820f36dcc",
-    "task_findings": "sha256:025404b883ca0323ab69c695013acb801e7afd0abff49225675edd4210d24191",
+    "agent_behavior_insights": "sha256:2b923955473b754ba5787da73146650d504e1bbfa5e13acc1e7ddadcccb95204",
+    "agent_process": "sha256:09ae6bea31dd1ca410f18f236e61b7a3b16bd7a05c225da8a83308b8917e91b7",
+    "agent_submissions": "sha256:e63436d5e898843cc23ccb2804b158542785fe9c77b4d496073898462429dc5f",
+    "generation_checkpoint": "sha256:1c554f1ee0c5446ecf0ac2a6c866c1e0af3701517066a6b480b1ef78ba2297fc",
+    "generation_retries": "sha256:938a06756974e5f236416da93d2da6271ef0db7efc297a8cc3417649b413cde8",
+    "negative_controls": "sha256:17d1ba85c6f36ac4924948a21bb7a5395a380b2a4dec0b0336aa4c040e08c755",
+    "positive_controls": "sha256:b091afee3cbfb0efbee891fe44f018f456fdb9dc6ca62853126dbbd3e86a29f2",
+    "public_runs": "sha256:3393fb036fb5423029f713b1aa76085b7a9955c469da6a8a08349e22ced9e7bb",
+    "summary": "sha256:4ef8f30670b0c949e82394da9cdb32f92d2b94a8cda9753e179f4839d929be45",
+    "task_findings": "sha256:125f5558c41da5d923009d961260935e164618c63532c586edf9b17e0c2f763e",
     "task_set": "sha256:ad3a642c1b46d17a38b712226d623c626074871ae46e4c8d10bf91b8b1d7b37e"
   },
-  "excluded_process_traces": 0,
+  "excluded_process_traces": 1,
   "expected_attempts_per_model_task": 3,
   "generation_records": 1380,
-  "generation_retries": 11069,
+  "generation_retries": 9,
   "generation_retry_categories": {
-    "missing_terminal_record": 45,
-    "provider_or_cli_error": 11024
+    "provider_or_cli_error": 9
   },
   "kind": "clean_evaluation_artifact_audit",
   "negative_control_tasks_covered": 115,
@@ -122,7 +121,7 @@
     "parallel-misra-reachability/omit_nonstuttering_behavior"
   ],
   "negative_controls_not_attempted": [],
-  "official_passes": 348,
+  "official_passes": 832,
   "positive_controls_attempted": 115,
   "positive_controls_failed": [
     "bookkeeper-ledger-recovery",
@@ -174,10 +173,10 @@
     "gpt-5.6-terra": 345
   },
   "schema_version": "1.1",
-  "scored_runs": 1325,
-  "submission_invalid_runs": 53,
+  "scored_runs": 1359,
+  "submission_invalid_runs": 21,
   "submissions_archived": 1380,
   "task_count": 115,
-  "trace_parse_errors": 0,
+  "trace_parse_errors": 2,
   "valid": true
 }

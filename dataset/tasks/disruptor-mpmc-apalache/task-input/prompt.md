@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a bounded Disruptor ring buffer with multiple producer threads
+Model a bounded ring buffer with multiple producer threads
 `Writers`, multiple multicast consumer threads `Readers`, `Size` slots, and
 at most `MaxPublished` claimed events. Producers publish their sequence number
 as the slot value. `NULL` is not a published value.

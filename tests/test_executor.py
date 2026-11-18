@@ -402,3 +402,37 @@ def test_repository_root_resolves_to_the_project_root() -> None:
 
     assert REPOSITORY == ROOT
     assert QUICK_REFERENCE.is_file()
+
+
+def test_claude_output_cap_marks_an_output_limited_attempt() -> None:
+    """A response over the provider output cap ends the attempt at a limit."""
+
+    tracker = ClaudeExecutor(model="claude-fable-5").new_tracker()
+    tracker.consume(
+        json.dumps(
+            {
+                "type": "result",
+                "is_error": True,
+                "api_error": "max_output_tokens",
+                "modelUsage": {"claude-fable-5": {"outputTokens": 64000}},
+            }
+        )
+    )
+
+    assert tracker.output_limited
+    assert not tracker.completed
+
+
+def test_opencode_length_stop_marks_an_output_limited_attempt() -> None:
+    tracker = OpenCodeExecutor().new_tracker()
+    tracker.consume(
+        json.dumps(
+            {
+                "type": "step_finish",
+                "part": {"reason": "length", "tokens": {"output": 131072}},
+            }
+        )
+    )
+
+    assert tracker.output_limited
+    assert tracker.failed

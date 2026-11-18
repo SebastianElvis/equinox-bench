@@ -42,6 +42,7 @@ from .stages import (
 LIMIT_TERMINATIONS = {
     "token_limit",
     "tool_call_limit",
+    "output_token_limit",
     "wall_time",
     "wall_time_limit",
 }

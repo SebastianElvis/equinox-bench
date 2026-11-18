@@ -34,6 +34,8 @@ class ClaudeUsageTracker(UsageTracker):
         if event.get("type") == "result":
             self.completed = not bool(event.get("is_error", False))
             self.failed = not self.completed
+            if event.get("api_error") == "max_output_tokens":
+                self.output_limited = True
             model_usage = event.get("modelUsage", {}).get(self.model, {})
             if model_usage:
                 self.tokens = sum(

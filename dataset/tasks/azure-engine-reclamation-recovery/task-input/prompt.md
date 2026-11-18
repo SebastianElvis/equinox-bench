@@ -11,8 +11,11 @@ finite sets. `MaxTxn` bounds commits, `MaxSnapshots` bounds live readers, and
 
 `V7` maps each key to an address or `NONE`; `V1` is the commit counter.
 `V8` contains published reader records and `V6` contains
-not-yet-published reader records. Each record has a distinct reader identity,
-captured transaction, and captured root view. `V5` holds retired,
+not-yet-published reader records. Each record in `V8` and `V6` is a record
+with fields `"rid"`, `"txn"`, and `"view"`. The `"rid"` field holds a distinct
+reader identity from `Reader`. The `"txn"` field holds the value of `V1` when
+the reader registers. The `"view"` field holds a copy of the `V7` mapping when
+the reader registers. `V5` holds retired,
 still-pinned addresses. `V3` and `V2` partition allocator addresses.
 `V9` holds fresh addresses reserved by writes that fail before commit.
 `V4` identifies the state immediately following recovery.

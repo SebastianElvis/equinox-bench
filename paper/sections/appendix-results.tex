@@ -44,7 +44,8 @@ OpenCode + GLM-5.3 & \GLMRuns & \GLMInvalid &
 }
 \end{table}
 
-The five intervals overlap, so this sample does not separate the agents.
+The five intervals overlap.
+This overlap is not a test of equal performance.
 The five agents record \OfficialPasses{} equivalence passes from \CampaignRuns{} attempts.
 Codex + GPT-5.6 Sol produces \SolEfficiency{} such passes per million recorded tokens.
 Codex + GPT-5.6 Terra produces \TerraEfficiency{}.
@@ -55,7 +56,7 @@ Provider token records use different reporting conventions.
 
 \paragraph{Check survival.}
 Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main evaluation stages.
-The behaviour checks cause the largest measured loss.
+The behaviour checks reject outputs that pass the execution checks.
 
 \begin{table}[H]
 \centering
@@ -168,12 +169,11 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 \paragraph{Potential contamination.}
 Every source is public, so the benchmark reports potential contamination instead of claiming that the tasks are contamination-free.
 Table~\ref{tab:rq2-exposure} splits the tasks by source group and by interface size.
-Pass@3 pooled over the five agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a gap of \SourceExposureGap{} points.
-Interface size gives a larger gap of \InterfaceSizeGap{} points.
+Pass@3 pooled over the five agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a difference of \SourceExposureGap{} percentage points.
+The interface-size difference is \InterfaceSizeGap{} percentage points.
 The example-repository tasks also tend to have smaller interfaces, so the two features are related.
 The last four rows compare source groups within each interface-size group.
-Within these groups, the source gap falls from \SmallExposureGap{} points for small tasks to \LargeExposureGap{} points for large tasks.
-The interface-size gap is larger than the source-group gap.
+Within these groups, the source-group difference is \SmallExposureGap{} percentage points for small interfaces and \LargeExposureGap{} percentage points for large interfaces.
 This task set cannot isolate the two effects.
 % source: paper/records/clean-evaluation-runs.json; src/data_analysis/macros.py
 
@@ -248,10 +248,13 @@ The record reports evaluator errors separately.
 
 \paragraph{Confirmation experiment.}
 Before the confirmation experiment, we build a submission directly from each published specification.
-We include a task only if the evaluator accepts this submission with the fixed evaluator image and limits.
+We include a task only if both behaviour checks accept this control at the declared TLC limits.
+The confirmation experiment includes every eligible zero-pass task after the prompt revisions.
+The matrix reuses 100 generations whose task inputs and generation settings do not change.
+The campaign generates 10 new confirmation attempts before scoring the complete matrix.
 Table~\ref{tab:rq3-repeat} reports the two baseline groups of the confirmation experiment.
 The stable-check group contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
-The mixed-check group contains \RQThreeMixedGateTasks{} tasks with different baseline rejecting checks.
+The mixed-check group contains \RQThreeMixedGateTasks{} task with different baseline rejecting checks.
 
 \begin{table}[H]
 \centering
@@ -276,16 +279,16 @@ Both counts require at least two failed confirmation attempts.
 Across both groups, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
 
 Across both groups, \RQThreeEquivalenceRuns{} attempts reach both behaviour checks.
-Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeRequiredBehaviorFailures{} also fail the required-behaviour check.
+Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeBothBehaviorFailures{} of these also fail the required-behaviour check.
 
 The fixed plan records each task package digest.
-The public confirmation rows lack a verifiable task digest for \RQThreeUnverifiedTaskDigests{} attempts.
-The result record reports this count instead of assuming that each row contains a digest.
+The \RQThreeUnverifiedTaskDigests{} invalid submissions have no scored task digest.
+The record counts these submissions as failed attempts.
 
 \subsection{Record status}
 
-The released record contains the public source commit and the raw-result commit.
-It contains the complete process, retry, control, analysis, and audit records for the four Codex and Claude Code agents.
-The OpenCode + GLM-5.3 record contains the complete public run matrix and generation checkpoint.
+The released records contain evaluator image digests and source revisions.
+The records contain the complete process, retry, control, analysis, and audit records for the four Codex and Claude Code agents.
+The OpenCode + GLM-5.3 record contains the complete public run matrix, generation checkpoint, and retry records.
 The paper analysis validates the five run matrices together.
 The separate RQ3 result record contains the hashes of the fixed plan, the baseline record, and the confirmation record.

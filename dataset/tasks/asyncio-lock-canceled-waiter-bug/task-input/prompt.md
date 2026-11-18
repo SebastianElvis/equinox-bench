@@ -2,7 +2,7 @@
 
 ## Model
 
-Model the historical Python asyncio lock variant in which cancellation is
+Model the historical asynchronous lock variant in which cancellation is
 restricted to tasks already waiting for the lock. A canceled waiter remains
 in the ordered waiter sequence, reproducing the documented stale-waiter
 deadlock.
@@ -16,9 +16,10 @@ lock is unlocked, and `V3` is empty.
 
 ## Shared-memory interaction
 
-A running task acquires immediately only if no task is marked for wakeup, the
-waiter sequence is empty, and the lock is unlocked. Otherwise it becomes
-waiting and is appended to the sequence.
+While any task is marked for wakeup, no running task can attempt to acquire.
+Otherwise, a running task acquires immediately when the waiter sequence is
+empty and the lock is unlocked. If either condition fails, it becomes waiting
+and is appended to the sequence.
 
 Release unlocks and completes the holder. It marks the first noncanceled
 waiter for wakeup when one exists but does not remove waiter entries. The

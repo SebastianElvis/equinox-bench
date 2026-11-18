@@ -15,20 +15,30 @@ transaction and `V0` is the initial value.
 Expose `V4`, `V1`, `V5`, `V7`, `V2`, `V9`, `V8`, `V6`, and
 `V3`.
 
-`V4[t]` is one of `-`, `s`, `r`, `w`, `c`, or `a`. `V1[t]` is empty, an
-object, or an object-value pair. `V5[t]` is a value or the exact result atom
-`Ok`, `Busy`, or `Err`. `V7` identifies the transaction of the most recent
-visible operation.
+`V4[t]` is one of the strings `"-"`, `"s"`, `"r"`, `"w"`, `"c"`, or `"a"`.
+`V1[t]` is the empty tuple `<<>>`, an object, or a two-element tuple
+`<<obj, val>>` with the object first. `V5[t]` is a value or the exact result
+constant `Ok`, `Busy`, or `Err`. `V7` is the transaction of the most recent
+transaction action.
 
-`V2[obj]` is a set of version records with fields `val` and "tr". `V9[t]` is
-the set of transactions visible to transaction `t`. `V8[t]` is one of
-`Unstarted`, `Open`, `Committed`, or `Aborted`. `V6[t]` is a natural logical
-identifier or a distinguished absent-identifier value. `V3` records
+`V2[obj]` is a set of version records. Each version record has exactly two
+fields: `val` holds the written value, and "tr" holds the writing
+transaction. `V9[t]` is
+the set of transactions visible to transaction `t`. `V8[t]` is one of the
+constants `Unstarted`, `Open`, `Committed`, or `Aborted`. `V6[t]` is a
+natural logical identifier or the absent identifier. The given configuration
+assigns a model value to the name None. Declare or define that name, and use
+that model value as the absent identifier. `V3` is the set of
 transactions found in dependency cycles.
 
-Initially every object has the version written by `T0` with value `V0`.
-`T0` is committed with identifier zero. Other transactions are unstarted,
-have no identifier, and see no transactions.
+Initially every object has exactly one version. Its `val` field is `V0`,
+and its "tr" field is `T0`.
+`V8` maps `T0` to `Committed` and every other transaction to `Unstarted`.
+`V6` maps `T0` to zero and every other transaction to the absent
+identifier. `V4` maps every
+transaction to `"-"`. `V1` maps every transaction to `<<>>`. `V5` maps every
+transaction to `Ok`. `V7` is `T0`. `V3` is empty. `V9` maps every
+transaction, `T0` included, to the empty set.
 
 ## Shared-memory interaction
 
@@ -38,32 +48,72 @@ no messages.
 
 ## Transitions
 
-A start action takes a transaction. It starts an unstarted transaction,
-assigns one more than the current maximum identifier, and takes a snapshot
-that contains all currently committed transactions plus itself.
+Every transaction action below sets `V7` to its transaction `t`. Each action
+changes only the variables that its description names. No action other than
+write-end changes `V2`.
 
-A read-start action takes a transaction and an object. It starts a read when
-the transaction is open and has no busy operation. A version-selection helper
-takes an object and a visibility set. It chooses the visible version with the
-largest transaction identifier. A read action returns that version's value. A
-read-end action finishes the read only with that value.
+A start action takes a transaction. It requires `V8[t] = Unstarted`. It sets
+`V8[t]` to `Open` and sets `V6[t]` to one more than the greatest identifier
+other than the absent identifier. It sets `V9[t]` to the set of all `Committed`
+transactions plus `t`. It sets `V4[t]` to `"s"`, `V1[t]` to `<<>>`, and
+`V5[t]` to `Ok`.
 
-A write-start action takes a transaction, an object, and a value. A write-end
-action takes the same parameters. It completes the write only when there is no
-active writer and no committed concurrent write conflict for the object. It
-replaces any earlier version from the same transaction.
+A transaction has a busy operation when its `V5` entry is `Busy`.
 
-A write-abort action takes a transaction and an object. It aborts a busy write
-if a committed concurrent write conflict exists or the transaction is marked
-deadlocked. A transaction-abort action aborts an open transaction with no busy
-operation. A commit action commits an open transaction with no busy operation.
+A read-start action takes a transaction and an object. It requires an open
+transaction with no busy operation. It sets `V4[t]` to `"r"`, `V1[t]` to the
+object, and `V5[t]` to `Busy`. A version-selection helper takes an object and
+a visibility set. It chooses the version of the object whose transaction is
+in the set and has the largest identifier. A read action returns the value of
+the version that the helper selects for the object and `V9[t]`. A read-end
+action takes a transaction, an object, and a value. It requires
+`V4[t] = "r"`, `V5[t] = Busy`, and `V1[t]` equal to the object. The value
+must equal the read result. It sets `V5[t]` to that value and leaves `V4[t]`
+and `V1[t]` unchanged.
+
+A write-start action takes a transaction, an object, and a value. It requires
+an open transaction with no busy operation. It sets `V4[t]` to `"w"`, `V1[t]`
+to `<<obj, val>>`, and `V5[t]` to `Busy`.
+
+An active writer of an object is an `Open` transaction that already has a
+version of that object in `V2`. Two transactions are concurrent when neither
+is in the `V9` set of the other. A committed concurrent write conflict for
+`t` and an object exists when another `Committed` transaction, concurrent
+with `t`, has a version of that object in `V2`.
+
+A write-end action takes the same parameters as write-start. It requires
+`V4[t] = "w"`, `V5[t] = Busy`, and `V1[t] = <<obj, val>>`. It also requires
+that no transaction other than `t` is an active writer of the object, and
+that no committed concurrent write conflict exists for `t` and the object. It
+removes every earlier version of the object from `t`. It adds a version whose
+`val` field is the value and whose "tr" field is `t`. It sets `V5[t]` to `Ok` and leaves `V4[t]` and
+`V1[t]` unchanged.
+
+A write-abort action takes a transaction and an object. The object can be any
+object, not only the object of the busy write. It requires `V4[t] = "w"` and
+`V5[t] = Busy`. It also requires a committed concurrent write conflict for
+`t` and that object, or `t` in `V3`. It sets `V8[t]` to `Aborted`, `V4[t]` to
+`"a"`, `V1[t]` to `<<>>`, and `V5[t]` to `Err`.
+
+A transaction-abort action requires an open transaction with no busy
+operation. It sets `V8[t]` to `Aborted`, `V4[t]` to `"a"`, `V1[t]` to `<<>>`,
+and `V5[t]` to `Ok`.
+
+A commit action requires an open transaction with no busy operation. It sets
+`V8[t]` to `Committed`, `V4[t]` to `"c"`, `V1[t]` to `<<>>`, and `V5[t]` to
+`Ok`.
+
+Both abort actions and the commit action leave `V2`, `V9`, `V6`, and `V3`
+unchanged. Thus the versions of an aborted transaction stay in `V2`.
 
 ## Deadlock and completion
 
-The dependency relation contains a directed edge from a transaction with a
-busy write to a different open transaction that already has an active write
-to the same object. A deadlock-detection action finds dependency-cycle members
-that were not recorded before and adds them to `V3`.
+The dependency relation contains a directed edge from a transaction `Ti` to a
+different transaction `Tj` when `Ti` is `Open` with `V4[Ti] = "w"` and
+`V5[Ti] = Busy`, and `Tj` is an active writer of the object in `V1[Ti]`. A
+deadlock-detection action computes the transactions that lie on a cycle of
+the dependency relation. It is enabled only when one of them is not in `V3`.
+It adds all of them to `V3` and changes no other variable.
 
 The completion predicate says that every transaction is committed or aborted.
 The termination action stutters when that predicate holds. `Next` chooses any

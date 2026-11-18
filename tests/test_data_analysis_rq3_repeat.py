@@ -385,3 +385,66 @@ def test_results_reject_an_incomplete_confirmation() -> None:
             baseline_sha256="baseline",
             confirmation_sha256="confirmation",
         )
+
+
+def test_plan_cli_selects_tasks_with_a_passing_positive_control(
+    tmp_path: Path,
+) -> None:
+    from data_analysis.cli import main
+
+    baseline = tmp_path / "baseline.json"
+    baseline.write_text(json.dumps(_baseline()), encoding="utf-8")
+    controls = tmp_path / "controls.json"
+    controls.write_text(
+        json.dumps(
+            {
+                "records": [
+                    {"task": "stable-a", "behavior_pass": True},
+                    {"task": "stable-b", "behavior_pass": None},
+                    {"task": "mixed", "behavior_pass": True},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    for task in ("stable-a", "stable-b", "mixed"):
+        (tmp_path / "dataset/tasks" / task).mkdir(parents=True)
+        (tmp_path / "dataset/tasks" / task / "prompt.md").write_text(task)
+    output = tmp_path / "plan.json"
+
+    assert (
+        main(
+            [
+                "rq3-plan",
+                "--baseline", str(baseline),
+                "--positive-controls", str(controls),
+                "--dataset-root", str(tmp_path / "dataset"),
+                "--stable-tasks", "1",
+                "--mixed-tasks", "1",
+                "--output", str(output),
+            ]
+        )
+        == 0
+    )
+    plan = json.loads(output.read_text(encoding="utf-8"))
+    assert plan["task_ids"] == ["mixed", "stable-a"]
+    assert plan["eligibility"]["positive_control"] == "behavior_pass"
+    assert set(plan["confirmation_task_digests"]) == {"mixed", "stable-a"}
+
+
+def test_plan_pins_an_explicit_cli_version_over_a_mixed_baseline() -> None:
+    baseline = _baseline()
+    for index, row in enumerate(baseline["runs"]):
+        row["cli_version"] = f"codex-cli 0.{index % 2}"
+
+    with pytest.raises(ValueError, match="multiple cli_version"):
+        plan_rq3_repeat(
+            baseline, baseline_sha256="b", stable_tasks=2, mixed_tasks=1,
+            confirmation_attempts=3, selection_seed=7,
+        )
+    plan = plan_rq3_repeat(
+        baseline, baseline_sha256="b", stable_tasks=2, mixed_tasks=1,
+        confirmation_attempts=3, selection_seed=7, cli_version="codex-cli 9",
+    )
+
+    assert plan["configuration"]["cli_version"] == "codex-cli 9"

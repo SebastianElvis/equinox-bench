@@ -149,6 +149,24 @@ def _rq3_plan(args: argparse.Namespace) -> int:
             task_id: directory_digest(args.dataset_root / "tasks" / task_id)
             for task_id in eligible_task_ids
         }
+    eligibility = None
+    if args.positive_controls is not None:
+        # A task is eligible when its source-derived control passes both
+        # behaviour checks, so the evaluator can accept a correct submission.
+        controls = load_record(args.positive_controls)
+        eligible_task_ids = {
+            str(record["task"])
+            for record in controls["records"]
+            if record.get("behavior_pass") is True
+        }
+        eligibility = {
+            "positive_control": "behavior_pass",
+            "reference_calibration_sha256": sha256_file(args.positive_controls),
+        }
+        task_digests = {
+            task_id: directory_digest(args.dataset_root / "tasks" / task_id)
+            for task_id in eligible_task_ids
+        }
     plan = plan_rq3_repeat(
         baseline,
         baseline_sha256=sha256_file(args.baseline),
@@ -159,9 +177,11 @@ def _rq3_plan(args: argparse.Namespace) -> int:
         selection_seed=args.selection_seed,
         eligible_task_ids=eligible_task_ids,
         dataset_metadata_sha256=metadata_sha256,
+        eligibility=eligibility,
         confirmation_task_digests=task_digests,
         confirmation_evaluator_image=args.evaluator_image,
         confirmation_evaluator_version=args.evaluator_version,
+        cli_version=args.cli_version,
     )
     _write_json(args.output, plan)
     return 0
@@ -353,9 +373,18 @@ def _parser() -> argparse.ArgumentParser:
     rq3_plan.add_argument("--confirmation-attempts", type=int, default=10)
     rq3_plan.add_argument("--selection-seed", type=int, default=20260821)
     rq3_plan.add_argument("--dataset-metadata", type=Path)
+    rq3_plan.add_argument(
+        "--positive-controls",
+        type=Path,
+        help="select only tasks whose positive control passes",
+    )
     rq3_plan.add_argument("--dataset-root", type=Path, default=Path("dataset"))
     rq3_plan.add_argument("--evaluator-image")
     rq3_plan.add_argument("--evaluator-version")
+    rq3_plan.add_argument(
+        "--cli-version",
+        help="pin the confirmation CLI version when the baseline mixes versions",
+    )
     rq3_plan.set_defaults(run=_rq3_plan)
 
     rq3_results = sub.add_parser(

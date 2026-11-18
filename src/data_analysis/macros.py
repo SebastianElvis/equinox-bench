@@ -54,7 +54,13 @@ PREREQUISITE_STAGE = 3
 #: The executor uses the first three names. The public record reader also
 #: accepts ``wall_time`` as the old spelling of ``wall_time_limit``.
 GENERATION_LIMIT_TERMINATIONS = frozenset(
-    {"token_limit", "tool_call_limit", "wall_time", "wall_time_limit"}
+    {
+        "token_limit",
+        "tool_call_limit",
+        "wall_time",
+        "wall_time_limit",
+        "output_token_limit",
+    }
 )
 
 
@@ -71,7 +77,53 @@ RECORD_INPUTS = {
     "positive_controls": "reference-calibration.json",
     "negative_controls": "behavior-control-calibration.json",
     "rq3_repeat": "rq3-repeat-results.json",
+    "encoding_audit": "../../dataset/observable-encoding-audit.json",
 }
+
+#: The August prompt audit that bound each audited prompt to its hash.
+PROMPT_AUDIT = Path(__file__).resolve().parents[2] / "dataset/equinox-prompt-audit.yaml"
+
+
+def _encoding_macros(record: dict[str, Any]) -> list[str]:
+    """Return the observable-encoding release-check counts.
+
+    A task passes when the check finds no unstated alias role, string value,
+    or record field. The revised count reads the prompt audit, which keeps the
+    earlier digest of each revised prompt.
+    """
+
+    import yaml
+
+    rows = [
+        _mapping(row, "encoding record")
+        for row in _list(record.get("records"), "encoding_audit.records")
+    ]
+    audit = yaml.safe_load(PROMPT_AUDIT.read_text(encoding="utf-8"))
+    revised = len(_mapping(audit.get("revised_after_encoding_check"), "revised prompts"))
+
+    def gaps(row: dict[str, Any]) -> int:
+        return (
+            len(row.get("unnamed_aliases") or [])
+            + len(row.get("unstated_literals") or {})
+            + len(row.get("unstated_fields") or {})
+        )
+
+    return [
+        _macro("EncodingCheckedTasks", len(rows)),
+        _macro(
+            "EncodingEnumeratedTasks",
+            sum(row.get("graph") == "complete" for row in rows),
+        ),
+        _macro(
+            "EncodingSourceTextTasks",
+            sum(row.get("graph") == "source_text" for row in rows),
+        ),
+        _macro(
+            "EncodingOpenTasks",
+            sum(gaps(row) > 0 and row.get("graph") == "complete" for row in rows),
+        ),
+        _macro("EncodingRevisedPrompts", revised),
+    ]
 
 
 def load_record(path: Path) -> dict[str, Any]:
@@ -191,6 +243,10 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
             outcomes.get("extra-behavior check fails", 0),
             "RQ3 overall.outcome_class_counts",
         ),
+        "RQThreeBothBehaviorFailures": _integer(
+            outcomes.get("both behavior checks fail", 0),
+            "RQ3 overall.outcome_class_counts",
+        ),
         "RQThreeInvalidSubmissions": _integer(
             outcomes.get("invalid submission", 0),
             "RQ3 overall.outcome_class_counts",
@@ -244,7 +300,8 @@ def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
         or values["RQThreeRequiredBehaviorFailures"]
         > values["RQThreeEquivalenceRuns"]
         or values["RQThreeExtraBehaviorOnlyRuns"]
-        > values["RQThreeExtraBehaviorFailures"]
+        + values["RQThreeBothBehaviorFailures"]
+        != values["RQThreeExtraBehaviorFailures"]
     ):
         raise ValueError("an RQ3 equivalence count exceeds its denominator")
     if values["RQThreeIdenticalOutcomeTasks"] > values["RQThreeTasks"]:
@@ -462,6 +519,7 @@ def generate(
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
     rq3_repeat: dict[str, Any],
+    encoding_audit: dict[str, Any] | None = None,
     preview: bool = False,
 ) -> str:
     """Return a validated LaTe macro file.
@@ -1480,5 +1538,7 @@ def generate(
     )
 
     lines.extend(_rq3_repeat_macros(rq3_repeat))
+    if encoding_audit is not None:
+        lines.extend(_encoding_macros(encoding_audit))
 
     return "\n".join(lines) + "\n"

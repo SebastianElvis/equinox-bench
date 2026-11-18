@@ -9,12 +9,18 @@ abstract initial value from the broadcaster.
 
 ## State
 
-Record the current set of correct processes, the number that have crashed,
-each process's control state, each process's received echo set, and the global
-set of echo messages sent by processes while correct. Initially every process
-is correct, the crash count is zero, no echo has been sent or received, and
-each process independently starts with or without the initial value. Also
-provide a restricted initialization in which every process starts without it.
+`V1` is the current set of correct processes. `V2` is the number of processes
+that have crashed. `V3` maps each process to its control state. The control
+state is one of four strings: `"V0"` (started without the initial value and
+has not accepted), `"V1"` (started with the initial value and has not
+accepted), `"AC"` (accepted), or `"CR"` (crashed). These strings are values;
+they are not the variables. An echo message is a pair of the sender process
+and the string `"ECHO"`. `V4` maps each process to its received echo set. `V5`
+is the global set of echo messages sent by processes while correct. Initially
+every process is correct, the crash count is zero, no echo has been sent or
+received, and each process independently starts with or without the initial
+value. Also provide a restricted initialization in which every process starts
+without it.
 
 ## Communication
 
