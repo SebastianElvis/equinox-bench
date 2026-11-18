@@ -97,4 +97,3 @@ def parse_dot_graph(content: str) -> RawGraph:
         initial=tuple(sorted(initial, key=int)),
         edges=tuple(sorted(set(edges), key=lambda item: (int(item.source), item.action, int(item.target)))),
     )
-
