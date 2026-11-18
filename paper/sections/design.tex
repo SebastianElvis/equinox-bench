@@ -174,7 +174,6 @@ The agent therefore receives the required interface but not the original names o
 The hidden files contain the imported specification, a map from neutral names to original names, and the finite comparison settings.
 
 Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to draft prompts from source documentation, such as a README, a design document, or a paper.
-A human expert in distributed computing curates each prompt.
-The curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
+A curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
 One release check runs the reference at its finite configuration and confirms that the prompt states every alias role, string value, and record field that an observable variable can hold.
 The imported executable specification remains the reference solution.

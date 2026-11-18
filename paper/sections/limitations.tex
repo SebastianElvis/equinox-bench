@@ -12,24 +12,35 @@ A failure can also reflect an ambiguous description.
 \paragraph{Prompt sufficiency.}
 Two factors can cause a task failure, and this study does not separate them.
 The agent may lack the capability, or the prompt may underdetermine the protocol.
-The positive controls test the evaluator with a rewritten source, so they establish that a correct submission passes.
+The positive controls test the evaluator with rewritten sources.
 They do not establish that the prompt alone determines that submission.
 The observable-encoding check confirms that the prompt states every observable value, but it does not confirm that the prompt determines every transition.
 A curator reviews the prompt and its source mapping when no submission passes a task, but the paper reports no measured upper limit on task difficulty.
-An expert baseline or an oracle run that also reads the hidden source would bound this explanation.
+A baseline from human experts who read only the public inputs can test this explanation.
 We leave that measurement to future work, so every failure count in this paper is an upper bound on agent incapability.
 
 \paragraph{Prompt revision and rescoring.}
-The observable-encoding check and a review of value shapes found prompts that did not state every observable value, so we revised the prompts of \EncodingRevisedPrompts{} tasks.
+Checks of observable encodings, value shapes, transitions, and source identifiers found prompt defects, so we revised the prompts of \EncodingRevisedPrompts{} tasks.
 Every agent made new attempts on these tasks, and RQ3 selects its tasks from the new attempts.
-One evaluator image with the label binding scores every attempt again.
-On the 53 tasks with unchanged prompts, this image changes 30 of 795 verdicts for the same submissions.
+The evaluator images with the label binding score every attempt again.
+On the 37 tasks with unchanged prompts, these images change 30 of 555 verdicts for the same submissions.
 Of these, 29 change from fail to pass, because the spelling of a label no longer fails a submission.
 One changes from pass to fail, and an earlier evaluator repair, not the label binding, causes that change.
 The positive and negative control verdicts do not change.
 A second evaluator repair removes the model checker state files between the two behaviour comparisons.
 Without it, five attempts filled the temporary space of the scoring container, and the repaired image scores these attempts again.
-The new attempts use later Codex and OpenCode command-line versions, so the two sets of attempts also differ in agent software.
+The new attempts use later versions of Codex, Claude Code, and OpenCode.
+The two sets of attempts also differ in agent software.
+Earlier staged interfaces also include schema, prompt-version, and configuration metadata.
+Their observable names, signatures, and configuration files match the current contract.
+Three task adapters also lacked finite bounds that their pinned sources already define.
+We apply these source-defined bounds and generate new attempts for the affected tasks.
+Twelve prompts also exposed protocol names, source project names, or a citation.
+We remove these identifiers before the new attempts.
+Three public configurations also named hidden modules.
+We remove these names before the new attempts.
+The revised campaign records higher success.
+The submitted failure rates do not measure agent capability alone.
 
 \paragraph{Dataset and association scope.}
 Every source is public, so the benchmark cannot establish that a model did not see a reference during training.
@@ -39,7 +50,7 @@ The observed splits measure associations in this task set and do not identify ca
 \paragraph{Experimental scope.}
 The confirmation result applies to \RQThreeTasks{} tasks.
 Codex + GPT-5.6 Sol made three initial attempts on each task and passed none of them.
-For each task, the evaluator accepts a submission built directly from the published specification.
+For each task, both behaviour checks accept a control built from the published specification.
 The confirmation experiment uses one agent (Codex + GPT-5.6 Sol), one evaluator, and one set of limits.
 The run seed identifies an attempt.
 It does not control model sampling.
@@ -56,8 +67,9 @@ The pass@3 analysis retains all \PlannedAttemptGroups{} planned agent--task grou
 It records no success for an errored attempt.
 Thus, an evaluator error can lower pass@3, but it cannot shrink its \TaskCount{}-task denominator.
 The final records contain \EvaluatorErrors{} evaluator errors.
-A rerun could increase a rate.
 Positive and negative controls test both behaviour directions, and they cover about two thirds of the tasks.
+The calibration runs trusted source controls directly with TLC.
+The control records assess the two behaviour checks.
 Of \PositiveControlsBuilt{} positive controls, \PositiveControlsAssessed{} reach both behaviour checks, and all \PositiveControlsPassed{} pass.
 The calibration gives no comparison verdict for the other \PositiveControlsNoVerdict{} positive controls.
 The evaluator rejects all \NegativeControlsDecided{} decided negative controls and accepts \NegativeControlsAccepted{}.

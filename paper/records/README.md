@@ -31,6 +31,11 @@ attempt again with the scored profile, including its 8 TLC workers:
 were calibrated again and merged into the control records. The raw repository
 does not yet hold these local result roots.
 
+The repair campaign replaces nine Claude Code generations and three OpenCode generations.
+`clean-generation-retries.json` preserves the nine Claude Code attempts.
+`glm53/generation-retries.json` preserves the three OpenCode attempts.
+The final matrices include their eligible replacements.
+
 The archived run rows retain the historical `official_pass` and
 `budget_compliant` fields. Those derived fields applied a token rule that the
 experiment did not use. The paper analysis ignores those fields when a public

@@ -7,6 +7,8 @@ The run used OpenCode with `zai-coding-plan/glm-5.3` and high effort.
 The first campaign used OpenCode 1.18.15, and the new attempts used 1.18.20.
 It used 115 tasks and seeds 1, 2, and 3.
 All 345 generation attempts have a terminal eligible record.
+The retry record preserves three attempts that end with `agent_error`.
+The final matrix includes their eligible replacements.
 
 The archived accounting fields record 166 official passes.
 The paper derives success only from the five public checks.
@@ -37,6 +39,9 @@ The files have these SHA-256 digests:
   `bcd0ebc8e10030204572856c0a7f90bef32e9298ed9ba0f1941073f21ff79e43`
 - `eval-task-set.json`:
   `ad3a642c1b46d17a38b712226d623c626074871ae46e4c8d10bf91b8b1d7b37e`
+
+- `generation-retries.json`:
+  `65358f82cfbbd4b076b82217ad531e3ae5d65b0ae8c3e8fe5372b2370235b162`
 
 The raw result root remains private.
 

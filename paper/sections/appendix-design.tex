@@ -124,21 +124,25 @@ The source can include a README, a design document, or a paper.
 The author reviews the draft and records a source-to-sentence mapping for each prompt requirement.
 The author does not copy TLA+ text, comments, module identifiers, citations, protocol names, or distinctive source identifiers into the scored prompt.
 Generated aliases hide source names while preserving the observable contract.
-These checks establish prompt independence from the hidden specification.
+These checks reduce direct copying from the hidden specification.
 They cannot establish that a public source was absent from model training data.
 % source: docs/DATASET.md sections 1 and 5; docs/ARCHITECTURE.md
 
 A scored prompt uses nine sections: Model, State, Communication, Transitions, Faults, Fairness, Properties, Observable Interface, and Deliverables.
 Figure~\ref{fig:task-example} shows one evaluation task.
 The release check normalises identifiers, removes names and citations, and compares short prompt phrases with source documentation, papers, public specifications, and public TLA+ datasets.
-A curator performs this comparison manually.
+A curator performs this comparison.
 The observable-encoding check then reads every reachable observable value of the reference at the finite behaviour configuration.
 It reports each variable alias that the prompt does not describe, each string value that the prompt does not state, and each record field that the prompt does not name.
 A label that the interface names through an alias needs no spelling, because the evaluator binds the alias to the source value.
 The check enumerates the reachable states of \EncodingEnumeratedTasks{} of the \EncodingCheckedTasks{} evaluation tasks.
 For the other \EncodingSourceTextTasks{}, the state space exceeds the check budget, so the check bounds the values from the source text and a curator reviews each reported item.
 After this check, we revised the prompts of \EncodingRevisedPrompts{} tasks.
-The check does not read value shapes, so a curator also reviewed failed outputs and stated the shape of each observable value in six prompts: tuple or record, field names, function domains, and Boolean meaning.
+The check does not read value shapes.
+A curator also reviews failed outputs and states missing value shapes in the prompts: tuple or record, field names, function domains, and Boolean meaning.
+A later source review also found missing guards, state updates, and contradictory transition descriptions.
+We revise each confirmed defect against the pinned source before generating new attempts.
+This review does not prove that every remaining prompt determines the reference.
 Among the enumerated tasks, \EncodingOpenTasks{} still reports values: its observable value is a computed text, and its prompt states the exact text format with an example.
 
 \begin{figure}[H]
@@ -189,8 +193,8 @@ An agent output can therefore use a different internal representation without ch
 % src/tla_agent_bench/interface.py
 
 Every TLC invocation uses its declared timeout.
-The execution check uses the host worker setting.
-Each two-model behaviour comparison uses one TLC worker to avoid contention for local TLC resources.
+The scored profile uses eight TLC workers for execution and each behaviour comparison.
+The evaluator scores one submission at a time.
 The container launcher derives an outer deadline from the three declared TLC limits and a cleanup margin.
 The outer deadline cannot preempt an inner stage that remains within its deadline.
 
@@ -223,6 +227,7 @@ The root can be a minimal model-checking adapter, so the table reports both root
 \centering
 \caption{Task-package scale.
 Prompt statistics cover the 205 packages with a satisfied task definition.
+The word count splits UTF-8 prompt text on whitespace.
 Source statistics exclude separately licensed external modules.}
 \label{tab:dataset-scale}
 \footnotesize
@@ -234,7 +239,7 @@ Measure per package & Median & Maximum \\
 Root-module lines & 192 & 2{,}293 \\
 All primary-source lines & 360 & 4{,}467 \\
 Primary-source bytes & 14{,}876 & 218{,}918 \\
-Prompt words & 420 & 1{,}621 \\
+Prompt words & 484 & 3{,}353 \\
 \bottomrule
 \end{tabular}
 \end{table}

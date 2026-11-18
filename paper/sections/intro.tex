@@ -12,11 +12,7 @@ Engineering teams use TLA+ and TLC to find concurrency defects overlooked by tes
 However, writing these specifications requires substantial time and expertise.
 
 An AI agent can reduce this effort and make formal specification practical for more protocol designs.
-The domain also provides automated checks that can guide an agent's work.
-Recent work in formal mathematics shows that AI agents can produce machine-checked proofs.
-In these systems, a proof checker verifies every step.
-This feedback enables training against checker results instead of human labels.
-Such systems now reach olympiad-level performance \citep{trinh2024alphageometry,hubert2025alphaproof}.
+Automated proof checks guide AI training and support olympiad-level performance in formal mathematics \citep{trinh2024alphageometry,hubert2025alphaproof}.
 \citet{spencer2026tlaprover} apply this feedback loop to TLA+, with TLC as the reward signal and no learned reward model.
 The usefulness of an AI agent in this domain therefore depends on whether the checker accepts semantically correct specifications.
 
@@ -28,11 +24,9 @@ The limited pool of public TLA+ specifications creates a second concern: a model
 An evaluation must report how it handles that risk.
 
 \paragraph{The EQUINOX benchmark (\S\ref{sec:design-evaluation}).}
-A specification describes a set of behaviours, so it must contain the complete transition relation.
-One omitted action removes a required execution.
-One extra action allows behaviour that the protocol forbids.
-Any single run can miss either fault.
-An acceptance criterion must therefore check the complete transition relation rather than a sample of it.
+A specification can omit required behaviour or allow forbidden behaviour.
+A single run can miss either fault.
+The acceptance criterion must therefore compare the complete behaviour sets.
 
 EQUINOX addresses this gap by applying bounded trace equivalence, an established technique in autoformalisation~\citep{liu2025beq,poiroux2025autoformalization,thakur2025clever}, to natural-language-to-TLA+ evaluation (Figure~\ref{fig:architecture}).
 Let \Ssrc{} and \Sout{} be the behaviours of a hidden source specification and an agent output over the declared observable variables at one finite scope.
@@ -53,21 +47,13 @@ The dataset records source provenance and reports potential contamination instea
 \paragraph{Evaluation (\S\ref{sec:setup}).}
 We evaluate five agents, each with three attempts on each of the \TaskCount{} tasks.
 Each agent combines a model, an effort setting, and the software that runs the agent, so the study does not measure an isolated model.
-Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3, Codex + GPT-5.6 Terra, and Claude Code + Sonnet 5 to \OpusPassAtK\% for Claude Code + Opus 5.
-Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts only \EquivalenceRate\%.
+Pass@3 ranges from \TerraPassAtK\% for Codex + GPT-5.6 Terra to \OpusPassAtK\% for Claude Code + Opus 5.
+Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while \EquivalenceRate\% record an equivalence pass.
 Success also concentrates on a shared set: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
-Repeated attempts by one agent rarely solve the failed tasks.
+We also test further attempts by one agent on its remaining failed tasks.
 We run \RQThreeConfirmationAttempts{} new attempts with Codex + GPT-5.6 Sol on each selected task that it failed in the baseline experiment.
-The agent solves only \RQThreeRecoveredTasks{} task across these \RQThreeConfirmationRuns{} attempts.
+The agent solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} tasks across these \RQThreeConfirmationRuns{} attempts.
 These values describe the tested agents on this fixed benchmark and do not rank model families.
 We release all artefacts so that other researchers can reproduce and extend the study.
 
-\paragraph{Findings.}
-The results support three conclusions.
-First, execution is necessary but not sufficient for successful formalisation.
-An executable, nontrivial specification is weak evidence of a correct formalisation.
-Second, different agents solve similar sets of tasks.
-They succeed and fail on substantially overlapping task sets.
-Third, more attempts rarely resolve modelling errors.
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationAttempts{} further attempts per task.
-These findings show a capability gap for frontier AI agents in protocol formalisation.
+These findings do not separate agent limitations from remaining prompt defects.

@@ -10,8 +10,7 @@ EQUINOX compares the behaviours of the agent output and the hidden reference in 
 We evaluate five agents: Codex + GPT-5.6 Sol, Codex + GPT-5.6 Terra, Claude Code + Opus 5, Claude Code + Sonnet 5, and OpenCode + GLM-5.3.
 We report three results.
 First, execution is necessary but not sufficient for successful formalisation.
-Nontrivial execution accepts \MultipleStateRate\% of the \EligibleRuns{} eligible attempts, but only \EquivalenceRate\% satisfy bounded trace equivalence.
+Nontrivial execution accepts \MultipleStateRate\% of the \EligibleRuns{} eligible attempts, but \EquivalenceRate\% record an equivalence pass.
 Second, the agents solve similar sets of tasks: no agent solves \TasksSolvedByZeroAgents{} of \TaskCount{} tasks, while all five agents solve \TasksSolvedByFiveAgents{} tasks.
-Third, more attempts rarely resolve modelling errors.
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected failed tasks across \RQThreeConfirmationRuns{} further attempts.
-Together, these results show a capability gap for frontier AI agents in protocol formalisation.
+Third, Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected failed tasks across \RQThreeConfirmationRuns{} further attempts.
+The revised campaign records higher success.

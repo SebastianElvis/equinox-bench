@@ -8,7 +8,7 @@ Of these attempts, package validation rejects \InvalidSubmissions{} submissions,
 \subsubsection{RQ1 (Capability)}
 \label{sec:results-effectiveness}
 
-\textbf{End-to-end semantic success remains limited at pass@3.}
+\textbf{The agents solve most tasks at pass@3.}
 Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all five agents.
 
 \input{figures/rq1-results}
@@ -18,27 +18,30 @@ Codex + GPT-5.6 Terra solves \TerraSolved{} (\TerraPassAtK\%).
 Claude Code + Opus 5 solves \OpusSolved{} (\OpusPassAtK\%).
 Claude Code + Sonnet 5 solves \SonnetSolved{} (\SonnetPassAtK\%).
 OpenCode + GLM-5.3 solves \GLMSolved{} (\GLMPassAtK\%).
-The five 95\% Wilson intervals overlap, so this sample does not separate the agents (Table~\ref{tab:pass3}).
+Claude Code + Opus 5 has the highest observed pass@3.
+The five 95\% Wilson intervals overlap (Table~\ref{tab:pass3}).
+We report descriptive rates and run no significance test between agents.
 Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent.
 The analysis includes \TotalTokens{} recorded tokens, and Appendix~\ref{sec:appendix-rq1} gives the values.
 
-\textbf{The behaviour checks cause the largest measured loss.}
+\textbf{Execution does not establish equivalence.}
 G1 accepts \BuildSurvivors{} attempts.
 G2 and G3 accept \MultipleStateSurvivors{} executable, nontrivial outputs.
 G3 rejects \MultipleStateFailures{} attempts: every output that runs already reaches two or more states.
 Both behaviour checks pass for \EquivalencePasses{} attempts.
-Among the attempts that pass G1--G3, \BidirectionalMismatch{} both omit required behaviour and allow extra behaviour.
-Another \ExtraBehaviorOnly{} allow extra behaviour only, and \RequiredBehaviorOnly{} omit required behaviour only.
+Among the attempts that pass G1--G3, \BidirectionalMismatch{} fail both behaviour checks.
+Another \ExtraBehaviorOnly{} fail only the no-extra-behaviour check, and \RequiredBehaviorOnly{} fail only the required-behaviour check.
+These counts include resource limits.
 Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
-Most outputs that fail the behaviour checks fail both directions.
 Under independent check outcomes, we expect \ExpectedBidirectionalMismatch{} attempts to fail both checks.
 The observed count is \BidirectionalMismatch{}.
-A failing output therefore describes a different protocol, not a limited mismatch in one direction.
+This association describes the failed comparisons.
+It does not separate prompt defects from agent errors.
 
 \textbf{RQ1 answer.}
-Pass@3 ranges from \GLMPassAtK\% for OpenCode + GLM-5.3, Codex + GPT-5.6 Terra, and Claude Code + Sonnet 5 to \OpusPassAtK\% for Claude Code + Opus 5, with overlapping intervals.
-Most outputs that reach the behaviour checks do not match the hidden reference.
-A criterion that stops after nontrivial execution substantially overstates semantic success.
+Pass@3 ranges from \TerraPassAtK\% for Codex + GPT-5.6 Terra to \OpusPassAtK\% for Claude Code + Opus 5.
+Most outputs that reach the behaviour checks match the hidden reference.
+Execution alone still accepts \BehaviorDisagreements{} outputs that fail at least one behaviour check.
 
 \subsubsection{RQ2 (Task characteristics)}
 \label{sec:results-protocols}
@@ -73,21 +76,20 @@ No agent solves \NeverPassTasks{} tasks, and all five agents solve most of the s
 
 \input{figures/rq3-results}
 
-\textbf{Repeated attempts rarely solve the failed tasks.}
+\textbf{Further attempts test the remaining failures.}
 Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
 The confirmation experiment tests whether these failures persist across new attempts.
 Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation attempt.
 Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
 
-\textbf{Almost every output that reaches the behaviour checks allows extra behaviour.}
+\textbf{The behaviour checks identify the failed direction.}
 In the confirmation experiment, \RQThreeEquivalenceRuns{} attempts pass G1--G3 and reach the behaviour checks.
 The remaining attempts include \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
 Of the attempts that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
 Among these failures, \RQThreeBothBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
-This concentration identifies control of extra behaviour as the dominant measured weakness.
 Appendix~\ref{sec:appendix-rq3} reports these results by the stability of the first failed check in the baseline experiment.
 
 \textbf{RQ3 answer.}
-Repeated attempts rarely solve the failed tasks: the agent solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks with \RQThreeConfirmationAttempts{} new attempts per task.
-Sampling variance in this experiment therefore does not fully explain the measured limit.
+The agent solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks with \RQThreeConfirmationAttempts{} new attempts per task.
+The other \RQThreeRepeatedFailureTasks{} tasks remain unsolved in this experiment.
 This result applies only to this experiment and one agent.
