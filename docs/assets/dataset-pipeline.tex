@@ -39,7 +39,7 @@
 \node[heading] at (7.74,-0.14) {\badge{115} tasks};
 \node[data, text width=2.04cm, minimum height=1.40cm] (docs) at (7.74,-0.64)
   {natural language documents};
-\node[data, text width=2.04cm, minimum height=1.40cm] (mod) at (7.74,-2.12)
+\node[hidden, text width=2.04cm, minimum height=1.40cm] (mod) at (7.74,-2.12)
   {TLA+ module and configuration};
 
 % ---- the dataset ------------------------------------------------- %
@@ -63,7 +63,7 @@
 % The two arrows never cross, and no arrow runs from the module to the prompt.
 \draw[flow] (docs.east) -- (docs.east -| input.west)
   node[lbl, midway, above=2pt, text width=1.10cm] {write the prompt};
-\draw[flow] (mod.east) -- (mod.east -| hide.west)
+\draw[hidden flow] (mod.east) -- (mod.east -| hide.west)
   node[lbl, midway, below=2pt, text width=1.10cm] {pin the reference};
 \end{tikzpicture}
 \end{document}

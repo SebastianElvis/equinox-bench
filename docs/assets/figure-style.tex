@@ -14,9 +14,11 @@
 % One shape and one fill name one kind of element:
 %   zone fill, no outline        = a group: the dataset, the executor, the evaluator
 %   primary fill, no outline     = a component that does work
-%   white fill, ink outline      = a data item that the agent can read or write
-%   store fill, lock icon        = hidden evaluation data
-%   white fill, dashed outline   = an external source outside the benchmark
+%   pale blue fill, blue outline = a data item that the agent can read or write
+%   purple fill, purple outline  = hidden evaluation data; the lock repeats it
+%   purple group and arrows      = the evaluator side, which the agent never sees
+%   store fill                   = removed packages
+%   dashed blue outline          = an external source outside the benchmark
 %   accent arrow                 = the main flow; a badge numbers an ordered step
 %   ink arrow                    = a static relationship or a data read
 \usepackage[T1]{fontenc}
@@ -30,6 +32,17 @@
 \definecolor{primary}{HTML}{C6DBEF}
 \definecolor{store}{HTML}{D9D9D6}
 \definecolor{zone}{HTML}{EFF3FA}
+% A data item: a pale blue fill and a mid-blue outline.
+\definecolor{databg}{HTML}{F3F8FD}
+\definecolor{line}{HTML}{4292C6}
+% A count badge and a group heading.
+\definecolor{deep}{HTML}{08519C}
+% The second hue marks what the agent never sees: the ColorBrewer Purples
+% ramp. No chart uses purple, so it keeps one meaning across the paper.
+\definecolor{hline}{HTML}{6A51A3}
+\definecolor{hfill}{HTML}{CFCBE6}
+\definecolor{hzone}{HTML}{F4F2F9}
+\definecolor{hdeep}{HTML}{54278F}
 
 % A label such as "reference:" must not take sentence spacing after it.
 \frenchspacing
@@ -43,7 +56,7 @@
 \newcommand{\txt}{\fontsize{9.4}{11}\selectfont}
 \newcommand{\hd}[1]{{\fontsize{9.8}{11.4}\selectfont\bfseries #1\par}}
 % A count in a flat ink pill.
-\newcommand{\badge}[2][ink]{\tikz[baseline=(b.base)]\node[shape=rectangle,
+\newcommand{\badge}[2][deep]{\tikz[baseline=(b.base)]\node[shape=rectangle,
   draw=none, fill=#1, text width=, minimum width=0pt, minimum height=0pt,
   rounded corners=2pt, inner xsep=2.2pt, inner ysep=1.3pt, text=white,
   font=\fontsize{9.4}{9.6}\selectfont\bfseries] (b) {#2};}
@@ -51,18 +64,20 @@
 \tikzset{
   every node/.style={outer sep=0pt, text=ink, font=\txt},
   group/.style={fill=zone, draw=none, rounded corners=3pt, anchor=north west},
-  heading/.style={anchor=north west, inner sep=0pt,
+  heading/.style={anchor=north west, inner sep=0pt, text=deep,
     font=\fontsize{9.8}{11.4}\selectfont\bfseries},
   component/.style={fill=primary, draw=none, rounded corners=2pt,
     anchor=north west, align=left, inner xsep=4pt, inner ysep=3.5pt},
-  data/.style={fill=white, draw=ink, line width=0.6pt, rounded corners=2pt,
+  data/.style={fill=databg, draw=line, line width=0.7pt, rounded corners=2pt,
     anchor=north west, align=left, inner xsep=4pt, inner ysep=3.5pt},
-  hidden/.style={data, fill=store, draw=none},
+  hidden/.style={data, fill=hfill, draw=hline},
+  hidden group/.style={group, fill=hzone},
   external/.style={data, dashed, dash pattern=on 2.4pt off 1.6pt},
   lbl/.style={align=center, inner sep=1.5pt},
   relation/.style={draw=ink, line width=0.7pt, -{Stealth[length=4.2pt,width=3.4pt]}},
   both ways/.style={relation, {Stealth[length=4.2pt,width=3.4pt]}-{Stealth[length=4.2pt,width=3.4pt]}},
   flow/.style={relation, draw=accent, line width=0.9pt},
+  hidden flow/.style={relation, draw=hline, line width=0.9pt},
   step badge/.style={circle, fill=accent, text=white, inner sep=0pt, minimum size=4.6mm,
     font=\fontsize{9.4}{9.4}\selectfont\bfseries},
 }

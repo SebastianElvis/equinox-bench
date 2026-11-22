@@ -43,9 +43,9 @@
 % ---- the evaluator flow ------------------------------------------ %
 % G4 and G5 check the same outputs that pass G1 to G3, so they branch from G3
 % and join at the acceptance decision.
-\node[group, minimum width=8.85cm, minimum height=2.62cm] (evaluator) at (3.80,-2.40) {};
-\node[heading] at (3.94,-2.52) {Evaluator};
-\path[fill=primary, rounded corners=2pt]
+\node[hidden group, minimum width=8.85cm, minimum height=2.62cm] (evaluator) at (3.80,-2.40) {};
+\node[heading, text=hdeep] at (3.94,-2.52) {Evaluator};
+\path[fill=hfill, rounded corners=2pt]
   (3.97,-3.20) -- (7.57,-3.36) -- (7.57,-4.20) -- (3.97,-4.36) -- cycle;
 \draw[white, line width=1.2pt] (5.17,-3.23) -- (5.17,-4.33);
 \draw[white, line width=1.2pt] (6.37,-3.29) -- (6.37,-4.27);
@@ -66,8 +66,8 @@
 \draw[relation] (fork) |- (g5.west);
 \draw[draw=ink, line width=0.7pt] (g4.east) -| (join);
 \draw[draw=ink, line width=0.7pt] (g5.east) -| (join);
-\draw[relation, draw=accent] (join) -- (eq.west);
-\fill[accent] (join) circle (1.6pt);
+\draw[relation, draw=hline] (join) -- (eq.west);
+\fill[hline] (join) circle (1.6pt);
 
 \node[data, text width=2.42cm, minimum height=1.55cm] (results) at (13.25,-2.92)
   {\textbf{Results}\\pass rate\\token efficiency};
@@ -82,6 +82,6 @@
 \node[lbl, anchor=east] at ($(s3.west)+(-0.06,0)$) {after the agent exits};
 \draw[flow] (evaluator.east |- results.west) -- (results.west)
   node[step badge, midway, above=3pt] {4};
-\draw[relation] (hide.east) -- (hide.east -| evaluator.west);
+\draw[hidden flow] (hide.east) -- (hide.east -| evaluator.west);
 \end{tikzpicture}
 \end{document}
