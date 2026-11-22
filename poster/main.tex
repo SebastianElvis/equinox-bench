@@ -65,6 +65,9 @@
 % The width of one content column.
 \newlength{\colw}
 \setlength{\colw}{27.4cm}
+% The height of the two finding columns.
+\newlength{\colh}
+\setlength{\colh}{46.5cm}
 
 % A panel: a claim as the title, then content. Flat, no shadow.
 \newtcolorbox{panel}[1]{enhanced, colback=white, colframe=white,
@@ -90,15 +93,19 @@
     \node[anchor=west, inner sep=0pt, font=\fontsize{40}{40}\selectfont\bfseries, text=#4] at (21.1,0.42) {#2};
   \end{tikzpicture}\par\vspace{0.35cm}}
 
-% One row of a bar chart: the label at the left, the bar, then the value.
-% #1 label, #2 value in percent, #3 fill colour.
+% One row of a bar chart: the label, a dark bar for pass@1, a light bar for
+% the gain to pass@3, and both values. #1 label, #2 macro prefix, #3 colour.
 \newcommand{\rowbar}[3]{%
   \begin{tikzpicture}
-    \node[anchor=west, inner sep=0pt, font=\bodysize, text=ink] at (0,0.42) {#1};
-    \fill[zone, rounded corners=3pt] (8.6,0) rectangle (22.6,0.85);
-    \fill[#3, rounded corners=3pt] (8.6,0) rectangle ({8.6+14*(#2)/100},0.85);
-    \node[anchor=west, inner sep=0pt, font=\fontsize{30}{30}\selectfont\bfseries, text=#3] at (23.0,0.42) {#2\%};
-  \end{tikzpicture}\par\vspace{0.25cm}}
+    \pgfmathsetmacro{\one}{\csname #2PassAtOne\endcsname}
+    \pgfmathsetmacro{\three}{\csname #2PassAtK\endcsname}
+    \node[anchor=west, inner sep=0pt, font=\bodysize, text=ink] at (0,0.6) {#1};
+    \fill[zone, rounded corners=3pt] (8.6,0) rectangle (20.6,1.2);
+    \fill[#3!35, rounded corners=3pt] (8.6,0) rectangle ({8.6+12*\three/100},1.2);
+    \fill[#3, rounded corners=3pt] (8.6,0) rectangle ({8.6+12*\one/100},1.2);
+    \node[anchor=west, inner sep=0pt, font=\fontsize{28}{28}\selectfont\bfseries, text=#3] at (21.0,0.6)
+      {\csname #2PassAtOne\endcsname\%\ \color{accent}\mdseries+\Gain{#2}};
+  \end{tikzpicture}\par\vspace{0.45cm}}
 
 % Bullets with a blue square.
 \newenvironment{points}{\begin{list}{\textcolor{accent}{\rule[0.18em]{0.42em}{0.42em}}}{%
@@ -130,11 +137,28 @@
 
 \vspace{2.1cm}
 
+% ---------------------------------------------------------------- The benchmark
+\hspace*{2.1cm}%
+\begin{minipage}[t]{56.8cm}
+\kicker{The benchmark}
+\begin{minipage}[t]{\colw}\vspace{0pt}
+\begin{panel}{Benchmark construction}
+\includegraphics[width=\linewidth]{../paper/figures/dataset-pipeline.pdf}
+\end{panel}
+\end{minipage}\hfill
+\begin{minipage}[t]{\colw}\vspace{0pt}
+\begin{panel}{Evaluation workflow}
+\includegraphics[width=\linewidth]{../paper/figures/evaluation-flow.pdf}
+\end{panel}
+\end{minipage}
+\end{minipage}
+
+\vspace{1.4cm}
+
 \hspace*{2.1cm}%
 % ---------------------------------------------------------------- Left column
-\begin{minipage}[t][58.6cm][t]{\colw}
+\begin{minipage}[t][\colh][t]{\colw}
 \vspace{0pt}
-\kicker{The benchmark}
 \begin{panel}{Acceptance criterion}
 \begin{card}
 \centering
@@ -145,44 +169,6 @@ over the observable variables, at one finite scope}
 \end{card}
 \end{panel}
 \vfill
-\begin{panel}{Benchmark construction and evaluation}
-\begin{tikzpicture}[
-  box/.style={font=\bodysize, align=center, inner xsep=0.25cm, inner ysep=0.3cm,
-    rounded corners=5pt, anchor=north west},
-  stage/.style={box, fill=primary, text width=7.0cm, minimum height=3.2cm},
-  half/.style={box, text width=12.2cm, minimum height=3.2cm},
-  arr/.style={-{Stealth[length=0.45cm,width=0.4cm]}, line width=2.5pt},
-  note/.style={font=\bodysize, text=muted, inner sep=0.1cm},
-  badge/.style={circle, fill=accent, text=white, inner sep=0pt, minimum size=0.95cm,
-    font=\fontsize{20}{20}\selectfont\bfseries}]
-  % Dataset construction: from pinned sources to tasks.
-  \node[stage, fill=white, draw=line, dashed, line width=1.6pt] (src) at (0,0)
-    {\midnum{52}\\repositories at pinned commits};
-  \node[stage] (pkg) at (9.85,0) {\midnum{207}\\packages imported};
-  \node[stage] (task) at (19.7,0) {\midnum{\TaskCount}\\tasks remain after 92 fail a check};
-  \draw[arr, accent] (src) -- (pkg);
-  \draw[arr, accent] (pkg) -- (task);
-  % The dataset: what the agent sees and what it never sees.
-  \node[half, fill=databg, draw=line, line width=1.6pt] (input) at (0,-6.4)
-    {\textbf{\color{deep}\faEye\ Task input}\\prompt, interface, configuration};
-  \node[half, fill=hfill, draw=hline, line width=1.6pt] (hidden) at (14.3,-6.4)
-    {\textbf{\color{hdeep}\faLock\ Hidden evaluation data}\\source module, name map, configuration};
-  \draw[arr, hline] ([xshift=0.3cm]task.south) -- ([xshift=0.3cm]task.south |- hidden.north)
-    node[note, midway, left=0.05cm, align=right] {pin the\\reference};
-  \draw[arr, accent] ([xshift=-3.3cm]task.south) |- ([yshift=1.2cm]input.north) -- (input.north);
-  \node[note, anchor=south] at (13.0,-5.2+0.0) {write the prompt};
-  % Evaluation: one attempt, then the evaluator.
-  \node[half, fill=primary] (agent) at (0,-12.0)
-    {\textbf{\color{deep}Agent executor}\\an agent writes TLA+ and checks it with SANY and TLC};
-  \node[half, fill=hzone, draw=hline, line width=1.6pt] (eval) at (14.3,-12.0)
-    {\textbf{\color{hdeep}Evaluator}\\build, execute, two or more states, $\Ssrc \subseteq \Sout$, $\Sout \subseteq \Ssrc$};
-  \draw[arr, accent] (input) -- node[badge, right=0.25cm] {1} (agent);
-  \draw[arr, hline] (hidden) -- (eval);
-  \draw[arr, accent] (agent) -- node[badge, above=0.25cm] {2} (eval);
-  \node[note, anchor=north] at ([yshift=-0.3cm]eval.south) {\color{deep}\textbf{accept} only if every check passes};
-\end{tikzpicture}
-\end{panel}
-\vfill
 \kicker{Finding 1}
 \begin{panel}{Execution is necessary, not sufficient}
 \statbar{Attempts that execute under TLC}{\MultipleStateRate\%}{\MultipleStateRate/100}{line}
@@ -190,7 +176,7 @@ over the observable variables, at one finite scope}
 \textbf{\BehaviorDisagreements{} of \MultipleStateSurvivors{}} executable outputs fail a behaviour check.\par\vspace{0.4cm}
 \centering\includegraphics[width=\linewidth]{../paper/figures/check-survival.pdf}\par
 \raggedright
-{\smallsize\color{muted}Solid: Opus 5 and Sol. Dashed: the other three (Finding 2).\par}
+{\smallsize\color{muted}Solid: Opus 5 and Sol. Dashed: the other three (see Finding 2).\par}
 \begin{card}
 \textbf{The evaluator passes its own tests:} \PositiveControlsPassed/\PositiveControlsAssessed{} decided reference rewrites accepted, \NegativeControlsDetected/\NegativeControlsDecided{} decided mutants rejected.
 \end{card}
@@ -198,41 +184,36 @@ over the observable variables, at one finite scope}
 \end{minipage}%
 \hspace{2cm}%
 % ---------------------------------------------------------------- Right column
-\begin{minipage}[t][58.6cm][t]{\colw}
+\begin{minipage}[t][\colh][t]{\colw}
 \vspace{0pt}
 \kicker{Finding 2}
-\begin{panel}{Stronger models solve more tasks}
-{\color{muted}Pass@1, the chance that one attempt passes:}\par\vspace{0.3cm}
-\rowbar{Claude Code + Opus 5}{\OpusPassAtOne}{deep}
-\rowbar{Codex + GPT-5.6 Sol}{\SolPassAtOne}{deep}
-\rowbar{Codex + GPT-5.6 Terra}{\TerraPassAtOne}{line}
-\rowbar{Claude Code + Sonnet 5}{\SonnetPassAtOne}{line}
-\rowbar{OpenCode + GLM-5.3}{\GLMPassAtOne}{line}
+\begin{panel}{Stronger models solve more; retries help less}
+{\color{muted}Dark: pass@1, one attempt. Light: the gain from three attempts.}\par\vspace{0.3cm}
+\rowbar{Claude Code + Opus 5}{Opus}{deep}
+\rowbar{Codex + GPT-5.6 Sol}{Sol}{deep}
+\rowbar{Codex + GPT-5.6 Terra}{Terra}{line}
+\rowbar{Claude Code + Sonnet 5}{Sonnet}{line}
+\rowbar{OpenCode + GLM-5.3}{GLM}{line}
+\end{panel}
+\vfill
 \begin{card}
 \textbf{The model matters inside one harness.} The same harness gains \textbf{+\fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)}} points with Opus 5 over Sonnet 5, and \textbf{+\fpeval{round(\SolPassAtOne-\TerraPassAtOne,1)}} points with Sol over Terra.
 \end{card}
-\end{panel}
+\begin{card}
+\textbf{Retries help, but do not fix persistent failures.} Three attempts add \GainMin{} to \GainMax{} points. But \ConfirmationRuns{} more attempts solve only \ConfirmationRecoveredTasks{} of \ConfirmationTasks{} tasks that an agent keeps failing:\par\vspace{0.35cm}
+\begin{tikzpicture}
+  \foreach \i in {1,...,\ConfirmationTasks} {
+    \pgfmathsetmacro{\shade}{ifthenelse(\i<=\ConfirmationRecoveredTasks,1,0)}
+    \ifdim\shade pt>0.5pt \def\cell{deep}\else\def\cell{primary}\fi
+    \fill[\cell, rounded corners=3pt] ({(\i-1)*1.55},0) rectangle ({(\i-1)*1.55+1.25},1.25);
+  }
+  \node[anchor=west, font=\bodysize, text=muted] at ({\ConfirmationTasks*1.55+0.1},0.62) {solved};
+\end{tikzpicture}
+\end{card}
 \vfill
 \kicker{Finding 3}
-\begin{panel}{Retries help, but do not fix persistent failures}
-{\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r r}
-\toprule
-\textbf{Agent} & \textbf{pass@1} & \textbf{pass@3}\\
-\midrule
-Claude Code + Opus 5 & \textbf{\OpusPassAtOne\%} & \textbf{\OpusPassAtK\%} {\color{accent}(+\Gain{Opus})}\\
-Codex + GPT-5.6 Sol & \SolPassAtOne\% & \SolPassAtK\% {\color{accent}(+\Gain{Sol})}\\
-\midrule
-Codex + GPT-5.6 Terra & \TerraPassAtOne\% & \TerraPassAtK\% {\color{accent}(+\Gain{Terra})}\\
-Claude Code + Sonnet 5 & \SonnetPassAtOne\% & \SonnetPassAtK\% {\color{accent}(+\Gain{Sonnet})}\\
-OpenCode + GLM-5.3 & \GLMPassAtOne\% & \GLMPassAtK\% {\color{accent}(+\Gain{GLM})}\\
-\bottomrule
-\end{tabular*}}\par\vspace{0.3cm}
-Three attempts add \textbf{\GainMin{} to \GainMax{} points}. But \ConfirmationRuns{} more attempts solve only \textbf{\ConfirmationRecoveredTasks{} of \ConfirmationTasks{}} tasks that an agent keeps failing.
-\end{panel}
-\vfill
-\kicker{Finding 4}
 \begin{panel}{Agents stop as soon as TLC passes}
+The instructions warn every agent that model checking does not establish behavioural equivalence. Yet:\par\vspace{0.3cm}
 \statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} outputs with wrong behaviour}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
 \centering\includegraphics[width=\linewidth]{../paper/figures/failure-endings.pdf}\par
 \raggedright

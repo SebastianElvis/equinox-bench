@@ -4,7 +4,9 @@ MAIN := main
 PAPER := ../paper
 FIGURES := $(PAPER)/figures/check-survival.pdf \
 	$(PAPER)/figures/agent-pass-rates.pdf \
-	$(PAPER)/figures/failure-endings.pdf
+	$(PAPER)/figures/failure-endings.pdf \
+	$(PAPER)/figures/dataset-pipeline.pdf \
+	$(PAPER)/figures/evaluation-flow.pdf
 
 .PHONY: pdf clean
 
