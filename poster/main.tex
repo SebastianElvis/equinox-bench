@@ -112,7 +112,7 @@
   \end{minipage}\par\vspace{0.6cm}
   {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\faGlobe~https://runchao.rocks\hfill
    \color{accent}\faGithub~\RepoURL\par}\vspace{0.6cm}
-  {\fontsize{28}{36}\selectfont\bfseries\color{accent}AI agents can turn a protocol description into TLA+ that runs, but the result often describes a different protocol.\par}}%
+  {\fontsize{28}{36}\selectfont\bfseries\color{accent}AI agents can turn a protocol description into TLA+ that executes, but the result often describes a different protocol.\par}}%
 
 \vspace{2.1cm}
 
@@ -155,7 +155,7 @@ over the observable variables, at one finite scope}
 \centering
 \begin{tikzpicture}[every node/.style={font=\bodysize, align=center}]
   \node (a) {\midnum{207}\\\numlabel{packages}\\\numlabel{from 52 repos}};
-  \node[right=1.6cm of a] (b) {\midnum{118}\\\numlabel{run at a}\\\numlabel{finite scope}};
+  \node[right=1.6cm of a] (b) {\midnum{118}\\\numlabel{execute at a}\\\numlabel{finite scope}};
   \node[right=1.6cm of b] (c) {\midnum{\TaskCount}\\\numlabel{tasks in}\\\numlabel{\ProtocolFamilies{} families}};
   \draw[-{Stealth[length=0.5cm]}, line width=2.5pt, accent] (a) -- (b);
   \draw[-{Stealth[length=0.5cm]}, line width=2.5pt, accent] (b) -- (c);
@@ -165,7 +165,7 @@ over the observable variables, at one finite scope}
 \vfill
 \kicker{Finding 1}
 \begin{panel}{Execution is necessary, not sufficient}
-\twonums{\MultipleStateRate\%}{\EquivalenceRate\%}{of attempts run under TLC}{agree with the reference}
+\twonums{\MultipleStateRate\%}{\EquivalenceRate\%}{of attempts execute under TLC}{agree with the reference}
 \textbf{\BehaviorDisagreements{} of \MultipleStateSurvivors{}} executable outputs fail a behaviour check.\par\vspace{0.4cm}
 \centering\includegraphics[width=0.84\linewidth]{../paper/figures/check-survival.pdf}\par
 \raggedright
@@ -230,7 +230,7 @@ Three attempts add \textbf{\GainMin{} to \GainMax{} points}. But \ConfirmationRu
 {\fontsize{30}{36}\selectfont\bfseries Four takeaways}\par\vspace{0.5cm}
 \begin{tabular}{@{}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{}}
 {\fontsize{36}{36}\selectfont\color{primary}\faCheckDouble} &
-\textbf{Check behaviour, not runs.}\newline Rewarding TLC success rewards the wrong protocol. &
+\textbf{Check behaviour, not execution.}\newline Rewarding TLC success rewards the wrong protocol. &
 {\fontsize{36}{36}\selectfont\color{primary}\faBrain} &
 \textbf{Model capability matters.}\newline Stronger models win, even in one harness. &
 {\fontsize{36}{36}\selectfont\color{primary}\faRedo} &
