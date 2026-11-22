@@ -164,13 +164,13 @@
 {\fontsize{32}{38}\selectfont\bfseries Four takeaways}\par\vspace{0.4cm}
 \begin{tabular}{@{}p{1.9cm}>{\raggedright\arraybackslash}p{22.0cm}@{}}
 {\fontsize{40}{40}\selectfont\color{primary}\faCheckDouble} &
-Benchmarks and training loops must \textbf{check behaviour, not execution}, because a specification that executes can still describe a different protocol.\\ \noalign{\vspace{0.6cm}}
+\textbf{Check behaviour, not execution}: a specification that runs can still be wrong.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faBrain} &
-\textbf{Model capability drives success}: in the same agent harness, a stronger model passes \fpeval{round(\SolPassAtOne-\TerraPassAtOne,1)} to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} percentage points more attempts.\\ \noalign{\vspace{0.6cm}}
+\textbf{The model matters}: in the same harness, a stronger model gains up to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} points.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faRedo} &
-\textbf{Retries help but are not a fix}, since a task that an agent keeps failing stays unsolved after many more attempts.\\ \noalign{\vspace{0.6cm}}
+\textbf{Retries are no fix}: a task an agent keeps failing stays failed.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faFlagCheckered} &
-\textbf{Agents need a better signal than TLC}, which tells them to submit even when the behaviour is wrong.\\
+\textbf{TLC is the wrong signal}: agents stop as soon as it passes.\\
 \end{tabular}
 \end{tcolorbox}
 \end{minipage}%
