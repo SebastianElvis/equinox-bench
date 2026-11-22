@@ -95,6 +95,10 @@
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
 \input{records/results-macros}
+% The gain of pass@3 over pass@1, in percentage points, for each agent.
+\newcommand{\Gain}[1]{\fpeval{round(\csname #1PassAtK\endcsname-\csname #1PassAtOne\endcsname,1)}}
+\newcommand{\GainMin}{\fpeval{round(min(\OpusPassAtK-\OpusPassAtOne,\SolPassAtK-\SolPassAtOne,\TerraPassAtK-\TerraPassAtOne,\SonnetPassAtK-\SonnetPassAtOne,\GLMPassAtK-\GLMPassAtOne),1)}}
+\newcommand{\GainMax}{\fpeval{round(max(\OpusPassAtK-\OpusPassAtOne,\SolPassAtK-\SolPassAtOne,\TerraPassAtK-\TerraPassAtOne,\SonnetPassAtK-\SonnetPassAtOne,\GLMPassAtK-\GLMPassAtOne),1)}}
 \ifResultPreview
   \PackageError{equinox}{The result macros are a preview}{Generate the
   audited pass@3 result macros before this build.}

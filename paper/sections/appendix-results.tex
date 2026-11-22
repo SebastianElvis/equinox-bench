@@ -16,6 +16,7 @@ The ``Solved'' column therefore has the fixed denominator \TaskCount{}.
 \begin{table}[H]
 \centering
 \caption{Pass@1, pass@3, and attempt outcomes for the five agents.
+The bracket after pass@3 gives its gain over pass@1 in percentage points.
 The interval is a 95\% Wilson interval for pass@3 over the \TaskCount{} planned task groups.}
 \label{tab:pass3}
 \scriptsize
@@ -26,19 +27,19 @@ Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount &
 \midrule
 Codex + GPT-5.6 Sol & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
-  \SolSolved/\TaskCount & \SolPassAtOne\% & \SolPassAtK\% & [\SolPassAtKLow, \SolPassAtKHigh] \\
+  \SolSolved/\TaskCount & \SolPassAtOne\% & \SolPassAtK\% (+\Gain{Sol}) & [\SolPassAtKLow, \SolPassAtKHigh] \\
 Codex + GPT-5.6 Terra & \TerraRuns & \TerraInvalid &
   \TerraEvaluatorErrors & \TerraEquivalencePasses &
-  \TerraSolved/\TaskCount & \TerraPassAtOne\% & \TerraPassAtK\% & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
+  \TerraSolved/\TaskCount & \TerraPassAtOne\% & \TerraPassAtK\% (+\Gain{Terra}) & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
 Claude Code + Opus 5 & \OpusRuns & \OpusInvalid &
   \OpusEvaluatorErrors & \OpusEquivalencePasses &
-  \OpusSolved/\TaskCount & \OpusPassAtOne\% & \OpusPassAtK\% & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
+  \OpusSolved/\TaskCount & \OpusPassAtOne\% & \OpusPassAtK\% (+\Gain{Opus}) & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
 Claude Code + Sonnet 5 & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
-  \SonnetSolved/\TaskCount & \SonnetPassAtOne\% & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
+  \SonnetSolved/\TaskCount & \SonnetPassAtOne\% & \SonnetPassAtK\% (+\Gain{Sonnet}) & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
 OpenCode + GLM-5.3 & \GLMRuns & \GLMInvalid &
   \GLMEvaluatorErrors & \GLMEquivalencePasses &
-  \GLMSolved/\TaskCount & \GLMPassAtOne\% & \GLMPassAtK\% & [\GLMPassAtKLow, \GLMPassAtKHigh] \\
+  \GLMSolved/\TaskCount & \GLMPassAtOne\% & \GLMPassAtK\% (+\Gain{GLM}) & [\GLMPassAtKLow, \GLMPassAtKHigh] \\
 \bottomrule
 \end{tabular}
 }
