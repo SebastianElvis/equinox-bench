@@ -164,13 +164,13 @@
 {\fontsize{32}{38}\selectfont\bfseries Four takeaways}\par\vspace{0.4cm}
 \begin{tabular}{@{}p{1.9cm}>{\raggedright\arraybackslash}p{22.0cm}@{}}
 {\fontsize{40}{40}\selectfont\color{primary}\faCheckDouble} &
-\textbf{Check behaviour, not execution}: a specification that runs can still be wrong.\\ \noalign{\vspace{0.6cm}}
+\textbf{Score behaviour, not execution}: benchmarks and training rewards should compare a specification with the intended protocol.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faBrain} &
-\textbf{The model matters}: in the same harness, a stronger model gains up to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} points.\\ \noalign{\vspace{0.6cm}}
+\textbf{Invest in the model}: in the same harness, a stronger model passes up to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} percentage points more attempts.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faRedo} &
-\textbf{Retries are no fix}: a task an agent keeps failing stays failed.\\ \noalign{\vspace{0.6cm}}
+\textbf{Diagnose, do not just retry}: when an agent keeps failing a task, inspect the failed check instead of sampling again.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faFlagCheckered} &
-\textbf{TLC is the wrong signal}: agents stop as soon as it passes.\\
+\textbf{Give agents a behaviour check}: TLC alone lets them submit a wrong specification with confidence.\\
 \end{tabular}
 \end{tcolorbox}
 \end{minipage}%
