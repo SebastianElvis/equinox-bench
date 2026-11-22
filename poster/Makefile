@@ -1,22 +1,27 @@
-# Build the A0 poster. The poster reads the paper macros and the generated
-# paper figures, so the paper figures must exist first.
+# Build the workshop poster. The poster reads the paper macros. Its figures
+# folder holds the poster pipeline figure and copies of the paper charts.
 MAIN := main
 PAPER := ../paper
-FIGURES := $(PAPER)/figures/check-survival.pdf \
-	$(PAPER)/figures/agent-pass-rates.pdf \
-	$(PAPER)/figures/failure-endings.pdf
+CHARTS := check-survival failure-endings
+FIGURES := figures/pipeline.pdf $(CHARTS:%=figures/%.pdf)
 
 .PHONY: pdf clean
 
-pdf: pipeline.pdf $(FIGURES) $(PAPER)/records/results-macros.tex
+pdf: $(FIGURES) $(PAPER)/records/results-macros.tex
 	latexmk -pdf -interaction=nonstopmode -halt-on-error $(MAIN).tex
 
-$(FIGURES) $(PAPER)/records/results-macros.tex:
-	$(MAKE) -C $(PAPER) figures $(PAPER:../%=%)/records/results-macros.tex
+# The pipeline joins paper Figure 1(a) and 1(b) and uses their style.
+figures/pipeline.pdf: figures/pipeline.tex ../docs/assets/figure-style.tex
+	cd figures && pdflatex -interaction=nonstopmode -halt-on-error pipeline.tex
+	rm -f figures/pipeline.aux figures/pipeline.log
 
-# The whole pipeline joins paper Figure 1(a) and 1(b) and uses their style.
-pipeline.pdf: pipeline.tex ../docs/assets/figure-style.tex
-	pdflatex -interaction=nonstopmode -halt-on-error pipeline.tex
+# Copy each generated paper chart, so the poster folder holds every figure.
+figures/%.pdf: $(PAPER)/figures/%.pdf
+	cp $< $@
+
+$(CHARTS:%=$(PAPER)/figures/%.pdf) $(PAPER)/records/results-macros.tex:
+	$(MAKE) -C $(PAPER) figures records/results-macros.tex
 
 clean:
 	latexmk -C
+	rm -f $(FIGURES)

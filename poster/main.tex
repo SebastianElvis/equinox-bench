@@ -142,7 +142,7 @@
 \begin{minipage}[t]{56.8cm}
 \kicker{The benchmark}
 \begin{panel}{From published specifications to an accepted output}
-\includegraphics[width=\linewidth]{pipeline.pdf}
+\includegraphics[width=\linewidth]{figures/pipeline.pdf}
 \end{panel}
 \end{minipage}
 
@@ -167,7 +167,7 @@ over the observable variables, at one finite scope}
 \statbar{Attempts that execute under TLC}{\MultipleStateRate\%}{\MultipleStateRate/100}{line}
 \statbar{Attempts that agree with the reference}{\EquivalenceRate\%}{\EquivalenceRate/100}{deep}
 \textbf{\BehaviorDisagreements{} of \MultipleStateSurvivors{}} executable outputs fail a behaviour check.\par\vspace{0.4cm}
-\centering\includegraphics[width=\linewidth]{../paper/figures/check-survival.pdf}\par
+\centering\includegraphics[width=\linewidth]{figures/check-survival.pdf}\par
 \raggedright
 {\smallsize\color{muted}Solid: Opus 5 and Sol. Dashed: the other three (see Finding 2).\par}
 \begin{card}
@@ -208,7 +208,7 @@ over the observable variables, at one finite scope}
 \begin{panel}{Agents stop as soon as TLC passes}
 The instructions warn every agent that model checking does not establish behavioural equivalence. Yet:\par\vspace{0.3cm}
 \statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} outputs with wrong behaviour}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
-\centering\includegraphics[width=0.9\linewidth]{../paper/figures/failure-endings.pdf}\par
+\centering\includegraphics[width=0.9\linewidth]{figures/failure-endings.pdf}\par
 \raggedright
 \begin{points}
 \item Every attempt runs TLC, but TLC cannot see a missing or extra transition.
