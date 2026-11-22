@@ -1,102 +1,109 @@
-% The whole EQUINOX pipeline for the poster: paper Figure 1(a) and 1(b)
-% joined at their shared dataset block. The shapes, the labels, and the
-% counts repeat docs/assets/dataset-pipeline.tex and
-% docs/assets/evaluation-flow.tex. Build with `make -C poster`.
-\documentclass[border=1pt]{standalone}
+% The whole EQUINOX pipeline for the poster, drawn at print size (56.8 cm).
+% It keeps the steps of paper Figure 1 (docs/assets/dataset-pipeline.tex and
+% docs/assets/evaluation-flow.tex) in a swimlane layout:
+%   - the left column builds the tasks from pinned sources;
+%   - the top lane holds what the agent can read and write;
+%   - the bottom lane holds what the agent never sees.
+% Blue marks the agent side and purple marks the hidden side, as in the paper.
+% Build with `make -C poster`.
+% Scale the Computer Modern math symbols to poster sizes.
+\RequirePackage{fix-cm}
+\documentclass[border=0pt]{standalone}
 \input{../../docs/assets/figure-style}
+\usetikzlibrary{positioning}
+
+\definecolor{muted}{HTML}{55554F}
+\newcommand{\body}{\fontsize{22}{28}\selectfont}
+\newcommand{\head}{\fontsize{24}{30}\selectfont\bfseries}
+\newcommand{\num}[1]{{\fontsize{44}{44}\selectfont\bfseries\color{deep}#1}}
+\newcommand{\icon}[2][deep]{{\fontsize{34}{34}\selectfont\color{#1}#2}}
 
 \begin{document}
 \hyphenpenalty=10000\exhyphenpenalty=10000\relax
-\begin{tikzpicture}[x=1cm, y=1cm]
+\begin{tikzpicture}[x=1cm, y=1cm,
+  every node/.style={outer sep=0pt, text=ink, font=\body},
+  card/.style={rounded corners=8pt, inner xsep=0.5cm, inner ysep=0.35cm,
+    align=left, anchor=north west},
+  seen/.style={card, fill=white, draw=line, line width=1.6pt},
+  hiddencard/.style={card, fill=white, draw=hline, line width=1.6pt},
+  arr/.style={-{Stealth[length=0.5cm,width=0.45cm]}, line width=3pt, draw=accent},
+  harr/.style={arr, draw=hline},
+  note/.style={font=\body, text=muted, inner sep=0.12cm},
+  check/.style={fill=hfill, rounded corners=6pt, minimum height=1.45cm,
+    inner xsep=0.25cm, font=\body, align=center, anchor=west},
+  stepno/.style={circle, fill=accent, text=white, minimum size=1.05cm, inner sep=0pt,
+    font=\fontsize{22}{22}\selectfont\bfseries}]
+\path (0,0.2) rectangle (56.8,-13.6);
 
-% ---- source and imported packages -------------------------------- %
-\node[external, text width=1.80cm, minimum height=2.20cm] (src) at (0.00,-0.80)
-  {\hd{\faCodeBranch\ Source projects}\badge{52} repositories at pinned commits};
-\node[data, text width=1.90cm, minimum height=2.20cm] (pkg) at (3.54,-0.80)
-  {\hd{\badge{207} tasks}one pinned source module each};
+% ---- lanes ------------------------------------------------------- %
+\fill[zone, rounded corners=10pt] (13.2,0) rectangle (56.8,-4.7);
+\fill[hzone, rounded corners=10pt] (13.2,-5.2) rectangle (56.8,-9.9);
+\node[anchor=north west, text=deep, font=\head] at (13.6,-0.25) {\faEye\ The agent sees};
+\node[anchor=north west, text=hdeep, font=\head] at (13.6,-5.45) {\faLock\ The agent never sees};
 
-% ---- the admitted tasks ------------------------------------------ %
-\node[group, minimum width=2.60cm, minimum height=3.58cm] (adm) at (7.60,-0.02) {};
-\node[heading] at (7.74,-0.14) {\faCheckCircle\ \badge{115} tasks};
-\node[data, text width=2.04cm, minimum height=1.40cm] (docs) at (7.74,-0.64)
-  {\faFile*\ natural language documents};
-\node[hidden, text width=2.04cm, minimum height=1.40cm] (mod) at (7.74,-2.12)
-  {\faFileCode\ TLA+ module and configuration};
+% ---- build the tasks --------------------------------------------- %
+\node[anchor=north west, font=\head, text=deep] at (0,-0.25) {Build the tasks};
+\node[anchor=north west, align=left] (src) at (0,-1.3)
+  {\num{52}\ \ repositories\\[-0.1cm]{\color{muted}pinned commits}};
+\node[anchor=north west, align=left] (pkg) at (0,-4.3)
+  {\num{207}\ \ packages\\[-0.1cm]{\color{muted}imported}};
+\node[anchor=north west, align=left] (tsk) at (0,-7.3)
+  {\num{115}\ \ tasks\\[-0.1cm]{\color{muted}execute; 92 removed}};
+\draw[arr] ([xshift=0.9cm]src.south west) -- ([xshift=0.9cm]pkg.north west);
+\draw[arr] ([xshift=0.9cm]pkg.south west) -- ([xshift=0.9cm]tsk.north west);
 
-\draw[flow] (src.east) -- (pkg.west)
-  node[lbl, midway, above=2pt, text width=1.40cm] {import the pinned source};
-\draw[flow] (pkg.east) -- (pkg.east -| adm.west)
-  node[lbl, midway, above=2pt, text width=1.75cm] {stage, validate, and execute};
-\node[lbl, anchor=north, text width=1.75cm]
-  at ($(pkg.east)!0.5!(pkg.east -| adm.west)+(0,-0.12)$)
-  {\badge[store]{\textcolor{ink}{92}} lack a record or fail a check};
+% ---- the dataset: one task, split in two ------------------------- %
+\node[seen, text width=8.6cm, minimum height=2.7cm] (input) at (13.8,-1.35)
+  {\icon{\faFile*}\ \ \textbf{Task input}\\prompt, interface, configuration};
+\node[hiddencard, text width=8.6cm, minimum height=2.7cm] (ref) at (13.8,-6.55)
+  {\icon[hdeep]{\faFileCode}\ \ \textbf{Reference}\\published specification, name map};
+\draw[arr] (tsk.east) ++(0.3,0.6) |- node[note, pos=0.75, above] {write the prompt} (input.west);
+\draw[harr] (tsk.east) ++(0.3,-0.6) |- node[note, pos=0.75, below] {pin} (ref.west);
 
-% ---- the dataset, shared by both halves -------------------------- %
-\begin{scope}[xshift=11.50cm]
-\node[group, minimum width=3.20cm, minimum height=5.02cm] (ds) at (0.00,0.00) {};
-\node[heading] at (0.14,-0.12) {\faDatabase\ Dataset};
-\node[data, text width=2.64cm, minimum height=1.45cm] (task) at (0.14,-0.62)
-  {\textbf{\faEye\ Task input}\\prompt, interface, configuration};
-\node[hidden, text width=2.64cm, minimum height=1.80cm] (hide) at (0.14,-2.50)
-  {\textbf{\faLock\ Hidden evaluation data}\\source module, manifest, adapter, configuration};
+% ---- one attempt -------------------------------------------------- %
+\node[seen, fill=primary, draw=none, text width=17.0cm, minimum height=2.7cm] (agent) at (26.0,-1.35)
+  {\icon{\faRobot}\ \ \textbf{Agent}\\writes TLA+ and checks it with SANY and TLC};
+\draw[arr] (input) -- node[stepno, above=0.25cm] {1} (agent);
 
-% ---- the agent flow ---------------------------------------------- %
-\node[group, minimum width=5.95cm, minimum height=1.95cm] (executor) at (3.80,0.00) {};
-\node[heading] at (3.94,-0.12) {\faRobot\ Agent executor};
-\node[component, text width=2.35cm, minimum height=1.12cm] (agent) at (3.94,-0.62)
-  {\textbf{Agent}\\model, effort, and harness};
-\node[component, align=center, text width=1.75cm, minimum height=1.12cm] (tools)
-  at (7.30,-0.62) {\textbf{SANY + TLC}};
-\draw[both ways] (agent.east) -- (tools.west);
+% ---- the evaluator: a funnel of three checks, then two directions -- %
+\node[anchor=north west, font=\head, text=hdeep] at (26.0,-5.45) {\faGavel\ Evaluator};
+\path[fill=hfill, rounded corners=6pt]
+  (26.0,-6.45) -- (36.0,-6.85) -- (36.0,-8.95) -- (26.0,-9.35) -- cycle;
+\draw[white, line width=3pt] (29.33,-6.5) -- (29.33,-9.3);
+\draw[white, line width=3pt] (32.67,-6.6) -- (32.67,-9.2);
+\node at (27.67,-7.9) {build};
+\node at (31.0,-7.9) {execute};
+\node[align=center] at (34.33,-7.9) {$\geq$\,2\\[-0.1cm]states};
+\draw[harr] (ref) -- (26.0,-7.9 -| ref.east) -- (25.9,-7.9);
 
-\node[data, text width=2.60cm, minimum height=1.20cm] (raw) at (10.30,-0.10)
-  {\textbf{\faFileExport\ Raw results}\\TLA+ module and token-use record};
+\coordinate (fork) at (36.6,-7.9);
+\node[check, fill=hline, text=white] (c4) at (37.3,-6.95) {$\Ssrc{\subseteq}\Sout$};
+\node[check, fill=hline, text=white] (c5) at (37.3,-8.85) {$\Sout{\subseteq}\Ssrc$};
+\coordinate (join) at (42.7,-7.9);
+\draw[hline, line width=3pt] (36.0,-7.9) -- (fork);
+\draw[harr] (fork) |- (c4.west);
+\draw[harr] (fork) |- (c5.west);
+\draw[hline, line width=3pt] (c4.east) -| (join);
+\draw[hline, line width=3pt] (c5.east) -| (join);
+\fill[hline] (join) circle (0.18);
 
-% ---- the evaluator flow ------------------------------------------ %
-\node[hidden group, minimum width=8.85cm, minimum height=2.62cm] (evaluator) at (3.80,-2.40) {};
-\node[heading, text=hdeep] at (3.94,-2.52) {\faGavel\ Evaluator};
-\path[fill=hfill, rounded corners=2pt]
-  (3.97,-3.20) -- (7.57,-3.36) -- (7.57,-4.20) -- (3.97,-4.36) -- cycle;
-\draw[white, line width=1.2pt] (5.17,-3.23) -- (5.17,-4.33);
-\draw[white, line width=1.2pt] (6.37,-3.29) -- (6.37,-4.27);
-\node[lbl] at (4.57,-3.78) {build};
-\node[lbl] at (5.77,-3.78) {run TLC};
-\node[lbl] at (6.97,-3.78) {$\geq 2$\\states};
+\draw[arr] (agent.south) -- node[stepno, right=0.25cm] (two) {2} (agent.south |- 0,-6.55);
+\node[note, anchor=west] at ([xshift=0.15cm]two.east) {after the agent exits};
 
-\coordinate (fork) at (7.80,-3.78);
-\node[lbl, anchor=west, inner sep=1pt] (g4) at (8.05,-3.42) {$\Ssrc{\subseteq}\Sout$};
-\node[lbl, anchor=west, inner sep=1pt] (g5) at (8.05,-4.14) {$\Sout{\subseteq}\Ssrc$};
-\coordinate (join) at (10.50,-3.78);
-\node[lbl, anchor=west, align=left] (eq) at (10.72,-3.78)
-  {\textbf{accept}\\$\Sout{=}\Ssrc$};
-\draw[draw=ink, line width=0.7pt] (7.57,-3.78) -- (fork);
-\draw[relation] (fork) |- (g4.west);
-\draw[relation] (fork) |- (g5.west);
-\draw[draw=ink, line width=0.7pt] (g4.east) -| (join);
-\draw[draw=ink, line width=0.7pt] (g5.east) -| (join);
-\draw[relation, draw=hline] (join) -- (eq.west);
-\fill[hline] (join) circle (1.6pt);
+% ---- the result --------------------------------------------------- %
+\node[seen, text width=10.6cm, minimum height=2.7cm, anchor=west] (res) at (44.3,-7.9)
+  {\icon{\faChartBar}\ \ \textbf{Accept}\\only if every check passes};
+\draw[harr] (join) -- (res.west);
 
-\node[data, text width=2.42cm, minimum height=1.55cm] (results) at (13.25,-2.92)
-  {\textbf{\faChartBar\ Results}\\pass rate};
-
-% ---- the main flow, in order ------------------------------------- %
-\draw[flow] (task.east |- agent.west) -- (agent.west)
-  node[step badge, midway, above=3pt] {1};
-\draw[flow] (executor.east |- raw.west) -- (raw.west)
-  node[step badge, midway, above=3pt] {2};
-\draw[flow] (raw.south) -- (raw.south |- evaluator.north)
-  node[step badge, midway, left=5pt] (s3) {3};
-\node[lbl, anchor=east] at ($(s3.west)+(-0.06,0)$) {after the agent exits};
-\draw[flow] (evaluator.east |- results.west) -- (results.west)
-  node[step badge, midway, above=3pt] {4};
-\draw[hidden flow] (hide.east) -- (hide.east -| evaluator.west);
-\end{scope}
-
-% The two arrows never cross, and no arrow runs from the module to the prompt.
-\draw[flow] (docs.east) -- (docs.east -| task.west)
-  node[lbl, midway, above=2pt, text width=1.30cm] {write the prompt};
-\draw[hidden flow] (mod.east) -- (mod.east -| hide.west)
-  node[lbl, midway, below=2pt, text width=1.30cm] {pin the reference};
+% ---- zoom in on the two behaviour checks ------------------------- %
+\draw[hline, line width=1.6pt, dashed, rounded corners=6pt]
+  ([xshift=-0.25cm, yshift=0.25cm]c4.north west) rectangle ([xshift=0.25cm, yshift=-0.25cm]c5.south east);
+\node[card, fill=white, draw=hline, line width=1.6pt, dashed, text width=29.8cm,
+  minimum height=3.1cm, align=center] (zoom) at (26.0,-10.45)
+  {{\head\color{hdeep}Acceptance criterion:}\ \
+   {\fontsize{30}{36}\selectfont $\Ssrc{\subseteq}\Sout$\ \ and\ \ $\Sout{\subseteq}\Ssrc$}\\[0.15cm]
+   {\color{muted}no omitted and no extra behaviour, at one finite scope}};
+\draw[hline, line width=1.6pt, dashed] ([xshift=-0.25cm, yshift=-0.25cm]c5.south west) -- (zoom.north west);
+\draw[hline, line width=1.6pt, dashed] ([xshift=0.25cm, yshift=-0.25cm]c5.south east) -- (zoom.north east);
 \end{tikzpicture}
 \end{document}

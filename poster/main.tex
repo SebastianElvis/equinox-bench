@@ -67,7 +67,7 @@
 \setlength{\colw}{27.4cm}
 % The height of the two finding columns.
 \newlength{\colh}
-\setlength{\colh}{44.4cm}
+\setlength{\colh}{50.6cm}
 
 % A panel: a claim as the title, then content. Flat, no shadow.
 \newtcolorbox{panel}[1]{enhanced, colback=white, colframe=white,
@@ -152,16 +152,6 @@
 % ---------------------------------------------------------------- Left column
 \begin{minipage}[t][\colh][t]{\colw}
 \vspace{0pt}
-\begin{panel}{Acceptance criterion}
-\begin{card}
-\centering
-EQUINOX accepts an output only when\par\vspace{0.3cm}
-{\fontsize{32}{40}\selectfont $\Ssrc \subseteq \Sout$ \quad and \quad $\Sout \subseteq \Ssrc$}\par\vspace{0.2cm}
-{\smallsize\color{muted}no omitted behaviour \hspace{3.6cm} no extra behaviour\par
-over the observable variables, at one finite scope}
-\end{card}
-\end{panel}
-\vfill
 \kicker{Finding 1}
 \begin{panel}{Execution is necessary, not sufficient}
 \statbar{Attempts that execute under TLC}{\MultipleStateRate\%}{\MultipleStateRate/100}{line}
@@ -174,6 +164,21 @@ over the observable variables, at one finite scope}
 \textbf{The evaluator passes its own tests:} \PositiveControlsPassed/\PositiveControlsAssessed{} decided reference rewrites accepted, \NegativeControlsDetected/\NegativeControlsDecided{} decided mutants rejected.
 \end{card}
 \end{panel}
+\vfill
+\begin{tcolorbox}[enhanced, colback=ink, colframe=ink, arc=6pt,
+  left=0.9cm, right=0.9cm, top=0.7cm, bottom=0.7cm, fontupper=\bodysize\color{white}]
+{\fontsize{30}{36}\selectfont\bfseries Four takeaways}\par\vspace{0.5cm}
+\begin{tabular}{@{}p{1.5cm}>{\raggedright\arraybackslash}p{10.0cm}@{\hspace{0.6cm}}p{1.5cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
+{\fontsize{34}{34}\selectfont\color{primary}\faCheckDouble} &
+\textbf{Check behaviour, not execution.}\newline Rewarding TLC success rewards the wrong protocol. &
+{\fontsize{34}{34}\selectfont\color{primary}\faBrain} &
+\textbf{Model capability matters.}\newline Stronger models win, even in one harness.\\ \noalign{\vspace{0.6cm}}
+{\fontsize{34}{34}\selectfont\color{primary}\faRedo} &
+\textbf{Retries are not a fix.}\newline They help, but persistent failures stay. &
+{\fontsize{34}{34}\selectfont\color{primary}\faFlagCheckered} &
+\textbf{Agents need a better signal.}\newline TLC alone tells them to stop too early.\\
+\end{tabular}
+\end{tcolorbox}
 \end{minipage}%
 \hspace{2cm}%
 % ---------------------------------------------------------------- Right column
@@ -217,23 +222,6 @@ The instructions warn every agent that model checking does not establish behavio
 \end{panel}
 \end{minipage}
 
-\vspace{1.3cm}
-
-% ---------------------------------------------------------------- Takeaways
-\begin{tcolorbox}[enhanced, width=56.8cm, enlarge left by=2.1cm, colback=ink, colframe=ink, arc=6pt,
-  left=1cm, right=1cm, top=0.7cm, bottom=0.7cm, fontupper=\bodysize\color{white}]
-{\fontsize{30}{36}\selectfont\bfseries Four takeaways}\par\vspace{0.5cm}
-\begin{tabular}{@{}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{}}
-{\fontsize{36}{36}\selectfont\color{primary}\faCheckDouble} &
-\textbf{Check behaviour, not execution.}\newline Rewarding TLC success rewards the wrong protocol. &
-{\fontsize{36}{36}\selectfont\color{primary}\faBrain} &
-\textbf{Model capability matters.}\newline Stronger models win, even in one harness. &
-{\fontsize{36}{36}\selectfont\color{primary}\faRedo} &
-\textbf{Retries are not a fix.}\newline They help, but persistent failures stay. &
-{\fontsize{36}{36}\selectfont\color{primary}\faFlagCheckered} &
-\textbf{Agents need a better signal.}\newline TLC alone tells them to stop too early.\\
-\end{tabular}
-\end{tcolorbox}
 
 \begin{tikzpicture}[remember picture, overlay]
   \node[anchor=south west, inner sep=0pt, text width=56.8cm, align=left] at ([xshift=2.1cm, yshift=1.3cm]current page.south west)
