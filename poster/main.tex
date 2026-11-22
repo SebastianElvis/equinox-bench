@@ -203,8 +203,8 @@
 \vspace{1.2cm}
 \kicker{Finding 3}
 \begin{panel}{Agents stop as soon as TLC passes}
-The instructions warn every agent that model checking does not establish behavioural equivalence. Yet:\par\vspace{0.3cm}
-\statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} wrong outputs}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
+The instructions warn every agent that model checking does not establish behavioural equivalence.\par\vspace{0.25cm}
+Yet the agent itself submits {\fontsize{48}{48}\selectfont\bfseries\color{deep}\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%} of wrong outputs (\SelfStoppedBehaviorFailures{} of \BehaviorDisagreements).\par\vspace{0.2cm}
 \begin{card}
 \textbf{Why?} Every attempt runs TLC, but TLC cannot see a missing or extra transition.
 \end{card}
