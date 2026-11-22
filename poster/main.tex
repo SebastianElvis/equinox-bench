@@ -207,9 +207,9 @@ The instructions warn every agent that model checking does not establish behavio
 \statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} wrong outputs}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
 \centering\includegraphics[width=0.9\linewidth]{figures/failure-endings.pdf}\par
 \raggedright
-\begin{points}
-\item Every attempt runs TLC, but TLC cannot see a missing or extra transition.
-\end{points}
+\begin{card}
+\textbf{Why?} Every attempt runs TLC, but TLC cannot see a missing or extra transition.
+\end{card}
 \end{panel}
 \end{minipage}
 
