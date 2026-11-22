@@ -10,31 +10,6 @@ from data_analysis import figures  # noqa: E402
 from data_analysis.cli import _merge_run_records  # noqa: E402
 
 
-def _record(eligible: int, passed: int, tokens: float) -> dict[str, object]:
-    return {
-        "eligible": eligible,
-        "passed": passed,
-        "rate": passed / eligible,
-        "total_tokens": tokens,
-        "successful_runs_per_million_tokens": 1_000_000 * passed / tokens,
-    }
-
-
-def _findings() -> dict[str, object]:
-    records = {
-        "claude-opus-5": _record(30, 9, 2_027_327),
-        "claude-sonnet-5": _record(30, 8, 2_542_349),
-        "gpt-5.6-sol": _record(30, 10, 3_578_247),
-        "gpt-5.6-terra": _record(30, 7, 3_874_652),
-    }
-    return {
-        "all_task_effectiveness_efficiency": {
-            "by_model": records,
-            "overall": _record(120, 34, 12_022_575),
-        }
-    }
-
-
 def test_glm_style_names_the_model_and_harness() -> None:
     assert (
         figures.AGENT_LABELS["zai-coding-plan/glm-5.3"]
@@ -57,56 +32,8 @@ def test_supplemental_runs_join_the_primary_figure_record() -> None:
     }
 
 
-def test_parse_findings_recomputes_plot_coordinates() -> None:
-    points = figures.parse_findings(_findings())
-
-    assert [point.name for point in points] == [
-        "claude-opus-5",
-        "claude-sonnet-5",
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
-    ]
-    assert points[0].solve_rate_percent == pytest.approx(30.0)
-    assert points[0].successful_runs_per_million_tokens == pytest.approx(4.439343)
-
-
-def test_parse_findings_rejects_an_inconsistent_rate() -> None:
-    findings = _findings()
-    findings["all_task_effectiveness_efficiency"]["by_model"][
-        "claude-opus-5"
-    ]["rate"] = 0.5
-
-    with pytest.raises(ValueError, match="inconsistent"):
-        figures.parse_findings(findings)
-
-
-def test_parse_summary_supports_the_legacy_all_task_record() -> None:
-    findings = _findings()["all_task_effectiveness_efficiency"]["by_model"]
-    summary = {
-        "by_agent": {
-            name: {
-                "eligible": record["eligible"],
-                "passed": record["passed"],
-                "rate": record["rate"],
-                "resources": {
-                    "total_tokens": record["total_tokens"],
-                    "successful_runs_per_million_tokens": record[
-                        "successful_runs_per_million_tokens"
-                    ],
-                },
-            }
-            for name, record in findings.items()
-        }
-    }
-
-    points = figures.parse_summary(summary)
-
-    assert points[0].solve_rate_percent == pytest.approx(30.0)
-    assert points[0].successful_runs_per_million_tokens == pytest.approx(4.439343)
-
-
 def test_parse_runs_plots_pass_at_k_over_tasks() -> None:
-    """One model and one task make one group. Efficiency still counts attempts."""
+    """One model and one task make one group. Pass@1 counts attempts."""
 
     rows = []
     for model in figures.AGENT_STYLES:
@@ -130,7 +57,7 @@ def test_parse_runs_plots_pass_at_k_over_tasks() -> None:
     points = figures.parse_effectiveness_runs({"runs": rows})
 
     assert points[0].solve_rate_percent == pytest.approx(50.0)
-    assert points[0].successful_runs_per_million_tokens == pytest.approx(1.0)
+    assert points[0].pass_at_one_percent == pytest.approx(50.0)
     assert points[0].reported_k == 1
     assert points[0].task_count == 2
 
@@ -202,35 +129,6 @@ def test_parse_runs_accepts_a_codex_only_checkpoint() -> None:
     assert all(point.solve_rate_percent == pytest.approx(50.0) for point in points)
 
 
-def test_draft_claude_placeholders_mirror_codex_outcomes() -> None:
-    payload = {
-        "runs": [
-            {
-                "model": model,
-                "task": "alpha",
-                "official_pass": model == "gpt-5.6-sol",
-                "tokens_used": 100,
-            }
-            for model in ("gpt-5.6-sol", "gpt-5.6-terra")
-        ]
-    }
-
-    draft = figures.add_draft_claude_placeholders(payload)
-    rows = draft["runs"]
-
-    assert len(rows) == 4
-    assert {row["model"] for row in payload["runs"]} == {
-        "gpt-5.6-sol",
-        "gpt-5.6-terra",
-    }
-    assert next(row for row in rows if row["model"] == "claude-opus-5")[
-        "official_pass"
-    ] is True
-    assert next(row for row in rows if row["model"] == "claude-sonnet-5")[
-        "official_pass"
-    ] is False
-
-
 def test_overlap_omits_models_that_are_not_in_the_record(tmp_path: Path) -> None:
     payload = {
         "runs": [
@@ -297,9 +195,12 @@ def test_parse_runs_requires_the_same_task_set_for_each_model() -> None:
 
 
 def test_render_figure_writes_a_pdf(tmp_path: Path) -> None:
-    points = figures.parse_findings(_findings())
+    rows = [
+        {"model": model, "task": "alpha", "official_pass": True}
+        for model in figures.AGENT_STYLES
+    ]
     output = tmp_path / "figure.pdf"
 
-    figures.render_effectiveness(points, output)
+    figures.render_effectiveness(figures.parse_effectiveness_runs({"runs": rows}), output)
 
     assert output.read_bytes().startswith(b"%PDF")

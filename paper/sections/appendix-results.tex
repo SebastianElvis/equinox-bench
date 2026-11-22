@@ -1,44 +1,44 @@
 \section{Supporting results}
 \label{sec:appendix-results}
 
-This section supports the three research questions in \S\ref{sec:setup}.
+This section supports the three findings in \S\ref{sec:results}.
 It reports agent outcomes, acceptance checks, task characteristics, prompt evidence, and repeated-attempt outcomes.
 Every pass@3 rate uses \TaskCount{} planned tasks.
 
-\subsection{RQ1: Agent performance}
-\label{sec:appendix-rq1}
+\subsection{Agent performance}
+\label{sec:appendix-performance}
 
 \paragraph{Agent outcomes.}
-Table~\ref{tab:pass3} gives the attempt counts and pass@3 result for each agent.
+Table~\ref{tab:pass3} gives the attempt counts and the pass@1 and pass@3 results for each agent.
 Each agent makes three attempts on each task.
 The ``Solved'' column therefore has the fixed denominator \TaskCount{}.
 
 \begin{table}[H]
 \centering
-\caption{Pass@3 and attempt outcomes for the five agents.
-The interval is a 95\% Wilson interval over the \TaskCount{} planned task groups.}
+\caption{Pass@1, pass@3, and attempt outcomes for the five agents.
+The interval is a 95\% Wilson interval for pass@3 over the \TaskCount{} planned task groups.}
 \label{tab:pass3}
 \scriptsize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrrc}
+\begin{tabular}{lrrrrrrrc}
 \toprule
-Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@3 & 95\% interval \\
+Agent & Runs & Invalid & Eval. errors & Equivalence passes & Solved/\TaskCount & Pass@1 & Pass@3 & 95\% interval \\
 \midrule
 Codex + GPT-5.6 Sol & \SolRuns & \SolInvalid &
   \SolEvaluatorErrors & \SolEquivalencePasses &
-  \SolSolved/\TaskCount & \SolPassAtK\% & [\SolPassAtKLow, \SolPassAtKHigh] \\
+  \SolSolved/\TaskCount & \SolPassAtOne\% & \SolPassAtK\% & [\SolPassAtKLow, \SolPassAtKHigh] \\
 Codex + GPT-5.6 Terra & \TerraRuns & \TerraInvalid &
   \TerraEvaluatorErrors & \TerraEquivalencePasses &
-  \TerraSolved/\TaskCount & \TerraPassAtK\% & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
+  \TerraSolved/\TaskCount & \TerraPassAtOne\% & \TerraPassAtK\% & [\TerraPassAtKLow, \TerraPassAtKHigh] \\
 Claude Code + Opus 5 & \OpusRuns & \OpusInvalid &
   \OpusEvaluatorErrors & \OpusEquivalencePasses &
-  \OpusSolved/\TaskCount & \OpusPassAtK\% & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
+  \OpusSolved/\TaskCount & \OpusPassAtOne\% & \OpusPassAtK\% & [\OpusPassAtKLow, \OpusPassAtKHigh] \\
 Claude Code + Sonnet 5 & \SonnetRuns & \SonnetInvalid &
   \SonnetEvaluatorErrors & \SonnetEquivalencePasses &
-  \SonnetSolved/\TaskCount & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
+  \SonnetSolved/\TaskCount & \SonnetPassAtOne\% & \SonnetPassAtK\% & [\SonnetPassAtKLow, \SonnetPassAtKHigh] \\
 OpenCode + GLM-5.3 & \GLMRuns & \GLMInvalid &
   \GLMEvaluatorErrors & \GLMEquivalencePasses &
-  \GLMSolved/\TaskCount & \GLMPassAtK\% & [\GLMPassAtKLow, \GLMPassAtKHigh] \\
+  \GLMSolved/\TaskCount & \GLMPassAtOne\% & \GLMPassAtK\% & [\GLMPassAtKLow, \GLMPassAtKHigh] \\
 \bottomrule
 \end{tabular}
 }
@@ -54,7 +54,7 @@ Claude Code + Sonnet 5 produces \SonnetEfficiency{}.
 OpenCode + GLM-5.3 produces \GLMEfficiency{}.
 Provider token records use different reporting conventions.
 
-\subsection{RQ2: Acceptance checks}
+\subsection{Acceptance checks}
 \label{sec:appendix-checks}
 
 \paragraph{Check survival.}
@@ -86,22 +86,30 @@ G1--G5 (equivalence pass) & \SolEquivalencePasses &
 \end{table}
 
 \subsection{Task characteristics}
-\label{sec:appendix-rq2}
+\label{sec:appendix-tasks}
 
 The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
 It contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{} distributed tasks.
 The following tables report shared outcomes and observable task properties.
 Figure~\ref{fig:protocol-families} gives the secondary protocol-family view.
 
-\input{figures/rq2-results}
+\input{figures/families}
+
+
+\textbf{Success concentrates on a shared subset of tasks.}
+Figure~\ref{fig:task-overlap} shows task-level success overlap.
+At least one agent solves \UnionPassTasks{} distinct tasks, and no agent solves \NeverPassTasks{} tasks.
+All five agents solve \TasksSolvedByFiveAgents{} tasks.
+
+\input{figures/overlap}
 
 \paragraph{Success concentration.}
-Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of agents that solve it.
+Table~\ref{tab:tasks-success-multiplicity} counts each task once according to the number of agents that solve it.
 
 \begin{table}[H]
 \centering
 \caption{Tasks by number of solving agents.}
-\label{tab:rq2-success-multiplicity}
+\label{tab:tasks-success-multiplicity}
 \scriptsize
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -115,13 +123,13 @@ Tasks & \TasksSolvedByZeroAgents & \TasksSolvedByOneAgent &
 \end{table}
 
 \paragraph{Pairwise overlap.}
-Table~\ref{tab:rq2-pairwise-overlap} gives the intersection and Jaccard similarity for every pair of solved task sets.
+Table~\ref{tab:tasks-pairwise-overlap} gives the intersection and Jaccard similarity for every pair of solved task sets.
 
 \begin{table}[H]
 \centering
 \caption{Solved-set overlap.
 Each cell gives the intersection and Jaccard similarity.}
-\label{tab:rq2-pairwise-overlap}
+\label{tab:tasks-pairwise-overlap}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
@@ -148,13 +156,13 @@ OpenCode + GLM-5.3 & & & & & \GLMSolved{} (100\%) \\
 \end{table}
 
 \paragraph{Observable properties.}
-Table~\ref{tab:rq2-observable-properties} compares tasks that at least one agent solves with tasks that no agent solves.
+Table~\ref{tab:tasks-observable-properties} compares tasks that at least one agent solves with tasks that no agent solves.
 
 \begin{table}[H]
 \centering
 \caption{Properties of ever-solved and never-solved tasks.
 Values are medians unless shown as a count and rate.}
-\label{tab:rq2-observable-properties}
+\label{tab:tasks-observable-properties}
 \scriptsize
 \begin{tabular}{lrr}
 \toprule
@@ -173,7 +181,7 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 
 \paragraph{Potential contamination.}
 Every source is public, so the benchmark reports potential contamination instead of claiming that the tasks are contamination-free.
-Table~\ref{tab:rq2-exposure} splits the tasks by source group and by interface size.
+Table~\ref{tab:tasks-exposure} splits the tasks by source group and by interface size.
 Pass@3 pooled over the five agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a difference of \SourceExposureGap{} percentage points.
 The interface-size difference is \InterfaceSizeGap{} percentage points.
 The example-repository tasks also tend to have smaller interfaces, so the two features are related.
@@ -187,7 +195,7 @@ This task set cannot isolate the two effects.
 \caption{Pass@3 by source group and interface size, pooled over the five agents.
 A small interface declares at most four observable variables.
 The last four rows hold interface size fixed.}
-\label{tab:rq2-exposure}
+\label{tab:tasks-exposure}
 \scriptsize
 \begin{tabular}{lrr}
 \toprule
@@ -213,23 +221,71 @@ The family inventory keeps collection counts, bounded-execution counts, and the 
 Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one agent.
 
 \input{tables/task-families}
-\subsection{RQ3: Evidence for prompt sufficiency}
+\subsection{Never-solved tasks}
+\label{sec:never-solved}
+
+No agent solves \NeverPassTasks{} tasks.
+In \NeverBuildTasks{} of them, every attempt fails G1.
+We have not yet established the cause of these build failures.
+In four of these tasks, a static check shows that agents declare constants such as \texttt{NIL} that the interface contract does not list.
+We treat all \NeverBuildTasks{} tasks as unresolved.
+
+We examined the other four tasks by hand.
+For each task, we compared the public prompt, the saved outputs, and the hidden reference.
+Table~\ref{tab:never-solved} gives the result.
+Each case traces to a defect in the task package or the evaluator, not to an agent error.
+The reported pass rates include these tasks, so these defects lower every rate.
+
+\begin{table}[H]
+\centering
+\caption{Diagnosis of the four never-solved tasks whose outputs pass G1.
+Counts are over the 15 attempts of the five agents.}
+\label{tab:never-solved}
+\footnotesize
+\begin{tabular}{p{0.2\textwidth}p{0.17\textwidth}p{0.53\textwidth}}
+\toprule
+Task & First failed check & Diagnosis \\
+\midrule
+\texttt{alexander-dual-writes} & G2 (10), G1 (5) &
+Prompt defect. The prompt asks the agent to keep a property that fails by design, and TLC stops at its counterexample. The 10 outputs that fail G2 pass both behaviour checks. \\
+\texttt{venice-leapfrog} & G5 (15) &
+Evaluator defect. The comparison applies two state constraints to the reference but not to the output. It therefore rejects a step that both models remove under the same constraints. \\
+\texttt{saswap} & G4 and G5 (14), G2 (1) &
+Evaluator defect. The reference compared with itself does not finish within the time limit. The comparisons report resource limits, not counterexamples. \\
+\texttt{bookkeeper-ledger-recovery} & G2 (12), G4 and G5 (2), G1 (1) &
+Probable scope defect. Outputs that follow the prompt do not finish execution within the time limit. The two outputs that pass G2 add a constraint that the prompt does not request. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:never-solved-example} shows one case.
+The prompt of \texttt{alexander-dual-writes} states: ``The source configuration checks \texttt{O2} to demonstrate the dual-write race. Preserve the transition system even when TLC finds a counterexample to this property.''
+The output follows this instruction, so its own configuration checks the property.
+TLC finds the intended counterexample and stops with a nonzero exit code, so G2 fails.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.75\linewidth}
+\begin{framedblock}
+\begin{lstlisting}[style=tlaplus]
+O1 == \A s1, s2 \in O4 : V11[s1] = V11[s2]
+O2 == <>[]O1
+\* Solution.cfg
+SPECIFICATION Spec
+PROPERTY O2
+\end{lstlisting}
+\end{framedblock}
+\end{minipage}
+\caption{Excerpt from the output of Claude Code + Opus 5, attempt 1, on \texttt{alexander-dual-writes}.
+The output checks the property that the prompt says fails by design.}
+\label{fig:never-solved-example}
+\end{figure}
+
+Three of these four tasks also lack a decided positive control, because the reference calibration stops with an error.
+The fixes for all \NeverPassTasks{} tasks are part of the next dataset revision.
+
+\subsection{Evidence for failure attribution}
 \label{sec:prompt-evidence}
-
-\paragraph{A confirmed prompt omission.}
-One task represents a relation as a function from ordered node pairs to Boolean values.
-The earlier prompt does not distinguish this representation from nested functions.
-Two earlier agent outputs use nested functions, which cause evaluator errors.
-The revised prompt states the tuple domain, and the three revised OpenCode attempts produce no evaluator infrastructure error.
-This case identifies a missing requirement in one earlier prompt.
-It does not establish that the other prompts contain every required transition.
-
-\paragraph{A separate evaluator defect.}
-Some prompts name a lifecycle state through an operator alias without fixing its string spelling.
-The earlier evaluator compares the spellings directly.
-The repaired evaluator binds the alias only when both specifications define it as one string literal and the candidate spelling names no other source label.
-The unchanged-prompt comparison in Appendix~\ref{sec:limitations} holds the submissions fixed and records the changed verdicts.
-This evidence concerns the evaluator, not an agent's ability to infer a transition.
 
 \paragraph{Requirements for a trace audit.}
 A trace audit must match the prompt version, submission digest, and evaluator version for each case.
@@ -263,7 +319,7 @@ A future audit must first ask an independent reviewer to reconstruct the dispute
 The reviewer must then compare that interpretation with the reference, output, and counterexample without seeing the agent identity.
 
 \subsection{Repeated-attempt outcomes}
-\label{sec:appendix-rq3}
+\label{sec:appendix-confirmation}
 
 Table~\ref{tab:pass3-multiplicity} counts agent--task groups by the number of successful attempts.
 Each row sums to \TaskCount{}.
@@ -303,26 +359,26 @@ The record reports evaluator errors separately.
 \paragraph{Confirmation experiment.}
 Before the confirmation experiment, we build a submission directly from each published specification.
 We include a task only if both behaviour checks accept this control at the declared TLC limits.
-The confirmation experiment includes every eligible zero-pass task after the prompt revisions.
+The confirmation experiment includes every eligible zero-pass task.
 The matrix reuses 100 generations whose task inputs and generation settings do not change.
 The campaign generates 10 new confirmation attempts before scoring the complete matrix.
-Table~\ref{tab:rq3-repeat} reports the two baseline groups of the confirmation experiment.
-The stable-check group contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
-The mixed-check group contains \RQThreeMixedGateTasks{} task with different baseline rejecting checks.
+Table~\ref{tab:confirmation} reports the two baseline groups of the confirmation experiment.
+The stable-check group contains \ConfirmationStableGateTasks{} tasks with one baseline rejecting check.
+The mixed-check group contains \ConfirmationMixedGateTasks{} task with different baseline rejecting checks.
 
 \begin{table}[H]
 \centering
 \caption{Confirmation outcomes by baseline group.}
-\label{tab:rq3-repeat}
+\label{tab:confirmation}
 \scriptsize
 \begin{tabular}{lrrr}
 \toprule
 Baseline group & Tasks & Evaluable & Consistent check \\
 \midrule
-Stable check & \RQThreeStableGateTasks & \RQThreeStableGateEvaluableTasks &
-  \RQThreeRepeatedOriginalGateTasks \\
-Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
-  \RQThreeConvergedGateTasks \\
+Stable check & \ConfirmationStableGateTasks & \ConfirmationStableGateEvaluableTasks &
+  \ConfirmationRepeatedOriginalGateTasks \\
+Mixed check & \ConfirmationMixedGateTasks & \ConfirmationMixedGateEvaluableTasks &
+  \ConfirmationConvergedGateTasks \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -330,18 +386,19 @@ Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
 The stable-check count requires every failed confirmation attempt to stop at the original baseline check.
 The mixed-check count requires every failed confirmation attempt to stop at the same check.
 Both counts require at least two failed confirmation attempts.
-Across both groups, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
+Across both groups, \ConfirmationRepeatedFailureTasks{} tasks never pass and \ConfirmationRecoveredTasks{} tasks pass at least once.
 
-Across both groups, \RQThreeEquivalenceRuns{} attempts reach both behaviour checks.
-Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeBothBehaviorFailures{} of these also fail the required-behaviour check.
+Across both groups, \ConfirmationEquivalenceRuns{} attempts reach both behaviour checks.
+Of these, \ConfirmationExtraBehaviorFailures{} fail the no-extra-behaviour check, and \ConfirmationBothBehaviorFailures{} of these also fail the required-behaviour check.
 These counts include resource limits.
-Figure~\ref{fig:rq3-guidance} gives each confirmation outcome.
+Figure~\ref{fig:confirmation} gives each confirmation outcome.
+
+\input{figures/confirmation}
 Repeated rejection does not distinguish a prompt defect from an agent error.
 
-\input{figures/rq3-results}
 
 The fixed plan records each task package digest.
-The \RQThreeUnverifiedTaskDigests{} invalid submissions have no scored task digest.
+The \ConfirmationUnverifiedTaskDigests{} invalid submissions have no scored task digest.
 The record counts these submissions as failed attempts.
 
 \subsection{Record status}

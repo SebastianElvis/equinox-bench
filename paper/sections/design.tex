@@ -21,7 +21,7 @@ Section~\ref{sec:design-curation} explains how curators derive the instructions 
 Each task gives the agent a protocol description, an observable interface, finite configurations, and submission requirements.
 The instructions contain no TLA+ fragment, citation, protocol name, or distinctive source identifier.
 This rule makes the task a formalisation problem rather than a transcription problem.
-Appendix~\ref{sec:appendix-independence} describes the prompt controls and shows one task.
+Figure~\ref{fig:task-example} shows an excerpt from one prompt, and Appendix~\ref{sec:appendix-independence} describes the prompt controls.
 
 \paragraph{Agent executor.}
 The agent executor creates an anonymous writable workspace outside the repository.
@@ -38,7 +38,6 @@ Let \Ssrc{} and \Sout{} be the behaviours of the hidden source and the output af
 Acceptance requires \(\Ssrc=\Sout\).
 The inclusion \(\Ssrc\subseteq\Sout\) fails when the output omits required behaviour.
 The inclusion \(\Sout\subseteq\Ssrc\) fails when the output allows extra behaviour.
-Either direction alone can accept a system that allows extra behaviour or omits required behaviour.
 
 Five checks implement this criterion.
 G1 validates the package and interface.
@@ -56,16 +55,12 @@ Both specifications must define the alias as one string literal.
 The comparisons bind a different candidate spelling to the source value only when that spelling names no other source label.
 A submission passes only if both comparisons complete without a mismatch.
 Both checks establish agreement on visible safety properties that ignore repeated states at this scope.
-Passing selected properties alone does not guarantee equivalence.
 
 After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).
 Public records omit private paths, hidden source names, and TLC traces.
 Positive and negative controls test both behaviour checks, and \S\ref{sec:results-checks} reports their coverage.
 A submission earns an equivalence pass only when all five checks pass.
-We report pass@3 and equivalence passes per million recorded tokens for each agent.
-Check survival remains a diagnostic and does not measure correctness.
-The behaviour comparison establishes agreement with the reference only within the declared scope.
-Prompt review must separately establish whether a disputed reference requirement follows from the public description.
+We report pass@1, pass@3, and equivalence passes per million recorded tokens for each agent.
 
 \begin{figure}[t]
 \centering
@@ -105,33 +100,29 @@ Task metadata supplies aliases, substitutions, and scope.}
 \hfill
 \begin{minipage}[t]{0.485\linewidth}
 \vspace{0pt}
-\scriptsize
-\setlength{\DTbaselineskip}{\baselineskip}
-\renewcommand*\DTstyle{\ttfamily}
-\renewcommand*\DTstylecomment{\rmfamily\itshape}
 \begin{framedblock}
-\dirtree{%
-.1 dataset/tasks/<task-id>/.
-.2 task-input/\DTcomment{task input}.
-.3 prompt{.}md.
-.3 interface{.}yaml.
-.3 configurations/.
-.2 hidden-eval-data/\DTcomment{hidden evaluation data}.
-.3 manifest{.}yaml.
-.3 source-adapter{.}yaml.
-.3 behavior{.}cfg.
-.2 upstream/\DTcomment{unchanged scoring source}.
-.3 <source module>{.}tla.
-.3 LICENSE.
-.2 analysis/\DTcomment{admission evidence}.
-.3 bounded-execution{.}yaml.
-.2 README{.}md\DTcomment{curator rationale}.
-}
+\scriptsize\ttfamily
+\#\# Model\par
+Model a nonempty unidirectional ring of \texttt{N} positions with distinct natural identities.
+Any subset may initiate election; the smallest initiating identity must win.\par\smallskip
+\#\# State\par
+Expose set inboxes \texttt{V2}, per-node \texttt{V3}, Boolean \texttt{V1}, and election \texttt{V4} in candidate/lost/won.
+Initial inboxes are empty; initiators are candidates and other nodes lost.\par\smallskip
+\#\# Transitions\par
+Initiators first send themselves.
+A lost node forwards received identities.
+A candidate forwards smaller identities and loses, discards larger ones, and wins on receiving itself.\par\smallskip
+[\ldots]\par\smallskip
+\#\# Observable Interface\par
+Constants: \texttt{Id}, \texttt{N}.
+Variables: \texttt{V1}--\texttt{V4}.
+Actions: \texttt{A1}, \texttt{A2(self)}, \texttt{A3(self)}, \texttt{A4(self)}.
+Operators: \texttt{Init}, \texttt{Next}, \texttt{O1}--\texttt{O8}, \texttt{O9(n)}, \texttt{Spec}.
 \end{framedblock}
-\caption{One task package.
-The agent and evaluator read disjoint halves.
-Hidden data identifies the byte-identical source; aliases hide source names.}
-\label{fig:package}
+\caption{Excerpt from an aliased nine-section prompt.
+It contains no TLA+ fragment, protocol name, or source identifier.
+The hidden reverse map restores source names during evaluation.}
+\label{fig:task-example}
 \end{minipage}
 \end{figure}
 
@@ -166,10 +157,10 @@ It cannot show whether a model saw a specific source.
 Curators assign each task to one protocol family from a fixed taxonomy.
 The full collection contains 207 packages across 12 families.
 The \TaskCount{} evaluation tasks cover 11 families.
-Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-rq2} gives the number of tasks in each family.
+Table~\ref{tab:task-families} in Appendix~\ref{sec:appendix-tasks} gives the number of tasks in each family.
 
 \paragraph{Public and hidden task data.}
-Each task package has public files for the agent and hidden files that only the evaluator can access (Figure~\ref{fig:package}).
+Each task package has public files for the agent and hidden files that only the evaluator can access (Figure~\ref{fig:package} in Appendix~\ref{sec:appendix-independence}).
 The public files describe the protocol, the observable variables, and the names that the submission must define.
 The benchmark replaces source-specific names with neutral names.
 The agent therefore receives the required interface but not the original names or source implementation.

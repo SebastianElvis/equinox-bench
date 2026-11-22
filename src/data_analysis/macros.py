@@ -5,9 +5,9 @@ macro that this module writes, so a claim in the text cannot drift from the
 records. The module validates the records against each other first and raises
 rather than writing a macro that two records disagree on.
 
-The macros group by research question. RQ1 reads the run table and the process
-record. RQ2 reads the task features and the protocol families. RQ3 reads the
-focused repeated-execution result record.
+The macros group by finding. The capability macros read the run table and the
+process record. The task macros read the task features and the protocol
+families. The confirmation macros read the focused repeated-execution record.
 """
 
 from __future__ import annotations
@@ -19,7 +19,11 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Callable
 
-from tla_agent_bench.report.statistics import phi_coefficient, wilson_interval
+from tla_agent_bench.report.statistics import (
+    phi_coefficient,
+    sign_test,
+    wilson_interval,
+)
 
 from .families import protocol_families
 from .outcomes import five_check_pass
@@ -35,6 +39,14 @@ MODELS = {
     **PRIMARY_MODELS,
     "zai-coding-plan/glm-5.3": "GLM",
 }
+
+#: The paper compares the two strongest agents with the other three, and the
+#: two strongest agents with each other. Each side pools its agents' attempts.
+AGENT_COMPARISONS = (
+    ("StrongOther", ("claude-opus-5", "gpt-5.6-sol"),
+     ("claude-sonnet-5", "gpt-5.6-terra", "zai-coding-plan/glm-5.3")),
+    ("OpusSol", ("claude-opus-5",), ("gpt-5.6-sol",)),
+)
 
 CHECK_ORDER = (
     ("package_build", "Build"),
@@ -76,7 +88,7 @@ RECORD_INPUTS = {
     "structure": "clean-candidate-structure.json",
     "positive_controls": "reference-calibration.json",
     "negative_controls": "behavior-control-calibration.json",
-    "rq3_repeat": "rq3-repeat-results.json",
+    "confirmation": "rq3-repeat-results.json",
     "encoding_audit": "../../dataset/observable-encoding-audit.json",
 }
 
@@ -169,147 +181,147 @@ def _macro(name: str, value: object) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}"
 
 
-def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
-    """Return macros from one complete RQ3 repeat result record."""
+def _confirmation_macros(record: dict[str, Any]) -> list[str]:
+    """Return macros from one complete confirmation result record."""
 
     if record.get("schema_version") != "1.0":
-        raise ValueError("the RQ3 repeat schema version is not 1.0")
+        raise ValueError("the confirmation schema version is not 1.0")
     if record.get("kind") != "rq3_repeat_experiment_results":
-        raise ValueError("the RQ3 repeat record has an incorrect kind")
+        raise ValueError("the confirmation record has an incorrect kind")
 
-    overall = _mapping(record.get("overall"), "RQ3 repeat overall")
-    strata = _mapping(record.get("by_stratum"), "RQ3 repeat by_stratum")
-    stable = _mapping(strata.get("stable_gate"), "RQ3 stable_gate")
-    mixed = _mapping(strata.get("mixed_gate"), "RQ3 mixed_gate")
+    overall = _mapping(record.get("overall"), "confirmation overall")
+    strata = _mapping(record.get("by_stratum"), "confirmation by_stratum")
+    stable = _mapping(strata.get("stable_gate"), "confirmation stable_gate")
+    mixed = _mapping(strata.get("mixed_gate"), "confirmation mixed_gate")
     equivalence = _mapping(
-        overall.get("equivalence_stage"), "RQ3 overall.equivalence_stage"
+        overall.get("equivalence_stage"), "confirmation overall.equivalence_stage"
     )
     outcomes = _mapping(
-        overall.get("outcome_class_counts"), "RQ3 overall.outcome_class_counts"
+        overall.get("outcome_class_counts"), "confirmation overall.outcome_class_counts"
     )
     values = {
-        "RQThreeTasks": _integer(overall.get("tasks"), "RQ3 overall.tasks"),
-        "RQThreeConfirmationAttempts": _integer(
-            record.get("confirmation_attempts"), "RQ3 confirmation_attempts"
+        "ConfirmationTasks": _integer(overall.get("tasks"), "confirmation overall.tasks"),
+        "ConfirmationAttempts": _integer(
+            record.get("confirmation_attempts"), "confirmation confirmation_attempts"
         ),
-        "RQThreeRepeatedFailureTasks": _integer(
+        "ConfirmationRepeatedFailureTasks": _integer(
             overall.get("repeated_failure_tasks"),
-            "RQ3 overall.repeated_failure_tasks",
+            "confirmation overall.repeated_failure_tasks",
         ),
-        "RQThreeRecoveredTasks": _integer(
-            overall.get("recovered_tasks"), "RQ3 overall.recovered_tasks"
+        "ConfirmationRecoveredTasks": _integer(
+            overall.get("recovered_tasks"), "confirmation overall.recovered_tasks"
         ),
-        "RQThreeStableGateTasks": _integer(
-            stable.get("tasks"), "RQ3 stable_gate.tasks"
+        "ConfirmationStableGateTasks": _integer(
+            stable.get("tasks"), "confirmation stable_gate.tasks"
         ),
-        "RQThreeStableGateEvaluableTasks": _integer(
+        "ConfirmationStableGateEvaluableTasks": _integer(
             stable.get("gate_evaluable_tasks"),
-            "RQ3 stable_gate.gate_evaluable_tasks",
+            "confirmation stable_gate.gate_evaluable_tasks",
         ),
-        "RQThreeRepeatedOriginalGateTasks": _integer(
+        "ConfirmationRepeatedOriginalGateTasks": _integer(
             stable.get("repeated_original_gate_tasks"),
-            "RQ3 stable_gate.repeated_original_gate_tasks",
+            "confirmation stable_gate.repeated_original_gate_tasks",
         ),
-        "RQThreeMixedGateTasks": _integer(
-            mixed.get("tasks"), "RQ3 mixed_gate.tasks"
+        "ConfirmationMixedGateTasks": _integer(
+            mixed.get("tasks"), "confirmation mixed_gate.tasks"
         ),
-        "RQThreeMixedGateEvaluableTasks": _integer(
+        "ConfirmationMixedGateEvaluableTasks": _integer(
             mixed.get("gate_evaluable_tasks"),
-            "RQ3 mixed_gate.gate_evaluable_tasks",
+            "confirmation mixed_gate.gate_evaluable_tasks",
         ),
-        "RQThreeConvergedGateTasks": _integer(
+        "ConfirmationConvergedGateTasks": _integer(
             mixed.get("converged_gate_tasks"),
-            "RQ3 mixed_gate.converged_gate_tasks",
+            "confirmation mixed_gate.converged_gate_tasks",
         ),
-        "RQThreeConfirmationRuns": sum(
-            _integer(count, "RQ3 outcome count") for count in outcomes.values()
+        "ConfirmationRuns": sum(
+            _integer(count, "confirmation outcome count") for count in outcomes.values()
         ),
-        "RQThreeIdenticalOutcomeTasks": _integer(
+        "ConfirmationIdenticalOutcomeTasks": _integer(
             overall.get("identical_outcome_tasks"),
-            "RQ3 overall.identical_outcome_tasks",
+            "confirmation overall.identical_outcome_tasks",
         ),
-        "RQThreeEquivalenceRuns": _integer(
-            equivalence.get("runs"), "RQ3 overall.equivalence_stage.runs"
+        "ConfirmationEquivalenceRuns": _integer(
+            equivalence.get("runs"), "confirmation overall.equivalence_stage.runs"
         ),
-        "RQThreeExtraBehaviorFailures": _integer(
+        "ConfirmationExtraBehaviorFailures": _integer(
             equivalence.get("extra_behavior_failures"),
-            "RQ3 overall.equivalence_stage.extra_behavior_failures",
+            "confirmation overall.equivalence_stage.extra_behavior_failures",
         ),
-        "RQThreeRequiredBehaviorFailures": _integer(
+        "ConfirmationRequiredBehaviorFailures": _integer(
             equivalence.get("required_behavior_failures"),
-            "RQ3 overall.equivalence_stage.required_behavior_failures",
+            "confirmation overall.equivalence_stage.required_behavior_failures",
         ),
-        "RQThreeExtraBehaviorOnlyRuns": _integer(
+        "ConfirmationExtraBehaviorOnlyRuns": _integer(
             outcomes.get("extra-behavior check fails", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeBothBehaviorFailures": _integer(
+        "ConfirmationBothBehaviorFailures": _integer(
             outcomes.get("both behavior checks fail", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeInvalidSubmissions": _integer(
+        "ConfirmationInvalidSubmissions": _integer(
             outcomes.get("invalid submission", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeBuildFailures": _integer(
+        "ConfirmationBuildFailures": _integer(
             outcomes.get("build fails", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeExecutionFailures": _integer(
+        "ConfirmationExecutionFailures": _integer(
             outcomes.get("execution fails", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeUnverifiedTaskDigests": _integer(
+        "ConfirmationUnverifiedTaskDigests": _integer(
             record.get("unverified_task_digest_attempts"),
-            "RQ3 unverified_task_digest_attempts",
+            "confirmation unverified_task_digest_attempts",
         ),
     }
     if any(value < 0 for value in values.values()):
-        raise ValueError("the RQ3 repeat record contains a negative count")
-    if values["RQThreeConfirmationAttempts"] < 1:
-        raise ValueError("the RQ3 repeat attempt count must be positive")
+        raise ValueError("the confirmation record contains a negative count")
+    if values["ConfirmationAttempts"] < 1:
+        raise ValueError("the confirmation attempt count must be positive")
     if (
-        values["RQThreeRepeatedFailureTasks"]
-        + values["RQThreeRecoveredTasks"]
-        != values["RQThreeTasks"]
+        values["ConfirmationRepeatedFailureTasks"]
+        + values["ConfirmationRecoveredTasks"]
+        != values["ConfirmationTasks"]
     ):
-        raise ValueError("the RQ3 outcome counts do not cover the tasks")
+        raise ValueError("the confirmation outcome counts do not cover the tasks")
     if (
-        values["RQThreeStableGateTasks"] + values["RQThreeMixedGateTasks"]
-        != values["RQThreeTasks"]
+        values["ConfirmationStableGateTasks"] + values["ConfirmationMixedGateTasks"]
+        != values["ConfirmationTasks"]
     ):
-        raise ValueError("the RQ3 strata do not cover the tasks")
+        raise ValueError("the confirmation strata do not cover the tasks")
     if (
-        values["RQThreeStableGateEvaluableTasks"]
-        > values["RQThreeStableGateTasks"]
-        or values["RQThreeMixedGateEvaluableTasks"]
-        > values["RQThreeMixedGateTasks"]
-        or values["RQThreeRepeatedOriginalGateTasks"]
-        > values["RQThreeStableGateEvaluableTasks"]
-        or values["RQThreeConvergedGateTasks"]
-        > values["RQThreeMixedGateEvaluableTasks"]
+        values["ConfirmationStableGateEvaluableTasks"]
+        > values["ConfirmationStableGateTasks"]
+        or values["ConfirmationMixedGateEvaluableTasks"]
+        > values["ConfirmationMixedGateTasks"]
+        or values["ConfirmationRepeatedOriginalGateTasks"]
+        > values["ConfirmationStableGateEvaluableTasks"]
+        or values["ConfirmationConvergedGateTasks"]
+        > values["ConfirmationMixedGateEvaluableTasks"]
     ):
-        raise ValueError("an RQ3 gate count exceeds its denominator")
-    runs = values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
-    if values["RQThreeConfirmationRuns"] != runs:
-        raise ValueError("the RQ3 outcome classes do not cover the attempts")
-    if values["RQThreeEquivalenceRuns"] > runs:
-        raise ValueError("the RQ3 equivalence run count exceeds the attempt count")
+        raise ValueError("a confirmation gate count exceeds its denominator")
+    runs = values["ConfirmationTasks"] * values["ConfirmationAttempts"]
+    if values["ConfirmationRuns"] != runs:
+        raise ValueError("the confirmation outcome classes do not cover the attempts")
+    if values["ConfirmationEquivalenceRuns"] > runs:
+        raise ValueError("the confirmation equivalence run count exceeds the attempt count")
     if (
-        values["RQThreeExtraBehaviorFailures"] > values["RQThreeEquivalenceRuns"]
-        or values["RQThreeRequiredBehaviorFailures"]
-        > values["RQThreeEquivalenceRuns"]
-        or values["RQThreeExtraBehaviorOnlyRuns"]
-        + values["RQThreeBothBehaviorFailures"]
-        != values["RQThreeExtraBehaviorFailures"]
+        values["ConfirmationExtraBehaviorFailures"] > values["ConfirmationEquivalenceRuns"]
+        or values["ConfirmationRequiredBehaviorFailures"]
+        > values["ConfirmationEquivalenceRuns"]
+        or values["ConfirmationExtraBehaviorOnlyRuns"]
+        + values["ConfirmationBothBehaviorFailures"]
+        != values["ConfirmationExtraBehaviorFailures"]
     ):
-        raise ValueError("an RQ3 equivalence count exceeds its denominator")
-    if values["RQThreeIdenticalOutcomeTasks"] > values["RQThreeTasks"]:
-        raise ValueError("the RQ3 identical outcome count exceeds the task count")
-    if values["RQThreeUnverifiedTaskDigests"] > (
-        values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
+        raise ValueError("a confirmation equivalence count exceeds its denominator")
+    if values["ConfirmationIdenticalOutcomeTasks"] > values["ConfirmationTasks"]:
+        raise ValueError("the confirmation identical outcome count exceeds the task count")
+    if values["ConfirmationUnverifiedTaskDigests"] > (
+        values["ConfirmationTasks"] * values["ConfirmationAttempts"]
     ):
-        raise ValueError("the RQ3 digest count exceeds the attempt count")
+        raise ValueError("the confirmation digest count exceeds the attempt count")
     return [_macro(name, value) for name, value in values.items()]
 
 
@@ -317,6 +329,26 @@ def _official_pass(record: dict[str, Any]) -> bool:
     """Return the five-check outcome that the revised paper reports."""
 
     return five_check_pass(record)
+
+
+def _group_key(row: dict[str, Any]) -> tuple[str, str]:
+    """Return the agent--task key of one run, as `_attempt_groups` builds it."""
+
+    return (str(row.get("model")), str(row.get("task")))
+
+
+def _format_p(value: float) -> str:
+    """Print a p-value relation, such as `=0.0052` or `<0.001`, in math mode."""
+
+    return r"$<0.001$" if value < 0.001 else f"$={value:.2g}$"
+
+
+def _format_rate(rows: list[dict[str, Any]]) -> str:
+    """Print the pass share of process rows as a percentage."""
+
+    if not rows:
+        raise ValueError("a process rate needs at least one run")
+    return f"{100 * sum(row.get('outcome') == 'passed' for row in rows) / len(rows):.1f}"
 
 
 def _attempt_groups(
@@ -518,7 +550,7 @@ def generate(
     structure: dict[str, Any],
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
-    rq3_repeat: dict[str, Any],
+    confirmation: dict[str, Any],
     encoding_audit: dict[str, Any] | None = None,
     preview: bool = False,
 ) -> str:
@@ -687,6 +719,12 @@ def generate(
     completed_generations = sum(
         row.get("termination") == "completed" for row in run_rows
     )
+    mixed_groups = {
+        key
+        for key, group in campaign_groups.items()
+        if any(_official_pass(row) for row in group)
+        and not all(_official_pass(row) for row in group)
+    }
     hard_limit_runs = sum(
         row.get("termination") in GENERATION_LIMIT_TERMINATIONS
         for row in run_rows
@@ -702,6 +740,15 @@ def generate(
         and all(
             _gate_passes(row, check)
             for check in ("package_build", "execution", "multiple_state")
+        )
+    ]
+    solved_elsewhere_behavior = [
+        row
+        for row in completed_behavior_rows
+        if _group_key(row) in mixed_groups
+        and not (
+            _gate_passes(row, "required_behavior")
+            and _gate_passes(row, "extra_behavior")
         )
     ]
     behavior_both_mismatch = sum(
@@ -1093,6 +1140,54 @@ def generate(
         _macro("FailedMedianTokens", _format_number(fail_tokens)),
         _macro("FailedPassedTokenRatio", f"{fail_tokens / pass_tokens:.1f}"),
         _macro("CompletedGenerationRuns", completed_generations),
+        # An attempt that ends without a generation limit is one where the
+        # agent itself decided to submit.
+        _macro("FailedRuns", len(failed_rows)),
+        # A failure in a group where the same agent also passes the task shows
+        # that the prompt lets this agent reach the reference behaviour.
+        _macro("MixedOutcomeGroups", len(mixed_groups)),
+        _macro(
+            "SolvedElsewhereFailures",
+            sum(_group_key(row) in mixed_groups for row in failed_rows),
+        ),
+        _macro(
+            "SolvedElsewhereBehaviorFailures",
+            len(solved_elsewhere_behavior),
+        ),
+        _macro(
+            "SolvedElsewhereBehaviorSelfStopped",
+            sum(
+                row.get("termination") == "completed"
+                for row in solved_elsewhere_behavior
+            ),
+        ),
+        _macro(
+            "SelfStoppedFailures",
+            sum(row.get("termination") == "completed" for row in failed_rows),
+        ),
+        _macro(
+            "SelfStoppedBehaviorFailures",
+            sum(
+                row.get("termination") == "completed"
+                and not (
+                    _gate_passes(row, "required_behavior")
+                    and _gate_passes(row, "extra_behavior")
+                )
+                for row in completed_behavior_rows
+            ),
+        ),
+        _macro(
+            "DiagnosticVariantPassRate",
+            _format_rate(
+                [row for row in process_rows if row.get("diagnostic_variant_commands", 0) > 0]
+            ),
+        ),
+        _macro(
+            "NoDiagnosticVariantPassRate",
+            _format_rate(
+                [row for row in process_rows if row.get("diagnostic_variant_commands", 0) == 0]
+            ),
+        ),
         _macro("HardLimitRuns", hard_limit_runs),
         _macro("BehaviorVerdictFailures", behavior_verdict_failures),
         _macro("BehaviorBothMismatch", behavior_both_mismatch),
@@ -1219,6 +1314,19 @@ def generate(
         _macro("AlwaysPassTasks", always_pass),
         _macro("MixedOutcomeTasks", mixed),
         _macro("NeverPassTasks", never_pass),
+        # A task where no attempt of any agent passes G1 has an unresolved
+        # interface contract. The paper keeps it apart from modelling failures.
+        _macro(
+            "NeverBuildTasks",
+            len(
+                {key[1] for key in campaign_groups}
+                - {
+                    key[1]
+                    for key, group in campaign_groups.items()
+                    if any(_passes_through(row, 1) for row in group)
+                }
+            ),
+        ),
         _macro("UnionPassTasks", task_count - never_pass),
         _macro("TasksSolvedByZeroAgents", task_multiplicity[0]),
         _macro("TasksSolvedByOneAgent", task_multiplicity[1]),
@@ -1490,6 +1598,12 @@ def generate(
                     f"{prefix}PassAtK",
                     f"{100 * model_solved / len(model_task_rates):.1f}",
                 ),
+                # Every group holds k attempts, so the pass share of all
+                # planned attempts is the unbiased pass@1 estimate.
+                _macro(
+                    f"{prefix}PassAtOne",
+                    f"{100 * model_passes / len(model_rows):.1f}",
+                ),
                 _macro(f"{prefix}PassAtKLow", f"{100 * model_interval[0]:.1f}"),
                 _macro(f"{prefix}PassAtKHigh", f"{100 * model_interval[1]:.1f}"),
                 _macro(f"{prefix}Efficiency", f"{model_efficiency:.2f}"),
@@ -1523,6 +1637,45 @@ def generate(
                 f"the semantic pass count and five-check survival disagree for {model}"
             )
 
+    # Each comparison pools the attempts of each side for every task, then
+    # applies a sign test over the tasks where the two sides differ.
+    for name, first, second in AGENT_COMPARISONS:
+        def side_rate(models: tuple[str, ...], task: str) -> float:
+            groups = [campaign_groups[(model, task)] for model in models]
+            return sum(
+                _official_pass(row) for group in groups for row in group
+            ) / sum(len(group) for group in groups)
+
+        tasks = sorted({task for _, task in campaign_groups})
+        first_rates = {task: side_rate(first, task) for task in tasks}
+        second_rates = {task: side_rate(second, task) for task in tasks}
+        wins = sum(first_rates[task] > second_rates[task] for task in tasks)
+        losses = sum(first_rates[task] < second_rates[task] for task in tasks)
+        lines.extend(
+            [
+                _macro(f"{name}Wins", wins),
+                _macro(f"{name}Losses", losses),
+                _macro(f"{name}SignP", _format_p(sign_test(wins, losses))),
+                _macro(
+                    f"{name}FirstPassAtOne",
+                    f"{100 * sum(first_rates.values()) / len(tasks):.1f}",
+                ),
+                _macro(
+                    f"{name}SecondPassAtOne",
+                    f"{100 * sum(second_rates.values()) / len(tasks):.1f}",
+                ),
+                _macro(
+                    f"{name}OnlyFirst",
+                    sum(first_rates[t] > 0 and second_rates[t] == 0 for t in tasks),
+                ),
+                _macro(
+                    f"{name}OnlySecond",
+                    sum(first_rates[t] == 0 and second_rates[t] > 0 for t in tasks),
+                ),
+            ]
+        )
+
+
     for passes in range(4):
         lines.append(
             _macro(
@@ -1537,7 +1690,7 @@ def generate(
         )
     )
 
-    lines.extend(_rq3_repeat_macros(rq3_repeat))
+    lines.extend(_confirmation_macros(confirmation))
     if encoding_audit is not None:
         lines.extend(_encoding_macros(encoding_audit))
 

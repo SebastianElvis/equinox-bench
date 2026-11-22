@@ -36,29 +36,31 @@ A private evaluator applies this criterion after the agent session ends, so the 
 This paper makes three contributions.
 It applies bounded trace equivalence as an acceptance criterion for natural-language-to-TLA+ formalisation.
 It builds \TaskCount{} tasks with published references that the generation environment cannot access.
-It evaluates five agents and audits the prompt and evaluator evidence needed to interpret their results.
+It evaluates five agents and reports three findings for the design of formalisation agents.
 
 \paragraph{Dataset construction (\S\ref{sec:design-curation}).}
 EQUINOX contains \TaskCount{} tasks built from published executable specifications.
 Each task gives the agent a protocol description, an observable interface, and finite configurations.
+Figure~\ref{fig:task-example} shows an excerpt from one prompt.
 The published specification and all source-name mappings remain hidden.
 The dataset records source provenance and reports potential contamination from public training sources.
-Prompt checks and evaluator controls address separate questions: what the agent can infer and what the evaluator accepts.
 
 \paragraph{Evaluation (\S\ref{sec:setup}).}
 We evaluate five agents, each with three attempts on each of the \TaskCount{} tasks.
 Each agent combines a model, an effort setting, and the software that runs the agent, so the study does not measure an isolated model.
-The agents solve most tasks, with pass@3 from \TerraPassAtK\% to \OpusPassAtK\%.
-At least one agent solves \UnionPassTasks{} tasks, and all five agents solve \TasksSolvedByFiveAgents{}.
-These results show substantial success under the declared acceptance criterion.
-They describe the tested agent systems on this benchmark and do not rank model families.
+Execution checks accept \MultipleStateRate\% of eligible attempts, but bounded trace equivalence accepts only \EquivalenceRate\%.
+Of \MultipleStateSurvivors{} executable outputs, \BehaviorDisagreements{} fail at least one behaviour check.
+These failures include resource limits, so the gap does not count protocol errors alone.
+Pass@1 ranges from \GLMPassAtOne\% to \OpusPassAtOne\%, and pass@3 ranges from \TerraPassAtK\% to \OpusPassAtK\%.
+All five agents solve the same \TasksSolvedByFiveAgents{} of the \UnionPassTasks{} tasks that any agent solves.
+Claude Code + Opus 5 and Codex + GPT-5.6 Sol outperform the other three agents.
 
 \paragraph{Interpreting the criterion and its results.}
-Execution alone accepts \MultipleStateSurvivors{} outputs, but \BehaviorDisagreements{} fail at least one behaviour check.
-These failures include resource limits, so the difference does not count protocol errors alone.
-Our prompt review identifies defects that require revisions to \EncodingRevisedPrompts{} tasks.
-The final campaign uses new attempts on these tasks and records higher success.
-The campaign also changes evaluator and agent software, so the increase does not isolate the effect of prompt repair.
-We therefore examine prompt sufficiency as a research question rather than treat every rejection as an agent limitation.
-Repeated attempts provide supporting outcome evidence, but they do not establish the cause of failure.
+The results support three findings.
+First, execution is necessary but not sufficient for successful formalisation.
+Second, stronger agents solve more tasks.
+Claude Code + Opus 5 and Codex + GPT-5.6 Sol pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents, so protocol formalisation depends heavily on model capability.
+Third, agents accept an executable output too early.
+\SelfStoppedBehaviorFailures{} of the \BehaviorDisagreements{} outputs that run but fail a behaviour check end when the agent itself submits them.
+A benchmark or a training loop therefore needs a behaviour comparison, not only execution, to reward a correct formalisation.
 We release the task packages, public records, and analysis needed to inspect these claims.

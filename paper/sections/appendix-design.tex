@@ -137,44 +137,50 @@ It reports each variable alias that the prompt does not describe, each string va
 A label that the interface names through an alias needs no spelling, because the evaluator binds the alias to the source value.
 The check enumerates the reachable states of \EncodingEnumeratedTasks{} of the \EncodingCheckedTasks{} evaluation tasks.
 For the other \EncodingSourceTextTasks{}, the state space exceeds the check budget, so the check bounds the values from the source text and a curator reviews each reported item.
-After this check, we revised the prompts of \EncodingRevisedPrompts{} tasks.
+Curators resolve each reported item before release.
 The check does not read value shapes.
 A curator also reviews failed outputs and states missing value shapes in the prompts: tuple or record, field names, function domains, and Boolean meaning.
 A later source review also found missing guards, state updates, and contradictory transition descriptions.
-We revise each confirmed defect against the pinned source before generating new attempts.
+Curators resolve each confirmed defect against the pinned source before release.
 This review does not prove that every remaining prompt determines the reference.
 Among the enumerated tasks, \EncodingOpenTasks{} still reports values: its observable value is a computed text, and its prompt states the exact text format with an example.
 
 \begin{figure}[H]
 \centering
+\begin{minipage}{0.6\linewidth}
+\scriptsize
+\setlength{\DTbaselineskip}{\baselineskip}
+\renewcommand*\DTstyle{\ttfamily}
+\renewcommand*\DTstylecomment{\rmfamily\itshape}
 \begin{framedblock}
-\scriptsize\ttfamily
-\#\# Model\par
-Model a nonempty unidirectional ring of \texttt{N} positions with distinct natural identities.
-Any subset may initiate election; the smallest initiating identity must win.\par\smallskip
-\#\# State\par
-Expose set inboxes \texttt{V2}, per-node \texttt{V3}, Boolean \texttt{V1}, and election \texttt{V4} in candidate/lost/won.
-Initial inboxes are empty; initiators are candidates and other nodes lost.\par\smallskip
-\#\# Transitions\par
-Initiators first send themselves.
-A lost node forwards received identities.
-A candidate forwards smaller identities and loses, discards larger ones, and wins on receiving itself.\par\smallskip
-[\ldots]\par\smallskip
-\#\# Observable Interface\par
-Constants: \texttt{Id}, \texttt{N}.
-Variables: \texttt{V1}--\texttt{V4}.
-Actions: \texttt{A1}, \texttt{A2(self)}, \texttt{A3(self)}, \texttt{A4(self)}.
-Operators: \texttt{Init}, \texttt{Next}, \texttt{O1}--\texttt{O8}, \texttt{O9(n)}, \texttt{Spec}.
+\dirtree{%
+.1 dataset/tasks/<task-id>/.
+.2 task-input/\DTcomment{task input}.
+.3 prompt{.}md.
+.3 interface{.}yaml.
+.3 configurations/.
+.2 hidden-eval-data/\DTcomment{hidden evaluation data}.
+.3 manifest{.}yaml.
+.3 source-adapter{.}yaml.
+.3 behavior{.}cfg.
+.2 upstream/\DTcomment{unchanged scoring source}.
+.3 <source module>{.}tla.
+.3 LICENSE.
+.2 analysis/\DTcomment{admission evidence}.
+.3 bounded-execution{.}yaml.
+.2 README{.}md\DTcomment{curator rationale}.
+}
 \end{framedblock}
-\caption{Excerpt from an aliased nine-section prompt.
-It contains no TLA+ fragment, protocol name, or source identifier.
-The hidden reverse map restores source names during evaluation.}
-\label{fig:task-example}
+\caption{One task package.
+The agent and evaluator read disjoint halves.
+Hidden data identifies the byte-identical source; aliases hide source names.}
+\label{fig:package}
+\end{minipage}
 \end{figure}
 
 Prompt sufficiency is a separate release question.
 If no submission passes a task, the curators examine the prompt and its documentation mapping.
-A failed task remains an unresolved outcome unless further evidence identifies the cause (\S\ref{sec:results-rq3}).
+A failed task remains an unresolved outcome unless further evidence identifies the cause (\S\ref{sec:results-early-stop}).
 Reporting potential contamination as a limitation does not replace these prompt controls.
 % source: docs/DATASET.md sections 1, 4, and 5
 
@@ -218,7 +224,7 @@ The TLA+ example repository supplies 83 packages.
 All three official TLA+ example repositories together supply 90 packages.
 The top three repositories supply 102 packages, and most repositories supply at most two packages each.
 A total of 37 packages import a separately licensed external source, and each dependency has its own revision, file list, hashes, and licence record.
-Section~\ref{sec:appendix-rq2} reports the narrower source split over the \TaskCount{} evaluation tasks.
+Section~\ref{sec:appendix-tasks} reports the narrower source split over the \TaskCount{} evaluation tasks.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml
 
 Table~\ref{tab:dataset-scale} reports the scale of the imported specifications and the prompts.

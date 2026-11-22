@@ -47,11 +47,12 @@ Run each command from the repository root. Each one writes under `paper/`.
 |------------|---------|--------|
 | Every `\Macro` in the text | `uv run tlaanalysis macros` | `paper/records/results-macros.tex` |
 | Table: source inventory, task families | `uv run tlaanalysis tables --task-set paper/records/eval-task-set.json` | `paper/tables/*.tex` |
-| Figure: effectiveness and efficiency | `uv run --extra paper tlaanalysis figure-effectiveness --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/effectiveness-efficiency.pdf` | `paper/figures/effectiveness-efficiency.pdf` |
+| Figure: pass@1 and pass@3 by agent | `uv run --extra paper tlaanalysis figure-effectiveness --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/agent-pass-rates.pdf` | `paper/figures/agent-pass-rates.pdf` |
+| Figure: how failed attempts end | `uv run --extra paper tlaanalysis figure-failure-endings --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/failure-endings.pdf` | `paper/figures/failure-endings.pdf` |
 | Figure: check survival, G1 to G5 | `uv run --extra paper tlaanalysis figure-check-survival --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/check-survival.pdf` | `paper/figures/check-survival.pdf` |
 | Figure: protocol families | `uv run --extra paper tlaanalysis figure-families --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/protocol-families.pdf` | `paper/figures/protocol-families.pdf` |
 | Figure: task overlap | `uv run --extra paper tlaanalysis figure-overlap --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/task-overlap.pdf` | `paper/figures/task-overlap.pdf` |
-| Figure: repeated attempts | `uv run --extra paper tlaanalysis figure-rq3 --results paper/records/rq3-repeat-results.json --output paper/figures/rq3-repeat-results.pdf` | `paper/figures/rq3-repeat-results.pdf` |
+| Figure: repeated attempts | `uv run --extra paper tlaanalysis figure-confirmation --results paper/records/rq3-repeat-results.json --output paper/figures/confirmation.pdf` | `paper/figures/confirmation.pdf` |
 
 The `paper/Makefile` runs all of them:
 

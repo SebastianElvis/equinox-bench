@@ -4,12 +4,13 @@
 
 MAIN := main
 LATEXMK_FLAGS := -pdf -interaction=nonstopmode -halt-on-error
-EFFECTIVENESS_FIGURE := figures/effectiveness-efficiency.pdf
+EFFECTIVENESS_FIGURE := figures/agent-pass-rates.pdf
+FAILURE_FIGURE := figures/failure-endings.pdf
 CHECK_FIGURE := figures/check-survival.pdf
 FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
-RQ3_FIGURE := figures/rq3-repeat-results.pdf
-RQ3_RESULTS := records/rq3-repeat-results.json
+CONFIRMATION_FIGURE := figures/confirmation.pdf
+CONFIRMATION_RESULTS := records/rq3-repeat-results.json
 ANALYSIS := $(wildcard ../src/data_analysis/*.py)
 RUN_RECORD := records/clean-evaluation-runs.json
 GLM_RUN_RECORD := records/glm53/evaluation-runs.json
@@ -51,8 +52,8 @@ watch: figures tables $(RESULT_MACROS)
 DATASET_FIGURE_COPY := figures/dataset-pipeline.pdf
 EVALUATION_FIGURE_COPY := figures/evaluation-flow.pdf
 
-figures: $(EFFECTIVENESS_FIGURE) $(CHECK_FIGURE) $(FAMILY_FIGURE) \
-	$(OVERLAP_FIGURE) $(RQ3_FIGURE) $(DATASET_FIGURE_COPY) \
+figures: $(EFFECTIVENESS_FIGURE) $(FAILURE_FIGURE) $(CHECK_FIGURE) $(FAMILY_FIGURE) \
+	$(OVERLAP_FIGURE) $(CONFIRMATION_FIGURE) $(DATASET_FIGURE_COPY) \
 	$(EVALUATION_FIGURE_COPY)
 
 $(DATASET_FIGURE_COPY): $(DATASET_FIGURE)
@@ -81,6 +82,12 @@ $(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(EFFECTIVENESS_FIGURE)
 
+$(FAILURE_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
+	uv run --extra paper tlaanalysis figure-failure-endings \
+		--runs $(RUN_RECORD) \
+		--supplemental-runs $(GLM_RUN_RECORD) \
+		--output $(FAILURE_FIGURE)
+
 $(CHECK_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-check-survival \
 		--runs $(RUN_RECORD) \
@@ -99,10 +106,10 @@ $(OVERLAP_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(OVERLAP_FIGURE)
 
-$(RQ3_FIGURE): $(ANALYSIS) $(RQ3_RESULTS)
-	uv run --extra paper tlaanalysis figure-rq3 \
-		--results $(RQ3_RESULTS) \
-		--output $(RQ3_FIGURE)
+$(CONFIRMATION_FIGURE): $(ANALYSIS) $(CONFIRMATION_RESULTS)
+	uv run --extra paper tlaanalysis figure-confirmation \
+		--results $(CONFIRMATION_RESULTS) \
+		--output $(CONFIRMATION_FIGURE)
 
 # One command writes both source tables. Make 3.81 has no grouped target, so
 # the second table takes the first as its prerequisite.
