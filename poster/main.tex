@@ -97,31 +97,28 @@
 \vspace{0pt}\color{ink}%
 \begin{tikzpicture}[remember picture, overlay]
   % Header band.
-  \fill[zone] (current page.north west) rectangle ([yshift=-15.2cm]current page.north east);
-  \fill[accent] ([yshift=-15.2cm]current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \fill[zone] (current page.north west) rectangle ([yshift=-12.5cm]current page.north east);
+  \fill[accent] ([yshift=-12.5cm]current page.north west) rectangle ([yshift=-12.8cm]current page.north east);
 \end{tikzpicture}%
 \par\vspace*{1.6cm}%
 \hspace*{2.1cm}%
 \parbox[t]{56.8cm}{\vspace{0pt}\raggedright%
   \begin{minipage}[t]{49.4cm}\vspace{0pt}\raggedright
   {\fontsize{22}{26}\selectfont\color{muted}NeurIPS 2026 Workshop: Who Verifies the Agents?\par}\vspace{0.7cm}
-  {\fontsize{50}{60}\selectfont\bfseries {\color{deep}EQUINOX:} Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}\vspace{0.6cm}
-  {\fontsize{30}{38}\selectfont\bfseries\color{accent}Agents write TLA+ that runs, but it often describes a different protocol.\par}\vspace{0.4cm}
-  {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\faGlobe~https://runchao.rocks\par}
+  {\fontsize{50}{60}\selectfont\bfseries {\color{deep}EQUINOX:} Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}
   \end{minipage}\hfill
-  \begin{minipage}[t]{6.6cm}\vspace{0pt}\centering
-  \colorbox{white}{\qrcode[height=5.6cm]{\RepoURL}}\par\vspace{0.25cm}
-  \makebox[6.6cm][r]{\fontsize{23}{30}\selectfont\bfseries\color{accent}\faGithub~\RepoURL}
-  \end{minipage}\par\vspace{0.7cm}
-  \colorbox{white}{\parbox{55.6cm}{\vspace{0.5cm}\hspace*{0.4cm}%
-    {\fontsize{22}{28}\selectfont\bfseries\color{accent}ONE QUESTION\quad}%
-    {\fontsize{27}{34}\selectfont\bfseries How capable are AI agents at turning a protocol description into a TLA+ specification with the same behaviour?\par}\vspace{0.4cm}}}}%
+  \begin{minipage}[t]{6.2cm}\vspace{0pt}\raggedleft
+  \colorbox{white}{\qrcode[height=5.4cm]{\RepoURL}}
+  \end{minipage}\par\vspace{0.6cm}
+  {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\faGlobe~https://runchao.rocks\hfill
+   \color{accent}\faGithub~\RepoURL\par}\vspace{0.6cm}
+  {\fontsize{28}{36}\selectfont\bfseries\color{accent}AI agents can turn a protocol description into TLA+ that runs, but the result often describes a different protocol.\par}}%
 
 \vspace{2.1cm}
 
 \hspace*{2.1cm}%
 % ---------------------------------------------------------------- Left column
-\begin{minipage}[t][56.4cm][t]{\colw}
+\begin{minipage}[t][58.6cm][t]{\colw}
 \vspace{0pt}
 \kicker{The benchmark}
 \begin{panel}{Acceptance criterion}
@@ -180,7 +177,7 @@ over the observable variables, at one finite scope}
 \end{minipage}%
 \hspace{2cm}%
 % ---------------------------------------------------------------- Right column
-\begin{minipage}[t][56.4cm][t]{\colw}
+\begin{minipage}[t][58.6cm][t]{\colw}
 \vspace{0pt}
 \kicker{Finding 2}
 \begin{panel}{Stronger models solve more tasks}
