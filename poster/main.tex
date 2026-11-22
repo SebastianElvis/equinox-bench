@@ -23,6 +23,10 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 
 \input{../paper/records/results-macros.tex}
+% The gain of pass@3 over pass@1, in percentage points. The paper defines the same.
+\newcommand{\Gain}[1]{\fpeval{round(\csname #1PassAtK\endcsname-\csname #1PassAtOne\endcsname,1)}}
+\newcommand{\GainMin}{\fpeval{round(min(\OpusPassAtK-\OpusPassAtOne,\SolPassAtK-\SolPassAtOne,\TerraPassAtK-\TerraPassAtOne,\SonnetPassAtK-\SonnetPassAtOne,\GLMPassAtK-\GLMPassAtOne),1)}}
+\newcommand{\GainMax}{\fpeval{round(max(\OpusPassAtK-\OpusPassAtOne,\SolPassAtK-\SolPassAtOne,\TerraPassAtK-\TerraPassAtOne,\SonnetPassAtK-\SonnetPassAtOne,\GLMPassAtK-\GLMPassAtOne),1)}}
 
 % Colours from docs/assets/figure-style.tex.
 \definecolor{ink}{HTML}{1B2A41}
@@ -94,12 +98,10 @@
 \end{tikzpicture}%
 \par\vspace*{1.6cm}%
 \hspace*{2.1cm}%
-\parbox[t]{56.8cm}{\vspace{0pt}%
-  {\fontsize{22}{26}\selectfont\bfseries\color{accent}EQUINOX\hfill
-   \color{muted}\mdseries NeurIPS 2026 Workshop: Who Verifies the Agents?\par}\vspace{0.7cm}
-  {\fontsize{54}{62}\selectfont\bfseries Agents write TLA+ that runs.\par
-  \color{deep}It often describes a different protocol.\par}\vspace{0.6cm}
-  {\fontsize{23}{30}\selectfont\color{muted}Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}\vspace{0.25cm}
+\parbox[t]{56.8cm}{\vspace{0pt}\raggedright%
+  {\fontsize{22}{26}\selectfont\color{muted}NeurIPS 2026 Workshop: Who Verifies the Agents?\par}\vspace{0.7cm}
+  {\fontsize{50}{60}\selectfont\bfseries {\color{deep}EQUINOX:} Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}\vspace{0.6cm}
+  {\fontsize{30}{38}\selectfont\bfseries\color{accent}Agents write TLA+ that runs. It often describes a different protocol.\par}\vspace{0.4cm}
   {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\texttt{me@runchao.rocks}\par}\vspace{0.7cm}
   \colorbox{white}{\parbox{55.6cm}{\vspace{0.5cm}\hspace*{0.4cm}%
     {\fontsize{22}{28}\selectfont\bfseries\color{accent}ONE QUESTION\quad}%
@@ -109,12 +111,12 @@
 
 \hspace*{2.1cm}%
 % ---------------------------------------------------------------- Left column
-\begin{minipage}[t][57.6cm][t]{\colw}
+\begin{minipage}[t][56.4cm][t]{\colw}
 \vspace{0pt}
 \kicker{The benchmark}
-\begin{panel}{Running is not the same as right}
-A specification can run under TLC and still omit required behaviour or allow forbidden behaviour.
-Current benchmarks check syntax, execution, or selected properties, so they accept it.
+\begin{panel}{Acceptance criterion}
+Current benchmarks check syntax, execution, or selected properties.
+EQUINOX compares the complete behaviour of the output with a hidden reference.
 
 \begin{card}
 \centering
@@ -125,7 +127,7 @@ over the observable variables, at one finite scope}
 \end{card}
 \end{panel}
 \vfill
-\begin{panel}{Every task hides a published reference}
+\begin{panel}{Benchmark construction}
 \begin{tikzpicture}[every node/.style={font=\bodysize, align=left, text width=10.4cm,
     inner xsep=0.6cm, inner ysep=0.4cm, rounded corners=5pt},
   arr/.style={-{Stealth[length=0.5cm,width=0.42cm]}, line width=2.5pt}]
@@ -160,6 +162,7 @@ over the observable variables, at one finite scope}
 \textbf{\BehaviorDisagreements{} of \MultipleStateSurvivors{}} executable outputs fail a behaviour check.\par\vspace{0.4cm}
 \centering\includegraphics[width=0.84\linewidth]{../paper/figures/check-survival.pdf}\par
 \raggedright
+{\smallsize\color{muted}Solid: Opus 5 and Sol. Dashed: the other three agents. The gap between them opens at the behaviour checks (Finding 2).\par}
 \begin{card}
 \textbf{The evaluator passes its own tests:} \PositiveControlsPassed/\PositiveControlsAssessed{} decided reference rewrites accepted, \NegativeControlsDetected/\NegativeControlsDecided{} decided mutants rejected.
 \end{card}
@@ -167,25 +170,13 @@ over the observable variables, at one finite scope}
 \end{minipage}%
 \hspace{2cm}%
 % ---------------------------------------------------------------- Right column
-\begin{minipage}[t][57.6cm][t]{\colw}
+\begin{minipage}[t][56.4cm][t]{\colw}
 \vspace{0pt}
 \kicker{Finding 2}
 \begin{panel}{Stronger models solve more tasks}
 \twonums{\StrongOtherFirstPassAtOne\%}{\StrongOtherSecondPassAtOne\%}{pass@1, Opus 5 and Sol}{pass@1, the other three}
 The two stronger agents win on \textbf{\StrongOtherWins{} tasks} and lose on \StrongOtherLosses{} (sign test, $p$\StrongOtherSignP).\par\vspace{0.5cm}
-{\renewcommand{\arraystretch}{1.22}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r r}
-\toprule
-\textbf{Agent} & \textbf{pass@1} & \textbf{pass@3}\\
-\midrule
-Claude Code + Opus 5 & \textbf{\OpusPassAtOne\%} & \textbf{\OpusPassAtK\%}\\
-Codex + GPT-5.6 Sol & \SolPassAtOne\% & \SolPassAtK\%\\
-\midrule
-Codex + GPT-5.6 Terra & \TerraPassAtOne\% & \TerraPassAtK\%\\
-Claude Code + Sonnet 5 & \SonnetPassAtOne\% & \SonnetPassAtK\%\\
-OpenCode + GLM-5.3 & \GLMPassAtOne\% & \GLMPassAtK\%\\
-\bottomrule
-\end{tabular*}}
+The two lines on top of the chart in Finding 1 are these two agents.
 \begin{card}
 \textbf{The model matters inside one harness.}\par\vspace{0.15cm}
 Claude Code: Sonnet 5 \SonnetPassAtOne\% \faArrowRight\ Opus 5 \textbf{\OpusPassAtOne\%}\par
@@ -195,6 +186,24 @@ Protocol formalisation depends heavily on model capability.
 \end{panel}
 \vfill
 \kicker{Finding 3}
+\begin{panel}{Retries help, but do not fix persistent failures}
+{\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r r}
+\toprule
+\textbf{Agent} & \textbf{pass@1} & \textbf{pass@3}\\
+\midrule
+Claude Code + Opus 5 & \textbf{\OpusPassAtOne\%} & \textbf{\OpusPassAtK\%} {\color{accent}(+\Gain{Opus})}\\
+Codex + GPT-5.6 Sol & \SolPassAtOne\% & \SolPassAtK\% {\color{accent}(+\Gain{Sol})}\\
+\midrule
+Codex + GPT-5.6 Terra & \TerraPassAtOne\% & \TerraPassAtK\% {\color{accent}(+\Gain{Terra})}\\
+Claude Code + Sonnet 5 & \SonnetPassAtOne\% & \SonnetPassAtK\% {\color{accent}(+\Gain{Sonnet})}\\
+OpenCode + GLM-5.3 & \GLMPassAtOne\% & \GLMPassAtK\% {\color{accent}(+\Gain{GLM})}\\
+\bottomrule
+\end{tabular*}}\par\vspace{0.3cm}
+Three attempts add \textbf{\GainMin{} to \GainMax{} points}. But \ConfirmationRuns{} more attempts solve only \textbf{\ConfirmationRecoveredTasks{} of \ConfirmationTasks{}} tasks that an agent keeps failing.
+\end{panel}
+\vfill
+\kicker{Finding 4}
 \begin{panel}{Agents stop as soon as TLC passes}
 \twonums{\SelfStoppedBehaviorFailures}{\SolvedElsewhereBehaviorSelfStopped}{of \BehaviorDisagreements{} wrong outputs are submitted by the agent itself}{are on tasks the same agent solves in another attempt}
 \centering\includegraphics[width=0.84\linewidth]{../paper/figures/failure-endings.pdf}\par
@@ -202,11 +211,7 @@ Protocol formalisation depends heavily on model capability.
 \begin{points}
 \item Every attempt runs TLC, but TLC cannot see a missing or extra transition.
 \item Wrong outputs get as many TLC runs as right ones (median \BehaviorFailureMedianTlcCalls{} against \AllCheckMedianTlcCalls).
-\item \ConfirmationRuns{} more attempts solve only \ConfirmationRecoveredTasks{} of \ConfirmationTasks{} failed tasks.
 \end{points}
-\begin{card}
-\textbf{Testing helps.} Attempts that also test variants of their model pass \textbf{\DiagnosticVariantPassRate\%} of the time, against \NoDiagnosticVariantPassRate\% for the others.
-\end{card}
 \end{panel}
 \end{minipage}
 
@@ -216,13 +221,15 @@ Protocol formalisation depends heavily on model capability.
 \begin{tcolorbox}[enhanced, width=56.8cm, enlarge left by=2.1cm, colback=ink, colframe=ink, arc=6pt,
   left=1cm, right=1cm, top=0.7cm, bottom=0.7cm, fontupper=\bodysize\color{white}]
 {\fontsize{30}{36}\selectfont\bfseries Three takeaways}\par\vspace{0.5cm}
-\begin{tabular}{@{}p{1.6cm}>{\raggedright\arraybackslash}p{15.6cm}@{\hspace{0.8cm}}p{1.6cm}>{\raggedright\arraybackslash}p{15.6cm}@{\hspace{0.8cm}}p{1.6cm}>{\raggedright\arraybackslash}p{15.6cm}@{}}
-{\fontsize{40}{40}\selectfont\color{primary}\faCheckDouble} &
-\textbf{Check behaviour, not execution.}\newline A benchmark or a training loop that rewards TLC success rewards the wrong protocol. &
-{\fontsize{40}{40}\selectfont\color{primary}\faBrain} &
-\textbf{Model capability drives the result.}\newline Stronger models solve more tasks, even in the same harness. &
-{\fontsize{40}{40}\selectfont\color{primary}\faFlagCheckered} &
-\textbf{Agents need an equivalence signal.}\newline TLC alone tells them to stop too early.\\
+\begin{tabular}{@{}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{\hspace{0.6cm}}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}@{}}
+{\fontsize{36}{36}\selectfont\color{primary}\faCheckDouble} &
+\textbf{Check behaviour, not runs.}\newline Rewarding TLC success rewards the wrong protocol. &
+{\fontsize{36}{36}\selectfont\color{primary}\faBrain} &
+\textbf{Model capability matters.}\newline Stronger models win, even in one harness. &
+{\fontsize{36}{36}\selectfont\color{primary}\faRedo} &
+\textbf{Retries are not a fix.}\newline They help, but persistent failures stay. &
+{\fontsize{36}{36}\selectfont\color{primary}\faFlagCheckered} &
+\textbf{Agents need a better signal.}\newline TLC alone tells them to stop too early.\\
 \end{tabular}
 \end{tcolorbox}
 

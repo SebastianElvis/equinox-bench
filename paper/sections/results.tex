@@ -8,13 +8,6 @@ Of these attempts, package validation rejects \InvalidSubmissions{} submissions,
 \subsubsection{Execution is necessary but not sufficient}
 \label{sec:results-effectiveness}
 
-\textbf{No agent solves every task at pass@3.}
-Figure~\ref{fig:agent-pass-rates} reports pass@1 and pass@3 for all five agents.
-
-Claude Code + Opus 5 has the highest observed pass@1 (\OpusPassAtOne\%) and pass@3 (\OpusPassAtK\%).
-OpenCode + GLM-5.3 has the lowest pass@1 (\GLMPassAtOne\%), and Codex + GPT-5.6 Terra has the lowest pass@3 (\TerraPassAtK\%).
-Table~\ref{tab:pass3} gives the values and 95\% Wilson intervals for every agent.
-
 \textbf{Execution does not establish equivalence.}
 Figure~\ref{fig:check-results} reports check survival for all five agents.
 G1 accepts \BuildSurvivors{} attempts.
@@ -38,10 +31,15 @@ The calibration gives no comparison verdict for \PositiveControlsNoVerdict{} pos
 \subsubsection{Stronger agents solve more tasks}
 \label{sec:results-protocols}
 
-\input{figures/agent-pass-rates}
+\textbf{No agent solves every task at pass@3.}
+
+Claude Code + Opus 5 has the highest observed pass@1 (\OpusPassAtOne\%) and pass@3 (\OpusPassAtK\%).
+OpenCode + GLM-5.3 has the lowest pass@1 (\GLMPassAtOne\%), and Codex + GPT-5.6 Terra has the lowest pass@3 (\TerraPassAtK\%).
+Table~\ref{tab:pass3} gives the values and 95\% Wilson intervals for every agent.
 
 \textbf{Two agents outperform the other three.}
 Claude Code + Opus 5 and Codex + GPT-5.6 Sol together pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents.
+Figure~\ref{fig:check-results} shows that this gap opens at the behaviour checks, not at execution.
 Task by task, the two agents have the higher pass@1 on \StrongOtherWins{} tasks and the lower pass@1 on \StrongOtherLosses{} ($p$\StrongOtherSignP).
 They solve \StrongOtherOnlyFirst{} tasks that no other agent solves, and the other agents solve \StrongOtherOnlySecond{} tasks that these two never solve.
 Claude Code + Opus 5 and Codex + GPT-5.6 Sol do not differ from each other ($p$\OpusSolSignP).
@@ -60,15 +58,28 @@ Pooled pass@3 is \CanonicalRate\% for the TLA+ example repository and \OtherSour
 Tasks from the example repository therefore do not score higher.
 This comparison does not show whether a model saw a specific source.
 
+\subsubsection{Retries help, but they do not fix persistent failures}
+\label{sec:results-retries}
+
+\input{figures/agent-pass-rates}
+
+\textbf{Three attempts add \GainMin{} to \GainMax{} percentage points over one attempt.}
+Figure~\ref{fig:agent-pass-rates} compares pass@1 with pass@3 for each agent.
+The gain is +\Gain{Opus} for Claude Code + Opus 5, +\Gain{Sol} for Codex + GPT-5.6 Sol, +\Gain{Terra} for Codex + GPT-5.6 Terra, +\Gain{Sonnet} for Claude Code + Sonnet 5, and +\Gain{GLM} for OpenCode + GLM-5.3.
+The gain comes from \MixedOutcomeGroups{} of \AttemptGroups{} agent--task groups, where the same agent passes the task in one attempt and fails it in another.
+
+\textbf{Repeated attempts rarely solve the failed tasks.}
+Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
+Codex + GPT-5.6 Sol solves \ConfirmationRecoveredTasks{} of the \ConfirmationTasks{} selected tasks in \ConfirmationRuns{} new attempts (Figure~\ref{fig:confirmation}).
+
 \subsubsection{Agents accept an executable output too early}
 \label{sec:results-early-stop}
 
 \textbf{The agents stop on their own when their output runs.}
-Figure~\ref{fig:failure-endings} shows how the failed attempts of each agent end.
+Figure~\ref{fig:failure-endings} shows where the failed attempts of each agent stop.
 \SelfStoppedFailures{} of the \FailedRuns{} failed attempts end before a generation limit, so the agent itself submits the failed output.
 Of the \BehaviorDisagreements{} outputs that run but fail a behaviour check, \SelfStoppedBehaviorFailures{} end in the same way.
-Every attempt with a complete process trace runs TLC on its own output.
-Outputs that fail a behaviour check use as many TLC calls as passing outputs, with a median of \BehaviorFailureMedianTlcCalls{} against \AllCheckMedianTlcCalls{}.
+Every traced attempt runs TLC, and outputs that fail a behaviour check use as many TLC calls as passing outputs, with a median of \BehaviorFailureMedianTlcCalls{} against \AllCheckMedianTlcCalls{}.
 TLC shows the agent that its specification runs, but it cannot show a missing or extra transition relative to the described protocol.
 Attempts that run probe, stress, or negative variants pass more often (\DiagnosticVariantPassRate\% against \NoDiagnosticVariantPassRate\% for four agents), but this association does not show a cause.
 
@@ -76,12 +87,6 @@ Attempts that run probe, stress, or negative variants pass more often (\Diagnost
 
 \textbf{Agents submit wrong outputs on tasks that they can solve.}
 In \MixedOutcomeGroups{} of \AttemptGroups{} agent--task groups, the same agent passes the task in one attempt and fails it in another.
-These groups cause the gap between pass@1 and pass@3.
 In each such group, the passing attempt shows that the prompt lets the agent reach the reference behaviour.
 Yet \SolvedElsewhereBehaviorFailures{} outputs in these groups run but fail a behaviour check, and the agent itself submits \SolvedElsewhereBehaviorSelfStopped{} of them.
 The task instructions also state that parsing or model checking does not establish behavioural equivalence.
-
-\textbf{Repeated attempts rarely solve the failed tasks.}
-Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
-Codex + GPT-5.6 Sol solves \ConfirmationRecoveredTasks{} of the \ConfirmationTasks{} selected tasks in \ConfirmationRuns{} new attempts.
-Figure~\ref{fig:confirmation} in Appendix~\ref{sec:appendix-confirmation} shows every confirmation attempt and the check that rejects it.

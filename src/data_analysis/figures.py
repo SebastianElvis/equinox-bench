@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
 import subprocess
 from typing import Any
@@ -300,48 +301,55 @@ def render_effectiveness(
 
 @dataclass(frozen=True)
 class FailureEndings:
-    """How the failed attempts of one agent end."""
+    """The failed attempts of one agent, split by where they stop."""
 
     name: str
-    solvable: int
-    other: int
+    behavior: int
+    execution: int
+    build: int
     limit: int
 
 
-def parse_failure_endings(payload: object) -> list[FailureEndings]:
-    """Split each agent's failed eligible attempts by how they end.
+#: The parts of a failure bar, from the latest check to a generation limit.
+#: Every part except the limit ends when the agent itself submits its output.
+FAILURE_PARTS = (
+    ("behavior", "#08519C", "G4/G5: wrong behaviour"),
+    ("execution", "#6BAED6", "G2/G3: run fails"),
+    ("build", "#C6DBEF", "G1: build fails"),
+    ("limit", "#BDBDBD", "Generation limit"),
+)
 
-    A failed attempt that the agent itself submits is `solvable` when the same
-    agent passes the same task in another attempt. A generation limit ends the
-    other kind of attempt that the agent does not submit.
-    """
+
+def parse_failure_endings(payload: object) -> list[FailureEndings]:
+    """Split each agent's failed eligible attempts by the first failed check."""
 
     rows = [
         _mapping(row, "runs.runs item")
         for row in _mapping(payload, "runs").get("runs", [])
     ]
-    solved = {(row.get("model"), row.get("task")) for row in rows if five_check_pass(row)}
     output = []
     for model in AGENT_STYLES:
-        failed = [
-            row
-            for row in rows
-            if row.get("model") == model
-            and row.get("eligible_for_official_score") is not False
-            and not five_check_pass(row)
-        ]
-        if not failed:
-            continue
-        submitted = [row for row in failed if row.get("termination") == "completed"]
-        solvable = sum((model, row.get("task")) in solved for row in submitted)
-        output.append(
-            FailureEndings(
-                name=model,
-                solvable=solvable,
-                other=len(submitted) - solvable,
-                limit=len(failed) - len(submitted),
-            )
-        )
+        counts = dict.fromkeys(("behavior", "execution", "build", "limit"), 0)
+        for row in rows:
+            if (
+                row.get("model") != model
+                or row.get("eligible_for_official_score") is False
+                or five_check_pass(row)
+            ):
+                continue
+            checks = _mapping(row.get("checks"), "run checks")
+            if row.get("termination") != "completed":
+                counts["limit"] += 1
+            elif checks.get("package_build") != "pass":
+                counts["build"] += 1
+            elif "pass" != checks.get("execution") or "pass" != checks.get(
+                "multiple_state"
+            ):
+                counts["execution"] += 1
+            else:
+                counts["behavior"] += 1
+        if any(counts.values()):
+            output.append(FailureEndings(name=model, **counts))
     if not output:
         raise ValueError("the run record holds no failed attempt")
     return output
@@ -351,21 +359,16 @@ def render_failure_endings(series: list[FailureEndings], output: Path) -> None:
     """Write one stacked bar of failed attempts for each agent."""
 
     _use_style()
-    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.0))
-    figure.subplots_adjust(left=0.40, right=0.98, bottom=0.2, top=0.74)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 1.8))
+    figure.subplots_adjust(left=0.40, right=0.98, bottom=0.22, top=0.78)
     ordered = sorted(
         series,
         key=lambda item: (item.name not in STRONG_AGENTS, list(AGENT_STYLES).index(item.name)),
         reverse=True,
     )
     labels = [FULL_AGENT_LABELS[item.name] for item in ordered]
-    parts = (
-        ("solvable", "#08519C", "Submitted; same agent solves the task elsewhere"),
-        ("other", "#9ECAE1", "Submitted; agent never solves the task"),
-        ("limit", "#D9D9D6", "Generation limit"),
-    )
     left = [0] * len(ordered)
-    for field, color, label in parts:
+    for field, color, label in FAILURE_PARTS:
         values = [getattr(item, field) for item in ordered]
         axis.barh(labels, values, left=left, color=color, height=0.6, label=label)
         left = [base + value for base, value in zip(left, values)]
@@ -376,14 +379,14 @@ def render_failure_endings(series: list[FailureEndings], output: Path) -> None:
     axis.legend(
         loc="lower left",
         bbox_to_anchor=(-0.66, 1.0),
-        ncol=1,
+        ncol=2,
         frameon=False,
         fontsize=6.2,
         handlelength=1.0,
-        columnspacing=0.6,
+        columnspacing=0.8,
         borderaxespad=0.0,
     )
-    _save(figure, output, "How failed attempts end")
+    _save(figure, output, "Where failed attempts stop")
 
 @dataclass(frozen=True)
 class OverlapColumn:
@@ -673,6 +676,7 @@ def render_check_survival(
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
     figure.subplots_adjust(left=0.17, right=0.98, bottom=0.25, top=0.78)
     positions = list(range(len(CHECK_SURVIVAL_LABELS)))
+    series = sorted(series, key=lambda record: record.name not in STRONG_AGENTS)
     for record in series:
         color, marker = AGENT_STYLES[record.name]
         axis.plot(
@@ -681,12 +685,16 @@ def render_check_survival(
             color=color,
             marker=marker,
             markersize=4,
-            linewidth=1.0,
+            linewidth=1.2 if record.name in STRONG_AGENTS else 1.0,
+            linestyle="-" if record.name in STRONG_AGENTS else "--",
             label=FULL_AGENT_LABELS[record.name],
         )
 
-    axis.set_ylim(0, 100)
-    axis.set_yticks((0, 20, 40, 60, 80, 100))
+    # The axis starts near the lowest rate, so the five lines separate. The
+    # tick labels state the range, so the zoom hides no value.
+    low = 10 * math.floor(min(min(record.rates) for record in series) / 10 - 0.5)
+    axis.set_ylim(low, 100)
+    axis.set_yticks(range(low, 101, 10))
     axis.set_xticks(
         positions, CHECK_SURVIVAL_LABELS, rotation=25, ha="right"
     )

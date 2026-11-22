@@ -56,11 +56,13 @@ All five agents solve the same \TasksSolvedByFiveAgents{} of the \UnionPassTasks
 Claude Code + Opus 5 and Codex + GPT-5.6 Sol outperform the other three agents.
 
 \paragraph{Interpreting the criterion and its results.}
-The results support three findings.
+The results support four findings.
 First, execution is necessary but not sufficient for successful formalisation.
 Second, stronger agents solve more tasks.
 Claude Code + Opus 5 and Codex + GPT-5.6 Sol pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents, so protocol formalisation depends heavily on model capability.
-Third, agents accept an executable output too early.
+Third, retries help but do not fix persistent failures.
+Three attempts add \GainMin{} to \GainMax{} percentage points over one attempt, but further attempts rarely solve a task that an agent keeps failing.
+Fourth, agents accept an executable output too early.
 \SelfStoppedBehaviorFailures{} of the \BehaviorDisagreements{} outputs that run but fail a behaviour check end when the agent itself submits them.
 A benchmark or a training loop therefore needs a behaviour comparison, not only execution, to reward a correct formalisation.
 We release the task packages, public records, and analysis needed to inspect these claims.
