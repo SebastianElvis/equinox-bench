@@ -41,14 +41,16 @@
 \node[anchor=north west, text=deep, font=\head] at (13.6,-0.25) {\faEye\ The agent sees};
 \node[anchor=north west, text=hdeep, font=\head] at (13.6,-5.45) {\faLock\ The agent never sees};
 
-% ---- build the tasks --------------------------------------------- %
-\node[anchor=north west, font=\head, text=deep] at (0,-0.25) {Build the tasks};
-\node[anchor=north west, align=left] (src) at (0,-1.3)
-  {\num{52}\ \ repositories\\[-0.1cm]{\color{muted}pinned commits}};
-\node[anchor=north west, align=left] (pkg) at (0,-4.3)
+% ---- build the tasks: a funnel over the full height --------------- %
+\fill[zone, rounded corners=10pt] (0,0) rectangle (10.2,-13.55);
+\node[anchor=north west, font=\head, text=deep] at (0.4,-0.25) {\faCodeBranch\ Build the tasks};
+\node[anchor=north west, align=left] (src) at (0.6,-1.7)
+  {\num{52}\ \ repositories\\[-0.1cm]{\color{muted}at pinned commits}};
+\node[anchor=north west, align=left] (pkg) at (0.6,-5.6)
   {\num{207}\ \ packages\\[-0.1cm]{\color{muted}imported}};
-\node[anchor=north west, align=left] (tsk) at (0,-7.3)
-  {\num{115}\ \ tasks\\[-0.1cm]{\color{muted}execute; 92 removed}};
+\node[anchor=north west, align=left] (tsk) at (0.6,-9.5)
+  {\num{115}\ \ tasks\\[-0.1cm]{\color{muted}execute at a finite scope}};
+\node[anchor=north west, note] at (0.6,-12.35) {92 packages removed};
 \draw[arr] ([xshift=0.9cm]src.south west) -- ([xshift=0.9cm]pkg.north west);
 \draw[arr] ([xshift=0.9cm]pkg.south west) -- ([xshift=0.9cm]tsk.north west);
 
@@ -57,8 +59,8 @@
   {\icon{\faFile*}\ \ \textbf{Task input}\\prompt, interface, configuration};
 \node[hiddencard, text width=8.6cm, minimum height=2.7cm] (ref) at (13.8,-6.55)
   {\icon[hdeep]{\faFileCode}\ \ \textbf{Reference}\\published specification, name map};
-\draw[arr] (tsk.east) ++(0.3,0.6) |- node[note, pos=0.75, above] {write the prompt} (input.west);
-\draw[harr] (tsk.east) ++(0.3,-0.6) |- node[note, pos=0.75, below] {pin} (ref.west);
+\draw[arr] (10.2,-2.7 |- input.west) -- node[note, above, align=center] {write\\[-0.1cm]the prompt} (input.west);
+\draw[harr] (10.2,-7.9 |- ref.west) -- node[note, below, align=center] {pin the\\[-0.1cm]reference} (ref.west);
 
 % ---- one attempt -------------------------------------------------- %
 \node[seen, fill=primary, draw=none, text width=17.0cm, minimum height=2.7cm] (agent) at (26.0,-1.35)
