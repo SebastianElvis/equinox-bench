@@ -48,12 +48,6 @@ Claude Code + Opus 5 and Codex + GPT-5.6 Sol do not differ from each other ($p$\
 Within one harness, the model alone changes pass@1 from \SonnetPassAtOne\% to \OpusPassAtOne\% in Claude Code and from \TerraPassAtOne\% to \SolPassAtOne\% in Codex.
 Protocol formalisation therefore depends heavily on model capability.
 
-\textbf{Success concentrates on a shared subset of tasks.}
-Figure~\ref{fig:task-overlap} shows task-level success overlap.
-At least one agent solves \UnionPassTasks{} distinct tasks, and no agent solves \NeverPassTasks{} tasks.
-All five agents solve \TasksSolvedByFiveAgents{} tasks.
-
-
 \textbf{Most never-solved tasks fail the package check, not a behaviour check.}
 In \NeverBuildTasks{} of the \NeverPassTasks{} never-solved tasks, every attempt of every agent fails G1, so no output reaches a behaviour check.
 A failure this uniform suggests an interface contract defect.

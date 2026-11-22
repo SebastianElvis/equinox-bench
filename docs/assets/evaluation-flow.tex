@@ -8,112 +8,80 @@
 %
 % The lower flow starts after the agent exits. The evaluator reads the raw
 % results and the hidden evaluation data. It applies all five checks and writes
-% the evaluation results. The colors keep the access rule explicit: teal data
-% is visible to the agent, and rose data stays private to the evaluator.
-\documentclass[11pt,border=1pt]{standalone}
+% the evaluation results. The fills keep the access rule explicit: the agent
+% reads the white task input, and only the evaluator reads the gray hidden data.
+% The accent arrows and badges 1 to 4 give the order of one attempt.
+\documentclass[border=1pt]{standalone}
 \input{figure-style}
-\figureonestyle
-\renewcommand{\familydefault}{\sfdefault}
 
 \begin{document}
 \hyphenpenalty=10000\exhyphenpenalty=10000\relax
 \begin{tikzpicture}[x=1cm, y=1cm]
-\path (-0.05,0.10) rectangle (15.95,-4.35);
+\path (-0.05,0.05) rectangle (15.99,-5.04);
 
 % ---- the dataset ------------------------------------------------- %
-\node[bx, line width=0.8pt, text width=3.05cm, minimum height=3.72cm]
-  at (0.00,-0.40) {};
-\node[anchor=north west, inner sep=0pt] at (0.13,-0.50)
-  {\hd{\textcolor{slate}{\faDatabase}\ Dataset}};
+\node[group, minimum width=3.20cm, minimum height=5.02cm] (ds) at (0.00,0.00) {};
+\node[heading] at (0.14,-0.12) {Dataset};
+\node[data, text width=2.64cm, minimum height=1.45cm] (task) at (0.14,-0.62)
+  {\textbf{\faEye\ Task input}\\prompt, interface, configuration};
+\node[hidden, text width=2.64cm, minimum height=1.80cm] (hide) at (0.14,-2.50)
+  {\textbf{\faLock\ Hidden evaluation data}\\source module, manifest, adapter, configuration};
 
-\node[bx, draw=teal, fill=tealbg2, text width=2.79cm,
-      minimum height=1.05cm] (task) at (0.13,-0.86)
-  {\hdi{\textcolor{teal}{\faEye\ TASK INPUT}}\ prompt, interface,
-   configuration};
-
-\node[bx, draw=rose, fill=rosebg2, text width=2.79cm,
-      minimum height=1.48cm] (hidden) at (0.13,-2.35)
-  {\hdi{\textcolor{rose}{\faLock\ HIDDEN EVALUATION DATA}}\ source module,
-   adapter, configuration};
-
-% ---- upper part: the agent flow ---------------------------------- %
-\stage{3.55}{\faRobot\ AGENT FLOW}
-
+% ---- the agent flow ---------------------------------------------- %
 % The agent executor owns the agent process, its tool services, and its budgets.
-\node[bx, draw=teal, line width=0.9pt, fill=tealbg,
-      text width=5.55cm, minimum height=1.67cm] (executor) at (3.55,-0.40) {};
-\node[lbl, anchor=north west, align=left, inner sep=0pt, text=teal]
-      at (3.72,-0.56)
-  {\hdi{\faCogs\ AGENT EXECUTOR}};
-\node[bx, draw=teal!55, fill=white, text width=2.35cm,
-      minimum height=1.03cm] (agent) at (3.72,-0.86)
-  {\hd{\textcolor{teal}{\faRobot}\ Agent}model, effort, and harness};
-\node[bx, draw=teal!55, fill=white, align=center, text width=2.22cm,
-      minimum height=0.75cm] (tools) at (6.78,-1.00)
-  {\hdi{\textcolor{teal}{\faTools}\ SANY + TLC}};
-\draw[ar2, draw=teal] (agent.east) -- (tools.west);
+\node[group, minimum width=5.95cm, minimum height=1.95cm] (executor) at (3.80,0.00) {};
+\node[heading] at (3.94,-0.12) {Agent executor};
+\node[component, text width=2.35cm, minimum height=1.12cm] (agent) at (3.94,-0.62)
+  {\textbf{Agent}\\model, effort, and harness};
+\node[component, align=center, text width=1.75cm, minimum height=1.12cm] (tools)
+  at (7.30,-0.62) {\textbf{SANY + TLC}};
+\draw[both ways] (agent.east) -- (tools.west);
 
-\node[bx, draw=teal, line width=0.8pt, fill=tealbg2,
-      text width=2.45cm, minimum height=1.14cm] (raw) at (10.55,-0.55)
-  {\hd{\textcolor{teal}{\faFileCode}\ Raw results}%
-   TLA+ module and token-use record};
+\node[data, text width=2.60cm, minimum height=1.20cm] (raw) at (10.30,-0.10)
+  {\textbf{Raw results}\\TLA+ module and token-use record};
 
-\draw[ar, draw=teal] (task.east) -- (agent.west);
-\draw[ar, draw=teal] (executor.east) -- (raw.west);
+% ---- the evaluator flow ------------------------------------------ %
+% G4 and G5 check the same outputs that pass G1 to G3, so they branch from G3
+% and join at the acceptance decision.
+\node[hidden group, minimum width=8.85cm, minimum height=2.62cm] (evaluator) at (3.80,-2.40) {};
+\node[heading, text=hdeep] at (3.94,-2.52) {Evaluator};
+\path[fill=hfill, rounded corners=2pt]
+  (3.97,-3.20) -- (7.57,-3.36) -- (7.57,-4.20) -- (3.97,-4.36) -- cycle;
+\draw[white, line width=1.2pt] (5.17,-3.23) -- (5.17,-4.33);
+\draw[white, line width=1.2pt] (6.37,-3.29) -- (6.37,-4.27);
+\node[lbl] at (4.57,-3.78) {\textbf{G1}\\static};
+\node[lbl] at (5.77,-3.78) {\textbf{G2}\\TLC};
+\node[lbl] at (6.97,-3.78) {\textbf{G3}\\vacuity};
 
-% ---- lower part: the evaluator flow ------------------------------ %
-\node[anchor=north west, text=slate, inner sep=0pt] at (3.55,-2.18)
-  {\fontsize{9.2}{10.2}\selectfont\bfseries \faFilter\ EVALUATOR FLOW};
+\coordinate (fork) at (7.80,-3.78);
+\node[lbl, anchor=west, inner sep=1pt] (g4) at (8.05,-3.42)
+  {\textbf{G4}\ $\Ssrc{\subseteq}\Sout$};
+\node[lbl, anchor=west, inner sep=1pt] (g5) at (8.05,-4.14)
+  {\textbf{G5}\ $\Sout{\subseteq}\Ssrc$};
+\coordinate (join) at (10.50,-3.78);
+\node[lbl, anchor=west, align=left] (eq) at (10.72,-3.78)
+  {\textbf{accept}\\$\Sout{=}\Ssrc$};
+\draw[draw=ink, line width=0.7pt] (7.57,-3.78) -- (fork);
+\draw[relation] (fork) |- (g4.west);
+\draw[relation] (fork) |- (g5.west);
+\draw[draw=ink, line width=0.7pt] (g4.east) -| (join);
+\draw[draw=ink, line width=0.7pt] (g5.east) -| (join);
+\draw[relation, draw=hline] (join) -- (eq.west);
+\fill[hline] (join) circle (1.6pt);
 
-% The checks taper from left to right. Checks 4 and 5 use the same eligible
-% submissions. They therefore branch from check 3 and join at the equality.
-\node[bx, draw=rose, line width=0.9pt, fill=rosebg,
-      text width=8.30cm, minimum height=1.52cm] (evaluator) at (3.55,-2.58) {};
-\node[lbl, anchor=north west, align=left, inner sep=0pt, text=rose]
-      at (3.72,-2.74)
-  {\hdi{\faFilter\ EVALUATOR}};
+\node[data, text width=2.42cm, minimum height=1.55cm] (results) at (13.25,-2.92)
+  {\textbf{Results}\\pass rate\\token efficiency};
 
-% One tapered shape holds the three prerequisite checks. Divider lines retain
-% the check order without adding nested boxes.
-\path[draw=rose!55, fill=rosebg2, line width=0.5pt, rounded corners=1.6pt]
-  (3.82,-3.18) -- (7.64,-3.36) -- (7.64,-3.66) -- (3.82,-3.86) -- cycle;
-\draw[draw=rose!45, line width=0.4pt] (5.18,-3.24) -- (5.18,-3.79);
-\draw[draw=rose!45, line width=0.4pt] (6.46,-3.30) -- (6.46,-3.72);
-\node[lbl] at (4.50,-3.52) {\hdi{Static}};
-\node[lbl] at (5.82,-3.52) {\hdi{TLC}};
-\node[lbl] at (7.05,-3.52) {\hdi{Vacuity}};
-
-\coordinate (fork) at (7.82,-3.52);
-\node[lbl, anchor=west, inner sep=1pt] (g4) at (8.08,-3.29)
-  {\hdi{4}\ $\Ssrc{\subseteq}\Sout$};
-\node[lbl, anchor=west, inner sep=1pt] (g5) at (8.08,-3.75)
-  {\hdi{5}\ $\Sout{\subseteq}\Ssrc$};
-\coordinate (join) at (9.80,-3.52);
-\node[lbl, anchor=west, text=rose] (eq) at (10.02,-3.52)
-  {\hdi{accept}\\$\Sout{=}\Ssrc$};
-\draw[draw=rose, line width=0.6pt] (7.64,-3.51) -- (fork);
-\draw[ar, draw=rose] (fork) |- (g4.west);
-\draw[ar, draw=rose] (fork) |- (g5.west);
-\draw[draw=rose, line width=0.6pt] (g4.east) -| (join);
-\draw[draw=rose, line width=0.6pt] (g5.east) -| (join);
-\draw[ar, draw=rose] (join) -- (eq.west);
-
-\node[bx, text width=2.58cm, minimum height=1.15cm] (results)
-  at (13.05,-2.78)
-  {\hd{\textcolor{slate}{\faChartBar}\ Results}%
-   \hdi{{\textcolor{teal}{\fontsize{5.5}{5.5}\selectfont\faCircle}}\ pass rate}%
-   \par\vspace{3pt}
-   \hdi{{\textcolor{teal}{\fontsize{5.5}{5.5}\selectfont\faCircle}}%
-   \ token efficiency}};
-
-\draw[ar, draw=rose] (hidden.east) -- (evaluator.west);
-\draw[ar] (evaluator.east) -- (results.west);
-
-% Raw results cross from the completed agent flow into the evaluator flow.
-\draw[ar, draw=teal] (raw.south) -- (11.83,-2.43) -- (11.15,-2.43)
-  -- (11.15,-2.58);
-\node[lbl, anchor=south, text=teal] at (10.15,-2.43)
-  {\note{after the agent exits}};
-
+% ---- the main flow, in order ------------------------------------- %
+\draw[flow] (task.east |- agent.west) -- (agent.west)
+  node[step badge, midway, above=3pt] {1};
+\draw[flow] (executor.east |- raw.west) -- (raw.west)
+  node[step badge, midway, above=3pt] {2};
+\draw[flow] (raw.south) -- (raw.south |- evaluator.north)
+  node[step badge, midway, left=5pt] (s3) {3};
+\node[lbl, anchor=east] at ($(s3.west)+(-0.06,0)$) {after the agent exits};
+\draw[flow] (evaluator.east |- results.west) -- (results.west)
+  node[step badge, midway, above=3pt] {4};
+\draw[hidden flow] (hide.east) -- (hide.east -| evaluator.west);
 \end{tikzpicture}
 \end{document}

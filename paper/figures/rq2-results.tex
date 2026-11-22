@@ -1,21 +1,9 @@
-% The Python analysis builds both panels from the audited run record.
-\begin{figure*}[t]
+% The Python analysis builds the panel from the audited run record.
+\begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{figures/agent-pass-rates.pdf}
-    \caption{Pass@1 and pass@3 over all \TaskCount{} planned tasks for each agent.}
-    \label{fig:agent-pass-rates}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{figures/task-overlap.pdf}
-    \caption{Solved-task overlap at pass@3.
-    Columns are the \UnionPassTasks{} ever-solved tasks; filled marks denote success.}
-    \label{fig:task-overlap}
-  \end{subfigure}
-  \caption{Agent capability.
+  \includegraphics[width=0.48\textwidth]{figures/agent-pass-rates.pdf}
+  \caption{Pass@1 and pass@3 over all \TaskCount{} planned tasks for each agent.
   Claude Code + Opus 5 and Codex + GPT-5.6 Sol outperform the other three agents.}
   \label{fig:rq2}
-\end{figure*}
+  \label{fig:agent-pass-rates}
+\end{figure}

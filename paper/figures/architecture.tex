@@ -15,9 +15,8 @@
     \centering
     \includegraphics[width=\textwidth]{figures/dataset-pipeline}
     \caption{Dataset construction from 207 packages in 52 pinned repositories.
-    Bounded execution admits 118 and records 89 defects.
-    Evaluator filters yield \TaskCount{} tasks.
-    Generated aliases separate public task input from hidden evaluation data.}
+    Staging, validation, and execution remove 92 packages: 89 fail bounded execution, and 3 fail the evaluator filters.
+    Generated aliases hide source names in the task input.}
     \label{fig:dataset}
   \end{subfigure}
 
