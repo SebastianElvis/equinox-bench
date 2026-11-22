@@ -1,95 +1,83 @@
-% Shared colors, text sizes, and node styles for the two architecture panels.
+% Shared theme for the two Figure 1 panels.
 % `dataset-pipeline.tex` and `evaluation-flow.tex` both input this file.
 % Build a panel from inside this directory:
 %   cd docs/assets && pdflatex dataset-pipeline.tex
 %
-% Color meaning is fixed across both panels:
-%   amber  = imported source        teal = task input, agent-visible
-%   rose   = hidden evaluation data slate = benchmark machinery
-% Each panel is about 16.0 cm wide. The NeurIPS workshop text width is
-% 13.97 cm, so the paper scales Figure 1 by about 0.87. Figure 1 uses 8.1 pt
-% source labels. They print at about 7.0 pt after this scale.
-\usepackage{times}
-\usepackage[scaled=0.95]{helvet}
+% The theme follows the modern theme of the visualize-arch skill: Fira Sans,
+% flat fills, and no shadow, gradient, or emoji. Its colors come from the
+% ColorBrewer Blues ramp of the paper charts in src/data_analysis/figures.py.
+%
+% Each panel is 16.0 cm wide. The ICLR text width is 13.97 cm, so the paper
+% scales Figure 1 by about 0.87. The 9.4 pt source text prints at 8.2 pt.
+% A subscript prints at 8.7 pt, because the math sizes below fix it at 10 pt.
+%
+% One shape and one fill name one kind of element:
+%   zone fill, no outline        = a group: the dataset, the executor, the evaluator
+%   primary fill, no outline     = a component that does work
+%   pale blue fill, blue outline = a data item that the agent can read or write
+%   purple fill, purple outline  = hidden evaluation data; the lock repeats it
+%   purple group and arrows      = the evaluator side, which the agent never sees
+%   store fill                   = removed packages
+%   dashed blue outline          = an external source outside the benchmark
+%   accent arrow                 = the main flow; a badge numbers an ordered step
+%   ink arrow                    = a static relationship or a data read
 \usepackage[T1]{fontenc}
+\usepackage[sfdefault,lining]{FiraSans}
 \usepackage{fontawesome5}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,calc}
 
-\definecolor{slate}{HTML}{475569}
-\definecolor{ink}{HTML}{0F172A}
-\definecolor{amber}{HTML}{B45309}
-\definecolor{amberbg}{HTML}{FFFBEB}
-\definecolor{teal}{HTML}{0F766E}
-\definecolor{tealbg}{HTML}{F0FDFA}
-\definecolor{tealbg2}{HTML}{CCFBF1}
-\definecolor{rose}{HTML}{BE123C}
-\definecolor{rosebg}{HTML}{FFF1F2}
-\definecolor{rosebg2}{HTML}{FFE4E6}
+\definecolor{ink}{HTML}{1B2A41}
+\definecolor{accent}{HTML}{2171B5}
+\definecolor{primary}{HTML}{C6DBEF}
+\definecolor{store}{HTML}{D9D9D6}
+\definecolor{zone}{HTML}{EFF3FA}
+% A data item: a pale blue fill and a mid-blue outline.
+\definecolor{databg}{HTML}{F3F8FD}
+\definecolor{line}{HTML}{4292C6}
+% A count badge and a group heading.
+\definecolor{deep}{HTML}{08519C}
+% The second hue marks what the agent never sees: the ColorBrewer Purples
+% ramp. No chart uses purple, so it keeps one meaning across the paper.
+\definecolor{hline}{HTML}{6A51A3}
+\definecolor{hfill}{HTML}{CFCBE6}
+\definecolor{hzone}{HTML}{F4F2F9}
+\definecolor{hdeep}{HTML}{54278F}
 
 % A label such as "reference:" must not take sentence spacing after it.
 \frenchspacing
 
-% The two behavior sets. The paper preamble defines the same two names, so a
+% The two behaviour sets. The paper preamble defines the same two names, so a
 % panel and the body text always print one symbol for one set.
 \newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
-% Each heading closes its own paragraph so that its leading applies.
-\newcommand{\hd}[1]{{\fontsize{7.6}{8.6}\selectfont\bfseries #1\par}}
-\newcommand{\hdi}[1]{{\fontsize{7.4}{8.0}\selectfont\bfseries #1}}
-\newcommand{\note}[1]{{\fontsize{7.2}{8.2}\selectfont\itshape #1}}
-\newcommand{\badge}[2][slate]{{%
-  \setlength{\fboxsep}{1.5pt}%
-  \colorbox{#1}{\textcolor{white}{%
-    \fontsize{7.9}{8.1}\selectfont\bfseries #2}}}}
-\newcommand{\stage}[2]{%
-  \node[anchor=north west, text=slate, inner sep=0pt] at (#1,0.00)
-    {\fontsize{8}{9}\selectfont\bfseries #2};}
+\DeclareMathSizes{9.4}{11}{10}{10}
+\newcommand{\txt}{\fontsize{9.4}{11}\selectfont}
+\newcommand{\hd}[1]{{\fontsize{9.8}{11.4}\selectfont\bfseries #1\par}}
+% A count in a flat ink pill.
+\newcommand{\badge}[2][deep]{\tikz[baseline=(b.base)]\node[shape=rectangle,
+  draw=none, fill=#1, text width=, minimum width=0pt, minimum height=0pt,
+  rounded corners=2pt, inner xsep=2.2pt, inner ysep=1.3pt, text=white,
+  font=\fontsize{9.4}{9.6}\selectfont\bfseries] (b) {#2};}
 
 \tikzset{
-  every node/.style={outer sep=0pt, text=ink},
-  bx/.style={
-    draw=slate, line width=0.45pt, rounded corners=1.6pt, fill=white,
-    anchor=north west, align=left, inner xsep=3pt, inner ysep=3pt,
-    font=\fontsize{7.2}{8.2}\selectfont},
-  % Free-standing text. A node outside `bx` would otherwise inherit 11 pt.
-  lbl/.style={
-    align=center, inner sep=1.5pt,
-    font=\fontsize{7.2}{8.2}\selectfont},
-  ar/.style={
-    draw=slate, line width=0.6pt,
-    -{Stealth[length=3.6pt,width=3.0pt]}},
-  ar2/.style={
-    draw=slate, line width=0.6pt,
-    {Stealth[length=3.6pt,width=3.0pt]}-{Stealth[length=3.6pt,width=3.0pt]}},
-}
-
-% Figure 1 uses a larger sans-serif style. Keep the base style above stable.
-\newcommand{\figureonestyle}{%
-  \definecolor{amberbg}{HTML}{FFF9ED}%
-  \definecolor{tealbg}{HTML}{F6FCFB}%
-  \definecolor{tealbg2}{HTML}{DDF7F3}%
-  \definecolor{rosebg}{HTML}{FFF7F8}%
-  \definecolor{rosebg2}{HTML}{FCE8EC}%
-  \renewcommand{\hd}[1]{{\fontsize{8.8}{10.0}\selectfont\bfseries ##1\par}}%
-  \renewcommand{\hdi}[1]{{\fontsize{8.4}{9.3}\selectfont\bfseries ##1}}%
-  \renewcommand{\note}[1]{{\fontsize{8.1}{9.2}\selectfont ##1}}%
-  \renewcommand{\stage}[2]{%
-    \node[anchor=north west, text=slate, inner sep=0pt] at (##1,0.00)
-      {\fontsize{9.2}{10.2}\selectfont\bfseries ##2};}%
-  \tikzset{
-    bx/.style={
-      draw=slate, line width=0.50pt, rounded corners=2pt, fill=white,
-      anchor=north west, align=left, inner xsep=4pt, inner ysep=3.5pt,
-      font=\fontsize{8.1}{9.3}\selectfont},
-    lbl/.style={
-      align=center, inner sep=1.5pt,
-      font=\fontsize{8.1}{9.3}\selectfont},
-    ar/.style={
-      draw=slate, line width=0.65pt,
-      -{Stealth[length=4.0pt,width=3.2pt]}},
-    ar2/.style={
-      draw=slate, line width=0.65pt,
-      {Stealth[length=4.0pt,width=3.2pt]}-{Stealth[length=4.0pt,width=3.2pt]}}}%
+  every node/.style={outer sep=0pt, text=ink, font=\txt},
+  group/.style={fill=zone, draw=none, rounded corners=3pt, anchor=north west},
+  heading/.style={anchor=north west, inner sep=0pt, text=deep,
+    font=\fontsize{9.8}{11.4}\selectfont\bfseries},
+  component/.style={fill=primary, draw=none, rounded corners=2pt,
+    anchor=north west, align=left, inner xsep=4pt, inner ysep=3.5pt},
+  data/.style={fill=databg, draw=line, line width=0.7pt, rounded corners=2pt,
+    anchor=north west, align=left, inner xsep=4pt, inner ysep=3.5pt},
+  hidden/.style={data, fill=hfill, draw=hline},
+  hidden group/.style={group, fill=hzone},
+  external/.style={data, dashed, dash pattern=on 2.4pt off 1.6pt},
+  lbl/.style={align=center, inner sep=1.5pt},
+  relation/.style={draw=ink, line width=0.7pt, -{Stealth[length=4.2pt,width=3.4pt]}},
+  both ways/.style={relation, {Stealth[length=4.2pt,width=3.4pt]}-{Stealth[length=4.2pt,width=3.4pt]}},
+  flow/.style={relation, draw=accent, line width=0.9pt},
+  hidden flow/.style={relation, draw=hline, line width=0.9pt},
+  step badge/.style={circle, fill=accent, text=white, inner sep=0pt, minimum size=4.6mm,
+    font=\fontsize{9.4}{9.4}\selectfont\bfseries},
 }

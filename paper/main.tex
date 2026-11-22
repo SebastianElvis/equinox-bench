@@ -32,6 +32,12 @@
 \usepackage{dirtree}
 \usepackage{tikz}
 
+% The figure theme of docs/assets/figure-style.tex and the paper charts.
+% Text takes a darker accent than a line, so it keeps its contrast on the fill.
+\definecolor{figink}{HTML}{1B2A41}
+\definecolor{figaccent}{HTML}{08519C}
+\definecolor{figzone}{HTML}{EFF3FA}
+
 % Figure 2 uses a local TLA+ listing.
 % Keep this definition self-contained so the submission builds without shell
 % escape or an external highlighter.
@@ -45,11 +51,11 @@
 \lstdefinestyle{tlaplus}{
   language=TLAplus,
   basicstyle=\ttfamily\tiny,
-  keywordstyle=\color{blue}\bfseries,
-  commentstyle=\color{gray},
-  stringstyle=\color{purple},
+  keywordstyle=\color{figink}\bfseries,
+  commentstyle=\color{figink!60},
+  stringstyle=\color{figaccent},
   emph={Source,Target,Init,Next,Spec,BehaviorAgreement},
-  emphstyle=\color{purple},
+  emphstyle=\color{figaccent},
   columns=fullflexible,
   keepspaces=true,
   showstringspaces=false,
@@ -57,15 +63,15 @@
   belowskip=0pt
 }
 
-% A frame that spans one column.
+% A flat panel that spans one column, in the zone fill of the figure theme.
 % The package and wrapper figures use it.
 \newsavebox{\framedbox}
 \newenvironment{framedblock}
   {\par\medskip\noindent
    \begin{lrbox}{\framedbox}%
-   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}}
+   \begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}}
   {\end{minipage}\end{lrbox}%
-   \noindent\fbox{\usebox{\framedbox}}\par\medskip}
+   \noindent\colorbox{figzone}{\usebox{\framedbox}}\par\medskip}
 
 % Comparison-table marks.
 % Table~\ref{tab:benchmark-comparison} uses one Harvey ball for each verdict, so
