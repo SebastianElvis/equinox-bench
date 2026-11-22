@@ -37,7 +37,7 @@
 
 % ---- lanes ------------------------------------------------------- %
 \fill[zone, rounded corners=10pt] (13.2,0) rectangle (56.8,-4.7);
-\fill[hzone, rounded corners=10pt] (13.2,-5.2) rectangle (56.8,-9.9);
+\fill[hzone, rounded corners=10pt] (13.2,-5.2) rectangle (56.8,-13.55);
 \node[anchor=north west, text=deep, font=\head] at (13.6,-0.25) {\faEye\ The agent sees};
 \node[anchor=north west, text=hdeep, font=\head] at (13.6,-5.45) {\faLock\ The agent never sees};
 
@@ -101,7 +101,7 @@
 \draw[hline, line width=1.6pt, dashed, rounded corners=6pt]
   ([xshift=-0.25cm, yshift=0.25cm]c4.north west) rectangle ([xshift=0.25cm, yshift=-0.25cm]c5.south east);
 \node[card, fill=white, draw=hline, line width=1.6pt, dashed, text width=29.8cm,
-  minimum height=3.1cm, align=center] (zoom) at (26.0,-10.45)
+  minimum height=2.9cm, align=center] (zoom) at (26.0,-10.35)
   {{\head\color{hdeep}Acceptance criterion:}\ \
    {\fontsize{30}{36}\selectfont $\Ssrc{\subseteq}\Sout$\ \ and\ \ $\Sout{\subseteq}\Ssrc$}\\[0.15cm]
    {\color{muted}no omitted and no extra behaviour, at one finite scope}};
