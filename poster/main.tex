@@ -7,12 +7,7 @@
 % Scale the Computer Modern math symbols to poster sizes.
 \RequirePackage{fix-cm}
 \documentclass{article}
-% The poster is laid out on a smaller logical page and printed at 61 cm x 85 cm,
-% so pgfpages enlarges every text and figure by the same factor.
-\newcommand{\posterscale}{1.04}
-\usepackage[paperwidth=\fpeval{61/\posterscale}cm,paperheight=\fpeval{85/\posterscale}cm,margin=0cm]{geometry}
-\usepackage{pgfpages}
-\pgfpagesuselayout{resize to}[physical paper width=61cm, physical paper height=85cm]
+\usepackage[paperwidth=61cm,paperheight=85cm,margin=0cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[sfdefault,lining]{FiraSans}
 \usepackage[scale=0.9]{FiraMono}
@@ -68,9 +63,6 @@
 \pagestyle{empty}
 
 % The width of one content column.
-% The side margin centres the 56.8 cm content on the logical page.
-\newlength{\sidemargin}
-\setlength{\sidemargin}{\dimexpr(\paperwidth-56.8cm)/2\relax}
 \newlength{\colw}
 \setlength{\colw}{27.4cm}
 
@@ -127,7 +119,7 @@
   \fill[accent] ([yshift=-12.5cm]current page.north west) rectangle ([yshift=-12.8cm]current page.north east);
 \end{tikzpicture}%
 \par\vspace*{1.6cm}%
-\hspace*{\sidemargin}%
+\hspace*{2.1cm}%
 \parbox[t]{56.8cm}{\vspace{0pt}\raggedright%
   \begin{minipage}[t]{49.4cm}\vspace{0pt}\raggedright
   {\fontsize{22}{26}\selectfont\color{muted}NeurIPS 2026 Workshop on Who Verifies the Agents? Toward Reliable Agent Development\par}\vspace{0.7cm}
@@ -143,7 +135,7 @@
 \vspace{2.1cm}
 
 % ---------------------------------------------------------------- The benchmark
-\hspace*{\sidemargin}%
+\hspace*{2.1cm}%
 \begin{minipage}[t]{56.8cm}
 \kicker{The benchmark}
 \begin{panel}{From published specifications to an accepted output}
@@ -151,9 +143,9 @@
 \end{panel}
 \end{minipage}
 
-\vspace{1.1cm}
+\vspace{1.4cm}
 
-\hspace*{\sidemargin}%
+\hspace*{2.1cm}%
 % ---------------------------------------------------------------- Left column
 \begin{minipage}[t]{\colw}
 \vspace{0pt}
@@ -222,7 +214,7 @@ Yet the agent itself submits {\fontsize{48}{48}\selectfont\bfseries\color{deep}\
 
 
 \begin{tikzpicture}[remember picture, overlay]
-  \node[anchor=south west, inner sep=0pt, text width=56.8cm, align=left] at ([xshift=\sidemargin, yshift=0.9cm]current page.south west)
+  \node[anchor=south west, inner sep=0pt, text width=56.8cm, align=left] at ([xshift=2.1cm, yshift=1.3cm]current page.south west)
     {\smallsize\color{muted}The author did this work in a personal capacity, independent of their employer, Babylon Labs.};
 \end{tikzpicture}
 \end{minipage}
