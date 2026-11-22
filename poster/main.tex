@@ -50,8 +50,8 @@
 \newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
 
 % One size for each role. The poster is read from about 1 m.
-\newcommand{\bodysize}{\fontsize{22}{29}\selectfont}
-\newcommand{\smallsize}{\fontsize{22}{28}\selectfont}
+\newcommand{\bodysize}{\fontsize{24}{31}\selectfont}
+\newcommand{\smallsize}{\fontsize{23}{30}\selectfont}
 \newcommand{\bignum}[1]{{\fontsize{70}{70}\selectfont\bfseries\color{deep}#1}}
 \newcommand{\midnum}[1]{{\fontsize{46}{46}\selectfont\bfseries\color{deep}#1}}
 \newcommand{\numlabel}[1]{{\smallsize\color{muted}#1}}
@@ -97,10 +97,10 @@
     \pgfmathsetmacro{\one}{\csname #2PassAtOne\endcsname}
     \pgfmathsetmacro{\three}{\csname #2PassAtK\endcsname}
     \node[anchor=west, inner sep=0pt, font=\bodysize, text=ink] at (0,0.6) {#1};
-    \fill[zone, rounded corners=3pt] (8.6,0) rectangle (20.6,1.2);
-    \fill[#3!35, rounded corners=3pt] (8.6,0) rectangle ({8.6+12*\three/100},1.2);
-    \fill[#3, rounded corners=3pt] (8.6,0) rectangle ({8.6+12*\one/100},1.2);
-    \node[anchor=west, inner sep=0pt, font=\fontsize{28}{28}\selectfont\bfseries, text=#3] at (21.0,0.6)
+    \fill[zone, rounded corners=3pt] (9.4,0) rectangle (20.4,1.2);
+    \fill[#3!35, rounded corners=3pt] (9.4,0) rectangle ({9.4+11*\three/100},1.2);
+    \fill[#3, rounded corners=3pt] (9.4,0) rectangle ({9.4+11*\one/100},1.2);
+    \node[anchor=west, inner sep=0pt, font=\fontsize{28}{28}\selectfont\bfseries, text=#3] at (20.8,0.6)
       {\csname #2PassAtOne\endcsname\%\ \color{accent}\mdseries+\Gain{#2}\%};
   \end{tikzpicture}\par\vspace{0.3cm}}
 
@@ -206,12 +206,11 @@
 \kicker{Finding 3}
 \begin{panel}{Agents stop as soon as TLC passes}
 The instructions warn every agent that model checking does not establish behavioural equivalence. Yet:\par\vspace{0.3cm}
-\statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} outputs with wrong behaviour}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
+\statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} wrong outputs}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
 \centering\includegraphics[width=0.9\linewidth]{figures/failure-endings.pdf}\par
 \raggedright
 \begin{points}
 \item Every attempt runs TLC, but TLC cannot see a missing or extra transition.
-\item Wrong outputs get as many TLC runs as right ones (median \BehaviorFailureMedianTlcCalls{} against \AllCheckMedianTlcCalls).
 \end{points}
 \end{panel}
 \end{minipage}
