@@ -7,7 +7,7 @@
 
 A task asks an AI agent to write one TLA+ module from a protocol description.
 The benchmark has three design goals.
-It tests semantic correctness, keeps the target behaviour outside the generation environment, and derives each target from an executable published source.
+It tests bounded agreement with a reference, keeps the target behaviour outside the generation environment, and derives each target from an executable published source.
 Figure~\ref{fig:architecture} gives the full architecture.
 The benchmark has three components: instructions to AI agents, an agent executor, and an evaluator.
 The instructions define the task, the agent executor runs one attempt, and the evaluator scores the saved submission after the attempt ends.
@@ -60,10 +60,12 @@ Passing selected properties alone does not guarantee equivalence.
 
 After generation ends, an isolated evaluator scores the saved submission against the hidden source (Appendix~\ref{sec:appendix-isolation}).
 Public records omit private paths, hidden source names, and TLC traces.
-Positive and negative controls test both behaviour checks, and Appendix~\ref{sec:limitations} reports their coverage.
+Positive and negative controls test both behaviour checks, and \S\ref{sec:results-checks} reports their coverage.
 A submission earns an equivalence pass only when all five checks pass.
-We report the equivalence-pass rate and equivalence passes per million recorded tokens.
+We report pass@3 and equivalence passes per million recorded tokens for each agent.
 Check survival remains a diagnostic and does not measure correctness.
+The behaviour comparison establishes agreement with the reference only within the declared scope.
+Prompt review must separately establish whether a disputed reference requirement follows from the public description.
 
 \begin{figure}[t]
 \centering
@@ -175,5 +177,6 @@ The hidden files contain the imported specification, a map from neutral names to
 
 Following TLA+-Bench~\citep{bisharat2026tlabench}, curators use AI agents to draft prompts from source documentation, such as a README, a design document, or a paper.
 A curator checks each prompt against its source-to-sentence mapping and applies the prompt release checks.
-One release check runs the reference at its finite configuration and confirms that the prompt states every alias role, string value, and record field that an observable variable can hold.
+One release check reads reachable observable values and reports alias names, string values, and record fields that the prompt omits.
+This check does not establish that the prompt states every transition rule.
 The imported executable specification remains the reference solution.

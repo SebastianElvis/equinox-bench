@@ -20,8 +20,8 @@ The usefulness of an AI agent in this domain therefore depends on whether the ch
 Current natural-language-to-TLA+ benchmarks check syntax, execution, or selected properties~\citep{bisharat2026tlaplus,spencer2026tlaprover,bisharat2026tlabench,cao2025informal}.
 These criteria can accept a nontrivial specification that describes a different protocol (Table~\ref{tab:benchmark-comparison}).
 This mismatch also affects leaderboards and training loops, which can reward an incorrect specification.
-The limited pool of public TLA+ specifications creates a second concern: a model can have seen a reference during training.
-An evaluation must report how it handles that risk.
+An evaluation also needs evidence that its prompt states the behaviour that the hidden reference requires.
+A rejection alone cannot distinguish an agent error from an incomplete prompt or an evaluator limit.
 
 \paragraph{The EQUINOX benchmark (\S\ref{sec:design-evaluation}).}
 A specification can omit required behaviour or allow forbidden behaviour.
@@ -34,26 +34,31 @@ The evaluator checks \(\Ssrc\subseteq\Sout\) for omitted behaviour and \(\Sout\s
 It accepts only when both inclusions hold.
 A private evaluator applies this criterion after the agent session ends, so the reference never enters the generation environment.
 This paper makes three contributions.
-It defines bounded trace equivalence as an acceptance criterion for TLA+.
-It builds \TaskCount{} tasks from published specifications that remain inaccessible to the agent.
-It evaluates five agents on those tasks.
+It applies bounded trace equivalence as an acceptance criterion for natural-language-to-TLA+ formalisation.
+It builds \TaskCount{} tasks with published references that the generation environment cannot access.
+It evaluates five agents and audits the prompt and evaluator evidence needed to interpret their results.
 
 \paragraph{Dataset construction (\S\ref{sec:design-curation}).}
 EQUINOX contains \TaskCount{} tasks built from published executable specifications.
 Each task gives the agent a protocol description, an observable interface, and finite configurations.
 The published specification and all source-name mappings remain hidden.
-The dataset records source provenance and reports potential contamination instead of claiming that public sources are unseen.
+The dataset records source provenance and reports potential contamination from public training sources.
+Prompt checks and evaluator controls address separate questions: what the agent can infer and what the evaluator accepts.
 
 \paragraph{Evaluation (\S\ref{sec:setup}).}
 We evaluate five agents, each with three attempts on each of the \TaskCount{} tasks.
 Each agent combines a model, an effort setting, and the software that runs the agent, so the study does not measure an isolated model.
-Pass@3 ranges from \TerraPassAtK\% for Codex + GPT-5.6 Terra to \OpusPassAtK\% for Claude Code + Opus 5.
-Nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while \EquivalenceRate\% record an equivalence pass.
-Success also concentrates on a shared set: at least one agent solves \UnionPassTasks{} tasks, all five solve \TasksSolvedByFiveAgents{}, and no agent solves the other \NeverPassTasks{}.
-We also test further attempts by one agent on its remaining failed tasks.
-We run \RQThreeConfirmationAttempts{} new attempts with Codex + GPT-5.6 Sol on each selected task that it failed in the baseline experiment.
-The agent solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} tasks across these \RQThreeConfirmationRuns{} attempts.
-These values describe the tested agents on this fixed benchmark and do not rank model families.
-We release all artefacts so that other researchers can reproduce and extend the study.
+The agents solve most tasks, with pass@3 from \TerraPassAtK\% to \OpusPassAtK\%.
+At least one agent solves \UnionPassTasks{} tasks, and all five agents solve \TasksSolvedByFiveAgents{}.
+These results show substantial success under the declared acceptance criterion.
+They describe the tested agent systems on this benchmark and do not rank model families.
 
-These findings do not separate agent limitations from remaining prompt defects.
+\paragraph{Interpreting the criterion and its results.}
+Execution alone accepts \MultipleStateSurvivors{} outputs, but \BehaviorDisagreements{} fail at least one behaviour check.
+These failures include resource limits, so the difference does not count protocol errors alone.
+Our prompt review identifies defects that require revisions to \EncodingRevisedPrompts{} tasks.
+The final campaign uses new attempts on these tasks and records higher success.
+The campaign also changes evaluator and agent software, so the increase does not isolate the effect of prompt repair.
+We therefore examine prompt sufficiency as a research question rather than treat every rejection as an agent limitation.
+Repeated attempts provide supporting outcome evidence, but they do not establish the cause of failure.
+We release the task packages, public records, and analysis needed to inspect these claims.

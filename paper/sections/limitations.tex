@@ -9,19 +9,22 @@ It does not check larger scopes, hidden state, fairness, termination, or every r
 A pass establishes bounded agreement, not unbounded correctness.
 A failure can also reflect an ambiguous description.
 
-\paragraph{Prompt sufficiency.}
-Two factors can cause a task failure, and this study does not separate them.
-The agent may lack the capability, or the prompt may underdetermine the protocol.
+\paragraph{Prompt sufficiency and failure attribution.}
+A failed attempt can reflect an agent error, a prompt defect, or an evaluator limit.
+The current study does not separate these causes for every failure.
 The positive controls test the evaluator with rewritten sources.
 They do not establish that the prompt alone determines that submission.
-The observable-encoding check confirms that the prompt states every observable value, but it does not confirm that the prompt determines every transition.
-A curator reviews the prompt and its source mapping when no submission passes a task, but the paper reports no measured upper limit on task difficulty.
-A baseline from human experts who read only the public inputs can test this explanation.
-We leave that measurement to future work, so every failure count in this paper is an upper bound on agent incapability.
+The observable-encoding check reports missing alias names, string values, and record fields.
+It does not prove that the prompt determines every transition.
+The failure review finds confirmed defects, but it provides no complete blinded classification of the remaining failures.
+Agent explanations and repeated failures do not close this gap.
+Independent experts who read only the public inputs can test whether they can reconstruct the required behaviour.
+The paper therefore reports outcomes under a fixed criterion and makes no claim that the remaining failures establish a capability limit.
 
 \paragraph{Prompt revision and rescoring.}
 Checks of observable encodings, value shapes, transitions, and source identifiers found prompt defects, so we revised the prompts of \EncodingRevisedPrompts{} tasks.
-Every agent made new attempts on these tasks, and RQ3 selects its tasks from the new attempts.
+Every agent made new attempts on these tasks.
+The supporting repeated-attempt experiment selects its tasks from the revised Sol baseline.
 The evaluator images with the label binding score every attempt again.
 On the 37 tasks with unchanged prompts, these images change 30 of 555 verdicts for the same submissions.
 Of these, 29 change from fail to pass, because the spelling of a label no longer fails a submission.
