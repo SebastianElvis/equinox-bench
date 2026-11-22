@@ -98,8 +98,8 @@
 \vspace{0pt}\color{ink}%
 \begin{tikzpicture}[remember picture, overlay]
   % Header band.
-  \fill[zone] (current page.north west) rectangle ([yshift=-16.5cm]current page.north east);
-  \fill[accent] ([yshift=-16.5cm]current page.north west) rectangle ([yshift=-16.8cm]current page.north east);
+  \fill[zone] (current page.north west) rectangle ([yshift=-15.2cm]current page.north east);
+  \fill[accent] ([yshift=-15.2cm]current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
 \end{tikzpicture}%
 \par\vspace*{1.6cm}%
 \hspace*{2.1cm}%
@@ -108,12 +108,11 @@
   {\fontsize{22}{26}\selectfont\color{muted}NeurIPS 2026 Workshop: Who Verifies the Agents?\par}\vspace{0.7cm}
   {\fontsize{50}{60}\selectfont\bfseries {\color{deep}EQUINOX:} Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}\vspace{0.6cm}
   {\fontsize{30}{38}\selectfont\bfseries\color{accent}Agents write TLA+ that runs. It often describes a different protocol.\par}\vspace{0.4cm}
-  {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\texttt{me@runchao.rocks}\par}
-  {\fontsize{23}{30}\selectfont\color{muted}\faGithub~\texttt{\RepoText}\par}
+  {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\faGlobe~runchao.rocks\par}
   \end{minipage}\hfill
   \begin{minipage}[t]{6.6cm}\vspace{0pt}\centering
   \colorbox{white}{\qrcode[height=5.6cm]{\RepoURL}}\par\vspace{0.25cm}
-  {\fontsize{19}{24}\selectfont\bfseries\color{muted}Code and data}
+  \makebox[6.6cm][r]{\fontsize{23}{30}\selectfont\bfseries\color{accent}\faGithub~\RepoText}
   \end{minipage}\par\vspace{0.7cm}
   \colorbox{white}{\parbox{55.6cm}{\vspace{0.5cm}\hspace*{0.4cm}%
     {\fontsize{22}{28}\selectfont\bfseries\color{accent}ONE QUESTION\quad}%
