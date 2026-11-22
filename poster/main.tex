@@ -65,9 +65,6 @@
 % The width of one content column.
 \newlength{\colw}
 \setlength{\colw}{27.4cm}
-% The height of the two finding columns.
-\newlength{\colh}
-\setlength{\colh}{50.6cm}
 
 % A panel: a claim as the title, then content. Flat, no shadow.
 \newtcolorbox{panel}[1]{enhanced, colback=white, colframe=white,
@@ -150,7 +147,7 @@
 
 \hspace*{2.1cm}%
 % ---------------------------------------------------------------- Left column
-\begin{minipage}[t][\colh][t]{\colw}
+\begin{minipage}[t]{\colw}
 \vspace{0pt}
 \kicker{Finding 1}
 \begin{panel}{Execution is necessary, not sufficient}
@@ -164,7 +161,7 @@
 \textbf{The evaluator passes its own tests:} \PositiveControlsPassed/\PositiveControlsAssessed{} decided reference rewrites accepted, \NegativeControlsDetected/\NegativeControlsDecided{} decided mutants rejected.
 \end{card}
 \end{panel}
-\vfill
+\vspace{1.2cm}
 \begin{tcolorbox}[enhanced, colback=ink, colframe=ink, arc=6pt,
   left=0.9cm, right=0.9cm, top=0.7cm, bottom=0.7cm, fontupper=\bodysize\color{white}]
 {\fontsize{30}{36}\selectfont\bfseries Four takeaways}\par\vspace{0.5cm}
@@ -182,7 +179,7 @@
 \end{minipage}%
 \hspace{2cm}%
 % ---------------------------------------------------------------- Right column
-\begin{minipage}[t][\colh][t]{\colw}
+\begin{minipage}[t]{\colw}
 \vspace{0pt}
 \kicker{Finding 2}
 \begin{panel}{Stronger models solve more; retries help less}
@@ -193,7 +190,7 @@
 \rowbar{Claude Code + Sonnet 5}{Sonnet}{line}
 \rowbar{OpenCode + GLM-5.3}{GLM}{line}
 \end{panel}
-\vfill
+\vspace{0.3cm}
 \begin{card}
 \textbf{The model matters inside one harness.} The same harness gains \textbf{+\fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)}} points with Opus 5 over Sonnet 5, and \textbf{+\fpeval{round(\SolPassAtOne-\TerraPassAtOne,1)}} points with Sol over Terra.
 \end{card}
@@ -208,7 +205,7 @@
   \node[anchor=west, font=\bodysize, text=muted] at ({\ConfirmationTasks*1.3+0.1},0.5) {solved};
 \end{tikzpicture}
 \end{card}
-\vfill
+\vspace{1.2cm}
 \kicker{Finding 3}
 \begin{panel}{Agents stop as soon as TLC passes}
 The instructions warn every agent that model checking does not establish behavioural equivalence. Yet:\par\vspace{0.3cm}
