@@ -313,9 +313,9 @@ class FailureEndings:
 #: The parts of a failure bar, from the latest check to a generation limit.
 #: Every part except the limit ends when the agent itself submits its output.
 FAILURE_PARTS = (
-    ("behavior", "#08519C", "G4/G5: wrong behaviour"),
-    ("execution", "#6BAED6", "G2/G3: run fails"),
-    ("build", "#C6DBEF", "G1: build fails"),
+    ("behavior", "#08519C", "Wrong behaviour"),
+    ("execution", "#6BAED6", "Execution fails"),
+    ("build", "#C6DBEF", "Build fails"),
     ("limit", "#BDBDBD", "Generation limit"),
 )
 

@@ -51,7 +51,7 @@
 
 % One size for each role. The poster is read from about 1 m.
 \newcommand{\bodysize}{\fontsize{22}{29}\selectfont}
-\newcommand{\smallsize}{\fontsize{19}{25}\selectfont}
+\newcommand{\smallsize}{\fontsize{22}{28}\selectfont}
 \newcommand{\bignum}[1]{{\fontsize{70}{70}\selectfont\bfseries\color{deep}#1}}
 \newcommand{\midnum}[1]{{\fontsize{46}{46}\selectfont\bfseries\color{deep}#1}}
 \newcommand{\numlabel}[1]{{\smallsize\color{muted}#1}}
@@ -79,12 +79,16 @@
   fontupper=\bodysize, halign=left, before skip=0.4cm, after skip=0.4cm, #1}
 % A label above a panel title.
 \newcommand{\kicker}[1]{{\fontsize{22}{22}\selectfont\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{0.2cm}}
-% Two large numbers with their labels.
-\newcommand{\twonums}[4]{%
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{13cm}>{\raggedright\arraybackslash}p{13cm}@{}}
-  \bignum{#1} & \bignum{#2}\\[0.15cm]
-  \numlabel{#3} & \numlabel{#4}
-  \end{tabular}\par\vspace{0.4cm}}
+
+% One labelled bar: the label, a fill in proportion to the value, and the value.
+% #1 label, #2 printed value, #3 fraction from 0 to 1, #4 fill colour.
+\newcommand{\statbar}[4]{%
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0pt, font=\bodysize, text=ink] at (0,1.05) {#1};
+    \fill[zone, rounded corners=3pt] (0,0) rectangle (20.6,0.85);
+    \fill[#4, rounded corners=3pt] (0,0) rectangle ({20.6*(#3)},0.85);
+    \node[anchor=west, inner sep=0pt, font=\fontsize{40}{40}\selectfont\bfseries, text=#4] at (21.1,0.42) {#2};
+  \end{tikzpicture}\par\vspace{0.35cm}}
 
 % Bullets with a blue square.
 \newenvironment{points}{\begin{list}{\textcolor{accent}{\rule[0.18em]{0.42em}{0.42em}}}{%
@@ -104,7 +108,7 @@
 \hspace*{2.1cm}%
 \parbox[t]{56.8cm}{\vspace{0pt}\raggedright%
   \begin{minipage}[t]{49.4cm}\vspace{0pt}\raggedright
-  {\fontsize{22}{26}\selectfont\color{muted}NeurIPS 2026 Workshop: Who Verifies the Agents?\par}\vspace{0.7cm}
+  {\fontsize{22}{26}\selectfont\color{muted}NeurIPS 2026 Workshop on Who Verifies the Agents? Toward Reliable Agent Development\par}\vspace{0.7cm}
   {\fontsize{50}{60}\selectfont\bfseries {\color{deep}EQUINOX:} Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}
   \end{minipage}\hfill
   \begin{minipage}[t]{6.2cm}\vspace{0pt}\raggedleft
@@ -122,9 +126,6 @@
 \vspace{0pt}
 \kicker{The benchmark}
 \begin{panel}{Acceptance criterion}
-Current benchmarks check syntax, execution, or selected properties.
-EQUINOX compares the complete behaviour of the output with a hidden reference.
-
 \begin{card}
 \centering
 EQUINOX accepts an output only when\par\vspace{0.3cm}
@@ -134,42 +135,52 @@ over the observable variables, at one finite scope}
 \end{card}
 \end{panel}
 \vfill
-\begin{panel}{Benchmark construction}
-\begin{tikzpicture}[every node/.style={font=\bodysize, align=left, text width=10.4cm,
-    inner xsep=0.6cm, inner ysep=0.4cm, rounded corners=5pt},
-  arr/.style={-{Stealth[length=0.5cm,width=0.42cm]}, line width=2.5pt}]
-  \node[fill=databg, draw=line, line width=1.6pt] (sees) at (0,0)
-    {\textbf{\color{deep}Agent sees}\\prompt, interface, finite configuration};
-  \node[fill=primary, right=1.4cm of sees] (writes)
-    {\textbf{\color{deep}Agent writes}\\a TLA+ module and runs TLC};
-  \node[fill=hfill, draw=hline, line width=1.6pt, below=1.1cm of sees] (ref)
-    {\textbf{\color{hdeep}\faLock\ Hidden}\\published specification and name map};
-  \node[fill=hzone, draw=hline, line width=1.6pt, below=1.1cm of writes] (eval)
-    {\textbf{\color{hdeep}Evaluator}\\checks G1--G5 after the attempt};
-  \draw[arr, accent] (sees) -- (writes);
-  \draw[arr, accent] (writes) -- (eval);
-  \draw[arr, hline] (ref) -- (eval);
+\begin{panel}{Benchmark construction and evaluation}
+\begin{tikzpicture}[
+  box/.style={font=\bodysize, align=center, inner xsep=0.25cm, inner ysep=0.3cm,
+    rounded corners=5pt, anchor=north west},
+  stage/.style={box, fill=primary, text width=7.0cm, minimum height=3.2cm},
+  half/.style={box, text width=12.2cm, minimum height=3.2cm},
+  arr/.style={-{Stealth[length=0.45cm,width=0.4cm]}, line width=2.5pt},
+  note/.style={font=\bodysize, text=muted, inner sep=0.1cm},
+  badge/.style={circle, fill=accent, text=white, inner sep=0pt, minimum size=0.95cm,
+    font=\fontsize{20}{20}\selectfont\bfseries}]
+  % Dataset construction: from pinned sources to tasks.
+  \node[stage, fill=white, draw=line, dashed, line width=1.6pt] (src) at (0,0)
+    {\midnum{52}\\repositories at pinned commits};
+  \node[stage] (pkg) at (9.85,0) {\midnum{207}\\packages imported};
+  \node[stage] (task) at (19.7,0) {\midnum{\TaskCount}\\tasks remain after 92 fail a check};
+  \draw[arr, accent] (src) -- (pkg);
+  \draw[arr, accent] (pkg) -- (task);
+  % The dataset: what the agent sees and what it never sees.
+  \node[half, fill=databg, draw=line, line width=1.6pt] (input) at (0,-6.4)
+    {\textbf{\color{deep}\faEye\ Task input}\\prompt, interface, configuration};
+  \node[half, fill=hfill, draw=hline, line width=1.6pt] (hidden) at (14.3,-6.4)
+    {\textbf{\color{hdeep}\faLock\ Hidden evaluation data}\\source module, name map, configuration};
+  \draw[arr, hline] ([xshift=0.3cm]task.south) -- ([xshift=0.3cm]task.south |- hidden.north)
+    node[note, midway, left=0.05cm, align=right] {pin the\\reference};
+  \draw[arr, accent] ([xshift=-3.3cm]task.south) |- ([yshift=1.2cm]input.north) -- (input.north);
+  \node[note, anchor=south] at (13.0,-5.2+0.0) {write the prompt};
+  % Evaluation: one attempt, then the evaluator.
+  \node[half, fill=primary] (agent) at (0,-12.0)
+    {\textbf{\color{deep}Agent executor}\\an agent writes TLA+ and checks it with SANY and TLC};
+  \node[half, fill=hzone, draw=hline, line width=1.6pt] (eval) at (14.3,-12.0)
+    {\textbf{\color{hdeep}Evaluator}\\build, execute, two or more states, $\Ssrc \subseteq \Sout$, $\Sout \subseteq \Ssrc$};
+  \draw[arr, accent] (input) -- node[badge, right=0.25cm] {1} (agent);
+  \draw[arr, hline] (hidden) -- (eval);
+  \draw[arr, accent] (agent) -- node[badge, above=0.25cm] {2} (eval);
+  \node[note, anchor=north] at ([yshift=-0.3cm]eval.south) {\color{deep}\textbf{accept} only if every check passes};
 \end{tikzpicture}
-
-\begin{card}
-\centering
-\begin{tikzpicture}[every node/.style={font=\bodysize, align=center}]
-  \node (a) {\midnum{207}\\\numlabel{packages}\\\numlabel{from 52 repos}};
-  \node[right=1.6cm of a] (b) {\midnum{118}\\\numlabel{execute at a}\\\numlabel{finite scope}};
-  \node[right=1.6cm of b] (c) {\midnum{\TaskCount}\\\numlabel{tasks in}\\\numlabel{\ProtocolFamilies{} families}};
-  \draw[-{Stealth[length=0.5cm]}, line width=2.5pt, accent] (a) -- (b);
-  \draw[-{Stealth[length=0.5cm]}, line width=2.5pt, accent] (b) -- (c);
-\end{tikzpicture}
-\end{card}
 \end{panel}
 \vfill
 \kicker{Finding 1}
 \begin{panel}{Execution is necessary, not sufficient}
-\twonums{\MultipleStateRate\%}{\EquivalenceRate\%}{of attempts execute under TLC}{agree with the reference}
+\statbar{Attempts that execute under TLC}{\MultipleStateRate\%}{\MultipleStateRate/100}{line}
+\statbar{Attempts that agree with the reference}{\EquivalenceRate\%}{\EquivalenceRate/100}{deep}
 \textbf{\BehaviorDisagreements{} of \MultipleStateSurvivors{}} executable outputs fail a behaviour check.\par\vspace{0.4cm}
-\centering\includegraphics[width=0.84\linewidth]{../paper/figures/check-survival.pdf}\par
+\centering\includegraphics[width=\linewidth]{../paper/figures/check-survival.pdf}\par
 \raggedright
-{\smallsize\color{muted}Solid: Opus 5 and Sol. Dashed: the other three agents. The gap between them opens at the behaviour checks (Finding 2).\par}
+{\smallsize\color{muted}Solid: Opus 5 and Sol. Dashed: the other three (Finding 2).\par}
 \begin{card}
 \textbf{The evaluator passes its own tests:} \PositiveControlsPassed/\PositiveControlsAssessed{} decided reference rewrites accepted, \NegativeControlsDetected/\NegativeControlsDecided{} decided mutants rejected.
 \end{card}
@@ -181,7 +192,8 @@ over the observable variables, at one finite scope}
 \vspace{0pt}
 \kicker{Finding 2}
 \begin{panel}{Stronger models solve more tasks}
-\twonums{\StrongOtherFirstPassAtOne\%}{\StrongOtherSecondPassAtOne\%}{pass@1, Opus 5 and Sol}{pass@1, the other three}
+\statbar{Pass@1 of Claude Code + Opus 5 and Codex + GPT-5.6 Sol}{\StrongOtherFirstPassAtOne\%}{\StrongOtherFirstPassAtOne/100}{deep}
+\statbar{Pass@1 of the other three agents}{\StrongOtherSecondPassAtOne\%}{\StrongOtherSecondPassAtOne/100}{line}
 The two stronger agents win on \textbf{\StrongOtherWins{} tasks} and lose on \StrongOtherLosses{}.\par\vspace{0.5cm}
 The two lines on top of the chart in Finding 1 are these two agents.
 \begin{card}
@@ -212,8 +224,10 @@ Three attempts add \textbf{\GainMin{} to \GainMax{} points}. But \ConfirmationRu
 \vfill
 \kicker{Finding 4}
 \begin{panel}{Agents stop as soon as TLC passes}
-\twonums{\SelfStoppedBehaviorFailures}{\SolvedElsewhereBehaviorSelfStopped}{of \BehaviorDisagreements{} wrong outputs are submitted by the agent itself}{are on tasks the same agent solves in another attempt}
-\centering\includegraphics[width=0.84\linewidth]{../paper/figures/failure-endings.pdf}\par
+Of the \BehaviorDisagreements{} outputs that execute but have the wrong behaviour:\par\vspace{0.3cm}
+\statbar{the agent itself submits}{\SelfStoppedBehaviorFailures}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
+\statbar{the task is one that the same agent solves in another attempt}{\SolvedElsewhereBehaviorSelfStopped}{\SolvedElsewhereBehaviorSelfStopped/\BehaviorDisagreements}{line}
+\centering\includegraphics[width=\linewidth]{../paper/figures/failure-endings.pdf}\par
 \raggedright
 \begin{points}
 \item Every attempt runs TLC, but TLC cannot see a missing or extra transition.
