@@ -20,74 +20,50 @@
 %   - The final package separates task input from hidden evaluation data.
 %     AppWorld separates the task input from the hidden evaluation data, and
 %     tau-bench draws the same split. See paper/sections/related.tex.
-\documentclass[11pt,border=1pt]{standalone}
+\documentclass[border=1pt]{standalone}
 \input{figure-style}
-\figureonestyle
-\renewcommand{\familydefault}{\sfdefault}
 
 \begin{document}
 \hyphenpenalty=10000\exhyphenpenalty=10000\relax
 \begin{tikzpicture}[x=1cm, y=1cm]
-% The canvas is 16.0 cm wide. Every block must stay inside it. A row height is
-% 0.29 cm for each line plus 0.21 cm of padding, so a one-line row is 0.50 cm
-% and a two-line row is 0.79 cm. Keep 0.07 cm between two rows.
-\path (-0.05,0.10) rectangle (15.95,-3.05);
+\path (-0.05,0.05) rectangle (15.99,-3.66);
 
-\node[bx, draw=amber, fill=amberbg, text width=1.70cm, minimum height=1.75cm]
-  at (0.00,-0.425)
-  {\hd{\textcolor{amber}{\faCodeBranch}\ Source projects}%
-   \badge[amber]{52}\ repositories, each at one pinned commit};
+% ---- source and imported packages -------------------------------- %
+\node[external, text width=1.80cm, minimum height=2.20cm] (src) at (0.00,-0.80)
+  {\hd{Source projects}\badge{52} repositories at pinned commits};
+\node[data, text width=1.90cm, minimum height=2.20cm] (pkg) at (3.54,-0.80)
+  {\hd{\badge{207} tasks}one pinned source module each};
 
-\node[bx, text width=1.45cm, minimum height=1.40cm] at (4.05,-0.60)
-  {\hd{\badge{207}\ tasks}one pinned source module for each};
-
-% An admitted task still holds both kinds of material. The outer box contains
-% two three-line rows with clear space between them.
-\node[bx, text width=2.00cm, minimum height=2.88cm] at (7.60,-0.20) {};
-\node[anchor=north west, inner sep=0pt] at (7.72,-0.28)
-  {\hd{\badge[teal]{115}\ tasks}};
-\node[bx, text width=1.94cm, minimum height=1.05cm] at (7.66,-0.64)
+% ---- the admitted tasks ------------------------------------------ %
+\node[group, minimum width=2.60cm, minimum height=3.58cm] (adm) at (7.60,-0.02) {};
+\node[heading] at (7.74,-0.14) {\badge{115} tasks};
+\node[data, text width=2.04cm, minimum height=1.40cm] (docs) at (7.74,-0.64)
   {natural language documents};
-\node[bx, text width=1.94cm, minimum height=1.05cm] at (7.66,-1.76)
+\node[data, text width=2.04cm, minimum height=1.40cm] (mod) at (7.74,-2.12)
   {TLA+ module and configuration};
 
-\node[bx, line width=0.8pt, text width=4.35cm, minimum height=2.45cm]
-  at (11.39,-0.50) {};
-\node[anchor=north west, inner sep=0pt] at (11.55,-0.62)
-  {\hdi{\textcolor{slate}{\faDatabase}\ Dataset}\quad
-   \badge[teal]{115}\ tasks};
-\node[bx, draw=teal, fill=tealbg2, text width=4.03cm, minimum height=0.69cm]
-  at (11.55,-1.02)
-  {\hdi{\textcolor{teal}{\faEye\ TASK INPUT}}\ prompt, interface,
-   configuration};
-\node[bx, draw=rose, fill=rosebg2, text width=4.03cm, minimum height=0.91cm]
-  at (11.55,-1.92)
-  {\hdi{\textcolor{rose}{\faLock\ HIDDEN EVALUATION DATA}}\ source module,
-   manifest, adapter, configuration};
-% Each arrow carries the operation that produces the next block.
-\draw[ar] (1.91,-1.30) -- (4.05,-1.30);
-\node[lbl, anchor=south, text width=2.10cm] at (2.98,-1.23)
-  {\fontsize{8.0}{8.8}\selectfont\bfseries import the pinned source};
+% ---- the dataset ------------------------------------------------- %
+\node[group, minimum width=4.57cm, minimum height=3.58cm] (ds) at (11.42,-0.02) {};
+\node[heading] at (11.56,-0.14) {Dataset\quad\badge{115} tasks};
+\node[data, text width=4.01cm, minimum height=1.40cm] (input) at (11.56,-0.64)
+  {\textbf{\faEye\ Task input}\\prompt, interface, configuration};
+\node[hidden, text width=4.01cm, minimum height=1.40cm] (hide) at (11.56,-2.12)
+  {\textbf{\faLock\ Hidden evaluation data}\\source module, manifest, adapter, configuration};
 
-\draw[ar] (5.56,-1.30) -- (7.60,-1.30);
-\node[lbl, anchor=south, text width=1.95cm] at (6.58,-1.23)
-  {\fontsize{8.0}{8.8}\selectfont\bfseries stage controls, validate, and execute};
-
+% ---- the main flow ----------------------------------------------- %
+\draw[flow] (src.east) -- (pkg.west)
+  node[lbl, midway, above=2pt, text width=1.40cm] {import the pinned source};
+\draw[flow] (pkg.east) -- (pkg.east -| adm.west)
+  node[lbl, midway, above=2pt, text width=1.75cm] {stage, validate, and execute};
 % What the one gate removes. A failure stays as a recorded defect.
-\node[lbl, anchor=north, text width=1.95cm, text=rose] at (6.58,-1.37)
-  {\badge[rose]{92}\ tasks lack a required record or have negative evidence};
+\node[lbl, anchor=north, text width=1.75cm]
+  at ($(pkg.east)!0.5!(pkg.east -| adm.west)+(0,-0.12)$)
+  {\badge[store]{\textcolor{ink}{92}} lack a record or fail a check};
 
-% The last step, drawn rather than stated. The two arrows never cross, and no
-% arrow runs from the module to the prompt. Each arrow joins the middle of the
-% row that it leaves to the middle of the row that it enters. Each label stays
-% clear of both arrows and of the two blocks beside it.
-\draw[ar, draw=teal, line width=0.7pt] (9.91,-1.37) -- (11.55,-1.37);
-\node[lbl, anchor=south, text width=1.45cm, text=teal] at (10.66,-0.90)
-  {\hdi{write and audit the prompt}};
-
-\draw[ar, draw=rose, line width=0.7pt] (9.91,-2.38) -- (11.55,-2.38);
-\node[lbl, anchor=north, text width=1.45cm, text=rose] at (10.70,-2.48)
-  {\hdi{pin as the reference}};
-
+% The two arrows never cross, and no arrow runs from the module to the prompt.
+\draw[flow] (docs.east) -- (docs.east -| input.west)
+  node[lbl, midway, above=2pt, text width=1.10cm] {write the prompt};
+\draw[flow] (mod.east) -- (mod.east -| hide.west)
+  node[lbl, midway, below=2pt, text width=1.10cm] {pin the reference};
 \end{tikzpicture}
 \end{document}

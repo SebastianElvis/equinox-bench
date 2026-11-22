@@ -15,13 +15,14 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
+import subprocess
 from typing import Any
 
 import matplotlib
 
 matplotlib.use("pdf")
 
-from matplotlib import pyplot as plt  # noqa: E402
+from matplotlib import font_manager, pyplot as plt  # noqa: E402
 from matplotlib.colors import ListedColormap  # noqa: E402
 from matplotlib.patches import Patch, Rectangle  # noqa: E402
 from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
@@ -73,7 +74,12 @@ DRAFT_CLAUDE_SOURCES = {
 #: categorical, so the offset displaces no value.
 ROW_DODGE = 0.17
 
+#: The blue figure theme of Figure 1: a navy ink, a pale rule, and a neutral
+#: range fill. `docs/assets/figure-style.tex` defines the same ink.
+INK = "#1B2A41"
+RULE_COLOR = "#D9D9D6"
 RANGE_COLOR = "#C4C4C0"
+FIRA_FACES = ("FiraSans-Regular.otf", "FiraSans-Bold.otf", "FiraMono-Regular.otf")
 
 #: Every panel is saved at the width that the paper includes it at, so LaTeX
 #: scales no figure and one type size means the same thing in all of them.
@@ -82,28 +88,44 @@ RANGE_COLOR = "#C4C4C0"
 PANEL_WIDTH = 3.04
 
 #: Every figure uses one type face, one ink, one rule weight, and one size for
-#: each role: an axis label, a tick label, and an in-figure note. STIX carries
-#: the metrics of the Times face that the paper body uses.
+#: each role: an axis label, a tick label, and an in-figure note. Fira Sans is
+#: the face of Figure 1, so a chart and a diagram share one type face.
 FIGURE_STYLE = {
-    "font.family": "serif",
-    "font.serif": ["STIXGeneral", "Times New Roman", "DejaVu Serif"],
-    "mathtext.fontset": "stix",
+    "font.family": "Fira Sans",
+    "font.monospace": ["Fira Mono"],
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Fira Sans",
+    "mathtext.default": "regular",
     "font.size": 7,
     "axes.labelsize": 8,
     "xtick.labelsize": 7,
     "ytick.labelsize": 7,
     "legend.fontsize": 7,
-    "axes.labelcolor": "#55554F",
+    "text.color": INK,
+    "axes.labelcolor": INK,
     "axes.edgecolor": "#A0A09B",
     "axes.linewidth": 0.5,
-    "xtick.color": "#55554F",
-    "ytick.color": "#55554F",
+    "xtick.color": INK,
+    "ytick.color": INK,
     "pdf.fonttype": 42,
 }
 
 
+def _use_style() -> None:
+    """Load the Fira faces that TeX Live ships, then apply the figure style."""
+
+    for name in FIRA_FACES:
+        path = subprocess.run(
+            ["kpsewhich", name], capture_output=True, text=True, check=False
+        ).stdout.strip()
+        if not path:
+            raise RuntimeError(f"kpsewhich cannot find {name}; install TeX Live fira")
+        font_manager.fontManager.addfont(path)
+    plt.rcParams.update(FIGURE_STYLE)
+
+
 def _apply_style(axis: Any) -> None:
-    axis.grid(color="#D9D9D6", linewidth=0.5)
+    axis.grid(color=RULE_COLOR, linewidth=0.5)
     axis.set_axisbelow(True)
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
@@ -435,9 +457,9 @@ def render_effectiveness(
 ) -> None:
     """Write the one-column effectiveness and efficiency figure."""
 
-    plt.rcParams.update(FIGURE_STYLE)
+    _use_style()
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
-    figure.subplots_adjust(left=0.18, right=0.97, bottom=0.215, top=0.97)
+    figure.subplots_adjust(left=0.20, right=0.97, bottom=0.215, top=0.97)
 
     x_values = [point.solve_rate_percent for point in points]
     y_values = [point.successful_runs_per_million_tokens for point in points]
@@ -457,7 +479,7 @@ def render_effectiveness(
     axis.set_xlabel(
         f"Pass@{points[0].reported_k} over {points[0].task_count} planned tasks"
     )
-    axis.set_ylabel("Equivalence passes per $10^6$ tokens")
+    axis.set_ylabel("Equivalence passes\nper $10^6$ tokens")
 
     for point in points:
         color, marker = AGENT_STYLES[point.name]
@@ -475,7 +497,7 @@ def render_effectiveness(
     axis.legend(
         loc="upper left",
         frameon=False,
-        fontsize=5.2,
+        fontsize=6.2,
         handlelength=1.0,
         handletextpad=0.3,
         borderaxespad=0.3,
@@ -551,7 +573,7 @@ def render_overlap(
     if not columns:
         raise ValueError("expected at least one passed task")
 
-    plt.rcParams.update(FIGURE_STYLE)
+    _use_style()
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
     figure.subplots_adjust(left=0.45, right=0.985, bottom=0.185, top=0.95)
 
@@ -581,7 +603,7 @@ def render_overlap(
             [position] * len(missed),
             s=3,
             marker=".",
-            color="#D9D9D6",
+            color=RULE_COLOR,
             zorder=2,
         )
         axis.scatter(
@@ -603,7 +625,7 @@ def render_overlap(
             columns[start].passers
         ):
             if start:
-                axis.axvline(start - 0.5, color="#D9D9D6", linewidth=0.5, zorder=1)
+                axis.axvline(start - 0.5, color=RULE_COLOR, linewidth=0.5, zorder=1)
             ticks.append((start + index - 1) / 2)
             labels.append(str(len(columns[start].passers)))
             start = index
@@ -613,14 +635,12 @@ def render_overlap(
     axis.set_yticks(range(len(rows)))
     axis.set_yticklabels(
         [
-            f"{AGENT_LABELS[name].replace(' + ', ' +\n')} "
+            f"{AGENT_LABELS[name]} "
             f"({sum(name in column.passers for column in columns)})"
             for name in reversed(rows)
         ],
-        family="monospace",
-        fontsize=6,
     )
-    axis.set_xlim(-0.8, len(columns) - 0.2)
+    axis.set_xlim(-0.8, len(columns) + 1.5)
     axis.set_ylim(-0.6, len(rows) - 0.4)
     _apply_style(axis)
     axis.grid(visible=False)
@@ -634,9 +654,9 @@ def render_families(
 ) -> None:
     """Write the one-column protocol-family figure."""
 
-    plt.rcParams.update(FIGURE_STYLE)
+    _use_style()
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.45))
-    figure.subplots_adjust(left=0.455, right=0.97, bottom=0.185, top=0.97)
+    figure.subplots_adjust(left=0.475, right=0.97, bottom=0.185, top=0.97)
 
     positions = list(range(len(rows)))
     models = [name for name in AGENT_STYLES if name in rows[0].groups_by_model]
@@ -775,7 +795,7 @@ def render_check_survival(
 
     if not series:
         raise ValueError("expected at least one check-survival series")
-    plt.rcParams.update(FIGURE_STYLE)
+    _use_style()
     figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.10))
     figure.subplots_adjust(left=0.17, right=0.98, bottom=0.25, top=0.78)
     positions = list(range(len(CHECK_SURVIVAL_LABELS)))
@@ -833,7 +853,7 @@ def render_repeat_robustness(
 
     if not series:
         raise ValueError("expected at least one robustness series")
-    plt.rcParams.update(FIGURE_STYLE)
+    _use_style()
     figure, axes = plt.subplots(1, 2, figsize=(5.50, 1.95))
     figure.subplots_adjust(
         left=0.22, right=0.985, bottom=0.27, top=0.72, wspace=0.55
@@ -841,7 +861,7 @@ def render_repeat_robustness(
     multiplicity_axis, stable_axis = axes
     positions = list(reversed(range(len(series))))
     left = [0] * len(series)
-    segment_colors = ("#D9D9D6", "#9ECAE1", "#4292C6", "#08519C")
+    segment_colors = (RULE_COLOR, "#9ECAE1", "#4292C6", "#08519C")
     for passes in range(4):
         values = [record.multiplicity[passes] for record in series]
         multiplicity_axis.barh(
@@ -854,7 +874,7 @@ def render_repeat_robustness(
         )
         left = [start + value for start, value in zip(left, values)]
     multiplicity_axis.set_yticks(
-        positions, [AGENT_LABELS[record.name] for record in series], family="monospace"
+        positions, [AGENT_LABELS[record.name] for record in series]
     )
     multiplicity_axis.set_xlabel("Agent–task groups")
     multiplicity_axis.set_title(
@@ -913,7 +933,7 @@ class RQ3FigureData:
 
 #: The outcome classes, from the least progress to a pass, with the color and
 #: the reader-facing label of each one. The darkest color marks a pass, so a
-#: reader sees at once that no execution passes.
+#: reader finds each pass at once.
 RQ3_OUTCOME_STYLES = (
     ("invalid submission", "#BDBDBD", "Invalid package"),
     ("evaluator error", "#969696", "Evaluator error"),
@@ -968,7 +988,7 @@ def _plain_bar_axis(axis: Any) -> None:
 def render_rq3(data: RQ3FigureData, output: Path) -> None:
     """Show the outcome of every execution of every RQ3 task."""
 
-    plt.rcParams.update(FIGURE_STYLE)
+    _use_style()
     attempts = len(data.outcomes[0])
     figure, axis = plt.subplots(figsize=(5.50, 2.55))
     figure.subplots_adjust(left=0.34, right=0.99, bottom=0.34, top=0.99)
@@ -1011,7 +1031,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
         ],
         loc="upper left",
         bbox_to_anchor=(0.0, -0.22),
-        ncol=3,
+        ncol=4,
         frameon=False,
         handlelength=1.1,
         handleheight=0.9,
