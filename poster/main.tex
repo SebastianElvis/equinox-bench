@@ -208,9 +208,6 @@ over the observable variables, at one finite scope}
 \rowbar{Codex + GPT-5.6 Terra}{\TerraPassAtOne}{line}
 \rowbar{Claude Code + Sonnet 5}{\SonnetPassAtOne}{line}
 \rowbar{OpenCode + GLM-5.3}{\GLMPassAtOne}{line}
-\vspace{0.2cm}
-Task by task, Opus 5 and Sol beat the other three agents on \textbf{\StrongOtherWins{} tasks} and lose on \StrongOtherLosses.
-They are also the two top lines in the Finding 1 chart.
 \begin{card}
 \textbf{The model matters inside one harness.} The same harness gains \textbf{+\fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)}} points with Opus 5 over Sonnet 5, and \textbf{+\fpeval{round(\SolPassAtOne-\TerraPassAtOne,1)}} points with Sol over Terra.
 \end{card}
@@ -236,9 +233,7 @@ Three attempts add \textbf{\GainMin{} to \GainMax{} points}. But \ConfirmationRu
 \vfill
 \kicker{Finding 4}
 \begin{panel}{Agents stop as soon as TLC passes}
-Of the \BehaviorDisagreements{} outputs that execute but have the wrong behaviour:\par\vspace{0.3cm}
-\statbar{the agent itself submits}{\SelfStoppedBehaviorFailures}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
-\statbar{the task is one that the same agent solves in another attempt}{\SolvedElsewhereBehaviorSelfStopped}{\SolvedElsewhereBehaviorSelfStopped/\BehaviorDisagreements}{line}
+\statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} outputs with wrong behaviour}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
 \centering\includegraphics[width=\linewidth]{../paper/figures/failure-endings.pdf}\par
 \raggedright
 \begin{points}
