@@ -124,3 +124,20 @@ def phi_coefficient(
     for margin in margins:
         denominator *= margin
     return numerator / sqrt(denominator)
+
+
+def sign_test(wins: int, losses: int) -> float:
+    """Report the exact two-sided sign-test p-value for paired outcomes.
+
+    A paired comparison of two agents counts the tasks where each agent has
+    the higher pass rate and drops ties. Under the null hypothesis, each
+    untied task favours either agent with probability one half.
+    """
+
+    if wins < 0 or losses < 0:
+        raise ValueError("wins and losses must be nonnegative")
+    trials = wins + losses
+    if trials == 0:
+        return 1.0
+    tail = sum(comb(trials, k) for k in range(min(wins, losses) + 1))
+    return min(1.0, 2 * tail / 2**trials)

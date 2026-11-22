@@ -4,7 +4,8 @@
 
 MAIN := main
 LATEXMK_FLAGS := -pdf -interaction=nonstopmode -halt-on-error
-EFFECTIVENESS_FIGURE := figures/effectiveness-efficiency.pdf
+EFFECTIVENESS_FIGURE := figures/agent-pass-rates.pdf
+FAILURE_FIGURE := figures/failure-endings.pdf
 CHECK_FIGURE := figures/check-survival.pdf
 FAMILY_FIGURE := figures/protocol-families.pdf
 OVERLAP_FIGURE := figures/task-overlap.pdf
@@ -51,7 +52,7 @@ watch: figures tables $(RESULT_MACROS)
 DATASET_FIGURE_COPY := figures/dataset-pipeline.pdf
 EVALUATION_FIGURE_COPY := figures/evaluation-flow.pdf
 
-figures: $(EFFECTIVENESS_FIGURE) $(CHECK_FIGURE) $(FAMILY_FIGURE) \
+figures: $(EFFECTIVENESS_FIGURE) $(FAILURE_FIGURE) $(CHECK_FIGURE) $(FAMILY_FIGURE) \
 	$(OVERLAP_FIGURE) $(RQ3_FIGURE) $(DATASET_FIGURE_COPY) \
 	$(EVALUATION_FIGURE_COPY)
 
@@ -80,6 +81,12 @@ $(EFFECTIVENESS_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 		--runs $(RUN_RECORD) \
 		--supplemental-runs $(GLM_RUN_RECORD) \
 		--output $(EFFECTIVENESS_FIGURE)
+
+$(FAILURE_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
+	uv run --extra paper tlaanalysis figure-failure-endings \
+		--runs $(RUN_RECORD) \
+		--supplemental-runs $(GLM_RUN_RECORD) \
+		--output $(FAILURE_FIGURE)
 
 $(CHECK_FIGURE): $(ANALYSIS) $(RUN_RECORD) $(GLM_RUN_RECORD)
 	uv run --extra paper tlaanalysis figure-check-survival \

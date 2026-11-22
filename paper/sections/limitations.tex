@@ -16,34 +16,18 @@ The positive controls test the evaluator with rewritten sources.
 They do not establish that the prompt alone determines that submission.
 The observable-encoding check reports missing alias names, string values, and record fields.
 It does not prove that the prompt determines every transition.
-The failure review finds confirmed defects, but it provides no complete blinded classification of the remaining failures.
+The failure review provides no complete blinded classification of the remaining failures.
 Agent explanations and repeated failures do not close this gap.
 Independent experts who read only the public inputs can test whether they can reconstruct the required behaviour.
 The paper therefore reports outcomes under a fixed criterion and makes no claim that the remaining failures establish a capability limit.
 
-\paragraph{Prompt revision and rescoring.}
-Checks of observable encodings, value shapes, transitions, and source identifiers found prompt defects, so we revised the prompts of \EncodingRevisedPrompts{} tasks.
-Every agent made new attempts on these tasks.
-The supporting repeated-attempt experiment selects its tasks from the revised Sol baseline.
-The evaluator images with the label binding score every attempt again.
+\paragraph{Generation history.}
+Curators audited the prompts after a first generation run and revised the prompts of \EncodingRevisedPrompts{} tasks before release.
+Every agent made new attempts on these tasks with later versions of Codex, Claude Code, and OpenCode.
+The attempts on the other tasks come from the first run.
+The current evaluator images score every attempt again.
 On the 37 tasks with unchanged prompts, these images change 30 of 555 verdicts for the same submissions.
-Of these, 29 change from fail to pass, because the spelling of a label no longer fails a submission.
-One changes from pass to fail, and an earlier evaluator repair, not the label binding, causes that change.
-The positive and negative control verdicts do not change.
-A second evaluator repair removes the model checker state files between the two behaviour comparisons.
-Without it, five attempts filled the temporary space of the scoring container, and the repaired image scores these attempts again.
-The new attempts use later versions of Codex, Claude Code, and OpenCode.
-The two sets of attempts also differ in agent software.
-Earlier staged interfaces also include schema, prompt-version, and configuration metadata.
-Their observable names, signatures, and configuration files match the current contract.
-Three task adapters also lacked finite bounds that their pinned sources already define.
-We apply these source-defined bounds and generate new attempts for the affected tasks.
-Twelve prompts also exposed protocol names, source project names, or a citation.
-We remove these identifiers before the new attempts.
-Three public configurations also named hidden modules.
-We remove these names before the new attempts.
-The revised campaign records higher success.
-The submitted failure rates do not measure agent capability alone.
+The two sets of attempts therefore differ in agent software.
 
 \paragraph{Dataset and association scope.}
 Every source is public, so the benchmark cannot establish that a model did not see a reference during training.

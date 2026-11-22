@@ -2,27 +2,24 @@
 \label{sec:discussion}
 
 EQUINOX evaluates natural-language-to-TLA+ formalisation by bounded trace equivalence with a hidden published specification.
+We draw three takeaways.
 
-\paragraph{The acceptance criterion defines the result.}
-An equivalence pass establishes agreement with the reference at the declared finite scope.
-Execution alone cannot establish that agreement.
-The criterion remains useful when agents solve most tasks: it states what each success means and exposes disagreements that execution misses.
-It does not establish unbounded correctness or agreement with every reasonable interpretation of a prompt.
+\paragraph{Execution is necessary but not sufficient for successful formalisation.}
+Execution checks accept \BuildBehaviorGap{} percentage points more attempts than bounded trace equivalence.
+A benchmark or training loop that stops after execution therefore rewards specifications of a different protocol.
+An equivalence pass establishes agreement with the reference at the declared finite scope, not unbounded correctness.
 
-\paragraph{The agents show substantial success.}
-Every tested agent solves most tasks at pass@3.
-At least one agent solves \UnionPassTasks{} of \TaskCount{} tasks.
-These results support further use of agents for protocol formalisation under an explicit observable contract.
-They do not remove the need to check each output against the intended design.
+\paragraph{Stronger agents solve more tasks.}
+Claude Code + Opus 5 and Codex + GPT-5.6 Sol pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents.
+The model changes the result even when the harness stays the same, so protocol formalisation depends heavily on model capability.
+No agent solves \NeverPassTasks{} tasks, but \NeverBuildTasks{} of them fail the package check in every attempt, so they do not show a modelling limit.
 
-\paragraph{Failure attribution needs independent evidence.}
-The prompt repairs show that benchmark defects can depress the measured result.
-Repeated failures and agent explanations cannot exclude this cause.
-A stronger study needs independent experts who read only the public inputs, followed by a blinded review of disputed requirements and counterexamples.
-The review must distinguish an explicit requirement violation, a prompt omission, an evaluator defect, and an unresolved case.
-The current study provides no complete classification of this kind.
+\paragraph{Agents accept an executable output too early.}
+\SelfStoppedBehaviorFailures{} of the \BehaviorDisagreements{} outputs that run but fail a behaviour check end when the agent itself submits them.
+The agents check their outputs with TLC, which shows execution but not agreement with the described protocol.
 
-\paragraph{Complete calibration before stronger capability claims.}
-Future work must obtain decided positive and negative controls for every scored task.
-A controlled repair comparison must hold the prompt, agent software, or evaluator fixed when it tests the effect of another component.
-Larger finite scopes and liveness checks can then extend what a pass establishes.
+\paragraph{Implications for formalisation benchmarks and training.}
+A benchmark or a training loop that rewards execution rewards specifications of a different protocol.
+Bounded trace equivalence gives the missing signal: it tells whether an output omits required behaviour or admits extra behaviour.
+Agents also need feedback beyond TLC during generation, such as tests of diagnostic variants.
+Behavioural agreement, not execution, therefore remains the open challenge for AI agents that formalise protocols.

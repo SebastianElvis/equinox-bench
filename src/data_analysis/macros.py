@@ -19,7 +19,11 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Callable
 
-from tla_agent_bench.report.statistics import phi_coefficient, wilson_interval
+from tla_agent_bench.report.statistics import (
+    phi_coefficient,
+    sign_test,
+    wilson_interval,
+)
 
 from .families import protocol_families
 from .outcomes import five_check_pass
@@ -35,6 +39,14 @@ MODELS = {
     **PRIMARY_MODELS,
     "zai-coding-plan/glm-5.3": "GLM",
 }
+
+#: The paper compares the two strongest agents with the other three, and the
+#: two strongest agents with each other. Each side pools its agents' attempts.
+AGENT_COMPARISONS = (
+    ("StrongOther", ("claude-opus-5", "gpt-5.6-sol"),
+     ("claude-sonnet-5", "gpt-5.6-terra", "zai-coding-plan/glm-5.3")),
+    ("OpusSol", ("claude-opus-5",), ("gpt-5.6-sol",)),
+)
 
 CHECK_ORDER = (
     ("package_build", "Build"),
@@ -317,6 +329,26 @@ def _official_pass(record: dict[str, Any]) -> bool:
     """Return the five-check outcome that the revised paper reports."""
 
     return five_check_pass(record)
+
+
+def _group_key(row: dict[str, Any]) -> tuple[str, str]:
+    """Return the agent--task key of one run, as `_attempt_groups` builds it."""
+
+    return (str(row.get("model")), str(row.get("task")))
+
+
+def _format_p(value: float) -> str:
+    """Print a p-value relation, such as `=0.0052` or `<0.001`, in math mode."""
+
+    return r"$<0.001$" if value < 0.001 else f"$={value:.2g}$"
+
+
+def _format_rate(rows: list[dict[str, Any]]) -> str:
+    """Print the pass share of process rows as a percentage."""
+
+    if not rows:
+        raise ValueError("a process rate needs at least one run")
+    return f"{100 * sum(row.get('outcome') == 'passed' for row in rows) / len(rows):.1f}"
 
 
 def _attempt_groups(
@@ -687,6 +719,12 @@ def generate(
     completed_generations = sum(
         row.get("termination") == "completed" for row in run_rows
     )
+    mixed_groups = {
+        key
+        for key, group in campaign_groups.items()
+        if any(_official_pass(row) for row in group)
+        and not all(_official_pass(row) for row in group)
+    }
     hard_limit_runs = sum(
         row.get("termination") in GENERATION_LIMIT_TERMINATIONS
         for row in run_rows
@@ -702,6 +740,15 @@ def generate(
         and all(
             _gate_passes(row, check)
             for check in ("package_build", "execution", "multiple_state")
+        )
+    ]
+    solved_elsewhere_behavior = [
+        row
+        for row in completed_behavior_rows
+        if _group_key(row) in mixed_groups
+        and not (
+            _gate_passes(row, "required_behavior")
+            and _gate_passes(row, "extra_behavior")
         )
     ]
     behavior_both_mismatch = sum(
@@ -1093,6 +1140,54 @@ def generate(
         _macro("FailedMedianTokens", _format_number(fail_tokens)),
         _macro("FailedPassedTokenRatio", f"{fail_tokens / pass_tokens:.1f}"),
         _macro("CompletedGenerationRuns", completed_generations),
+        # An attempt that ends without a generation limit is one where the
+        # agent itself decided to submit.
+        _macro("FailedRuns", len(failed_rows)),
+        # A failure in a group where the same agent also passes the task shows
+        # that the prompt lets this agent reach the reference behaviour.
+        _macro("MixedOutcomeGroups", len(mixed_groups)),
+        _macro(
+            "SolvedElsewhereFailures",
+            sum(_group_key(row) in mixed_groups for row in failed_rows),
+        ),
+        _macro(
+            "SolvedElsewhereBehaviorFailures",
+            len(solved_elsewhere_behavior),
+        ),
+        _macro(
+            "SolvedElsewhereBehaviorSelfStopped",
+            sum(
+                row.get("termination") == "completed"
+                for row in solved_elsewhere_behavior
+            ),
+        ),
+        _macro(
+            "SelfStoppedFailures",
+            sum(row.get("termination") == "completed" for row in failed_rows),
+        ),
+        _macro(
+            "SelfStoppedBehaviorFailures",
+            sum(
+                row.get("termination") == "completed"
+                and not (
+                    _gate_passes(row, "required_behavior")
+                    and _gate_passes(row, "extra_behavior")
+                )
+                for row in completed_behavior_rows
+            ),
+        ),
+        _macro(
+            "DiagnosticVariantPassRate",
+            _format_rate(
+                [row for row in process_rows if row.get("diagnostic_variant_commands", 0) > 0]
+            ),
+        ),
+        _macro(
+            "NoDiagnosticVariantPassRate",
+            _format_rate(
+                [row for row in process_rows if row.get("diagnostic_variant_commands", 0) == 0]
+            ),
+        ),
         _macro("HardLimitRuns", hard_limit_runs),
         _macro("BehaviorVerdictFailures", behavior_verdict_failures),
         _macro("BehaviorBothMismatch", behavior_both_mismatch),
@@ -1219,6 +1314,19 @@ def generate(
         _macro("AlwaysPassTasks", always_pass),
         _macro("MixedOutcomeTasks", mixed),
         _macro("NeverPassTasks", never_pass),
+        # A task where no attempt of any agent passes G1 has an unresolved
+        # interface contract. The paper keeps it apart from modelling failures.
+        _macro(
+            "NeverBuildTasks",
+            len(
+                {key[1] for key in campaign_groups}
+                - {
+                    key[1]
+                    for key, group in campaign_groups.items()
+                    if any(_passes_through(row, 1) for row in group)
+                }
+            ),
+        ),
         _macro("UnionPassTasks", task_count - never_pass),
         _macro("TasksSolvedByZeroAgents", task_multiplicity[0]),
         _macro("TasksSolvedByOneAgent", task_multiplicity[1]),
@@ -1490,6 +1598,12 @@ def generate(
                     f"{prefix}PassAtK",
                     f"{100 * model_solved / len(model_task_rates):.1f}",
                 ),
+                # Every group holds k attempts, so the pass share of all
+                # planned attempts is the unbiased pass@1 estimate.
+                _macro(
+                    f"{prefix}PassAtOne",
+                    f"{100 * model_passes / len(model_rows):.1f}",
+                ),
                 _macro(f"{prefix}PassAtKLow", f"{100 * model_interval[0]:.1f}"),
                 _macro(f"{prefix}PassAtKHigh", f"{100 * model_interval[1]:.1f}"),
                 _macro(f"{prefix}Efficiency", f"{model_efficiency:.2f}"),
@@ -1522,6 +1636,45 @@ def generate(
             raise ValueError(
                 f"the semantic pass count and five-check survival disagree for {model}"
             )
+
+    # Each comparison pools the attempts of each side for every task, then
+    # applies a sign test over the tasks where the two sides differ.
+    for name, first, second in AGENT_COMPARISONS:
+        def side_rate(models: tuple[str, ...], task: str) -> float:
+            groups = [campaign_groups[(model, task)] for model in models]
+            return sum(
+                _official_pass(row) for group in groups for row in group
+            ) / sum(len(group) for group in groups)
+
+        tasks = sorted({task for _, task in campaign_groups})
+        first_rates = {task: side_rate(first, task) for task in tasks}
+        second_rates = {task: side_rate(second, task) for task in tasks}
+        wins = sum(first_rates[task] > second_rates[task] for task in tasks)
+        losses = sum(first_rates[task] < second_rates[task] for task in tasks)
+        lines.extend(
+            [
+                _macro(f"{name}Wins", wins),
+                _macro(f"{name}Losses", losses),
+                _macro(f"{name}SignP", _format_p(sign_test(wins, losses))),
+                _macro(
+                    f"{name}FirstPassAtOne",
+                    f"{100 * sum(first_rates.values()) / len(tasks):.1f}",
+                ),
+                _macro(
+                    f"{name}SecondPassAtOne",
+                    f"{100 * sum(second_rates.values()) / len(tasks):.1f}",
+                ),
+                _macro(
+                    f"{name}OnlyFirst",
+                    sum(first_rates[t] > 0 and second_rates[t] == 0 for t in tasks),
+                ),
+                _macro(
+                    f"{name}OnlySecond",
+                    sum(first_rates[t] == 0 and second_rates[t] > 0 for t in tasks),
+                ),
+            ]
+        )
+
 
     for passes in range(4):
         lines.append(

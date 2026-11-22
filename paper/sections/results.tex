@@ -5,87 +5,89 @@ The public records include all \CampaignRuns{} planned attempts from the five ag
 The attempt-level analysis includes \EligibleRuns{} eligible attempts.
 Of these attempts, package validation rejects \InvalidSubmissions{} submissions, and \OfficialPasses{} record an equivalence pass.
 
-\subsubsection{RQ1 (Agent performance)}
+\subsubsection{Execution is necessary but not sufficient}
 \label{sec:results-effectiveness}
 
-\textbf{The agents solve most tasks at pass@3.}
-Figure~\ref{fig:rq1} reports pass@3 and attempt-level check survival for all five agents.
+\textbf{No agent solves every task at pass@3.}
+Figure~\ref{fig:agent-pass-rates} reports pass@1 and pass@3 for all five agents.
 
-\input{figures/rq1-results}
-
-Codex + GPT-5.6 Sol solves \SolSolved{} of \TaskCount{} task groups (\SolPassAtK\%).
-Codex + GPT-5.6 Terra solves \TerraSolved{} (\TerraPassAtK\%).
-Claude Code + Opus 5 solves \OpusSolved{} (\OpusPassAtK\%).
-Claude Code + Sonnet 5 solves \SonnetSolved{} (\SonnetPassAtK\%).
-OpenCode + GLM-5.3 solves \GLMSolved{} (\GLMPassAtK\%).
-Claude Code + Opus 5 has the highest observed pass@3.
-The five 95\% Wilson intervals overlap (Table~\ref{tab:pass3}).
-We report descriptive rates and run no significance test between agents.
-Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent.
-The analysis includes \TotalTokens{} recorded tokens, and Appendix~\ref{sec:appendix-rq1} gives the values.
-
-\textbf{The agents solve overlapping task sets.}
-At least one agent solves \UnionPassTasks{} distinct tasks, and all five agents solve \TasksSolvedByFiveAgents{}.
-No agent solves the other \NeverPassTasks{} tasks within its three attempts.
-Appendix~\ref{sec:appendix-rq2} reports solved-set overlap and task characteristics.
-These shared outcomes do not establish a common cause of failure.
-
-\textbf{RQ1 answer.}
-Each agent solves most benchmark tasks at pass@3.
-The rates range from \TerraPassAtK\% to \OpusPassAtK\% under the declared finite criterion.
-
-\subsubsection{RQ2 (Acceptance criterion)}
-\label{sec:results-checks}
+Claude Code + Opus 5 has the highest observed pass@1 (\OpusPassAtOne\%) and pass@3 (\OpusPassAtK\%).
+OpenCode + GLM-5.3 has the lowest pass@1 (\GLMPassAtOne\%), and Codex + GPT-5.6 Terra has the lowest pass@3 (\TerraPassAtK\%).
+Table~\ref{tab:pass3} gives the values and 95\% Wilson intervals for every agent.
 
 \textbf{Execution does not establish equivalence.}
+Figure~\ref{fig:rq1} reports check survival for all five agents.
 G1 accepts \BuildSurvivors{} attempts.
 G2 and G3 accept \MultipleStateSurvivors{} executable, nontrivial outputs.
 G3 rejects \MultipleStateFailures{} attempts: every output that runs already reaches two or more states.
 Both behaviour checks pass for \EquivalencePasses{} attempts.
 Among the attempts that pass G1--G3, \BidirectionalMismatch{} fail both behaviour checks.
 Another \ExtraBehaviorOnly{} fail only the no-extra-behaviour check, and \RequiredBehaviorOnly{} fail only the required-behaviour check.
-These counts include resource limits.
+If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismatch{} attempts would fail both.
 Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
-The \OneDirectionOnly{} outputs that fail exactly one direction show that the two checks produce different decisions.
-Neither the failed direction nor a failure in both directions identifies the cause.
+These counts include resource limits.
+
+\input{figures/rq1-results}
 
 \textbf{Controls support the checks within incomplete coverage.}
+\label{sec:results-checks}
 Both behaviour checks accept all \PositiveControlsAssessed{} decided positive controls out of \PositiveControlsBuilt{}.
 At least one behaviour check rejects each of the \NegativeControlsDecided{} decided negative controls out of \NegativeControls{}.
 The calibration gives no comparison verdict for \PositiveControlsNoVerdict{} positive and \NegativeControlsNoVerdict{} negative controls.
-These controls test G4 and G5 directly with TLC, not the complete Docker submission pipeline.
-They test agreement with the reference, not whether the prompt determines that reference.
 
-\textbf{RQ2 answer.}
-Execution alone accepts \BehaviorDisagreements{} outputs that fail at least one behaviour check.
-This difference supports a separate behaviour criterion, but it does not count proven agent errors.
-The decided controls support the implementation within their reported coverage.
+\subsubsection{Stronger agents solve more tasks}
+\label{sec:results-protocols}
 
-\subsubsection{RQ3 (Prompt sufficiency)}
+\input{figures/rq2-results}
+
+\textbf{Two agents outperform the other three.}
+Claude Code + Opus 5 and Codex + GPT-5.6 Sol together pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents.
+Task by task, the two agents have the higher pass@1 on \StrongOtherWins{} tasks and the lower pass@1 on \StrongOtherLosses{} ($p$\StrongOtherSignP).
+They solve \StrongOtherOnlyFirst{} tasks that no other agent solves, and the other agents solve \StrongOtherOnlySecond{} tasks that these two never solve.
+Claude Code + Opus 5 and Codex + GPT-5.6 Sol do not differ from each other ($p$\OpusSolSignP).
+Within one harness, the model alone changes pass@1 from \SonnetPassAtOne\% to \OpusPassAtOne\% in Claude Code and from \TerraPassAtOne\% to \SolPassAtOne\% in Codex.
+Protocol formalisation therefore depends heavily on model capability.
+
+\textbf{Success concentrates on a shared subset of tasks.}
+Figure~\ref{fig:task-overlap} shows task-level success overlap.
+At least one agent solves \UnionPassTasks{} distinct tasks, and no agent solves \NeverPassTasks{} tasks.
+All five agents solve \TasksSolvedByFiveAgents{} tasks.
+
+
+\textbf{Most never-solved tasks fail the package check, not a behaviour check.}
+In \NeverBuildTasks{} of the \NeverPassTasks{} never-solved tasks, every attempt of every agent fails G1, so no output reaches a behaviour check.
+A failure this uniform suggests an interface contract defect.
+We therefore treat these tasks as unresolved, not as evidence of a modelling limit.
+Appendix~\ref{sec:never-solved} traces each of the other \the\numexpr\NeverPassTasks-\NeverBuildTasks\relax{} tasks to a prompt or evaluator defect.
+
+\textbf{Potential contamination.}
+Public sources create a risk of training-data contamination.
+Pooled pass@3 is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources.
+Tasks from the example repository therefore do not score higher.
+This comparison does not show whether a model saw a specific source.
+
+\subsubsection{Agents accept an executable output too early}
 \label{sec:results-rq3}
 
-\textbf{Prompt review finds defects that affect evaluation.}
-The review identifies missing encodings, value shapes, guards, state updates, and contradictory transition descriptions.
-These findings lead us to revise \EncodingRevisedPrompts{} prompts and generate new attempts with every agent.
-For example, one earlier prompt leaves open whether a relation uses ordered pairs or nested functions.
-The revised prompt states the tuple domain (Appendix~\ref{sec:prompt-evidence}).
-The encoding check enumerates \EncodingEnumeratedTasks{} tasks and uses source-text checks for the other \EncodingSourceTextTasks{}.
-This check finds missing names and values, but it does not establish transition completeness.
+\textbf{The agents stop on their own when their output runs.}
+Figure~\ref{fig:failure-endings} shows how the failed attempts of each agent end.
+\SelfStoppedFailures{} of the \FailedRuns{} failed attempts end before a generation limit, so the agent itself submits the failed output.
+Of the \BehaviorDisagreements{} outputs that run but fail a behaviour check, \SelfStoppedBehaviorFailures{} end in the same way.
+Every attempt with a complete process trace runs TLC on its own output.
+Outputs that fail a behaviour check use as many TLC calls as passing outputs, with a median of \BehaviorFailureMedianTlcCalls{} against \AllCheckMedianTlcCalls{}.
+TLC shows the agent that its specification runs, but it cannot show a missing or extra transition relative to the described protocol.
+Attempts that run probe, stress, or negative variants pass more often (\DiagnosticVariantPassRate\% against \NoDiagnosticVariantPassRate\% for four agents), but this association does not show a cause.
 
-\textbf{The revised success rate does not isolate one repair.}
-The revised campaign records higher success, but it also changes evaluator and agent software.
-The comparison on 37 unchanged prompts scores the same 555 submissions again.
-It changes 29 verdicts from fail to pass and one from pass to fail (Appendix~\ref{sec:limitations}).
-A passing submission demonstrates success on one task under the criterion.
-It does not prove that every reasonable reading of the prompt determines the reference.
+\input{figures/failure-endings}
 
-\textbf{Traces and repeated attempts answer narrower questions.}
-A counterexample identifies a disagreement with the reference.
-Attribution also requires the exact prompt requirement, the saved output, and a check for evaluator defects.
-Agent tool feedback can explain a local decision, but it cannot establish that the prompt states every required transition.
-The supporting experiment recovers \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} further attempts (Appendix~\ref{sec:appendix-rq3}).
-The other tasks remain unsolved in that experiment, which does not establish a capability limit.
+\textbf{Agents submit wrong outputs on tasks that they can solve.}
+In \MixedOutcomeGroups{} of \AttemptGroups{} agent--task groups, the same agent passes the task in one attempt and fails it in another.
+These groups cause the gap between pass@1 and pass@3.
+In each such group, the passing attempt shows that the prompt lets the agent reach the reference behaviour.
+Yet \SolvedElsewhereBehaviorFailures{} outputs in these groups run but fail a behaviour check, and the agent itself submits \SolvedElsewhereBehaviorSelfStopped{} of them.
+The task instructions also state that parsing or model checking does not establish behavioural equivalence.
 
-\textbf{RQ3 answer.}
-The audit confirms prompt defects in the earlier tasks.
-The available evidence does not establish prompt sufficiency for every revised task or attribute every remaining failure to the agent.
+\textbf{Repeated attempts rarely solve the failed tasks.}
+Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
+Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
+Figure~\ref{fig:rq3-guidance} in Appendix~\ref{sec:appendix-rq3} shows every confirmation attempt and the check that rejects it.

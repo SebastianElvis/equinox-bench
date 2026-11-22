@@ -12,10 +12,9 @@ from data_analysis.figures import (  # noqa: E402
     CheckSurvivalSeries,
     FULL_AGENT_LABELS,
     parse_check_survival,
-    parse_repeat_robustness,
     render_check_survival,
-    render_repeat_robustness,
 )
+from data_analysis.repeat import parse_repeat_robustness  # noqa: E402
 
 
 def _record() -> dict[str, object]:
@@ -92,7 +91,6 @@ def test_render_check_survival_writes_a_pdf(
     render_check_survival(
         [CheckSurvivalSeries("gpt-5.6-sol", rates)],
         output,
-        draft_claude=True,
     )
 
     assert output.read_bytes().startswith(b"%PDF")
@@ -128,47 +126,9 @@ def test_repeat_robustness_keeps_every_planned_group() -> None:
     assert "claude-opus-5" in {record.name for record in series}
 
 
-def test_render_repeat_robustness_writes_a_pdf(tmp_path: Path) -> None:
-    rows = []
-    for model in AGENT_STYLES:
-        for task in ("task-a", "task-b"):
-            for seed in (1, 2, 3):
-                row = dict(_record()["runs"][0])
-                row["model"] = model
-                row["task"] = task
-                row["seed"] = seed
-                row["official_pass"] = task == "task-a"
-                if task == "task-b":
-                    row["checks"] = {
-                        **row["checks"],
-                        "required_behavior": "behavior_mismatch",
-                    }
-                rows.append(row)
-    output = tmp_path / "repeat-robustness.pdf"
-
-    render_repeat_robustness(
-        parse_repeat_robustness({"runs": rows}),
-        output,
-        draft_claude=True,
-    )
-
-    assert output.read_bytes().startswith(b"%PDF")
-
-
 def test_repeat_robustness_requires_one_task_set() -> None:
     payload = _record()
     payload["runs"][-1]["task"] = "task-b"
 
     with pytest.raises(ValueError, match="three attempts|same task set"):
         parse_repeat_robustness(payload)
-
-
-def test_repeat_robustness_renders_no_zero_pass_groups(tmp_path: Path) -> None:
-    output = tmp_path / "all-pass.pdf"
-
-    render_repeat_robustness(
-        parse_repeat_robustness(_record()),
-        output,
-    )
-
-    assert output.read_bytes().startswith(b"%PDF")

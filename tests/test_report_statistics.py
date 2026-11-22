@@ -73,3 +73,12 @@ def test_wilson_interval_rejects_an_impossible_count() -> None:
         wilson_interval(1, 0)
     with pytest.raises(ValueError):
         wilson_interval(1, 115, confidence=1.0)
+
+
+def test_sign_test_matches_exact_binomial_values() -> None:
+    from tla_agent_bench.report.statistics import sign_test
+
+    assert sign_test(0, 0) == 1.0
+    assert sign_test(5, 5) == 1.0
+    assert abs(sign_test(10, 0) - 2 / 1024) < 1e-12
+    assert abs(sign_test(23, 7) - 0.005222879350185394) < 1e-12

@@ -3,7 +3,7 @@
 This directory stores the public pass@3 evidence for the paper. The tracked
 files support independent analysis without access to a local result workspace.
 
-`pass3-codex/` stores the earlier checkpoint for the two Codex agents.
+`pass3-codex/` keeps the task set of the earlier Codex checkpoint. `dataset/equinox-prompt-audit.yaml` reads it.
 `glm53/` stores the separate OpenCode + GLM-5.3 campaign.
 The files in this directory store the final four-agent campaign.
 The paper combines its run record with the OpenCode + GLM-5.3 run record.

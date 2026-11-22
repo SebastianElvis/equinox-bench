@@ -1,26 +1,14 @@
 \section{Experimental evaluation}
 \label{sec:setup}
 
-This section measures agent performance, compares acceptance checks, and examines the evidence for prompt sufficiency.
-The appendices report task characteristics and a focused repeated-attempt experiment.
+This section evaluates five agents on all \TaskCount{} tasks.
 
-\subsection{Research questions}
+\subsection{Research question}
 
-\paragraph{RQ1 (Agent performance).}
-\emph{How often do current AI agents satisfy the acceptance criterion?}
-Pass@3 measures whether one of three attempts records an equivalence pass.
-We also report token efficiency and overlap between solved task sets.
-
-\paragraph{RQ2 (Acceptance criterion).}
-\emph{What does the behaviour comparison add to execution checks?}
-We compare check survival and the outcomes of the two behaviour directions.
+We ask one question: \emph{How capable are current AI agents at natural-language-to-TLA+ formalisation under semantic evaluation?}
 Positive and negative controls test whether the behaviour checks accept reference behaviour and reject known changes.
 G1--G3 do not reproduce the complete property and mutation procedures of prior benchmarks.
-
-\paragraph{RQ3 (Prompt sufficiency).}
-\emph{What do the prompt audits establish about failure attribution?}
-We examine the prompt audit, confirmed repairs, and the limits of evaluator controls and repeated attempts.
-This analysis uses the recorded repair campaign and does not provide an independent estimate of prompt sufficiency.
+A focused confirmation experiment adds \RQThreeConfirmationAttempts{} attempts per task on \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve, and the evaluator accepts a submission built from the published specification for each of these tasks.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}
@@ -34,16 +22,11 @@ Each agent makes \AttemptsPerTask{} attempts on each of the \TaskCount{} tasks.
 This design gives \CampaignRuns{} planned attempts and \PlannedAttemptGroups{} planned agent--task groups.
 We measure pass@3: a task passes a given check when at least one attempt passes that check.
 The executors do not set a temperature or expose a controlled sampling seed.
-After checks of observable encodings, value shapes, transitions, and source identifiers (Appendix~\ref{sec:appendix-independence}), we revised the prompts of \EncodingRevisedPrompts{} tasks.
-Every agent made new attempts on these tasks.
-The attempts on the other tasks come from the first campaign.
-The evaluator scores every attempt again.
-The new Codex attempts use a later Codex command-line version, because the version that the host had installed could not run shell commands.
+Appendix~\ref{sec:limitations} records the agent software versions of each generation run.
 
 The supporting confirmation experiment uses Codex + GPT-5.6 Sol with \texttt{max} effort.
-It includes all \RQThreeTasks{} remaining zero-pass tasks with a passing positive control in the revised Sol baseline.
+It includes all \RQThreeTasks{} zero-pass tasks with a passing positive control in the Sol baseline.
 The experiment adds \RQThreeConfirmationAttempts{} attempts per task (Appendix~\ref{sec:appendix-rq3}).
-It tests whether outcomes change across attempts, not why the earlier attempts fail.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).
@@ -55,9 +38,10 @@ A response that exceeds the output limit of the model provider also ends the att
 
 \paragraph{Measures.}
 An equivalence pass satisfies all five benchmark checks.
-We report pass@3 separately for each agent.
+We report pass@1 and pass@3 separately for each agent.
+Pass@1 is the share of all planned attempts that record an equivalence pass.
 We pool eligible attempts for the analysis of check survival.
 All point estimates are descriptive statistics for this fixed benchmark.
 We report each pass@3 value with a 95\% Wilson interval over the \TaskCount{} planned task groups.
 The interval states the sampling uncertainty of one rate.
-We run no significance test between agents.
+We compare two groups of agents task by task with an exact two-sided sign test on per-task pass@1.
