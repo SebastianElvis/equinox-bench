@@ -1,6 +1,6 @@
 """Group pass@k task units by the protocol family of the task.
 
-RQ2 asks which protocols the agents fail. Both the macro file and the family
+The paper reports which protocols the agents fail. Both the macro file and the family
 figure read this grouping, so one module owns it and the two cannot disagree.
 """
 

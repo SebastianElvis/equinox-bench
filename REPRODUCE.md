@@ -52,7 +52,7 @@ Run each command from the repository root. Each one writes under `paper/`.
 | Figure: check survival, G1 to G5 | `uv run --extra paper tlaanalysis figure-check-survival --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/check-survival.pdf` | `paper/figures/check-survival.pdf` |
 | Figure: protocol families | `uv run --extra paper tlaanalysis figure-families --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/protocol-families.pdf` | `paper/figures/protocol-families.pdf` |
 | Figure: task overlap | `uv run --extra paper tlaanalysis figure-overlap --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/task-overlap.pdf` | `paper/figures/task-overlap.pdf` |
-| Figure: repeated attempts | `uv run --extra paper tlaanalysis figure-rq3 --results paper/records/rq3-repeat-results.json --output paper/figures/rq3-repeat-results.pdf` | `paper/figures/rq3-repeat-results.pdf` |
+| Figure: repeated attempts | `uv run --extra paper tlaanalysis figure-confirmation --results paper/records/rq3-repeat-results.json --output paper/figures/confirmation.pdf` | `paper/figures/confirmation.pdf` |
 
 The `paper/Makefile` runs all of them:
 

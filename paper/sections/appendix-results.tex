@@ -6,7 +6,7 @@ It reports agent outcomes, acceptance checks, task characteristics, prompt evide
 Every pass@3 rate uses \TaskCount{} planned tasks.
 
 \subsection{Agent performance}
-\label{sec:appendix-rq1}
+\label{sec:appendix-performance}
 
 \paragraph{Agent outcomes.}
 Table~\ref{tab:pass3} gives the attempt counts and the pass@1 and pass@3 results for each agent.
@@ -86,7 +86,7 @@ G1--G5 (equivalence pass) & \SolEquivalencePasses &
 \end{table}
 
 \subsection{Task characteristics}
-\label{sec:appendix-rq2}
+\label{sec:appendix-tasks}
 
 The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
 It contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{} distributed tasks.
@@ -104,12 +104,12 @@ All five agents solve \TasksSolvedByFiveAgents{} tasks.
 \input{figures/overlap}
 
 \paragraph{Success concentration.}
-Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of agents that solve it.
+Table~\ref{tab:tasks-success-multiplicity} counts each task once according to the number of agents that solve it.
 
 \begin{table}[H]
 \centering
 \caption{Tasks by number of solving agents.}
-\label{tab:rq2-success-multiplicity}
+\label{tab:tasks-success-multiplicity}
 \scriptsize
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -123,13 +123,13 @@ Tasks & \TasksSolvedByZeroAgents & \TasksSolvedByOneAgent &
 \end{table}
 
 \paragraph{Pairwise overlap.}
-Table~\ref{tab:rq2-pairwise-overlap} gives the intersection and Jaccard similarity for every pair of solved task sets.
+Table~\ref{tab:tasks-pairwise-overlap} gives the intersection and Jaccard similarity for every pair of solved task sets.
 
 \begin{table}[H]
 \centering
 \caption{Solved-set overlap.
 Each cell gives the intersection and Jaccard similarity.}
-\label{tab:rq2-pairwise-overlap}
+\label{tab:tasks-pairwise-overlap}
 \scriptsize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
@@ -156,13 +156,13 @@ OpenCode + GLM-5.3 & & & & & \GLMSolved{} (100\%) \\
 \end{table}
 
 \paragraph{Observable properties.}
-Table~\ref{tab:rq2-observable-properties} compares tasks that at least one agent solves with tasks that no agent solves.
+Table~\ref{tab:tasks-observable-properties} compares tasks that at least one agent solves with tasks that no agent solves.
 
 \begin{table}[H]
 \centering
 \caption{Properties of ever-solved and never-solved tasks.
 Values are medians unless shown as a count and rate.}
-\label{tab:rq2-observable-properties}
+\label{tab:tasks-observable-properties}
 \scriptsize
 \begin{tabular}{lrr}
 \toprule
@@ -181,7 +181,7 @@ Concurrent task & \EverSolvedConcurrentTasks{} (\EverSolvedConcurrentRate\%) &
 
 \paragraph{Potential contamination.}
 Every source is public, so the benchmark reports potential contamination instead of claiming that the tasks are contamination-free.
-Table~\ref{tab:rq2-exposure} splits the tasks by source group and by interface size.
+Table~\ref{tab:tasks-exposure} splits the tasks by source group and by interface size.
 Pass@3 pooled over the five agents is \CanonicalRate\% for the TLA+ example repository and \OtherSourceRate\% for the other sources, a difference of \SourceExposureGap{} percentage points.
 The interface-size difference is \InterfaceSizeGap{} percentage points.
 The example-repository tasks also tend to have smaller interfaces, so the two features are related.
@@ -195,7 +195,7 @@ This task set cannot isolate the two effects.
 \caption{Pass@3 by source group and interface size, pooled over the five agents.
 A small interface declares at most four observable variables.
 The last four rows hold interface size fixed.}
-\label{tab:rq2-exposure}
+\label{tab:tasks-exposure}
 \scriptsize
 \begin{tabular}{lrr}
 \toprule
@@ -319,7 +319,7 @@ A future audit must first ask an independent reviewer to reconstruct the dispute
 The reviewer must then compare that interpretation with the reference, output, and counterexample without seeing the agent identity.
 
 \subsection{Repeated-attempt outcomes}
-\label{sec:appendix-rq3}
+\label{sec:appendix-confirmation}
 
 Table~\ref{tab:pass3-multiplicity} counts agent--task groups by the number of successful attempts.
 Each row sums to \TaskCount{}.
@@ -362,23 +362,23 @@ We include a task only if both behaviour checks accept this control at the decla
 The confirmation experiment includes every eligible zero-pass task.
 The matrix reuses 100 generations whose task inputs and generation settings do not change.
 The campaign generates 10 new confirmation attempts before scoring the complete matrix.
-Table~\ref{tab:rq3-repeat} reports the two baseline groups of the confirmation experiment.
-The stable-check group contains \RQThreeStableGateTasks{} tasks with one baseline rejecting check.
-The mixed-check group contains \RQThreeMixedGateTasks{} task with different baseline rejecting checks.
+Table~\ref{tab:confirmation} reports the two baseline groups of the confirmation experiment.
+The stable-check group contains \ConfirmationStableGateTasks{} tasks with one baseline rejecting check.
+The mixed-check group contains \ConfirmationMixedGateTasks{} task with different baseline rejecting checks.
 
 \begin{table}[H]
 \centering
 \caption{Confirmation outcomes by baseline group.}
-\label{tab:rq3-repeat}
+\label{tab:confirmation}
 \scriptsize
 \begin{tabular}{lrrr}
 \toprule
 Baseline group & Tasks & Evaluable & Consistent check \\
 \midrule
-Stable check & \RQThreeStableGateTasks & \RQThreeStableGateEvaluableTasks &
-  \RQThreeRepeatedOriginalGateTasks \\
-Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
-  \RQThreeConvergedGateTasks \\
+Stable check & \ConfirmationStableGateTasks & \ConfirmationStableGateEvaluableTasks &
+  \ConfirmationRepeatedOriginalGateTasks \\
+Mixed check & \ConfirmationMixedGateTasks & \ConfirmationMixedGateEvaluableTasks &
+  \ConfirmationConvergedGateTasks \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -386,19 +386,19 @@ Mixed check & \RQThreeMixedGateTasks & \RQThreeMixedGateEvaluableTasks &
 The stable-check count requires every failed confirmation attempt to stop at the original baseline check.
 The mixed-check count requires every failed confirmation attempt to stop at the same check.
 Both counts require at least two failed confirmation attempts.
-Across both groups, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThreeRecoveredTasks{} tasks pass at least once.
+Across both groups, \ConfirmationRepeatedFailureTasks{} tasks never pass and \ConfirmationRecoveredTasks{} tasks pass at least once.
 
-Across both groups, \RQThreeEquivalenceRuns{} attempts reach both behaviour checks.
-Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeBothBehaviorFailures{} of these also fail the required-behaviour check.
+Across both groups, \ConfirmationEquivalenceRuns{} attempts reach both behaviour checks.
+Of these, \ConfirmationExtraBehaviorFailures{} fail the no-extra-behaviour check, and \ConfirmationBothBehaviorFailures{} of these also fail the required-behaviour check.
 These counts include resource limits.
-Figure~\ref{fig:rq3-guidance} gives each confirmation outcome.
+Figure~\ref{fig:confirmation} gives each confirmation outcome.
 
-\input{figures/rq3-results}
+\input{figures/confirmation}
 Repeated rejection does not distinguish a prompt defect from an agent error.
 
 
 The fixed plan records each task package digest.
-The \RQThreeUnverifiedTaskDigests{} invalid submissions have no scored task digest.
+The \ConfirmationUnverifiedTaskDigests{} invalid submissions have no scored task digest.
 The record counts these submissions as failed attempts.
 
 \subsection{Record status}

@@ -15,7 +15,7 @@ commits. The evaluator review found no change to the scoring contract. The
 private [raw-results repository](https://github.com/SebastianElvis/equinox-experimental-results/)
 keeps both complete prompt campaigns. Raw repository commit
 [`29ab6a41`](https://github.com/SebastianElvis/equinox-experimental-results/commit/29ab6a41a5fadce6de9b6af27fb6a98badefa33f)
-records the earlier four-agent campaign roots and RQ3 root.
+records the earlier four-agent campaign roots and confirmation root.
 Raw repository commit
 [`1429ff8a`](https://github.com/SebastianElvis/equinox-experimental-results/commit/1429ff8a3f8f356fd3eab417b0624b23a684dd8b)
 records the earlier OpenCode + GLM-5.3 campaign root.
@@ -43,7 +43,7 @@ check record is present. It defines success as a pass on all five public checks.
 It uses all 115 planned task groups for each agent. Evaluator errors do
 not reduce this denominator.
 
-`rq3-repeat-plan.json` freezes the separate RQ3 experiment.
+`rq3-repeat-plan.json` freezes the separate confirmation experiment.
 It includes the 10 stable-check tasks and one mixed-check task that remain eligible in the Sol baseline.
 Both behaviour checks accept the source-derived control of every selected task.
 `rq3-repeat-reference-calibration.json` preserves the exact control input that the plan hashes.
@@ -52,16 +52,16 @@ It plans ten confirmation attempts per task.
 The confirmation matrix reuses 100 generations with unchanged task inputs and generation settings.
 The campaign generates 10 new confirmation attempts.
 
-`rq3-repeat-baseline-runs.json` keeps the baseline that froze the RQ3 cohort.
+`rq3-repeat-baseline-runs.json` keeps the baseline that froze the confirmation cohort.
 `rq3-repeat-runs.json` stores the safe public confirmation rows.
-`rq3-repeat-results.json` stores the focused RQ3 measures. The paper macros,
+`rq3-repeat-results.json` stores the focused confirmation measures. The paper macros,
 figure, and text read the result record. The private raw result roots keep
 prompts, event text, logs, workspaces, and submitted bytes.
 
 Create and review the scored run plan before generation:
 
 ```sh
-uv run tlaanalysis rq3-plan \
+uv run tlaanalysis confirmation-plan \
   --baseline paper/records/rq3-repeat-baseline-runs.json \
   --positive-controls paper/records/rq3-repeat-reference-calibration.json \
   --stable-tasks 10 --mixed-tasks 1 --cli-version "codex-cli 0.166.0" \
@@ -91,12 +91,12 @@ uv run tlabench run results/equinox-rq3-rerun-sol \
   --preserve-existing-plan --from generate
 ```
 
-Export the safe run record. Then generate the RQ3 result record:
+Export the safe run record. Then generate the confirmation result record:
 
 ```sh
 uv run tlabench export \
   paper/records/rq3-repeat-runs.json results/equinox-rq3-rerun-sol
-uv run tlaanalysis rq3-results \
+uv run tlaanalysis confirmation-results \
   --plan paper/records/rq3-repeat-plan.json \
   --baseline paper/records/rq3-repeat-baseline-runs.json \
   --confirmation paper/records/rq3-repeat-runs.json \

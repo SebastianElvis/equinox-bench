@@ -27,7 +27,7 @@ from .inventory import (
     render_inventory,
 )
 from .macros import RECORD_INPUTS, generate, load_record
-from .rq3_repeat import analyze_rq3_repeat, plan_rq3_repeat
+from .confirmation import analyze_confirmation, plan_confirmation
 from .structure import analyze_candidate_structure
 
 
@@ -112,7 +112,7 @@ def _write_json(path: Path, payload: object) -> None:
     )
 
 
-def _rq3_plan(args: argparse.Namespace) -> int:
+def _confirmation_plan(args: argparse.Namespace) -> int:
     baseline = load_record(args.baseline)
     eligible_task_ids = None
     task_digests = None
@@ -148,7 +148,7 @@ def _rq3_plan(args: argparse.Namespace) -> int:
             task_id: directory_digest(args.dataset_root / "tasks" / task_id)
             for task_id in eligible_task_ids
         }
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256=sha256_file(args.baseline),
         model=args.model,
@@ -168,8 +168,8 @@ def _rq3_plan(args: argparse.Namespace) -> int:
     return 0
 
 
-def _rq3_results(args: argparse.Namespace) -> int:
-    results = analyze_rq3_repeat(
+def _confirmation_results(args: argparse.Namespace) -> int:
+    results = analyze_confirmation(
         load_record(args.plan),
         load_record(args.baseline),
         load_record(args.confirmation),
@@ -266,10 +266,10 @@ def _candidate_structure(args: argparse.Namespace) -> int:
     return 0
 
 
-def _figure_rq3(args: argparse.Namespace) -> int:
-    from .figures import parse_rq3, read_json, render_rq3
+def _figure_confirmation(args: argparse.Namespace) -> int:
+    from .figures import parse_confirmation, read_json, render_confirmation
 
-    render_rq3(parse_rq3(read_json(args.results, "RQ3 results")), args.output)
+    render_confirmation(parse_confirmation(read_json(args.results, "confirmation results")), args.output)
     return 0
 
 
@@ -293,41 +293,41 @@ def _parser() -> argparse.ArgumentParser:
     tables.add_argument("--check", action="store_true")
     tables.set_defaults(run=_tables)
 
-    rq3_plan = sub.add_parser(
-        "rq3-plan",
-        help="select and freeze the focused RQ3 experiment",
+    confirmation_plan = sub.add_parser(
+        "confirmation-plan",
+        help="select and freeze the focused confirmation experiment",
     )
-    rq3_plan.add_argument("--baseline", type=Path, required=True)
-    rq3_plan.add_argument("--output", type=Path, required=True)
-    rq3_plan.add_argument("--model", default="gpt-5.6-sol")
-    rq3_plan.add_argument("--stable-tasks", type=int, default=20)
-    rq3_plan.add_argument("--mixed-tasks", type=int, default=10)
-    rq3_plan.add_argument("--confirmation-attempts", type=int, default=10)
-    rq3_plan.add_argument("--selection-seed", type=int, default=20260821)
-    rq3_plan.add_argument("--dataset-metadata", type=Path)
-    rq3_plan.add_argument(
+    confirmation_plan.add_argument("--baseline", type=Path, required=True)
+    confirmation_plan.add_argument("--output", type=Path, required=True)
+    confirmation_plan.add_argument("--model", default="gpt-5.6-sol")
+    confirmation_plan.add_argument("--stable-tasks", type=int, default=20)
+    confirmation_plan.add_argument("--mixed-tasks", type=int, default=10)
+    confirmation_plan.add_argument("--confirmation-attempts", type=int, default=10)
+    confirmation_plan.add_argument("--selection-seed", type=int, default=20260821)
+    confirmation_plan.add_argument("--dataset-metadata", type=Path)
+    confirmation_plan.add_argument(
         "--positive-controls",
         type=Path,
         help="select only tasks whose positive control passes",
     )
-    rq3_plan.add_argument("--dataset-root", type=Path, default=Path("dataset"))
-    rq3_plan.add_argument("--evaluator-image")
-    rq3_plan.add_argument("--evaluator-version")
-    rq3_plan.add_argument(
+    confirmation_plan.add_argument("--dataset-root", type=Path, default=Path("dataset"))
+    confirmation_plan.add_argument("--evaluator-image")
+    confirmation_plan.add_argument("--evaluator-version")
+    confirmation_plan.add_argument(
         "--cli-version",
         help="pin the confirmation CLI version when the baseline mixes versions",
     )
-    rq3_plan.set_defaults(run=_rq3_plan)
+    confirmation_plan.set_defaults(run=_confirmation_plan)
 
-    rq3_results = sub.add_parser(
-        "rq3-results",
-        help="analyze the focused RQ3 confirmation runs",
+    confirmation_results = sub.add_parser(
+        "confirmation-results",
+        help="analyze the focused confirmation confirmation runs",
     )
-    rq3_results.add_argument("--plan", type=Path, required=True)
-    rq3_results.add_argument("--baseline", type=Path, required=True)
-    rq3_results.add_argument("--confirmation", type=Path, required=True)
-    rq3_results.add_argument("--output", type=Path, required=True)
-    rq3_results.set_defaults(run=_rq3_results)
+    confirmation_results.add_argument("--plan", type=Path, required=True)
+    confirmation_results.add_argument("--baseline", type=Path, required=True)
+    confirmation_results.add_argument("--confirmation", type=Path, required=True)
+    confirmation_results.add_argument("--output", type=Path, required=True)
+    confirmation_results.set_defaults(run=_confirmation_results)
 
     effectiveness = sub.add_parser(
         "figure-effectiveness", help="write the effectiveness and efficiency figure"
@@ -369,16 +369,16 @@ def _parser() -> argparse.ArgumentParser:
     check_survival.add_argument("--output", type=Path, required=True)
     check_survival.set_defaults(run=_figure_check_survival)
 
-    rq3_figure = sub.add_parser(
-        "figure-rq3", help="write the focused repeated-execution figure"
+    confirmation_figure = sub.add_parser(
+        "figure-confirmation", help="write the focused repeated-execution figure"
     )
-    rq3_figure.add_argument(
+    confirmation_figure.add_argument(
         "--results",
         type=Path,
         default=RECORDS / "rq3-repeat-results.json",
     )
-    rq3_figure.add_argument("--output", type=Path, required=True)
-    rq3_figure.set_defaults(run=_figure_rq3)
+    confirmation_figure.add_argument("--output", type=Path, required=True)
+    confirmation_figure.set_defaults(run=_figure_confirmation)
 
     structure = sub.add_parser(
         "candidate-structure", help="write candidate surface-structure counts"

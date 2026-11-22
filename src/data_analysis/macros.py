@@ -5,9 +5,9 @@ macro that this module writes, so a claim in the text cannot drift from the
 records. The module validates the records against each other first and raises
 rather than writing a macro that two records disagree on.
 
-The macros group by research question. RQ1 reads the run table and the process
-record. RQ2 reads the task features and the protocol families. RQ3 reads the
-focused repeated-execution result record.
+The macros group by finding. The capability macros read the run table and the
+process record. The task macros read the task features and the protocol
+families. The confirmation macros read the focused repeated-execution record.
 """
 
 from __future__ import annotations
@@ -88,7 +88,7 @@ RECORD_INPUTS = {
     "structure": "clean-candidate-structure.json",
     "positive_controls": "reference-calibration.json",
     "negative_controls": "behavior-control-calibration.json",
-    "rq3_repeat": "rq3-repeat-results.json",
+    "confirmation": "rq3-repeat-results.json",
     "encoding_audit": "../../dataset/observable-encoding-audit.json",
 }
 
@@ -181,147 +181,147 @@ def _macro(name: str, value: object) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}"
 
 
-def _rq3_repeat_macros(record: dict[str, Any]) -> list[str]:
-    """Return macros from one complete RQ3 repeat result record."""
+def _confirmation_macros(record: dict[str, Any]) -> list[str]:
+    """Return macros from one complete confirmation result record."""
 
     if record.get("schema_version") != "1.0":
-        raise ValueError("the RQ3 repeat schema version is not 1.0")
+        raise ValueError("the confirmation schema version is not 1.0")
     if record.get("kind") != "rq3_repeat_experiment_results":
-        raise ValueError("the RQ3 repeat record has an incorrect kind")
+        raise ValueError("the confirmation record has an incorrect kind")
 
-    overall = _mapping(record.get("overall"), "RQ3 repeat overall")
-    strata = _mapping(record.get("by_stratum"), "RQ3 repeat by_stratum")
-    stable = _mapping(strata.get("stable_gate"), "RQ3 stable_gate")
-    mixed = _mapping(strata.get("mixed_gate"), "RQ3 mixed_gate")
+    overall = _mapping(record.get("overall"), "confirmation overall")
+    strata = _mapping(record.get("by_stratum"), "confirmation by_stratum")
+    stable = _mapping(strata.get("stable_gate"), "confirmation stable_gate")
+    mixed = _mapping(strata.get("mixed_gate"), "confirmation mixed_gate")
     equivalence = _mapping(
-        overall.get("equivalence_stage"), "RQ3 overall.equivalence_stage"
+        overall.get("equivalence_stage"), "confirmation overall.equivalence_stage"
     )
     outcomes = _mapping(
-        overall.get("outcome_class_counts"), "RQ3 overall.outcome_class_counts"
+        overall.get("outcome_class_counts"), "confirmation overall.outcome_class_counts"
     )
     values = {
-        "RQThreeTasks": _integer(overall.get("tasks"), "RQ3 overall.tasks"),
-        "RQThreeConfirmationAttempts": _integer(
-            record.get("confirmation_attempts"), "RQ3 confirmation_attempts"
+        "ConfirmationTasks": _integer(overall.get("tasks"), "confirmation overall.tasks"),
+        "ConfirmationAttempts": _integer(
+            record.get("confirmation_attempts"), "confirmation confirmation_attempts"
         ),
-        "RQThreeRepeatedFailureTasks": _integer(
+        "ConfirmationRepeatedFailureTasks": _integer(
             overall.get("repeated_failure_tasks"),
-            "RQ3 overall.repeated_failure_tasks",
+            "confirmation overall.repeated_failure_tasks",
         ),
-        "RQThreeRecoveredTasks": _integer(
-            overall.get("recovered_tasks"), "RQ3 overall.recovered_tasks"
+        "ConfirmationRecoveredTasks": _integer(
+            overall.get("recovered_tasks"), "confirmation overall.recovered_tasks"
         ),
-        "RQThreeStableGateTasks": _integer(
-            stable.get("tasks"), "RQ3 stable_gate.tasks"
+        "ConfirmationStableGateTasks": _integer(
+            stable.get("tasks"), "confirmation stable_gate.tasks"
         ),
-        "RQThreeStableGateEvaluableTasks": _integer(
+        "ConfirmationStableGateEvaluableTasks": _integer(
             stable.get("gate_evaluable_tasks"),
-            "RQ3 stable_gate.gate_evaluable_tasks",
+            "confirmation stable_gate.gate_evaluable_tasks",
         ),
-        "RQThreeRepeatedOriginalGateTasks": _integer(
+        "ConfirmationRepeatedOriginalGateTasks": _integer(
             stable.get("repeated_original_gate_tasks"),
-            "RQ3 stable_gate.repeated_original_gate_tasks",
+            "confirmation stable_gate.repeated_original_gate_tasks",
         ),
-        "RQThreeMixedGateTasks": _integer(
-            mixed.get("tasks"), "RQ3 mixed_gate.tasks"
+        "ConfirmationMixedGateTasks": _integer(
+            mixed.get("tasks"), "confirmation mixed_gate.tasks"
         ),
-        "RQThreeMixedGateEvaluableTasks": _integer(
+        "ConfirmationMixedGateEvaluableTasks": _integer(
             mixed.get("gate_evaluable_tasks"),
-            "RQ3 mixed_gate.gate_evaluable_tasks",
+            "confirmation mixed_gate.gate_evaluable_tasks",
         ),
-        "RQThreeConvergedGateTasks": _integer(
+        "ConfirmationConvergedGateTasks": _integer(
             mixed.get("converged_gate_tasks"),
-            "RQ3 mixed_gate.converged_gate_tasks",
+            "confirmation mixed_gate.converged_gate_tasks",
         ),
-        "RQThreeConfirmationRuns": sum(
-            _integer(count, "RQ3 outcome count") for count in outcomes.values()
+        "ConfirmationRuns": sum(
+            _integer(count, "confirmation outcome count") for count in outcomes.values()
         ),
-        "RQThreeIdenticalOutcomeTasks": _integer(
+        "ConfirmationIdenticalOutcomeTasks": _integer(
             overall.get("identical_outcome_tasks"),
-            "RQ3 overall.identical_outcome_tasks",
+            "confirmation overall.identical_outcome_tasks",
         ),
-        "RQThreeEquivalenceRuns": _integer(
-            equivalence.get("runs"), "RQ3 overall.equivalence_stage.runs"
+        "ConfirmationEquivalenceRuns": _integer(
+            equivalence.get("runs"), "confirmation overall.equivalence_stage.runs"
         ),
-        "RQThreeExtraBehaviorFailures": _integer(
+        "ConfirmationExtraBehaviorFailures": _integer(
             equivalence.get("extra_behavior_failures"),
-            "RQ3 overall.equivalence_stage.extra_behavior_failures",
+            "confirmation overall.equivalence_stage.extra_behavior_failures",
         ),
-        "RQThreeRequiredBehaviorFailures": _integer(
+        "ConfirmationRequiredBehaviorFailures": _integer(
             equivalence.get("required_behavior_failures"),
-            "RQ3 overall.equivalence_stage.required_behavior_failures",
+            "confirmation overall.equivalence_stage.required_behavior_failures",
         ),
-        "RQThreeExtraBehaviorOnlyRuns": _integer(
+        "ConfirmationExtraBehaviorOnlyRuns": _integer(
             outcomes.get("extra-behavior check fails", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeBothBehaviorFailures": _integer(
+        "ConfirmationBothBehaviorFailures": _integer(
             outcomes.get("both behavior checks fail", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeInvalidSubmissions": _integer(
+        "ConfirmationInvalidSubmissions": _integer(
             outcomes.get("invalid submission", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeBuildFailures": _integer(
+        "ConfirmationBuildFailures": _integer(
             outcomes.get("build fails", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeExecutionFailures": _integer(
+        "ConfirmationExecutionFailures": _integer(
             outcomes.get("execution fails", 0),
-            "RQ3 overall.outcome_class_counts",
+            "confirmation overall.outcome_class_counts",
         ),
-        "RQThreeUnverifiedTaskDigests": _integer(
+        "ConfirmationUnverifiedTaskDigests": _integer(
             record.get("unverified_task_digest_attempts"),
-            "RQ3 unverified_task_digest_attempts",
+            "confirmation unverified_task_digest_attempts",
         ),
     }
     if any(value < 0 for value in values.values()):
-        raise ValueError("the RQ3 repeat record contains a negative count")
-    if values["RQThreeConfirmationAttempts"] < 1:
-        raise ValueError("the RQ3 repeat attempt count must be positive")
+        raise ValueError("the confirmation record contains a negative count")
+    if values["ConfirmationAttempts"] < 1:
+        raise ValueError("the confirmation attempt count must be positive")
     if (
-        values["RQThreeRepeatedFailureTasks"]
-        + values["RQThreeRecoveredTasks"]
-        != values["RQThreeTasks"]
+        values["ConfirmationRepeatedFailureTasks"]
+        + values["ConfirmationRecoveredTasks"]
+        != values["ConfirmationTasks"]
     ):
-        raise ValueError("the RQ3 outcome counts do not cover the tasks")
+        raise ValueError("the confirmation outcome counts do not cover the tasks")
     if (
-        values["RQThreeStableGateTasks"] + values["RQThreeMixedGateTasks"]
-        != values["RQThreeTasks"]
+        values["ConfirmationStableGateTasks"] + values["ConfirmationMixedGateTasks"]
+        != values["ConfirmationTasks"]
     ):
-        raise ValueError("the RQ3 strata do not cover the tasks")
+        raise ValueError("the confirmation strata do not cover the tasks")
     if (
-        values["RQThreeStableGateEvaluableTasks"]
-        > values["RQThreeStableGateTasks"]
-        or values["RQThreeMixedGateEvaluableTasks"]
-        > values["RQThreeMixedGateTasks"]
-        or values["RQThreeRepeatedOriginalGateTasks"]
-        > values["RQThreeStableGateEvaluableTasks"]
-        or values["RQThreeConvergedGateTasks"]
-        > values["RQThreeMixedGateEvaluableTasks"]
+        values["ConfirmationStableGateEvaluableTasks"]
+        > values["ConfirmationStableGateTasks"]
+        or values["ConfirmationMixedGateEvaluableTasks"]
+        > values["ConfirmationMixedGateTasks"]
+        or values["ConfirmationRepeatedOriginalGateTasks"]
+        > values["ConfirmationStableGateEvaluableTasks"]
+        or values["ConfirmationConvergedGateTasks"]
+        > values["ConfirmationMixedGateEvaluableTasks"]
     ):
-        raise ValueError("an RQ3 gate count exceeds its denominator")
-    runs = values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
-    if values["RQThreeConfirmationRuns"] != runs:
-        raise ValueError("the RQ3 outcome classes do not cover the attempts")
-    if values["RQThreeEquivalenceRuns"] > runs:
-        raise ValueError("the RQ3 equivalence run count exceeds the attempt count")
+        raise ValueError("a confirmation gate count exceeds its denominator")
+    runs = values["ConfirmationTasks"] * values["ConfirmationAttempts"]
+    if values["ConfirmationRuns"] != runs:
+        raise ValueError("the confirmation outcome classes do not cover the attempts")
+    if values["ConfirmationEquivalenceRuns"] > runs:
+        raise ValueError("the confirmation equivalence run count exceeds the attempt count")
     if (
-        values["RQThreeExtraBehaviorFailures"] > values["RQThreeEquivalenceRuns"]
-        or values["RQThreeRequiredBehaviorFailures"]
-        > values["RQThreeEquivalenceRuns"]
-        or values["RQThreeExtraBehaviorOnlyRuns"]
-        + values["RQThreeBothBehaviorFailures"]
-        != values["RQThreeExtraBehaviorFailures"]
+        values["ConfirmationExtraBehaviorFailures"] > values["ConfirmationEquivalenceRuns"]
+        or values["ConfirmationRequiredBehaviorFailures"]
+        > values["ConfirmationEquivalenceRuns"]
+        or values["ConfirmationExtraBehaviorOnlyRuns"]
+        + values["ConfirmationBothBehaviorFailures"]
+        != values["ConfirmationExtraBehaviorFailures"]
     ):
-        raise ValueError("an RQ3 equivalence count exceeds its denominator")
-    if values["RQThreeIdenticalOutcomeTasks"] > values["RQThreeTasks"]:
-        raise ValueError("the RQ3 identical outcome count exceeds the task count")
-    if values["RQThreeUnverifiedTaskDigests"] > (
-        values["RQThreeTasks"] * values["RQThreeConfirmationAttempts"]
+        raise ValueError("a confirmation equivalence count exceeds its denominator")
+    if values["ConfirmationIdenticalOutcomeTasks"] > values["ConfirmationTasks"]:
+        raise ValueError("the confirmation identical outcome count exceeds the task count")
+    if values["ConfirmationUnverifiedTaskDigests"] > (
+        values["ConfirmationTasks"] * values["ConfirmationAttempts"]
     ):
-        raise ValueError("the RQ3 digest count exceeds the attempt count")
+        raise ValueError("the confirmation digest count exceeds the attempt count")
     return [_macro(name, value) for name, value in values.items()]
 
 
@@ -550,7 +550,7 @@ def generate(
     structure: dict[str, Any],
     positive_controls: dict[str, Any],
     negative_controls: dict[str, Any],
-    rq3_repeat: dict[str, Any],
+    confirmation: dict[str, Any],
     encoding_audit: dict[str, Any] | None = None,
     preview: bool = False,
 ) -> str:
@@ -1690,7 +1690,7 @@ def generate(
         )
     )
 
-    lines.extend(_rq3_repeat_macros(rq3_repeat))
+    lines.extend(_confirmation_macros(confirmation))
     if encoding_audit is not None:
         lines.extend(_encoding_macros(encoding_audit))
 

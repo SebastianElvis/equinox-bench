@@ -8,7 +8,7 @@ This section evaluates five agents on all \TaskCount{} tasks.
 We ask one question: \emph{How capable are current AI agents at natural-language-to-TLA+ formalisation under semantic evaluation?}
 Positive and negative controls test whether the behaviour checks accept reference behaviour and reject known changes.
 G1--G3 do not reproduce the complete property and mutation procedures of prior benchmarks.
-A focused confirmation experiment adds \RQThreeConfirmationAttempts{} attempts per task on \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve, and the evaluator accepts a submission built from the published specification for each of these tasks.
+A focused confirmation experiment adds \ConfirmationAttempts{} attempts per task on \ConfirmationTasks{} tasks that Codex + GPT-5.6 Sol did not solve, and the evaluator accepts a submission built from the published specification for each of these tasks.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}
@@ -25,8 +25,8 @@ The executors do not set a temperature or expose a controlled sampling seed.
 Appendix~\ref{sec:limitations} records the agent software versions of each generation run.
 
 The supporting confirmation experiment uses Codex + GPT-5.6 Sol with \texttt{max} effort.
-It includes all \RQThreeTasks{} zero-pass tasks with a passing positive control in the Sol baseline.
-The experiment adds \RQThreeConfirmationAttempts{} attempts per task (Appendix~\ref{sec:appendix-rq3}).
+It includes all \ConfirmationTasks{} zero-pass tasks with a passing positive control in the Sol baseline.
+The experiment adds \ConfirmationAttempts{} attempts per task (Appendix~\ref{sec:appendix-confirmation}).
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).

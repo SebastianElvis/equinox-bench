@@ -16,7 +16,7 @@ OpenCode + GLM-5.3 has the lowest pass@1 (\GLMPassAtOne\%), and Codex + GPT-5.6 
 Table~\ref{tab:pass3} gives the values and 95\% Wilson intervals for every agent.
 
 \textbf{Execution does not establish equivalence.}
-Figure~\ref{fig:rq1} reports check survival for all five agents.
+Figure~\ref{fig:check-results} reports check survival for all five agents.
 G1 accepts \BuildSurvivors{} attempts.
 G2 and G3 accept \MultipleStateSurvivors{} executable, nontrivial outputs.
 G3 rejects \MultipleStateFailures{} attempts: every output that runs already reaches two or more states.
@@ -27,7 +27,7 @@ If the two directions failed for unrelated reasons, \ExpectedBidirectionalMismat
 Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
 These counts include resource limits.
 
-\input{figures/rq1-results}
+\input{figures/check-survival}
 
 \textbf{Controls support the checks within incomplete coverage.}
 \label{sec:results-checks}
@@ -38,7 +38,7 @@ The calibration gives no comparison verdict for \PositiveControlsNoVerdict{} pos
 \subsubsection{Stronger agents solve more tasks}
 \label{sec:results-protocols}
 
-\input{figures/rq2-results}
+\input{figures/agent-pass-rates}
 
 \textbf{Two agents outperform the other three.}
 Claude Code + Opus 5 and Codex + GPT-5.6 Sol together pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents.
@@ -61,7 +61,7 @@ Tasks from the example repository therefore do not score higher.
 This comparison does not show whether a model saw a specific source.
 
 \subsubsection{Agents accept an executable output too early}
-\label{sec:results-rq3}
+\label{sec:results-early-stop}
 
 \textbf{The agents stop on their own when their output runs.}
 Figure~\ref{fig:failure-endings} shows how the failed attempts of each agent end.
@@ -83,5 +83,5 @@ The task instructions also state that parsing or model checking does not establi
 
 \textbf{Repeated attempts rarely solve the failed tasks.}
 Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
-Figure~\ref{fig:rq3-guidance} in Appendix~\ref{sec:appendix-rq3} shows every confirmation attempt and the check that rejects it.
+Codex + GPT-5.6 Sol solves \ConfirmationRecoveredTasks{} of the \ConfirmationTasks{} selected tasks in \ConfirmationRuns{} new attempts.
+Figure~\ref{fig:confirmation} in Appendix~\ref{sec:appendix-confirmation} shows every confirmation attempt and the check that rejects it.

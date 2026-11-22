@@ -1,4 +1,4 @@
-"""Plan and analyze the focused RQ3 repeated-execution study."""
+"""Plan and analyze the focused confirmationed-execution study."""
 
 from __future__ import annotations
 
@@ -212,7 +212,7 @@ def _balanced_sample(
     return sorted(selected, key=lambda item: item["task"])
 
 
-def plan_rq3_repeat(
+def plan_confirmation(
     baseline: object,
     *,
     baseline_sha256: str,
@@ -230,7 +230,7 @@ def plan_rq3_repeat(
     confirmation_evaluator_version: str | None = None,
     cli_version: str | None = None,
 ) -> dict[str, Any]:
-    """Select the frozen RQ3 cohort from the frozen baseline record."""
+    """Select the frozen confirmation cohort from the frozen baseline record."""
 
     if baseline_attempts < 1 or confirmation_attempts < 1:
         raise ValueError("attempt counts must be positive")
@@ -434,7 +434,7 @@ def _summary(tasks: list[dict[str, Any]], seeds: list[int]) -> dict[str, Any]:
     }
 
 
-def analyze_rq3_repeat(
+def analyze_confirmation(
     plan_payload: object,
     baseline_payload: object,
     confirmation_payload: object,
@@ -443,15 +443,15 @@ def analyze_rq3_repeat(
     baseline_sha256: str,
     confirmation_sha256: str,
 ) -> dict[str, Any]:
-    """Compare the frozen baseline with the RQ3 confirmation attempts."""
+    """Compare the frozen baseline with the confirmation confirmation attempts."""
 
     plan = _mapping(plan_payload, "plan")
     if plan.get("schema_version") != PLAN_SCHEMA:
-        raise ValueError(f"the RQ3 plan schema version is not {PLAN_SCHEMA}")
+        raise ValueError(f"the confirmation plan schema version is not {PLAN_SCHEMA}")
     if plan.get("kind") != PLAN_KIND:
-        raise ValueError("expected an RQ3 repeat experiment plan")
+        raise ValueError("expected a confirmation experiment plan")
     if plan.get("status") != "frozen":
-        raise ValueError("the RQ3 repeat experiment plan is not frozen")
+        raise ValueError("the confirmation experiment plan is not frozen")
     if plan.get("baseline_runs_sha256") != baseline_sha256:
         raise ValueError("the baseline record does not match the plan")
     selected = _selected_tasks(plan)

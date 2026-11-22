@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from data_analysis.rq3_repeat import (
-    analyze_rq3_repeat,
+from data_analysis.confirmation import (
+    analyze_confirmation,
     outcome_class,
-    plan_rq3_repeat,
+    plan_confirmation,
 )
 
 CHECKS = (
@@ -84,7 +84,7 @@ def test_outcome_class_reads_both_behavior_checks() -> None:
 
 
 def test_plan_selects_zero_pass_strata() -> None:
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         _baseline(),
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -105,7 +105,7 @@ def test_plan_selects_zero_pass_strata() -> None:
 
 def test_results_measure_failure_and_gate_repetition() -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -122,7 +122,7 @@ def test_results_measure_failure_and_gate_repetition() -> None:
         ]
     )
 
-    result = analyze_rq3_repeat(
+    result = analyze_confirmation(
         plan,
         baseline,
         confirmation,
@@ -146,7 +146,7 @@ def test_results_measure_failure_and_gate_repetition() -> None:
 
 def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -161,7 +161,7 @@ def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
         ]
     )
 
-    result = analyze_rq3_repeat(
+    result = analyze_confirmation(
         plan,
         baseline,
         confirmation,
@@ -177,7 +177,7 @@ def test_gate_repetition_uses_failed_attempts_after_recovery() -> None:
 
 def test_one_failure_is_not_gate_repetition() -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -192,7 +192,7 @@ def test_one_failure_is_not_gate_repetition() -> None:
         ]
     )
 
-    result = analyze_rq3_repeat(
+    result = analyze_confirmation(
         plan,
         baseline,
         confirmation,
@@ -208,7 +208,7 @@ def test_one_failure_is_not_gate_repetition() -> None:
 
 def test_results_reject_changed_task_identity() -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -225,7 +225,7 @@ def test_results_reject_changed_task_identity() -> None:
     confirmation["runs"][0]["task_digest"] = "sha256:changed"
 
     with pytest.raises(ValueError, match="confirmation task digest changed"):
-        analyze_rq3_repeat(
+        analyze_confirmation(
             plan,
             baseline,
             confirmation,
@@ -237,7 +237,7 @@ def test_results_reject_changed_task_identity() -> None:
 
 def test_results_count_a_missing_bound_task_digest() -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -257,7 +257,7 @@ def test_results_count_a_missing_bound_task_digest() -> None:
     del confirmation["runs"][0]["task_digest"]
     confirmation["runs"][0]["submission_error"] = "submission validation error"
 
-    result = analyze_rq3_repeat(
+    result = analyze_confirmation(
         plan,
         baseline,
         confirmation,
@@ -275,7 +275,7 @@ def test_results_count_a_missing_bound_task_digest() -> None:
 )
 def test_results_reject_an_incorrect_plan_count(field: str) -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -292,7 +292,7 @@ def test_results_reject_an_incorrect_plan_count(field: str) -> None:
     )
 
     with pytest.raises(ValueError, match="plan .* count is incorrect"):
-        analyze_rq3_repeat(
+        analyze_confirmation(
             plan,
             baseline,
             confirmation,
@@ -318,7 +318,7 @@ def test_results_reject_unsupported_record_contracts(
     target: str, field: str, value: str, message: str
 ) -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -336,7 +336,7 @@ def test_results_reject_unsupported_record_contracts(
     records[target][field] = value
 
     with pytest.raises(ValueError, match=message):
-        analyze_rq3_repeat(
+        analyze_confirmation(
             plan,
             baseline,
             confirmation,
@@ -351,7 +351,7 @@ def test_plan_rejects_a_baseline_attempt_without_a_verdict() -> None:
     baseline["runs"][0]["checks"] = None
 
     with pytest.raises(TypeError, match="baseline attempt has no verdict"):
-        plan_rq3_repeat(
+        plan_confirmation(
             baseline,
             baseline_sha256="baseline",
             stable_tasks=2,
@@ -361,7 +361,7 @@ def test_plan_rejects_a_baseline_attempt_without_a_verdict() -> None:
 
 def test_results_reject_an_incomplete_confirmation() -> None:
     baseline = _baseline()
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline,
         baseline_sha256="baseline",
         stable_tasks=2,
@@ -377,7 +377,7 @@ def test_results_reject_an_incomplete_confirmation() -> None:
     )
 
     with pytest.raises(ValueError, match="confirmation attempts are incomplete"):
-        analyze_rq3_repeat(
+        analyze_confirmation(
             plan,
             baseline,
             confirmation,
@@ -415,7 +415,7 @@ def test_plan_cli_selects_tasks_with_a_passing_positive_control(
     assert (
         main(
             [
-                "rq3-plan",
+                "confirmation-plan",
                 "--baseline", str(baseline),
                 "--positive-controls", str(controls),
                 "--dataset-root", str(tmp_path / "dataset"),
@@ -438,11 +438,11 @@ def test_plan_pins_an_explicit_cli_version_over_a_mixed_baseline() -> None:
         row["cli_version"] = f"codex-cli 0.{index % 2}"
 
     with pytest.raises(ValueError, match="multiple cli_version"):
-        plan_rq3_repeat(
+        plan_confirmation(
             baseline, baseline_sha256="b", stable_tasks=2, mixed_tasks=1,
             confirmation_attempts=3, selection_seed=7,
         )
-    plan = plan_rq3_repeat(
+    plan = plan_confirmation(
         baseline, baseline_sha256="b", stable_tasks=2, mixed_tasks=1,
         confirmation_attempts=3, selection_seed=7, cli_version="codex-cli 9",
     )

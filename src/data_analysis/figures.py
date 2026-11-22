@@ -75,7 +75,7 @@ FIRA_FACES = ("FiraSans-Regular.otf", "FiraSans-Bold.otf", "FiraMono-Regular.otf
 
 #: Every panel is saved at the width that the paper includes it at, so LaTeX
 #: scales no figure and one type size means the same thing in all of them.
-#: `\\textwidth` is 455.24pt and `\\columnwidth` is 219.12pt, and an RQ1 panel
+#: `\\textwidth` is 455.24pt and `\\columnwidth` is 219.12pt, and a paper panel
 #: holds 0.48 of the text width. Both targets round to this value in inches.
 PANEL_WIDTH = 3.04
 
@@ -717,8 +717,8 @@ def render_check_survival(
 
 
 @dataclass(frozen=True)
-class RQ3FigureData:
-    """Hold the outcome of every RQ3 confirmation execution."""
+class ConfirmationFigureData:
+    """Hold the outcome of every confirmation confirmation execution."""
 
     tasks: tuple[str, ...]
     outcomes: tuple[tuple[str, ...], ...]
@@ -727,7 +727,7 @@ class RQ3FigureData:
 #: The outcome classes, from the least progress to a pass, with the color and
 #: the reader-facing label of each one. The darkest color marks a pass, so a
 #: reader finds each pass at once.
-RQ3_OUTCOME_STYLES = (
+CONFIRMATION_OUTCOME_STYLES = (
     ("invalid submission", "#BDBDBD", "Invalid package"),
     ("evaluator error", "#969696", "Evaluator error"),
     ("build fails", "#DEEBF7", "Build fails"),
@@ -739,14 +739,14 @@ RQ3_OUTCOME_STYLES = (
 )
 
 
-def parse_rq3(payload: object) -> RQ3FigureData:
+def parse_confirmation(payload: object) -> ConfirmationFigureData:
     """Read the focused repeated-execution result record."""
 
     root = _mapping(payload, "results")
     if root.get("schema_version") != "1.0":
-        raise ValueError("the RQ3 repeat schema version is not 1.0")
+        raise ValueError("the confirmation schema version is not 1.0")
     if root.get("kind") != "rq3_repeat_experiment_results":
-        raise ValueError("expected an RQ3 repeat experiment result record")
+        raise ValueError("expected a confirmation experiment result record")
     attempts = _count(
         root.get("confirmation_attempts"), "results.confirmation_attempts"
     )
@@ -754,7 +754,7 @@ def parse_rq3(payload: object) -> RQ3FigureData:
     if not isinstance(raw_tasks, list) or not raw_tasks:
         raise ValueError("expected a nonempty results.tasks list")
 
-    known = {name for name, _, _ in RQ3_OUTCOME_STYLES}
+    known = {name for name, _, _ in CONFIRMATION_OUTCOME_STYLES}
     names, outcomes = [], []
     for index, raw_task in enumerate(raw_tasks):
         task = _mapping(raw_task, f"results.tasks[{index}]")
@@ -763,21 +763,21 @@ def parse_rq3(payload: object) -> RQ3FigureData:
             raise ValueError(f"results.tasks[{index}] does not cover the attempts")
         unknown = sorted({str(outcome) for outcome in row} - known)
         if unknown:
-            raise ValueError(f"unexpected RQ3 outcome class: {unknown[0]}")
+            raise ValueError(f"unexpected confirmation outcome class: {unknown[0]}")
         names.append(str(task.get("task")))
         outcomes.append(tuple(str(outcome) for outcome in row))
-    return RQ3FigureData(tasks=tuple(names), outcomes=tuple(outcomes))
+    return ConfirmationFigureData(tasks=tuple(names), outcomes=tuple(outcomes))
 
 
-def render_rq3(data: RQ3FigureData, output: Path) -> None:
-    """Show the outcome of every execution of every RQ3 task."""
+def render_confirmation(data: ConfirmationFigureData, output: Path) -> None:
+    """Show the outcome of every execution of every confirmation task."""
 
     _use_style()
     attempts = len(data.outcomes[0])
     figure, axis = plt.subplots(figsize=(5.50, 2.55))
     figure.subplots_adjust(left=0.34, right=0.99, bottom=0.34, top=0.99)
-    order = {name: index for index, (name, _, _) in enumerate(RQ3_OUTCOME_STYLES)}
-    colors = [color for _, color, _ in RQ3_OUTCOME_STYLES]
+    order = {name: index for index, (name, _, _) in enumerate(CONFIRMATION_OUTCOME_STYLES)}
+    colors = [color for _, color, _ in CONFIRMATION_OUTCOME_STYLES]
     grid = [[order[outcome] for outcome in row] for row in data.outcomes]
     axis.imshow(
         grid,
@@ -805,7 +805,7 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
     # the result.
     present = [
         (color, label)
-        for name, color, label in RQ3_OUTCOME_STYLES
+        for name, color, label in CONFIRMATION_OUTCOME_STYLES
         if name == "pass" or any(name in row for row in data.outcomes)
     ]
     axis.legend(
@@ -822,4 +822,4 @@ def render_rq3(data: RQ3FigureData, output: Path) -> None:
         columnspacing=1.0,
         borderaxespad=0.0,
     )
-    _save(figure, output, "RQ3 outcome of every confirmation execution")
+    _save(figure, output, "confirmation outcome of every confirmation execution")

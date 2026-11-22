@@ -11,6 +11,6 @@ depends on this one.
 
 `cli` exposes the `tlaanalysis` command. Each module answers one question:
 `families` for the protocol split, `structure` for the candidate modules,
-`inventory` for the source tables, `rq3_repeat` for the repeated-execution
+`inventory` for the source tables, `confirmation` for the repeated-execution
 study, `macros` for every printed number, and `figures` for the artwork.
 """

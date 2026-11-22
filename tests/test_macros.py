@@ -11,14 +11,14 @@ from data_analysis.macros import (
     _feature_group,
     _format_median,
     _leading_model,
-    _rq3_repeat_macros,
+    _confirmation_macros,
     _signed_percentage_gap,
     _task_outcome_counts,
 )
 from data_analysis.repeat import parse_repeat_robustness
 
 
-def test_rq2_feature_rates_use_pass_at_three() -> None:
+def test_task_feature_rates_use_pass_at_three() -> None:
     rows = [
         {
             "model": model,
@@ -58,12 +58,12 @@ def test_pass_at_three_keeps_a_planned_group_with_an_evaluator_error() -> None:
     assert len(groups["claude-opus-5", "task-a"]) == 3
 
 
-def test_rq2_gaps_preserve_direction() -> None:
+def test_task_gaps_preserve_direction() -> None:
     assert _signed_percentage_gap(0.15, 0.35) == pytest.approx(-20.0)
     assert _signed_percentage_gap(0.60, 0.20) == pytest.approx(40.0)
 
 
-def test_rq2_leader_comes_from_pass_at_three() -> None:
+def test_task_leader_comes_from_pass_at_three() -> None:
     rows = [
         {
             "model": model,
@@ -78,7 +78,7 @@ def test_rq2_leader_comes_from_pass_at_three() -> None:
     assert _leading_model(_attempt_groups(rows)) == ("gpt-5.6-terra", 1)
 
 
-def test_rq2_task_counts_use_configuration_outcomes() -> None:
+def test_task_task_counts_use_configuration_outcomes() -> None:
     rows = [
         {
             "model": model,
@@ -192,29 +192,29 @@ def _rq3_result() -> dict[str, object]:
     }
 
 
-def test_rq3_repeat_macros_use_the_result_counts() -> None:
-    assert _rq3_repeat_macros(_rq3_result()) == [
-        r"\newcommand{\RQThreeTasks}{11}",
-        r"\newcommand{\RQThreeConfirmationAttempts}{10}",
-        r"\newcommand{\RQThreeRepeatedFailureTasks}{7}",
-        r"\newcommand{\RQThreeRecoveredTasks}{4}",
-        r"\newcommand{\RQThreeStableGateTasks}{6}",
-        r"\newcommand{\RQThreeStableGateEvaluableTasks}{5}",
-        r"\newcommand{\RQThreeRepeatedOriginalGateTasks}{5}",
-        r"\newcommand{\RQThreeMixedGateTasks}{5}",
-        r"\newcommand{\RQThreeMixedGateEvaluableTasks}{4}",
-        r"\newcommand{\RQThreeConvergedGateTasks}{2}",
-        r"\newcommand{\RQThreeConfirmationRuns}{110}",
-        r"\newcommand{\RQThreeIdenticalOutcomeTasks}{6}",
-        r"\newcommand{\RQThreeEquivalenceRuns}{74}",
-        r"\newcommand{\RQThreeExtraBehaviorFailures}{70}",
-        r"\newcommand{\RQThreeRequiredBehaviorFailures}{30}",
-        r"\newcommand{\RQThreeExtraBehaviorOnlyRuns}{40}",
-        r"\newcommand{\RQThreeBothBehaviorFailures}{30}",
-        r"\newcommand{\RQThreeInvalidSubmissions}{6}",
-        r"\newcommand{\RQThreeBuildFailures}{20}",
-        r"\newcommand{\RQThreeExecutionFailures}{10}",
-        r"\newcommand{\RQThreeUnverifiedTaskDigests}{0}",
+def test_confirmation_macros_use_the_result_counts() -> None:
+    assert _confirmation_macros(_rq3_result()) == [
+        r"\newcommand{\ConfirmationTasks}{11}",
+        r"\newcommand{\ConfirmationAttempts}{10}",
+        r"\newcommand{\ConfirmationRepeatedFailureTasks}{7}",
+        r"\newcommand{\ConfirmationRecoveredTasks}{4}",
+        r"\newcommand{\ConfirmationStableGateTasks}{6}",
+        r"\newcommand{\ConfirmationStableGateEvaluableTasks}{5}",
+        r"\newcommand{\ConfirmationRepeatedOriginalGateTasks}{5}",
+        r"\newcommand{\ConfirmationMixedGateTasks}{5}",
+        r"\newcommand{\ConfirmationMixedGateEvaluableTasks}{4}",
+        r"\newcommand{\ConfirmationConvergedGateTasks}{2}",
+        r"\newcommand{\ConfirmationRuns}{110}",
+        r"\newcommand{\ConfirmationIdenticalOutcomeTasks}{6}",
+        r"\newcommand{\ConfirmationEquivalenceRuns}{74}",
+        r"\newcommand{\ConfirmationExtraBehaviorFailures}{70}",
+        r"\newcommand{\ConfirmationRequiredBehaviorFailures}{30}",
+        r"\newcommand{\ConfirmationExtraBehaviorOnlyRuns}{40}",
+        r"\newcommand{\ConfirmationBothBehaviorFailures}{30}",
+        r"\newcommand{\ConfirmationInvalidSubmissions}{6}",
+        r"\newcommand{\ConfirmationBuildFailures}{20}",
+        r"\newcommand{\ConfirmationExecutionFailures}{10}",
+        r"\newcommand{\ConfirmationUnverifiedTaskDigests}{0}",
     ]
 
 
@@ -233,7 +233,7 @@ def test_rq3_repeat_macros_use_the_result_counts() -> None:
         (("unverified_task_digest_attempts",), 111),
     ],
 )
-def test_rq3_repeat_macros_reject_invalid_counts(
+def test_confirmation_macros_reject_invalid_counts(
     path: tuple[str, ...], value: object
 ) -> None:
     record = _rq3_result()
@@ -243,7 +243,7 @@ def test_rq3_repeat_macros_reject_invalid_counts(
     target[path[-1]] = value  # type: ignore[index]
 
     with pytest.raises(ValueError):
-        _rq3_repeat_macros(record)
+        _confirmation_macros(record)
 
 
 def test_the_macro_rule_depends_on_the_rq3_result() -> None:
