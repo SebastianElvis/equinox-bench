@@ -3,18 +3,26 @@
 
 EQUINOX evaluates natural-language-to-TLA+ formalisation by bounded trace equivalence with a hidden published specification.
 
-\paragraph{Execution is necessary but not sufficient for successful formalisation.}
-A benchmark or training loop needs a direct behaviour comparison to measure semantic equivalence.
-Future evaluations can add larger finite scopes, refinement mappings for hidden state, and liveness checks.
+\paragraph{The acceptance criterion defines the result.}
+An equivalence pass establishes agreement with the reference at the declared finite scope.
+Execution alone cannot establish that agreement.
+The criterion remains useful when agents solve most tasks: it states what each success means and exposes disagreements that execution misses.
+It does not establish unbounded correctness or agreement with every reasonable interpretation of a prompt.
 
-\paragraph{Different agents solve similar sets of tasks.}
-Claude Code + Opus 5 has the highest observed pass@3.
-We run no significance test between agents.
-The never-solved tasks have more observable variables.
-Other task features also vary.
+\paragraph{The agents show substantial success.}
+Every tested agent solves most tasks at pass@3.
+At least one agent solves \UnionPassTasks{} of \TaskCount{} tasks.
+These results support further use of agents for protocol formalisation under an explicit observable contract.
+They do not remove the need to check each output against the intended design.
 
-\paragraph{Further attempts test failure persistence.}
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
-This result applies to one agent and the remaining eligible failures.
-The revised campaign records higher success.
-The remaining failures do not isolate agent capability.
+\paragraph{Failure attribution needs independent evidence.}
+The prompt repairs show that benchmark defects can depress the measured result.
+Repeated failures and agent explanations cannot exclude this cause.
+A stronger study needs independent experts who read only the public inputs, followed by a blinded review of disputed requirements and counterexamples.
+The review must distinguish an explicit requirement violation, a prompt omission, an evaluator defect, and an unresolved case.
+The current study provides no complete classification of this kind.
+
+\paragraph{Complete calibration before stronger capability claims.}
+Future work must obtain decided positive and negative controls for every scored task.
+A controlled repair comparison must hold the prompt, agent software, or evaluator fixed when it tests the effect of another component.
+Larger finite scopes and liveness checks can then extend what a pass establishes.

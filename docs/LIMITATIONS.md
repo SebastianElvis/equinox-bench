@@ -140,6 +140,25 @@ reported campaign.
 
 - [ ] Declare the process measures before a later run.
 
+## L7 — Prompt sufficiency and failure attribution remain open
+
+The paper reports prompt sufficiency as a research question.
+The prompt review identifies defects that require 78 prompt revisions.
+The revised campaign does not establish that every remaining prompt determines
+the reference. Agent explanations and repeated failures do not establish this
+property. A counterexample establishes a disagreement with the reference.
+It does not identify the cause of that disagreement.
+
+An audit must match the prompt version, submission digest, and evaluator
+version. The reviewer must compare the disputed state or transition with the
+exact public requirement. The current records provide no complete blinded
+classification of the remaining failures.
+
+- [ ] Ask independent experts to reconstruct behaviour from the public inputs.
+- [ ] Review disputed requirements and counterexamples under a blinded procedure.
+- [ ] Separate explicit requirement violations, prompt defects, evaluator defects, and unresolved cases.
+- [ ] Hold the other components fixed when a comparison tests one repair.
+
 # Resolved design decisions
 
 This section records the decisions for the former deferred items.

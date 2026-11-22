@@ -1,26 +1,26 @@
 \section{Experimental evaluation}
 \label{sec:setup}
 
-This section evaluates five agents and examines task characteristics associated with their success.
-It also reports one focused confirmation experiment.
+This section measures agent performance, compares acceptance checks, and examines the evidence for prompt sufficiency.
+The appendices report task characteristics and a focused repeated-attempt experiment.
 
 \subsection{Research questions}
 
-\paragraph{RQ1 (Capability).}
-\emph{How capable are current AI agents at natural-language-to-TLA+ formalisation under semantic evaluation?}
+\paragraph{RQ1 (Agent performance).}
+\emph{How often do current AI agents satisfy the acceptance criterion?}
 Pass@3 measures whether one of three attempts records an equivalence pass.
-Attempt-level check survival shows which checks reject the outputs.
+We also report token efficiency and overlap between solved task sets.
 
-\paragraph{RQ2 (Task characteristics).}
-\emph{Which observable benchmark characteristics are associated with agent success or failure?}
-We analyse success multiplicity, pairwise solved-set overlap, differences between ever-solved and never-solved tasks, and protocol family.
+\paragraph{RQ2 (Acceptance criterion).}
+\emph{What does the behaviour comparison add to execution checks?}
+We compare check survival and the outcomes of the two behaviour directions.
+Positive and negative controls test whether the behaviour checks accept reference behaviour and reject known changes.
+G1--G3 do not reproduce the complete property and mutation procedures of prior benchmarks.
 
-\paragraph{RQ3 (Repeated-attempt robustness).}
-\emph{Do selected failures persist across new attempts, and which behaviour check rejects the outputs?}
-We run a focused experiment with one agent, Codex + GPT-5.6 Sol (\S\ref{sec:experiment-shared}).
-The experiment contains \RQThreeTasks{} tasks that Codex + GPT-5.6 Sol did not solve in the baseline experiment.
-For each selected task, both behaviour checks accept a control built from the published specification (Appendix~\ref{sec:appendix-rq3}).
-We run \RQThreeConfirmationAttempts{} new attempts for each task and measure task success, outcome stability, and behaviour-check failures.
+\paragraph{RQ3 (Prompt sufficiency).}
+\emph{What do the prompt audits establish about failure attribution?}
+We examine the prompt audit, confirmed repairs, and the limits of evaluator controls and repeated attempts.
+This analysis uses the recorded repair campaign and does not provide an independent estimate of prompt sufficiency.
 
 \subsection{Shared experimental setup}
 \label{sec:experiment-shared}
@@ -40,16 +40,17 @@ The attempts on the other tasks come from the first campaign.
 The evaluator scores every attempt again.
 The new Codex attempts use a later Codex command-line version, because the version that the host had installed could not run shell commands.
 
-For RQ3, Codex + GPT-5.6 Sol uses \texttt{max} effort with the fixed evaluator.
-RQ3 selects its tasks from this agent's complete revised baseline.
-The experiment includes all remaining zero-pass tasks with a passing positive control.
-This experiment tests whether repeated attempts overcome earlier failures.
+The supporting confirmation experiment uses Codex + GPT-5.6 Sol with \texttt{max} effort.
+It includes all \RQThreeTasks{} remaining zero-pass tasks with a passing positive control in the revised Sol baseline.
+The experiment adds \RQThreeConfirmationAttempts{} attempts per task (Appendix~\ref{sec:appendix-rq3}).
+It tests whether outcomes change across attempts, not why the earlier attempts fail.
 
 \paragraph{Limits and attempt policy.}
 Each generation receives 5,400 seconds and 300 agent tool calls (Table~\ref{tab:experiment-limits}).
 A 20,000,000-token safety limit stops a generation with abnormal token use.
 Each TLA+ tool and scoring container receives 8 CPUs and 16\,GB of memory.
-A generation timeout, tool limit, or invalid submission remains the final attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy). The evaluator scores any submission saved at a generation limit.
+A generation timeout, tool limit, or invalid submission remains the final attempt (Appendix~\ref{sec:appendix-setup} gives the retry policy).
+The evaluator scores any submission saved at a generation limit.
 A response that exceeds the output limit of the model provider also ends the attempt at a limit.
 
 \paragraph{Measures.}

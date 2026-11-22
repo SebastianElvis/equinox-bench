@@ -1,11 +1,11 @@
 \section{Supporting results}
 \label{sec:appendix-results}
 
-This section follows the three research questions in \S\ref{sec:setup}.
-It first reports agent outcomes, then task characteristics, and then repeated-attempt outcomes.
+This section supports the three research questions in \S\ref{sec:setup}.
+It reports agent outcomes, acceptance checks, task characteristics, prompt evidence, and repeated-attempt outcomes.
 Every pass@3 rate uses \TaskCount{} planned tasks.
 
-\subsection{RQ1: End-to-end capability}
+\subsection{RQ1: Agent performance}
 \label{sec:appendix-rq1}
 
 \paragraph{Agent outcomes.}
@@ -54,6 +54,9 @@ Claude Code + Sonnet 5 produces \SonnetEfficiency{}.
 OpenCode + GLM-5.3 produces \GLMEfficiency{}.
 Provider token records use different reporting conventions.
 
+\subsection{RQ2: Acceptance checks}
+\label{sec:appendix-checks}
+
 \paragraph{Check survival.}
 Table~\ref{tab:pass3-survival} gives the cumulative attempt counts at the main evaluation stages.
 The behaviour checks reject outputs that pass the execution checks.
@@ -82,13 +85,15 @@ G1--G5 (equivalence pass) & \SolEquivalencePasses &
 }
 \end{table}
 
-\subsection{RQ2: Task characteristics}
+\subsection{Task characteristics}
 \label{sec:appendix-rq2}
 
 The evaluation set has \TaskCount{} tasks in \ProtocolFamilies{} families.
 It contains \ConcurrentTasks{} concurrent tasks and \DistributedTasks{} distributed tasks.
-The following tables report shared difficulty and observable task properties.
+The following tables report shared outcomes and observable task properties.
 Figure~\ref{fig:protocol-families} gives the secondary protocol-family view.
+
+\input{figures/rq2-results}
 
 \paragraph{Success concentration.}
 Table~\ref{tab:rq2-success-multiplicity} counts each task once according to the number of agents that solve it.
@@ -208,7 +213,56 @@ The family inventory keeps collection counts, bounded-execution counts, and the 
 Each family rate in Figure~\ref{fig:protocol-families} uses all planned tasks in that family for one agent.
 
 \input{tables/task-families}
-\subsection{RQ3: Repeated-attempt outcomes}
+\subsection{RQ3: Evidence for prompt sufficiency}
+\label{sec:prompt-evidence}
+
+\paragraph{A confirmed prompt omission.}
+One task represents a relation as a function from ordered node pairs to Boolean values.
+The earlier prompt does not distinguish this representation from nested functions.
+Two earlier agent outputs use nested functions, which cause evaluator errors.
+The revised prompt states the tuple domain, and the three revised OpenCode attempts produce no evaluator infrastructure error.
+This case identifies a missing requirement in one earlier prompt.
+It does not establish that the other prompts contain every required transition.
+
+\paragraph{A separate evaluator defect.}
+Some prompts name a lifecycle state through an operator alias without fixing its string spelling.
+The earlier evaluator compares the spellings directly.
+The repaired evaluator binds the alias only when both specifications define it as one string literal and the candidate spelling names no other source label.
+The unchanged-prompt comparison in Appendix~\ref{sec:limitations} holds the submissions fixed and records the changed verdicts.
+This evidence concerns the evaluator, not an agent's ability to infer a transition.
+
+\paragraph{Requirements for a trace audit.}
+A trace audit must match the prompt version, submission digest, and evaluator version for each case.
+The reviewer must compare the first disputed state or transition with the exact public requirement.
+Agent tool feedback can show which local check the agent observes.
+It cannot establish that the hidden reference follows from the public inputs.
+Table~\ref{tab:failure-attribution} states the evidence that each diagnosis needs.
+The current records do not provide a complete blinded classification under this procedure.
+
+\begin{table}[H]
+\centering
+\caption{Evidence requirements for failure attribution.
+The table defines an audit procedure, not measured category counts.}
+\label{tab:failure-attribution}
+\footnotesize
+\begin{tabular}{p{0.23\textwidth}p{0.69\textwidth}}
+\toprule
+Diagnosis & Required evidence \\
+\midrule
+Explicit requirement violation & The saved output contradicts a specific public requirement at the disputed state or transition. \\
+Prompt defect & The reference requires a rule that the prompt omits or contradicts. \\
+Evaluator defect & The comparison rejects a compliant output because the evaluator implements the contract incorrectly. \\
+Unresolved case & The available evidence does not settle the disputed rule, or a resource limit prevents comparison. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An explicit requirement violation establishes an error in that output.
+It does not prove that the task has no other prompt defect or that the agent cannot succeed under another attempt policy.
+A future audit must first ask an independent reviewer to reconstruct the disputed requirement from the public inputs alone.
+The reviewer must then compare that interpretation with the reference, output, and counterexample without seeing the agent identity.
+
+\subsection{Repeated-attempt outcomes}
 \label{sec:appendix-rq3}
 
 Table~\ref{tab:pass3-multiplicity} counts agent--task groups by the number of successful attempts.
@@ -280,6 +334,11 @@ Across both groups, \RQThreeRepeatedFailureTasks{} tasks never pass and \RQThree
 
 Across both groups, \RQThreeEquivalenceRuns{} attempts reach both behaviour checks.
 Of these, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check, and \RQThreeBothBehaviorFailures{} of these also fail the required-behaviour check.
+These counts include resource limits.
+Figure~\ref{fig:rq3-guidance} gives each confirmation outcome.
+Repeated rejection does not distinguish a prompt defect from an agent error.
+
+\input{figures/rq3-results}
 
 The fixed plan records each task package digest.
 The \RQThreeUnverifiedTaskDigests{} invalid submissions have no scored task digest.
@@ -287,8 +346,6 @@ The record counts these submissions as failed attempts.
 
 \subsection{Record status}
 
-The released records contain evaluator image digests and source revisions.
-The records contain the complete process, retry, control, analysis, and audit records for the four Codex and Claude Code agents.
-The OpenCode + GLM-5.3 record contains the complete public run matrix, generation checkpoint, and retry records.
-The paper analysis validates the five run matrices together.
-The separate RQ3 result record contains the hashes of the fixed plan, the baseline record, and the confirmation record.
+The released records pin evaluator images, source revisions, task digests, and submission digests.
+The paper analysis validates the five agent matrices together.
+The confirmation records also bind the fixed plan, baseline, and further attempts through their hashes.

@@ -5,7 +5,7 @@ The public records include all \CampaignRuns{} planned attempts from the five ag
 The attempt-level analysis includes \EligibleRuns{} eligible attempts.
 Of these attempts, package validation rejects \InvalidSubmissions{} submissions, and \OfficialPasses{} record an equivalence pass.
 
-\subsubsection{RQ1 (Capability)}
+\subsubsection{RQ1 (Agent performance)}
 \label{sec:results-effectiveness}
 
 \textbf{The agents solve most tasks at pass@3.}
@@ -24,6 +24,19 @@ We report descriptive rates and run no significance test between agents.
 Figure~\ref{fig:effectiveness-efficiency} also reports equivalence passes per million recorded tokens for each agent.
 The analysis includes \TotalTokens{} recorded tokens, and Appendix~\ref{sec:appendix-rq1} gives the values.
 
+\textbf{The agents solve overlapping task sets.}
+At least one agent solves \UnionPassTasks{} distinct tasks, and all five agents solve \TasksSolvedByFiveAgents{}.
+No agent solves the other \NeverPassTasks{} tasks within its three attempts.
+Appendix~\ref{sec:appendix-rq2} reports solved-set overlap and task characteristics.
+These shared outcomes do not establish a common cause of failure.
+
+\textbf{RQ1 answer.}
+Each agent solves most benchmark tasks at pass@3.
+The rates range from \TerraPassAtK\% to \OpusPassAtK\% under the declared finite criterion.
+
+\subsubsection{RQ2 (Acceptance criterion)}
+\label{sec:results-checks}
+
 \textbf{Execution does not establish equivalence.}
 G1 accepts \BuildSurvivors{} attempts.
 G2 and G3 accept \MultipleStateSurvivors{} executable, nontrivial outputs.
@@ -33,63 +46,46 @@ Among the attempts that pass G1--G3, \BidirectionalMismatch{} fail both behaviou
 Another \ExtraBehaviorOnly{} fail only the no-extra-behaviour check, and \RequiredBehaviorOnly{} fail only the required-behaviour check.
 These counts include resource limits.
 Thus, nontrivial execution accepts \MultipleStateRate\% of eligible attempts, while bounded trace equivalence accepts \EquivalenceRate\%.
-Under independent check outcomes, we expect \ExpectedBidirectionalMismatch{} attempts to fail both checks.
-The observed count is \BidirectionalMismatch{}.
-This association describes the failed comparisons.
-It does not separate prompt defects from agent errors.
+The \OneDirectionOnly{} outputs that fail exactly one direction show that the two checks produce different decisions.
+Neither the failed direction nor a failure in both directions identifies the cause.
 
-\textbf{RQ1 answer.}
-Pass@3 ranges from \TerraPassAtK\% for Codex + GPT-5.6 Terra to \OpusPassAtK\% for Claude Code + Opus 5.
-Most outputs that reach the behaviour checks match the hidden reference.
-Execution alone still accepts \BehaviorDisagreements{} outputs that fail at least one behaviour check.
-
-\subsubsection{RQ2 (Task characteristics)}
-\label{sec:results-protocols}
-
-\textbf{Success concentrates on a shared subset of tasks.}
-Figure~\ref{fig:rq2} shows protocol-family rates and task-level success overlap.
-Appendix~\ref{sec:appendix-rq2} reports success multiplicity, pairwise solved-set overlap, and observable task properties.
-The agents solve \UnionPassTasks{} distinct tasks in total.
-No agent solves \TasksSolvedByZeroAgents{} tasks.
-Exactly one agent solves \TasksSolvedByOneAgent{} tasks, two agents solve \TasksSolvedByTwoAgents{}, three agents solve \TasksSolvedByThreeAgents{}, and four agents solve \TasksSolvedByFourAgents{}.
-All five agents solve \TasksSolvedByFiveAgents{} tasks.
-
-\input{figures/rq2-results}
-
-\textbf{Solved tasks have fewer observable variables.}
-These shared outcomes also correspond to differences in observable task features.
-The median ever-solved task has \EverSolvedMedianVariables{} observable variables, \EverSolvedMedianActions{} observable actions, and \EverSolvedMedianOperators{} required operators.
-The never-solved tasks have corresponding medians of \NeverSolvedMedianVariables{}, \NeverSolvedMedianActions{}, and \NeverSolvedMedianOperators{}.
-
-\textbf{Potential contamination.}
-Public sources create a risk of training-data contamination.
-Tasks from the TLA+ example repository form \EverSolvedCanonicalRate\% of the ever-solved tasks and \NeverSolvedCanonicalRate\% of the never-solved tasks.
-These example-repository tasks have a pooled pass@3 rate of \CanonicalRate\%, and the other tasks have a rate of \OtherSourceRate\%.
-Appendix~\ref{sec:appendix-rq2} provides details.
+\textbf{Controls support the checks within incomplete coverage.}
+Both behaviour checks accept all \PositiveControlsAssessed{} decided positive controls out of \PositiveControlsBuilt{}.
+At least one behaviour check rejects each of the \NegativeControlsDecided{} decided negative controls out of \NegativeControls{}.
+The calibration gives no comparison verdict for \PositiveControlsNoVerdict{} positive and \NegativeControlsNoVerdict{} negative controls.
+These controls test G4 and G5 directly with TLC, not the complete Docker submission pipeline.
+They test agreement with the reference, not whether the prompt determines that reference.
 
 \textbf{RQ2 answer.}
-The agents succeed and fail on substantially overlapping task sets, and their pass@3 intervals overlap.
-No agent solves \NeverPassTasks{} tasks, and all five agents solve most of the solved tasks.
+Execution alone accepts \BehaviorDisagreements{} outputs that fail at least one behaviour check.
+This difference supports a separate behaviour criterion, but it does not count proven agent errors.
+The decided controls support the implementation within their reported coverage.
 
-\subsubsection{RQ3 (Repeated-attempt robustness)}
+\subsubsection{RQ3 (Prompt sufficiency)}
 \label{sec:results-rq3}
 
-\input{figures/rq3-results}
+\textbf{Prompt review finds defects that affect evaluation.}
+The review identifies missing encodings, value shapes, guards, state updates, and contradictory transition descriptions.
+These findings lead us to revise \EncodingRevisedPrompts{} prompts and generate new attempts with every agent.
+For example, one earlier prompt leaves open whether a relation uses ordered pairs or nested functions.
+The revised prompt states the tuple domain (Appendix~\ref{sec:prompt-evidence}).
+The encoding check enumerates \EncodingEnumeratedTasks{} tasks and uses source-text checks for the other \EncodingSourceTextTasks{}.
+This check finds missing names and values, but it does not establish transition completeness.
 
-\textbf{Further attempts test the remaining failures.}
-Of \AttemptGroups{} agent--task groups, \ZeroPassGroups{} have no successful attempt, and \StableZeroPassGroups{} of these fail the same check first in all three attempts.
-The confirmation experiment tests whether these failures persist across new attempts.
-Figure~\ref{fig:rq3-guidance} shows the outcome of every confirmation attempt.
-Codex + GPT-5.6 Sol solves \RQThreeRecoveredTasks{} of the \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} new attempts.
+\textbf{The revised success rate does not isolate one repair.}
+The revised campaign records higher success, but it also changes evaluator and agent software.
+The comparison on 37 unchanged prompts scores the same 555 submissions again.
+It changes 29 verdicts from fail to pass and one from pass to fail (Appendix~\ref{sec:limitations}).
+A passing submission demonstrates success on one task under the criterion.
+It does not prove that every reasonable reading of the prompt determines the reference.
 
-\textbf{The behaviour checks identify the failed direction.}
-In the confirmation experiment, \RQThreeEquivalenceRuns{} attempts pass G1--G3 and reach the behaviour checks.
-The remaining attempts include \RQThreeInvalidSubmissions{} invalid submissions, \RQThreeBuildFailures{} build failures, and \RQThreeExecutionFailures{} execution failures.
-Of the attempts that reach the behaviour checks, \RQThreeExtraBehaviorFailures{} fail the no-extra-behaviour check.
-Among these failures, \RQThreeBothBehaviorFailures{} also fail the required-behaviour check, while \RQThreeExtraBehaviorOnlyRuns{} fail only the no-extra-behaviour check.
-Appendix~\ref{sec:appendix-rq3} reports these results by the stability of the first failed check in the baseline experiment.
+\textbf{Traces and repeated attempts answer narrower questions.}
+A counterexample identifies a disagreement with the reference.
+Attribution also requires the exact prompt requirement, the saved output, and a check for evaluator defects.
+Agent tool feedback can explain a local decision, but it cannot establish that the prompt states every required transition.
+The supporting experiment recovers \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks in \RQThreeConfirmationRuns{} further attempts (Appendix~\ref{sec:appendix-rq3}).
+The other tasks remain unsolved in that experiment, which does not establish a capability limit.
 
 \textbf{RQ3 answer.}
-The agent solves \RQThreeRecoveredTasks{} of \RQThreeTasks{} selected tasks with \RQThreeConfirmationAttempts{} new attempts per task.
-The other \RQThreeRepeatedFailureTasks{} tasks remain unsolved in this experiment.
-This result applies only to this experiment and one agent.
+The audit confirms prompt defects in the earlier tasks.
+The available evidence does not establish prompt sufficiency for every revised task or attribute every remaining failure to the agent.
