@@ -1,0 +1,234 @@
+% EQUINOX poster for the NeurIPS 2026 workshop "Who Verifies the Agents?".
+% The workshop format is 61 cm wide and 85 cm high, portrait.
+% Build with `make -C poster`. Every number comes from the paper macros, and
+% every chart is a generated paper figure, so the poster cannot drift from the
+% paper. The colours repeat docs/assets/figure-style.tex: ColorBrewer blues for
+% the benchmark and purple only for what the agent never sees.
+% Scale the Computer Modern math symbols to poster sizes.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=61cm,paperheight=85cm,margin=0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lining]{FiraSans}
+\usepackage[scale=0.9]{FiraMono}
+% Print math in Fira Sans, so a p-value matches the text.
+\usepackage[italic]{mathastext}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\input{../paper/records/results-macros.tex}
+
+% Colours from docs/assets/figure-style.tex.
+\definecolor{ink}{HTML}{1B2A41}
+\definecolor{accent}{HTML}{2171B5}
+\definecolor{primary}{HTML}{C6DBEF}
+\definecolor{zone}{HTML}{EFF3FA}
+\definecolor{databg}{HTML}{F3F8FD}
+\definecolor{line}{HTML}{4292C6}
+\definecolor{deep}{HTML}{08519C}
+\definecolor{hline}{HTML}{6A51A3}
+\definecolor{hfill}{HTML}{CFCBE6}
+\definecolor{hzone}{HTML}{F4F2F9}
+\definecolor{hdeep}{HTML}{54278F}
+\definecolor{muted}{HTML}{55554F}
+
+\newcommand{\Ssrc}{\ensuremath{\mathcal{S}_{\mathrm{src}}}}
+\newcommand{\Sout}{\ensuremath{\mathcal{S}_{\mathrm{out}}}}
+
+% One size for each role. The poster is read from about 1 m.
+\newcommand{\bodysize}{\fontsize{22}{29}\selectfont}
+\newcommand{\smallsize}{\fontsize{19}{25}\selectfont}
+\newcommand{\bignum}[1]{{\fontsize{70}{70}\selectfont\bfseries\color{deep}#1}}
+\newcommand{\midnum}[1]{{\fontsize{46}{46}\selectfont\bfseries\color{deep}#1}}
+\newcommand{\numlabel}[1]{{\smallsize\color{muted}#1}}
+
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\pagestyle{empty}
+
+% The width of one content column.
+\newlength{\colw}
+\setlength{\colw}{27.4cm}
+
+% A panel: a claim as the title, then content. Flat, no shadow.
+\newtcolorbox{panel}[1]{enhanced, colback=white, colframe=white,
+  boxrule=0pt, left=0pt, right=0pt, top=0pt, bottom=0pt,
+  fontupper=\bodysize, halign=left,
+  title={\fontsize{32}{38}\selectfont\bfseries #1},
+  coltitle=ink, colbacktitle=white, attach title to upper={\par\vspace{0.4cm}},
+  before skip=0pt, after skip=0pt}
+% A shaded card for a number or a note.
+\newtcolorbox{card}[1][]{enhanced, colback=zone, colframe=zone, boxrule=0pt,
+  arc=5pt, left=0.6cm, right=0.6cm, top=0.45cm, bottom=0.45cm,
+  fontupper=\bodysize, halign=left, before skip=0.4cm, after skip=0.4cm, #1}
+% A label above a panel title.
+\newcommand{\kicker}[1]{{\fontsize{22}{22}\selectfont\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{0.2cm}}
+% Two large numbers with their labels.
+\newcommand{\twonums}[4]{%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{13cm}>{\raggedright\arraybackslash}p{13cm}@{}}
+  \bignum{#1} & \bignum{#2}\\[0.15cm]
+  \numlabel{#3} & \numlabel{#4}
+  \end{tabular}\par\vspace{0.4cm}}
+
+% Bullets with a blue square.
+\newenvironment{points}{\begin{list}{\textcolor{accent}{\rule[0.18em]{0.42em}{0.42em}}}{%
+  \setlength{\leftmargin}{0.9cm}\setlength{\labelsep}{0.35cm}%
+  \setlength{\itemsep}{0.25cm}\setlength{\parsep}{0pt}\setlength{\topsep}{0.25cm}}}%
+  {\end{list}}
+
+\begin{document}
+\noindent\begin{minipage}[t][\dimexpr\textheight-1cm\relax][t]{\textwidth}
+\vspace{0pt}\color{ink}%
+\begin{tikzpicture}[remember picture, overlay]
+  % Header band.
+  \fill[zone] (current page.north west) rectangle ([yshift=-15.2cm]current page.north east);
+  \fill[accent] ([yshift=-15.2cm]current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+\end{tikzpicture}%
+\par\vspace*{1.6cm}%
+\hspace*{2.1cm}%
+\parbox[t]{56.8cm}{\vspace{0pt}%
+  {\fontsize{22}{26}\selectfont\bfseries\color{accent}EQUINOX\hfill
+   \color{muted}\mdseries NeurIPS 2026 Workshop: Who Verifies the Agents?\par}\vspace{0.7cm}
+  {\fontsize{54}{62}\selectfont\bfseries Agents write TLA+ that runs.\par
+  \color{deep}It often describes a different protocol.\par}\vspace{0.6cm}
+  {\fontsize{23}{30}\selectfont\color{muted}Benchmarking Natural-Language-to-TLA+ Formalisation by Bounded Trace Equivalence\par}\vspace{0.25cm}
+  {\fontsize{23}{30}\selectfont\bfseries Runchao Han\mdseries\color{muted}~~\textbullet~~Independent Researcher~~\textbullet~~\texttt{me@runchao.rocks}\par}\vspace{0.7cm}
+  \colorbox{white}{\parbox{55.6cm}{\vspace{0.5cm}\hspace*{0.4cm}%
+    {\fontsize{22}{28}\selectfont\bfseries\color{accent}ONE QUESTION\quad}%
+    {\fontsize{27}{34}\selectfont\bfseries How capable are AI agents at turning a protocol description into a TLA+ specification with the same behaviour?\par}\vspace{0.4cm}}}}%
+
+\vspace{2.1cm}
+
+\hspace*{2.1cm}%
+% ---------------------------------------------------------------- Left column
+\begin{minipage}[t][57.6cm][t]{\colw}
+\vspace{0pt}
+\kicker{The benchmark}
+\begin{panel}{Running is not the same as right}
+A specification can run under TLC and still omit required behaviour or allow forbidden behaviour.
+Current benchmarks check syntax, execution, or selected properties, so they accept it.
+
+\begin{card}
+\centering
+EQUINOX accepts an output only when\par\vspace{0.3cm}
+{\fontsize{32}{40}\selectfont $\Ssrc \subseteq \Sout$ \quad and \quad $\Sout \subseteq \Ssrc$}\par\vspace{0.2cm}
+{\smallsize\color{muted}no omitted behaviour \hspace{3.6cm} no extra behaviour\par
+over the observable variables, at one finite scope}
+\end{card}
+\end{panel}
+\vfill
+\begin{panel}{Every task hides a published reference}
+\begin{tikzpicture}[every node/.style={font=\bodysize, align=left, text width=10.4cm,
+    inner xsep=0.6cm, inner ysep=0.4cm, rounded corners=5pt},
+  arr/.style={-{Stealth[length=0.5cm,width=0.42cm]}, line width=2.5pt}]
+  \node[fill=databg, draw=line, line width=1.6pt] (sees) at (0,0)
+    {\textbf{\color{deep}Agent sees}\\prompt, interface, finite configuration};
+  \node[fill=primary, right=1.4cm of sees] (writes)
+    {\textbf{\color{deep}Agent writes}\\a TLA+ module and runs TLC};
+  \node[fill=hfill, draw=hline, line width=1.6pt, below=1.1cm of sees] (ref)
+    {\textbf{\color{hdeep}\faLock\ Hidden}\\published specification and name map};
+  \node[fill=hzone, draw=hline, line width=1.6pt, below=1.1cm of writes] (eval)
+    {\textbf{\color{hdeep}Evaluator}\\checks G1--G5 after the attempt};
+  \draw[arr, accent] (sees) -- (writes);
+  \draw[arr, accent] (writes) -- (eval);
+  \draw[arr, hline] (ref) -- (eval);
+\end{tikzpicture}
+
+\begin{card}
+\centering
+\begin{tikzpicture}[every node/.style={font=\bodysize, align=center}]
+  \node (a) {\midnum{207}\\\numlabel{packages}\\\numlabel{from 52 repos}};
+  \node[right=1.6cm of a] (b) {\midnum{118}\\\numlabel{run at a}\\\numlabel{finite scope}};
+  \node[right=1.6cm of b] (c) {\midnum{\TaskCount}\\\numlabel{tasks in}\\\numlabel{\ProtocolFamilies{} families}};
+  \draw[-{Stealth[length=0.5cm]}, line width=2.5pt, accent] (a) -- (b);
+  \draw[-{Stealth[length=0.5cm]}, line width=2.5pt, accent] (b) -- (c);
+\end{tikzpicture}
+\end{card}
+\end{panel}
+\vfill
+\kicker{Finding 1}
+\begin{panel}{Execution is necessary, not sufficient}
+\twonums{\MultipleStateRate\%}{\EquivalenceRate\%}{of attempts run under TLC}{agree with the reference}
+\textbf{\BehaviorDisagreements{} of \MultipleStateSurvivors{}} executable outputs fail a behaviour check.\par\vspace{0.4cm}
+\centering\includegraphics[width=0.84\linewidth]{../paper/figures/check-survival.pdf}\par
+\raggedright
+\begin{card}
+\textbf{The evaluator passes its own tests:} \PositiveControlsPassed/\PositiveControlsAssessed{} decided reference rewrites accepted, \NegativeControlsDetected/\NegativeControlsDecided{} decided mutants rejected.
+\end{card}
+\end{panel}
+\end{minipage}%
+\hspace{2cm}%
+% ---------------------------------------------------------------- Right column
+\begin{minipage}[t][57.6cm][t]{\colw}
+\vspace{0pt}
+\kicker{Finding 2}
+\begin{panel}{Stronger models solve more tasks}
+\twonums{\StrongOtherFirstPassAtOne\%}{\StrongOtherSecondPassAtOne\%}{pass@1, Opus 5 and Sol}{pass@1, the other three}
+The two stronger agents win on \textbf{\StrongOtherWins{} tasks} and lose on \StrongOtherLosses{} (sign test, $p$\StrongOtherSignP).\par\vspace{0.5cm}
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r r}
+\toprule
+\textbf{Agent} & \textbf{pass@1} & \textbf{pass@3}\\
+\midrule
+Claude Code + Opus 5 & \textbf{\OpusPassAtOne\%} & \textbf{\OpusPassAtK\%}\\
+Codex + GPT-5.6 Sol & \SolPassAtOne\% & \SolPassAtK\%\\
+\midrule
+Codex + GPT-5.6 Terra & \TerraPassAtOne\% & \TerraPassAtK\%\\
+Claude Code + Sonnet 5 & \SonnetPassAtOne\% & \SonnetPassAtK\%\\
+OpenCode + GLM-5.3 & \GLMPassAtOne\% & \GLMPassAtK\%\\
+\bottomrule
+\end{tabular*}}
+\begin{card}
+\textbf{The model matters inside one harness.}\par\vspace{0.15cm}
+Claude Code: Sonnet 5 \SonnetPassAtOne\% \faArrowRight\ Opus 5 \textbf{\OpusPassAtOne\%}\par
+Codex: Terra \TerraPassAtOne\% \faArrowRight\ Sol \textbf{\SolPassAtOne\%}\par\vspace{0.15cm}
+Protocol formalisation depends heavily on model capability.
+\end{card}
+\end{panel}
+\vfill
+\kicker{Finding 3}
+\begin{panel}{Agents stop as soon as TLC passes}
+\twonums{\SelfStoppedBehaviorFailures}{\SolvedElsewhereBehaviorSelfStopped}{of \BehaviorDisagreements{} wrong outputs are submitted by the agent itself}{are on tasks the same agent solves in another attempt}
+\centering\includegraphics[width=0.84\linewidth]{../paper/figures/failure-endings.pdf}\par
+\raggedright
+\begin{points}
+\item Every attempt runs TLC, but TLC cannot see a missing or extra transition.
+\item Wrong outputs get as many TLC runs as right ones (median \BehaviorFailureMedianTlcCalls{} against \AllCheckMedianTlcCalls).
+\item \ConfirmationRuns{} more attempts solve only \ConfirmationRecoveredTasks{} of \ConfirmationTasks{} failed tasks.
+\end{points}
+\begin{card}
+\textbf{Testing helps.} Attempts that also test variants of their model pass \textbf{\DiagnosticVariantPassRate\%} of the time, against \NoDiagnosticVariantPassRate\% for the others.
+\end{card}
+\end{panel}
+\end{minipage}
+
+\vspace{1.3cm}
+
+% ---------------------------------------------------------------- Takeaways
+\begin{tcolorbox}[enhanced, width=56.8cm, enlarge left by=2.1cm, colback=ink, colframe=ink, arc=6pt,
+  left=1cm, right=1cm, top=0.7cm, bottom=0.7cm, fontupper=\bodysize\color{white}]
+{\fontsize{30}{36}\selectfont\bfseries Three takeaways}\par\vspace{0.5cm}
+\begin{tabular}{@{}p{1.6cm}>{\raggedright\arraybackslash}p{15.6cm}@{\hspace{0.8cm}}p{1.6cm}>{\raggedright\arraybackslash}p{15.6cm}@{\hspace{0.8cm}}p{1.6cm}>{\raggedright\arraybackslash}p{15.6cm}@{}}
+{\fontsize{40}{40}\selectfont\color{primary}\faCheckDouble} &
+\textbf{Check behaviour, not execution.}\newline A benchmark or a training loop that rewards TLC success rewards the wrong protocol. &
+{\fontsize{40}{40}\selectfont\color{primary}\faBrain} &
+\textbf{Model capability drives the result.}\newline Stronger models solve more tasks, even in the same harness. &
+{\fontsize{40}{40}\selectfont\color{primary}\faFlagCheckered} &
+\textbf{Agents need an equivalence signal.}\newline TLC alone tells them to stop too early.\\
+\end{tabular}
+\end{tcolorbox}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=south west, inner sep=0pt, text width=56.8cm, align=left] at ([xshift=2.1cm, yshift=1.3cm]current page.south west)
+    {\smallsize\color{muted}Scope: equivalence at one declared finite scope. \NeverPassTasks{} tasks remain unsolved; \NeverBuildTasks{} of them fail the interface check in every attempt and are under review.};
+\end{tikzpicture}
+\end{minipage}
+\end{document}

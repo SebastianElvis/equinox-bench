@@ -275,7 +275,7 @@ def render_effectiveness(
     axis.set_xticks(
         range(len(ordered)),
         [AGENT_LABELS[point.name].replace(" + ", "\n") for point in ordered],
-        fontsize=5.6,
+        fontsize=6.2,
     )
     axis.set_ylim(0, 100)
     axis.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
@@ -351,8 +351,8 @@ def render_failure_endings(series: list[FailureEndings], output: Path) -> None:
     """Write one stacked bar of failed attempts for each agent."""
 
     _use_style()
-    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 1.75))
-    figure.subplots_adjust(left=0.37, right=0.98, bottom=0.22, top=0.80)
+    figure, axis = plt.subplots(figsize=(PANEL_WIDTH, 2.0))
+    figure.subplots_adjust(left=0.40, right=0.98, bottom=0.2, top=0.74)
     ordered = sorted(
         series,
         key=lambda item: (item.name not in STRONG_AGENTS, list(AGENT_STYLES).index(item.name)),
@@ -371,14 +371,14 @@ def render_failure_endings(series: list[FailureEndings], output: Path) -> None:
         left = [base + value for base, value in zip(left, values)]
     _apply_style(axis)
     axis.grid(axis="y", visible=False)
-    axis.tick_params(axis="y", labelsize=6)
+    axis.tick_params(axis="y", labelsize=6.4)
     axis.set_xlabel("Failed attempts")
     axis.legend(
         loc="lower left",
-        bbox_to_anchor=(-0.45, 1.0),
-        ncol=2,
+        bbox_to_anchor=(-0.66, 1.0),
+        ncol=1,
         frameon=False,
-        fontsize=5.4,
+        fontsize=6.2,
         handlelength=1.0,
         columnspacing=0.6,
         borderaxespad=0.0,
