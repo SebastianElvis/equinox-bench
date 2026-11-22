@@ -164,9 +164,9 @@
 {\fontsize{32}{38}\selectfont\bfseries Three takeaways}\par\vspace{0.4cm}
 \begin{tabular}{@{}p{1.9cm}>{\raggedright\arraybackslash}p{22.0cm}@{}}
 {\fontsize{40}{40}\selectfont\color{primary}\faCheckDouble} &
-\textbf{Check behaviour, not execution}: benchmarks, training rewards, and the agent itself should compare a specification with the intended protocol, because TLC alone passes wrong ones.\\ \noalign{\vspace{0.6cm}}
+\textbf{Check behaviour, not execution}: benchmarks, training rewards, and the agent itself should compare a specification with the intended protocol, because TLC alone passes wrong ones.\\ \noalign{\vspace{1.2cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faBrain} &
-\textbf{The model matters a lot for autoformalisation}: in the same harness, a stronger model passes up to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} percentage points more attempts.\\ \noalign{\vspace{0.6cm}}
+\textbf{Use the strongest model you can for autoformalisation}: in the same harness, a stronger model passes up to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} percentage points more attempts.\\ \noalign{\vspace{1.2cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faRedo} &
 \textbf{The agent should diagnose, not just retry}: when it keeps failing a task, it should inspect the failed check instead of sampling again.\\
 \end{tabular}
