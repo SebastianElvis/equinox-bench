@@ -1,0 +1,102 @@
+% The whole EQUINOX pipeline for the poster: paper Figure 1(a) and 1(b)
+% joined at their shared dataset block. The shapes, the labels, and the
+% counts repeat docs/assets/dataset-pipeline.tex and
+% docs/assets/evaluation-flow.tex. Build with `make -C poster pipeline.pdf`.
+\documentclass[border=1pt]{standalone}
+\input{../docs/assets/figure-style}
+
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% ---- source and imported packages -------------------------------- %
+\node[external, text width=1.80cm, minimum height=2.20cm] (src) at (0.00,-0.80)
+  {\hd{\faCodeBranch\ Source projects}\badge{52} repositories at pinned commits};
+\node[data, text width=1.90cm, minimum height=2.20cm] (pkg) at (3.54,-0.80)
+  {\hd{\badge{207} tasks}one pinned source module each};
+
+% ---- the admitted tasks ------------------------------------------ %
+\node[group, minimum width=2.60cm, minimum height=3.58cm] (adm) at (7.60,-0.02) {};
+\node[heading] at (7.74,-0.14) {\faCheckCircle\ \badge{115} tasks};
+\node[data, text width=2.04cm, minimum height=1.40cm] (docs) at (7.74,-0.64)
+  {\faFile*\ natural language documents};
+\node[hidden, text width=2.04cm, minimum height=1.40cm] (mod) at (7.74,-2.12)
+  {\faFileCode\ TLA+ module and configuration};
+
+\draw[flow] (src.east) -- (pkg.west)
+  node[lbl, midway, above=2pt, text width=1.40cm] {import the pinned source};
+\draw[flow] (pkg.east) -- (pkg.east -| adm.west)
+  node[lbl, midway, above=2pt, text width=1.75cm] {stage, validate, and execute};
+\node[lbl, anchor=north, text width=1.75cm]
+  at ($(pkg.east)!0.5!(pkg.east -| adm.west)+(0,-0.12)$)
+  {\badge[store]{\textcolor{ink}{92}} lack a record or fail a check};
+
+% ---- the dataset, shared by both halves -------------------------- %
+\begin{scope}[xshift=11.50cm]
+\node[group, minimum width=3.20cm, minimum height=5.02cm] (ds) at (0.00,0.00) {};
+\node[heading] at (0.14,-0.12) {\faDatabase\ Dataset};
+\node[data, text width=2.64cm, minimum height=1.45cm] (task) at (0.14,-0.62)
+  {\textbf{\faEye\ Task input}\\prompt, interface, configuration};
+\node[hidden, text width=2.64cm, minimum height=1.80cm] (hide) at (0.14,-2.50)
+  {\textbf{\faLock\ Hidden evaluation data}\\source module, manifest, adapter, configuration};
+
+% ---- the agent flow ---------------------------------------------- %
+\node[group, minimum width=5.95cm, minimum height=1.95cm] (executor) at (3.80,0.00) {};
+\node[heading] at (3.94,-0.12) {\faRobot\ Agent executor};
+\node[component, text width=2.35cm, minimum height=1.12cm] (agent) at (3.94,-0.62)
+  {\textbf{Agent}\\model, effort, and harness};
+\node[component, align=center, text width=1.75cm, minimum height=1.12cm] (tools)
+  at (7.30,-0.62) {\textbf{SANY + TLC}};
+\draw[both ways] (agent.east) -- (tools.west);
+
+\node[data, text width=2.60cm, minimum height=1.20cm] (raw) at (10.30,-0.10)
+  {\textbf{\faFileExport\ Raw results}\\TLA+ module and token-use record};
+
+% ---- the evaluator flow ------------------------------------------ %
+\node[hidden group, minimum width=8.85cm, minimum height=2.62cm] (evaluator) at (3.80,-2.40) {};
+\node[heading, text=hdeep] at (3.94,-2.52) {\faGavel\ Evaluator};
+\path[fill=hfill, rounded corners=2pt]
+  (3.97,-3.20) -- (7.57,-3.36) -- (7.57,-4.20) -- (3.97,-4.36) -- cycle;
+\draw[white, line width=1.2pt] (5.17,-3.23) -- (5.17,-4.33);
+\draw[white, line width=1.2pt] (6.37,-3.29) -- (6.37,-4.27);
+\node[lbl] at (4.57,-3.78) {build};
+\node[lbl] at (5.77,-3.78) {run TLC};
+\node[lbl] at (6.97,-3.78) {$\geq 2$\\states};
+
+\coordinate (fork) at (7.80,-3.78);
+\node[lbl, anchor=west, inner sep=1pt] (g4) at (8.05,-3.42) {$\Ssrc{\subseteq}\Sout$};
+\node[lbl, anchor=west, inner sep=1pt] (g5) at (8.05,-4.14) {$\Sout{\subseteq}\Ssrc$};
+\coordinate (join) at (10.50,-3.78);
+\node[lbl, anchor=west, align=left] (eq) at (10.72,-3.78)
+  {\textbf{accept}\\$\Sout{=}\Ssrc$};
+\draw[draw=ink, line width=0.7pt] (7.57,-3.78) -- (fork);
+\draw[relation] (fork) |- (g4.west);
+\draw[relation] (fork) |- (g5.west);
+\draw[draw=ink, line width=0.7pt] (g4.east) -| (join);
+\draw[draw=ink, line width=0.7pt] (g5.east) -| (join);
+\draw[relation, draw=hline] (join) -- (eq.west);
+\fill[hline] (join) circle (1.6pt);
+
+\node[data, text width=2.42cm, minimum height=1.55cm] (results) at (13.25,-2.92)
+  {\textbf{\faChartBar\ Results}\\pass rate};
+
+% ---- the main flow, in order ------------------------------------- %
+\draw[flow] (task.east |- agent.west) -- (agent.west)
+  node[step badge, midway, above=3pt] {1};
+\draw[flow] (executor.east |- raw.west) -- (raw.west)
+  node[step badge, midway, above=3pt] {2};
+\draw[flow] (raw.south) -- (raw.south |- evaluator.north)
+  node[step badge, midway, left=5pt] (s3) {3};
+\node[lbl, anchor=east] at ($(s3.west)+(-0.06,0)$) {after the agent exits};
+\draw[flow] (evaluator.east |- results.west) -- (results.west)
+  node[step badge, midway, above=3pt] {4};
+\draw[hidden flow] (hide.east) -- (hide.east -| evaluator.west);
+\end{scope}
+
+% The two arrows never cross, and no arrow runs from the module to the prompt.
+\draw[flow] (docs.east) -- (docs.east -| task.west)
+  node[lbl, midway, above=2pt, text width=1.30cm] {write the prompt};
+\draw[hidden flow] (mod.east) -- (mod.east -| hide.west)
+  node[lbl, midway, below=2pt, text width=1.30cm] {pin the reference};
+\end{tikzpicture}
+\end{document}
