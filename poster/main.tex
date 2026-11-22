@@ -164,13 +164,13 @@
 {\fontsize{32}{38}\selectfont\bfseries Four takeaways}\par\vspace{0.4cm}
 \begin{tabular}{@{}p{1.9cm}>{\raggedright\arraybackslash}p{22.0cm}@{}}
 {\fontsize{40}{40}\selectfont\color{primary}\faCheckDouble} &
-{\fontsize{26}{32}\selectfont\bfseries Check behaviour, not execution.}\newline A specification that executes can still describe a different protocol, so benchmarks and training loops must compare behaviour.\\ \noalign{\vspace{0.3cm}}
+Benchmarks and training loops must \textbf{check behaviour, not execution}, because a specification that executes can still describe a different protocol.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faBrain} &
-{\fontsize{26}{32}\selectfont\bfseries Model capability matters.}\newline Inside the same agent harness, the stronger model passes \fpeval{round(\SolPassAtOne-\TerraPassAtOne,1)} to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} percentage points more attempts.\\ \noalign{\vspace{0.3cm}}
+\textbf{Model capability drives success}: in the same agent harness, a stronger model passes \fpeval{round(\SolPassAtOne-\TerraPassAtOne,1)} to \fpeval{round(\OpusPassAtOne-\SonnetPassAtOne,1)} percentage points more attempts.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faRedo} &
-{\fontsize{26}{32}\selectfont\bfseries Retries are not a fix.}\newline More attempts help on tasks that an agent sometimes solves, but a task that an agent keeps failing stays unsolved.\\ \noalign{\vspace{0.3cm}}
+\textbf{Retries help but are not a fix}, since a task that an agent keeps failing stays unsolved after many more attempts.\\ \noalign{\vspace{0.6cm}}
 {\fontsize{40}{40}\selectfont\color{primary}\faFlagCheckered} &
-{\fontsize{26}{32}\selectfont\bfseries Agents need a better signal.}\newline A passing TLC run tells the agent to submit even when the behaviour is wrong, so agents need a behaviour check.\\
+\textbf{Agents need a better signal than TLC}, which tells them to submit even when the behaviour is wrong.\\
 \end{tabular}
 \end{tcolorbox}
 \end{minipage}%
