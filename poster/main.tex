@@ -205,11 +205,11 @@
 \begin{panel}{Agents stop as soon as TLC passes}
 The instructions warn every agent that model checking does not establish behavioural equivalence. Yet:\par\vspace{0.3cm}
 \statbar{The agent itself submits \SelfStoppedBehaviorFailures{} of \BehaviorDisagreements{} wrong outputs}{\fpeval{round(100*\SelfStoppedBehaviorFailures/\BehaviorDisagreements,0)}\%}{\SelfStoppedBehaviorFailures/\BehaviorDisagreements}{deep}
-\centering\includegraphics[width=0.9\linewidth]{figures/failure-endings.pdf}\par
-\raggedright
 \begin{card}
 \textbf{Why?} Every attempt runs TLC, but TLC cannot see a missing or extra transition.
 \end{card}
+\centering\includegraphics[width=0.9\linewidth]{figures/failure-endings.pdf}\par
+\raggedright
 \end{panel}
 \end{minipage}
 
