@@ -1,6 +1,6 @@
 # Architecture
 
-TLA-AgentBench has two processes. One process generates a dataset. The other
+EQUINOX has two processes. One process generates a dataset. The other
 process evaluates an agent on that dataset.
 
 ![Dataset construction](assets/dataset-pipeline.svg)

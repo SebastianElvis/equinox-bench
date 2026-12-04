@@ -26,7 +26,7 @@ analysis row holds the records that support the dataset properties.
 
 ## 1. Source import strategy
 
-TLA-AgentBench does not scale by independently writing protocol transition
+EQUINOX does not scale by independently writing protocol transition
 systems. Every task pins an executable TLA+/PlusCal specification that another
 project authored and maintains. The evaluator scores a candidate against that
 pinned source module. The benchmark writes no reference specification of its

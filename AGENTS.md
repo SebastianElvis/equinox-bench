@@ -2,7 +2,7 @@
 
 ## Project
 
-TLA-AgentBench evaluates offline agents that translate natural-language
+EQUINOX evaluates offline agents that translate natural-language
 descriptions of concurrent and distributed protocols into TLA+.
 Correctness, reproducibility, source records, and evaluator isolation are more
 important than source-level similarity.

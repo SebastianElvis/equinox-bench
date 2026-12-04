@@ -1,16 +1,29 @@
-# TLA-AgentBench
+# EQUINOX
 
-TLA-AgentBench tests offline coding agents. Each agent reads a
-self-contained natural-language description of a concurrent or distributed
-protocol. The agent must write a TLA+ specification that matches
-the protocol's behavior.
+EQUINOX is a benchmark for coding agents that write TLA+. Each task gives the
+agent a natural-language description of a concurrent or distributed protocol.
+The agent must write a TLA+ specification with the same behavior as the
+protocol. The agent works offline.
+
+The benchmark holds 201 tasks from 51 open-source projects. Each task comes
+from a TLA+ or PlusCal specification that another project wrote. That
+specification is the hidden scoring reference. The paper evaluates agents on
+115 of these tasks.
+
+## How scoring works
 
 The evaluator does **not** use source similarity or a language-model judge.
-Instead, a private evaluator applies five mandatory checks. It builds the
-package, executes the declared finite model, and rejects a one-state model.
-It then checks both directions of bounded trace inclusion. The two directions
-together require bounded trace equivalence. A task passes only when the
-submission passes all five checks. See
+It applies five mandatory checks, G1 to G5:
+
+1. G1 checks that the package is safe and that SANY accepts it.
+2. G2 checks that TLC runs the declared finite model to the end.
+3. G3 checks that the model reaches more than one state.
+4. G4 checks that the submission permits every reference behavior.
+5. G5 checks that the submission permits no behavior that the reference
+   forbids.
+
+G4 and G5 together require bounded trace equivalence. A task passes only when
+the submission passes all five checks. Read
 [`docs/EVALUATION.md`](docs/EVALUATION.md) for the full check list.
 
 ## Dataset strategy: source import
@@ -30,12 +43,12 @@ Curators must not invent transitions, invariants, or repairs.
 Read [`docs/DATASET.md`](docs/DATASET.md) for the full policy, the list of
 source projects, and how the curator validates and packages a source.
 
-## Current status
+## Dataset status
 
-The flat `dataset/tasks/` directory holds 201 committed packages. Each package uses
-the same `hidden-eval-data/manifest.yaml` schema; its `split` field records whether it is
-development, private, or unassigned. The dataset currently contains 4
-development tasks, 3 private tasks, and 194 unassigned tasks.
+The flat `dataset/tasks/` directory holds 201 task packages. Each package
+uses the same `hidden-eval-data/manifest.yaml` schema. Its `split` field
+records whether the task is development, private, or unassigned. The dataset
+contains 4 development tasks, 3 private tasks, and 194 unassigned tasks.
 
 The curator derives four dataset-suitability properties. The generated
 [`dataset/metadata.yaml`](dataset/metadata.yaml) records their states.
@@ -81,11 +94,13 @@ uv run tlabench run results/glm53-smoke \
   --seed 1 --task-id abstract-thread-barrier --through plan
 ```
 
-To reproduce the paper from the released records, read
-[`REPRODUCE.md`](REPRODUCE.md). It needs no agent credentials.
-[`docs/EVALUATION.md`](docs/EVALUATION.md) records the current
-fixed evaluator image digest, the toolchain pins, and the exact
-reproduction command.
+## Reproduce the paper
+
+Read [`REPRODUCE.md`](REPRODUCE.md). It rebuilds every number, table, and
+figure from the released records in `paper/records/`. It needs no agent
+credentials and no network.
+[`docs/EVALUATION.md`](docs/EVALUATION.md) records the fixed evaluator image
+digest and the toolchain pins.
 
 ## Commands
 
@@ -148,10 +163,8 @@ the trust-boundary overview.
 - `docker/`: the network-disabled evaluator image and sandbox
   configuration.
 - `tests/fixtures/submissions/`: evaluator test data.
-- `results/`: the raw evaluation records. This path is a symlink to a private
-  repository that holds the campaign evidence with Git LFS. A fresh clone has
-  no `results/`, and every command that writes there creates it. The public
-  evidence lives in `paper/records/`, which every reader can read.
+- `results/`: the raw evaluation records. A fresh clone has no `results/`.
+  Every command that writes there creates it.
 - `paper/records/`: the released public evidence. `tlabench release` writes
   it, and `tlaanalysis` reads it.
 
@@ -182,5 +195,8 @@ manifest records the license of its source.
 ## Limitations
 
 `paper/sections/limitations.tex` states the limitations of the evaluation.
-Contributors also keep `docs/LIMITATIONS.md`, an open-work list that the
-submission archive does not carry.
+[`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) lists the open work.
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open a pull request.
