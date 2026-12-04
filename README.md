@@ -49,8 +49,10 @@ Read [`docs/USAGE.md`](docs/USAGE.md) to score a submission or run an agent.
 
 ## Paper
 
-The first EQUINOX paper appeared at the NeurIPS 2026 Workshop on Who Verifies
-the Agents? Toward Reliable Agent Development. The `paper/` directory holds
+The [first EQUINOX paper](https://neurips.cc/virtual/2026/172937) appeared at
+the NeurIPS 2026 workshop
+[Who Verifies the Agents? Toward Reliable Agent Development](https://neurips.cc/virtual/2026/workshop/137488).
+The `paper/` directory holds
 the current paper source. Read [Citation](#citation) to cite it.
 
 ## License
@@ -71,6 +73,7 @@ Cite EQUINOX with this BibTeX entry:
   author    = {Han, Runchao},
   booktitle = {NeurIPS 2026 Workshop on Who Verifies the Agents?
                Toward Reliable Agent Development},
-  year      = {2026}
+  year      = {2026},
+  url       = {https://neurips.cc/virtual/2026/172937}
 }
 ```
