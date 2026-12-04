@@ -53,7 +53,7 @@ It therefore selects \TaskCount{} tasks.
 
 \begin{table}[H]
 \centering
-\caption{Suitability states for 207 packages; each row sums to 207.
+\caption{Suitability states for 201 packages; each row sums to 201.
 Evaluator filters yield \TaskCount{} tasks.}
 \label{tab:suitability}
 \footnotesize
@@ -62,31 +62,31 @@ Evaluator filters yield \TaskCount{} tasks.}
 \toprule
 Property & Satisfied & Not sat. & Unknown \\
 \midrule
-\texttt{source\_record}        & 201 &   0 &   6 \\
-\texttt{bounded\_execution}    & 118 &  81 &   8 \\
-\texttt{bounded\_behavior\_comparison} & 0 & 2 & 205 \\
-\texttt{task\_definition}      & 205 &   1 &   1 \\
+\texttt{source\_record}        & 201 &   0 &   0 \\
+\texttt{bounded\_execution}    & 118 &  75 &   8 \\
+\texttt{bounded\_behavior\_comparison} & 0 & 2 & 199 \\
+\texttt{task\_definition}      & 199 &   1 &   1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The diagnostic uses the pinned TLA+ Tools 1.7.4, a 60-second SANY timeout, eight TLC workers, 16\,GB of memory, and 600 seconds of TLC per configuration.
-Of the 89 packages that do not satisfy bounded execution, 81 have a measured refutation and eight remain unknown.
+Of the 83 packages that do not satisfy bounded execution, 75 have a measured refutation and eight remain unknown.
 Six unknown packages declare no observable interface.
 One reaches its TLC timeout before that check.
 One has a stale bounded record after its source import changed.
 
 Table~\ref{tab:bounded} applies the diagnostic causes in order and counts each package once.
 The 32 timeouts depend on the declared budget and machine.
-The remaining 57 outcomes do not change with a larger timeout.
-Seventeen packages attempt no TLC configuration: 14 declare no finite configuration, and 3 fail at SANY first.
-The fourth SANY-failure package attempts its declared TLC configurations, so it is not among the seventeen.
+The remaining 51 outcomes do not change with a larger timeout.
+Eleven packages attempt no TLC configuration: 8 declare no finite configuration, and 3 fail at SANY first.
+The fourth SANY-failure package attempts its declared TLC configurations, so it is not among the eleven.
 % source: dataset/tasks/*/analysis/bounded-execution.yaml; recomputed over all
-% 207 packages on 2026-08-12
+% 201 packages on 2026-08-12
 
 \begin{table}[H]
 \centering
-\caption{First cause that blocks bounded execution for 89 sources.
+\caption{First cause that blocks bounded execution for 83 sources.
 The deadlock/property row contains three deadlocks and one safety violation.}
 \label{tab:bounded}
 \small
@@ -97,13 +97,13 @@ First blocking cause & Packages \\
 TLC timeout at 600\,s               &  32 \\
 Required action not reached         &  16 \\
 No observable interface declared    &   6 \\
-No finite configuration to run      &  14 \\
+No finite configuration to run      &   8 \\
 Entry-module or configuration error &  12 \\
 Deadlock or property violation      &   4 \\
 SANY failure                        &   4 \\
 Stale bounded-execution record      &   1 \\
 \midrule
-Total                               &  89 \\
+Total                               &  83 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -215,7 +215,7 @@ They remove source module names, private paths, hidden expressions, TLC traces, 
 \subsection{Source projects and task packages}
 \label{sec:appendix-sources}
 
-The 207 committed packages import 52 repositories.
+The 201 committed packages import 51 repositories.
 The \TaskCount{} evaluation tasks come from 36 of those repositories.
 Each manifest records the repository URL, the immutable revision, every imported path and SHA-256 hash, and the licence record.
 Validation recomputes the hashes.
@@ -253,10 +253,9 @@ Prompt words & 484 & 3{,}353 \\
 The collection contains 114{,}225 primary-source TLA+ lines.
 % source: dataset/tasks/*/upstream/**; dataset/tasks/*/task-input/prompt.md
 
-Of the 207 packages, 195 have a permissive or dual-permissive licence, and six have another recorded licence.
-The other six packages come from a published archive with no licence record.
-The release withholds those six, and none enters the evaluation set.
-The source table retains their archive SHA-256 so that the private source record remains reproducible.
+Of the 201 packages, 195 have a permissive or dual-permissive licence, and six have another recorded licence.
+We removed six more packages because their published archive has no licence record.
+None of the six was an evaluation task.
 % source: dataset/tasks/*/hidden-eval-data/manifest.yaml;
 % dataset/metadata.yaml
 

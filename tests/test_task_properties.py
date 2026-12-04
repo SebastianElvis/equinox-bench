@@ -84,7 +84,7 @@ def test_task_rationales_are_deterministic_builder_output() -> None:
 
 def test_every_metadata_record_has_the_compact_property_set() -> None:
     metadata = load_model(METADATA, DatasetMetadata)
-    assert len(metadata.tasks) == 207
+    assert len(metadata.tasks) == 201
     for record in metadata.tasks.values():
         assert set(record.properties) == set(PropertyName)
 

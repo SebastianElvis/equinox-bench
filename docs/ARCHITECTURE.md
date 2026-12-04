@@ -1,6 +1,6 @@
 # Architecture
 
-TLA-AgentBench has two processes. One process generates a dataset. The other
+EQUINOX has two processes. One process generates a dataset. The other
 process evaluates an agent on that dataset.
 
 ![Dataset construction](assets/dataset-pipeline.svg)
@@ -292,7 +292,7 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `src/tla_toolkit/java/SanySemantics.java` | Export the SANY semantic graph of one module as JSON. |
 | `docker/` | Build the network-disabled evaluator image. |
 | `tests/fixtures/submissions/` | Store evaluator test data. |
-| `results/` | Store run and evaluation records. A private symlink; absent in a fresh clone. |
+| `results/` | Store run and evaluation records. A fresh clone has no `results/`. |
 | `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
 
 ## Figure design basis

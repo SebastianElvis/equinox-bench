@@ -7,7 +7,7 @@
 % source_record.external_sources).
 \begin{table*}[p]
 \centering
-\caption{Sources for 207 packages: 52 projects at 52 pinned revisions. The table has 53 rows because one revision has two licenses. Links identify Git commits; the unlinked 64-character value hashes a published archive. \texttt{Packages} counts imports. Manifests pin paths, file hashes, and license URLs.}
+\caption{Sources for 201 packages: 51 projects at 51 pinned revisions. The table has 52 rows because one revision has two licenses. Links identify Git commits; the unlinked 64-character value hashes a published archive. \texttt{Packages} counts imports. Manifests pin paths, file hashes, and license URLs.}
 \label{tab:source-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -37,7 +37,6 @@ Project & Pinned revision & Packages & License \\
 \texttt{iotaledger/wasp-legacy} & \href{https://github.com/iotaledger/wasp-legacy/commit/856bf7f214ebd3d95c737cfdf45db9d16afd02f3}{\texttt{856bf7f214ebd3d95c737cfdf45db9d16afd02f3}} & 3 & \texttt{Apache-2.0} \\
 \texttt{JoshuaRowePhantom/Phantom.Coroutines} & \href{https://github.com/JoshuaRowePhantom/Phantom.Coroutines/commit/d2cb5da4abd55d360c619928fd5704bf74ca3325}{\texttt{d2cb5da4abd55d360c619928fd5704bf74ca3325}} & 1 & \texttt{MIT} \\
 \texttt{JuliaLang/julia} & \href{https://github.com/JuliaLang/julia/commit/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1}{\texttt{e9f1de4f6903c359ca0ecd506cbab7ae12998aa1}} & 1 & \texttt{MIT} \\
-\texttt{lamport.org/tla/wildfire-challenge.zip} & \begin{tabular}[t]{@{}l@{}}\texttt{d169d5b1e541741bba275f40de4b68b1adf10857} \\ \texttt{9f8c0a4b8b5d94116153d69a}\end{tabular} & 6 & \texttt{license\_pending\_private\_only} \\
 \texttt{LeaveSHY/Evolv-BFT-Artifact} & \href{https://github.com/LeaveSHY/Evolv-BFT-Artifact/commit/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0}{\texttt{6847f6fc062c0c9f05bb2d173d8c0b23c92941a0}} & 1 & \texttt{Apache-2.0} \\
 \texttt{lemmy/BlockingQueue} & \href{https://github.com/lemmy/BlockingQueue/commit/68715979666344cbcc66fa621b27039f281bdd5c}{\texttt{68715979666344cbcc66fa621b27039f281bdd5c}} & 4 & \texttt{MIT} \\
 \texttt{linkedin/venice} & \href{https://github.com/linkedin/venice/commit/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5}{\texttt{2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5}} & 1 & \texttt{BSD-2-Clause} \\
@@ -96,7 +95,7 @@ Project & Pinned revision & Packages & License \\
 
 \begin{table*}[p]
 \centering
-\caption{The 207 packages, grouped by source project. \texttt{Root module} gives the file name; manifests pin full paths and dependency hashes. \texttt{Protocol family} also fixes the domain. \texttt{Bounded} marks the 118 packages that satisfy bounded execution. Behavior-suitability and alias-map filters yield 115 evaluation tasks. A dash marks a recorded defect. Table~\ref{tab:source-inventory} gives source revisions and licenses. Continued over 4 pages.}
+\caption{The 201 packages, grouped by source project. \texttt{Root module} gives the file name; manifests pin full paths and dependency hashes. \texttt{Protocol family} also fixes the domain. \texttt{Bounded} marks the 118 packages that satisfy bounded execution. Behavior-suitability and alias-map filters yield 115 evaluation tasks. A dash marks a recorded defect. Table~\ref{tab:source-inventory} gives source revisions and licenses. Continued over 4 pages.}
 \label{tab:task-inventory}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -169,8 +168,6 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{bengal-stm-scheduler} & \texttt{Scheduler.tla} & Concurrent transactions & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{etcd-io/raft}\hfill\textit{1 package}} \\
 \quad \texttt{etcd-raft-model-checking} & \texttt{MCetcdraft.tla} & Consensus and SMR & --- \\
-\multicolumn{4}{@{}l@{}}{\texttt{Gerold103/serverbox}\hfill\textit{2 packages}} \\
-\quad \texttt{serverbox-mcsp-queue} & \texttt{MCSPQueue.tla} & Data structures & yes \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -187,6 +184,8 @@ Task package & Root module & Protocol family & Bounded \\
 \toprule
 Task package & Root module & Protocol family & Bounded \\
 \midrule
+\multicolumn{4}{@{}l@{}}{\texttt{Gerold103/serverbox}\hfill\textit{2 packages}} \\
+\quad \texttt{serverbox-mcsp-queue} & \texttt{MCSPQueue.tla} & Data structures & yes \\
 \quad \texttt{serverbox-task-scheduler} & \texttt{TaskScheduler.tla} & Scheduling and barriers & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{iotaledger/wasp-legacy}\hfill\textit{3 packages}} \\
 \quad \texttt{wasp-asynchronous-verifiable-secret-sharing} & \texttt{WaspACSS.tla} & Byzantine agreement & --- \\
@@ -196,13 +195,6 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{phantom-read-copy-update-memory-safety} & \texttt{MCReadCopyUpdate\_MemorySafety.tla} & Memory reclamation & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{JuliaLang/julia}\hfill\textit{1 package}} \\
 \quad \texttt{julia-scheduler-wakeup} & \texttt{MCFixed.tla} & Scheduling and barriers & yes \\
-\multicolumn{4}{@{}l@{}}{\texttt{lamport.org/tla/wildfire-challenge.zip}\hfill\textit{6 packages}} \\
-\quad \texttt{alpha-memory-barrier} & \texttt{InnerAlpha.tla} & Weak memory & --- \\
-\quad \texttt{alpha-memory-full} & \texttt{InnerAlpha.tla} & Weak memory & --- \\
-\quad \texttt{alpha-memory-llsc} & \texttt{InnerAlpha.tla} & Weak memory & --- \\
-\quad \texttt{alpha-memory-llsc-barrier} & \texttt{InnerAlpha.tla} & Weak memory & --- \\
-\quad \texttt{alpha-memory-load-store} & \texttt{InnerAlpha.tla} & Weak memory & --- \\
-\quad \texttt{wildfire-cache-coherence} & \texttt{Wildfire.tla} & Weak memory & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{LeaveSHY/Evolv-BFT-Artifact}\hfill\textit{1 package}} \\
 \quad \texttt{evolv-bft-byzantine-core} & \texttt{EvolvbftByzantine.tla} & Byzantine agreement & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{lemmy/BlockingQueue}\hfill\textit{4 packages}} \\
@@ -252,6 +244,9 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{pingcap-raft-merge} & \texttt{RaftMerge.tla} & Reconfiguration & --- \\
 \quad \texttt{pingcap-resolved-ts} & \texttt{MC.tla} & Storage and replication & yes \\
 \multicolumn{4}{@{}l@{}}{\texttt{plasma-umass/scalene}\hfill\textit{2 packages}} \\
+\quad \texttt{scalene-lock-queue-topology} & \texttt{Deadlock.tla} & Mutual exclusion & yes \\
+\quad \texttt{scalene-signal-snapshot-safety} & \texttt{SignalSafety.tla} & Data structures & --- \\
+\multicolumn{4}{@{}l@{}}{\texttt{polikow/bully\_election}\hfill\textit{1 package}} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -268,9 +263,6 @@ Task package & Root module & Protocol family & Bounded \\
 \toprule
 Task package & Root module & Protocol family & Bounded \\
 \midrule
-\quad \texttt{scalene-lock-queue-topology} & \texttt{Deadlock.tla} & Mutual exclusion & yes \\
-\quad \texttt{scalene-signal-snapshot-safety} & \texttt{SignalSafety.tla} & Data structures & --- \\
-\multicolumn{4}{@{}l@{}}{\texttt{polikow/bully\_election}\hfill\textit{1 package}} \\
 \quad \texttt{bully-leader-election} & \texttt{bully.tla} & Election and termination & --- \\
 \multicolumn{4}{@{}l@{}}{\texttt{rs3lab/kernel-tla}\hfill\textit{1 package}} \\
 \quad \texttt{linux-qspinlock} & \texttt{qspinlock.tla} & Mutual exclusion & yes \\
@@ -333,6 +325,7 @@ Task package & Root module & Protocol family & Bounded \\
 \quad \texttt{practical-smr-multipaxos} & \texttt{MultiPaxos\_MC.tla} & Consensus and SMR & yes \\
 \quad \texttt{priority-message-resource-pool} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & --- \\
 \quad \texttt{readers-writers-fifo} & \texttt{MC.tla} & Mutual exclusion & --- \\
+\quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & yes \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -349,7 +342,6 @@ Task package & Root module & Protocol family & Bounded \\
 \toprule
 Task package & Root module & Protocol family & Bounded \\
 \midrule
-\quad \texttt{readers-writers-lock} & \texttt{MC.tla} & Concurrent transactions & yes \\
 \quad \texttt{resource-allocator-implementation} & \texttt{AllocatorImplementation.tla} & Scheduling and barriers & yes \\
 \quad \texttt{resource-allocator-refinement} & \texttt{AllocatorRefinement.tla} & Scheduling and barriers & yes \\
 \quad \texttt{reusable-thread-barrier-core} & \texttt{Barrier.tla} & Scheduling and barriers & yes \\

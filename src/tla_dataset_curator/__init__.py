@@ -1,3 +1,3 @@
-"""Tools that construct and verify the TLA-AgentBench dataset."""
+"""Tools that construct and verify the EQUINOX dataset."""
 
 __version__ = "0.1.0"

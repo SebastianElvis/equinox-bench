@@ -12,7 +12,7 @@
 %     The caption adds what the picture cannot: the observable interface is
 %     derived from the module under generated aliases that hide every source
 %     name.
-%   - Every count comes from a record. 52 repositories, 207 tasks, and 115
+%   - Every count comes from a record. 51 repositories, 201 tasks, and 115
 %     validated and admitted tasks come from the task manifests and
 %     dataset/metadata.yaml. The 13 source checks also reject candidate
 %     sources before import, and nothing records those, so the panel counts
@@ -30,9 +30,9 @@
 
 % ---- source and imported packages -------------------------------- %
 \node[external, text width=1.80cm, minimum height=2.20cm] (src) at (0.00,-0.80)
-  {\hd{Source projects}\badge{52} repositories at pinned commits};
+  {\hd{Source projects}\badge{51} repositories at pinned commits};
 \node[data, text width=1.90cm, minimum height=2.20cm] (pkg) at (3.54,-0.80)
-  {\hd{\badge{207} tasks}one pinned source module each};
+  {\hd{\badge{201} tasks}one pinned source module each};
 
 % ---- the admitted tasks ------------------------------------------ %
 \node[group, minimum width=2.60cm, minimum height=3.58cm] (adm) at (7.60,-0.02) {};
@@ -58,7 +58,7 @@
 % What the one gate removes. A failure stays as a recorded defect.
 \node[lbl, anchor=north, text width=1.75cm]
   at ($(pkg.east)!0.5!(pkg.east -| adm.west)+(0,-0.12)$)
-  {\badge[store]{\textcolor{ink}{92}} lack a record or fail a check};
+  {\badge[store]{\textcolor{ink}{86}} lack a record or fail a check};
 
 % The two arrows never cross, and no arrow runs from the module to the prompt.
 \draw[flow] (docs.east) -- (docs.east -| input.west)

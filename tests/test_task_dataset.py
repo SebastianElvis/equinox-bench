@@ -10,15 +10,6 @@ from tla_agent_bench.tla.behavior import extract_constant_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PROVISIONAL_PRIVATE_TASKS = {
-    "alpha-memory-load-store",
-    "alpha-memory-barrier",
-    "alpha-memory-llsc",
-    "alpha-memory-llsc-barrier",
-    "alpha-memory-full",
-    "wildfire-cache-coherence",
-}
-
 
 def _task_manifests() -> list[Path]:
     return sorted(
@@ -30,7 +21,6 @@ def _task_manifests() -> list[Path]:
 
 def test_unified_task_dataset_is_prompt_ready_and_quota_accounted() -> None:
     manifests = _task_manifests()
-    provisional: set[str] = set()
 
     for manifest in manifests:
         task, result = validate_intake_task(manifest)
@@ -38,11 +28,11 @@ def test_unified_task_dataset_is_prompt_ready_and_quota_accounted() -> None:
         assert result["prompt_verified"] is (
             task.curator_status == "prompt_ready"
         )
-        if task.source_record.license.identifier == "license_pending_private_only":
-            provisional.add(task.task_id)
+        assert task.source_record.license.identifier != (
+            "license_pending_private_only"
+        )
 
-    assert provisional == PROVISIONAL_PRIVATE_TASKS
-    assert len(manifests) == 207
+    assert len(manifests) == 201
 
 
 def test_agent_visible_prompts_exclude_private_source_material() -> None:

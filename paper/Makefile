@@ -1,4 +1,4 @@
-# Build the ICLR 2027 submission PDF.
+# Build the paper PDF.
 # The NeurIPS 2026 workshop version is frozen at the git tag
 # `neurips-workshop-paper`.
 
@@ -48,7 +48,7 @@ watch: figures tables $(RESULT_MACROS)
 	latexmk $(LATEXMK_FLAGS) -pvc -view=pdf $(MAIN).tex
 
 # The two panel copies keep paper/ self-contained for a submission archive.
-# ICLR wants one PDF with the appendix after the references.
+# Build one PDF with the appendix after the references.
 DATASET_FIGURE_COPY := figures/dataset-pipeline.pdf
 EVALUATION_FIGURE_COPY := figures/evaluation-flow.pdf
 

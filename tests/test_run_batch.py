@@ -88,7 +88,7 @@ def test_simple_plan_defaults_to_all_manifest_tasks(
         limit=2,
     )
 
-    assert plan.dataset_task_count == 207
+    assert plan.dataset_task_count == 201
     assert plan.evaluator is EvaluatorName.SIMPLE
     assert plan.selection_policy == "property_filter"
     assert plan.property_requirements == {}
@@ -108,10 +108,10 @@ def test_simple_plan_selects_all_tasks_without_behavior_evaluator_processes(
         agent=AgentKind.CODEX,
     )
 
-    assert plan.dataset_task_count == 207
-    assert plan.selected_task_count == 207
-    assert plan.run_count == 207
-    assert len({run.task_id for run in plan.runs}) == 207
+    assert plan.dataset_task_count == 201
+    assert plan.selected_task_count == 201
+    assert plan.run_count == 201
+    assert len({run.task_id for run in plan.runs}) == 201
     assert all(run.evaluator is EvaluatorName.SIMPLE for run in plan.runs)
 
 
