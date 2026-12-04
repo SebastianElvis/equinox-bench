@@ -47,9 +47,30 @@ Read [`docs/USAGE.md`](docs/USAGE.md) to score a submission or run an agent.
 | [`REPRODUCE.md`](REPRODUCE.md) | Rebuild every paper number from the released records. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Rules for a pull request. |
 
+## Paper
+
+The first EQUINOX paper appeared at the NeurIPS 2026 Workshop on Who Verifies
+the Agents? Toward Reliable Agent Development. The `paper/` directory holds
+the current paper source. Read [Citation](#citation) to cite it.
+
 ## License
 
 The evaluation system and the newly written code use the Apache-2.0
 [`LICENSE`](LICENSE). Imported files under `dataset/tasks/<task>/upstream/`
 keep their original licenses. Each task manifest records the license of its
 source.
+
+## Citation
+
+Cite EQUINOX with this BibTeX entry:
+
+```bibtex
+@inproceedings{han2026equinox,
+  title     = {{EQUINOX}: Benchmarking Natural-Language-to-{TLA+}
+               Formalisation by Bounded Trace Equivalence},
+  author    = {Han, Runchao},
+  booktitle = {NeurIPS 2026 Workshop on Who Verifies the Agents?
+               Toward Reliable Agent Development},
+  year      = {2026}
+}
+```
