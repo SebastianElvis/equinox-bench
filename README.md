@@ -32,10 +32,10 @@ source projects, and how the curator validates and packages a source.
 
 ## Current status
 
-The flat `dataset/tasks/` directory holds 207 committed packages. Each package uses
+The flat `dataset/tasks/` directory holds 201 committed packages. Each package uses
 the same `hidden-eval-data/manifest.yaml` schema; its `split` field records whether it is
 development, private, or unassigned. The dataset currently contains 4
-development tasks, 3 private tasks, and 200 unassigned tasks.
+development tasks, 3 private tasks, and 194 unassigned tasks.
 
 The curator derives four dataset-suitability properties. The generated
 [`dataset/metadata.yaml`](dataset/metadata.yaml) records their states.
@@ -174,8 +174,8 @@ rubric and the independent-construction workflow.
 
 ## License
 
-`pyproject.toml` records the license of the evaluation system and the newly
-authored reference code: Apache-2.0. Imported files under
+`LICENSE` and `pyproject.toml` record the license of the evaluation system
+and the newly authored reference code: Apache-2.0. Imported files under
 `dataset/tasks/<task>/upstream/` keep their original licenses. Each task
 manifest records the license of its source.
 

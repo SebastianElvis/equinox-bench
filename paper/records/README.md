@@ -12,12 +12,12 @@ The earlier campaign reconciles two prompt experiments. It reuses runs for
 47 tasks whose prompts did not change. It uses new runs for 68 tasks whose
 prompts changed. Its plan binds both evaluator image digests to their source
 commits. The evaluator review found no change to the scoring contract. The
-private [raw-results repository](https://github.com/SebastianElvis/equinox-experimental-results/)
+private raw-results repository
 keeps both complete prompt campaigns. Raw repository commit
-[`29ab6a41`](https://github.com/SebastianElvis/equinox-experimental-results/commit/29ab6a41a5fadce6de9b6af27fb6a98badefa33f)
+`29ab6a41a5fadce6de9b6af27fb6a98badefa33f`
 records the earlier four-agent campaign roots and confirmation root.
 Raw repository commit
-[`1429ff8a`](https://github.com/SebastianElvis/equinox-experimental-results/commit/1429ff8a3f8f356fd3eab417b0624b23a684dd8b)
+`1429ff8a3f8f356fd3eab417b0624b23a684dd8b`
 records the earlier OpenCode + GLM-5.3 campaign root.
 
 Checks of observable encodings, value shapes, transitions, and source identifiers revised the

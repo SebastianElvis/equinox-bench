@@ -270,13 +270,13 @@ The only review verdict is `not_satisfied`, and the only current reason is
 `prompt_not_self_contained`. Remove the defect and run a new review before you
 remove the negative record. Read [File layout](#file-layout) for the interface.
 
-The current dataset holds 207 committed task packages. `dataset/metadata.yaml`
-records 201 tasks with `source_record: satisfied` and 6 with `unknown`. It
-records 118 tasks with `bounded_execution: satisfied`, 81 with
+The current dataset holds 201 committed task packages. `dataset/metadata.yaml`
+records 201 tasks with `source_record: satisfied`. It
+records 118 tasks with `bounded_execution: satisfied`, 75 with
 `not_satisfied`, and 8 with `unknown`. It records 0 tasks with
-`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 205 with
+`bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 199 with
 `unknown`.
-This state does not mean that they are suitable. It records 205 tasks with
+This state does not mean that they are suitable. It records 199 tasks with
 `task_definition: satisfied`, 1 with `not_satisfied`, and 1 with `unknown`.
 
 Detailed counts and findings stay in the referenced analysis. They do not
@@ -600,7 +600,7 @@ A task declares its observable interface only in
 `task-input/interface.yaml`. The file names public symbols and signatures.
 Do not add descriptions, source names, hashes, checker settings, or limits.
 Those facts belong in the prompt, manifest, analysis records, or `README.md`.
-Of the 207 committed task packages, 206 hold this file. The task without it
+Of the 201 committed task packages, 200 hold this file. The task without it
 keeps `task_definition: unknown`.
 
 Use this schema:

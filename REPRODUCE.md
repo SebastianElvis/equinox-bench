@@ -15,7 +15,7 @@ Start with tier 1. It reproduces every number the paper prints.
 |------|-------|
 | `paper/records/` | The released public evidence. Every number comes from here. |
 | `paper/` | The paper source, and the generated tables, figures, and macros. |
-| `dataset/tasks/` | The 207 task packages, with the imported sources. |
+| `dataset/tasks/` | The 201 task packages, with the imported sources. |
 | `src/` | The four Python packages. |
 | `tests/fixtures/submissions/` | Saved output for a local score test. |
 | `docker/` | The network-disabled evaluator image. |
