@@ -270,7 +270,8 @@ The only review verdict is `not_satisfied`, and the only current reason is
 `prompt_not_self_contained`. Remove the defect and run a new review before you
 remove the negative record. Read [File layout](#file-layout) for the interface.
 
-The current dataset holds 201 committed task packages. `dataset/metadata.yaml`
+The current dataset holds 201 committed task packages: 4 development tasks,
+3 private tasks, and 194 unassigned tasks. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied`. It
 records 118 tasks with `bounded_execution: satisfied`, 75 with
 `not_satisfied`, and 8 with `unknown`. It records 0 tasks with
