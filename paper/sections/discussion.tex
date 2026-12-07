@@ -2,7 +2,7 @@
 \label{sec:discussion}
 
 EQUINOX evaluates natural-language-to-TLA+ formalisation by bounded trace equivalence with a hidden published specification.
-We draw three takeaways.
+We draw four takeaways.
 
 \paragraph{Execution is necessary but not sufficient for successful formalisation.}
 Execution checks accept \BuildBehaviorGap{} percentage points more attempts than bounded trace equivalence.
@@ -12,14 +12,15 @@ An equivalence pass establishes agreement with the reference at the declared fin
 \paragraph{Stronger agents solve more tasks.}
 Claude Code + Opus 5 and Codex + GPT-5.6 Sol pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents.
 The model changes the result even when the harness stays the same, so protocol formalisation depends heavily on model capability.
-No agent solves \NeverPassTasks{} tasks, but \NeverBuildTasks{} of them fail the package check in every attempt, so they do not show a modelling limit.
+
+\paragraph{Retries help, but they do not fix persistent failures.}
+Three attempts add \GainMin{} to \GainMax{} percentage points over one attempt.
+Yet \ConfirmationRuns{} new attempts solve only \ConfirmationRecoveredTasks{} of \ConfirmationTasks{} tasks that Codex + GPT-5.6 Sol keeps failing.
 
 \paragraph{Agents accept an executable output too early.}
 \SelfStoppedBehaviorFailures{} of the \BehaviorDisagreements{} outputs that run but fail a behaviour check end when the agent itself submits them.
 The agents check their outputs with TLC, which shows execution but not agreement with the described protocol.
 
 \paragraph{Implications for formalisation benchmarks and training.}
-A benchmark or a training loop that rewards execution rewards specifications of a different protocol.
 Bounded trace equivalence gives the missing signal: it tells whether an output omits required behaviour or admits extra behaviour.
-Agents also need feedback beyond TLC during generation, such as tests of diagnostic variants.
-Behavioural agreement, not execution, therefore remains the open challenge for AI agents that formalise protocols.
+Behavioural agreement, not execution, remains the open challenge.

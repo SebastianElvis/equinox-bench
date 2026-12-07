@@ -1,0 +1,111 @@
+% The whole EQUINOX pipeline for the poster, drawn at print size (56.8 cm).
+% It keeps the steps of paper Figure 1 (docs/assets/dataset-pipeline.tex and
+% docs/assets/evaluation-flow.tex) in a swimlane layout:
+%   - the left column builds the tasks from pinned sources;
+%   - the top lane holds what the agent can read and write;
+%   - the bottom lane holds what the agent never sees.
+% Blue marks the agent side and purple marks the hidden side, as in the paper.
+% Build with `make -C poster`.
+% Scale the Computer Modern math symbols to poster sizes.
+\RequirePackage{fix-cm}
+\documentclass[border=0pt]{standalone}
+\input{../../docs/assets/figure-style}
+\usetikzlibrary{positioning}
+
+\definecolor{muted}{HTML}{55554F}
+\newcommand{\body}{\fontsize{22}{28}\selectfont}
+\newcommand{\head}{\fontsize{24}{30}\selectfont\bfseries}
+\newcommand{\num}[1]{{\fontsize{44}{44}\selectfont\bfseries\color{deep}#1}}
+\newcommand{\icon}[2][deep]{{\fontsize{34}{34}\selectfont\color{#1}#2}}
+
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm, y=1cm,
+  every node/.style={outer sep=0pt, text=ink, font=\body},
+  card/.style={rounded corners=8pt, inner xsep=0.5cm, inner ysep=0.35cm,
+    align=left, anchor=north west},
+  seen/.style={card, fill=white, draw=line, line width=1.6pt},
+  hiddencard/.style={card, fill=white, draw=hline, line width=1.6pt},
+  arr/.style={-{Stealth[length=0.5cm,width=0.45cm]}, line width=3pt, draw=accent},
+  harr/.style={arr, draw=hline},
+  note/.style={font=\body, text=muted, inner sep=0.12cm},
+  check/.style={fill=hfill, rounded corners=6pt, minimum height=1.45cm,
+    inner xsep=0.25cm, font=\body, align=center, anchor=west},
+  stepno/.style={circle, fill=accent, text=white, minimum size=1.05cm, inner sep=0pt,
+    font=\fontsize{22}{22}\selectfont\bfseries}]
+\path (0,0.2) rectangle (56.8,-13.6);
+
+% ---- lanes ------------------------------------------------------- %
+\fill[zone, rounded corners=10pt] (13.2,0) rectangle (56.8,-4.7);
+\fill[hzone, rounded corners=10pt] (13.2,-5.2) rectangle (56.8,-13.55);
+\node[anchor=north west, text=deep, font=\head] at (13.6,-0.25) {\faEye\ The agent sees};
+\node[anchor=north west, text=hdeep, font=\head] at (13.6,-5.45) {\faLock\ The agent never sees};
+
+% ---- build the tasks: a funnel over the full height --------------- %
+\fill[zone, rounded corners=10pt] (0,0) rectangle (10.2,-13.55);
+\node[anchor=north west, font=\head, text=deep] at (0.4,-0.25) {\faCodeBranch\ Build the tasks};
+\node[anchor=north west, align=left] (src) at (0.6,-1.7)
+  {\num{52}\ \ repositories\\[-0.1cm]{\color{muted}at pinned commits}};
+\node[anchor=north west, align=left] (pkg) at (0.6,-5.6)
+  {\num{207}\ \ packages\\[-0.1cm]{\color{muted}imported}};
+\node[anchor=north west, align=left] (tsk) at (0.6,-9.5)
+  {\num{115}\ \ tasks\\[-0.1cm]{\color{muted}execute at a finite scope}};
+\node[anchor=north west, note] at (0.6,-12.35) {92 packages removed};
+\draw[arr] ([xshift=0.9cm]src.south west) -- ([xshift=0.9cm]pkg.north west);
+\draw[arr] ([xshift=0.9cm]pkg.south west) -- ([xshift=0.9cm]tsk.north west);
+
+% ---- the dataset: one task, split in two ------------------------- %
+\node[seen, text width=8.6cm, minimum height=2.7cm] (input) at (13.8,-1.35)
+  {\icon{\faFile*}\ \ \textbf{Task input}\\prompt, interface, configuration};
+\node[hiddencard, text width=8.6cm, minimum height=2.7cm] (ref) at (13.8,-6.55)
+  {\icon[hdeep]{\faFileCode}\ \ \textbf{Reference}\\published specification, name map};
+\draw[arr] (10.2,-2.7 |- input.west) -- node[note, above, align=center] {write\\[-0.1cm]the prompt} (input.west);
+\draw[harr] (10.2,-7.9 |- ref.west) -- node[note, below, align=center] {pin the\\[-0.1cm]reference} (ref.west);
+
+% ---- one attempt -------------------------------------------------- %
+\node[seen, fill=primary, draw=none, text width=17.0cm, minimum height=2.7cm] (agent) at (26.0,-1.35)
+  {\icon{\faRobot}\ \ \textbf{Agent}\\writes TLA+ and checks it with SANY and TLC};
+\draw[arr] (input) -- node[stepno, above=0.25cm] {1} (agent);
+
+% ---- the evaluator: a funnel of three checks, then two directions -- %
+\node[anchor=north west, font=\head, text=hdeep] at (26.0,-5.45) {\faGavel\ Evaluator};
+\path[fill=hfill, rounded corners=6pt]
+  (26.0,-6.45) -- (36.0,-6.85) -- (36.0,-8.95) -- (26.0,-9.35) -- cycle;
+\draw[white, line width=3pt] (29.33,-6.5) -- (29.33,-9.3);
+\draw[white, line width=3pt] (32.67,-6.6) -- (32.67,-9.2);
+\node at (27.67,-7.9) {build};
+\node at (31.0,-7.9) {execute};
+\node[align=center] at (34.33,-7.9) {$\geq$\,2\\[-0.1cm]states};
+\draw[harr] (ref) -- (26.0,-7.9 -| ref.east) -- (25.9,-7.9);
+
+\coordinate (fork) at (36.6,-7.9);
+\node[check, fill=hline, text=white] (c4) at (37.3,-6.95) {$\Ssrc{\subseteq}\Sout$};
+\node[check, fill=hline, text=white] (c5) at (37.3,-8.85) {$\Sout{\subseteq}\Ssrc$};
+\coordinate (join) at (42.7,-7.9);
+\draw[hline, line width=3pt] (36.0,-7.9) -- (fork);
+\draw[harr] (fork) |- (c4.west);
+\draw[harr] (fork) |- (c5.west);
+\draw[hline, line width=3pt] (c4.east) -| (join);
+\draw[hline, line width=3pt] (c5.east) -| (join);
+\fill[hline] (join) circle (0.18);
+
+\draw[arr] (agent.south) -- node[stepno, right=0.25cm] (two) {2} (agent.south |- 0,-6.55);
+\node[note, anchor=west] at ([xshift=0.15cm]two.east) {after the agent exits};
+
+% ---- the result --------------------------------------------------- %
+\node[seen, text width=10.6cm, minimum height=2.7cm, anchor=west] (res) at (44.3,-7.9)
+  {\icon{\faChartBar}\ \ \textbf{Accept}\\only if every check passes};
+\draw[harr] (join) -- (res.west);
+
+% ---- zoom in on the two behaviour checks ------------------------- %
+\draw[hline, line width=1.6pt, dashed, rounded corners=6pt]
+  ([xshift=-0.25cm, yshift=0.25cm]c4.north west) rectangle ([xshift=0.25cm, yshift=-0.25cm]c5.south east);
+\node[card, fill=white, draw=hline, line width=1.6pt, dashed, text width=29.8cm,
+  minimum height=2.9cm, align=center] (zoom) at (26.0,-10.35)
+  {{\head\color{hdeep}Acceptance criterion:}\ \
+   {\fontsize{30}{36}\selectfont $\Ssrc{\subseteq}\Sout$\ \ and\ \ $\Sout{\subseteq}\Ssrc$}\\[0.15cm]
+   {\color{muted}no omitted and no extra behaviour, at one finite scope}};
+\draw[hline, line width=1.6pt, dashed] ([xshift=-0.25cm, yshift=-0.25cm]c5.south west) -- (zoom.north west);
+\draw[hline, line width=1.6pt, dashed] ([xshift=0.25cm, yshift=-0.25cm]c5.south east) -- (zoom.north east);
+\end{tikzpicture}
+\end{document}

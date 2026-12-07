@@ -204,3 +204,25 @@ def test_render_figure_writes_a_pdf(tmp_path: Path) -> None:
     figures.render_effectiveness(figures.parse_effectiveness_runs({"runs": rows}), output)
 
     assert output.read_bytes().startswith(b"%PDF")
+
+
+def test_failure_endings_split_failures_by_the_first_failed_check() -> None:
+    passed = dict.fromkeys(
+        ("package_build", "execution", "multiple_state", "required_behavior", "extra_behavior"),
+        "pass",
+    )
+    rows = [
+        {"model": "gpt-5.6-sol", "termination": "completed",
+         "checks": {**passed, "extra_behavior": "fail"}},
+        {"model": "gpt-5.6-sol", "termination": "completed",
+         "checks": {**passed, "execution": "fail", "multiple_state": "fail"}},
+        {"model": "gpt-5.6-sol", "termination": "completed",
+         "checks": {**passed, "package_build": "fail"}},
+        {"model": "gpt-5.6-sol", "termination": "wall_time_limit",
+         "checks": {**passed, "package_build": "fail"}},
+        {"model": "gpt-5.6-sol", "termination": "completed", "checks": passed},
+    ]
+
+    (series,) = figures.parse_failure_endings({"runs": rows})
+
+    assert (series.behavior, series.execution, series.build, series.limit) == (1, 1, 1, 1)

@@ -2,8 +2,8 @@
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=0.48\textwidth]{figures/failure-endings.pdf}
-  \caption{How the failed attempts of each agent end.
-  Almost every failed attempt ends when the agent submits its output.
-  The dark part marks tasks that the same agent solves in another attempt.}
+  \caption{Where the failed attempts of each agent stop.
+  Each part gives the first check that rejects the output: G1 (build), G2--G3 (execution), or G4--G5 (behaviour).
+  Only the grey part ends at a generation limit; the agent itself submits every other failed output.}
   \label{fig:failure-endings}
 \end{figure}

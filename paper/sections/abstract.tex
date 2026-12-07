@@ -2,10 +2,11 @@ An AI agent can write a TLA+ specification that runs under the model checker but
 Current benchmarks can accept such a specification, because they check syntax, execution, or selected properties.
 We present EQUINOX, a benchmark that accepts an output only when it is bounded trace equivalent to a hidden published specification.
 Each of its \TaskCount{} tasks gives a protocol description, an observable interface, and one finite scope.
-We evaluate five agents with three attempts per task and report three results.
+We evaluate five agents with three attempts per task and report four results.
 First, execution is necessary but not sufficient: execution checks accept \MultipleStateRate\% of eligible attempts, but bounded trace equivalence accepts only \EquivalenceRate\%.
 Second, stronger agents solve more tasks: Claude Code + Opus 5 and Codex + GPT-5.6 Sol pass \StrongOtherFirstPassAtOne\% of their attempts, against \StrongOtherSecondPassAtOne\% for the other three agents.
-Third, agents accept an executable output too early: \SelfStoppedBehaviorFailures{} of the \BehaviorDisagreements{} outputs that run but fail a behaviour check end when the agent itself submits them, including \SolvedElsewhereBehaviorSelfStopped{} on tasks that the same agent solves in another attempt.
+Third, retries help but do not fix persistent failures: three attempts add \GainMin{} to \GainMax{} percentage points over one, but \ConfirmationRuns{} new attempts solve only \ConfirmationRecoveredTasks{} of \ConfirmationTasks{} failed tasks.
+Fourth, agents accept an executable output too early: \SelfStoppedBehaviorFailures{} of the \BehaviorDisagreements{} outputs that run but fail a behaviour check end when the agent itself submits them, including \SolvedElsewhereBehaviorSelfStopped{} on tasks that the same agent solves in another attempt.
 Pass@1 ranges from \GLMPassAtOne\% to \OpusPassAtOne\%, and pass@3 ranges from \TerraPassAtK\% to \OpusPassAtK\%.
 All decided evaluator controls give the expected result.
 A benchmark or a training loop that rewards execution therefore rewards specifications of a different protocol.
