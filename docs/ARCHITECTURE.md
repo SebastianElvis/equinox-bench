@@ -219,7 +219,7 @@ already did and refuses a record that scored a different candidate. One reader
 joins these records into the run record, so an aggregator never learns which
 stage produced a verdict.
 
-The public release stores analysis evidence under `paper/records/`. It stores
+The public release stores analysis evidence under `records/`. It stores
 the redacted run table, the exact agent submission files, the count-only
 process rows, the derived agent-behavior insights, the retry ledger, the
 aggregate results, and the control results. It does not store raw workspaces,
@@ -293,7 +293,7 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `docker/` | Build the network-disabled evaluator image. |
 | `tests/fixtures/submissions/` | Store evaluator test data. |
 | `results/` | Store run and evaluation records. A fresh clone has no `results/`. |
-| `paper/records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
+| `records/` | Store the public evaluation evidence, retry ledger, and exact agent submissions. |
 
 ## Figure design basis
 
@@ -304,7 +304,7 @@ agent-environment loop and the post-run evaluator. Tau-bench marks the data
 that the agent can and cannot see. CORE-Bench uses the candidate as the
 handoff from execution to evaluation.
 
-`paper/sections/related.tex` and `paper/refs.bib` hold the paper list and the
+The related-work section of the paper holds the paper list and the
 comparison.
 
 ## Update the diagram

@@ -9,9 +9,9 @@ from tla_dataset_curator.source_inventory import collect_packages
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_INVENTORY = ROOT / "paper" / "tables" / "source-inventory.tex"
-TASK_FAMILIES = ROOT / "paper" / "tables" / "task-families.tex"
-TASK_SET = ROOT / "paper" / "records" / "pass3-codex" / "eval-task-set.json"
+SOURCE_INVENTORY = ROOT / "records" / "tables" / "source-inventory.tex"
+TASK_FAMILIES = ROOT / "records" / "tables" / "task-families.tex"
+TASK_SET = ROOT / "records" / "pass3-codex" / "eval-task-set.json"
 
 
 def _task_ids() -> set[str]:

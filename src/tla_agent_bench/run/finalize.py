@@ -57,9 +57,9 @@ REVISION_LABEL = "org.opencontainers.image.revision"
 
 #: The artifacts that a completed plan must list, beyond what it already names.
 REQUIRED_ARTIFACTS = (
-    "paper/records/eval-task-set.json",
-    "paper/records/clean-candidate-structure.json",
-    "paper/records/results-macros.tex",
+    "records/eval-task-set.json",
+    "records/clean-candidate-structure.json",
+    "records/results-macros.tex",
 )
 
 
@@ -397,7 +397,7 @@ def finalize_campaign(
 
 def add_snapshot_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("results", type=Path, nargs="+")
-    parser.add_argument("--records", type=Path, default=Path("paper/records"))
+    parser.add_argument("--records", type=Path, default=Path("records"))
     parser.add_argument("--attempts", type=int, default=3)
 
 
@@ -410,7 +410,7 @@ def add_campaign_arguments(parser: argparse.ArgumentParser) -> None:
     """Add the options that every campaign-wide command shares."""
 
     parser.add_argument("results", type=Path, nargs="+")
-    parser.add_argument("--records", type=Path, default=Path("paper/records"))
+    parser.add_argument("--records", type=Path, default=Path("records"))
     parser.add_argument(
         "--quarantine", type=Path, default=Path(".context/quarantine-clean-evaluation")
     )

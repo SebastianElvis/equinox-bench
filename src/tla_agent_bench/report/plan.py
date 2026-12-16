@@ -61,12 +61,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--plan",
         type=Path,
-        default=Path("paper/records/clean-evaluation-plan.json"),
+        default=Path("records/clean-evaluation-plan.json"),
     )
     parser.add_argument(
         "--audit",
         type=Path,
-        default=Path("paper/records/clean-evaluation-audit.json"),
+        default=Path("records/clean-evaluation-audit.json"),
     )
     parser.add_argument("--repository", type=Path, default=Path("."))
 

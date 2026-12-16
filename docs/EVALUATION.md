@@ -832,7 +832,7 @@ verdict for a new candidate would be a silent wrong result.
 Export a completed scored matrix as one public record:
 
 ```sh
-tlabench export paper/records/clean-evaluation-runs.json \
+tlabench export records/clean-evaluation-runs.json \
   results/scored-model-a results/scored-model-b
 ```
 
@@ -848,7 +848,7 @@ uv run tlabench release --through generation results/<campaign>/*
 ```
 
 This command writes the current generation records, public-safe declared
-submission files, and count-only process evidence to `paper/records/`. The generation checkpoint
+submission files, and count-only process evidence to `records/`. The generation checkpoint
 keeps the terminal status, resource counts, budget status, submission status,
 agent version, limits, task features, and run times. It removes raw paths,
 prompts, event logs, stderr, tool output, submission text, and evaluator
@@ -862,7 +862,7 @@ Preserve public-safe declared agent submission files in a separate public record
 ```sh
 uv run tlabench release \
   results/scored-model-a results/scored-model-b \
-  --output paper/records/clean-agent-submissions.json
+  --output records/clean-agent-submissions.json
 ```
 
 This record stores public-safe UTF-8 files as text and public-safe binary files
@@ -900,7 +900,7 @@ Preserve a privacy-safe record for each replaced generation attempt:
 ```sh
 uv run tlabench release \
   --quarantine .context/quarantine-clean-evaluation \
-  --output paper/records/clean-generation-retries.json \
+  --output records/clean-generation-retries.json \
   results/scored-model-a results/scored-model-b
 ```
 

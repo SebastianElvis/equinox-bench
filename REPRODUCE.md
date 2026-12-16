@@ -13,8 +13,7 @@ Start with tier 1. It reproduces every number the paper prints.
 
 | Path | Holds |
 |------|-------|
-| `paper/records/` | The released public evidence. Every number comes from here. |
-| `paper/` | The paper source, and the generated tables, figures, and macros. |
+| `records/` | The released public evidence. Every number comes from here. |
 | `dataset/tasks/` | The 201 task packages, with the imported sources. |
 | `src/` | The four Python packages. |
 | `tests/fixtures/submissions/` | Saved output for a local score test. |
@@ -22,7 +21,7 @@ Start with tier 1. It reproduces every number the paper prints.
 
 The archive omits `results/`. Local campaigns use private result roots for
 prompts, event text, logs, workspaces, and submitted bytes.
-The released records in `paper/records/`
+The released records in `records/`
 carry the verdicts, counts, and digests that the paper needs, with private
 traces and hidden module names removed. Tier 1 does not read `results/`.
 
@@ -41,35 +40,28 @@ uv run pytest
 
 ### Claim to command
 
-Run each command from the repository root. Each one writes under `paper/`.
+Run each command from the repository root. Each one writes under `records/` or `build/`.
 
 | Paper item | Command | Output |
 |------------|---------|--------|
-| Every `\Macro` in the text | `uv run tlaanalysis macros` | `paper/records/results-macros.tex` |
-| Table: source inventory, task families | `uv run tlaanalysis tables --task-set paper/records/eval-task-set.json` | `paper/tables/*.tex` |
-| Figure: pass@1 and pass@3 by agent | `uv run --extra paper tlaanalysis figure-effectiveness --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/agent-pass-rates.pdf` | `paper/figures/agent-pass-rates.pdf` |
-| Figure: how failed attempts end | `uv run --extra paper tlaanalysis figure-failure-endings --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/failure-endings.pdf` | `paper/figures/failure-endings.pdf` |
-| Figure: check survival, G1 to G5 | `uv run --extra paper tlaanalysis figure-check-survival --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/check-survival.pdf` | `paper/figures/check-survival.pdf` |
-| Figure: protocol families | `uv run --extra paper tlaanalysis figure-families --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/protocol-families.pdf` | `paper/figures/protocol-families.pdf` |
-| Figure: task overlap | `uv run --extra paper tlaanalysis figure-overlap --runs paper/records/clean-evaluation-runs.json --supplemental-runs paper/records/glm53/evaluation-runs.json --output paper/figures/task-overlap.pdf` | `paper/figures/task-overlap.pdf` |
-| Figure: repeated attempts | `uv run --extra paper tlaanalysis figure-confirmation --results paper/records/rq3-repeat-results.json --output paper/figures/confirmation.pdf` | `paper/figures/confirmation.pdf` |
+| Every `\Macro` in the text | `uv run tlaanalysis macros` | `records/results-macros.tex` |
+| Table: source inventory, task families | `uv run tlaanalysis tables --task-set records/eval-task-set.json` | `records/tables/*.tex` |
+| Figure: pass@1 and pass@3 by agent | `uv run --extra paper tlaanalysis figure-effectiveness --runs records/clean-evaluation-runs.json --supplemental-runs records/glm53/evaluation-runs.json --output build/figures/agent-pass-rates.pdf` | `build/figures/agent-pass-rates.pdf` |
+| Figure: how failed attempts end | `uv run --extra paper tlaanalysis figure-failure-endings --runs records/clean-evaluation-runs.json --supplemental-runs records/glm53/evaluation-runs.json --output build/figures/failure-endings.pdf` | `build/figures/failure-endings.pdf` |
+| Figure: check survival, G1 to G5 | `uv run --extra paper tlaanalysis figure-check-survival --runs records/clean-evaluation-runs.json --supplemental-runs records/glm53/evaluation-runs.json --output build/figures/check-survival.pdf` | `build/figures/check-survival.pdf` |
+| Figure: protocol families | `uv run --extra paper tlaanalysis figure-families --runs records/clean-evaluation-runs.json --supplemental-runs records/glm53/evaluation-runs.json --output build/figures/protocol-families.pdf` | `build/figures/protocol-families.pdf` |
+| Figure: task overlap | `uv run --extra paper tlaanalysis figure-overlap --runs records/clean-evaluation-runs.json --supplemental-runs records/glm53/evaluation-runs.json --output build/figures/task-overlap.pdf` | `build/figures/task-overlap.pdf` |
+| Figure: repeated attempts | `uv run --extra paper tlaanalysis figure-confirmation --results records/rq3-repeat-results.json --output build/figures/confirmation.pdf` | `build/figures/confirmation.pdf` |
 
-The `paper/Makefile` runs all of them:
-
-```sh
-make -C paper tables
-make -C paper figures
-make -C paper pdf      # needs a LaTeX installation with latexmk
-```
-
-Every artifact rebuilds byte for byte. After the three commands, `git status`
-reports no change under `paper/`. A difference means a defect. Report it.
+Every committed artifact rebuilds byte for byte. After the commands,
+`git status` reports no change under `records/`. A difference means a defect.
+Report it.
 
 ### Read the released evidence directly
 
 ```sh
-uv run tlabench summarize paper/records/clean-evaluation-runs.json
-uv run tlabench summarize paper/records/clean-evaluation-runs.json --kind task-mix
+uv run tlabench summarize records/clean-evaluation-runs.json
+uv run tlabench summarize records/clean-evaluation-runs.json --kind task-mix
 ```
 
 ## Tier 2 — score and generate again
@@ -129,7 +121,7 @@ uv run tlabench run results/<name> \
 uv run tlabench resume results/<name>=codex,gpt-5.6-sol,max
 
 # 4. Build and audit the public evidence.
-uv run tlabench release results/<name> --records paper/records
+uv run tlabench release results/<name> --records records
 ```
 
 `run` reads what is on disk at each stage, so `--from score` scores saved
@@ -137,7 +129,7 @@ output without generating it again. `resume` exits non-zero until the run
 matrix matches the plan.
 
 The supporting confirmation experiment uses a frozen task set. Its commands are in
-[`paper/records/README.md`](paper/records/README.md).
+[`records/README.md`](records/README.md).
 
 ## Known failures
 

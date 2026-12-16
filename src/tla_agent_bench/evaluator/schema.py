@@ -45,7 +45,7 @@ class Check(StrEnum):
         return PAPER_LABELS[self]
 
 
-#: The paper name of each check. `paper/sections/design.tex` defines them.
+#: The paper name of each check. The paper design section defines them.
 PAPER_LABELS: dict[Check, str] = {
     Check.PACKAGE_BUILD: "G1",
     Check.EXECUTION: "G2",

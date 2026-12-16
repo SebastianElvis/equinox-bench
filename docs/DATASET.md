@@ -134,7 +134,7 @@ one general ready state.
 
 The process writes one task package at `dataset/tasks/<task_id>/`. Stage 1
 creates the package. Stage 2 fills it in place. Only `dataset/metadata.yaml`
-and the paper source inventory `paper/tables/source-inventory.tex` come after
+and the paper source inventory `records/tables/source-inventory.tex` come after
 the process. `uv run tlacurator sync` generates both files from the task
 manifests. The source inventory lists each source project, each pinned
 revision, each license identifier, and the number of packages that import the

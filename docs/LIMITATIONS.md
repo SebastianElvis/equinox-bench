@@ -4,8 +4,9 @@ This file audits the limitations of the evaluation against the current
 records. The original audit date is 2026-08-06.
 The campaign update below records the findings from 2026-11-17.
 
-The paper states the same limitations in `paper/sections/limitations.tex` and
-states the next steps in `paper/sections/discussion.tex`. Keep the three
+The paper repository states the same limitations in
+`sections/limitations.tex` and states the next steps in
+`sections/discussion.tex`. Keep the three
 consistent. An item that you close here also changes those two files.
 
 | ID | Limitation | State | Closes when |
@@ -58,7 +59,7 @@ records.
 - [ ] Run the admission probe again on the five packages.
 - [ ] Repair the stale bounded-execution records.
 - [ ] Confirm that a repaired package enters the score plan.
-- [ ] Update `paper/sections/discussion.tex`.
+- [ ] Update `sections/discussion.tex` in the paper repository.
 
 ## L2 — The evaluator reported 73 infrastructure errors
 

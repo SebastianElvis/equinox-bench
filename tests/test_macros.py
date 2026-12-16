@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
 
 import pytest
 
@@ -100,18 +99,6 @@ def test_task_task_counts_use_configuration_outcomes() -> None:
     assert _task_outcome_counts(
         _attempt_groups(rows), {"all", "some", "none"}
     ) == (1, 1, 1)
-
-
-def test_the_final_paper_build_rejects_preview_macros() -> None:
-    makefile = Path("paper/Makefile").read_text(encoding="utf-8")
-    main = Path("paper/main.tex").read_text(encoding="utf-8")
-
-    macro_rule = makefile.split("$(RESULT_MACROS):", 1)[1].split("\n\n", 1)[0]
-    assert "--preview" not in macro_rule
-    assert "||" not in macro_rule
-    assert "-halt-on-error" in makefile
-    assert r"\ifResultPreview" in main
-    assert r"\PackageError{equinox}" in main
 
 
 def test_an_empty_result_group_has_no_median() -> None:
@@ -245,7 +232,3 @@ def test_confirmation_macros_reject_invalid_counts(
     with pytest.raises(ValueError):
         _confirmation_macros(record)
 
-
-def test_the_macro_rule_depends_on_the_rq3_result() -> None:
-    makefile = Path("paper/Makefile").read_text(encoding="utf-8")
-    assert "records/rq3-repeat-results.json" in makefile

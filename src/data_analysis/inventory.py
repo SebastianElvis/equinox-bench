@@ -6,15 +6,15 @@ table would drift from the manifests after one import, so this module renders
 the tables from the task manifests and `tlaanalysis tables --check` reports
 drift.
 
-The module renders three tables into `paper/tables/source-inventory.tex`. The
+The module renders three tables into `records/tables/source-inventory.tex`. The
 first two report one row for each pinned revision. The third enumerates every
 task package under the project that it comes from, so a reader can map a
-result back to a source. `paper/tables/task-families.tex` holds the
+result back to a source. `records/tables/task-families.tex` holds the
 composition table that the design section includes.
 
 `tla_dataset_curator.source_inventory` reads the manifests and returns the
 rows. This module turns the rows into LaTeX. The appendix prose stays in
-`paper/sections/appendix-design.tex`.
+the paper repository.
 """
 
 from __future__ import annotations
@@ -32,10 +32,10 @@ from tla_dataset_curator.source_inventory import (
 )
 
 
-OUTPUT = ROOT / "paper" / "tables" / "source-inventory.tex"
+OUTPUT = ROOT / "records" / "tables" / "source-inventory.tex"
 
 #: The composition table that the design section includes.
-FAMILY_OUTPUT = ROOT / "paper" / "tables" / "task-families.tex"
+FAMILY_OUTPUT = ROOT / "records" / "tables" / "task-families.tex"
 
 #: The command that regenerates both tables. The generated files name it, so a
 #: reader who opens a table learns how to rebuild it.
