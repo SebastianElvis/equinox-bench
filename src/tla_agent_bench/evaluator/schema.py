@@ -54,8 +54,8 @@ PAPER_LABELS: dict[Check, str] = {
     Check.EXTRA_BEHAVIOR: "G5",
 }
 
-#: How one check ended. `fail` names a protocol difference that belongs to the
-#: candidate. `resource_limit` names an incomplete behavior comparison that
+#: How one check ended. `fail` names a protocol difference or a fault that belongs
+#: to the candidate. `resource_limit` names an incomplete behavior comparison that
 #: used its declared resource budget. Both verdicts fail the gate.
 #: `infrastructure_error` names a broken evaluator operation. It stays
 #: distinct because an infrastructure failure is not a candidate failure.

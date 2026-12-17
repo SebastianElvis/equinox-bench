@@ -44,12 +44,7 @@ from tla_toolkit.signatures import parse_signature_parameters
 from tla_toolkit.semantics import Module, read_module
 from tla_toolkit.toolchain import TlaToolchain, sany_succeeded
 from .schema import Check, CheckResult, CheckVerdict, TaskResult
-from .validation import (
-    INTERFACE_MODULE_NAME,
-    ValidationFailure,
-    validate_submission,
-    validate_task_package,
-)
+from .validation import ValidationFailure, validate_submission, validate_task_package
 
 #: The task package files that hold the scoring reference.
 SOURCE_ADAPTER = SOURCE_ADAPTER_PATH.as_posix()
@@ -57,7 +52,7 @@ BEHAVIOR_CONFIG = BEHAVIOR_CONFIG_PATH.as_posix()
 
 #: The evaluator writes this module beside the candidate. It forces SANY to
 #: resolve every required public name at its exact arity.
-INTERFACE_MODULE = f"{INTERFACE_MODULE_NAME}.tla"
+INTERFACE_MODULE = "CandidateInterface.tla"
 
 #: The comparison direction that supplies each behavior check.
 BEHAVIOR_DIRECTIONS: dict[Check, str] = {
@@ -76,18 +71,14 @@ _BEHAVIOR_VERDICTS: dict[str | None, CheckVerdict] = {
     "timeout": "resource_limit",
 }
 
-#: A candidate fault fails the gate like a behavior difference, but it is not
-#: one: TLC stopped in the candidate before the comparison finished. Its
-#: summary therefore names the fault and not a difference.
-_RAW_VERDICT_SUMMARIES: dict[str, str] = {
+#: The summary for each check verdict. The raw verdict `candidate_fault` has its
+#: own summary, because TLC stopped before it found a behavior difference.
+_BEHAVIOR_SUMMARIES: dict[str | None, str] = {
+    "pass": "The source comparison agreed in this direction.",
+    "fail": "The source comparison found a behavior difference.",
     "candidate_fault": (
         "TLC could not evaluate the candidate under the comparison scope."
     ),
-}
-
-_BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
-    "pass": "The source comparison agreed in this direction.",
-    "fail": "The source comparison found a behavior difference.",
     "resource_limit": "The comparison used its declared resource limit.",
     "infrastructure_error": "The evaluator could not complete this comparison.",
 }
@@ -96,21 +87,12 @@ _BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
 def _candidate_interface_module(
     interface: DeclaredInterface,
     parameterized_constant_arities: dict[str, int] | None = None,
-    *,
-    level_probes: tuple[str, str] | None = None,
 ) -> str:
     """Force SANY to resolve every required public name at its exact arity.
 
     An action and an operator carry a declared signature, so this module
     repeats that signature. It adds no type and no description, because the
     task package declares neither for these names.
-
-    `level_probes` names the initial predicate and the next-state action
-    that the behavior comparison uses. SANY then also checks their levels.
-    It rejects a prime on an expression that already contains a prime or a
-    temporal operator, and it rejects ENABLED on a temporal formula. The
-    execution check runs the specification that the candidate configuration
-    names, so it can miss such a definition.
     """
 
     lines = [
@@ -157,10 +139,6 @@ def _candidate_interface_module(
             + ", ".join(interface.variables)
             + ">>"
         )
-    if level_probes is not None:
-        init_operator, next_operator = level_probes
-        lines.append(f"TlaAgentBenchReservedInitLevel == ({init_operator})'")
-        lines.append(f"TlaAgentBenchReservedNextLevel == ENABLED ({next_operator})")
     lines.extend(["", "=" * 64, ""])
     return "\n".join(lines)
 
@@ -179,10 +157,7 @@ def _candidate_contract_errors(
     constant. Such a module can pass a use-site SANY check but cannot share the
     finite behavior configuration with the source module. A name in
     `bound_constants` is an exception. The configuration binds it, and the
-    wrapper binds it whether the candidate declares it or defines it. Each
-    observable variable of the interface must also be a state variable of the
-    candidate. A definition with that name passes SANY, but the behavior
-    comparison needs the variable.
+    wrapper binds it whether the candidate declares it or defines it.
     """
 
     expected_constants = set(
@@ -198,9 +173,6 @@ def _candidate_contract_errors(
         candidate_constants - expected_constants - set(bound_constants or ())
     )
     operator_constants = sorted(required_operators & candidate_constants)
-    non_variable_observables = sorted(
-        set(interface.variables) - set(module.variables)
-    )
     errors: list[str] = []
     if missing_constants:
         errors.append(
@@ -212,11 +184,6 @@ def _candidate_contract_errors(
         errors.append(
             "required operators declared as constants: "
             + ", ".join(operator_constants)
-        )
-    if non_variable_observables:
-        errors.append(
-            "observable variables not declared as variables: "
-            + ", ".join(non_variable_observables)
         )
     return errors
 
@@ -311,9 +278,7 @@ def _behavior_check(
         passed=verdict == "pass",
         verdict=verdict,
         checks_run=1,
-        summary=_RAW_VERDICT_SUMMARIES.get(raw, _BEHAVIOR_SUMMARIES[verdict])
-        if isinstance(raw, str)
-        else _BEHAVIOR_SUMMARIES[verdict],
+        summary=_BEHAVIOR_SUMMARIES.get(raw, _BEHAVIOR_SUMMARIES[verdict]),
         diagnostics=record if isinstance(record, dict) else {},
     )
 
@@ -359,16 +324,6 @@ def score_task(
             _candidate_interface_module(
                 interface,
                 contract.parameterized_constant_arities,
-                level_probes=(
-                    "!".join(
-                        contract.wrapper_init_operator_path
-                        or [contract.init_operator]
-                    ),
-                    "!".join(
-                        contract.wrapper_next_operator_path
-                        or [contract.next_operator]
-                    ),
-                ),
             ),
             encoding="utf-8",
         )

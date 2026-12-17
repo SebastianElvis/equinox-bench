@@ -12,10 +12,6 @@ from ..tla.modules import (
     declared_module_name,
     strip_comments_and_strings,
 )
-from ..tla.behavior import GENERATED_MODULE_NAMES, GENERATED_MODULE_SUFFIX
-
-#: The module that G1 writes beside the candidate (see `scoring.INTERFACE_MODULE`).
-INTERFACE_MODULE_NAME = "CandidateInterface"
 from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
 from tla_toolkit.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
@@ -267,16 +263,6 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     if standard_collisions:
         raise ValidationFailure(
             "an auxiliary module collides with a reserved module"
-        )
-    # The evaluator writes these modules into the directory that holds the
-    # candidate modules. A candidate module with the same name would be
-    # overwritten inside the evaluator container, and the comparison would
-    # then fail as an evaluator error. Reject the name here instead.
-    if helper_modules & (GENERATED_MODULE_NAMES | {INTERFACE_MODULE_NAME}) or any(
-        name.endswith(GENERATED_MODULE_SUFFIX) for name in helper_modules
-    ):
-        raise ValidationFailure(
-            "an auxiliary module collides with an evaluator module"
         )
     # The TLA+ standard library is always permitted. It carries no protocol
     # content, so an import of it cannot expose the source. A

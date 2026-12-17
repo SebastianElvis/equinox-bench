@@ -118,8 +118,8 @@ def total_evaluator_timeout_seconds(
     # the two directions.
     declared += 2 * (behavior_timeout_seconds + _BEHAVIOR_PARSE_SECONDS)
 
-    # A comparison failure that the classifier does not recognize starts two
-    # isolated runs, one for each module, under the same behavior budget.
+    # An unrecognized comparison failure can start one more run of each module
+    # alone, under the same behavior budget.
     declared += 2 * (behavior_timeout_seconds + _BEHAVIOR_PARSE_SECONDS)
 
     # Inner processes enforce every declared stage timeout. The outer deadline

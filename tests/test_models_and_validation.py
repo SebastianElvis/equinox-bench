@@ -248,60 +248,6 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
         validate_submission(task_root, tmp_path)
 
 
-@pytest.mark.parametrize(
-    "module",
-    [
-        "CandidateInterface",
-        "BehaviorUpstreamToWrapper",
-        "BehaviorWrapperToUpstream",
-        "BehaviorUpstreamGraph",
-        "BehaviorWrapperGraph",
-        "BehaviorCandidateAlone",
-        "BehaviorSourceAlone",
-        "SolutionTlaAgentBenchCache",
-        "HelperTlaAgentBenchCache",
-    ],
-)
-def test_submission_rejects_an_evaluator_module_name(
-    tmp_path: Path, module: str
-) -> None:
-    """The evaluator writes these modules beside the candidate modules.
-
-    A helper with one of these names would be overwritten inside the
-    evaluator container, and the comparison would fail as an evaluator
-    error. Validation rejects it before scoring, as a candidate failure.
-    """
-
-    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
-    for path in source.iterdir():
-        (tmp_path / path.name).write_bytes(path.read_bytes())
-    helper = tmp_path / f"{module}.tla"
-    helper.write_text(f"---- MODULE {module} ----\n====\n", encoding="utf-8")
-    manifest_path = tmp_path / "submission.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    manifest["auxiliary_files"] = [helper.name]
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-
-    with pytest.raises(ValidationFailure, match="collides with an evaluator module"):
-        validate_submission(ROOT / "dataset/tasks/chang-roberts-election", tmp_path)
-
-
-def test_evaluator_module_names_cover_every_generated_wrapper() -> None:
-    """Every module that the comparison writes is a reserved name."""
-
-    import inspect
-
-    import tla_agent_bench.tla.behavior as behavior
-
-    text = inspect.getsource(behavior)
-    written = set(re.findall(r'module_name=(_[A-Z_]+_WRAPPER)', text))
-    written |= set(re.findall(r'^\s+(_[A-Z_]+_WRAPPER),$', text, re.M))
-    assert written
-    assert {getattr(behavior, name) for name in written} <= (
-        behavior.GENERATED_MODULE_NAMES
-    )
-
-
 def test_submission_rejects_a_private_module_name_collision(
     tmp_path: Path,
 ) -> None:

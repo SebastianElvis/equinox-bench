@@ -88,6 +88,13 @@ def _control_checks(result: dict) -> BehaviorComparisonChecks:
             and check.get("checks_run") == 0
         ):
             return "not_run"
+        # The public verdict `fail` also covers a candidate that TLC could not
+        # evaluate. Only the raw verdict separates it from a difference.
+        if (
+            check is not None
+            and (check.get("diagnostics") or {}).get("verdict") == "candidate_fault"
+        ):
+            return "candidate_fault"
         return "behavior_mismatch" if verdict == "fail" else str(verdict)
 
     return BehaviorComparisonChecks(

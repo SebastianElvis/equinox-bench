@@ -114,6 +114,7 @@ def test_strict_record_rejects_a_removed_task_digest() -> None:
         ("resource_limit", "pass", DatasetPropertyState.NOT_SATISFIED),
         ("pass", "resource_limit", DatasetPropertyState.NOT_SATISFIED),
         ("behavior_mismatch", "pass", DatasetPropertyState.UNKNOWN),
+        ("candidate_fault", "candidate_fault", DatasetPropertyState.UNKNOWN),
         ("not_run", "pass", DatasetPropertyState.UNKNOWN),
         ("infrastructure_error", "pass", DatasetPropertyState.UNKNOWN),
     ],
@@ -186,6 +187,41 @@ def test_docker_control_records_behavior_gates_that_did_not_run() -> None:
     assert checks.required_behavior == "not_run"
     assert checks.extra_behavior == "not_run"
     assert not _behavior_equivalence_assessed(checks)
+
+
+@pytest.mark.parametrize(
+    ("raw", "recorded", "assessed"),
+    [
+        ("candidate_fault", "candidate_fault", False),
+        ("behavior_mismatch", "behavior_mismatch", True),
+    ],
+)
+def test_docker_control_separates_a_fault_from_a_difference(
+    raw: str, recorded: str, assessed: bool
+) -> None:
+    """Both raw verdicts have the public verdict `fail`."""
+
+    result = {
+        "checks": [
+            {"check": "package_build", "verdict": "pass"},
+            {"check": "execution", "verdict": "pass"},
+            {"check": "multiple_state", "verdict": "pass"},
+            *(
+                {
+                    "check": check,
+                    "verdict": "fail",
+                    "checks_run": 1,
+                    "diagnostics": {"verdict": raw},
+                }
+                for check in ("required_behavior", "extra_behavior")
+            ),
+        ]
+    }
+
+    checks = _control_checks(result)
+
+    assert checks.required_behavior == checks.extra_behavior == recorded
+    assert _behavior_equivalence_assessed(checks) is assessed
 
 
 def test_docker_control_keeps_a_resource_limit_with_zero_checks_run() -> None:

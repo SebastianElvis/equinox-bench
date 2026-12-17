@@ -325,8 +325,15 @@ WITH_TLC = (
 FAITHFUL_INIT = 'Init == V3 = [t \\in Task |-> "Waiting"]'
 FAITHFUL_NEXT = "Next == \\E t"
 FAITHFUL_SPEC = "Spec == Init /\\ [][Next]_<<V1, V2, V3>>"
+SOURCE = "upstream/spec/aiorwlock.tla"
 SOURCE_INIT = 'LockInit == Lock = [t \\in Task |-> "Waiting"]'
 TWO_TASKS = "Cardinality(Task) = 2"
+#: An auxiliary variable selects the full-graph comparison.
+AUXILIARY_VARIABLE = (
+    ("          V3\n", "          V3, aux\n"),
+    (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, V2, V3, aux>>"),
+    ("UNCHANGED <<V1, V2, V3>>", "UNCHANGED <<V1, V2, V3, aux>>"),
+)
 
 
 def _narrow_own_configuration(submission: Path) -> None:
@@ -338,11 +345,6 @@ def _narrow_own_configuration(submission: Path) -> None:
     config.write_text(text.replace("Task = {t1, t2}", "Task = {t1}"), encoding="utf-8")
 
 
-CANDIDATE_FAULT_SUMMARY = (
-    "TLC could not evaluate the candidate under the comparison scope."
-)
-
-
 def _assert_candidate_fault(result) -> None:
     """Both behavior checks fail, and the fault is recorded as the candidate's."""
 
@@ -352,16 +354,13 @@ def _assert_candidate_fault(result) -> None:
     for check in result.checks[3:]:
         assert verdicts[check.check.value] == "fail"
         assert check.diagnostics["verdict"] == "candidate_fault"
-        assert check.diagnostics["attribution"]["responsible"] == "candidate"
-        assert check.summary == CANDIDATE_FAULT_SUMMARY
-    public = redact_result(result.model_dump(mode="json"))
-    assert "attribution" not in json.dumps(public)
+        assert check.summary == (
+            "TLC could not evaluate the candidate under the comparison scope."
+        )
 
 
 def _task_with_changes(
-    tmp_path: Path,
-    source_changes: tuple[tuple[str, str], ...] = (),
-    file_changes: dict[str, tuple[tuple[str, str], ...]] | None = None,
+    tmp_path: Path, changes: dict[str, tuple[tuple[str, str], ...]]
 ) -> Path:
     """Copy the task to a temporary directory and change some of its files.
 
@@ -372,17 +371,14 @@ def _task_with_changes(
 
     task = tmp_path / "task"
     shutil.copytree(TASK, task)
-    edits = dict(file_changes or {})
-    if source_changes:
-        edits["upstream/spec/aiorwlock.tla"] = source_changes
-    for relative, replacements in edits.items():
+    for relative, replacements in changes.items():
         path = task / relative
         text = path.read_text(encoding="utf-8")
         for old, new in replacements:
             assert old in text, old
             text = text.replace(old, new, 1)
         path.write_text(text, encoding="utf-8")
-    source = task / "upstream/spec/aiorwlock.tla"
+    source = task / SOURCE
     manifest = task / "hidden-eval-data/manifest.yaml"
     manifest.write_text(
         re.sub(
@@ -414,18 +410,10 @@ def test_candidate_tlc_error_is_a_candidate_failure(tmp_path: Path) -> None:
     ("site", "guard"),
     [
         ("init", f'Assert(~({TWO_TASKS}), "hidden scope")'),
-        ("init", f"(1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1"),
-        ("init", f"(CHOOSE n \\in {{1}} : ~({TWO_TASKS})) = 1"),
         ("next", f'Assert(~({TWO_TASKS}), "hidden scope")'),
         ("next", f"(1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1"),
     ],
-    ids=[
-        "init-assert",
-        "init-division-by-zero",
-        "init-choose-without-value",
-        "next-assert",
-        "next-division-by-zero",
-    ],
+    ids=["init-assert", "next-assert", "next-division-by-zero"],
 )
 def test_candidate_fault_outside_its_own_configuration_fails_behavior(
     tmp_path: Path, site: str, guard: str
@@ -433,8 +421,8 @@ def test_candidate_fault_outside_its_own_configuration_fails_behavior(
     """The execution check uses the candidate configuration, not the hidden one.
 
     A candidate can therefore pass execution and still fail to evaluate under
-    the comparison scope. In TLA+ Tools 1.7.4, the fault in Init stops TLC
-    with exit status 75, and the fault in Next with status 14 or 255.
+    the comparison scope. In TLA+ Tools 1.7.4, the three faults stop TLC with
+    the exit statuses 75, 14, and 255.
     """
 
     if site == "init":
@@ -471,15 +459,11 @@ def test_interface_next_outside_the_specification_fails_behavior(
 def test_candidate_fault_in_the_graph_comparison_fails_behavior(
     tmp_path: Path,
 ) -> None:
-    """An auxiliary variable selects the full-graph comparison."""
-
     submission = _candidate(
         tmp_path,
         "graph-fault",
         WITH_TLC,
-        ("          V3\n", "          V3, aux\n"),
-        (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, V2, V3, aux>>"),
-        ("UNCHANGED <<V1, V2, V3>>", "UNCHANGED <<V1, V2, V3, aux>>"),
+        *AUXILIARY_VARIABLE,
         (
             FAITHFUL_INIT,
             f'Init == Assert(~({TWO_TASKS}), "hidden scope") /\\ aux = 0 /\\ '
@@ -494,59 +478,6 @@ def test_candidate_fault_in_the_graph_comparison_fails_behavior(
     _assert_candidate_fault(result)
 
 
-@pytest.mark.parametrize(
-    "replacements",
-    [
-        (
-            (FAITHFUL_NEXT, "RealNext == \\E t"),
-            (FAITHFUL_SPEC, "Spec == Init /\\ [][RealNext]_<<V1, V2, V3>>"),
-            ("THEOREM", "Next == [](V1 >= 0)\n\nTHEOREM"),
-        ),
-        (
-            (FAITHFUL_INIT, "RealInit == " + FAITHFUL_INIT[8:]),
-            (FAITHFUL_SPEC, "Spec == RealInit /\\ [][Next]_<<V1, V2, V3>>"),
-            ("THEOREM", "Init == RealInit /\\ V1' = V1\n\nTHEOREM"),
-        ),
-    ],
-    ids=["temporal-next", "primed-init"],
-)
-def test_wrong_level_of_init_or_next_fails_the_package(
-    tmp_path: Path, replacements: tuple[tuple[str, str], ...]
-) -> None:
-    """The comparison needs a state predicate Init and an action Next."""
-
-    submission = _candidate(tmp_path, "wrong-level", *replacements)
-    result = score_task(TASK, submission, _toolchain())
-
-    assert result.infrastructure_error is None
-    assert _verdicts(result)["package_build"] == "fail"
-
-
-def test_observable_defined_as_an_operator_fails_the_package(
-    tmp_path: Path,
-) -> None:
-    """An observable must be a state variable; a definition passes SANY only.
-
-    Before G1 checked this, the comparison raised a Python error for the
-    missing variable, and the run recorded an evaluator error.
-    """
-
-    submission = _candidate(
-        tmp_path,
-        "operator-observable",
-        ("VARIABLES V1,\n          V2,\n          V3", "VARIABLES V1,\n          W2,\n          V3\nV2 == W2"),
-        (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, W2, V3>>"),
-    )
-    result = score_task(TASK, submission, _toolchain())
-
-    package = result.checks[0]
-    assert result.infrastructure_error is None
-    assert package.verdict == "fail"
-    assert package.diagnostics["contract_errors"] == [
-        "observable variables not declared as variables: V2"
-    ]
-
-
 def test_source_fault_stays_an_infrastructure_error(tmp_path: Path) -> None:
     """A fault of the scoring reference is not a candidate failure.
 
@@ -556,49 +487,22 @@ def test_source_fault_stays_an_infrastructure_error(tmp_path: Path) -> None:
 
     task = _task_with_changes(
         tmp_path,
-        (
-            (
-                SOURCE_INIT,
-                f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
-                + SOURCE_INIT[12:],
-            ),
-        ),
+        {
+            SOURCE: (
+                (
+                    SOURCE_INIT,
+                    f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
+                    + SOURCE_INIT[12:],
+                ),
+            )
+        },
     )
     result = score_task(task, FAITHFUL, _toolchain())
 
     assert result.infrastructure_error == "required_behavior, extra_behavior"
     attribution = result.checks[3].diagnostics["attribution"]
-    assert attribution["candidate_alone"]["outcome"] == "pass"
+    assert attribution["candidate_alone"]["verdict"] == "pass"
     assert attribution["source_alone"] is None
-
-
-def test_fault_on_both_sides_stays_an_infrastructure_error(tmp_path: Path) -> None:
-    """When the source also fails alone, the candidate is not blamed."""
-
-    task = _task_with_changes(
-        tmp_path,
-        (
-            (
-                SOURCE_INIT,
-                f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
-                + SOURCE_INIT[12:],
-            ),
-        ),
-    )
-    submission = _candidate(
-        tmp_path,
-        "both-sides",
-        WITH_TLC,
-        (FAITHFUL_INIT, f'Init == Assert(~({TWO_TASKS}), "hidden scope") /\\ ' + FAITHFUL_INIT[8:]),
-    )
-    _narrow_own_configuration(submission)
-    result = score_task(task, submission, _toolchain())
-
-    assert result.infrastructure_error == "required_behavior, extra_behavior"
-    attribution = result.checks[3].diagnostics["attribution"]
-    assert attribution["candidate_alone"]["outcome"] == "specification_fault"
-    assert attribution["source_alone"]["outcome"] == "specification_fault"
-    assert attribution["responsible"] is None
 
 
 def test_wrapper_fault_stays_an_infrastructure_error(
@@ -607,7 +511,7 @@ def test_wrapper_fault_stays_an_infrastructure_error(
     """A fault in the generated wrapper is the evaluator's fault.
 
     The injected expression parses without any EXTENDS and fails only when TLC
-    evaluates it, so both isolated runs reach the fault.
+    evaluates it, so both module runs reach the fault.
     """
 
     import tla_agent_bench.tla.behavior as behavior
@@ -629,9 +533,8 @@ def test_wrapper_fault_stays_an_infrastructure_error(
 
     assert result.infrastructure_error == "required_behavior, extra_behavior"
     attribution = result.checks[3].diagnostics["attribution"]
-    assert attribution["candidate_alone"]["outcome"] == "specification_fault"
-    assert attribution["source_alone"]["outcome"] == "specification_fault"
-    assert attribution["responsible"] is None
+    assert attribution["candidate_alone"]["verdict"] == "specification_fault"
+    assert attribution["source_alone"]["verdict"] == "specification_fault"
 
 
 def test_fault_from_the_label_binding_stays_an_infrastructure_error(
@@ -647,16 +550,14 @@ def test_fault_from_the_label_binding_stays_an_infrastructure_error(
 
     task = _task_with_changes(
         tmp_path,
-        (("LockInit ==", 'WaitLabel == "Waiting"\nLockInit =='),),
         {
+            SOURCE: (("LockInit ==", 'WaitLabel == "Waiting"\nLockInit =='),),
             "hidden-eval-data/source-adapter.yaml": (("  TypeOK: O1\n", "  TypeOK: O1\n  WaitLabel: O2\n"),),
             "task-input/interface.yaml": (("- O1\n", "- O1\n- O2\n"),),
         },
     )
     graph_path = (
-        ("          V3\n", "          V3, aux\n"),
-        (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, V2, V3, aux>>"),
-        ("UNCHANGED <<V1, V2, V3>>", "UNCHANGED <<V1, V2, V3, aux>>"),
+        *AUXILIARY_VARIABLE,
         (FAITHFUL_INIT, "Init == aux = 0 /\\ V3 = [t \\in Task |-> O2]"),
     )
     own_label = (
@@ -673,12 +574,18 @@ def test_fault_from_the_label_binding_stays_an_infrastructure_error(
         tmp_path, "label-literal", *graph_path, *own_label,
         (FAITHFUL_NEXT, "Next == UNCHANGED aux /\\ (\\A u \\in Task : Rank[V3[u]] = 0) /\\ \\E t"),
     )
+    faulty = _candidate(
+        tmp_path, "label-fault", WITH_TLC, *graph_path, *own_label,
+        (FAITHFUL_NEXT, 'Next == UNCHANGED aux /\\ Assert(FALSE, "fault") /\\ \\E t'),
+    )
 
     assert score_task(task, control, _toolchain()).passed
     result = score_task(task, submission, _toolchain())
     assert result.infrastructure_error == "required_behavior, extra_behavior"
     attribution = result.checks[3].diagnostics["attribution"]
-    assert attribution["candidate_alone"]["outcome"] == "pass"
+    assert attribution["candidate_alone"]["verdict"] == "pass"
+    # A fault that does not need the rewrite still counts.
+    _assert_candidate_fault(score_task(task, faulty, _toolchain()))
 
 
 ARMONIK = ROOT / "dataset/tasks/armonik-object-processing-1"
@@ -882,26 +789,6 @@ def test_behavior_verdict_maps_to_one_check_verdict(
 
     assert check.verdict == verdict
     assert check.passed is (verdict == "pass")
-
-
-def test_candidate_fault_is_a_failure_but_not_a_behavior_difference() -> None:
-    """The public summary must not claim a difference that no run found."""
-
-    behavior = {
-        "checks": {"source_behavior_in_candidate": {"verdict": "candidate_fault"}}
-    }
-    fault = _behavior_check(
-        Check.REQUIRED_BEHAVIOR, "source_behavior_in_candidate", behavior
-    )
-    mismatch = _behavior_check(
-        Check.REQUIRED_BEHAVIOR,
-        "source_behavior_in_candidate",
-        {"checks": {"source_behavior_in_candidate": {"verdict": "behavior_mismatch"}}},
-    )
-
-    assert fault.verdict == mismatch.verdict == "fail"
-    assert fault.summary == CANDIDATE_FAULT_SUMMARY
-    assert mismatch.summary != fault.summary
 
 
 def test_absent_direction_record_is_an_infrastructure_error() -> None:

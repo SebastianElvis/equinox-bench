@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import yaml
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Literal, Mapping, Sequence
 
@@ -96,25 +97,6 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "observableVars",
     "behaviorViolation",
 }
-#: Modules that the behavior comparison writes into the work directory beside
-#: the candidate modules. A candidate module with one of these names would be
-#: overwritten, so submission validation rejects such a name.
-_SOURCE_TO_CANDIDATE_WRAPPER = "BehaviorUpstreamToWrapper"
-_CANDIDATE_TO_SOURCE_WRAPPER = "BehaviorWrapperToUpstream"
-_SOURCE_GRAPH_WRAPPER = "BehaviorUpstreamGraph"
-_CANDIDATE_GRAPH_WRAPPER = "BehaviorWrapperGraph"
-_CANDIDATE_ALONE_WRAPPER = "BehaviorCandidateAlone"
-_SOURCE_ALONE_WRAPPER = "BehaviorSourceAlone"
-GENERATED_MODULE_NAMES = frozenset(
-    {
-        _SOURCE_TO_CANDIDATE_WRAPPER,
-        _CANDIDATE_TO_SOURCE_WRAPPER,
-        _SOURCE_GRAPH_WRAPPER,
-        _CANDIDATE_GRAPH_WRAPPER,
-        _CANDIDATE_ALONE_WRAPPER,
-        _SOURCE_ALONE_WRAPPER,
-    }
-)
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
 _SYMBOLIC_CONSTANT_BINDING_PREFIX = "BehaviorSymbol_"
 # A TLA+ string literal without a line break. The scorer binds only such a
@@ -125,8 +107,6 @@ _MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
 #: (VIOLATION_ASSERT) and status 75 (FAILURE_SPEC_EVAL) report that TLC stopped
 #: while it evaluated the specification. Status 150 (parse), 151
 #: (configuration), and 153 (system) report a failure outside that evaluation.
-#: Status 10 (assumption) does not occur here: TLC does not check an ASSUME of
-#: an instantiated module, and every wrapper instantiates the compared module.
 _SPECIFICATION_FAULT_EXITS = frozenset({14, 75})
 #: Status 255 is the general ERROR status. TLC also uses it when an expression
 #: fails during state exploration, and it then prints the expressions that it
@@ -2533,9 +2513,6 @@ def render_graph_config(
 
 
 _CACHE = "TlaAgentBenchCache"
-#: The cache writes a renamed copy of each instantiated module beside the
-#: candidate modules. Submission validation reserves every name with this suffix.
-GENERATED_MODULE_SUFFIX = _CACHE
 
 
 def _cache_constant_definitions(work: Path, wrapper: Path, config: Path) -> None:
@@ -2651,7 +2628,15 @@ def _extract_full_graph(
     workers: int,
     module_names: Mapping[str, ModuleNames] | None = None,
     states_only: bool = False,
+    dump: bool = True,
 ) -> tuple[RawGraph | None, dict[str, Any]]:
+    """Run one compared module alone and read its reachable graph.
+
+    The verdict is `specification_fault` when TLC stopped while it evaluated
+    the specification. With `dump=False`, TLC writes no graph and no state
+    dump, and the summary reports only how the run ended.
+    """
+
     wrapper = work / f"{module_name}.tla"
     config = work / f"{module_name}.cfg"
     graph_name = f"{module_name}.{'dump' if states_only else 'dot'}"
@@ -2693,22 +2678,27 @@ def _extract_full_graph(
         timeout_seconds,
         workers=workers,
         check_deadlocks=False,
-        dump_graph=None if states_only else graph_name,
-        dump_states=graph_name if states_only else None,
+        dump_graph=graph_name if dump and not states_only else None,
+        dump_states=graph_name if dump and states_only else None,
     )
+    shutil.rmtree(work / "states", ignore_errors=True)
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
     summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
     if not tlc_ok:
         resource_limit = (
             "timeout_seconds" if tlc.timed_out else _resource_exhaustion(tlc)
         )
-        summary["verdict"] = (
-            "resource_limit"
-            if resource_limit is not None
-            else "infrastructure_error"
-        )
         if resource_limit is not None:
+            summary["verdict"] = "resource_limit"
             summary["resource_limit"] = resource_limit
+        elif tlc.exit_code in _SPECIFICATION_FAULT_EXITS or (
+            tlc.exit_code == _TLC_GENERAL_ERROR
+            and _TLC_EVALUATION_TRACE in tlc.stdout + "\n" + tlc.stderr
+        ):
+            summary["verdict"] = "specification_fault"
+        return None, summary
+    if not dump:
+        summary["verdict"] = "pass"
         return None, summary
     graph_path = work / graph_name
     if not graph_path.is_file():
@@ -2791,161 +2781,6 @@ def _trace_inclusion_verdict(
     if inclusion.get("resource_limit") is not None:
         return "resource_limit"
     return "infrastructure_error"
-
-
-def _isolated_run(
-    *,
-    toolchain: _Toolchain,
-    work: Path,
-    module_name: str,
-    protocol_module: str,
-    state_variables: Sequence[str],
-    contract: ObservableBehaviorContract,
-    finite_config: str,
-    state_constraint: str | None,
-    timeout_seconds: int,
-    workers: int,
-    module_names: Mapping[str, ModuleNames] | None,
-) -> dict[str, Any]:
-    """Run one compared module alone in a graph wrapper.
-
-    The run uses the contract's initial predicate and next-state action for
-    this module, the finite configuration of the comparison, and the state
-    constraint, symmetry operator, and bindings that the contract gives for
-    this module. It checks no property.
-    """
-
-    try:
-        wrapper = render_graph_wrapper(
-            module_name=module_name,
-            protocol_module=protocol_module,
-            state_variables=state_variables,
-            contract=contract,
-            state_constraint=state_constraint,
-            module_names=module_names,
-        )
-        config = render_graph_config(
-            finite_config,
-            contract=contract,
-            protocol_module=protocol_module,
-            state_constraint=state_constraint,
-            module_names=module_names,
-        )
-    except ValueError:
-        return {"outcome": "not_run"}
-    wrapper_path = work / f"{module_name}.tla"
-    config_path = work / f"{module_name}.cfg"
-    wrapper_path.write_text(wrapper, encoding="utf-8")
-    config_path.write_text(config, encoding="utf-8")
-    # The comparison caches constant definitions this way, so the isolated
-    # run evaluates the module under the same TLC cost.
-    try:
-        _cache_constant_definitions(work, wrapper_path, config_path)
-    except (OSError, ValueError):
-        return {"outcome": "not_run"}
-    sany = toolchain.sany(
-        f"{module_name}.tla", work, timeout=min(60, timeout_seconds)
-    )
-    if not sany_succeeded(sany):
-        return {
-            "outcome": "not_run",
-            "sany": _process_summary(sany, passed=False, work=work),
-        }
-    tlc = toolchain.tlc(
-        f"{module_name}.tla",
-        work,
-        f"{module_name}.cfg",
-        timeout_seconds,
-        workers=workers,
-        check_deadlocks=False,
-    )
-    shutil.rmtree(work / "states", ignore_errors=True)
-    if tlc.timed_out or _resource_exhaustion(tlc) is not None:
-        outcome = "resource_limit"
-    elif tlc.exit_code == 0:
-        outcome = "pass"
-    elif tlc.exit_code in _SPECIFICATION_FAULT_EXITS or (
-        tlc.exit_code == _TLC_GENERAL_ERROR
-        and _TLC_EVALUATION_TRACE in tlc.stdout + "\n" + tlc.stderr
-    ):
-        outcome = "specification_fault"
-    else:
-        outcome = "tool_failure"
-    return {
-        "outcome": outcome,
-        "tlc": _process_summary(tlc, passed=outcome == "pass", work=work),
-    }
-
-
-def _isolate_failure(
-    *,
-    toolchain: _Toolchain,
-    work: Path,
-    contract: ObservableBehaviorContract,
-    finite_config: str,
-    source_variables: Sequence[str],
-    wrapper_variables: Sequence[str],
-    timeout_seconds: int,
-    workers: int,
-    module_names: Mapping[str, ModuleNames] | None,
-) -> dict[str, Any]:
-    """Decide whether an unrecognized comparison failure belongs to the candidate.
-
-    The candidate runs alone first. Only when that run stops with a
-    specification fault does the source run alone in the same kind of
-    wrapper. If the source run passes, the candidate fails on its own under
-    the comparison scope, and the failure counts against the candidate. Any
-    other result leaves the cause open, and the comparison stays an
-    infrastructure error.
-
-    The isolated runs do not reproduce the comparison failure. Each run also
-    uses the state constraint, symmetry operator, and bindings that the
-    contract gives for its own module, so the two runs can differ in more
-    than the protocol module.
-    """
-
-    common = dict(
-        toolchain=toolchain,
-        work=work,
-        contract=contract,
-        finite_config=finite_config,
-        timeout_seconds=timeout_seconds,
-        workers=workers,
-        module_names=module_names,
-    )
-    # The comparison binds a candidate state-label alias to the source
-    # literal. That rewrite belongs to the evaluator, so the candidate runs
-    # alone as written, without it.
-    candidate_contract = contract
-    if getattr(contract, "symbolic_constant_bindings", None):
-        candidate_contract = contract.model_copy(
-            update={"symbolic_constant_bindings": {}}
-        )
-    candidate = _isolated_run(
-        module_name=_CANDIDATE_ALONE_WRAPPER,
-        protocol_module=contract.wrapper_module,
-        state_variables=wrapper_variables,
-        state_constraint=contract.wrapper_state_constraint,
-        **{**common, "contract": candidate_contract},
-    )
-    source: dict[str, Any] | None = None
-    responsible: str | None = None
-    if candidate["outcome"] == "specification_fault":
-        source = _isolated_run(
-            module_name=_SOURCE_ALONE_WRAPPER,
-            protocol_module=contract.source_module,
-            state_variables=source_variables,
-            state_constraint=contract.source_state_constraint,
-            **common,
-        )
-        if source["outcome"] == "pass":
-            responsible = "candidate"
-    return {
-        "method": "isolated_module_runs",
-        "candidate_alone": candidate,
-        "source_alone": source,
-        "responsible": responsible,
-    }
 
 
 def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
@@ -3103,20 +2938,22 @@ def evaluate_task_behavior(
     directions = (
         (
             "source_behavior_in_candidate",
-            _SOURCE_TO_CANDIDATE_WRAPPER,
+            "BehaviorUpstreamToWrapper",
             contract.source_module,
             contract.wrapper_module,
             contract.source_state_constraint,
         ),
         (
             "candidate_behavior_in_source",
-            _CANDIDATE_TO_SOURCE_WRAPPER,
+            "BehaviorWrapperToUpstream",
             contract.wrapper_module,
             contract.source_module,
             contract.wrapper_state_constraint,
         ),
     )
     checks: dict[str, dict[str, Any]] = {}
+    candidate_run: dict[str, Any] | None = None
+    source_run: dict[str, Any] | None = None
     finite_config = config_file.read_text(encoding="utf-8")
 
     with tempfile.TemporaryDirectory(
@@ -3148,7 +2985,7 @@ def evaluate_task_behavior(
                 states_only=graph_sink is not None,
                 toolchain=toolchain,
                 work=work,
-                module_name=_SOURCE_GRAPH_WRAPPER,
+                module_name="BehaviorUpstreamGraph",
                 protocol_module=contract.source_module,
                 state_variables=source_variables,
                 contract=contract,
@@ -3169,7 +3006,7 @@ def evaluate_task_behavior(
             wrapper_graph, wrapper_graph_result = _extract_full_graph(
                 toolchain=toolchain,
                 work=work,
-                module_name=_CANDIDATE_GRAPH_WRAPPER,
+                module_name="BehaviorWrapperGraph",
                 protocol_module=contract.wrapper_module,
                 state_variables=wrapper_variables,
                 contract=contract,
@@ -3179,6 +3016,7 @@ def evaluate_task_behavior(
                 workers=workers,
                 module_names=module_names,
             )
+            candidate_run, source_run = wrapper_graph_result, source_graph_result
             graph_pairs = (
                 (
                     "source_behavior_in_candidate",
@@ -3321,32 +3159,61 @@ def evaluate_task_behavior(
                     shutil.rmtree(work / "states", ignore_errors=True)
                 checks[check_name] = check
 
-        # A failure that the classifier does not recognize does not name the
-        # module that caused it. `_isolate_failure` decides whether the
-        # candidate fails on its own. Otherwise the comparison stays an
-        # infrastructure error.
+        # An unrecognized failure does not name the module that caused it. It
+        # counts against the candidate only when the candidate stops alone, at a
+        # fault or a resource limit, and the source completes alone. The
+        # full-graph path already ran both.
         unresolved = [
-            name
-            for name, check in checks.items()
+            check
+            for check in checks.values()
             if check["verdict"] == "infrastructure_error"
         ]
         if unresolved:
-            attribution = _isolate_failure(
+            run_alone = partial(
+                _extract_full_graph,
                 toolchain=toolchain,
                 work=work,
-                contract=contract,
                 finite_config=finite_config,
-                source_variables=source_variables,
-                wrapper_variables=wrapper_variables,
                 timeout_seconds=timeout_seconds,
                 workers=workers,
                 module_names=module_names,
+                dump=False,
             )
-            for name in unresolved:
-                checks[name]["attribution"] = attribution
-                if attribution["responsible"] == "candidate":
-                    checks[name]["verdict"] = "candidate_fault"
-                    checks[name]["passed"] = False
+            if candidate_run is None or (
+                candidate_run["verdict"] == "specification_fault"
+                and contract.symbolic_constant_bindings
+            ):
+                # The evaluator binds a state-label alias to the source literal.
+                # A fault from that rewrite is not a candidate fault, so the
+                # candidate runs here without it.
+                _, candidate_run = run_alone(
+                    module_name="BehaviorWrapperGraph",
+                    protocol_module=contract.wrapper_module,
+                    state_variables=wrapper_variables,
+                    contract=contract.model_copy(
+                        update={"symbolic_constant_bindings": {}}
+                    ),
+                    state_constraint=contract.wrapper_state_constraint,
+                )
+            candidate_verdict = {
+                "specification_fault": "candidate_fault",
+                "resource_limit": "resource_limit",
+            }.get(candidate_run["verdict"])
+            if candidate_verdict is not None and source_run is None:
+                _, source_run = run_alone(
+                    module_name="BehaviorUpstreamGraph",
+                    protocol_module=contract.source_module,
+                    state_variables=source_variables,
+                    contract=contract,
+                    state_constraint=contract.source_state_constraint,
+                )
+            for check in unresolved:
+                check["attribution"] = {
+                    "candidate_alone": candidate_run,
+                    "source_alone": source_run,
+                }
+                if candidate_verdict is not None and source_run["verdict"] == "pass":
+                    check["verdict"] = candidate_verdict
 
     behavior_pass = all(check["passed"] for check in checks.values())
     behavior_comparison_succeeded = all(

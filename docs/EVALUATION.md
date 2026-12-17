@@ -181,18 +181,13 @@ A preserved plan must use the same policy as the command.
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
-required operator, so a wrong arity fails the package. The package build check
-also requires that `Init` is a state predicate and `Next` is an action. SANY
-checks `(Init)'` and `ENABLED (Next)` for this. Each observable variable of the
-interface must also be a state variable of the candidate.
+required operator, so a wrong arity fails the package.
 
 An auxiliary module can have the name of an imported private task module only
 when its bytes equal the one pinned module with that declared name. Validation
 rejects changed bytes and an ambiguous source module name. This rule lets a
 source-derived control carry its exact dependency closure. It does not publish
-the private dependency in `task-input`. An auxiliary module cannot have the name
-of a module that the evaluator writes beside the candidate: `CandidateInterface`,
-a `Behavior` comparison wrapper, or a name that ends with `TlaAgentBenchCache`.
+the private dependency in `task-input`.
 
 A behavior gate reports `not_run` when a failed prerequisite blocks the
 comparison. This verdict is not a behavior mismatch. The positive-control
@@ -216,11 +211,14 @@ failure gives this verdict. The result names the blocked checks in
 failure is not a candidate failure.
 
 A comparison failure that the classifier does not recognize can come from the
-candidate. The evaluator then runs the candidate alone under the finite
-configuration of the comparison. After a fault in that run, it runs the source
-alone. If only the candidate run fails, both behavior checks record
-`candidate_fault`. This verdict fails the gate, and the run stays in the
-denominator. Any other result stays `infrastructure_error`.
+candidate. The evaluator then reads a TLC run of the candidate alone, under the
+finite configuration of the comparison. If that run stops at an evaluation fault
+or a resource limit, the evaluator reads a run of the source alone. If the source
+run completes, the failure belongs to the candidate. After a fault, each
+unresolved behavior check records the raw verdict `candidate_fault`, and the
+check verdict is `fail`. After a resource limit, the check verdict is
+`resource_limit`. Any other result stays `infrastructure_error`. The state-label
+binding is an evaluator rewrite, so the candidate runs alone without it.
 
 A confirmed Docker memory kill is a resource limit. The wrapper inspects the
 container OOM state before it removes the container. It gives all five checks
@@ -234,10 +232,9 @@ A candidate whose package does not build reaches no comparison. That is a
 
 Every TLC invocation enforces its own declared timeout. The network-disabled Docker
 wrapper computes a separate aggregate behavior-comparison deadline from the execution
-check bound, the two source comparisons, and the two isolated runs, with cleanup
-margin. This outer
-deadline is not a second fixed per-task scoring budget and must never be
-shorter than the declared inner work.
+check bound, the two source comparisons, and one more run of each module alone,
+with cleanup margin. This outer deadline is not a second fixed per-task scoring
+budget and must never be shorter than the declared inner work.
 
 The behavior timeout is also a scored comparison limit. A direct comparison
 that reaches this timeout gives `resource_limit`. A full-graph comparison gives
@@ -507,9 +504,9 @@ Report the host profile with a result set when timings matter.
 The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs its TLC stages sequentially, each with
 its task-declared timeout. `total_evaluator_timeout_seconds` derives the outer Docker
-deadline from the execution-check bound, the two source comparisons, and the two
-isolated runs, plus a
-bounded startup and cleanup margin; the deadline therefore cannot preempt a
+deadline from the execution-check bound, the two source comparisons, and one
+more run of each module alone, plus a bounded startup and cleanup margin; the
+deadline therefore cannot preempt a
 healthy inner stage. If that aggregate backstop is reached, the wrapper
 force-removes the named Docker container. Killing only the Docker CLI is insufficient because the
 daemon-owned evaluator would otherwise continue with private mounts attached.
