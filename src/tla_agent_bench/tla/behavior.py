@@ -2501,6 +2501,108 @@ def render_graph_config(
     return "\n".join(lines) + "\n"
 
 
+_CACHE = "TlaAgentBenchCache"
+
+
+def _cache_constant_definitions(work: Path, wrapper: Path, config: Path) -> None:
+    """Make TLC evaluate each constant definition of an instance only once.
+
+    TLC evaluates a constant definition once in the root module and in each
+    module that the root extends. Through INSTANCE, TLC evaluates it at each
+    use, so one comparison ran far slower than a direct run. A renamed copy of
+    each instantiated module computes the values once at the wrapper root. A
+    module-scoped override then gives each value to the original module.
+    """
+
+    files = {path.stem: path for path in work.glob("*.tla")}
+    extends = {
+        name: extends_references(path.read_text(encoding="utf-8")) & files.keys()
+        for name, path in files.items()
+    }
+
+    def reach(name: str) -> set[str]:
+        found = {name}
+        for base in extends.get(name, ()):
+            found |= reach(base)
+        return found
+
+    text = wrapper.read_text(encoding="utf-8")
+    settings = config.read_text(encoding="utf-8")
+    # TLC refuses a name on both sides of `<-`, so skip any configured name.
+    bound = set(re.findall(r"\w+", strip_comments(settings)))
+    definitions: list[str] = []
+    overrides: dict[tuple[str, str], str] = {}
+    for alias, module, substitutions in re.findall(
+        r"(?ms)^(\w+) == INSTANCE (\w+)\b(.*?)(?=\n\s*\n|\n====)", text
+    ):
+        if module not in files or module.endswith(_CACHE):
+            continue
+        closure = reach(module)
+        cached = [
+            item
+            for item in read_module(files[module], search_paths=(work,))
+            .root_module()
+            .definitions
+            if item.arity == 0
+            and item.level == 0
+            and not item.local
+            and item.module in closure
+            and item.name.isidentifier()
+            and item.name not in bound
+        ]
+        owners = {item.module for item in cached}
+        if not owners:
+            continue
+        copied = {name for name in closure if reach(name) & owners}
+        for name in copied:
+            source = files[name].read_text(encoding="utf-8")
+            body = strip_comments_and_strings(source)
+            header = re.search(rf"MODULE\s+{name}\b", body)
+            statement = _EXTENDS_STATEMENT.search(body)
+            pieces = [source[: header.start()], f"MODULE {name}{_CACHE}"]
+            if statement is None:
+                pieces.append(source[header.end() :])
+            else:
+                pieces += [
+                    source[header.end() : statement.start()],
+                    re.sub(
+                        r"\w+",
+                        lambda word: word.group(0) + _CACHE
+                        if word.group(0) in copied
+                        else word.group(0),
+                        source[statement.start() : statement.end()],
+                    ),
+                    source[statement.end() :],
+                ]
+            (work / f"{name}{_CACHE}.tla").write_text("".join(pieces), encoding="utf-8")
+        definitions.append(f"{_CACHE}{alias} == INSTANCE {module}{_CACHE}{substitutions}")
+        for item in cached:
+            value = f"{_CACHE}{alias}_{item.name}"
+            if overrides.setdefault((str(item.module), item.name), value) == value:
+                definitions.append(f"{value} == {_CACHE}{alias}!{item.name}")
+        for name, owner, target in re.findall(
+            r"(\w+)\s*<-\s*\[(\w+)\]\s*(\w+)", strip_comments(settings)
+        ):
+            if owner in copied:
+                overrides[(owner + _CACHE, name)] = target
+    if not definitions:
+        return
+    end = list(re.finditer(r"(?m)^={4,}\s*$", text))[-1].start()
+    wrapper.write_text(
+        text[:end] + "\n" + "\n\n".join(definitions) + "\n" + text[end:],
+        encoding="utf-8",
+    )
+    config.write_text(
+        settings.rstrip("\n")
+        + "\n\nCONSTANTS\n"
+        + "".join(
+            f"    {name} <- [{owner}] {value}\n"
+            for (owner, name), value in sorted(overrides.items())
+        ),
+        encoding="utf-8",
+    )
+
+
 def _extract_full_graph(
     *,
     toolchain: _Toolchain,
@@ -2540,6 +2642,7 @@ def _extract_full_graph(
         ),
         encoding="utf-8",
     )
+    _cache_constant_definitions(work, wrapper, config)
     sany = toolchain.sany(wrapper.name, work, timeout=min(60, timeout_seconds))
     sany_ok = sany_succeeded(sany)
     summary: dict[str, Any] = {
@@ -3000,6 +3103,7 @@ def evaluate_task_behavior(
                     ),
                     encoding="utf-8",
                 )
+                _cache_constant_definitions(work, wrapper_file, work / cfg_name)
                 sany = toolchain.sany(
                     wrapper_file.name, work, timeout=min(60, timeout_seconds)
                 )

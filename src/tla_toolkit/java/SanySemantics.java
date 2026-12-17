@@ -167,6 +167,14 @@ public final class SanySemantics {
         }
         fields.add(quote("parameters") + ":[" + String.join(",", parameters) + "]");
         fields.add(quote("local") + ":" + node.isLocal());
+        // Level 0 marks a constant definition, which TLC can evaluate once.
+        String level = "null";
+        try {
+            level = Integer.toString(node.getLevel());
+        } catch (RuntimeException unchecked) {
+            // SANY level-checks only the definitions that a module uses.
+        }
+        fields.add(quote("level") + ":" + level);
         fields.add(quote("line") + ":" + beginLine(node));
         ModuleNode origin = node.getOriginallyDefinedInModuleNode();
         fields.add(

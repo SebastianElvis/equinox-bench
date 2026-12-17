@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from tla_agent_bench.tla.behavior import (
+    _cache_constant_definitions,
     ModuleNames,
     ModuleScopedOperatorOverride,
     ObservableBehaviorContract,
@@ -31,7 +32,7 @@ from tla_agent_bench.tla.behavior import (
 )
 from tla_dataset_curator.cli import _parser
 from tla_agent_bench.models import ProcessResult
-from tla_toolkit.semantics import Definition, Module
+from tla_toolkit.semantics import Definition, Module, SemanticsUnavailable
 
 
 def _contract() -> ObservableBehaviorContract:
@@ -2215,3 +2216,48 @@ def test_each_direction_starts_without_the_previous_tlc_states(
     )
 
     assert toolchain.leftovers == [False, False]
+
+
+def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
+    """A constant table that the instance reaches through EXTENDS is cached.
+
+    TLC evaluates such a table at each use through INSTANCE. The wrapper
+    computes it once from a renamed copy and overrides the original.
+    """
+
+    (tmp_path / "Base.tla").write_text(
+        "---- MODULE Base ----\nEXTENDS Naturals\nCONSTANT N\n"
+        "Table == [i \\in 1..N |-> i * i]\nBound == 3\n====\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Protocol.tla").write_text(
+        "---- MODULE Protocol ----\nEXTENDS Base\nVARIABLE x\n"
+        "Init == x = Table[1]\nNext == x' = x\n====\n",
+        encoding="utf-8",
+    )
+    wrapper = tmp_path / "Wrapper.tla"
+    config = tmp_path / "Wrapper.cfg"
+    wrapper.write_text(
+        "---- MODULE Wrapper ----\nCONSTANT N\nVARIABLE y\n"
+        "Model == INSTANCE Protocol\n    WITH N <- N, x <- y\n\n====\n",
+        encoding="utf-8",
+    )
+    config.write_text("CONSTANTS\n    N = 2\n    Bound <- [Base] Two\n", encoding="utf-8")
+    try:
+        _cache_constant_definitions(tmp_path, wrapper, config)
+    except SemanticsUnavailable as reason:
+        pytest.skip(str(reason))
+
+    copy = (tmp_path / "BaseTlaAgentBenchCache.tla").read_text(encoding="utf-8")
+    assert copy.startswith("---- MODULE BaseTlaAgentBenchCache ----")
+    assert "EXTENDS BaseTlaAgentBenchCache" in (
+        tmp_path / "ProtocolTlaAgentBenchCache.tla"
+    ).read_text(encoding="utf-8")
+    text = wrapper.read_text(encoding="utf-8")
+    assert "TlaAgentBenchCacheModel == INSTANCE ProtocolTlaAgentBenchCache\n    WITH N <- N, x <- y" in text
+    assert "TlaAgentBenchCacheModel_Table == TlaAgentBenchCacheModel!Table" in text
+    settings = config.read_text(encoding="utf-8")
+    assert "Table <- [Base] TlaAgentBenchCacheModel_Table" in settings
+    # The configuration already binds `Bound`, so the copy takes that binding.
+    assert "Bound <- [BaseTlaAgentBenchCache] Two" in settings
+    assert "TlaAgentBenchCacheModel_Bound" not in text

@@ -147,6 +147,15 @@ a bare `INSTANCE` of a module that declares its own variables needs those
 variables substituted at every level. The wrapper generator follows both. A
 source that does neither renders exactly as before.
 
+TLC evaluates a constant definition once in a root module and in each module
+that the root extends. Through INSTANCE, TLC evaluates it at each use. The
+wrapper therefore copies each instantiated module closure under a
+`TlaAgentBenchCache` name. The wrapper root reads each constant definition
+from the copy, so TLC evaluates it once. A module-scoped override gives that
+value to the original module. The copy takes the same substitutions and
+overrides, so each value equals the original value. A direct run of the same
+module evaluates the same definitions at startup.
+
 An official scored task must also map the complete source state to generated
 public variable aliases. The default scored planner excludes a task without
 `source_variables`. A task with inherited or auxiliary state stays outside the

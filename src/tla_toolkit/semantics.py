@@ -52,6 +52,8 @@ class Definition:
     module: str | None
     line: int
     body: str | None = None
+    #: The SANY level: 0 constant, 1 state, 2 action, 3 temporal.
+    level: int | None = None
     #: The named actions that this definition's next-state relation reduces to.
     #: TLC expands a definition whose body is a disjunction, so a wrapper such
     #: as `Philosopher == Loop \\/ Think \\/ Eat` does not appear here and its
@@ -180,6 +182,7 @@ def read_module(
                 module=item.get("module"),
                 line=int(item.get("line", -1)),
                 body=item.get("body"),
+                level=item.get("level"),
                 leaf_actions=tuple(item.get("leaf_actions", ())),
                 leaf_actions_complete=bool(
                     item.get("leaf_actions_complete", True)
