@@ -80,7 +80,7 @@ def test_candidate_interface_sany_rejects_comment_only_required_name(
         ROOT / "tests/fixtures/submissions/chang-roberts-election/Solution.tla"
     ).read_text(encoding="utf-8")
     (tmp_path / "Solution.tla").write_text(
-        source.replace("Safety == TypeOK", r"\* Safety == TypeOK"),
+        source.replace("Safety == WinnerCorrect", r"\* Safety == WinnerCorrect"),
         encoding="utf-8",
     )
     (tmp_path / "CandidateInterface.tla").write_text(
