@@ -474,8 +474,14 @@ def _control_verdicts(record: dict[str, Any]) -> dict[str, Any]:
 
 
 def _control_decided(record: dict[str, Any]) -> bool:
-    """True when at least one direction returned a verdict."""
+    """True when the comparison decided the control.
 
+    A record of schema 2.0 states its outcome. An earlier record is decided
+    when at least one direction returned a verdict.
+    """
+
+    if "outcome" in record:
+        return record["outcome"] in ("rejected", "missed")
     return any(
         verdict in BEHAVIOR_VERDICTS
         for verdict in _control_verdicts(record).values()
@@ -696,11 +702,15 @@ def generate(
         record for record in negative_records if _control_decided(record)
     ]
     negative_flagged = sum(
-        "behavior_mismatch" in _control_verdicts(record).values()
+        record["outcome"] == "rejected"
+        if "outcome" in record
+        else "behavior_mismatch" in _control_verdicts(record).values()
         for record in negative_decided
     )
     negative_accepted = sum(
-        all(
+        record["outcome"] == "missed"
+        if "outcome" in record
+        else all(
             verdict == "pass"
             for verdict in _control_verdicts(record).values()
         )

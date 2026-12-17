@@ -8,7 +8,10 @@ from typing import Any
 import pytest
 
 from tla_agent_bench.evaluator import Check
-from tla_agent_bench.report.audit import audit_clean_evaluation
+from tla_agent_bench.report.audit import (
+    _audit_negative_controls,
+    audit_clean_evaluation,
+)
 from tla_agent_bench.report.insights import analyze_agent_behavior
 from tla_agent_bench.report.process import (
     FEATURE_NAMES,
@@ -1035,3 +1038,106 @@ def test_clean_artifact_audit_rejects_private_submission_text(
 
     with pytest.raises(ValueError, match="private-looking"):
         audit_clean_evaluation(**paths)
+
+
+def _scored_control(control: str, target: str, **update: object) -> dict:
+    other = {"required_behavior", "extra_behavior"} - {target}
+    return {
+        "task": "task-a",
+        "task_digest": "sha256:task-a",
+        "control": control,
+        "target_check": target,
+        "outcome": "rejected",
+        "detected": True,
+        "error": None,
+        "evidence": {target: "behavior_difference", other.pop(): "agreement"},
+        **update,
+    }
+
+
+def _scored_controls(**update: object) -> dict:
+    return {
+        "schema_version": "2.0",
+        "evaluator_image": "sha256:image",
+        "records": [
+            _scored_control("omit_nonstuttering_behavior", "required_behavior"),
+            _scored_control("add_foreign_step", "extra_behavior", **update),
+        ],
+    }
+
+
+def test_the_audit_separates_coverage_from_the_rejection_rate() -> None:
+    audited = _audit_negative_controls(
+        _scored_controls(
+            outcome="no_verdict",
+            detected=False,
+            evidence={
+                "required_behavior": "agreement",
+                "extra_behavior": "resource_limit",
+            },
+        ),
+        {"task-a": "sha256:task-a", "task-b": "sha256:task-b"},
+    )
+
+    assert audited["detected"] == 1
+    assert audited["missed"] == []
+    assert audited["undecided"] == ["task-a/add_foreign_step"]
+    assert audited["not_attempted"] == ["task-b"]
+    assert audited["coverage"]["omit_nonstuttering_behavior"]["verdict_coverage"] == 1
+    assert audited["coverage"]["add_foreign_step"] == {
+        "planned": 1,
+        "decided": 0,
+        "rejected": 0,
+        "verdict_coverage": 0,
+        "rejection_rate": None,
+    }
+
+
+@pytest.mark.parametrize(
+    ("update", "message"),
+    [
+        ({"task_digest": "sha256:old"}, "stale"),
+        ({"target_check": "required_behavior"}, "unexpected target check"),
+        (
+            {
+                "evidence": {
+                    "required_behavior": "agreement",
+                    "extra_behavior": "evaluation_error",
+                }
+            },
+            "inconsistent",
+        ),
+        ({"outcome": "accepted", "detected": False}, "unknown outcome"),
+    ],
+)
+def test_the_audit_rejects_an_inconsistent_scored_control(
+    update: dict, message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        _audit_negative_controls(
+            _scored_controls(**update), {"task-a": "sha256:task-a"}
+        )
+
+
+def test_the_audit_counts_a_missed_control() -> None:
+    audited = _audit_negative_controls(
+        _scored_controls(
+            outcome="missed",
+            detected=False,
+            evidence={
+                "required_behavior": "agreement",
+                "extra_behavior": "agreement",
+            },
+        ),
+        {"task-a": "sha256:task-a"},
+    )
+
+    assert audited["missed"] == ["task-a/add_foreign_step"]
+    assert audited["coverage"]["add_foreign_step"]["rejection_rate"] == 0
+
+
+def test_the_audit_rejects_scored_controls_without_an_image() -> None:
+    payload = _scored_controls()
+    payload["evaluator_image"] = None
+    with pytest.raises(ValueError, match="no evaluator image"):
+        _audit_negative_controls(payload, {"task-a": "sha256:task-a"})

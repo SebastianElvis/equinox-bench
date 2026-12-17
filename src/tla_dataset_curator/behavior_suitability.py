@@ -92,13 +92,19 @@ def selected_small_configuration(task: TaskSpec) -> ModelConfiguration:
     raise ValueError(f"{task.task_id} has no small configuration")
 
 
-def source_control_text(package: Path, task: TaskSpec) -> str:
-    """Build the exact source-derived positive-control module."""
+def source_control_text(
+    package: Path, task: TaskSpec, *, next_definition: str | None = None
+) -> str:
+    """Build the exact source-derived control module.
+
+    A negative control gives its own next-state definition.
+    """
 
     return copy_source_as_candidate(
         package / "upstream" / task.source_record.root,
         load_behavior_contract(package),
         modules=source_closure_paths(task, package),
+        next_definition=next_definition,
     )
 
 
@@ -137,6 +143,8 @@ def source_control_dependencies(
 def control_submission_contents(
     package: Path,
     task: TaskSpec,
+    *,
+    next_definition: str | None = None,
 ) -> dict[str, bytes]:
     """Build every exact file that the Docker evaluator receives."""
 
@@ -163,7 +171,9 @@ def control_submission_contents(
         + "\n"
     )
     return {
-        "Solution.tla": source_control_text(package, task).encode("utf-8"),
+        "Solution.tla": source_control_text(
+            package, task, next_definition=next_definition
+        ).encode("utf-8"),
         "Solution.cfg": (entry + "\n" + public).encode("utf-8"),
         "submission.json": manifest.encode("utf-8"),
         **dependencies,
@@ -174,10 +184,14 @@ def write_control_submission(
     destination: Path,
     package: Path,
     task: TaskSpec,
+    *,
+    next_definition: str | None = None,
 ) -> None:
     """Write the deterministic source-derived Docker submission."""
 
-    for name, content in control_submission_contents(package, task).items():
+    for name, content in control_submission_contents(
+        package, task, next_definition=next_definition
+    ).items():
         (destination / name).write_bytes(content)
 
 

@@ -6,8 +6,9 @@ It never searches the text for a name. It raises an error when a position does
 not hold the expected name, or when the copy declares other state variables.
 
 The copy holds the source text. It does not instantiate the source root,
-because the two sides of the comparison would then share each definition. An
-INSTANCE statement that the source itself contains stays in the copy.
+because the two sides of the comparison would then share each definition. For
+the same reason, the copy holds the text of an unnamed INSTANCE that maps each
+declaration to its own name. Another INSTANCE statement stays in the copy.
 """
 
 from __future__ import annotations
@@ -17,15 +18,20 @@ import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
-from tla_toolkit.positions import ModuleText, Positions, read_positions
+from tla_toolkit.positions import (
+    IdentityInstance,
+    ModuleText,
+    Positions,
+    read_positions,
+)
 from tla_toolkit.semantics import Definition, read_module
 from tla_toolkit.signatures import strip_comments
 
 from .behavior import ObservableBehaviorContract
 from .modules import declared_module_name
 
-#: The source can define `Init` or `Next` for another behavior. The copy keeps
-#: that definition under this prefix.
+#: The copy keeps a source definition of `Init` or `Next` under this prefix
+#: when the candidate must define the public name in another way.
 SOURCE_DEFINITION_PREFIX = "TlaAgentBenchSource"
 
 
@@ -117,6 +123,77 @@ class _ModuleEditor:
         return "\n".join(rendered).strip("\n")
 
 
+def _blank(lines: list[str], span: tuple[int, int, int, int]) -> None:
+    """Replace one inclusive source range with spaces. Keep every column."""
+
+    first, start, last, end = span
+    for number in range(first, last + 1):
+        text = lines[number - 1]
+        low = start - 1 if number == first else 0
+        high = end if number == last else len(text)
+        lines[number - 1] = text[:low] + " " * (high - low) + text[high:]
+
+
+def _inline_identity_instances(
+    texts: dict[str, str], positions: Positions, work: Path
+) -> bool:
+    """Write the body of each identity INSTANCE in place of the statement.
+
+    The enclosing module already has each declared name, so the declaration
+    statements of the target go away. A module that the target extends becomes
+    an INSTANCE statement when it has declarations, and the next call inlines
+    it. A standard module keeps its statement. The result is False when no
+    statement changed.
+    """
+
+    selected: dict[str, list[IdentityInstance]] = {}
+    for item in positions.identity_instances:
+        if item.target in texts and item.target not in positions.modules:
+            selected.setdefault(item.module, []).append(item)
+    for name, items in selected.items():
+        module = positions.modules[name]
+        lines = texts[name].split("\n")
+        added: list[str] = []
+        for item in sorted(items, reverse=True):
+            target = read_positions(work / f"{item.target}.tla").modules[item.target]
+            body = texts[item.target].split("\n")
+            # A definition that the enclosing module repeats token for token
+            # goes away too. SANY rejects the copy when two definitions differ.
+            own = {tokens for _, tokens in module.operators}
+            repeated = [span for span, tokens in target.operators if tokens in own]
+            for span in (*target.declarations, *repeated):
+                _blank(body, span)
+            nested = []
+            for base in target.extends:
+                if base in texts and base not in positions.modules:
+                    path = work / f"{base}.tla"
+                    if read_positions(path).modules[base].declarations:
+                        nested.append(f"INSTANCE {base}")
+                        continue
+                added.append(base)
+            (first, column), (last, last_column) = target.body, target.end
+            _blank(body, (first, 1, first, column))
+            body[last - 1] = body[last - 1][: last_column - 1]
+            tail = lines[item.end_line - 1][item.end_column :]
+            lines[item.line - 1 : item.end_line] = [
+                lines[item.line - 1][: item.column - 1],
+                *nested,
+                *body[first - 1 : last],
+                " " * item.end_column + tail,
+            ]
+        extra = [base for base in dict.fromkeys(added) if base not in module.extends]
+        if extra:
+            line, column = module.body
+            prefix = ", " if module.extends else "\nEXTENDS "
+            text = lines[line - 1]
+            lines[line - 1] = (
+                f"{text[:column]}{prefix}{', '.join(extra)}\n"
+                f"{' ' * column}{text[column:]}"
+            )
+        texts[name] = "\n".join(lines)
+    return bool(selected)
+
+
 def _flatten(positions: Positions, changed: set[str]) -> tuple[list[str], list[str]]:
     """Return the modules that stay in EXTENDS and the modules in the copy.
 
@@ -173,10 +250,14 @@ def copy_source_as_candidate(
     contract: ObservableBehaviorContract,
     *,
     modules: Sequence[Path] = (),
+    next_definition: str | None = None,
 ) -> str:
     """Return the source behavior as one module with the public names.
 
-    `modules` holds every other module of the source closure.
+    `modules` holds every other module of the source closure. A negative
+    control gives `next_definition`. That expression replaces the public
+    next-state operator, and it can read the source operator under
+    `SOURCE_DEFINITION_PREFIX`.
     """
 
     texts: dict[str, str] = {}
@@ -189,14 +270,22 @@ def copy_source_as_candidate(
             raise ValueError(f"source module name is ambiguous: {name}")
     with tempfile.TemporaryDirectory(prefix="tlabench-source-copy-") as raw:
         work = Path(raw)
-        for name, text in texts.items():
-            (work / f"{name}.tla").write_text(text, encoding="utf-8")
         source_root = work / f"{contract.source_module}.tla"
-        positions = read_positions(source_root)
+
+        def write() -> Positions:
+            for name, text in texts.items():
+                (work / f"{name}.tla").write_text(text, encoding="utf-8")
+            return read_positions(source_root)
+
+        original = positions = write()
+        while _inline_identity_instances(texts, positions, work):
+            positions = write()
         definitions = {
             item.name: item for item in read_module(source_root).root_module().definitions
         }
-        candidate = _render(texts, positions, contract, definitions)
+        candidate = _render(
+            texts, positions, contract, definitions, next_definition
+        )
         copied = work / f"{contract.wrapper_module}.tla"
         copied.write_text(candidate, encoding="utf-8")
         # SANY must accept the copy, and the copy must declare the same state.
@@ -205,14 +294,14 @@ def copy_source_as_candidate(
     # One module has one name space. A LOCAL name of a source module can then
     # hide another definition, and SANY gives only a warning.
     hidden = result.repeated - {
-        contract.source_variables.get(name, name) for name in positions.repeated
+        contract.source_variables.get(name, name) for name in original.repeated
     }
     if hidden:
         raise ValueError(
             "the source copy defines a name twice: " + ", ".join(sorted(hidden))
         )
     variables = set(result.variables)
-    expected = {contract.source_variables.get(name, name) for name in positions.variables}
+    expected = {contract.source_variables.get(name, name) for name in original.variables}
     if variables != expected:
         raise ValueError(
             "the source copy declares other state variables: "
@@ -226,6 +315,7 @@ def _render(
     positions: Positions,
     contract: ObservableBehaviorContract,
     definitions: dict[str, Definition],
+    next_definition: str | None,
 ) -> str:
     renames = {
         name: alias
@@ -233,16 +323,24 @@ def _render(
         if name != alias
     }
     additions: list[str] = []
-    for path, name in (
-        (contract.source_init_operator_path, contract.init_operator),
-        (contract.source_next_operator_path, contract.next_operator),
+    replaced: list[str] = []
+    for path, name, replacement in (
+        (contract.source_init_operator_path, contract.init_operator, None),
+        (contract.source_next_operator_path, contract.next_operator, next_definition),
     ):
-        if not path or path == [name]:
+        own = [str(item) for item in path or [name]]
+        if own == [name] and replacement is None:
             continue
         if name in definitions:
             renames[name] = SOURCE_DEFINITION_PREFIX + name
-        head, *rest = map(str, path)
-        additions.append(f"{name} == {'!'.join([renames.get(head, head), *rest])}")
+        source_path = "!".join([renames.get(own[0], own[0]), *own[1:]])
+        if replacement is None:
+            additions.append(f"{name} == {source_path}")
+            continue
+        reserved = SOURCE_DEFINITION_PREFIX + name
+        if source_path != reserved:
+            additions.append(f"{reserved} == {source_path}")
+        replaced.append(f"{name} ==\n{replacement}")
     for source_name, alias in {
         **contract.source_operators,
         **contract.source_actions,
@@ -298,9 +396,17 @@ def _render(
         changed.add(module)
 
     extended, inlined = _flatten(positions, changed)
+    # The public configuration can name an operator that the candidate must
+    # import, such as `IsFiniteSet`. The source does not always import it.
+    if set(contract.config_scope_exported_operators) - definitions.keys():
+        extended += [
+            base for base in contract.config_scope_extends if base not in extended
+        ]
     parts = [f"---- MODULE {contract.wrapper_module} ----"]
     if extended:
         parts.append(f"EXTENDS {', '.join(extended)}")
     parts += [editors[name].body() for name in inlined]
-    parts += additions
+    # TLA+ needs a definition before its first use, and a replacement can use
+    # each public alias.
+    parts += additions + replaced
     return "\n\n".join(parts) + "\n====\n"

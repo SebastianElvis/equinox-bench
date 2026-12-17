@@ -33,6 +33,7 @@ import tla2sany.semantic.InstanceNode;
 import tla2sany.semantic.LetInNode;
 import tla2sany.semantic.ModuleNode;
 import tla2sany.semantic.OpApplNode;
+import tla2sany.semantic.OpArgNode;
 import tla2sany.semantic.OpDeclNode;
 import tla2sany.semantic.OpDefNode;
 import tla2sany.semantic.SemanticNode;
@@ -92,6 +93,62 @@ public final class SanyPositions {
         }
         throw new IllegalStateException(
             owner.getClass().getSimpleName() + " has no " + type.getSimpleName());
+    }
+
+    private static void declarations(TreeNode node, List<String> ranges) {
+        int kind = node.getKind();
+        if (kind == SyntaxTreeConstants.N_VariableDeclaration
+            || kind == SyntaxTreeConstants.N_ParamDeclaration) {
+            Location at = node.getLocation();
+            ranges.add("[" + at.beginLine() + "," + at.beginColumn() + ","
+                + at.endLine() + "," + at.endColumn() + "]");
+        } else if (node.heirs() != null) {
+            for (TreeNode heir : node.heirs()) {
+                declarations(heir, ranges);
+            }
+        }
+    }
+
+    // Give each operator definition of the module body with its tokens. Equal
+    // tokens mean equal definitions, whatever the layout and the comments are.
+    private static void operators(TreeNode node, List<String> found) {
+        if (node.getKind() == SyntaxTreeConstants.N_OperatorDefinition) {
+            Location at = node.getLocation();
+            List<String> tokens = new ArrayList<>();
+            for (TreeNode leaf : leaves(node)) {
+                tokens.add(quote(leaf.getImage()));
+            }
+            found.add("{\"range\":[" + at.beginLine() + "," + at.beginColumn() + ","
+                + at.endLine() + "," + at.endColumn() + "],\"tokens\":["
+                + String.join(",", tokens) + "]}");
+        } else if (node.getKind() != SyntaxTreeConstants.N_Module || found.isEmpty()) {
+            if (node.heirs() != null) {
+                for (TreeNode heir : node.heirs()) {
+                    operators(heir, found);
+                }
+            }
+        }
+    }
+
+    // An unnamed INSTANCE can map each declaration to the same name. The body
+    // of that module, without its declarations, then has the same meaning.
+    private static boolean isIdentity(InstanceNode node) throws IllegalAccessException {
+        if (node.getName() != null || node.getLocal()) {
+            return false;
+        }
+        for (Subst item : (Subst[]) privateArray(node, Subst[].class)) {
+            SymbolNode value = null;
+            if (item.getExpr() instanceof OpApplNode
+                && ((OpApplNode) item.getExpr()).getArgs().length == 0) {
+                value = ((OpApplNode) item.getExpr()).getOperator();
+            } else if (item.getExpr() instanceof OpArgNode) {
+                value = ((OpArgNode) item.getExpr()).getOp();
+            }
+            if (value == null || value.getName() != item.getOp().getName()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // SANY keeps one node for a repeated VARIABLE declaration, and it does not
@@ -207,9 +264,20 @@ public final class SanyPositions {
         };
         Hashtable<Integer, ExploreNode> visited = new Hashtable<>();
         List<String> modules = new ArrayList<>();
+        List<String> identities = new ArrayList<>();
         for (ModuleNode module : chain) {
             module.walkGraph(visited, visitor);
             instances.addAll(Arrays.asList(module.getInstances()));
+            for (InstanceNode item : module.getInstances()) {
+                // An inherited statement belongs to the module that wrote it.
+                Location at = item.getLocation();
+                if (at.source().equals(module.getName().toString()) && isIdentity(item)) {
+                    identities.add("{\"target\":" + quote(item.getModule().getName().toString())
+                        + ",\"module\":" + quote(at.source()) + ",\"line\":" + at.beginLine()
+                        + ",\"column\":" + at.beginColumn() + ",\"end_line\":" + at.endLine()
+                        + ",\"end_column\":" + at.endColumn() + "}");
+                }
+            }
             String name = module.getName().toString();
             TreeNode[] parts = module.getTreeNode().heirs();
             List<String> extended = new ArrayList<>();
@@ -223,6 +291,8 @@ public final class SanyPositions {
             // The body starts after the EXTENDS statement, or after the header.
             Location start = (extended.isEmpty() ? parts[0] : parts[1]).getLocation();
             Location end = parts[parts.length - 1].getLocation();
+            List<String> ranges = new ArrayList<>();
+            declarations(module.getTreeNode(), ranges);
             List<String> tokens = new ArrayList<>();
             for (TreeNode leaf : leaves(module.getTreeNode())) {
                 Location at = leaf.getLocation();
@@ -231,11 +301,15 @@ public final class SanyPositions {
                         + (at.endColumn() - at.beginColumn() + 1) + "]");
                 }
             }
+            List<String> operators = new ArrayList<>();
+            operators(module.getTreeNode(), operators);
             modules.add("{\"name\":" + quote(name) + ",\"extends\":["
                 + String.join(",", extended) + "],\"body_line\":" + start.endLine()
                 + ",\"body_column\":" + start.endColumn() + ",\"end_line\":"
                 + end.beginLine() + ",\"end_column\":" + end.beginColumn()
-                + ",\"tokens\":[" + String.join(",", tokens) + "]}");
+                + ",\"declarations\":[" + String.join(",", ranges)
+                + "],\"tokens\":[" + String.join(",", tokens)
+                + "],\"operators\":[" + String.join(",", operators) + "]}");
             syntaxSites(module.getTreeNode(), name, variables.keySet(),
                 definitions.keySet(), sites);
         }
@@ -313,6 +387,7 @@ public final class SanyPositions {
             + ",\"modules\":[" + String.join(",", modules)
             + "],\"sites\":[" + String.join(",", sites)
             + "],\"omitted\":[" + String.join(",", omitted)
+            + "],\"identity_instances\":[" + String.join(",", identities)
             + "]}");
     }
 }
