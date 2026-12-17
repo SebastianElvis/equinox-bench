@@ -2327,3 +2327,89 @@ def test_isolation_names_the_candidate_only_when_the_source_runs_alone(
         if source_runs
         else ["BehaviorCandidateAlone"]
     )
+
+
+@pytest.mark.parametrize(
+    ("exit_code", "stdout", "timed_out", "outcome"),
+    [
+        (0, "", False, "pass"),
+        (14, "Error: The first argument of Assert evaluated to FALSE", False, "specification_fault"),
+        (75, "Error: The second argument of \\div is 0.", False, "specification_fault"),
+        (
+            255,
+            "Error: Overflow when computing 2^40\n"
+            "Error: The error occurred when TLC was evaluating the nested\n"
+            "expressions at the following positions:",
+            False,
+            "specification_fault",
+        ),
+        (255, "Error: symmetry values must be function records", False, "tool_failure"),
+        (150, "Parsing or semantic analysis failed.", False, "tool_failure"),
+        (151, "The constant parameter K is not assigned a value", False, "tool_failure"),
+        (153, "Error: TLC threw an unexpected exception.", False, "tool_failure"),
+        (1, "Exception in thread main", False, "tool_failure"),
+        (None, "", True, "resource_limit"),
+        (75, "java.lang.OutOfMemoryError: Java heap space", False, "resource_limit"),
+    ],
+    ids=[
+        "pass",
+        "assert-14",
+        "evaluation-75",
+        "general-255-with-trace",
+        "general-255-without-trace",
+        "parse-150",
+        "config-151",
+        "system-153",
+        "process-1",
+        "timeout",
+        "heap",
+    ],
+)
+def test_isolated_run_classifies_the_tlc_exit_status(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    exit_code: int | None,
+    stdout: str,
+    timed_out: bool,
+    outcome: str,
+) -> None:
+    """Only a fault inside the evaluated specification can name the candidate.
+
+    The statuses are the `tlc2.output.EC.ExitStatus` constants of the pinned
+    TLA+ Tools 1.7.4. Status 255 also covers failures before evaluation, so it
+    counts only with TLC's evaluation trace.
+    """
+
+    import tla_agent_bench.tla.behavior as behavior
+
+    monkeypatch.setattr(behavior, "render_graph_wrapper", lambda **_: "")
+    monkeypatch.setattr(behavior, "render_graph_config", lambda *_, **__: "")
+
+    class Toolchain:
+        def sany(self, *_args, **_kwargs) -> ProcessResult:
+            return ProcessResult(command=[], exit_code=0, duration_seconds=0.1)
+
+        def tlc(self, *_args, **_kwargs) -> ProcessResult:
+            return ProcessResult(
+                command=[],
+                exit_code=exit_code,
+                timed_out=timed_out,
+                duration_seconds=0.1,
+                stdout=stdout,
+            )
+
+    result = behavior._isolated_run(
+        toolchain=Toolchain(),
+        work=tmp_path,
+        module_name="BehaviorCandidateAlone",
+        protocol_module="Solution",
+        state_variables=[],
+        contract=None,
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=1,
+        workers=1,
+        module_names=None,
+    )
+
+    assert result["outcome"] == outcome

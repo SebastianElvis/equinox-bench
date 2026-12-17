@@ -96,22 +96,41 @@ _WRAPPER_RESERVED_IDENTIFIERS = {
     "observableVars",
     "behaviorViolation",
 }
+#: Modules that the behavior comparison writes into the work directory beside
+#: the candidate modules. A candidate module with one of these names would be
+#: overwritten, so submission validation rejects such a name.
+_SOURCE_TO_CANDIDATE_WRAPPER = "BehaviorUpstreamToWrapper"
+_CANDIDATE_TO_SOURCE_WRAPPER = "BehaviorWrapperToUpstream"
+_SOURCE_GRAPH_WRAPPER = "BehaviorUpstreamGraph"
+_CANDIDATE_GRAPH_WRAPPER = "BehaviorWrapperGraph"
+_CANDIDATE_ALONE_WRAPPER = "BehaviorCandidateAlone"
+_SOURCE_ALONE_WRAPPER = "BehaviorSourceAlone"
+GENERATED_MODULE_NAMES = frozenset(
+    {
+        _SOURCE_TO_CANDIDATE_WRAPPER,
+        _CANDIDATE_TO_SOURCE_WRAPPER,
+        _SOURCE_GRAPH_WRAPPER,
+        _CANDIDATE_GRAPH_WRAPPER,
+        _CANDIDATE_ALONE_WRAPPER,
+        _SOURCE_ALONE_WRAPPER,
+    }
+)
 _OPERATOR_OVERRIDE_BINDING_PREFIX = "BehaviorOverride_"
 _SYMBOLIC_CONSTANT_BINDING_PREFIX = "BehaviorSymbol_"
 # A TLA+ string literal without a line break. The scorer binds only such a
 # literal, because a string names a state label rather than protocol data.
 _STRING_LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 _MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
-#: TLC 1.7.4 exit statuses that report a fault inside the evaluated
-#: specification: an Assert that fails during state exploration (14), and an
-#: expression that TLC cannot evaluate in an initial state (75). A parse
-#: (150), configuration (151), or system (153) failure has another status.
-#: An ASSUME gives no status here: TLC does not check the assumptions of an
-#: instantiated module, and both wrappers instantiate the compared module.
+#: Exit statuses of TLA+ Tools 1.7.4 (`tlc2.output.EC.ExitStatus`). Status 14
+#: (VIOLATION_ASSERT) and status 75 (FAILURE_SPEC_EVAL) report that TLC stopped
+#: while it evaluated the specification. Status 150 (parse), 151
+#: (configuration), and 153 (system) report a failure outside that evaluation.
+#: Status 10 (assumption) does not occur here: TLC does not check an ASSUME of
+#: an instantiated module, and every wrapper instantiates the compared module.
 _SPECIFICATION_FAULT_EXITS = frozenset({14, 75})
-#: TLC 1.7.4 also exits with the general status 255 when an expression fails
-#: during state exploration. That status is a specification fault only when
-#: TLC also reports the expressions that it was evaluating.
+#: Status 255 is the general ERROR status. TLC also uses it when an expression
+#: fails during state exploration, and it then prints the expressions that it
+#: was evaluating. Only that output makes status 255 a specification fault.
 _TLC_GENERAL_ERROR = 255
 _TLC_EVALUATION_TRACE = "The error occurred when TLC was evaluating the nested"
 
@@ -2785,12 +2804,12 @@ def _isolated_run(
     workers: int,
     module_names: Mapping[str, ModuleNames] | None,
 ) -> dict[str, Any]:
-    """Run one compared module alone under the comparison conditions.
+    """Run one compared module alone in a graph wrapper.
 
-    The run uses the graph wrapper of the comparison: the same contract
-    operators, the same finite configuration, and the same bindings. It
-    checks no property, so only a fault in the module or in the wrapper
-    can stop it.
+    The run uses the contract's initial predicate and next-state action for
+    this module, the finite configuration of the comparison, and the state
+    constraint, symmetry operator, and bindings that the contract gives for
+    this module. It checks no property.
     """
 
     try:
@@ -2859,13 +2878,19 @@ def _isolate_failure(
     workers: int,
     module_names: Mapping[str, ModuleNames] | None,
 ) -> dict[str, Any]:
-    """Find the module that caused an unrecognized comparison failure.
+    """Decide whether an unrecognized comparison failure belongs to the candidate.
 
-    The candidate runs alone first. When it has a specification fault, the
-    source runs alone under the same wrapper. The two runs differ only in
-    the protocol module. Thus, a candidate fault with a clean source run
-    belongs to the candidate. Any other result leaves the cause open, and
-    the comparison stays an infrastructure error.
+    The candidate runs alone first. Only when that run stops with a
+    specification fault does the source run alone in the same kind of
+    wrapper. If the source run passes, the candidate fails on its own under
+    the comparison scope, and the failure counts against the candidate. Any
+    other result leaves the cause open, and the comparison stays an
+    infrastructure error.
+
+    The isolated runs do not reproduce the comparison failure. Each run also
+    uses the state constraint, symmetry operator, and bindings that the
+    contract gives for its own module, so the two runs can differ in more
+    than the protocol module.
     """
 
     common = dict(
@@ -2877,18 +2902,26 @@ def _isolate_failure(
         workers=workers,
         module_names=module_names,
     )
+    # The comparison binds a candidate state-label alias to the source
+    # literal. That rewrite belongs to the evaluator, so the candidate runs
+    # alone as written, without it.
+    candidate_contract = contract
+    if getattr(contract, "symbolic_constant_bindings", None):
+        candidate_contract = contract.model_copy(
+            update={"symbolic_constant_bindings": {}}
+        )
     candidate = _isolated_run(
-        module_name="BehaviorCandidateAlone",
+        module_name=_CANDIDATE_ALONE_WRAPPER,
         protocol_module=contract.wrapper_module,
         state_variables=wrapper_variables,
         state_constraint=contract.wrapper_state_constraint,
-        **common,
+        **{**common, "contract": candidate_contract},
     )
     source: dict[str, Any] | None = None
     responsible: str | None = None
     if candidate["outcome"] == "specification_fault":
         source = _isolated_run(
-            module_name="BehaviorSourceAlone",
+            module_name=_SOURCE_ALONE_WRAPPER,
             protocol_module=contract.source_module,
             state_variables=source_variables,
             state_constraint=contract.source_state_constraint,
@@ -3059,14 +3092,14 @@ def evaluate_task_behavior(
     directions = (
         (
             "source_behavior_in_candidate",
-            "BehaviorUpstreamToWrapper",
+            _SOURCE_TO_CANDIDATE_WRAPPER,
             contract.source_module,
             contract.wrapper_module,
             contract.source_state_constraint,
         ),
         (
             "candidate_behavior_in_source",
-            "BehaviorWrapperToUpstream",
+            _CANDIDATE_TO_SOURCE_WRAPPER,
             contract.wrapper_module,
             contract.source_module,
             contract.wrapper_state_constraint,
@@ -3104,7 +3137,7 @@ def evaluate_task_behavior(
                 states_only=graph_sink is not None,
                 toolchain=toolchain,
                 work=work,
-                module_name="BehaviorUpstreamGraph",
+                module_name=_SOURCE_GRAPH_WRAPPER,
                 protocol_module=contract.source_module,
                 state_variables=source_variables,
                 contract=contract,
@@ -3125,7 +3158,7 @@ def evaluate_task_behavior(
             wrapper_graph, wrapper_graph_result = _extract_full_graph(
                 toolchain=toolchain,
                 work=work,
-                module_name="BehaviorWrapperGraph",
+                module_name=_CANDIDATE_GRAPH_WRAPPER,
                 protocol_module=contract.wrapper_module,
                 state_variables=wrapper_variables,
                 contract=contract,
@@ -3278,17 +3311,16 @@ def evaluate_task_behavior(
                 checks[check_name] = check
 
         # A failure that the classifier does not recognize does not name the
-        # module that caused it. Isolation decides: each module runs alone
-        # under the same wrapper and finite configuration. A failure that
-        # only the candidate run shows belongs to the candidate. Otherwise
-        # the comparison stays an infrastructure error.
+        # module that caused it. `_isolate_failure` decides whether the
+        # candidate fails on its own. Otherwise the comparison stays an
+        # infrastructure error.
         unresolved = [
             name
             for name, check in checks.items()
             if check["verdict"] == "infrastructure_error"
         ]
         if unresolved:
-            isolation = _isolate_failure(
+            attribution = _isolate_failure(
                 toolchain=toolchain,
                 work=work,
                 contract=contract,
@@ -3300,9 +3332,9 @@ def evaluate_task_behavior(
                 module_names=module_names,
             )
             for name in unresolved:
-                checks[name]["isolation"] = isolation
-                if isolation["responsible"] == "candidate":
-                    checks[name]["verdict"] = "behavior_mismatch"
+                checks[name]["attribution"] = attribution
+                if attribution["responsible"] == "candidate":
+                    checks[name]["verdict"] = "candidate_fault"
                     checks[name]["passed"] = False
 
     behavior_pass = all(check["passed"] for check in checks.values())

@@ -338,27 +338,51 @@ def _narrow_own_configuration(submission: Path) -> None:
     config.write_text(text.replace("Task = {t1, t2}", "Task = {t1}"), encoding="utf-8")
 
 
-def _assert_behavior_failure(result) -> None:
+CANDIDATE_FAULT_SUMMARY = (
+    "TLC could not evaluate the candidate under the comparison scope."
+)
+
+
+def _assert_candidate_fault(result) -> None:
+    """Both behavior checks fail, and the fault is recorded as the candidate's."""
+
     verdicts = _verdicts(result)
     assert result.infrastructure_error is None
     assert not result.passed
-    assert verdicts["required_behavior"] == "fail"
-    assert verdicts["extra_behavior"] == "fail"
+    for check in result.checks[3:]:
+        assert verdicts[check.check.value] == "fail"
+        assert check.diagnostics["verdict"] == "candidate_fault"
+        assert check.diagnostics["attribution"]["responsible"] == "candidate"
+        assert check.summary == CANDIDATE_FAULT_SUMMARY
+    public = redact_result(result.model_dump(mode="json"))
+    assert "attribution" not in json.dumps(public)
 
 
-def _task_with_changed_source(tmp_path: Path, old: str, new: str) -> Path:
-    """Copy the task to a temporary directory and change its source module.
+def _task_with_changes(
+    tmp_path: Path,
+    source_changes: tuple[tuple[str, str], ...] = (),
+    file_changes: dict[str, tuple[tuple[str, str], ...]] | None = None,
+) -> Path:
+    """Copy the task to a temporary directory and change some of its files.
 
-    The copy models an evaluator-side fault. Its manifest records the hash of
-    the changed file, so package validation still accepts the copy.
+    The copy models an evaluator-side fault or a task variant. Its manifest
+    records the hash of the changed source file, so package validation still
+    accepts the copy.
     """
 
     task = tmp_path / "task"
     shutil.copytree(TASK, task)
+    edits = dict(file_changes or {})
+    if source_changes:
+        edits["upstream/spec/aiorwlock.tla"] = source_changes
+    for relative, replacements in edits.items():
+        path = task / relative
+        text = path.read_text(encoding="utf-8")
+        for old, new in replacements:
+            assert old in text, old
+            text = text.replace(old, new, 1)
+        path.write_text(text, encoding="utf-8")
     source = task / "upstream/spec/aiorwlock.tla"
-    text = source.read_text(encoding="utf-8")
-    assert old in text
-    source.write_text(text.replace(old, new, 1), encoding="utf-8")
     manifest = task / "hidden-eval-data/manifest.yaml"
     manifest.write_text(
         re.sub(
@@ -383,38 +407,46 @@ def test_candidate_tlc_error_is_a_candidate_failure(tmp_path: Path) -> None:
     result = score_task(TASK, submission, _toolchain())
 
     assert _verdicts(result)["execution"] == "fail"
-    _assert_behavior_failure(result)
+    _assert_candidate_fault(result)
 
 
 @pytest.mark.parametrize(
-    "guard",
+    ("site", "guard"),
     [
-        f'Assert(~({TWO_TASKS}), "hidden scope")',
-        f"(1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1",
-        f"(CHOOSE n \\in {{1}} : ~({TWO_TASKS})) = 1",
+        ("init", f'Assert(~({TWO_TASKS}), "hidden scope")'),
+        ("init", f"(1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1"),
+        ("init", f"(CHOOSE n \\in {{1}} : ~({TWO_TASKS})) = 1"),
+        ("next", f'Assert(~({TWO_TASKS}), "hidden scope")'),
+        ("next", f"(1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1"),
     ],
-    ids=["assert", "division-by-zero", "choose-without-value"],
+    ids=[
+        "init-assert",
+        "init-division-by-zero",
+        "init-choose-without-value",
+        "next-assert",
+        "next-division-by-zero",
+    ],
 )
 def test_candidate_fault_outside_its_own_configuration_fails_behavior(
-    tmp_path: Path, guard: str
+    tmp_path: Path, site: str, guard: str
 ) -> None:
     """The execution check uses the candidate configuration, not the hidden one.
 
     A candidate can therefore pass execution and still fail to evaluate under
-    the comparison scope.
+    the comparison scope. In TLA+ Tools 1.7.4, the fault in Init stops TLC
+    with exit status 75, and the fault in Next with status 14 or 255.
     """
 
-    submission = _candidate(
-        tmp_path,
-        "hidden-scope-fault",
-        WITH_TLC,
-        (FAITHFUL_INIT, f"Init == ({guard}) /\\ " + FAITHFUL_INIT[8:]),
-    )
+    if site == "init":
+        change = (FAITHFUL_INIT, f"Init == ({guard}) /\\ " + FAITHFUL_INIT[8:])
+    else:
+        change = (FAITHFUL_NEXT, f"Next == ({guard}) /\\ \\E t")
+    submission = _candidate(tmp_path, "hidden-scope-fault", WITH_TLC, change)
     _narrow_own_configuration(submission)
     result = score_task(TASK, submission, _toolchain())
 
     assert _verdicts(result)["execution"] == "pass"
-    _assert_behavior_failure(result)
+    _assert_candidate_fault(result)
 
 
 def test_interface_next_outside_the_specification_fails_behavior(
@@ -433,7 +465,7 @@ def test_interface_next_outside_the_specification_fails_behavior(
     result = score_task(TASK, submission, _toolchain())
 
     assert _verdicts(result)["execution"] == "pass"
-    _assert_behavior_failure(result)
+    _assert_candidate_fault(result)
 
 
 def test_candidate_fault_in_the_graph_comparison_fails_behavior(
@@ -459,7 +491,7 @@ def test_candidate_fault_in_the_graph_comparison_fails_behavior(
     result = score_task(TASK, submission, _toolchain())
 
     assert _verdicts(result)["execution"] == "pass"
-    _assert_behavior_failure(result)
+    _assert_candidate_fault(result)
 
 
 @pytest.mark.parametrize(
@@ -490,38 +522,99 @@ def test_wrong_level_of_init_or_next_fails_the_package(
     assert _verdicts(result)["package_build"] == "fail"
 
 
-@pytest.mark.parametrize(
-    ("old", "new"),
-    [
-        (
-            SOURCE_INIT,
-            f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
-            + SOURCE_INIT[12:],
-        ),
-    ],
-    ids=["source-evaluation-fault"],
-)
-def test_source_fault_stays_an_infrastructure_error(
-    tmp_path: Path, old: str, new: str
+def test_observable_defined_as_an_operator_fails_the_package(
+    tmp_path: Path,
 ) -> None:
-    """A fault of the scoring reference is not a candidate failure."""
+    """An observable must be a state variable; a definition passes SANY only.
 
-    task = _task_with_changed_source(tmp_path, old, new)
+    Before G1 checked this, the comparison raised a Python error for the
+    missing variable, and the run recorded an evaluator error.
+    """
+
+    submission = _candidate(
+        tmp_path,
+        "operator-observable",
+        ("VARIABLES V1,\n          V2,\n          V3", "VARIABLES V1,\n          W2,\n          V3\nV2 == W2"),
+        (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, W2, V3>>"),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    package = result.checks[0]
+    assert result.infrastructure_error is None
+    assert package.verdict == "fail"
+    assert package.diagnostics["contract_errors"] == [
+        "observable variables not declared as variables: V2"
+    ]
+
+
+def test_source_fault_stays_an_infrastructure_error(tmp_path: Path) -> None:
+    """A fault of the scoring reference is not a candidate failure.
+
+    The faithful candidate runs alone without a fault, so the source does not
+    need to run alone.
+    """
+
+    task = _task_with_changes(
+        tmp_path,
+        (
+            (
+                SOURCE_INIT,
+                f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
+                + SOURCE_INIT[12:],
+            ),
+        ),
+    )
     result = score_task(task, FAITHFUL, _toolchain())
 
     assert result.infrastructure_error == "required_behavior, extra_behavior"
+    attribution = result.checks[3].diagnostics["attribution"]
+    assert attribution["candidate_alone"]["outcome"] == "pass"
+    assert attribution["source_alone"] is None
+
+
+def test_fault_on_both_sides_stays_an_infrastructure_error(tmp_path: Path) -> None:
+    """When the source also fails alone, the candidate is not blamed."""
+
+    task = _task_with_changes(
+        tmp_path,
+        (
+            (
+                SOURCE_INIT,
+                f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
+                + SOURCE_INIT[12:],
+            ),
+        ),
+    )
+    submission = _candidate(
+        tmp_path,
+        "both-sides",
+        WITH_TLC,
+        (FAITHFUL_INIT, f'Init == Assert(~({TWO_TASKS}), "hidden scope") /\\ ' + FAITHFUL_INIT[8:]),
+    )
+    _narrow_own_configuration(submission)
+    result = score_task(task, submission, _toolchain())
+
+    assert result.infrastructure_error == "required_behavior, extra_behavior"
+    attribution = result.checks[3].diagnostics["attribution"]
+    assert attribution["candidate_alone"]["outcome"] == "specification_fault"
+    assert attribution["source_alone"]["outcome"] == "specification_fault"
+    assert attribution["responsible"] is None
 
 
 def test_wrapper_fault_stays_an_infrastructure_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """A fault in the generated wrapper is the evaluator's fault."""
+    """A fault in the generated wrapper is the evaluator's fault.
+
+    The injected expression parses without any EXTENDS and fails only when TLC
+    evaluates it, so both isolated runs reach the fault.
+    """
 
     import tla_agent_bench.tla.behavior as behavior
 
     refinement = behavior.render_refinement_wrapper
     graph = behavior.render_graph_wrapper
-    fault = "(1 \\div 0) = 0"
+    fault = "(CHOOSE x \\in {} : TRUE) = 0"
     monkeypatch.setattr(
         behavior,
         "render_refinement_wrapper",
@@ -535,9 +628,60 @@ def test_wrapper_fault_stays_an_infrastructure_error(
     result = score_task(TASK, FAITHFUL, _toolchain())
 
     assert result.infrastructure_error == "required_behavior, extra_behavior"
+    attribution = result.checks[3].diagnostics["attribution"]
+    assert attribution["candidate_alone"]["outcome"] == "specification_fault"
+    assert attribution["source_alone"]["outcome"] == "specification_fault"
+    assert attribution["responsible"] is None
 
 
-ARMONIK =ROOT / "dataset/tasks/armonik-object-processing-1"
+def test_fault_from_the_label_binding_stays_an_infrastructure_error(
+    tmp_path: Path,
+) -> None:
+    """The comparison rewrites a label alias to the source literal.
+
+    The candidate spells label alias O2 as "waiting" and also uses that
+    literal in a function domain. The rewrite to the source spelling
+    "Waiting" then breaks the function application. The evaluator caused that
+    fault, so the candidate runs alone without the rewrite and is not blamed.
+    """
+
+    task = _task_with_changes(
+        tmp_path,
+        (("LockInit ==", 'WaitLabel == "Waiting"\nLockInit =='),),
+        {
+            "hidden-eval-data/source-adapter.yaml": (("  TypeOK: O1\n", "  TypeOK: O1\n  WaitLabel: O2\n"),),
+            "task-input/interface.yaml": (("- O1\n", "- O1\n- O2\n"),),
+        },
+    )
+    graph_path = (
+        ("          V3\n", "          V3, aux\n"),
+        (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, V2, V3, aux>>"),
+        ("UNCHANGED <<V1, V2, V3>>", "UNCHANGED <<V1, V2, V3, aux>>"),
+        (FAITHFUL_INIT, "Init == aux = 0 /\\ V3 = [t \\in Task |-> O2]"),
+    )
+    own_label = (
+        ('{"Read", "Write", "WriteRead", "Waiting", "Finished"}', '{"Read", "Write", "WriteRead", O2, "Finished"}'),
+        ('V3[t] \\in {"Waiting"}', "V3[t] \\in {O2}"),
+        ('V3[t] \\in {"Waiting"}', "V3[t] \\in {O2}"),
+        ("O1 == /\\ V3", 'O2 == "waiting"\nRank == [s \\in {"waiting", "Read", "Write", "WriteRead", "Finished"} |-> 0]\n\nO1 == /\\ V3'),
+    )
+    control = _candidate(
+        tmp_path, "label-control", *graph_path, *own_label,
+        (FAITHFUL_NEXT, "Next == UNCHANGED aux /\\ \\E t"),
+    )
+    submission = _candidate(
+        tmp_path, "label-literal", *graph_path, *own_label,
+        (FAITHFUL_NEXT, "Next == UNCHANGED aux /\\ (\\A u \\in Task : Rank[V3[u]] = 0) /\\ \\E t"),
+    )
+
+    assert score_task(task, control, _toolchain()).passed
+    result = score_task(task, submission, _toolchain())
+    assert result.infrastructure_error == "required_behavior, extra_behavior"
+    attribution = result.checks[3].diagnostics["attribution"]
+    assert attribution["candidate_alone"]["outcome"] == "pass"
+
+
+ARMONIK = ROOT / "dataset/tasks/armonik-object-processing-1"
 RENAMED_LABELS = (
     ROOT / "tests/fixtures/submissions/armonik-object-processing-1-renamed-labels"
 )
@@ -722,6 +866,7 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
     [
         ({"verdict": "pass"}, "pass"),
         ({"verdict": "behavior_mismatch"}, "fail"),
+        ({"verdict": "candidate_fault"}, "fail"),
         ({"verdict": "resource_limit"}, "resource_limit"),
         ({"verdict": "timeout"}, "resource_limit"),
         ({"verdict": "infrastructure_error"}, "infrastructure_error"),
@@ -737,6 +882,26 @@ def test_behavior_verdict_maps_to_one_check_verdict(
 
     assert check.verdict == verdict
     assert check.passed is (verdict == "pass")
+
+
+def test_candidate_fault_is_a_failure_but_not_a_behavior_difference() -> None:
+    """The public summary must not claim a difference that no run found."""
+
+    behavior = {
+        "checks": {"source_behavior_in_candidate": {"verdict": "candidate_fault"}}
+    }
+    fault = _behavior_check(
+        Check.REQUIRED_BEHAVIOR, "source_behavior_in_candidate", behavior
+    )
+    mismatch = _behavior_check(
+        Check.REQUIRED_BEHAVIOR,
+        "source_behavior_in_candidate",
+        {"checks": {"source_behavior_in_candidate": {"verdict": "behavior_mismatch"}}},
+    )
+
+    assert fault.verdict == mismatch.verdict == "fail"
+    assert fault.summary == CANDIDATE_FAULT_SUMMARY
+    assert mismatch.summary != fault.summary
 
 
 def test_absent_direction_record_is_an_infrastructure_error() -> None:
