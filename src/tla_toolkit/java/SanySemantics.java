@@ -157,7 +157,11 @@ public final class SanySemantics {
         if (node.getParams() != null) {
             for (tla2sany.semantic.FormalParamNode param : node.getParams()) {
                 if (param != null) {
-                    parameters.add(quote(param.getName().toString()));
+                    // An operator parameter keeps its arity, as in `P(_)`.
+                    String shape = param.getArity() > 0
+                        ? "(" + String.join(", ", java.util.Collections.nCopies(param.getArity(), "_")) + ")"
+                        : "";
+                    parameters.add(quote(param.getName().toString() + shape));
                 }
             }
         }
