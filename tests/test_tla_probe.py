@@ -413,7 +413,7 @@ SourceNext == state' = state
     contract.write_text(
         yaml.safe_dump(
             {
-                "next_operator": "Next",
+                # Most adapters leave `next_operator` at its default, `Next`.
                 "source_next_operator_path": ["SourceNext"],
                 "source_variables": {"state": "V1"},
                 "source_operators": {"SourceNext": "O1"},
