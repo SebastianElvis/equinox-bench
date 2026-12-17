@@ -797,7 +797,7 @@ def test_clean_artifact_audit_keeps_a_task_whose_positive_control_failed(
 def test_clean_artifact_audit_keeps_a_task_with_no_positive_control(
     tmp_path: Path,
 ) -> None:
-    """A source the rewriter cannot reach does not remove its task."""
+    """A source that the curator cannot copy does not remove its task."""
 
     paths = _artifacts(tmp_path)
     payload = json.loads(

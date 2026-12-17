@@ -33,7 +33,7 @@ from tla_agent_bench.tla.behavior import (
     load_behavior_contract,
     source_closure_paths,
 )
-from tla_agent_bench.tla.modules import declared_module_name, dependency_closure
+from tla_agent_bench.tla.modules import declared_module_name
 from tla_agent_bench.tla.source_copy import copy_source_as_candidate
 
 
@@ -121,16 +121,8 @@ def source_control_dependencies(
     form one unambiguous submission.
     """
 
-    checkout = package / "upstream"
-    root = (checkout / task.source_record.root).resolve()
     dependencies: dict[str, bytes] = {}
-    for path in dependency_closure(
-        checkout,
-        task.source_record.root,
-        module_search_paths=task.source_record.module_search_paths,
-    ):
-        if path.resolve() == root:
-            continue
+    for path in source_closure_paths(task, package):
         content = path.read_bytes()
         module_name = declared_module_name(content.decode("utf-8"))
         if module_name is None:

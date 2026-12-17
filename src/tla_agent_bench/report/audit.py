@@ -1233,7 +1233,7 @@ def _audit_negative_controls(
 ) -> dict[str, Any]:
     """Summarize the negative controls without admitting or rejecting a task.
 
-    The evaluator builds a negative control from the same source rewrite as the
+    The evaluator builds a negative control from the same source copy as the
     positive control, so it covers the same packages. Coverage is therefore a
     subset of the scored set and never removes a task from it.
 

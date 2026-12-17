@@ -21,6 +21,7 @@ from tla_agent_bench.task_package import (
     TASK_MANIFEST,
 )
 from tla_agent_bench.tla.behavior import (
+    ObservableBehaviorContract,
     load_behavior_contract,
     evaluate_task_behavior,
     source_closure_paths,
@@ -345,8 +346,8 @@ def run(args: argparse.Namespace) -> int:
         print(text, end="")
     else:
         args.output.write_text(text, encoding="utf-8")
-    # The control is a diagnostic, not an admission gate, so a task the
-    # rewriter cannot reach does not fail the run. A control that was built and
+    # The control is a diagnostic, not an admission gate, so a task that the
+    # command cannot copy does not fail the run. A control that was built and
     # then did not pass still exits non-zero, because that is a defect to
     # investigate.
     return (

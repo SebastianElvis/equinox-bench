@@ -33,7 +33,6 @@ import tla2sany.semantic.InstanceNode;
 import tla2sany.semantic.LetInNode;
 import tla2sany.semantic.ModuleNode;
 import tla2sany.semantic.OpApplNode;
-import tla2sany.semantic.OpArgNode;
 import tla2sany.semantic.OpDeclNode;
 import tla2sany.semantic.OpDefNode;
 import tla2sany.semantic.SemanticNode;
@@ -80,14 +79,6 @@ public final class SanyPositions {
             found.addAll(leaves(heir));
         }
         return found;
-    }
-
-    // A nested module holds its own INSTANCE statements.
-    private static void collectInstances(ModuleNode module, Set<InstanceNode> found) {
-        found.addAll(Arrays.asList(module.getInstances()));
-        for (ModuleNode inner : module.getInnerModules()) {
-            collectInstances(inner, found);
-        }
     }
 
     // SANY 1.7.4 keeps these two arrays private and gives no accessor.
@@ -142,27 +133,29 @@ public final class SanyPositions {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length < 1) {
-            System.err.println("usage: SanyPositions <module-file> [directory ...]");
+        if (args.length != 1) {
+            System.err.println("usage: SanyPositions <module-file>");
             System.exit(2);
         }
         File target = new File(args[0]).getAbsoluteFile();
-        List<String> directories = new ArrayList<>();
-        directories.add(target.getParent());
-        for (int i = 1; i < args.length; i++) {
-            directories.add(new File(args[i]).getAbsolutePath());
-        }
         ByteArrayOutputStream captured = new ByteArrayOutputStream();
         PrintStream log = new PrintStream(captured, true, "UTF-8");
         PrintStream stdout = System.out;
         util.ToolIO.out = log;
         System.setOut(log);
         SpecObj spec = new SpecObj(target.getPath(),
-            new SimpleFilenameToStream(directories.toArray(new String[0])));
+            new SimpleFilenameToStream(target.getParent()));
         SANY.frontEndMain(spec, target.getPath(), log);
         ModuleNode root = spec.getExternalModuleTable() == null
             ? null : spec.getExternalModuleTable().getRootModule();
         if (root == null || spec.getSemanticErrors().isFailure()) {
+            System.err.println(captured.toString("UTF-8"));
+            System.exit(1);
+        }
+        // Two extended modules define one name in different ways. Each of them
+        // reads its own definition, but the copy is one module. SANY writes
+        // this warning to its log only.
+        if (captured.toString("UTF-8").contains("' conflicts with ")) {
             System.err.println(captured.toString("UTF-8"));
             System.exit(1);
         }
@@ -186,7 +179,7 @@ public final class SanyPositions {
         chain.add(root);
         chain.addAll(root.getExtendedModuleSet(true));
         Set<SemanticNode> implicit = Collections.newSetFromMap(new IdentityHashMap<>());
-        Set<SemanticNode> references = Collections.newSetFromMap(new IdentityHashMap<>());
+        Set<OpApplNode> references = Collections.newSetFromMap(new IdentityHashMap<>());
         Set<InstanceNode> instances = Collections.newSetFromMap(new IdentityHashMap<>());
         List<LetInNode> lets = new ArrayList<>();
         ExplorerVisitor visitor = new ExplorerVisitor() {
@@ -205,9 +198,6 @@ public final class SanyPositions {
                 } else if (node instanceof OpApplNode
                     && symbols.contains(((OpApplNode) node).getOperator())) {
                     references.add((OpApplNode) node);
-                } else if (node instanceof OpArgNode
-                    && symbols.contains(((OpArgNode) node).getOp())) {
-                    references.add((OpArgNode) node);
                 }
             }
 
@@ -219,7 +209,7 @@ public final class SanyPositions {
         List<String> modules = new ArrayList<>();
         for (ModuleNode module : chain) {
             module.walkGraph(visited, visitor);
-            collectInstances(module, instances);
+            instances.addAll(Arrays.asList(module.getInstances()));
             String name = module.getName().toString();
             TreeNode[] parts = module.getTreeNode().heirs();
             List<String> extended = new ArrayList<>();
@@ -299,11 +289,9 @@ public final class SanyPositions {
                 }
             }
         }
-        for (SemanticNode node : references) {
+        for (OpApplNode node : references) {
             if (!implicit.contains(node)) {
-                SymbolNode symbol = node instanceof OpApplNode
-                    ? ((OpApplNode) node).getOperator() : ((OpArgNode) node).getOp();
-                sites.add(site(symbol.getName().toString(),
+                sites.add(site(node.getOperator().getName().toString(),
                     node.getLocation().source(), node.getLocation()));
             }
         }

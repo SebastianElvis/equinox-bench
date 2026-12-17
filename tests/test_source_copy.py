@@ -251,19 +251,38 @@ Next == step(TRUE)
     assert _holds(candidate, "Other == INSTANCE Helpers step")
 
 
-def test_the_copy_keeps_the_order_of_extends(tmp_path: Path) -> None:
-    """SANY uses the first of two definitions with one name."""
+def test_a_name_that_two_extended_modules_define_is_an_error(tmp_path: Path) -> None:
+    """`Own` reads the second `One`, but one module can hold only the first."""
+
+    with pytest.raises(ValueError, match="the definition of 'One' conflicts with"):
+        _copy(
+            tmp_path,
+            "---- MODULE Protocol ----\nEXTENDS First, Base\n"
+            "Init == state = <<One, Own>>\nNext == UNCHANGED state\n====\n",
+            "---- MODULE First ----\nOne == 1\n====\n",
+            "---- MODULE Base ----\nEXTENDS Second\nVARIABLE state\n"
+            "Own == One\n====\n",
+            "---- MODULE Second ----\nOne == 2\n====\n",
+        )
+
+
+def test_a_public_alias_reads_an_unnamed_instance(tmp_path: Path) -> None:
+    """The instantiated module gets its variables through EXTENDS."""
 
     candidate = _copy(
         tmp_path,
-        "---- MODULE Protocol ----\nEXTENDS First, Base\n"
-        "Init == state = One\nNext == UNCHANGED state\n====\n",
-        "---- MODULE First ----\nOne == 1\n====\n",
-        "---- MODULE Base ----\nEXTENDS Second\nVARIABLE state\n====\n",
-        "---- MODULE Second ----\nOne == 2\n====\n",
+        "---- MODULE Protocol ----\nVARIABLES state, pending\nINSTANCE Theorems\n"
+        "Init == state = TRUE /\\ pending = TRUE\n"
+        "Next == UNCHANGED <<state, pending>>\n====\n",
+        "---- MODULE Theorems ----\nEXTENDS States\nBoth(x) == Ready /\\ x\n====\n",
+        STATES,
+        variables={"state": "V1", "pending": "V2"},
+        source_operators={"Ready": "O1", "Both": "O2"},
     )
 
-    assert _holds(candidate, "EXTENDS First, Second")
+    assert _holds(candidate, "INSTANCE Theorems WITH pending <- V2, state <- V1")
+    assert "O1 == Ready" in candidate
+    assert "O2(p1) == Both(p1)" in candidate
 
 
 def test_a_local_name_that_hides_another_definition_is_an_error(
@@ -279,28 +298,6 @@ def test_a_local_name_that_hides_another_definition_is_an_error(
             "LOCAL INSTANCE Helper WITH N <- 2\nOwn == Size\n====\n",
             "---- MODULE Helper ----\nCONSTANT N\nSize == N\n====\n",
         )
-
-
-def test_a_nested_module_gets_the_explicit_substitution(tmp_path: Path) -> None:
-    candidate = _copy(
-        tmp_path,
-        """---- MODULE Protocol ----
-VARIABLES state, pending
----- MODULE Inner ----
-Model == INSTANCE States
-====
-Nested == INSTANCE Inner
-Init == state = TRUE /\\ pending = TRUE
-Next == UNCHANGED <<state, pending>>
-====
-""",
-        STATES,
-        variables={"state": "pending", "pending": "state"},
-    )
-
-    assert _holds(
-        candidate, "Model == INSTANCE States WITH pending <- state, state <- pending"
-    )
 
 
 def test_code_on_the_extends_line_keeps_its_columns(tmp_path: Path) -> None:

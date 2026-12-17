@@ -14,6 +14,7 @@ from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from .modules import (
     dependency_closure,
     extends_references,
+    module_references,
     strip_comments_and_strings,
 )
 from .probe import (

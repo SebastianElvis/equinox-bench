@@ -85,6 +85,20 @@ def test_the_reader_reports_a_missing_module_instead_of_guessing() -> None:
         read_module(BARRIER / "NoSuchModule.tla")
 
 
+def test_a_missing_java_is_not_a_source_defect(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A caller records a `ValueError` or an `OSError` as a source defect."""
+
+    _read("APBarrier.tla")
+    module = tmp_path / "Tiny.tla"
+    module.write_text("---- MODULE Tiny ----\n====\n", encoding="utf-8")
+    monkeypatch.setenv("PATH", str(tmp_path))
+
+    with pytest.raises(SemanticsUnavailable, match="java not found"):
+        read_module(module)
+
+
 def test_concurrent_readers_isolate_standard_module_extraction() -> None:
     module = Path(
         "dataset/tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.tla"

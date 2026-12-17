@@ -155,15 +155,20 @@ def run_exporter(
             "LANG": "C.UTF-8",
             "LC_ALL": "C.UTF-8",
         }
-        result = subprocess.run(
-            command,
-            cwd=work,
-            env=env,
-            text=True,
-            capture_output=True,
-            timeout=timeout_seconds,
-            check=False,
-        )
+        try:
+            result = subprocess.run(
+                command,
+                cwd=work,
+                env=env,
+                text=True,
+                capture_output=True,
+                timeout=timeout_seconds,
+                check=False,
+            )
+        except FileNotFoundError as exc:
+            raise SemanticsUnavailable("java not found; install a JDK") from exc
+    if result.returncode < 0:
+        raise SemanticsUnavailable(f"signal {-result.returncode} stopped {exporter}")
     if result.returncode != 0:
         raise ValueError(
             f"SANY did not resolve {module_path.name}: {result.stderr.strip()[-2000:]}"
