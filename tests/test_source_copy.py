@@ -9,8 +9,10 @@ import pytest
 from tla_agent_bench.tla.behavior import ObservableBehaviorContract
 from tla_agent_bench.tla.source_copy import (
     SOURCE_DEFINITION_PREFIX,
+    _ModuleEditor,
     copy_source_as_candidate,
 )
+from tla_toolkit.positions import ModuleText
 
 
 def _copy(
@@ -41,29 +43,29 @@ def _copy(
     )
 
 
-def _squeeze(text: str) -> str:
-    """Drop the layout. The copy moves tokens, so only their order matters."""
+def _holds(candidate: str, expected: str) -> bool:
+    """Compare without the layout. The copy moves tokens and keeps their order."""
 
-    return "".join(text.split())
+    return "".join(expected.split()) in "".join(candidate.split())
 
 
 def test_a_record_label_and_a_field_are_not_variables(tmp_path: Path) -> None:
-    candidate = (
-        _copy(
-            tmp_path,
-            """---- MODULE Protocol ----
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
 EXTENDS Naturals
 VARIABLE value
+Records == [tag : STRING, value : Nat]
 Init == value = [tag |-> "value", value |-> 0]
 Next == value' = [value EXCEPT !.value = value.value + 1]
 ====
 """,
-            variables={"value": "V1"},
-        )
+        variables={"value": "V1"},
     )
 
-    assert _squeeze('Init == V1 = [tag |-> "value", value |-> 0]') in _squeeze(candidate)
-    assert _squeeze("V1' = [V1 EXCEPT !.value = V1.value + 1]") in _squeeze(candidate)
+    assert _holds(candidate, 'Init == V1 = [tag |-> "value", value |-> 0]')
+    assert _holds(candidate, "V1' = [V1 EXCEPT !.value = V1.value + 1]")
+    assert _holds(candidate, "Records == [tag : STRING, value : Nat]")
 
 
 def test_the_copy_holds_an_extended_module_that_declares_the_state(
@@ -85,12 +87,11 @@ Range == [x \\in DOMAIN state |-> 1..state]
 ====
 """,
     )
-    squeezed = _squeeze(candidate)
 
-    assert _squeeze("EXTENDS Naturals, TLC") in _squeeze(squeezed)
-    assert _squeeze("Base") not in _squeeze(squeezed)
-    assert _squeeze("[][Next]_V1 /\\ WF_V1(Next)") in _squeeze(squeezed)
-    assert _squeeze("[x \\in DOMAIN V1 |-> 1..V1]") in _squeeze(squeezed)
+    assert _holds(candidate, "EXTENDS Naturals, TLC")
+    assert not _holds(candidate, "Base")
+    assert _holds(candidate, "[][Next]_V1 /\\ WF_V1(Next)")
+    assert _holds(candidate, "[x \\in DOMAIN V1 |-> 1..V1]")
     assert candidate.index("Init ==") < candidate.index("Bound ==")
 
 
@@ -110,10 +111,9 @@ def test_the_copy_holds_a_state_module_that_needs_no_rename(tmp_path: Path) -> N
 def test_every_declaration_and_proof_reference_changes(tmp_path: Path) -> None:
     """SANY keeps one node for a repeated declaration, and none for a DEF item."""
 
-    candidate = (
-        _copy(
-            tmp_path,
-            """---- MODULE Protocol ----
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
 VARIABLE state
 Init == state = TRUE
 VARIABLES state
@@ -123,13 +123,12 @@ THEOREM Init => state
   BY DEF Init
 ====
 """,
-            source_init_operator_path=["Start"],
-        )
+        source_init_operator_path=["Start"],
     )
 
-    assert _squeeze("state") not in _squeeze(candidate)
-    assert _squeeze(f"BY DEF {SOURCE_DEFINITION_PREFIX}Init") in _squeeze(candidate)
-    assert _squeeze("Init == Start") in _squeeze(candidate)
+    assert not _holds(candidate, "state")
+    assert _holds(candidate, f"BY DEF {SOURCE_DEFINITION_PREFIX}Init")
+    assert _holds(candidate, "Init == Start")
 
 
 def test_public_aliases_keep_the_arity_of_an_operator_parameter(
@@ -148,8 +147,8 @@ Next == state' = ~state
         source_actions={"Next": "A1"},
     )
 
-    assert _squeeze("O1(p1, p2(_)) == Pick(p1, p2)") in _squeeze(candidate)
-    assert _squeeze("A1 == Next") in _squeeze(candidate)
+    assert _holds(candidate, "O1(p1, p2(_)) == Pick(p1, p2)")
+    assert _holds(candidate, "A1 == Next")
 
 
 STATES = """---- MODULE States ----
@@ -157,6 +156,122 @@ VARIABLES state, pending
 Ready == state /\\ pending
 ====
 """
+
+
+@pytest.mark.parametrize(
+    ("statement", "expected"),
+    [
+        (
+            "Model == INSTANCE States",
+            "Model == INSTANCE States WITH pending <- V2, state <- V1",
+        ),
+        (
+            "Model == INSTANCE States WITH state <- ~state",
+            "Model == INSTANCE States WITH pending <- V2, state <- ~V1",
+        ),
+        (
+            "Model == LET Inner == INSTANCE States IN Inner!Ready",
+            "LET Inner == INSTANCE States WITH pending <- V2, state <- V1 IN",
+        ),
+    ],
+)
+def test_an_implicit_substitution_becomes_explicit(
+    tmp_path: Path, statement: str, expected: str
+) -> None:
+    candidate = _copy(
+        tmp_path,
+        f"""---- MODULE Protocol ----
+VARIABLES state, pending
+\\* INSTANCE States
+{statement}
+Init == state = TRUE /\\ pending = TRUE
+Next == UNCHANGED <<state, pending>>
+====
+""",
+        STATES,
+        variables={"state": "V1", "pending": "V2"},
+    )
+
+    assert _holds(candidate, expected)
+
+
+@pytest.mark.parametrize("alias", ["V1", "LongPublicAlias"])
+def test_the_copy_keeps_the_columns_of_a_junction_list(
+    tmp_path: Path, alias: str
+) -> None:
+    """A moved bullet changes the meaning of a junction list."""
+
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
+VARIABLE state
+Init == state = TRUE
+Next == IF state THEN \\/ state' = FALSE
+                      \\/ state' = TRUE
+        ELSE UNCHANGED state
+====
+""",
+        variables={"state": alias},
+    )
+    first, second = candidate.splitlines()[-4:-2]
+
+    assert first.index("\\/") == second.index("\\/")
+
+
+def test_a_tab_keeps_the_column_that_sany_reads(tmp_path: Path) -> None:
+    candidate = _copy(
+        tmp_path,
+        "---- MODULE Protocol ----\nVARIABLE\tstate\n"
+        "Init\t== state = TRUE\nNext\t== \\/ state' = ~state\n"
+        "\t   \\/ UNCHANGED\tstate\n====\n",
+    )
+
+    assert _holds(candidate, "Init == V1 = TRUE")
+    assert "state" not in candidate
+
+
+def test_the_root_definition_gives_the_arity_of_an_alias(tmp_path: Path) -> None:
+    """An instantiated module can define the same name with another arity."""
+
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
+VARIABLE state
+Other == INSTANCE Helpers
+step(p) == state' = p
+Init == state = TRUE
+Next == step(TRUE)
+====
+""",
+        "---- MODULE Helpers ----\nstep == TRUE\n====\n",
+        source_actions={"step": "A1"},
+    )
+
+    assert "A1(p1) == step(p1)" in candidate
+    assert _holds(candidate, "Other == INSTANCE Helpers step")
+
+
+def test_a_wrong_position_is_an_error() -> None:
+    module = ModuleText("Protocol", (), (1, 0), (2, 1), ((1, 1, 5),))
+
+    with pytest.raises(ValueError, match="holds 'other', not 'state'"):
+        _ModuleEditor("other\n====", module).replace(1, 1, "state", "V1")
+
+
+def test_an_ambiguous_module_name_is_an_error(tmp_path: Path) -> None:
+    source = tmp_path / "Protocol.tla"
+    source.write_text("---- MODULE Protocol ----\n====\n", encoding="utf-8")
+    other = tmp_path / "Copy.tla"
+    other.write_text(
+        "---- MODULE Protocol ----\nVARIABLE state\n====\n", encoding="utf-8"
+    )
+
+    with pytest.raises(ValueError, match="ambiguous: Protocol"):
+        copy_source_as_candidate(
+            source,
+            ObservableBehaviorContract(source_module="Protocol", variables=["V1"]),
+            modules=[other],
+        )
 
 
 def test_an_unknown_public_operator_is_an_error(tmp_path: Path) -> None:

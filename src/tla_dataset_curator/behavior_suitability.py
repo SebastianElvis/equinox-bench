@@ -31,12 +31,10 @@ from tla_agent_bench.task_package import (
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     load_behavior_contract,
-)
-from tla_agent_bench.tla.modules import declared_module_name, dependency_closure
-from tla_agent_bench.tla.source_copy import (
-    copy_source_as_candidate,
     source_closure_paths,
 )
+from tla_agent_bench.tla.modules import declared_module_name, dependency_closure
+from tla_agent_bench.tla.source_copy import copy_source_as_candidate
 
 
 Digest = str

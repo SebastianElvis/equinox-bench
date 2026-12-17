@@ -8,21 +8,10 @@ positions instead. The caller checks the text at each position before an edit.
 
 from __future__ import annotations
 
-import json
-import os
-import subprocess
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from .semantics import (
-    DEFAULT_TIMEOUT_SECONDS,
-    SHIM_CLASSES,
-    SemanticsUnavailable,
-    _classpath,
-)
-
-SHIM_CLASS_NAME = "SanyPositions"
+from .semantics import run_exporter
 
 
 @dataclass(frozen=True, order=True)
@@ -76,53 +65,14 @@ class Positions:
     omitted: tuple[OmittedSubstitution, ...]
 
 
-def read_positions(
-    module_path: Path,
-    *,
-    search_paths: tuple[Path, ...] = (),
-    timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
-) -> Positions:
+def read_positions(module_path: Path) -> Positions:
     """Return the positions that SANY resolved.
 
-    This raises an error when SANY reports a parse error or a semantic error.
+    Every other module of the closure must be in the same directory. This
+    raises an error when SANY reports a parse error or a semantic error.
     """
 
-    if not module_path.is_file():
-        raise ValueError(f"module does not exist: {module_path}")
-    if not (SHIM_CLASSES / f"{SHIM_CLASS_NAME}.class").is_file():
-        raise SemanticsUnavailable(
-            "SANY position exporter not built; run ./scripts/build-sany-shim"
-        )
-    with tempfile.TemporaryDirectory(prefix="tlabench-sany-positions-") as raw:
-        work = Path(raw)
-        result = subprocess.run(
-            [
-                "java",
-                f"-Djava.io.tmpdir={work}",
-                "-cp",
-                _classpath(),
-                SHIM_CLASS_NAME,
-                str(module_path.resolve()),
-                *(str(item.resolve()) for item in search_paths),
-            ],
-            cwd=work,
-            env={
-                "PATH": os.environ.get("PATH", ""),
-                "HOME": str(work),
-                "TMPDIR": str(work),
-                "LANG": "C.UTF-8",
-                "LC_ALL": "C.UTF-8",
-            },
-            text=True,
-            capture_output=True,
-            timeout=timeout_seconds,
-            check=False,
-        )
-    if result.returncode != 0:
-        raise ValueError(
-            f"SANY did not resolve {module_path.name}: {result.stderr.strip()[-2000:]}"
-        )
-    payload = json.loads(result.stdout)
+    payload = run_exporter("SanyPositions", module_path)
     return Positions(
         root=payload["root"],
         variables=tuple(payload["variables"]),

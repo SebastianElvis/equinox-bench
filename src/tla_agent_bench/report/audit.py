@@ -1166,10 +1166,10 @@ def _audit_positive_controls(
     """Summarize the positive controls without admitting or rejecting a task.
 
     The positive control is a per-task diagnostic, not an admission gate. The
-    evaluator builds it by rewriting the pinned source as a candidate, and a
-    source module that a thin `INSTANCE` wrapper hides offers no definition to
-    rewrite. That property says nothing about whether a submission for the task
-    can be scored, so a missing or failing control no longer removes the task.
+    curator builds it as a copy of the pinned source under the public names. A
+    source that the curator cannot copy says nothing about whether a submission
+    for the task can be scored, so a missing or failing control does not remove
+    the task.
 
     The audit still enforces integrity. Every control must name a scored task
     and must carry that task's current digest, so a stale control cannot report

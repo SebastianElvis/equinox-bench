@@ -17,10 +17,10 @@ from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     load_behavior_contract,
     evaluate_task_behavior,
+    source_closure_paths,
 )
 from tla_agent_bench.tla.controls import BehaviorControl, source_derived_control
 from tla_agent_bench.tla.probe import pinned_toolchain
-from tla_agent_bench.tla.source_copy import source_closure_paths
 
 
 EXPECTED_VERDICTS = {

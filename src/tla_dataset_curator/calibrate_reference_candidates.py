@@ -23,11 +23,9 @@ from tla_agent_bench.task_package import (
 from tla_agent_bench.tla.behavior import (
     load_behavior_contract,
     evaluate_task_behavior,
-)
-from tla_agent_bench.tla.source_copy import (
-    copy_source_as_candidate,
     source_closure_paths,
 )
+from tla_agent_bench.tla.source_copy import copy_source_as_candidate
 from tla_agent_bench.tla.probe import pinned_toolchain
 from tla_dataset_curator.behavior_suitability import (
     BehaviorComparisonChecks,

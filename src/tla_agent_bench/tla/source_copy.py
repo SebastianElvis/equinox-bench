@@ -19,29 +19,12 @@ from pathlib import Path
 from tla_toolkit.positions import ModuleText, Positions, read_positions
 from tla_toolkit.semantics import Definition, read_module
 
-from ..models import TaskSpec
 from .behavior import ObservableBehaviorContract
-from .modules import declared_module_name, dependency_closure
+from .modules import declared_module_name
 
 #: The source can define `Init` or `Next` for another behavior. The copy keeps
 #: that definition under this prefix.
 SOURCE_DEFINITION_PREFIX = "TlaAgentBenchSource"
-
-
-def source_closure_paths(task: TaskSpec, package_root: Path) -> list[Path]:
-    """Return each module that the pinned source root reaches, but not the root."""
-
-    checkout = package_root / "upstream"
-    root = (checkout / task.source_record.root).resolve()
-    return [
-        path
-        for path in dependency_closure(
-            checkout,
-            task.source_record.root,
-            module_search_paths=task.source_record.module_search_paths,
-        )
-        if path.resolve() != root
-    ]
 
 
 class _ModuleEditor:
@@ -209,6 +192,7 @@ def copy_source_as_candidate(
         copied = work / f"{contract.wrapper_module}.tla"
         copied.write_text(candidate, encoding="utf-8")
         # SANY must accept the copy, and the copy must declare the same state.
+        # `read_module` gives no error for a semantic error, so do not use it.
         variables = set(read_positions(copied).variables)
     expected = {contract.source_variables.get(name, name) for name in positions.variables}
     if variables != expected:

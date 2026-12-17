@@ -1704,10 +1704,8 @@ def render_source_candidate(contract: ObservableBehaviorContract) -> str:
     )
 
 
-def source_closure_module_texts(
-    task: TaskSpec, package_root: Path
-) -> list[str]:
-    """Return the text of every module the pinned source root reaches.
+def source_closure_paths(task: TaskSpec, package_root: Path) -> list[Path]:
+    """Return each module that the pinned source root reaches, but not the root.
 
     A source root reaches an operator through EXTENDS or through an unnamed
     INSTANCE as readily as it defines one. The pinned source record states the
@@ -1717,13 +1715,24 @@ def source_closure_module_texts(
     checkout = package_root / "upstream"
     root = (checkout / task.source_record.root).resolve()
     return [
-        path.read_text(encoding="utf-8")
+        path
         for path in dependency_closure(
             checkout,
             task.source_record.root,
             module_search_paths=task.source_record.module_search_paths,
         )
         if path.resolve() != root
+    ]
+
+
+def source_closure_module_texts(
+    task: TaskSpec, package_root: Path
+) -> list[str]:
+    """Return the text of every module the pinned source root reaches."""
+
+    return [
+        path.read_text(encoding="utf-8")
+        for path in source_closure_paths(task, package_root)
     ]
 
 
