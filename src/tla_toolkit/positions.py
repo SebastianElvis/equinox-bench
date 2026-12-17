@@ -60,6 +60,8 @@ class Positions:
 
     root: str
     variables: tuple[str, ...]
+    #: Each name that SANY found twice. SANY uses one of the two and warns.
+    repeated: frozenset[str]
     modules: dict[str, ModuleText]
     sites: tuple[Site, ...]
     omitted: tuple[OmittedSubstitution, ...]
@@ -76,6 +78,7 @@ def read_positions(module_path: Path) -> Positions:
     return Positions(
         root=payload["root"],
         variables=tuple(payload["variables"]),
+        repeated=frozenset(payload["repeated"]),
         modules={
             item["name"]: ModuleText(
                 name=item["name"],

@@ -251,6 +251,101 @@ Next == step(TRUE)
     assert _holds(candidate, "Other == INSTANCE Helpers step")
 
 
+def test_the_copy_keeps_the_order_of_extends(tmp_path: Path) -> None:
+    """SANY uses the first of two definitions with one name."""
+
+    candidate = _copy(
+        tmp_path,
+        "---- MODULE Protocol ----\nEXTENDS First, Base\n"
+        "Init == state = One\nNext == UNCHANGED state\n====\n",
+        "---- MODULE First ----\nOne == 1\n====\n",
+        "---- MODULE Base ----\nEXTENDS Second\nVARIABLE state\n====\n",
+        "---- MODULE Second ----\nOne == 2\n====\n",
+    )
+
+    assert _holds(candidate, "EXTENDS First, Second")
+
+
+def test_a_local_name_that_hides_another_definition_is_an_error(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(ValueError, match="defines a name twice: Size"):
+        _copy(
+            tmp_path,
+            "---- MODULE Protocol ----\nEXTENDS Sizes, Base\n"
+            "Init == state = <<Size, Own>>\nNext == UNCHANGED state\n====\n",
+            "---- MODULE Sizes ----\nINSTANCE Helper WITH N <- 1\n====\n",
+            "---- MODULE Base ----\nVARIABLE state\n"
+            "LOCAL INSTANCE Helper WITH N <- 2\nOwn == Size\n====\n",
+            "---- MODULE Helper ----\nCONSTANT N\nSize == N\n====\n",
+        )
+
+
+def test_a_nested_module_gets_the_explicit_substitution(tmp_path: Path) -> None:
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
+VARIABLES state, pending
+---- MODULE Inner ----
+Model == INSTANCE States
+====
+Nested == INSTANCE Inner
+Init == state = TRUE /\\ pending = TRUE
+Next == UNCHANGED <<state, pending>>
+====
+""",
+        STATES,
+        variables={"state": "pending", "pending": "state"},
+    )
+
+    assert _holds(
+        candidate, "Model == INSTANCE States WITH pending <- state, state <- pending"
+    )
+
+
+def test_code_on_the_extends_line_keeps_its_columns(tmp_path: Path) -> None:
+    candidate = _copy(
+        tmp_path,
+        "---- MODULE Protocol ----\n"
+        "EXTENDS Naturals Safe == /\\ FALSE\n"
+        "                         /\\ FALSE => TRUE\n"
+        "VARIABLE state\nInit == state = Safe\nNext == UNCHANGED state\n====\n",
+        variables={"state": "state"},
+    )
+    lines = candidate.splitlines()
+    first = next(index for index, line in enumerate(lines) if "Safe ==" in line)
+
+    assert lines[first].index("/\\") == lines[first + 1].index("/\\")
+
+
+@pytest.mark.parametrize("character", ["\t", "\U0001f600"])
+def test_a_string_that_the_copy_would_change_is_an_error(
+    tmp_path: Path, character: str
+) -> None:
+    with pytest.raises(ValueError, match="a string holds a tab or a character"):
+        _copy(
+            tmp_path,
+            f'---- MODULE Protocol ----\nVARIABLE state\nName == "a{character}b"\n'
+            "Init == state = TRUE\nNext == UNCHANGED state\n====\n",
+        )
+
+
+def test_a_wide_character_in_a_comment_keeps_the_columns(tmp_path: Path) -> None:
+    candidate = _copy(
+        tmp_path,
+        "---- MODULE Protocol ----\nVARIABLE state\n"
+        "Safe == (* \U0001f600\U0001f600 *) /\\ state\n"
+        + " " * 19
+        + "/\\ state => TRUE\n"
+        "Init == state = TRUE\nNext == UNCHANGED state\n====\n",
+        variables={"state": "LongPublicAlias"},
+    )
+    lines = candidate.splitlines()
+    first = next(index for index, line in enumerate(lines) if "Safe ==" in line)
+
+    assert lines[first].index("/\\") == lines[first + 1].index("/\\")
+
+
 def test_a_wrong_position_is_an_error() -> None:
     module = ModuleText("Protocol", (), (1, 0), (2, 1), ((1, 1, 5),))
 

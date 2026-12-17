@@ -12,12 +12,14 @@ INSTANCE statement that the source itself contains stays in the copy.
 
 from __future__ import annotations
 
+import re
 import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
 from tla_toolkit.positions import ModuleText, Positions, read_positions
 from tla_toolkit.semantics import Definition, read_module
+from tla_toolkit.signatures import strip_comments
 
 from .behavior import ObservableBehaviorContract
 from .modules import declared_module_name
@@ -83,8 +85,6 @@ class _ModuleEditor:
         return columns
 
     def body(self) -> str:
-        if not self.edits:
-            return _selected_body(self.lines, self.module)
         columns = self._column_map()
         starts: dict[int, list[int]] = {}
         for line, column in self.tokens:
@@ -117,46 +117,56 @@ class _ModuleEditor:
         return "\n".join(rendered).strip("\n")
 
 
-def _selected_body(lines: Sequence[str], module: ModuleText) -> str:
-    """Return the text from the end of EXTENDS to the module end."""
-
-    (first, first_column), (last, last_column) = module.body, module.end
-    selected = list(lines[first - 1 : last])
-    selected[-1] = selected[-1][: last_column - 1]
-    selected[0] = selected[0][first_column:]
-    return "\n".join(selected).strip("\n")
-
-
-def _inlined_modules(positions: Positions, changed: set[str]) -> list[str]:
-    """Return the extended modules that the copy must hold, in EXTENDS order.
+def _flatten(positions: Positions, changed: set[str]) -> tuple[list[str], list[str]]:
+    """Return the modules that stay in EXTENDS and the modules in the copy.
 
     A module that declares or reads a state variable must move into the copy.
     So must each module that extends it. Another module stays in EXTENDS, so
-    TLC keeps its Java overrides.
+    TLC keeps its Java overrides. Both lists keep the source order, because
+    SANY uses the first of two definitions with one name.
     """
 
-    selected = set(changed)
+    inlined = set(changed)
     while True:
         added = {
             name
             for name, module in positions.modules.items()
-            if name not in selected and selected.intersection(module.extends)
+            if name not in inlined and inlined.intersection(module.extends)
         }
         if not added:
             break
-        selected |= added
+        inlined |= added
+    extended: list[str] = []
     ordered: list[str] = []
 
     def visit(name: str) -> None:
-        module = positions.modules.get(name)
-        if module is None or name not in selected or name in ordered:
-            return
-        for base in module.extends:
-            visit(base)
+        for base in positions.modules[name].extends:
+            if base not in inlined:
+                if base not in extended:
+                    extended.append(base)
+            elif base not in ordered:
+                visit(base)
         ordered.append(name)
 
     visit(positions.root)
-    return ordered
+    return extended, ordered
+
+
+def _source_text(path: Path) -> str:
+    """Read one module with the columns that SANY counts."""
+
+    original = path.read_text(encoding="utf-8")
+    # SANY counts a tab as the space up to the next multiple of 8 columns, and
+    # Java counts a character above U+FFFF as two columns.
+    text = re.sub(r"[^\x00-\uffff]", "??", original.expandtabs(8))
+    strings = re.compile(r'"(?:[^"\\\n]|\\.)*"')
+    if strings.findall(strip_comments(original)) != strings.findall(
+        strip_comments(text)
+    ):
+        raise ValueError(
+            f"a string holds a tab or a character above U+FFFF: {path.name}"
+        )
+    return text
 
 
 def copy_source_as_candidate(
@@ -172,8 +182,7 @@ def copy_source_as_candidate(
 
     texts: dict[str, str] = {}
     for path in (source, *modules):
-        # SANY counts a tab as the space up to the next multiple of 8 columns.
-        text = path.read_text(encoding="utf-8").expandtabs(8)
+        text = _source_text(path)
         name = declared_module_name(text)
         if name is None:
             raise ValueError(f"source module has no header: {path.name}")
@@ -193,7 +202,17 @@ def copy_source_as_candidate(
         copied.write_text(candidate, encoding="utf-8")
         # SANY must accept the copy, and the copy must declare the same state.
         # `read_module` gives no error for a semantic error, so do not use it.
-        variables = set(read_positions(copied).variables)
+        result = read_positions(copied)
+    # One module has one name space. A LOCAL name of a source module can then
+    # hide another definition, and SANY gives only a warning.
+    hidden = result.repeated - {
+        contract.source_variables.get(name, name) for name in positions.repeated
+    }
+    if hidden:
+        raise ValueError(
+            "the source copy defines a name twice: " + ", ".join(sorted(hidden))
+        )
+    variables = set(result.variables)
     expected = {contract.source_variables.get(name, name) for name in positions.variables}
     if variables != expected:
         raise ValueError(
@@ -279,15 +298,7 @@ def _render(
         )
         changed.add(module)
 
-    inlined = _inlined_modules(positions, changed)
-    extended = list(
-        dict.fromkeys(
-            base
-            for name in inlined
-            for base in positions.modules[name].extends
-            if base not in inlined
-        )
-    )
+    extended, inlined = _flatten(positions, changed)
     parts = [f"---- MODULE {contract.wrapper_module} ----"]
     if extended:
         parts.append(f"EXTENDS {', '.join(extended)}")

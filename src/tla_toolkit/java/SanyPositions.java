@@ -22,6 +22,8 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import tla2sany.drivers.SANY;
 import tla2sany.explorer.ExploreNode;
@@ -44,6 +46,9 @@ import tla2sany.st.TreeNode;
 import util.SimpleFilenameToStream;
 
 public final class SanyPositions {
+
+    private static final Pattern REPEATED = Pattern.compile(
+        "Multiple declarations or definitions for symbol (\\S+?)\\.\\s");
 
     private static String quote(String value) {
         StringBuilder out = new StringBuilder("\"");
@@ -75,6 +80,14 @@ public final class SanyPositions {
             found.addAll(leaves(heir));
         }
         return found;
+    }
+
+    // A nested module holds its own INSTANCE statements.
+    private static void collectInstances(ModuleNode module, Set<InstanceNode> found) {
+        found.addAll(Arrays.asList(module.getInstances()));
+        for (ModuleNode inner : module.getInnerModules()) {
+            collectInstances(inner, found);
+        }
     }
 
     // SANY 1.7.4 keeps these two arrays private and gives no accessor.
@@ -206,7 +219,7 @@ public final class SanyPositions {
         List<String> modules = new ArrayList<>();
         for (ModuleNode module : chain) {
             module.walkGraph(visited, visitor);
-            instances.addAll(Arrays.asList(module.getInstances()));
+            collectInstances(module, instances);
             String name = module.getName().toString();
             TreeNode[] parts = module.getTreeNode().heirs();
             List<String> extended = new ArrayList<>();
@@ -299,7 +312,15 @@ public final class SanyPositions {
         for (OpDeclNode item : root.getVariableDecls()) {
             names.add(quote(item.getName().toString()));
         }
+        List<String> repeated = new ArrayList<>();
+        for (String warning : spec.getSemanticErrors().getWarnings()) {
+            Matcher match = REPEATED.matcher(warning);
+            if (match.find()) {
+                repeated.add(quote(match.group(1)));
+            }
+        }
         stdout.println("{\"root\":" + quote(root.getName().toString())
+            + ",\"repeated\":[" + String.join(",", repeated) + "]"
             + ",\"variables\":[" + String.join(",", names) + "]"
             + ",\"modules\":[" + String.join(",", modules)
             + "],\"sites\":[" + String.join(",", sites)
