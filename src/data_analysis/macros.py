@@ -89,7 +89,7 @@ RECORD_INPUTS = {
     "positive_controls": "reference-calibration.json",
     "negative_controls": "behavior-control-calibration.json",
     "confirmation": "rq3-repeat-results.json",
-    "encoding_audit": "../../dataset/observable-encoding-audit.json",
+    "encoding_audit": "../dataset/observable-encoding-audit.json",
 }
 
 #: The August prompt audit that bound each audited prompt to its hash.

@@ -1,8 +1,8 @@
 """Command-line interface for the paper analysis.
 
 `tlaanalysis` reads the audited public records and the committed task manifests,
-then writes every generated artifact under `paper/`: the result macros, the
-source tables, and the figures. No other package writes into `paper/`.
+then writes the result macros and the source tables under `records/`. It
+writes each figure to the `--output` path.
 `tlabench` and `tlacurator` produce the records that this command reads.
 """
 
@@ -31,7 +31,7 @@ from .confirmation import analyze_confirmation, plan_confirmation
 from .structure import analyze_candidate_structure
 
 
-RECORDS = Path("paper/records")
+RECORDS = Path("records")
 
 
 def _records(path: Path, key: str) -> list[dict[str, object]]:

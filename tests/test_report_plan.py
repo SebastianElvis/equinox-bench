@@ -19,15 +19,15 @@ def _write(path: Path, payload: object) -> None:
 def test_completion_status_requires_a_valid_audit_and_all_artifacts(
     tmp_path: Path,
 ) -> None:
-    plan_path = tmp_path / "paper/records/plan.json"
-    audit_path = tmp_path / "paper/records/audit.json"
-    artifact_path = tmp_path / "paper/records/runs.json"
+    plan_path = tmp_path / "records/plan.json"
+    audit_path = tmp_path / "records/audit.json"
+    artifact_path = tmp_path / "records/runs.json"
     _write(
         plan_path,
         {
             "status": "running_ai_only",
             "run_count": 192,
-            "expected_artifacts": ["paper/records/runs.json"],
+            "expected_artifacts": ["records/runs.json"],
         },
     )
     _write(audit_path, {"valid": True, "run_count": 192})
@@ -40,7 +40,7 @@ def test_completion_status_requires_a_valid_audit_and_all_artifacts(
     )
 
     assert result["status"] == "complete"
-    assert result["completion_audit"] == "paper/records/audit.json"
+    assert result["completion_audit"] == "records/audit.json"
     assert json.loads(plan_path.read_text(encoding="utf-8")) == result
 
 

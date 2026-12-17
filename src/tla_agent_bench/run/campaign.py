@@ -32,7 +32,7 @@ CONTROLS = (
 )
 
 #: The paper records that the macro generator reads. Keep this list here so
-#: `finalize-campaign --records` does not fall back to `paper/records`.
+#: `finalize-campaign --records` does not fall back to `records`.
 MACRO_INPUTS = (
     ("audit", finalize.RECORD_NAMES["audit"]),
     ("findings", finalize.RECORD_NAMES["findings"]),

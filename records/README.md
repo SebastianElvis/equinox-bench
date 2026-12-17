@@ -62,16 +62,16 @@ Create and review the scored run plan before generation:
 
 ```sh
 uv run tlaanalysis confirmation-plan \
-  --baseline paper/records/rq3-repeat-baseline-runs.json \
-  --positive-controls paper/records/rq3-repeat-reference-calibration.json \
+  --baseline records/rq3-repeat-baseline-runs.json \
+  --positive-controls records/rq3-repeat-reference-calibration.json \
   --stable-tasks 10 --mixed-tasks 1 --cli-version "codex-cli 0.166.0" \
   --evaluator-image \
     tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e \
   --evaluator-version 0.1.0 \
-  --output paper/records/rq3-repeat-plan.json
+  --output records/rq3-repeat-plan.json
 uv run tlabench run results/equinox-rq3-rerun-sol \
   --agent codex --model gpt-5.6-sol --effort max \
-  --task-set paper/records/rq3-repeat-plan.json \
+  --task-set records/rq3-repeat-plan.json \
   --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 \
   --seed 9 --seed 10 --seed 11 --seed 12 --seed 13 \
   --k 10 --evaluator-image \
@@ -95,12 +95,12 @@ Export the safe run record. Then generate the confirmation result record:
 
 ```sh
 uv run tlabench export \
-  paper/records/rq3-repeat-runs.json results/equinox-rq3-rerun-sol
+  records/rq3-repeat-runs.json results/equinox-rq3-rerun-sol
 uv run tlaanalysis confirmation-results \
-  --plan paper/records/rq3-repeat-plan.json \
-  --baseline paper/records/rq3-repeat-baseline-runs.json \
-  --confirmation paper/records/rq3-repeat-runs.json \
-  --output paper/records/rq3-repeat-results.json
+  --plan records/rq3-repeat-plan.json \
+  --baseline records/rq3-repeat-baseline-runs.json \
+  --confirmation records/rq3-repeat-runs.json \
+  --output records/rq3-repeat-results.json
 ```
 
 Run these commands to regenerate the final macros, tables, and figures:

@@ -1,11 +1,11 @@
 """Data analysis for the paper.
 
-This package turns the audited public records under `paper/records/` into the
+This package turns the audited public records under `records/` into the
 numbers, the tables, and the artwork that the paper prints. It reads records
 and task packages. It runs no agent and applies no evaluator check.
 
-This package writes every generated artifact under `paper/`, and no other
-package writes there. `tla_agent_bench` and `tla_dataset_curator` produce the
+This package writes the macros and the tables under `records/`. The paper
+repository copies them and builds its figures with this package. `tla_agent_bench` and `tla_dataset_curator` produce the
 experimental results that this package reads. Nothing in either package
 depends on this one.
 

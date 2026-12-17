@@ -1,7 +1,7 @@
 #!/bin/sh
-# Build the paper submission archive.
+# Build the artifact archive.
 #
-# The archive holds the paper, the dataset, the analysis code, and the
+# The archive holds the dataset, the analysis code, and the
 # public records. It omits three kinds of file: what a reviewer can rebuild
 # or refetch, what only a contributor needs, and what must stay private.
 set -eu
@@ -34,10 +34,8 @@ private="results/ results/* results .context/ .context/* .context"
 #   *.jar, tools/  "scripts/fetch-tools" and "scripts/build-sany-shim".
 #   .venv          "uv sync --extra dev".
 #   caches         Python, pytest, and ruff caches.
-#   paper/main.*   LaTeX build files. The archive keeps main.pdf and main.bbl.
 rebuildable="*.jar tools/* .venv/* *__pycache__/* .pytest_cache/* \
-.ruff_cache/* *.egg-info/* build/* dist/* paper/main.log paper/main.aux \
-paper/main.fls paper/main.fdb_latexmk paper/main.out paper/main.blg"
+.ruff_cache/* *.egg-info/* build/* dist/*"
 
 # Contributor-only. A reviewer reads README.md and REPRODUCE.md instead.
 #   AGENTS/CLAUDE      coding-agent instructions for this repository.
@@ -45,8 +43,7 @@ paper/main.fls paper/main.fdb_latexmk paper/main.out paper/main.blg"
 #                      limitations that a reader needs in
 #                      sections/limitations.tex.
 #   .github            the pull-request template.
-internal="AGENTS.md CLAUDE.md paper/AGENTS.md paper/CLAUDE.md \
-docs/LIMITATIONS.md .github/* .git .git/* */.git/*"
+internal="AGENTS.md CLAUDE.md docs/LIMITATIONS.md .github/* .git .git/* */.git/*"
 
 # Noise. Upstream illustrations that no analysis reads, and editor or
 # operating-system files.
@@ -74,7 +71,7 @@ if [ -n "$leaked" ]; then
 fi
 
 # A missing record set produces an archive that rebuilds no paper number.
-for required in paper/records/clean-evaluation-runs.json REPRODUCE.md; do
+for required in records/clean-evaluation-runs.json REPRODUCE.md; do
   if ! unzip -Z1 "$output" | grep -qx "$required"; then
     echo "build-artifact: the archive does not hold $required" >&2
     rm -f "$output"

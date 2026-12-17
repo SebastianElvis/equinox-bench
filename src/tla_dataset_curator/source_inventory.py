@@ -5,7 +5,7 @@ and every task package that the benchmark derives from them. This module reads
 that fact set out of the task manifests. It returns rows and renders nothing.
 
 `data_analysis.inventory` turns the rows into the LaTeX tables under
-`paper/tables/`. The curator produces dataset records; the paper analysis
+`records/tables/`. The curator produces dataset records; the paper analysis
 produces paper artifacts.
 """
 

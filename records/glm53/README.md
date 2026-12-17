@@ -48,5 +48,5 @@ The raw result root remains private.
 Run this command to reproduce the archived accounting summary:
 
 ```sh
-uv run tlabench summarize paper/records/glm53/evaluation-runs.json --k 3
+uv run tlabench summarize records/glm53/evaluation-runs.json --k 3
 ```

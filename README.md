@@ -52,7 +52,7 @@ Read [`docs/USAGE.md`](docs/USAGE.md) to score a submission or run an agent.
 The [first EQUINOX paper](https://neurips.cc/virtual/2026/172937) appeared at
 the NeurIPS 2026 workshop
 [Who Verifies the Agents? Toward Reliable Agent Development](https://neurips.cc/virtual/2026/workshop/137488).
-The `paper/` directory holds
+A separate repository holds
 the current paper source. Read [Citation](#citation) to cite it.
 
 ## License

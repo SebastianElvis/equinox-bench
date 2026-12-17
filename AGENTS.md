@@ -73,8 +73,9 @@ them. State clearly when validation was limited to focused tests.
   the audited records into the paper macros, tables, and figures. One module
   answers one question: `families` for the protocol split, `structure` for the
   candidate modules, `inventory` for the source tables, `macros` for every
-  printed number, and `figures` for the artwork. This package writes every
-  generated artifact under `paper/`, and no other package writes there. No
+  printed number, and `figures` for the artwork. The paper source is in a
+  separate repository. That repository copies the macros and tables from
+  `records/` and builds its figures with this package. No
   product code depends on it. Keep it apart from `report/`, which the
   command-line interface needs.
 - `src/tla_dataset_curator/`: source import, source record checks, and dataset

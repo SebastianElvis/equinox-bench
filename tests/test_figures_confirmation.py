@@ -88,4 +88,4 @@ def test_render_confirmation_writes_a_pdf(tmp_path: Path) -> None:
 def test_figure_confirmation_uses_the_focused_result_record_by_default() -> None:
     args = _parser().parse_args(["figure-confirmation", "--output", "result.pdf"])
 
-    assert args.results == Path("paper/records/rq3-repeat-results.json")
+    assert args.results == Path("records/rq3-repeat-results.json")
