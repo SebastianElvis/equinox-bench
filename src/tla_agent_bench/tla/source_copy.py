@@ -122,8 +122,7 @@ def _flatten(positions: Positions, changed: set[str]) -> tuple[list[str], list[s
 
     A module that declares or reads a state variable must move into the copy.
     So must each module that extends it. Another module stays in EXTENDS, so
-    TLC keeps its Java overrides. Both lists keep the source order, because
-    SANY uses the first of two definitions with one name.
+    TLC keeps its Java overrides. Both lists keep the source order.
     """
 
     inlined = set(changed)
