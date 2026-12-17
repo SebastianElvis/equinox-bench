@@ -2382,7 +2382,11 @@ def test_isolated_run_classifies_the_tlc_exit_status(
 
     import tla_agent_bench.tla.behavior as behavior
 
-    monkeypatch.setattr(behavior, "render_graph_wrapper", lambda **_: "")
+    monkeypatch.setattr(
+        behavior,
+        "render_graph_wrapper",
+        lambda **_: "---- MODULE BehaviorCandidateAlone ----\n====\n",
+    )
     monkeypatch.setattr(behavior, "render_graph_config", lambda *_, **__: "")
 
     class Toolchain:

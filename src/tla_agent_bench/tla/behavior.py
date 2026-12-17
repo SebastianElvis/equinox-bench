@@ -2533,6 +2533,9 @@ def render_graph_config(
 
 
 _CACHE = "TlaAgentBenchCache"
+#: The cache writes a renamed copy of each instantiated module beside the
+#: candidate modules. Submission validation reserves every name with this suffix.
+GENERATED_MODULE_SUFFIX = _CACHE
 
 
 def _cache_constant_definitions(work: Path, wrapper: Path, config: Path) -> None:
@@ -2830,8 +2833,16 @@ def _isolated_run(
         )
     except ValueError:
         return {"outcome": "not_run"}
-    (work / f"{module_name}.tla").write_text(wrapper, encoding="utf-8")
-    (work / f"{module_name}.cfg").write_text(config, encoding="utf-8")
+    wrapper_path = work / f"{module_name}.tla"
+    config_path = work / f"{module_name}.cfg"
+    wrapper_path.write_text(wrapper, encoding="utf-8")
+    config_path.write_text(config, encoding="utf-8")
+    # The comparison caches constant definitions this way, so the isolated
+    # run evaluates the module under the same TLC cost.
+    try:
+        _cache_constant_definitions(work, wrapper_path, config_path)
+    except (OSError, ValueError):
+        return {"outcome": "not_run"}
     sany = toolchain.sany(
         f"{module_name}.tla", work, timeout=min(60, timeout_seconds)
     )

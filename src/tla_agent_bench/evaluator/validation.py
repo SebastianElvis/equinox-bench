@@ -12,7 +12,7 @@ from ..tla.modules import (
     declared_module_name,
     strip_comments_and_strings,
 )
-from ..tla.behavior import GENERATED_MODULE_NAMES
+from ..tla.behavior import GENERATED_MODULE_NAMES, GENERATED_MODULE_SUFFIX
 
 #: The module that G1 writes beside the candidate (see `scoring.INTERFACE_MODULE`).
 INTERFACE_MODULE_NAME = "CandidateInterface"
@@ -272,7 +272,9 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     # candidate modules. A candidate module with the same name would be
     # overwritten inside the evaluator container, and the comparison would
     # then fail as an evaluator error. Reject the name here instead.
-    if helper_modules & (GENERATED_MODULE_NAMES | {INTERFACE_MODULE_NAME}):
+    if helper_modules & (GENERATED_MODULE_NAMES | {INTERFACE_MODULE_NAME}) or any(
+        name.endswith(GENERATED_MODULE_SUFFIX) for name in helper_modules
+    ):
         raise ValidationFailure(
             "an auxiliary module collides with an evaluator module"
         )

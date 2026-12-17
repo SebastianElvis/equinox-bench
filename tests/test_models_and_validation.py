@@ -258,6 +258,8 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
         "BehaviorWrapperGraph",
         "BehaviorCandidateAlone",
         "BehaviorSourceAlone",
+        "SolutionTlaAgentBenchCache",
+        "HelperTlaAgentBenchCache",
     ],
 )
 def test_submission_rejects_an_evaluator_module_name(

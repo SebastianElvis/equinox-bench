@@ -191,8 +191,8 @@ when its bytes equal the one pinned module with that declared name. Validation
 rejects changed bytes and an ambiguous source module name. This rule lets a
 source-derived control carry its exact dependency closure. It does not publish
 the private dependency in `task-input`. An auxiliary module cannot have the name
-of a module that the evaluator writes beside the candidate: `CandidateInterface`
-or a `Behavior` comparison wrapper.
+of a module that the evaluator writes beside the candidate: `CandidateInterface`,
+a `Behavior` comparison wrapper, or a name that ends with `TlaAgentBenchCache`.
 
 A behavior gate reports `not_run` when a failed prerequisite blocks the
 comparison. This verdict is not a behavior mismatch. The positive-control
