@@ -128,7 +128,9 @@ def test_total_timeout_covers_all_declared_sequential_stages() -> None:
 
     task_root = ROOT / "dataset/tasks/transaction-commit"
     task = load_model(task_root / "hidden-eval-data/manifest.yaml", TaskSpec)
-    inner = execution_configuration(task).timeout_seconds + 2 * (60 + 60)
+    # Two comparison directions and, after an unrecognized failure, two
+    # isolated module runs.
+    inner = execution_configuration(task).timeout_seconds + 4 * (60 + 60)
 
     timeout = total_evaluator_timeout_seconds(
         task_root, behavior_timeout_seconds=60

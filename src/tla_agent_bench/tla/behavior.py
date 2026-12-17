@@ -102,6 +102,18 @@ _SYMBOLIC_CONSTANT_BINDING_PREFIX = "BehaviorSymbol_"
 # literal, because a string names a state label rather than protocol data.
 _STRING_LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 _MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
+#: TLC 1.7.4 exit statuses that report a fault inside the evaluated
+#: specification: an Assert that fails during state exploration (14), and an
+#: expression that TLC cannot evaluate in an initial state (75). A parse
+#: (150), configuration (151), or system (153) failure has another status.
+#: An ASSUME gives no status here: TLC does not check the assumptions of an
+#: instantiated module, and both wrappers instantiate the compared module.
+_SPECIFICATION_FAULT_EXITS = frozenset({14, 75})
+#: TLC 1.7.4 also exits with the general status 255 when an expression fails
+#: during state exploration. That status is a specification fault only when
+#: TLC also reports the expressions that it was evaluating.
+_TLC_GENERAL_ERROR = 255
+_TLC_EVALUATION_TRACE = "The error occurred when TLC was evaluating the nested"
 
 
 def _resource_exhaustion(result: ProcessResult) -> str | None:
@@ -2759,6 +2771,139 @@ def _trace_inclusion_verdict(
     return "infrastructure_error"
 
 
+def _isolated_run(
+    *,
+    toolchain: _Toolchain,
+    work: Path,
+    module_name: str,
+    protocol_module: str,
+    state_variables: Sequence[str],
+    contract: ObservableBehaviorContract,
+    finite_config: str,
+    state_constraint: str | None,
+    timeout_seconds: int,
+    workers: int,
+    module_names: Mapping[str, ModuleNames] | None,
+) -> dict[str, Any]:
+    """Run one compared module alone under the comparison conditions.
+
+    The run uses the graph wrapper of the comparison: the same contract
+    operators, the same finite configuration, and the same bindings. It
+    checks no property, so only a fault in the module or in the wrapper
+    can stop it.
+    """
+
+    try:
+        wrapper = render_graph_wrapper(
+            module_name=module_name,
+            protocol_module=protocol_module,
+            state_variables=state_variables,
+            contract=contract,
+            state_constraint=state_constraint,
+            module_names=module_names,
+        )
+        config = render_graph_config(
+            finite_config,
+            contract=contract,
+            protocol_module=protocol_module,
+            state_constraint=state_constraint,
+            module_names=module_names,
+        )
+    except ValueError:
+        return {"outcome": "not_run"}
+    (work / f"{module_name}.tla").write_text(wrapper, encoding="utf-8")
+    (work / f"{module_name}.cfg").write_text(config, encoding="utf-8")
+    sany = toolchain.sany(
+        f"{module_name}.tla", work, timeout=min(60, timeout_seconds)
+    )
+    if not sany_succeeded(sany):
+        return {
+            "outcome": "not_run",
+            "sany": _process_summary(sany, passed=False, work=work),
+        }
+    tlc = toolchain.tlc(
+        f"{module_name}.tla",
+        work,
+        f"{module_name}.cfg",
+        timeout_seconds,
+        workers=workers,
+        check_deadlocks=False,
+    )
+    shutil.rmtree(work / "states", ignore_errors=True)
+    if tlc.timed_out or _resource_exhaustion(tlc) is not None:
+        outcome = "resource_limit"
+    elif tlc.exit_code == 0:
+        outcome = "pass"
+    elif tlc.exit_code in _SPECIFICATION_FAULT_EXITS or (
+        tlc.exit_code == _TLC_GENERAL_ERROR
+        and _TLC_EVALUATION_TRACE in tlc.stdout + "\n" + tlc.stderr
+    ):
+        outcome = "specification_fault"
+    else:
+        outcome = "tool_failure"
+    return {
+        "outcome": outcome,
+        "tlc": _process_summary(tlc, passed=outcome == "pass", work=work),
+    }
+
+
+def _isolate_failure(
+    *,
+    toolchain: _Toolchain,
+    work: Path,
+    contract: ObservableBehaviorContract,
+    finite_config: str,
+    source_variables: Sequence[str],
+    wrapper_variables: Sequence[str],
+    timeout_seconds: int,
+    workers: int,
+    module_names: Mapping[str, ModuleNames] | None,
+) -> dict[str, Any]:
+    """Find the module that caused an unrecognized comparison failure.
+
+    The candidate runs alone first. When it has a specification fault, the
+    source runs alone under the same wrapper. The two runs differ only in
+    the protocol module. Thus, a candidate fault with a clean source run
+    belongs to the candidate. Any other result leaves the cause open, and
+    the comparison stays an infrastructure error.
+    """
+
+    common = dict(
+        toolchain=toolchain,
+        work=work,
+        contract=contract,
+        finite_config=finite_config,
+        timeout_seconds=timeout_seconds,
+        workers=workers,
+        module_names=module_names,
+    )
+    candidate = _isolated_run(
+        module_name="BehaviorCandidateAlone",
+        protocol_module=contract.wrapper_module,
+        state_variables=wrapper_variables,
+        state_constraint=contract.wrapper_state_constraint,
+        **common,
+    )
+    source: dict[str, Any] | None = None
+    responsible: str | None = None
+    if candidate["outcome"] == "specification_fault":
+        source = _isolated_run(
+            module_name="BehaviorSourceAlone",
+            protocol_module=contract.source_module,
+            state_variables=source_variables,
+            state_constraint=contract.source_state_constraint,
+            **common,
+        )
+        if source["outcome"] == "pass":
+            responsible = "candidate"
+    return {
+        "method": "isolated_module_runs",
+        "candidate_alone": candidate,
+        "source_alone": source,
+        "responsible": responsible,
+    }
+
+
 def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
     wrapper = path if path.is_absolute() else root / path
     if wrapper.is_symlink():
@@ -3131,6 +3276,34 @@ def evaluate_task_behavior(
                     # container's temporary space before the next direction.
                     shutil.rmtree(work / "states", ignore_errors=True)
                 checks[check_name] = check
+
+        # A failure that the classifier does not recognize does not name the
+        # module that caused it. Isolation decides: each module runs alone
+        # under the same wrapper and finite configuration. A failure that
+        # only the candidate run shows belongs to the candidate. Otherwise
+        # the comparison stays an infrastructure error.
+        unresolved = [
+            name
+            for name, check in checks.items()
+            if check["verdict"] == "infrastructure_error"
+        ]
+        if unresolved:
+            isolation = _isolate_failure(
+                toolchain=toolchain,
+                work=work,
+                contract=contract,
+                finite_config=finite_config,
+                source_variables=source_variables,
+                wrapper_variables=wrapper_variables,
+                timeout_seconds=timeout_seconds,
+                workers=workers,
+                module_names=module_names,
+            )
+            for name in unresolved:
+                checks[name]["isolation"] = isolation
+                if isolation["responsible"] == "candidate":
+                    checks[name]["verdict"] = "behavior_mismatch"
+                    checks[name]["passed"] = False
 
     behavior_pass = all(check["passed"] for check in checks.values())
     behavior_comparison_succeeded = all(

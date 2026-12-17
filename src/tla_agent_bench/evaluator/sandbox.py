@@ -118,6 +118,10 @@ def total_evaluator_timeout_seconds(
     # the two directions.
     declared += 2 * (behavior_timeout_seconds + _BEHAVIOR_PARSE_SECONDS)
 
+    # A comparison failure that the classifier does not recognize starts two
+    # isolated runs, one for each module, under the same behavior budget.
+    declared += 2 * (behavior_timeout_seconds + _BEHAVIOR_PARSE_SECONDS)
+
     # Inner processes enforce every declared stage timeout. The outer deadline
     # is only a final time limit. It includes a 10% scheduling and cleanup margin.
     return max(900, declared + max(120, declared // 10))

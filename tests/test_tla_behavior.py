@@ -2261,3 +2261,69 @@ def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
     # The configuration already binds `Bound`, so the copy takes that binding.
     assert "Bound <- [BaseTlaAgentBenchCache] Two" in settings
     assert "TlaAgentBenchCacheModel_Bound" not in text
+
+
+@pytest.mark.parametrize(
+    ("candidate", "source", "responsible", "source_runs"),
+    [
+        ("specification_fault", "pass", "candidate", True),
+        ("specification_fault", "specification_fault", None, True),
+        ("specification_fault", "tool_failure", None, True),
+        ("specification_fault", "resource_limit", None, True),
+        ("pass", "pass", None, False),
+        ("tool_failure", "pass", None, False),
+        ("resource_limit", "pass", None, False),
+        ("not_run", "pass", None, False),
+    ],
+)
+def test_isolation_names_the_candidate_only_when_the_source_runs_alone(
+    monkeypatch: pytest.MonkeyPatch,
+    candidate: str,
+    source: str,
+    responsible: str | None,
+    source_runs: bool,
+) -> None:
+    """Only a fault that the candidate run shows and the source run does not
+    show belongs to the candidate. Each other result stays undecided."""
+
+    import tla_agent_bench.tla.behavior as behavior
+
+    runs: list[str] = []
+
+    def isolated_run(*, module_name: str, **_: object) -> dict[str, str]:
+        runs.append(module_name)
+        return {
+            "outcome": candidate
+            if module_name == "BehaviorCandidateAlone"
+            else source
+        }
+
+    monkeypatch.setattr(behavior, "_isolated_run", isolated_run)
+    contract = type(
+        "Contract",
+        (),
+        {
+            "wrapper_module": "Solution",
+            "source_module": "Protocol",
+            "wrapper_state_constraint": None,
+            "source_state_constraint": None,
+        },
+    )()
+    result = behavior._isolate_failure(
+        toolchain=None,
+        work=Path("."),
+        contract=contract,
+        finite_config="",
+        source_variables=[],
+        wrapper_variables=[],
+        timeout_seconds=1,
+        workers=1,
+        module_names=None,
+    )
+
+    assert result["responsible"] == responsible
+    assert runs == (
+        ["BehaviorCandidateAlone", "BehaviorSourceAlone"]
+        if source_runs
+        else ["BehaviorCandidateAlone"]
+    )

@@ -5,8 +5,10 @@ bidirectional comparison finishes in a few seconds. The unit tests below need
 no TLC at all.
 """
 
+import hashlib
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -310,7 +312,232 @@ def test_permissive_candidate_fails_extra_behavior(tmp_path: Path) -> None:
     assert _verdicts(result)["required_behavior"] == "pass"
 
 
-ARMONIK = ROOT / "dataset/tasks/armonik-object-processing-1"
+# --- A fault that the candidate causes inside the behavior comparison -------
+#
+# An infrastructure error removes the attempt from the denominator. A fault
+# that the candidate causes must therefore fail the behavior checks, and a
+# fault of the evaluator must stay an infrastructure error.
+
+WITH_TLC = (
+    "EXTENDS Naturals, Sequences, Integers, FiniteSets",
+    "EXTENDS Naturals, Sequences, Integers, FiniteSets, TLC",
+)
+FAITHFUL_INIT = 'Init == V3 = [t \\in Task |-> "Waiting"]'
+FAITHFUL_NEXT = "Next == \\E t"
+FAITHFUL_SPEC = "Spec == Init /\\ [][Next]_<<V1, V2, V3>>"
+SOURCE_INIT = 'LockInit == Lock = [t \\in Task |-> "Waiting"]'
+TWO_TASKS = "Cardinality(Task) = 2"
+
+
+def _narrow_own_configuration(submission: Path) -> None:
+    """Give the candidate configuration one task. The hidden scope has two."""
+
+    config = submission / "Solution.cfg"
+    text = config.read_text(encoding="utf-8")
+    assert "Task = {t1, t2}" in text
+    config.write_text(text.replace("Task = {t1, t2}", "Task = {t1}"), encoding="utf-8")
+
+
+def _assert_behavior_failure(result) -> None:
+    verdicts = _verdicts(result)
+    assert result.infrastructure_error is None
+    assert not result.passed
+    assert verdicts["required_behavior"] == "fail"
+    assert verdicts["extra_behavior"] == "fail"
+
+
+def _task_with_changed_source(tmp_path: Path, old: str, new: str) -> Path:
+    """Copy the task to a temporary directory and change its source module.
+
+    The copy models an evaluator-side fault. Its manifest records the hash of
+    the changed file, so package validation still accepts the copy.
+    """
+
+    task = tmp_path / "task"
+    shutil.copytree(TASK, task)
+    source = task / "upstream/spec/aiorwlock.tla"
+    text = source.read_text(encoding="utf-8")
+    assert old in text
+    source.write_text(text.replace(old, new, 1), encoding="utf-8")
+    manifest = task / "hidden-eval-data/manifest.yaml"
+    manifest.write_text(
+        re.sub(
+            r"(- source_path: spec/aiorwlock\.tla\n  sha256: )[0-9a-f]{64}",
+            rf"\g<1>{hashlib.sha256(source.read_bytes()).hexdigest()}",
+            manifest.read_text(encoding="utf-8"),
+        ),
+        encoding="utf-8",
+    )
+    return task
+
+
+def test_candidate_tlc_error_is_a_candidate_failure(tmp_path: Path) -> None:
+    """An Assert that fails in the candidate is not an evaluator fault."""
+
+    submission = _candidate(
+        tmp_path,
+        "assert-false",
+        WITH_TLC,
+        (FAITHFUL_INIT, 'Init == Assert(FALSE, "candidate fault") /\\ ' + FAITHFUL_INIT[8:]),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    assert _verdicts(result)["execution"] == "fail"
+    _assert_behavior_failure(result)
+
+
+@pytest.mark.parametrize(
+    "guard",
+    [
+        f'Assert(~({TWO_TASKS}), "hidden scope")',
+        f"(1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1",
+        f"(CHOOSE n \\in {{1}} : ~({TWO_TASKS})) = 1",
+    ],
+    ids=["assert", "division-by-zero", "choose-without-value"],
+)
+def test_candidate_fault_outside_its_own_configuration_fails_behavior(
+    tmp_path: Path, guard: str
+) -> None:
+    """The execution check uses the candidate configuration, not the hidden one.
+
+    A candidate can therefore pass execution and still fail to evaluate under
+    the comparison scope.
+    """
+
+    submission = _candidate(
+        tmp_path,
+        "hidden-scope-fault",
+        WITH_TLC,
+        (FAITHFUL_INIT, f"Init == ({guard}) /\\ " + FAITHFUL_INIT[8:]),
+    )
+    _narrow_own_configuration(submission)
+    result = score_task(TASK, submission, _toolchain())
+
+    assert _verdicts(result)["execution"] == "pass"
+    _assert_behavior_failure(result)
+
+
+def test_interface_next_outside_the_specification_fails_behavior(
+    tmp_path: Path,
+) -> None:
+    """The execution check runs the configured Spec, and the comparison runs Next."""
+
+    submission = _candidate(
+        tmp_path,
+        "decoupled-next",
+        WITH_TLC,
+        (FAITHFUL_NEXT, "RealNext == \\E t"),
+        (FAITHFUL_SPEC, "Spec == Init /\\ [][RealNext]_<<V1, V2, V3>>"),
+        ("THEOREM", 'Next == Assert(FALSE, "interface only") /\\ RealNext\n\nTHEOREM'),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    assert _verdicts(result)["execution"] == "pass"
+    _assert_behavior_failure(result)
+
+
+def test_candidate_fault_in_the_graph_comparison_fails_behavior(
+    tmp_path: Path,
+) -> None:
+    """An auxiliary variable selects the full-graph comparison."""
+
+    submission = _candidate(
+        tmp_path,
+        "graph-fault",
+        WITH_TLC,
+        ("          V3\n", "          V3, aux\n"),
+        (FAITHFUL_SPEC, "Spec == Init /\\ [][Next]_<<V1, V2, V3, aux>>"),
+        ("UNCHANGED <<V1, V2, V3>>", "UNCHANGED <<V1, V2, V3, aux>>"),
+        (
+            FAITHFUL_INIT,
+            f'Init == Assert(~({TWO_TASKS}), "hidden scope") /\\ aux = 0 /\\ '
+            + FAITHFUL_INIT[8:],
+        ),
+        (FAITHFUL_NEXT, "Next == UNCHANGED aux /\\ \\E t"),
+    )
+    _narrow_own_configuration(submission)
+    result = score_task(TASK, submission, _toolchain())
+
+    assert _verdicts(result)["execution"] == "pass"
+    _assert_behavior_failure(result)
+
+
+@pytest.mark.parametrize(
+    "replacements",
+    [
+        (
+            (FAITHFUL_NEXT, "RealNext == \\E t"),
+            (FAITHFUL_SPEC, "Spec == Init /\\ [][RealNext]_<<V1, V2, V3>>"),
+            ("THEOREM", "Next == [](V1 >= 0)\n\nTHEOREM"),
+        ),
+        (
+            (FAITHFUL_INIT, "RealInit == " + FAITHFUL_INIT[8:]),
+            (FAITHFUL_SPEC, "Spec == RealInit /\\ [][Next]_<<V1, V2, V3>>"),
+            ("THEOREM", "Init == RealInit /\\ V1' = V1\n\nTHEOREM"),
+        ),
+    ],
+    ids=["temporal-next", "primed-init"],
+)
+def test_wrong_level_of_init_or_next_fails_the_package(
+    tmp_path: Path, replacements: tuple[tuple[str, str], ...]
+) -> None:
+    """The comparison needs a state predicate Init and an action Next."""
+
+    submission = _candidate(tmp_path, "wrong-level", *replacements)
+    result = score_task(TASK, submission, _toolchain())
+
+    assert result.infrastructure_error is None
+    assert _verdicts(result)["package_build"] == "fail"
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (
+            SOURCE_INIT,
+            f"LockInit == (1 \\div (IF {TWO_TASKS} THEN 0 ELSE 1)) = 1 /\\ "
+            + SOURCE_INIT[12:],
+        ),
+    ],
+    ids=["source-evaluation-fault"],
+)
+def test_source_fault_stays_an_infrastructure_error(
+    tmp_path: Path, old: str, new: str
+) -> None:
+    """A fault of the scoring reference is not a candidate failure."""
+
+    task = _task_with_changed_source(tmp_path, old, new)
+    result = score_task(task, FAITHFUL, _toolchain())
+
+    assert result.infrastructure_error == "required_behavior, extra_behavior"
+
+
+def test_wrapper_fault_stays_an_infrastructure_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A fault in the generated wrapper is the evaluator's fault."""
+
+    import tla_agent_bench.tla.behavior as behavior
+
+    refinement = behavior.render_refinement_wrapper
+    graph = behavior.render_graph_wrapper
+    fault = "(1 \\div 0) = 0"
+    monkeypatch.setattr(
+        behavior,
+        "render_refinement_wrapper",
+        lambda **kw: refinement(**kw).replace("Init ==\n", f"Init ==\n    /\\ {fault}\n", 1),
+    )
+    monkeypatch.setattr(
+        behavior,
+        "render_graph_wrapper",
+        lambda **kw: graph(**kw).replace("GraphInit == ", f"GraphInit == {fault} /\\ ", 1),
+    )
+    result = score_task(TASK, FAITHFUL, _toolchain())
+
+    assert result.infrastructure_error == "required_behavior, extra_behavior"
+
+
+ARMONIK =ROOT / "dataset/tasks/armonik-object-processing-1"
 RENAMED_LABELS = (
     ROOT / "tests/fixtures/submissions/armonik-object-processing-1-renamed-labels"
 )

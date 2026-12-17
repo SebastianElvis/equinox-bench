@@ -181,7 +181,12 @@ A preserved plan must use the same policy as the command.
 A submission is direct TLA+. The benchmark has no PlusCal submission mode and
 no translation step. The package build check generates a `CandidateInterface`
 module and runs SANY over every required action at its declared arity and every
-required operator, so a wrong arity fails the package.
+required operator, so a wrong arity fails the package. The same module also
+makes SANY check the level of the initial predicate and the next-state action
+that the comparison uses. A prime accepts only a state predicate, and ENABLED
+accepts only an action. Thus, a primed `Init` or a temporal `Next` fails the
+package. The execution check does not find such a definition, because it runs
+the specification that the candidate configuration names.
 
 An auxiliary module can have the name of an imported private task module only
 when its bytes equal the one pinned module with that declared name. Validation
@@ -209,6 +214,27 @@ failure gives this verdict. The result names the blocked checks in
 `infrastructure_error`. The run record carries the same text in
 `evaluator_error`. The run leaves the denominator because an infrastructure
 failure is not a candidate failure.
+
+A TLC failure inside a comparison does not always come from the evaluator.
+The comparison runs the candidate under conditions that the execution check
+does not use: the hidden finite configuration, the interface `Init` and
+`Next`, and a wrapper. Under these conditions, a candidate can stop TLC with a
+failed Assert or with an expression that TLC cannot evaluate. The
+classifier recognizes a behavior violation and a value that the two modules
+cannot compare. For any other comparison failure, the evaluator runs each
+module alone under the same wrapper and the same finite configuration:
+
+- If the candidate run stops with a specification fault and the source run
+  passes, the failure belongs to the candidate. The check gives `fail`. A
+  specification fault is TLC exit status 14 (an Assert fails) or 75 (an
+  expression cannot be evaluated in an initial state). It is also exit status
+  255 when TLC reports the expressions that it was evaluating. TLC uses this
+  general status for an expression that fails during state exploration.
+- Any other result keeps `infrastructure_error`. Examples are a source run
+  that also fails, a parse or configuration failure, and a process failure.
+
+The two isolated runs differ only in the protocol module. The check result
+records both runs under `isolation` in its private diagnostics.
 
 A confirmed Docker memory kill is a resource limit. The wrapper inspects the
 container OOM state before it removes the container. It gives all five checks

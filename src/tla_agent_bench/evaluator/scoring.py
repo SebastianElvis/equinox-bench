@@ -81,12 +81,20 @@ _BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
 def _candidate_interface_module(
     interface: DeclaredInterface,
     parameterized_constant_arities: dict[str, int] | None = None,
+    *,
+    level_probes: tuple[str, str] | None = None,
 ) -> str:
     """Force SANY to resolve every required public name at its exact arity.
 
     An action and an operator carry a declared signature, so this module
     repeats that signature. It adds no type and no description, because the
     task package declares neither for these names.
+
+    `level_probes` names the initial predicate and the next-state action
+    that the behavior comparison uses. SANY then also checks their levels:
+    a prime accepts only a state predicate, and ENABLED accepts only an
+    action. The execution check runs the configuration that the candidate
+    chose, so it does not establish these levels.
     """
 
     lines = [
@@ -133,6 +141,10 @@ def _candidate_interface_module(
             + ", ".join(interface.variables)
             + ">>"
         )
+    if level_probes is not None:
+        init_operator, next_operator = level_probes
+        lines.append(f"TlaAgentBenchReservedInitLevel == ({init_operator})'")
+        lines.append(f"TlaAgentBenchReservedNextLevel == ENABLED ({next_operator})")
     lines.extend(["", "=" * 64, ""])
     return "\n".join(lines)
 
@@ -318,6 +330,16 @@ def score_task(
             _candidate_interface_module(
                 interface,
                 contract.parameterized_constant_arities,
+                level_probes=(
+                    "!".join(
+                        contract.wrapper_init_operator_path
+                        or [contract.init_operator]
+                    ),
+                    "!".join(
+                        contract.wrapper_next_operator_path
+                        or [contract.next_operator]
+                    ),
+                ),
             ),
             encoding="utf-8",
         )
