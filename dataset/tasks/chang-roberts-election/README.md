@@ -17,7 +17,16 @@ behavioral discriminators without relying on textual similarity.
 
 **Required behavior.**
 
-The scored `task-input/prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `hidden-eval-data/manifest.yaml`. The machine-readable source adapter and TLC configuration support validation. They do not add protocol behavior.
+The public task description in `task-input/prompt.md` defines the
+required behavior. The candidate must implement the observable
+interface in `task-input/interface.yaml`.
+
+The source adapter maps `Start` to `n0`, `Handle` to `n1`, and
+`Safety` to `Correctness`. The candidate and the source use the
+same observable variables and control locations.
+
+Each receive action selects one pending identifier internally.
+The candidate must preserve this atomic step.
 
 **Behavior discriminators.**
 
@@ -30,10 +39,41 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 
 **Scope and assumptions.**
 
-- Edge: one node, isolating startup and self-return election.
-- Small: three nodes with identifiers `<<3,1,2>>`, the official model order.
-- Medium: four nodes with identifiers `<<4,1,3,2>>`, adding another forwarding
-  and extinction interleaving.
+The pinned model assigns each node an identifier equal to its
+position in the ring.
+
+- The edge configuration uses one node.
+- The small configuration uses three nodes.
+- The medium configuration uses four nodes.
+
+The behavior comparison uses the three-node configuration from
+the pinned source. The edge and medium configurations provide
+additional public checks.
+
+**Fairness and liveness.**
+
+The source applies weak fairness to the complete step relation
+of each node. It does not assume strong fairness or fairness
+for individual messages.
+
+Each node can execute its initial send step only once. Weak
+fairness ensures that each continuously enabled initial step
+eventually occurs.
+
+If at least one node initiates the election, the smallest
+initiating identifier cannot be discarded by another node.
+Each larger identifier can travel only a finite distance before
+a smaller candidate discards it. No node can generate a new
+identifier after its initial step.
+
+Thus, competing messages cannot indefinitely prevent a node
+from processing the smallest initiating identifier. Weak fairness
+allows this identifier to traverse the ring and return to its
+initiator, which then wins the election.
+
+The source liveness property requires a winner only when at
+least one node initially participates. No stronger fairness
+assumption is necessary for this property under the stated model.
 
 ## Records
 
@@ -41,7 +81,7 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 | Property | State | Explanation |
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | `unknown` | the bounded execution did not check the observable interface. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
@@ -49,24 +89,28 @@ The scored `task-input/prompt.md` is the authoritative natural-language task def
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `bounded_execution` is `unknown`: the bounded execution did not check the observable interface.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
 <!-- tlacurator:gaps:end -->
 
 ## Source record
 
-The source module follows `ChangRoberts.tla` in the official TLA+ Examples repository
-at revision `47b0e2cc0268836b89f5ce451f38e5df5f1cf773`. We rename generated
-PlusCal labels `n0`/`n1` to behavior startup/receive control and exposes the
-handled message as an action parameter; this does not change behavior.
-Because TLC configuration files cannot directly assign a sequence literal,
-the finite TLC configuration supplies four scalar identifier constants and requires the
-public `Id` operator to assemble the active prefix. This is a configuration
-encoding only; every observable transition still uses the source's `Id[n]`.
+The task uses `MCChangRoberts.tla` and `ChangRoberts.tla` from the
+official TLA+ Examples repository at revision
+`47b0e2cc0268836b89f5ce451f38e5df5f1cf773`.
 
-The primary paper describes highest-ID election. The pinned module
-deliberately uses the dual comparison and elects the smallest initiating ID.
-Scoring follows the module, and the prompt states that choice explicitly.
+The model assigns each node an identifier equal to its position.
+The behavior configuration uses `N = 3`, as specified in the
+upstream model configuration.
+
+The public interface uses descriptive action names. The source
+adapter maps these names to the corresponding source actions.
+The task preserves the source transition relation, observable
+state, and fairness assumptions.
+
+The original paper describes highest-identifier election.
+The pinned specification uses the opposite comparison and elects
+the smallest initiating identifier. The task follows the pinned
+specification.
 
 **References.**
 

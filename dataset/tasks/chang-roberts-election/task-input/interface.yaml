@@ -1,3 +1,5 @@
+constants:
+- N
 variables:
 - msgs
 - pc
@@ -5,7 +7,7 @@ variables:
 - state
 actions:
 - Start(n)
-- Handle(n, id)
+- Handle(n)
 operators:
 - Id
 - Init
@@ -14,4 +16,3 @@ operators:
 - TypeOK
 - Safety
 - Liveness
-- StateConstraint
