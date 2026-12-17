@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -150,6 +151,13 @@ def control_submission_contents(
     """Build every exact file that the Docker evaluator receives."""
 
     small = selected_small_configuration(task)
+    public = (package / small.config).read_text(encoding="utf-8")
+    # A public configuration may name its own initial predicate.
+    entry = "".join(
+        f"{keyword} {name}\n"
+        for keyword, name in (("INIT", "Init"), ("NEXT", "Next"))
+        if not re.search(rf"(?m)^\s*({keyword}|SPECIFICATION)\b", public)
+    )
     dependencies = source_control_dependencies(package, task)
     manifest = (
         json.dumps(
@@ -166,10 +174,7 @@ def control_submission_contents(
     )
     return {
         "Solution.tla": source_control_text(package, task).encode("utf-8"),
-        "Solution.cfg": (
-            "INIT Init\nNEXT Next\n\n"
-            + (package / small.config).read_text(encoding="utf-8")
-        ).encode("utf-8"),
+        "Solution.cfg": (entry + "\n" + public).encode("utf-8"),
         "submission.json": manifest.encode("utf-8"),
         **dependencies,
     }
