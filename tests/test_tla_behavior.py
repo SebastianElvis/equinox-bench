@@ -188,6 +188,7 @@ VARIABLE state
 Init == state = 0
 Next == state' = state + 1
 Spec == Init /\\ [][Next]_state /\\ WF_state(Next)
+Range == [x \\in DOMAIN state |-> 1..state]
 ====
 """
 
@@ -201,6 +202,7 @@ Spec == Init /\\ [][Next]_state /\\ WF_state(Next)
     assert "Protocol" not in candidate
     assert "Next == V1' = V1 + 1" in candidate
     assert "[][Next]_V1 /\\ WF_V1(Next)" in candidate
+    assert "[x \\in DOMAIN V1 |-> 1..V1]" in candidate
     assert candidate.index("Init ==") < candidate.index("Bound == V1 < 3")
 
 

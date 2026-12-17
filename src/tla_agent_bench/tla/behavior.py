@@ -1947,13 +1947,21 @@ def rewrite_source_as_candidate(
         # on the left and reads a variable on the right, and `record.value`
         # reads a field. Renaming either one changes the shape of the record,
         # which makes the control disagree with the source it came from.
-        # Exclude a name that a `.` precedes or a `|->` follows. A subscript
-        # such as `[Next]_v` or `WF_v` still reads the variable.
+        # Exclude a name that one `.` precedes, or a label that `[` or `,`
+        # opens and `|->` closes. `1..v`, `DOMAIN v |->`, `[Next]_v`, and
+        # `WF_v` still read the variable.
         identifier = re.compile(
-            r"(?:(?<=[\]>]_)|(?<=[WS]F_)|(?<![.\w]))(?:"
+            r"(?:(?<=[\]>]_)|(?<=[WS]F_)|(?<!\w)(?<!(?<!\.)\.))(?:"
             + "|".join(re.escape(name) for name, _ in substitutions)
-            + r")\b(?!\s*\|->)"
+            + r")\b"
         )
+        def rename(match: re.Match[str]) -> str:
+            text, start, end = match.string, match.start(), match.end()
+            opener = text[max(0, start - 4000) : start].rstrip()[-1:]
+            if opener in ("[", ",") and re.match(r"\s*\|->", text[end:]):
+                return match.group(0)
+            return aliases[match.group(0)]
+
         # A TLA+ string ends on its line, so a stray quote in a comment does
         # not hide the code that follows it.
         string_literal = re.compile(r'"(?:\\.|[^"\\\n])*"')
@@ -1962,7 +1970,7 @@ def rewrite_source_as_candidate(
         rendered: list[str] = []
         for index, piece in enumerate(pieces):
             rendered.append(
-                identifier.sub(lambda match: aliases[match.group(0)], piece)
+                identifier.sub(rename, piece)
             )
             if index < len(literals):
                 rendered.append(literals[index])
