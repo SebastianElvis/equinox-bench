@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 4dc4ade04ec442c7fbd00d31364e89434f63b4202f1dc679d09ff3cbabde8c14
+  source_record_sha256: c6cbe32363535dd94b96b214aede79742dc4e24ab4a04c5a5da49cb07c233c7e
   interface_sha256: ec21165de895588b568e5a132588d66bbb231b23d20fbcd079d2e02cb514d968
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: TaskScheduler.tla
   passed: true
@@ -20,10 +20,10 @@ executions:
   distinct_states: 258660
   action_counts:
     Init: 1
-    Sched: 295491
-    UserPostTask: 106530
     UserPushTaskFront: 323117
-    UserSignalTask: 227941
+    UserPostTask: 106530
     UserWakeupTask: 78996
+    UserSignalTask: 227941
+    Sched: 295491
     Worker: 208550
 interface_result: passed

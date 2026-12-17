@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: bf8930fa6769a4d7fce2c67ccaaaf32944213793fc5e8dac4db82fe95ff8b6a2
+  source_record_sha256: 8aeaa549dce3ee24890259d6eb1a8914c31ab818db4e816d5b3b66e88cc16516
   interface_sha256: 5f09af004a9b3fcb7b44bad8b0e75ff739c7bc9d5d62a075bc882a787305e1ce
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: CowBtreeCrash.tla
   passed: true
@@ -19,10 +19,10 @@ executions:
   states_found: 130503
   distinct_states: 28122
   action_counts:
-    Crash: 91353
+    Init: 1
     Fault: 6368
     FlushOne: 20908
-    Init: 1
-    Rebuild: 2123
+    Crash: 91353
     Recover: 9750
+    Rebuild: 2123
 interface_result: passed

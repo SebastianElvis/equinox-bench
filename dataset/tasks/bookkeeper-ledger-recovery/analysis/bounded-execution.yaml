@@ -4,9 +4,9 @@ inputs:
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: BookKeeperProtocol.tla
   passed: true
@@ -17,29 +17,29 @@ executions:
   passed: true
   exit_code: 11
   violation: deadlock
-  states_found: 127
-  distinct_states: 72
+  states_found: 510
+  distinct_states: 323
   action_counts:
-    BookieSendsAddConfirmedResponse: 20
-    BookieSendsAddFencedResponse: 0
-    BookieSendsFencingReadLacResponse: 8
-    BookieSendsReadResponse: 0
-    ClientChangesEnsemble: 1
-    ClientClosesLedgerFail: 7
-    ClientClosesLedgerSuccess: 8
-    ClientCreatesLedger: 3
-    ClientReceivesAddConfirmedResponse: 1
-    ClientReceivesAddFencedResponse: 0
-    ClientReceivesFencingReadLacResponse: 0
-    ClientReceivesRecoveryReadResponse: 0
-    ClientResendsPendingAddOp: 0
-    ClientSendsAddEntryRequests: 32
-    ClientSendsRecoveryReadRequests: 0
-    ClientStartsRecovery: 56
-    ClientWritesBackEntry: 0
     Init: 2
-    RecoveryClientChangesEnsemble: 0
-    RecoveryClientClosesLedger: 0
+    ClientCreatesLedger: 3
+    ClientSendsAddEntryRequests: 40
+    BookieSendsAddConfirmedResponse: 100
+    BookieSendsAddFencedResponse: 0
+    ClientReceivesAddConfirmedResponse: 25
     RecoveryClientReceivesAddConfirmedResponse: 0
+    ClientReceivesAddFencedResponse: 0
+    ClientChangesEnsemble: 7
+    RecoveryClientChangesEnsemble: 0
+    ClientResendsPendingAddOp: 6
     RecoveryClientSendsPendingAddOp: 0
+    ClientClosesLedgerSuccess: 24
+    ClientClosesLedgerFail: 36
+    ClientStartsRecovery: 184
+    BookieSendsFencingReadLacResponse: 94
+    ClientReceivesFencingReadLacResponse: 0
+    ClientSendsRecoveryReadRequests: 0
+    BookieSendsReadResponse: 0
+    ClientReceivesRecoveryReadResponse: 0
+    ClientWritesBackEntry: 0
+    RecoveryClientClosesLedger: 0
 interface_result: passed

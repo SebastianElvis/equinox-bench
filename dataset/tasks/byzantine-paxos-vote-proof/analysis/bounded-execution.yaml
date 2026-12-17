@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 344656a2143acc33cba6214dd2e49e9c443d3de916bba477c3a1f492f7229927
+  source_record_sha256: 441eefd2c4ba0a80e053eae7c22ecb79176b1accfc7cd9a373cd40352dcc3eb9
   interface_sha256: d3d5df5e96fc5f0fdcc11c215a395656f516613c963f15196f0e94f7d21aef36
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: VoteProof.tla
   passed: true

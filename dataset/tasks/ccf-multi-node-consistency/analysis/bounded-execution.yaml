@@ -1,5 +1,5 @@
 inputs:
-  source_record_sha256: a6cff6de9b58e3b0b8b91fb598ab425cd87272d87f4635d3e642ff6f92c3d523
+  source_record_sha256: f0c5285cb0824908aabbcd494c5e778c6d5aecbc6930725c2c635ffb9637ea3f
   interface_sha256: 6839448f64471713199965cdd54b42e0bbc3ee075c1a3b919a500137ca2afc7a
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
@@ -20,10 +20,10 @@ executions:
   distinct_states: 1546226
   action_counts:
     Init: 1
+    MCTruncateLedgerAction: 1027217
+    MCStatusInvalidResponseAction: 10583
     MCRwTxRequestAction: 120816
     MCRwTxResponseAction: 650952
     MCStatusCommittedResponseAction: 34596
-    MCStatusInvalidResponseAction: 10583
-    MCTruncateLedgerAction: 1027217
     RwTxExecuteAction: 2052099
 interface_result: passed

@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 1cf530e7b0fbde56bc080267bda2d1891636da2a81ef27dd4fadb241fb0de70f
+  source_record_sha256: cd181302144e4f88b0164740c452c56616490ff416319e2fd8dcf8d05be180c9
   interface_sha256: bca60e4a75a93e270a8cb024c36d5f82347b37f5cbcc2511467e65ce0a238ff3
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: SpanTree.tla
   passed: true

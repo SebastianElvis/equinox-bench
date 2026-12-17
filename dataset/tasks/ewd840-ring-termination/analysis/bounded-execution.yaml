@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 062dfbc7055a58d85478f081b4b3a22d3536c5b1c29e7fefeb7a8612a678dc9f
+  source_record_sha256: 4756408bc12f0134723dff4b3702301ab9e49d1458974747132a7a257815dd89
   interface_sha256: 687a8882f8779a5ac6ffe90468f400d4a58cd1914d6a731c5f32a2d20937de44
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: EWD840.tla
   passed: true
@@ -19,9 +19,9 @@ executions:
   states_found: 2001
   distinct_states: 302
   action_counts:
-    Deactivate: 449
     Init: 192
     InitiateProbe: 125
-    PassToken: 393
-    SendMsg: 898
+    PassToken: 396
+    SendMsg: 906
+    Deactivate: 453
 interface_result: passed
