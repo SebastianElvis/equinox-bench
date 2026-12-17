@@ -168,6 +168,42 @@ Next == value' = [value EXCEPT !.value = value.value + 1]
     assert "V1 |->" not in candidate
 
 
+def test_source_rewrite_copies_an_extended_variable_module() -> None:
+    """A root that extends the module with the variables gets that module.
+
+    The rewriter renames only the root text. A model root often extends the
+    protocol module, so the control must hold the protocol text to rename it.
+    A comment with one quote must not hide the code after it.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="MC",
+        variables=["V1"],
+        source_variables={"state": "V1"},
+    )
+    protocol = """---- MODULE Protocol ----
+EXTENDS Naturals
+VARIABLE state
+\\* the "state
+Init == state = 0
+Next == state' = state + 1
+Spec == Init /\\ [][Next]_state /\\ WF_state(Next)
+====
+"""
+
+    candidate = rewrite_source_as_candidate(
+        "---- MODULE MC ----\nEXTENDS Protocol, TLC\nBound == state < 3\n====\n",
+        contract,
+        inherited_modules=[protocol],
+    )
+
+    assert "EXTENDS Naturals, TLC" in candidate
+    assert "Protocol" not in candidate
+    assert "Next == V1' = V1 + 1" in candidate
+    assert "[][Next]_V1 /\\ WF_V1(Next)" in candidate
+    assert candidate.index("Init ==") < candidate.index("Bound == V1 < 3")
+
+
 def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
     contract = ObservableBehaviorContract(
         source_module="Protocol",
@@ -1273,8 +1309,8 @@ def test_exported_operator_keeps_every_override_a_module_defines() -> None:
     assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
 
 
-def test_exported_operator_uses_source_origin_and_arity() -> None:
-    """Keep inherited overrides and skip a private candidate collision."""
+def test_exported_operator_uses_source_arity() -> None:
+    """Keep same-arity overrides and skip a private candidate collision."""
 
     source = ("IsDenumerableSet", "Sets", 1)
 
@@ -1299,10 +1335,12 @@ def test_exported_operator_uses_source_origin_and_arity() -> None:
 
     private = render(("IsDenumerableSet", "Solution", 0))
     inherited = render(source)
+    own = render(("IsDenumerableSet", "Solution", 1))
 
     assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in private
     assert "[Solution]" not in private
     assert "IsDenumerableSet <- [Solution] IsFiniteSet" in inherited
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in own
 
 
 def test_exported_operator_override_goes_away_when_no_module_defines_it() -> None:

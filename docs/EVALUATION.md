@@ -133,6 +133,10 @@ and the wrapper binds each name accordingly:
   TLC refuses an override for a name that its module does not define;
 - a module that does neither is not named in the configuration at all.
 
+Gate 1 follows the same rule. A candidate can declare such a name as a
+constant or define it. Gate 1 requires every constant that the source
+declares and the adapter binds through `exported_constant_substitutions`.
+
 The source adapter states the binding. `config_scope_substitutions` binds a
 declared constant. An operator override needs `exported_operator_substitutions`
 with a target that the wrapper owns, either a `config_scope_operators` entry or

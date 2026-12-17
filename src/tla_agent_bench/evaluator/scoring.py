@@ -104,8 +104,16 @@ def _candidate_interface_module(
                 f"TlaAgentBenchReservedParameter{index}"
                 for index in range(1, len(declared_parameters) + 1)
             ]
+            # An operator parameter such as `P(_)` keeps its arity in the
+            # probe head and passes by name in the reference.
             probe = signature(
-                f"TlaAgentBenchReserved{label}_{name}", parameters
+                f"TlaAgentBenchReserved{label}_{name}",
+                [
+                    parameter + declared[declared.index("(") :]
+                    if "(" in declared
+                    else parameter
+                    for parameter, declared in zip(parameters, declared_parameters)
+                ],
             )
             reference = signature(name, parameters)
             lines.append(f"{probe} == {reference}")
@@ -134,13 +142,16 @@ def _candidate_contract_errors(
     module: Module,
     *,
     required_constants: list[str] | None = None,
+    bound_constants: list[str] | None = None,
 ) -> list[str]:
     """Return candidate declaration-kind errors from the SANY module.
 
     A candidate can add helper definitions and auxiliary state variables. It
     cannot add a configuration constant or change a required operator into a
     constant. Such a module can pass a use-site SANY check but cannot share the
-    finite behavior configuration with the source module.
+    finite behavior configuration with the source module. A name in
+    `bound_constants` is an exception. The configuration binds it, and the
+    wrapper binds it whether the candidate declares it or defines it.
     """
 
     expected_constants = set(
@@ -152,7 +163,9 @@ def _candidate_contract_errors(
         for value in [*interface.actions, *interface.operators]
     }
     missing_constants = sorted(expected_constants - candidate_constants)
-    extra_constants = sorted(candidate_constants - expected_constants)
+    extra_constants = sorted(
+        candidate_constants - expected_constants - set(bound_constants or ())
+    )
     operator_constants = sorted(required_operators & candidate_constants)
     errors: list[str] = []
     if missing_constants:
@@ -323,7 +336,14 @@ def score_task(
             contract_errors = _candidate_contract_errors(
                 interface,
                 candidate_module,
-                required_constants=contract.constants,
+                required_constants=[
+                    *contract.constants,
+                    *contract.exported_constant_substitutions,
+                ],
+                bound_constants=[
+                    *contract.nullary_operator_overrides,
+                    *contract.exported_operator_substitutions,
+                ],
             )
         build_passed = (
             sany_succeeded(solution)

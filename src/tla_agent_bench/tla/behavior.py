@@ -12,6 +12,7 @@ from pydantic import Field, StrictInt, model_validator
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from .modules import (
+    declared_module_name,
     dependency_closure,
     extends_references,
     module_references,
@@ -335,36 +336,30 @@ def _matching_exported_operator_modules(
     module_names: Mapping[str, ModuleNames] | None,
     reference_module: str | None,
 ) -> list[str]:
-    """Keep overrides on definitions that match the source definition.
+    """Keep overrides on definitions that match the source arity.
 
-    A candidate can use the same private name with a different meaning. Its
-    definition is not the exported source operator that the finite config
-    overrides. The definition origin and arity identify inherited operators
-    without using source text similarity.
+    The public configuration binds the name, so it also overrides a candidate
+    definition of the same arity during execution. The comparison does the
+    same. A definition of another arity is a private name with a different
+    meaning, and the override skips it.
     """
 
     if module_names is None or reference_module is None:
         return _overridden_modules(
             operator_name, modules, module_names, any_arity=True
         )
-    reference = {
-        (origin, arity)
-        for name, origin, arity in module_names.get(
-            reference_module, ModuleNames()
-        ).definition_identities
-        if name == operator_name
-    }
-    return [
-        module
-        for module in modules
-        if reference.intersection(
-            (origin, arity)
-            for name, origin, arity in module_names.get(
+
+    def arities(module: str) -> set[int]:
+        return {
+            arity
+            for name, _, arity in module_names.get(
                 module, ModuleNames()
             ).definition_identities
             if name == operator_name
-        )
-    ]
+        }
+
+    reference = arities(reference_module)
+    return [module for module in modules if reference & arities(module)]
 
 
 class ModuleScopedOperatorOverride(StrictModel):
@@ -1857,6 +1852,61 @@ def _substitute_nested_instances(
     return module_text
 
 
+_EXTENDS_STATEMENT = re.compile(
+    r"\bEXTENDS\s+[A-Za-z]\w*(?:\s*,\s*[A-Za-z]\w*)*"
+)
+
+
+def _copy_variable_modules(
+    source: str, inherited_modules: Sequence[str]
+) -> str:
+    """Copy each extended source module that declares a variable into the root.
+
+    EXTENDS adds a module's declarations as if the root wrote them. The
+    rewriter renames a variable only in the root text, so it copies such a
+    module first. Other modules stay extended, so TLC keeps their overrides.
+    """
+
+    modules = {declared_module_name(text): text for text in inherited_modules}
+    copied: set[str] = set()
+
+    def declares_variables(name: str) -> bool:
+        text = modules.get(name)
+        return text is not None and (
+            re.search(r"\bVARIABLES?\b", strip_comments_and_strings(text))
+            is not None
+            or any(declares_variables(base) for base in extends_references(text))
+        )
+
+    def expand(text: str) -> tuple[int, int, list[str], str]:
+        stripped = strip_comments_and_strings(text)
+        start = re.search(r"-{4,}\s*MODULE\s+\w+\s*-{4,}", stripped).end()
+        end = list(re.finditer(r"(?m)^={4,}\s*$", stripped))[-1].start()
+        statement = _EXTENDS_STATEMENT.search(stripped, start, end)
+        if statement is None:
+            return start, end, [], text[start:end]
+        kept: list[str] = []
+        bodies: list[str] = []
+        for name in re.findall(r"[A-Za-z]\w*", statement.group(0))[1:]:
+            if not declares_variables(name):
+                kept.append(name)
+            elif name not in copied:
+                copied.add(name)
+                _, _, inherited, body = expand(modules[name])
+                kept.extend(inherited)
+                bodies.append(body)
+        body = "".join(
+            [text[start : statement.start()], *bodies, text[statement.end() : end]]
+        )
+        return start, end, kept, body
+
+    start, end, kept, body = expand(source)
+    if not copied:
+        return source
+    extends = f"\nEXTENDS {', '.join(dict.fromkeys(kept))}" if kept else ""
+    return source[:start] + extends + body + source[end:]
+
+
 def rewrite_source_as_candidate(
     source: str,
     contract: ObservableBehaviorContract,
@@ -1873,6 +1923,7 @@ def rewrite_source_as_candidate(
     the name TLA+ resolves.
     """
 
+    source = _copy_variable_modules(source, inherited_modules)
     operator_arities: dict[str, int] = {}
     for inherited in inherited_modules:
         operator_arities.update(
@@ -1896,13 +1947,16 @@ def rewrite_source_as_candidate(
         # on the left and reads a variable on the right, and `record.value`
         # reads a field. Renaming either one changes the shape of the record,
         # which makes the control disagree with the source it came from.
-        # Exclude a name that a `.` precedes or a `|->` follows.
+        # Exclude a name that a `.` precedes or a `|->` follows. A subscript
+        # such as `[Next]_v` or `WF_v` still reads the variable.
         identifier = re.compile(
-            r"(?<![.\w])(?:"
+            r"(?:(?<=[\]>]_)|(?<=[WS]F_)|(?<![.\w]))(?:"
             + "|".join(re.escape(name) for name, _ in substitutions)
             + r")\b(?!\s*\|->)"
         )
-        string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
+        # A TLA+ string ends on its line, so a stray quote in a comment does
+        # not hide the code that follows it.
+        string_literal = re.compile(r'"(?:\\.|[^"\\\n])*"')
         pieces = string_literal.split(rewritten)
         literals = string_literal.findall(rewritten)
         rendered: list[str] = []
@@ -1916,21 +1970,25 @@ def rewrite_source_as_candidate(
         rewritten = _substitute_nested_instances(
             rewritten, aliases, inherited_modules
         )
+    additions = []
+    for path, name in (
+        (contract.source_init_operator_path, contract.init_operator),
+        (contract.source_next_operator_path, contract.next_operator),
+    ):
+        if path and path != [name]:
+            # The source may define this name for another behavior. Keep that
+            # definition under a reserved name, so the control can bind it.
+            if name in operator_arities:
+                rewritten = re.sub(
+                    rf"(?<![.!\w]){re.escape(name)}\b",
+                    f"TlaAgentBenchSource{name}",
+                    rewritten,
+                )
+            additions.append(f"{name} == {'!'.join(path)}")
     endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
     if not endings:
         raise ValueError("source candidate rewrite cannot find the module end")
     end = endings[-1].start()
-    additions = []
-    init_path = contract.source_init_operator_path
-    next_path = contract.source_next_operator_path
-    if init_path and init_path != [contract.init_operator]:
-        additions.append(
-            f"{contract.init_operator} == {'!'.join(init_path)}"
-        )
-    if next_path and next_path != [contract.next_operator]:
-        additions.append(
-            f"{contract.next_operator} == {'!'.join(next_path)}"
-        )
     public_aliases = dict(
         [
             *contract.source_operators.items(),
@@ -1946,8 +2004,16 @@ def rewrite_source_as_candidate(
                 f"source candidate rewrite cannot find operator {source_name}"
             )
         parameters = [f"p{index}" for index in range(1, arity + 1)]
+        # An operator parameter such as `Op(_)` keeps its arity in the head.
+        head = re.search(
+            rf"(?m)^\s*{re.escape(source_name)}\s*\(((?:[^()]|\([^()]*\))*)\)\s*==",
+            strip_comments_and_strings("\n".join([rewritten, *inherited_modules])),
+        )
+        shapes = re.findall(r"\w+\s*(\([^()]*\))?", head.group(1)) if head else []
         signature = (
-            f"{alias}({', '.join(parameters)})" if parameters else alias
+            f"{alias}({', '.join(map(str.__add__, parameters, shapes or [''] * arity))})"
+            if parameters
+            else alias
         )
         reference = (
             f"{source_name}({', '.join(parameters)})"

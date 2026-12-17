@@ -7,7 +7,11 @@ from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from ..interface import declared_interface
 from ..io import DIGEST_IGNORED_NAMES, load_model
 from ..models import DeclaredInterface, InterfaceRecord, SubmissionManifest, TaskSpec
-from ..tla.modules import STANDARD_MODULES, declared_module_name
+from ..tla.modules import (
+    STANDARD_MODULES,
+    declared_module_name,
+    strip_comments_and_strings,
+)
 from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
 from tla_toolkit.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
@@ -276,7 +280,9 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     for path in files:
         if path.suffix.lower() != ".tla":
             continue
-        module_text = path.read_text(encoding="utf-8")
+        # A comment is not an import. Community modules write "INSTANCE
+        # when ..." in a comment, and a comment can also hide a real EXTENDS.
+        module_text = strip_comments_and_strings(path.read_text(encoding="utf-8"))
         for block in EXTENDS_RE.findall(module_text):
             imported.update(name for name in re.split(r"[,\s]+", block) if name)
         imported.update(INSTANCE_RE.findall(module_text))
