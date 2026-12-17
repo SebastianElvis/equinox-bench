@@ -391,6 +391,8 @@ def score_task(
                 bound.timeout_seconds,
                 workers=workers,
                 check_deadlocks=task.source_record.check_deadlocks,
+                # One prompt requires a bound on the search level.
+                checker_access="level",
             )
             runs[configuration] = _tlc_summary(result)
             distinct_states = result.distinct_states or 0

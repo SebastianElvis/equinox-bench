@@ -4,7 +4,7 @@ import hashlib
 import shutil
 import tempfile
 from pathlib import Path, PurePosixPath
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 import yaml
 
@@ -57,6 +57,8 @@ class _Toolchain(Protocol):
         config: str | None,
         timeout: int,
         workers: int = 1,
+        *,
+        checker_access: Literal["all", "level", "none"],
         coverage: bool = False,
         simulation_seed: int | None = None,
         simulation_traces: int | None = None,
@@ -681,6 +683,7 @@ def smoke_task(
                 config_name,
                 timeout_seconds,
                 workers=workers,
+                checker_access="all",
                 coverage=True,
                 check_deadlocks=task.source_record.check_deadlocks,
             )
@@ -852,6 +855,7 @@ def diagnose_task_candidate(
                 selected_config.name,
                 timeout_seconds,
                 workers=1,
+                checker_access="all",
                 coverage=True,
                 check_deadlocks=task.source_record.check_deadlocks,
             )

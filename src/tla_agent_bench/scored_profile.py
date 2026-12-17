@@ -47,7 +47,7 @@ def scored_profile_sha256() -> str:
 
 
 def evaluator_code_sha256(repository: Path) -> str:
-    """Digest the Python code that builds and evaluates behavior graphs."""
+    """Digest the Python and Java code that builds and evaluates behavior graphs."""
 
     repository = repository.resolve()
     roots = (repository / "src/tla_toolkit", repository / "src/tla_agent_bench")
@@ -55,13 +55,13 @@ def evaluator_code_sha256(repository: Path) -> str:
         [
             path
             for root in roots
-            for path in root.rglob("*.py")
+            for pattern in ("*.py", "*.java")
+            for path in root.rglob(pattern)
             if path.is_file()
         ]
         + [
             repository / "docker/Dockerfile",
             repository / "docker/compose.yaml",
-            repository / "src/tla_toolkit/java/SanySemantics.java",
             repository / "pyproject.toml",
             repository / "scripts/build-evaluator-image",
             repository / "uv.lock",
