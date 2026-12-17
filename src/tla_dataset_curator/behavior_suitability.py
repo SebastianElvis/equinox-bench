@@ -31,10 +31,12 @@ from tla_agent_bench.task_package import (
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     load_behavior_contract,
-    rewrite_source_as_candidate,
-    source_closure_module_texts,
 )
 from tla_agent_bench.tla.modules import declared_module_name, dependency_closure
+from tla_agent_bench.tla.source_copy import (
+    copy_source_as_candidate,
+    source_closure_paths,
+)
 
 
 Digest = str
@@ -95,12 +97,10 @@ def selected_small_configuration(task: TaskSpec) -> ModelConfiguration:
 def source_control_text(package: Path, task: TaskSpec) -> str:
     """Build the exact source-derived positive-control module."""
 
-    contract = load_behavior_contract(package)
-    source = package / "upstream" / task.source_record.root
-    return rewrite_source_as_candidate(
-        source.read_text(encoding="utf-8"),
-        contract,
-        inherited_modules=source_closure_module_texts(task, package),
+    return copy_source_as_candidate(
+        package / "upstream" / task.source_record.root,
+        load_behavior_contract(package),
+        modules=source_closure_paths(task, package),
     )
 
 

@@ -17,10 +17,10 @@ from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     load_behavior_contract,
     evaluate_task_behavior,
-    source_closure_module_texts,
 )
 from tla_agent_bench.tla.controls import BehaviorControl, source_derived_control
 from tla_agent_bench.tla.probe import pinned_toolchain
+from tla_agent_bench.tla.source_copy import source_closure_paths
 
 
 EXPECTED_VERDICTS = {
@@ -73,23 +73,19 @@ def run(args: argparse.Namespace) -> int:
     for task_root in task_roots:
         task = load_model(task_root / TASK_MANIFEST, TaskSpec)
         source_path = task_root / "upstream" / task.source_record.root
-        source = source_path.read_text(encoding="utf-8")
         contract_relative = SOURCE_ADAPTER
         config_relative = BEHAVIOR_CONFIG
         contract = load_behavior_contract(task_root, task_root / contract_relative)
-        # A control is built from a rewrite of the pinned source. A source
-        # module that a thin INSTANCE wrapper hides offers no definition to
-        # rewrite, so the evaluator can build no control for it. Skip the task
-        # rather than record an undetected control, because the control is a
-        # diagnostic and never removes a task from the scored set.
-        inherited_modules: list[str] = []
+        # The copy raises an error when it cannot place every edit. Skip that
+        # task rather than record an undetected control, because the control is
+        # a diagnostic and never removes a task from the scored set.
         try:
-            inherited_modules = source_closure_module_texts(task, task_root)
+            modules = source_closure_paths(task, task_root)
             source_derived_control(
-                source,
+                source_path,
                 contract,
                 BehaviorControl.OMIT_NONSTUTTERING_BEHAVIOR,
-                inherited_modules=inherited_modules,
+                modules=modules,
             )
         except (OSError, ValueError) as exc:
             print(f"{task_root.name}: not-buildable ({exc})", flush=True)
@@ -106,10 +102,10 @@ def run(args: argparse.Namespace) -> int:
                     shutil.copytree(task_root, package)
                     candidate.mkdir()
                     generated = source_derived_control(
-                        source,
+                        source_path,
                         contract,
                         control,
-                        inherited_modules=inherited_modules,
+                        modules=modules,
                     )
                     (candidate / "Solution.tla").write_text(
                         generated.candidate, encoding="utf-8"

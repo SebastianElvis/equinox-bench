@@ -290,6 +290,7 @@ Read `docs/EVALUATION.md` for the evaluator rules.
 | `dataset/metadata.yaml` | Index task properties for selection. |
 | `src/data_analysis/` | Turn the audited records into the paper artifacts. |
 | `src/tla_toolkit/java/SanySemantics.java` | Export the SANY semantic graph of one module as JSON. |
+| `src/tla_toolkit/java/SanyPositions.java` | Export the source position of each variable and definition as JSON. The evaluator image does not hold it. |
 | `docker/` | Build the network-disabled evaluator image. |
 | `tests/fixtures/submissions/` | Store evaluator test data. |
 | `results/` | Store run and evaluation records. A fresh clone has no `results/`. |
