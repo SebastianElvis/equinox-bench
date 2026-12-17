@@ -2218,6 +2218,65 @@ def test_each_direction_starts_without_the_previous_tlc_states(
     assert toolchain.leftovers == [False, False]
 
 
+class _ModuleListingToolchain(_FakeToolchain):
+    """Record every module in the work directory and fail each TLC run."""
+
+    def __init__(self, jar: Path) -> None:
+        super().__init__(jar)
+        self.modules: set[str] = set()
+
+    def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
+        self.modules |= {path.stem for path in cwd.glob("*.tla")}
+        return super().sany(module, cwd, timeout)
+
+    def tlc(self, module: str, *_: object, **__: object) -> ProcessResult:
+        return ProcessResult(
+            command=["tlc", module], exit_code=1, duration_seconds=0.01
+        )
+
+
+def test_every_module_that_the_comparison_writes_is_reserved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Validation must reject each name on both comparison paths."""
+
+    from tla_agent_bench.evaluator.scoring import INTERFACE_MODULE
+    from tla_agent_bench.evaluator.validation import (
+        EVALUATOR_MODULE_SUFFIX,
+        EVALUATOR_MODULES,
+    )
+
+    manifest, wrapper, contract, config = _behavior_package(tmp_path)
+    jar = tmp_path / "tla2tools.jar"
+    jar.write_bytes(b"behavior test jar")
+    monkeypatch.setattr(
+        "tla_agent_bench.tla.probe.TLAPLUS_TOOLS_SHA256",
+        hashlib.sha256(b"behavior test jar").hexdigest(),
+    )
+    toolchain = _ModuleListingToolchain(jar)
+    for variables, init, step in (
+        ("state", "", ""),
+        ("state, aux", " /\\ aux = 0", " /\\ aux' = aux"),
+    ):
+        (wrapper / "Solution.tla").write_text(
+            f"---- MODULE Solution ----\nEXTENDS Naturals\nCONSTANT Node\n"
+            f"VARIABLES {variables}\n"
+            f"Zero == 0\nInit == state = Zero{init}\n"
+            f"Next == state' = 1 - state{step}\n====\n",
+            encoding="utf-8",
+        )
+        evaluate_task_behavior(
+            manifest, wrapper, contract, config, toolchain, timeout_seconds=11
+        )
+
+    written = toolchain.modules - {"Protocol"}
+    cached = {name for name in written if name.endswith(EVALUATOR_MODULE_SUFFIX)}
+    assert cached
+    assert written - cached | {INTERFACE_MODULE.removesuffix(".tla")} == (
+        EVALUATOR_MODULES
+    )
+
+
 def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
     """A constant table that the instance reaches through EXTENDS is cached.
 

@@ -16,6 +16,21 @@ from ..task_package import README, TASK_FILES, TASK_INTERFACE, TASK_MANIFEST
 from tla_toolkit.signatures import parse_signature_parameters
 from .rationale import validate_task_rationale
 
+#: Module names that the evaluator uses beside the auxiliary modules: the candidate
+#: root, the interface module, and the wrappers of the behavior comparison.
+EVALUATOR_MODULES = frozenset(
+    {
+        "Solution",
+        "CandidateInterface",
+        "BehaviorUpstreamToWrapper",
+        "BehaviorWrapperToUpstream",
+        "BehaviorUpstreamGraph",
+        "BehaviorWrapperGraph",
+    }
+)
+#: The constant cache of the comparison copies a module to a name with this suffix.
+EVALUATOR_MODULE_SUFFIX = "TlaAgentBenchCache"
+
 MODULE_RE = re.compile(r"^-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}", re.MULTILINE)
 EXTENDS_RE = re.compile(r"^[ \t]*EXTENDS[ \t]+([A-Za-z0-9_, \t]+)$", re.MULTILINE)
 INSTANCE_RE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
@@ -263,6 +278,15 @@ def validate_submission(task_root: Path, submission_root: Path) -> SubmissionMan
     if standard_collisions:
         raise ValidationFailure(
             "an auxiliary module collides with a reserved module"
+        )
+    # A collision with one of these names can end as an evaluator error, not as
+    # a candidate failure.
+    if any(
+        name in EVALUATOR_MODULES or name.endswith(EVALUATOR_MODULE_SUFFIX)
+        for name in helper_modules
+    ):
+        raise ValidationFailure(
+            "an auxiliary module collides with an evaluator module"
         )
     # The TLA+ standard library is always permitted. It carries no protocol
     # content, so an import of it cannot expose the source. A

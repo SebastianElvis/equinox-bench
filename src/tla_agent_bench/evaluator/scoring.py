@@ -151,7 +151,10 @@ def _candidate_contract_errors(
     constant. Such a module can pass a use-site SANY check but cannot share the
     finite behavior configuration with the source module. A name in
     `bound_constants` is an exception. The configuration binds it, and the
-    wrapper binds it whether the candidate declares it or defines it.
+    wrapper binds it whether the candidate declares it or defines it. Each
+    observable variable of the interface must also be a state variable of the
+    candidate. A definition with that name passes SANY, but the behavior
+    comparison needs the variable.
     """
 
     expected_constants = set(
@@ -167,6 +170,9 @@ def _candidate_contract_errors(
         candidate_constants - expected_constants - set(bound_constants or ())
     )
     operator_constants = sorted(required_operators & candidate_constants)
+    non_variable_observables = sorted(
+        set(interface.variables) - set(module.variables)
+    )
     errors: list[str] = []
     if missing_constants:
         errors.append(
@@ -178,6 +184,11 @@ def _candidate_contract_errors(
         errors.append(
             "required operators declared as constants: "
             + ", ".join(operator_constants)
+        )
+    if non_variable_observables:
+        errors.append(
+            "observable variables not declared as variables: "
+            + ", ".join(non_variable_observables)
         )
     return errors
 

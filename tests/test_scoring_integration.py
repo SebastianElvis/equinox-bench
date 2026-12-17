@@ -92,6 +92,31 @@ def test_candidate_interface_sany_rejects_comment_only_required_name(
     assert "Semantic errors:" in result.stdout + result.stderr
 
 
+def test_observable_defined_as_an_operator_fails_the_package(
+    tmp_path: Path,
+) -> None:
+    """An observable must be a state variable; a definition passes SANY only.
+
+    Before G1 checked this, the comparison raised a Python error for the
+    missing variable, and the run recorded an evaluator error.
+    """
+
+    submission = _candidate(
+        tmp_path,
+        "operator-observable",
+        ("VARIABLES V1,\n          V2,\n          V3", "VARIABLES V1,\n          W2,\n          V3\nV2 == W2"),
+        ("_<<V1, V2, V3>>", "_<<V1, W2, V3>>"),
+    )
+    result = score_task(TASK, submission, _toolchain())
+
+    package = result.checks[0]
+    assert result.infrastructure_error is None
+    assert package.verdict == "fail"
+    assert package.diagnostics["contract_errors"] == [
+        "observable variables not declared as variables: V2"
+    ]
+
+
 def test_candidate_interface_sany_rejects_wrong_action_arity(
     tmp_path: Path,
 ) -> None:
