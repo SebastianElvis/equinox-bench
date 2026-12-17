@@ -1,5 +1,5 @@
 config_scope_operators:
-  NatOverride: 0 .. MaxNat
+  O1: 0 .. MaxNat
 source_variables:
   num: V3
   flag: V1
@@ -10,4 +10,4 @@ source_variables:
 source_operators:
   NatOverride: O1
 exported_operator_substitutions:
-  Nat: NatOverride
+  Nat: O1

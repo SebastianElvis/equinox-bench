@@ -3,15 +3,15 @@ config_scope_extends:
 - FiniteSets
 - Sequences
 config_scope_operators:
-  const_1615720459299211000: '{"r1","r2"}'
-  const_1615720459299212000: '{"l1","l2"}'
-  const_1615720459299213000: '{4,5}'
-  const_1615720459299214000: '{1,2,3,4,5,6,7,8}'
+  O1: '{"r1","r2"}'
+  O2: '{"l1","l2"}'
+  O3: '{4,5}'
+  O4: '{1,2,3,4,5,6,7,8}'
 exported_constant_substitutions:
-  Bridge: const_1615720459299213000
-  CarsLeft: const_1615720459299212000
-  CarsRight: const_1615720459299211000
-  Positions: const_1615720459299214000
+  Bridge: O3
+  CarsLeft: O2
+  CarsRight: O1
+  Positions: O4
 source_variables:
   Location: V1
   WaitingBeforeBridge: V2

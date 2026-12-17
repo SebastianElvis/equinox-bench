@@ -846,6 +846,13 @@ curator-written files for that comparison:
 - `hidden-eval-data/behavior.cfg` bounds the comparison to a finite
   model.
 
+The public configuration names only public aliases. A configuration scope
+operator takes its `source_operators` alias. The curator writes the alias into
+the adapter, `behavior.cfg`, and `task-input/configurations/small.cfg`.
+Prompt validation rejects a private source name in the public configuration.
+A name on the left side of `=` or `<-` is a public constant, so the check
+allows it.
+
 `tla/behavior.py::evaluate_task_behavior` reads both files and reports one
 verdict per direction. `source_behavior_in_candidate` answers the
 required-behavior check. `candidate_behavior_in_source` answers the

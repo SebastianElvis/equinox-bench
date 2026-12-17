@@ -45,25 +45,27 @@ def test_ringmaster_records_inherited_definitions_as_operator_overrides() -> Non
     # wrapper bounds `Nat` and `LogIndex` exactly as the source configuration
     # does.
     assert contract.config_scope_operators == {
-        "MCLogIndex": "1..MaxLog",
-        "MCNat": "0..MaxNat",
+        "O2": "1..MaxLog",
+        "O3": "0..MaxNat",
     }
     assert contract.exported_operator_substitutions == {
-        "LogIndex": "MCLogIndex",
-        "Nat": "MCNat",
+        "LogIndex": "O2",
+        "Nat": "O3",
     }
     mc_source = (SOURCE_DIR / "MCCheckpointCoordination.tla").read_text(
         encoding="utf-8"
     )
+    # Each scope operator copies one source definition under its public alias.
+    source_names = {alias: name for name, alias in contract.source_operators.items()}
     for name, expression in contract.config_scope_operators.items():
-        assert f"{name} == {expression}" in mc_source
+        assert f"{source_names[name]} == {expression}" in mc_source
 
 
 def test_ringmaster_wrapper_binds_each_module_the_way_it_declares() -> None:
     contract = _contract()
     # Both modules reach `Nat` and `LogIndex` through EXTENDS, so SANY reports
     # each as a definition of the module that instantiates it.
-    inherited = frozenset({"Nat", "LogIndex", "MCNat", "MCLogIndex"})
+    inherited = frozenset({"Nat", "LogIndex", "O3", "O2"})
     module_names = {
         "MCCheckpointCoordination": ModuleNames(
             constants=frozenset({"Majority", "MaxLog", "MaxNat", "Node"}),
@@ -112,5 +114,5 @@ def test_ringmaster_wrapper_binds_each_module_the_way_it_declares() -> None:
         assert f"{name} <- [Solution] BehaviorOverride_{name}" not in config
         assert f"BehaviorOverride_{name} = {name}" in config
     for module in ("MCCheckpointCoordination", "Solution"):
-        assert f"Nat <- [{module}] MCNat" in config
-        assert f"LogIndex <- [{module}] MCLogIndex" in config
+        assert f"Nat <- [{module}] O3" in config
+        assert f"LogIndex <- [{module}] O2" in config

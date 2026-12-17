@@ -2,22 +2,22 @@ config_scope_extends:
 - FiniteSetsExt
 - SequencesExt
 config_scope_operators:
-  MaxExtend: '3'
-  MCTerms: 2..4
-  MCServers: '{NodeOne, NodeTwo, NodeThree}'
-  MCStartTerm: Min(MCTerms)
-  MCSeq: BoundedSeq(S, MaxExtend)
-  MCTypeOK: V1 \in [Servers -> BoundedSeq(Terms, 4 + MaxExtend)]
+  O6: '3'
+  O4: 2..4
+  O2: '{NodeOne, NodeTwo, NodeThree}'
+  O3: Min(O4)
+  O1: BoundedSeq(S, O6)
+  O5: V1 \in [Servers -> BoundedSeq(Terms, 4 + O6)]
 config_scope_operator_parameters:
-  MCSeq:
+  O1:
   - S
 config_scope_substitutions:
-  Servers: MCServers
-  StartTerm: MCStartTerm
-  Terms: MCTerms
+  Servers: O2
+  StartTerm: O3
+  Terms: O4
 exported_operator_substitutions:
-  Seq: MCSeq
-  TypeOK: MCTypeOK
+  Seq: O1
+  TypeOK: O5
 source_variables:
   cLogs: V1
 source_operators:

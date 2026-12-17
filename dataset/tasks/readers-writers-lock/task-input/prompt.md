@@ -2,7 +2,7 @@
 
 ## Model
 
-Model a fair readers–writers coordinator for `NumActors` positive-numbered
+Model a fair coordinator for shared and exclusive access by `NumActors` positive-numbered
 actors. Multiple actors may read concurrently, at most one may write, and
 reader and writer requests share one first-in-first-out queue.
 
@@ -54,6 +54,8 @@ The type invariant checks active sets and request records. The safety property
 prohibits readers and writers from being active together and permits at most
 one writer. The liveness property requires every actor infinitely often to be
 reading, writing, not reading, and not writing.
+
+`O1` is the configured actor count, 3.
 
 ## Observable Interface
 

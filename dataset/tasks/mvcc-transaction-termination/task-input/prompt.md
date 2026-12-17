@@ -7,7 +7,8 @@ snapshot visibility, write conflicts, deadlock detection, commit, and abort.
 Each transaction receives an increasing logical identifier when it starts.
 
 The exact finite wrapper uses objects `x` and `y`; transactions `T0`, `T1`,
-and `T2`; and values `V0`, `V1`, and `V2`. `T0` is the initially committed
+and `T2`; and values `V0`, `V1`, and `V2`. These three value names are model values,
+not the variables `V1` and `V2`. `T0` is the initially committed
 transaction and `V0` is the initial value.
 
 ## State

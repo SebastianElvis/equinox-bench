@@ -2,11 +2,11 @@ config_scope_extends:
 - FiniteSets
 - Integers
 config_scope_operators:
-  FiniteSlots: 1..MaxSlot
-  FiniteThetas: 1..MaxTheta
+  O1: 1..MaxSlot
+  O2: 1..MaxTheta
 exported_operator_substitutions:
-  Slots: FiniteSlots
-  Thetas: FiniteThetas
+  Slots: O1
+  Thetas: O2
 source_variables:
   proposals: V4
   committed: V1

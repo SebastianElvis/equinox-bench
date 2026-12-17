@@ -10,7 +10,9 @@ import yaml
 
 from tla_agent_bench.models import InterfaceRecord
 from tla_agent_bench.task_package import (
+    BEHAVIOR_CONFIG,
     SOURCE_ADAPTER,
+    TASK_CONFIGURATIONS,
     TASK_INTERFACE,
     TASK_PROMPT,
 )
@@ -32,6 +34,13 @@ INTERFACE_FIELDS = (
 )
 PUBLIC_BEHAVIOR_NAMES = frozenset({"Init", "Next", "Spec"})
 TLA_IDENTIFIER = re.compile(r"\b[A-Za-z][A-Za-z0-9_]*\b")
+CONFIG_BINDING_TARGETS = (
+    "config_scope_substitutions",
+    "exported_operator_substitutions",
+    "exported_constant_substitutions",
+)
+CONFIG_BOUND_NAME = re.compile(r"\b([A-Za-z][A-Za-z0-9_]*)\s*(?:<-|=)")
+PUBLIC_CONFIG = TASK_CONFIGURATIONS / "small.cfg"
 
 
 def _signature_alias(value: str, alias: str) -> tuple[str, str]:
@@ -317,6 +326,69 @@ def _source_name_leak_count(
     return count
 
 
+def alias_config_scope(task_root: Path, contract: dict) -> dict:
+    """Name each wrapper-owned configuration operator by its public alias.
+
+    The finite configuration is public input, so it names only public names.
+    A scope operator copies a source definition, so it takes the alias of that
+    definition. The wrapper owns the name, so the source module is unchanged.
+    """
+
+    scope = dict(contract.get("config_scope_operators") or {})
+    aliases = {
+        name: alias
+        for name, alias in dict(contract.get("source_operators") or {}).items()
+        if name in scope and name != alias
+    }
+    if not aliases:
+        return contract
+    if set(aliases.values()) & (scope.keys() - aliases.keys()):
+        raise ValueError("a public alias already names a config scope operator")
+    pattern = re.compile(
+        r"\b(?:" + "|".join(map(re.escape, sorted(aliases, key=len, reverse=True))) + r")\b"
+    )
+
+    def rename(text: str) -> str:
+        return pattern.sub(lambda match: aliases[match.group(0)], text)
+
+    contract["config_scope_operators"] = {
+        aliases.get(name, name): rename(value) for name, value in scope.items()
+    }
+    for field in (*CONFIG_BINDING_TARGETS, "config_scope_operator_parameters"):
+        bindings = dict(contract.get(field) or {})
+        if bindings:
+            contract[field] = {
+                aliases.get(name, name): aliases.get(value, value)
+                if isinstance(value, str)
+                else value
+                for name, value in bindings.items()
+            }
+    for path in (task_root / BEHAVIOR_CONFIG, task_root / PUBLIC_CONFIG):
+        if path.is_file():
+            path.write_text(rename(path.read_text(encoding="utf-8")), encoding="utf-8")
+    return contract
+
+
+def _config_leak_count(task_root: Path, contract: dict) -> int:
+    """Count private source names that the public configuration uses.
+
+    A name that the configuration assigns a value to is public, because the
+    candidate must declare or define that exact name.
+    """
+
+    path = task_root / PUBLIC_CONFIG
+    if not path.is_file():
+        return 0
+    text = re.sub(r"\\\*.*", "", path.read_text(encoding="utf-8"))
+    private = {
+        name
+        for field in ("source_variables", "source_actions", "source_operators")
+        for name, alias in dict(contract.get(field) or {}).items()
+        if name != alias
+    } - set(CONFIG_BOUND_NAME.findall(text))
+    return sum(name in private for name in TLA_IDENTIFIER.findall(text))
+
+
 def _validate_behavior_entry_points(interface: dict, contract: dict) -> None:
     """Require the public interface to expose candidate behavior operators."""
 
@@ -371,6 +443,12 @@ def validate_public_prompt_interface(
             "invalid public interface: the prompt contains "
             f"{leak_count} private alias occurrence(s) in code spans"
         )
+    config_leak_count = _config_leak_count(task_root, contract)
+    if config_leak_count:
+        raise ValueError(
+            "invalid public interface: the public configuration contains "
+            f"{config_leak_count} private source name occurrence(s)"
+        )
     source_leak_count = _source_name_leak_count(prompt, interface, source_names)
     if source_leak_count:
         raise ValueError(
@@ -408,6 +486,10 @@ def repair(task_root: Path) -> dict[str, dict[str, str]]:
     prompt = _synchronize_observable_section(prompt, interface)
     if prompt != old_prompt:
         prompt_path.write_text(prompt, encoding="utf-8")
+    contract_path.write_text(
+        yaml.safe_dump(alias_config_scope(task_root, contract), sort_keys=False),
+        encoding="utf-8",
+    )
     validate_public_prompt_interface(task_root)
     return aliases
 
@@ -487,6 +569,7 @@ def anonymize(task_root: Path) -> dict[str, dict[str, str]]:
     contract["source_variables"] = source_variables
     contract["source_actions"] = action_aliases
     contract["source_operators"] = operator_aliases
+    contract = alias_config_scope(task_root, contract)
     contract_path.write_text(
         yaml.safe_dump(contract, sort_keys=False, width=100),
         encoding="utf-8",

@@ -10,6 +10,12 @@ source_record:
   documents:
   - tla/README.md
   - README.md
+  tlc:
+    check_deadlocks: false
+    record:
+      path: tla/MCSPQueue.cfg
+      line_start: 20
+      line_end: 20
   license:
     identifier: MIT
     url: https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/LICENSE

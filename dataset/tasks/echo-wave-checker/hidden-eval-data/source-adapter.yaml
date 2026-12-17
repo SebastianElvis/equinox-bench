@@ -1,13 +1,13 @@
 nullary_operator_overrides:
   NoNode: NoNode
 config_scope_operators:
-  N1: '{"a", "b", "c"}'
-  I1: 'CHOOSE n \in N1 : TRUE'
-  R1: '[edge \in (N1 \X N1) |-> IF edge[1] = edge[2] THEN FALSE ELSE TRUE]'
+  O2: '{"a", "b", "c"}'
+  O1: 'CHOOSE n \in O2 : TRUE'
+  O3: '[edge \in (O2 \X O2) |-> IF edge[1] = edge[2] THEN FALSE ELSE TRUE]'
 config_scope_substitutions:
-  Node: N1
-  initiator: I1
-  R: R1
+  Node: O2
+  initiator: O1
+  R: O3
 source_variables:
   children: V1
   inbox: V2

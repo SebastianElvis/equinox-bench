@@ -1,6 +1,10 @@
 nullary_operator_overrides:
   NoCheckpointLease: NoCheckpointLease
   NoNode: NoNode
+source_state_constraint: StateConstraint
+wrapper_state_constraint: O5
+source_symmetry_operator: NodeSymmetry
+wrapper_symmetry_operator: O4
 source_variables:
   CanTakeCheckpoint: V1
   CurrentLease: V2
@@ -20,8 +24,8 @@ source_operators:
   NodeSymmetry: O4
   StateConstraint: O5
 config_scope_operators:
-  MCLogIndex: 1..MaxLog
-  MCNat: 0..MaxNat
+  O2: 1..MaxLog
+  O3: 0..MaxNat
 exported_operator_substitutions:
-  LogIndex: MCLogIndex
-  Nat: MCNat
+  LogIndex: O2
+  Nat: O3

@@ -3,8 +3,8 @@
 ## Model
 
 Model two concurrent transactions over two resource managers. Each
-transaction manager uses two-phase commit for atomicity. Resource managers use
-strict locking behavior to produce serializable committed histories. Messages
+transaction manager asks every resource manager for a vote and then decides.
+Resource managers vote on each transaction and apply committed updates. Messages
 are stored in a shared set: they are not lost, but their handling order is
 nondeterministic.
 
@@ -104,8 +104,8 @@ terminal action.
 
 ## Faults
 
-There are no crashes or lost messages. The transaction manager's timeout
-branch resolves lock deadlock by aborting.
+There are no crashes or lost messages. A transaction manager can time out
+and abort.
 
 ## Fairness
 

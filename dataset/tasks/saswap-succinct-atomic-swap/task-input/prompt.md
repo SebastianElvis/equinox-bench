@@ -2,7 +2,7 @@
 
 ## Model
 
-Specify a succinct atomic swap between Alice and Bob. Alice starts with asset
+Specify a two-party atomic swap between Alice and Bob. Alice starts with asset
 A and Bob starts with asset B. One side uses a UTXO-style transaction graph.
 The other side does not need a transaction timelock feature.
 

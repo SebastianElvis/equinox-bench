@@ -1,14 +1,14 @@
 config_scope_operators:
-  NoPrntVal: '"noprnt_OF_PROC"'
-  ProcVal: '{ "p1_OF_PROC", "p2_OF_PROC", "p3_OF_PROC" }'
-  nbrsVal: '{ <<"p1_OF_PROC", "p2_OF_PROC">>, <<"p2_OF_PROC", "p1_OF_PROC">>, <<"p2_OF_PROC",
+  O2: '"noprnt_OF_PROC"'
+  O5: '{ "p1_OF_PROC", "p2_OF_PROC", "p3_OF_PROC" }'
+  O11: '{ <<"p1_OF_PROC", "p2_OF_PROC">>, <<"p2_OF_PROC", "p1_OF_PROC">>, <<"p2_OF_PROC",
     "p3_OF_PROC">>, <<"p3_OF_PROC", "p2_OF_PROC">> }'
-  rootVal: '"p1_OF_PROC"'
+  O12: '"p1_OF_PROC"'
 config_scope_substitutions:
-  NoPrnt: NoPrntVal
-  Proc: ProcVal
-  nbrs: nbrsVal
-  root: rootVal
+  NoPrnt: O2
+  Proc: O5
+  nbrs: O11
+  root: O12
 source_variables:
   prnt: V2
   rpt: V3

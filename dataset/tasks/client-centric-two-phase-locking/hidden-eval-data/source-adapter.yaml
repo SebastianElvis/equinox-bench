@@ -10,11 +10,11 @@ config_scope_extends:
 - FiniteSets
 - Sequences
 config_scope_operators:
-  mc_resources: '{r1,r2}'
-  mc_transactions: '{t1,t2}'
+  O2: '{r1,r2}'
+  O4: '{t1,t2}'
 exported_constant_substitutions:
-  resources: mc_resources
-  transactions: mc_transactions
+  resources: O2
+  transactions: O4
 source_variables:
   msgs: V4
   operations: V5

@@ -7,17 +7,17 @@ constants:
 nullary_operator_overrides:
   None: None
 config_scope_operators:
-  MCAcceptor: '{a1}'
-  MCBallot: 0..1
-  MCMaxBallot: '1'
-  MCQuorum: '{{a1}}'
-  MCValue: '{v1}'
+  O7: '{a1}'
+  O8: 0..1
+  O13: '1'
+  O14: '{{a1}}'
+  O16: '{v1}'
 exported_operator_substitutions:
-  Ballot: MCBallot
+  Ballot: O8
 exported_constant_substitutions:
-  Acceptor: MCAcceptor
-  Quorum: MCQuorum
-  Value: MCValue
+  Acceptor: O7
+  Quorum: O14
+  Value: O16
 source_variables:
   maxBal: V1
   maxVBal: V2

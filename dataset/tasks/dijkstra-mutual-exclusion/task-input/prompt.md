@@ -69,6 +69,10 @@ property is deliberately false because the algorithm can starve one process.
 For the scored behavior, deadlock freedom requires that if a process is in its
 entry protocol, some process eventually reaches "cs".
 
+`O1` is the set `{p1, p2, p3}`, the configured value of `Proc`.
+`O2` is the mutual-exclusion property. `O3` is the deadlock-freedom property.
+`O4` is the scored behavior.
+
 ## Observable Interface
 
 Expose exactly these required names and signatures.

@@ -28,12 +28,12 @@ TASK = ROOT / "dataset/tasks/ccf-abstract-consensus"
 
 # Each expression is the exact right side of the named MCabs operator.
 SCOPE_OPERATORS = {
-    "MaxExtend": "3",
-    "MCTerms": "2..4",
-    "MCServers": "{NodeOne, NodeTwo, NodeThree}",
-    "MCStartTerm": "Min(MCTerms)",
-    "MCSeq": "BoundedSeq(S, MaxExtend)",
-    "MCTypeOK": "V1 \\in [Servers -> BoundedSeq(Terms, 4 + MaxExtend)]",
+    "O6": "3",
+    "O4": "2..4",
+    "O2": "{NodeOne, NodeTwo, NodeThree}",
+    "O3": "Min(O4)",
+    "O1": "BoundedSeq(S, O6)",
+    "O5": "V1 \\in [Servers -> BoundedSeq(Terms, 4 + O6)]",
 }
 
 
@@ -52,15 +52,15 @@ def test_contract_copies_the_source_finite_scope() -> None:
     assert contract.config_scope_operators == SCOPE_OPERATORS
     # TLA+ needs a definition before its use, so the order matters.
     assert list(contract.config_scope_operators) == list(SCOPE_OPERATORS)
-    assert contract.config_scope_operator_parameters == {"MCSeq": ["S"]}
+    assert contract.config_scope_operator_parameters == {"O1": ["S"]}
     assert contract.config_scope_substitutions == {
-        "Servers": "MCServers",
-        "StartTerm": "MCStartTerm",
-        "Terms": "MCTerms",
+        "Servers": "O2",
+        "StartTerm": "O3",
+        "Terms": "O4",
     }
     assert contract.exported_operator_substitutions == {
-        "Seq": "MCSeq",
-        "TypeOK": "MCTypeOK",
+        "Seq": "O1",
+        "TypeOK": "O5",
     }
 
 
@@ -76,10 +76,10 @@ def test_wrapper_defines_every_name_the_finite_config_binds() -> None:
     assert "EXTENDS TLC, Naturals, FiniteSetsExt, SequencesExt" in wrapper
     for name in ("NodeOne", "NodeTwo", "NodeThree", "Servers", "StartTerm", "Terms"):
         assert re.search(rf"CONSTANTS .*\b{name}\b", wrapper)
-    assert "MaxExtend == 3" in wrapper
-    assert "MCSeq(S) == BoundedSeq(S, MaxExtend)" in wrapper
+    assert "O6 == 3" in wrapper
+    assert "O1(S) == BoundedSeq(S, O6)" in wrapper
     assert (
-        "MCTypeOK == V1 \\in [Servers -> BoundedSeq(Terms, 4 + MaxExtend)]"
+        "O5 == V1 \\in [Servers -> BoundedSeq(Terms, 4 + O6)]"
         in wrapper
     )
     # The wrapper reads the observable variable under its public alias.
@@ -96,14 +96,14 @@ def test_config_qualifies_both_operator_overrides() -> None:
         config_scope_substitutions=contract.config_scope_substitutions,
     )
 
-    for name, target in (("Seq", "MCSeq"), ("TypeOK", "MCTypeOK")):
+    for name, target in (("Seq", "O1"), ("TypeOK", "O5")):
         assert f"{name} <- [MCabs] {target}" in rendered
         assert f"{name} <- [Solution] {target}" in rendered
         assert not re.search(rf"(?m)^\s*{name} <- {target}\s*$", rendered)
     # A constant binding stays unqualified. TLC resolves it in the wrapper.
     for name, target in (
-        ("Servers", "MCServers"),
-        ("Terms", "MCTerms"),
-        ("StartTerm", "MCStartTerm"),
+        ("Servers", "O2"),
+        ("Terms", "O4"),
+        ("StartTerm", "O3"),
     ):
         assert re.search(rf"(?m)^\s*{name} <- {target}\s*$", rendered)
