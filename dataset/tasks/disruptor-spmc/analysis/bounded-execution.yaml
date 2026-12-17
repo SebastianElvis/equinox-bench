@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 7b543c16b7940291421e2f1fb74e8acc00d8905f9208fbef95ad73d97d852c4b
+  source_record_sha256: 2891e7c49f883568b83d596c0ad928a755e8c96ce7ffc0bc8e8e3d3347dac13d
   interface_sha256: cc040b193fab0357bfc363e894db1e7a6c91bcfc025b2d5c1b252042c4dcfc54
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: Disruptor_SPMC.tla
   passed: true
@@ -19,9 +19,9 @@ executions:
   states_found: 28049
   distinct_states: 8496
   action_counts:
-    BeginRead: 11127
-    BeginWrite: 2897
-    EndRead: 11127
-    EndWrite: 2897
     Init: 1
+    BeginWrite: 2897
+    EndWrite: 2897
+    BeginRead: 11127
+    EndRead: 11127
 interface_result: passed

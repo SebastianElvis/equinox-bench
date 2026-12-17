@@ -10,6 +10,12 @@ source_record:
   documents:
   - README.md
   - cmd/unbounded-storage/README.md
+  tlc:
+    check_deadlocks: false
+    record:
+      path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+      line_start: 26
+      line_end: 26
   license:
     identifier: MIT
     url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE

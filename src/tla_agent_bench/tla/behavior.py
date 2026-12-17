@@ -12,6 +12,7 @@ from pydantic import Field, StrictInt, model_validator
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from .modules import (
+    declared_module_name,
     dependency_closure,
     extends_references,
     module_references,
@@ -335,36 +336,30 @@ def _matching_exported_operator_modules(
     module_names: Mapping[str, ModuleNames] | None,
     reference_module: str | None,
 ) -> list[str]:
-    """Keep overrides on definitions that match the source definition.
+    """Keep overrides on definitions that match the source arity.
 
-    A candidate can use the same private name with a different meaning. Its
-    definition is not the exported source operator that the finite config
-    overrides. The definition origin and arity identify inherited operators
-    without using source text similarity.
+    The public configuration binds the name, so it also overrides a candidate
+    definition of the same arity during execution. The comparison does the
+    same. A definition of another arity is a private name with a different
+    meaning, and the override skips it.
     """
 
     if module_names is None or reference_module is None:
         return _overridden_modules(
             operator_name, modules, module_names, any_arity=True
         )
-    reference = {
-        (origin, arity)
-        for name, origin, arity in module_names.get(
-            reference_module, ModuleNames()
-        ).definition_identities
-        if name == operator_name
-    }
-    return [
-        module
-        for module in modules
-        if reference.intersection(
-            (origin, arity)
-            for name, origin, arity in module_names.get(
+
+    def arities(module: str) -> set[int]:
+        return {
+            arity
+            for name, _, arity in module_names.get(
                 module, ModuleNames()
             ).definition_identities
             if name == operator_name
-        )
-    ]
+        }
+
+    reference = arities(reference_module)
+    return [module for module in modules if reference & arities(module)]
 
 
 class ModuleScopedOperatorOverride(StrictModel):
@@ -1857,6 +1852,61 @@ def _substitute_nested_instances(
     return module_text
 
 
+_EXTENDS_STATEMENT = re.compile(
+    r"\bEXTENDS\s+[A-Za-z]\w*(?:\s*,\s*[A-Za-z]\w*)*"
+)
+
+
+def _copy_variable_modules(
+    source: str, inherited_modules: Sequence[str]
+) -> str:
+    """Copy each extended source module that declares a variable into the root.
+
+    EXTENDS adds a module's declarations as if the root wrote them. The
+    rewriter renames a variable only in the root text, so it copies such a
+    module first. Other modules stay extended, so TLC keeps their overrides.
+    """
+
+    modules = {declared_module_name(text): text for text in inherited_modules}
+    copied: set[str] = set()
+
+    def declares_variables(name: str) -> bool:
+        text = modules.get(name)
+        return text is not None and (
+            re.search(r"\bVARIABLES?\b", strip_comments_and_strings(text))
+            is not None
+            or any(declares_variables(base) for base in extends_references(text))
+        )
+
+    def expand(text: str) -> tuple[int, int, list[str], str]:
+        stripped = strip_comments_and_strings(text)
+        start = re.search(r"-{4,}\s*MODULE\s+\w+\s*-{4,}", stripped).end()
+        end = list(re.finditer(r"(?m)^={4,}\s*$", stripped))[-1].start()
+        statement = _EXTENDS_STATEMENT.search(stripped, start, end)
+        if statement is None:
+            return start, end, [], text[start:end]
+        kept: list[str] = []
+        bodies: list[str] = []
+        for name in re.findall(r"[A-Za-z]\w*", statement.group(0))[1:]:
+            if not declares_variables(name):
+                kept.append(name)
+            elif name not in copied:
+                copied.add(name)
+                _, _, inherited, body = expand(modules[name])
+                kept.extend(inherited)
+                bodies.append(body)
+        body = "".join(
+            [text[start : statement.start()], *bodies, text[statement.end() : end]]
+        )
+        return start, end, kept, body
+
+    start, end, kept, body = expand(source)
+    if not copied:
+        return source
+    extends = f"\nEXTENDS {', '.join(dict.fromkeys(kept))}" if kept else ""
+    return source[:start] + extends + body + source[end:]
+
+
 def rewrite_source_as_candidate(
     source: str,
     contract: ObservableBehaviorContract,
@@ -1873,6 +1923,7 @@ def rewrite_source_as_candidate(
     the name TLA+ resolves.
     """
 
+    source = _copy_variable_modules(source, inherited_modules)
     operator_arities: dict[str, int] = {}
     for inherited in inherited_modules:
         operator_arities.update(
@@ -1896,19 +1947,30 @@ def rewrite_source_as_candidate(
         # on the left and reads a variable on the right, and `record.value`
         # reads a field. Renaming either one changes the shape of the record,
         # which makes the control disagree with the source it came from.
-        # Exclude a name that a `.` precedes or a `|->` follows.
+        # Exclude a name that one `.` precedes, or a label that `[` or `,`
+        # opens and `|->` closes. `1..v`, `DOMAIN v |->`, `[Next]_v`, and
+        # `WF_v` still read the variable.
         identifier = re.compile(
-            r"(?<![.\w])(?:"
+            r"(?:(?<=[\]>]_)|(?<=[WS]F_)|(?<!\w)(?<!(?<!\.)\.))(?:"
             + "|".join(re.escape(name) for name, _ in substitutions)
-            + r")\b(?!\s*\|->)"
+            + r")\b"
         )
-        string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
+        def rename(match: re.Match[str]) -> str:
+            text, start, end = match.string, match.start(), match.end()
+            opener = text[max(0, start - 4000) : start].rstrip()[-1:]
+            if opener in ("[", ",") and re.match(r"\s*\|->", text[end:]):
+                return match.group(0)
+            return aliases[match.group(0)]
+
+        # A TLA+ string ends on its line, so a stray quote in a comment does
+        # not hide the code that follows it.
+        string_literal = re.compile(r'"(?:\\.|[^"\\\n])*"')
         pieces = string_literal.split(rewritten)
         literals = string_literal.findall(rewritten)
         rendered: list[str] = []
         for index, piece in enumerate(pieces):
             rendered.append(
-                identifier.sub(lambda match: aliases[match.group(0)], piece)
+                identifier.sub(rename, piece)
             )
             if index < len(literals):
                 rendered.append(literals[index])
@@ -1916,21 +1978,25 @@ def rewrite_source_as_candidate(
         rewritten = _substitute_nested_instances(
             rewritten, aliases, inherited_modules
         )
+    additions = []
+    for path, name in (
+        (contract.source_init_operator_path, contract.init_operator),
+        (contract.source_next_operator_path, contract.next_operator),
+    ):
+        if path and path != [name]:
+            # The source may define this name for another behavior. Keep that
+            # definition under a reserved name, so the control can bind it.
+            if name in operator_arities:
+                rewritten = re.sub(
+                    rf"(?<![.!\w]){re.escape(name)}\b",
+                    f"TlaAgentBenchSource{name}",
+                    rewritten,
+                )
+            additions.append(f"{name} == {'!'.join(path)}")
     endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
     if not endings:
         raise ValueError("source candidate rewrite cannot find the module end")
     end = endings[-1].start()
-    additions = []
-    init_path = contract.source_init_operator_path
-    next_path = contract.source_next_operator_path
-    if init_path and init_path != [contract.init_operator]:
-        additions.append(
-            f"{contract.init_operator} == {'!'.join(init_path)}"
-        )
-    if next_path and next_path != [contract.next_operator]:
-        additions.append(
-            f"{contract.next_operator} == {'!'.join(next_path)}"
-        )
     public_aliases = dict(
         [
             *contract.source_operators.items(),
@@ -1946,8 +2012,16 @@ def rewrite_source_as_candidate(
                 f"source candidate rewrite cannot find operator {source_name}"
             )
         parameters = [f"p{index}" for index in range(1, arity + 1)]
+        # An operator parameter such as `Op(_)` keeps its arity in the head.
+        head = re.search(
+            rf"(?m)^\s*{re.escape(source_name)}\s*\(((?:[^()]|\([^()]*\))*)\)\s*==",
+            strip_comments_and_strings("\n".join([rewritten, *inherited_modules])),
+        )
+        shapes = re.findall(r"\w+\s*(\([^()]*\))?", head.group(1)) if head else []
         signature = (
-            f"{alias}({', '.join(parameters)})" if parameters else alias
+            f"{alias}({', '.join(map(str.__add__, parameters, shapes or [''] * arity))})"
+            if parameters
+            else alias
         )
         reference = (
             f"{source_name}({', '.join(parameters)})"
@@ -2427,6 +2501,108 @@ def render_graph_config(
     return "\n".join(lines) + "\n"
 
 
+_CACHE = "TlaAgentBenchCache"
+
+
+def _cache_constant_definitions(work: Path, wrapper: Path, config: Path) -> None:
+    """Make TLC evaluate each constant definition of an instance only once.
+
+    TLC evaluates a constant definition once in the root module and in each
+    module that the root extends. Through INSTANCE, TLC evaluates it at each
+    use, so one comparison ran far slower than a direct run. A renamed copy of
+    each instantiated module computes the values once at the wrapper root. A
+    module-scoped override then gives each value to the original module.
+    """
+
+    files = {path.stem: path for path in work.glob("*.tla")}
+    extends = {
+        name: extends_references(path.read_text(encoding="utf-8")) & files.keys()
+        for name, path in files.items()
+    }
+
+    def reach(name: str) -> set[str]:
+        found = {name}
+        for base in extends.get(name, ()):
+            found |= reach(base)
+        return found
+
+    text = wrapper.read_text(encoding="utf-8")
+    settings = config.read_text(encoding="utf-8")
+    # TLC refuses a name on both sides of `<-`, so skip any configured name.
+    bound = set(re.findall(r"\w+", strip_comments(settings)))
+    definitions: list[str] = []
+    overrides: dict[tuple[str, str], str] = {}
+    for alias, module, substitutions in re.findall(
+        r"(?ms)^(\w+) == INSTANCE (\w+)\b(.*?)(?=\n\s*\n|\n====)", text
+    ):
+        if module not in files or module.endswith(_CACHE):
+            continue
+        closure = reach(module)
+        cached = [
+            item
+            for item in read_module(files[module], search_paths=(work,))
+            .root_module()
+            .definitions
+            if item.arity == 0
+            and item.level == 0
+            and not item.local
+            and item.module in closure
+            and item.name.isidentifier()
+            and item.name not in bound
+        ]
+        owners = {item.module for item in cached}
+        if not owners:
+            continue
+        copied = {name for name in closure if reach(name) & owners}
+        for name in copied:
+            source = files[name].read_text(encoding="utf-8")
+            body = strip_comments_and_strings(source)
+            header = re.search(rf"MODULE\s+{name}\b", body)
+            statement = _EXTENDS_STATEMENT.search(body)
+            pieces = [source[: header.start()], f"MODULE {name}{_CACHE}"]
+            if statement is None:
+                pieces.append(source[header.end() :])
+            else:
+                pieces += [
+                    source[header.end() : statement.start()],
+                    re.sub(
+                        r"\w+",
+                        lambda word: word.group(0) + _CACHE
+                        if word.group(0) in copied
+                        else word.group(0),
+                        source[statement.start() : statement.end()],
+                    ),
+                    source[statement.end() :],
+                ]
+            (work / f"{name}{_CACHE}.tla").write_text("".join(pieces), encoding="utf-8")
+        definitions.append(f"{_CACHE}{alias} == INSTANCE {module}{_CACHE}{substitutions}")
+        for item in cached:
+            value = f"{_CACHE}{alias}_{item.name}"
+            if overrides.setdefault((str(item.module), item.name), value) == value:
+                definitions.append(f"{value} == {_CACHE}{alias}!{item.name}")
+        for name, owner, target in re.findall(
+            r"(\w+)\s*<-\s*\[(\w+)\]\s*(\w+)", strip_comments(settings)
+        ):
+            if owner in copied:
+                overrides[(owner + _CACHE, name)] = target
+    if not definitions:
+        return
+    end = list(re.finditer(r"(?m)^={4,}\s*$", text))[-1].start()
+    wrapper.write_text(
+        text[:end] + "\n" + "\n\n".join(definitions) + "\n" + text[end:],
+        encoding="utf-8",
+    )
+    config.write_text(
+        settings.rstrip("\n")
+        + "\n\nCONSTANTS\n"
+        + "".join(
+            f"    {name} <- [{owner}] {value}\n"
+            for (owner, name), value in sorted(overrides.items())
+        ),
+        encoding="utf-8",
+    )
+
+
 def _extract_full_graph(
     *,
     toolchain: _Toolchain,
@@ -2466,6 +2642,7 @@ def _extract_full_graph(
         ),
         encoding="utf-8",
     )
+    _cache_constant_definitions(work, wrapper, config)
     sany = toolchain.sany(wrapper.name, work, timeout=min(60, timeout_seconds))
     sany_ok = sany_succeeded(sany)
     summary: dict[str, Any] = {
@@ -2926,6 +3103,7 @@ def evaluate_task_behavior(
                     ),
                     encoding="utf-8",
                 )
+                _cache_constant_definitions(work, wrapper_file, work / cfg_name)
                 sany = toolchain.sany(
                     wrapper_file.name, work, timeout=min(60, timeout_seconds)
                 )

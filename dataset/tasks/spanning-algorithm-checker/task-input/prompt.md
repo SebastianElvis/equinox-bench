@@ -51,7 +51,9 @@ next-step action.
 
 ## Properties
 
-The type invariant checks parent adjacency, reports, and messages. The
+The type invariant checks parent adjacency, reports, and messages. At the
+finite configuration, its parent-adjacency part fails. Do not check it as an
+invariant. The
 termination property requires eventual parents for all non-root processes.
 The stable-parent property forbids parent changes. The sender property
 prevents parentless non-root senders.

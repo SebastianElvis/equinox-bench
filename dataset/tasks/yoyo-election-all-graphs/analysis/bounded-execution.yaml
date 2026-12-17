@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 32eff80b09abc13f7c9fa445d01b3c9640a0f2212ad8d7c7787b07b588f546e9
+  source_record_sha256: ed52b9aaa052a3152be43495db4e2f5cd63873f31ae5fe2a47a9c733632af1d4
   interface_sha256: c6cfd0cd910fe2a5d4793dc3f8bf68a56361a79146fb43e10c801a67d702fa0d
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: YoYoAllGraphs.tla
   passed: true
@@ -19,9 +19,9 @@ executions:
   states_found: 48535
   distinct_states: 26731
   action_counts:
-    DownOther: 15077
-    DownSource: 5255
     Init: 728
-    UpOther: 20468
-    UpSource: 7011
+    DownSource: 5255
+    DownOther: 15079
+    UpSource: 7013
+    UpOther: 20470
 interface_result: passed

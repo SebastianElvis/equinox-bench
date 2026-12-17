@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 30a91de1d3fc8b3ee15b092d2123b58415df5b87c5eab89901cd33286c8712d7
+  source_record_sha256: a31062b91d932a876174bd56dbc15a67f1fc753a62c518a9e144a207807231f3
   interface_sha256: ef4f0fef2c26f09759d59eb9654451fa901fa494037b0533bd52c87d45f49728
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: FabricCompletion.tla
   passed: true
@@ -19,16 +19,16 @@ executions:
   states_found: 43063
   distinct_states: 11625
   action_counts:
-    BeginTeardown: 3627
-    Bringup: 3282
-    DeliverCqeNonZc: 1512
-    DeliverFirstCqeZc: 1512
-    DeliverSecondCqeZc: 1374
-    FailRequest: 2061
-    FinishTeardown: 1644
     Init: 1
+    Bringup: 3282
+    BeginTeardown: 3637
+    FinishTeardown: 1644
+    Reconnect: 1644
     Issue: 1518
-    Next: 9066
-    Reconnect: 1641
-    Recycle: 17010
+    DeliverFirstCqeZc: 1539
+    DeliverSecondCqeZc: 1375
+    DeliverCqeNonZc: 1514
+    FailRequest: 2077
+    Recycle: 17014
+    Next: 9075
 interface_result: passed

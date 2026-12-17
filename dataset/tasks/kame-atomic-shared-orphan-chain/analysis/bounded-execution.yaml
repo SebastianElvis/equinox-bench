@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 8feedc792c4b667d26d1ee8cfd275e88fb7738bacc30c82742357f1802c1c673
+  source_record_sha256: 18bc79eed0e76f4076717343bf3137d877c68fee257e857a6e012af50136e981
   interface_sha256: 0f151883daffb60ff708b02d1e5027d460a98b330d4b2b93104d1cf98d7a97df
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: OrphanChain_atomicshared.tla
   passed: true
@@ -19,12 +19,12 @@ executions:
   states_found: 966
   distinct_states: 269
   action_counts:
-    Free: 216
-    HeadAdvance: 114
     Init: 1
+    Free: 216
+    Revive: 88
+    SweepRelink: 126
+    SelfResetNext: 171
+    HeadAdvance: 114
     Push: 0
     Release: 250
-    Revive: 88
-    SelfResetNext: 171
-    SweepRelink: 126
 interface_result: failed

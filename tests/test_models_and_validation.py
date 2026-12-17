@@ -224,10 +224,21 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
     text = solution.read_text(encoding="utf-8")
 
     solution.write_text(
-        text.replace("EXTENDS Naturals", "EXTENDS Integers, Bags", 1),
+        text.replace(
+            "EXTENDS Naturals",
+            "EXTENDS Integers, Bags \\* LOCAL INSTANCE when fixed",
+            1,
+        ),
         encoding="utf-8",
     )
     validate_submission(task_root, tmp_path)
+
+    solution.write_text(
+        text.replace("EXTENDS Naturals", "EXTENDS Naturals, ChangRoberts \\* x", 1),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationFailure, match="ChangRoberts"):
+        validate_submission(task_root, tmp_path)
 
     solution.write_text(
         text.replace("EXTENDS Naturals", "EXTENDS Naturals, ChangRoberts", 1),

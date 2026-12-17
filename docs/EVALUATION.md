@@ -133,6 +133,10 @@ and the wrapper binds each name accordingly:
   TLC refuses an override for a name that its module does not define;
 - a module that does neither is not named in the configuration at all.
 
+Gate 1 follows the same rule. A candidate can declare such a name as a
+constant or define it. Gate 1 requires every constant that the source
+declares and the adapter binds through `exported_constant_substitutions`.
+
 The source adapter states the binding. `config_scope_substitutions` binds a
 declared constant. An operator override needs `exported_operator_substitutions`
 with a target that the wrapper owns, either a `config_scope_operators` entry or
@@ -142,6 +146,15 @@ A source root reaches a name through EXTENDS as readily as it declares one, and
 a bare `INSTANCE` of a module that declares its own variables needs those
 variables substituted at every level. The wrapper generator follows both. A
 source that does neither renders exactly as before.
+
+TLC evaluates a constant definition once in a root module and in each module
+that the root extends. Through INSTANCE, TLC evaluates it at each use. The
+wrapper therefore copies each instantiated module closure under a
+`TlaAgentBenchCache` name. The wrapper root reads each constant definition
+from the copy, so TLC evaluates it once. A module-scoped override gives that
+value to the original module. The copy takes the same substitutions and
+overrides, so each value equals the original value. A direct run of the same
+module evaluates the same definitions at startup.
 
 An official scored task must also map the complete source state to generated
 public variable aliases. The default scored planner excludes a task without

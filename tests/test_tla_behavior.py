@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from tla_agent_bench.tla.behavior import (
+    _cache_constant_definitions,
     ModuleNames,
     ModuleScopedOperatorOverride,
     ObservableBehaviorContract,
@@ -31,7 +32,7 @@ from tla_agent_bench.tla.behavior import (
 )
 from tla_dataset_curator.cli import _parser
 from tla_agent_bench.models import ProcessResult
-from tla_toolkit.semantics import Definition, Module
+from tla_toolkit.semantics import Definition, Module, SemanticsUnavailable
 
 
 def _contract() -> ObservableBehaviorContract:
@@ -166,6 +167,44 @@ Next == value' = [value EXCEPT !.value = value.value + 1]
     assert 'Init == V1 = [tag |-> "a", value |-> 0]' in candidate
     assert "V1' = [V1 EXCEPT !.value = V1.value + 1]" in candidate
     assert "V1 |->" not in candidate
+
+
+def test_source_rewrite_copies_an_extended_variable_module() -> None:
+    """A root that extends the module with the variables gets that module.
+
+    The rewriter renames only the root text. A model root often extends the
+    protocol module, so the control must hold the protocol text to rename it.
+    A comment with one quote must not hide the code after it.
+    """
+
+    contract = ObservableBehaviorContract(
+        source_module="MC",
+        variables=["V1"],
+        source_variables={"state": "V1"},
+    )
+    protocol = """---- MODULE Protocol ----
+EXTENDS Naturals
+VARIABLE state
+\\* the "state
+Init == state = 0
+Next == state' = state + 1
+Spec == Init /\\ [][Next]_state /\\ WF_state(Next)
+Range == [x \\in DOMAIN state |-> 1..state]
+====
+"""
+
+    candidate = rewrite_source_as_candidate(
+        "---- MODULE MC ----\nEXTENDS Protocol, TLC\nBound == state < 3\n====\n",
+        contract,
+        inherited_modules=[protocol],
+    )
+
+    assert "EXTENDS Naturals, TLC" in candidate
+    assert "Protocol" not in candidate
+    assert "Next == V1' = V1 + 1" in candidate
+    assert "[][Next]_V1 /\\ WF_V1(Next)" in candidate
+    assert "[x \\in DOMAIN V1 |-> 1..V1]" in candidate
+    assert candidate.index("Init ==") < candidate.index("Bound == V1 < 3")
 
 
 def test_source_rewrite_changes_module_state_and_behavior_entry_point() -> None:
@@ -1273,8 +1312,8 @@ def test_exported_operator_keeps_every_override_a_module_defines() -> None:
     assert "IsDenumerableSet <- [Solution] IsFiniteSet" in rendered
 
 
-def test_exported_operator_uses_source_origin_and_arity() -> None:
-    """Keep inherited overrides and skip a private candidate collision."""
+def test_exported_operator_uses_source_arity() -> None:
+    """Keep same-arity overrides and skip a private candidate collision."""
 
     source = ("IsDenumerableSet", "Sets", 1)
 
@@ -1299,10 +1338,12 @@ def test_exported_operator_uses_source_origin_and_arity() -> None:
 
     private = render(("IsDenumerableSet", "Solution", 0))
     inherited = render(source)
+    own = render(("IsDenumerableSet", "Solution", 1))
 
     assert "IsDenumerableSet <- [Protocol] IsFiniteSet" in private
     assert "[Solution]" not in private
     assert "IsDenumerableSet <- [Solution] IsFiniteSet" in inherited
+    assert "IsDenumerableSet <- [Solution] IsFiniteSet" in own
 
 
 def test_exported_operator_override_goes_away_when_no_module_defines_it() -> None:
@@ -2175,3 +2216,48 @@ def test_each_direction_starts_without_the_previous_tlc_states(
     )
 
     assert toolchain.leftovers == [False, False]
+
+
+def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
+    """A constant table that the instance reaches through EXTENDS is cached.
+
+    TLC evaluates such a table at each use through INSTANCE. The wrapper
+    computes it once from a renamed copy and overrides the original.
+    """
+
+    (tmp_path / "Base.tla").write_text(
+        "---- MODULE Base ----\nEXTENDS Naturals\nCONSTANT N\n"
+        "Table == [i \\in 1..N |-> i * i]\nBound == 3\n====\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Protocol.tla").write_text(
+        "---- MODULE Protocol ----\nEXTENDS Base\nVARIABLE x\n"
+        "Init == x = Table[1]\nNext == x' = x\n====\n",
+        encoding="utf-8",
+    )
+    wrapper = tmp_path / "Wrapper.tla"
+    config = tmp_path / "Wrapper.cfg"
+    wrapper.write_text(
+        "---- MODULE Wrapper ----\nCONSTANT N\nVARIABLE y\n"
+        "Model == INSTANCE Protocol\n    WITH N <- N, x <- y\n\n====\n",
+        encoding="utf-8",
+    )
+    config.write_text("CONSTANTS\n    N = 2\n    Bound <- [Base] Two\n", encoding="utf-8")
+    try:
+        _cache_constant_definitions(tmp_path, wrapper, config)
+    except SemanticsUnavailable as reason:
+        pytest.skip(str(reason))
+
+    copy = (tmp_path / "BaseTlaAgentBenchCache.tla").read_text(encoding="utf-8")
+    assert copy.startswith("---- MODULE BaseTlaAgentBenchCache ----")
+    assert "EXTENDS BaseTlaAgentBenchCache" in (
+        tmp_path / "ProtocolTlaAgentBenchCache.tla"
+    ).read_text(encoding="utf-8")
+    text = wrapper.read_text(encoding="utf-8")
+    assert "TlaAgentBenchCacheModel == INSTANCE ProtocolTlaAgentBenchCache\n    WITH N <- N, x <- y" in text
+    assert "TlaAgentBenchCacheModel_Table == TlaAgentBenchCacheModel!Table" in text
+    settings = config.read_text(encoding="utf-8")
+    assert "Table <- [Base] TlaAgentBenchCacheModel_Table" in settings
+    # The configuration already binds `Bound`, so the copy takes that binding.
+    assert "Bound <- [BaseTlaAgentBenchCache] Two" in settings
+    assert "TlaAgentBenchCacheModel_Bound" not in text

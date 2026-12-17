@@ -9,6 +9,12 @@ source_record:
   - spec/tla/OLCUpsertErase.cfg
   documents:
   - spec/tla/README.md
+  tlc:
+    check_deadlocks: false
+    record:
+      path: spec/tla/OLCUpsertErase.cfg
+      line_start: 19
+      line_end: 19
   license:
     identifier: Apache-2.0
     url: https://github.com/unodb-dev/unodb/blob/7f2e05b3a1d14b9fd2742a92b86778c1a5bf04f8/LICENSE

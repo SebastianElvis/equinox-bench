@@ -33,6 +33,12 @@ source_record:
       identifier: MIT
       url: https://github.com/tlaplus/tlaplus/blob/30cc3601321c3fc02e044d0ecb5c58d8921e18df/LICENSE
       source_path: LICENSE
+  tlc:
+    check_deadlocks: false
+    record:
+      path: tla/consensus/MCccfraft.cfg
+      line_start: 60
+      line_end: 61
   license:
     identifier: CC-BY-4.0
     url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla

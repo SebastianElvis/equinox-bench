@@ -3,8 +3,8 @@
 ## Model
 
 Model a bounded B-tree supporting get, insert, and update; deletion is outside
-scope. Keys are consecutive integers through `MaxKey`, node ids are consecutive
-integers through `MaxNode`, values come from `Vals`, and a node is full when
+scope. Keys are the integers 1 through `MaxKey`, node ids are the integers 1
+through `MaxNode`, values come from `Vals`, and a node is full when
 it holds `MaxOccupancy` keys. The named state constants are distinct control
 states.
 

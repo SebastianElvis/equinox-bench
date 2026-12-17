@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 07aa4ea7ff839f1d0db6a44086ce73da54bd54cd91e72e9230e0021487d833b7
+  source_record_sha256: 2d22af69ae8f8a2e61b22c18c7f41e669c01f8b031ad0a39e385b9881bb971d8
   interface_sha256: b6525167dd30a1fd4dbfdbbae346e4a15762d06e93c7f781b726ceb1e98f54ef
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: OrphanChain_adopt.tla
   passed: true
@@ -19,16 +19,16 @@ executions:
   states_found: 6642
   distinct_states: 1715
   action_counts:
+    Init: 1
+    Free: 1463
+    Alloc: 558
+    ScrubPin: 424
+    ScrubUnpin: 1316
+    ScrubUnlink: 506
+    HeadAdvance: 671
+    AdoptPop: 277
     AdoptClaim: 340
     AdoptDropRef: 420
-    AdoptPop: 277
-    Alloc: 558
-    Free: 1463
-    HeadAdvance: 671
-    Init: 1
     OwnerExitEmpty: 348
     OwnerExitNonEmpty: 318
-    ScrubPin: 424
-    ScrubUnlink: 506
-    ScrubUnpin: 1316
 interface_result: passed

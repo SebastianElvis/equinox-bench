@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 95125c3df8143a7a5e3ec914cd00aab51602b24166cd4575b905d80ffac4e8da
+  source_record_sha256: 9d49f6f999fed6608eee62d28a14f01871158393379c18c49ea2a149f22e17a6
   interface_sha256: a7d8bb5b70db15a1c698e563c4326fde8366751cc2d394ea040e5a6588db43cc
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: BrachaRBC.tla
   passed: true
@@ -19,11 +19,11 @@ executions:
   states_found: 29792
   distinct_states: 2444
   action_counts:
-    Broadcast: 70
     Init: 56
-    Next: 8496
-    RecvEcho: 3288
-    RecvReadyOutput: 6108
-    RecvReadySupport: 6186
-    UpdatePredicate: 10356
+    Broadcast: 80
+    UpdatePredicate: 10563
+    RecvEcho: 3342
+    RecvReadySupport: 6348
+    RecvReadyOutput: 6216
+    Next: 8928
 interface_result: passed

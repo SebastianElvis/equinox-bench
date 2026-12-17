@@ -129,8 +129,9 @@ requires some permission and completed checkpoint eventually. It also
 requires each permission or active checkpoint eventually to start, finish,
 fail, or time out.
 
-`O2` is `1..MaxLog`, and `O3` is `0..MaxNat`. `O4` is the union of all
+`O2` is `1..MaxLog`, and `O3` is `0..MaxNat`. `O4` is the set of all
 permutations of `Node`. `O5` requires at least one unused log index.
+The configuration replaces the natural numbers with `O3`. It uses `O5` as the state constraint and `O4` as the symmetry set.
 `O1(currentLease)` is the deliberately incorrect replacement predicate. It
 uses the correct timeout-or-reported-completion test, but also returns true
 when the current lease holder is the leader.

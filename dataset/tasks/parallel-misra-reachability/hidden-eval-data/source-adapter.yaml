@@ -1,13 +1,13 @@
 config_scope_operators:
-  NodesVal: '{ "n1_OF_NODE", "n2_OF_NODE", "n3_OF_NODE" }'
-  ProcsVal: '{ "p1_OF_PROC", "p2_OF_PROC" }'
-  RootVal: '"n1_OF_NODE"'
-  SuccVal: '[ n \in NodesVal |-> NodesVal \ {n} ]'
+  O4: '{ "n1_OF_NODE", "n2_OF_NODE", "n3_OF_NODE" }'
+  O6: '{ "p1_OF_PROC", "p2_OF_PROC" }'
+  O10: '"n1_OF_NODE"'
+  O11: '[ n \in O4 |-> O4 \ {n} ]'
 config_scope_substitutions:
-  Nodes: NodesVal
-  Procs: ProcsVal
-  Root: RootVal
-  Succ: SuccVal
+  Nodes: O4
+  Procs: O6
+  Root: O10
+  Succ: O11
 source_variables:
   marked: V1
   vroot: V5

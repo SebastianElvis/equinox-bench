@@ -298,11 +298,11 @@ def _required_api_diagnostic(
         # Otherwise this check looks for the public name in the source, and a
         # source that calls its initial predicate something else reports a
         # missing operator that the contract already resolved.
-        for public_field, path_field in (
-            ("init_operator", "source_init_operator_path"),
-            ("next_operator", "source_next_operator_path"),
+        for public_field, path_field, default in (
+            ("init_operator", "source_init_operator_path", "Init"),
+            ("next_operator", "source_next_operator_path", "Next"),
         ):
-            public_name = raw_contract.get(public_field)
+            public_name = raw_contract.get(public_field, default)
             path = raw_contract.get(path_field)
             if not isinstance(public_name, str) or not isinstance(path, list):
                 continue

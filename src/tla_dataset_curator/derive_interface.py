@@ -77,7 +77,7 @@ def run(args: argparse.Namespace) -> int:
         for note in notes:
             print(f"{package.name}: review: {note}", flush=True)
         print(
-            f"{package.name}: wrote {len(record['actions'])} actions",
+            f"{package.name}: wrote {len(record.get('actions', []))} actions",
             flush=True,
         )
 

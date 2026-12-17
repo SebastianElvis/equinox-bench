@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 1b78ddb7bd8411e0fb19ef4eb897401e819772b8e33527ea02a0b9f790b5d97d
+  source_record_sha256: c97d05f5dc509d44ea95836ed9d7e76ee2997359909a034fe820e3f8730595ae
   interface_sha256: d49118c0f5a86f687ea8b8904531a2244a568816e9f767dd5f711c32a60dd98d
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: TokenRing.tla
   passed: true

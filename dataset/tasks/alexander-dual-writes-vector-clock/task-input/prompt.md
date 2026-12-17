@@ -65,7 +65,8 @@ queue, removes its head, increments the receiver component of the local clock,
 and merges that clock with the message clock.
 
 A local module named
-"Json" is available for the `V4` trace representation.
+"Json" is available for the `V4` trace representation. The scorer supplies this module. Do not edit it. If you copy it next to
+`Solution.tla`, keep its bytes identical.
 
 Preserve FIFO order independently at each destination. There is no shared
 ordering between the database queue and cache queue.
@@ -116,9 +117,10 @@ control state. `O1` says that the current values at all storages
 are equal. `O2` says that eventually `O1` holds
 forever.
 
-The source configuration checks `O2` to demonstrate the
-dual-write race. Preserve the transition system even when TLC finds a
-counterexample to this property.
+The source configuration checks `O2`, and TLC reports a counterexample.
+This counterexample is the intended dual-write race. Keep the transitions
+that produce it. Do not list `O2` in `Solution.cfg`. The scorer requires TLC
+to finish without an error under that configuration.
 
 ## Observable Interface
 

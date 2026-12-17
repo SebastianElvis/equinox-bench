@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: a18a64ac5d305b43351dd35ad43495716297c205ec5a492c8d89e9930f24a755
+  source_record_sha256: 355b66a34c7e2295a44d544bbf0f4added6dffad39d797c433cc5eb9633ed0a4
   interface_sha256: ba79ffa3608adad48f277b391c64c1b74d3a7bb9871d81a656d3fb1d5220ddec
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: VectorClocks.tla
   passed: true
@@ -20,7 +20,7 @@ executions:
   distinct_states: 563212
   action_counts:
     Init: 1
-    Next: 386820
     Put: 462402
     Send: 564612
+    Next: 386820
 interface_result: passed

@@ -38,14 +38,14 @@ def test_echo_wrapper_owns_the_checker_scope() -> None:
 
     assert contract.nullary_operator_overrides == {"NoNode": "NoNode"}
     assert contract.config_scope_substitutions == {
-        "Node": "N1",
-        "initiator": "I1",
-        "R": "R1",
+        "Node": "O2",
+        "initiator": "O1",
+        "R": "O3",
     }
     wrapper = _wrapper(contract)
-    assert 'N1 == {"a", "b", "c"}' in wrapper
-    assert "I1 == CHOOSE n \\in N1 : TRUE" in wrapper
-    assert "R1 == [edge \\in (N1 \\X N1) |->" in wrapper
+    assert 'O2 == {"a", "b", "c"}' in wrapper
+    assert "O1 == CHOOSE n \\in O2 : TRUE" in wrapper
+    assert "O3 == [edge \\in (O2 \\X O2) |->" in wrapper
 
 
 def test_nonblocking_commit_uses_public_candidate_paths() -> None:
@@ -66,12 +66,12 @@ def test_resolved_ts_wrapper_owns_the_model_value_set() -> None:
     contract = _contract("pingcap-resolved-ts")
 
     assert contract.config_scope_operators == {
-        "const_1571478437097222000": "{k1, k2}"
+        "O1": "{k1, k2}"
     }
     assert contract.config_scope_substitutions == {
-        "RM": "const_1571478437097222000"
+        "RM": "O1"
     }
-    assert "const_1571478437097222000 == {k1, k2}" in _wrapper(contract)
+    assert "O1 == {k1, k2}" in _wrapper(contract)
 
 
 def test_sdp_wrapper_owns_all_checker_constants() -> None:
@@ -244,8 +244,8 @@ def test_qspinlock_renderers_apply_each_symmetry_name() -> None:
 def test_paxos_scope_defines_the_ballot_set() -> None:
     contract = _contract("paxos-model-checker")
 
-    assert contract.config_scope_operators["MCBallot"] == "0..1"
-    assert "MCBallot == 0..1" in _wrapper(contract)
+    assert contract.config_scope_operators["O8"] == "0..1"
+    assert "O8 == 0..1" in _wrapper(contract)
 
 
 @pytest.mark.parametrize(
@@ -292,10 +292,10 @@ def test_pingcap_scope_copies_test1(task_name: str) -> None:
 def test_saswap_scope_defines_each_finite_value() -> None:
     contract = _contract("saswap-succinct-atomic-swap")
     finite_values = {
-        "const_BLOCKS_PER_DAY": "1",
-        "const_MAX_DAYS_STALLING": "1",
-        "const_PARTICIPANTS_IRRATIONAL": "FALSE",
-        "const_STEALTHY_SEND_POSSIBLE": "FALSE",
+        "O1": "1",
+        "O2": "1",
+        "O3": "FALSE",
+        "O4": "FALSE",
     }
 
     assert contract.config_scope_operators == finite_values
@@ -324,7 +324,7 @@ def test_nano_scope_uses_public_state_aliases() -> None:
     assert "V2[hash]" in contract.config_scope_operators["HashOf"]
     assert "hashFunction" not in contract.config_scope_operators["HashOf"]
     assert "V2' = [V2 EXCEPT" in contract.config_scope_operators[
-        "CalculateHashImpl"
+        "O1"
     ]
 
     scope = _wrapper(contract).split("Source == INSTANCE", maxsplit=1)[0]

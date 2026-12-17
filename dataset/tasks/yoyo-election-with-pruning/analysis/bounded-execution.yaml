@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 696c8c66fe2fb0e219a5f8f3ef5197140fd495edb306994eee31ac71a894dfd4
+  source_record_sha256: b73af33386f74a989616eb0e7d3cb3cad8792c99078b72a5917aa96d08ed47a8
   interface_sha256: 4badf632f7d217fdbb3f6a48212aa0d49e2f030f2839d180600372175f51ed2b
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: MCYoYoPruning.tla
   passed: true

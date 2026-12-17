@@ -100,3 +100,23 @@ def test_concurrent_readers_isolate_standard_module_extraction() -> None:
         )
 
     assert roots == ["EWD840"] * 8
+
+
+def test_an_operator_parameter_keeps_its_arity(tmp_path: Path) -> None:
+    """An interface must write `P(_)`, or SANY rejects the candidate probe."""
+
+    module = tmp_path / "Higher.tla"
+    module.write_text(
+        "---- MODULE Higher ----\nApply(S, P(_)) == {P(x) : x \\in S}\n====\n",
+        encoding="utf-8",
+    )
+    try:
+        semantics = read_module(module)
+    except SemanticsUnavailable as reason:
+        pytest.skip(str(reason))
+
+    (apply,) = [
+        item for item in semantics.root_module().own_definitions()
+        if item.name == "Apply"
+    ]
+    assert apply.parameters == ("S", "P(_)")

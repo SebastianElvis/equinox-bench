@@ -324,9 +324,11 @@ class SourceDefinition(StrictModel):
         if (
             self.tlc is not None
             and self.tlc.record is not None
-            and self.tlc.record.path not in self.documents
+            and self.tlc.record.path not in [*self.documents, *self.configs]
         ):
-            raise ValueError("TLC record path must be listed in source.documents")
+            raise ValueError(
+                "TLC record path must be listed in source.documents or source.configs"
+            )
         return self
 
     @property

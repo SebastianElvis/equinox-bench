@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: e6445b3ad823d4f931109abe357e6c265d1a9780e64ba27f9c166ba3dc6609e0
+  source_record_sha256: 77769e7ed4534f4b069c22cc699e5c99add0d1685466d19f2bc67b698854c803
   interface_sha256: f49ab319fc921472801a3d5ccfd90c2e19441bd2f1c4b51fdbd8d0f2aa78131b
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: Consensus.tla
   passed: true

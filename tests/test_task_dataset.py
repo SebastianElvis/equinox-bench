@@ -139,9 +139,9 @@ def test_small_configuration_scope_matches_the_curated_finite_scope() -> None:
             assert module_names[task.task_id] in curated
             curated = curated.replace(module_names[task.task_id], "")
         if task.task_id == "paxos-model-checker":
-            assert "Ballot<-MCBallot" in curated.replace(" ", "")
-            assert "\n  Ballot <-[Voting] MCBallot" in curated
-            curated = curated.replace("\n  Ballot <-[Voting] MCBallot", "")
+            assert "Ballot<-O8" in curated.replace(" ", "")
+            assert "\n  Ballot <-[Voting] O8" in curated
+            curated = curated.replace("\n  Ballot <-[Voting] O8", "")
         for configuration in task.configurations:
             if configuration.kind != "small":
                 continue

@@ -7,17 +7,21 @@ config_scope_extends:
 - Integers
 - Sequences
 config_scope_operators:
-  peers: '{A, B}'
-configured_behavior_substitutions:
-  Init: MCInit
+  O5: '{A, B}'
 exported_constant_substitutions:
-  Peers: peers
+  Peers: O5
 source_init_operator_path:
 - MCInit
 source_state_constraints:
 - NoRetransmission
 source_action_constraints:
 - SingleActiveOpen
+wrapper_init_operator_path:
+- O1
+wrapper_state_constraints:
+- O2
+wrapper_action_constraints:
+- O3
 source_variables:
   tcb: V3
   connstate: V1

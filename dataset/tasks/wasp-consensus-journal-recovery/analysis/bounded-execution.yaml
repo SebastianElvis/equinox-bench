@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: f58c85d51d9cebe04daf2d194dcdfd18a07ec38c91ef658f4996c04aaa06bef2
+  source_record_sha256: 911192ea0cd91a0cafe673ad06d2629fd0d242c658b7e036f9c2222eb11ca4a0
   interface_sha256: a8f6e2e4116d1035beffd0a26cf02698609bfe2b27f203d0d04c0b64cc4456e9
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: WaspChainConsensusJournal.tla
   passed: true
@@ -19,9 +19,9 @@ executions:
   states_found: 671873
   distinct_states: 66240
   action_counts:
-    AdvanceLogIndex: 2560
-    CatchUpLogIndex: 43008
-    FailureChanged: 529920
     Init: 1
-    PublishLogIndex: 96384
+    PublishLogIndex: 96392
+    CatchUpLogIndex: 43008
+    AdvanceLogIndex: 2572
+    FailureChanged: 529944
 interface_result: passed

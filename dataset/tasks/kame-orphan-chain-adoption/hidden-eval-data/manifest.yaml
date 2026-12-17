@@ -12,6 +12,12 @@ source_record:
   - kamepoolalloc/tests/tlaplus/README.md
   - kamepoolalloc/design/ORPHAN_CHAIN_INTEGRATION.md
   - kamepoolalloc/tests/cds/cds_seqlock_recycle.c
+  tlc:
+    check_deadlocks: false
+    record:
+      path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
+      line_start: 9
+      line_end: 9
   license:
     identifier: Apache-2.0 OR GPL-2.0-or-later
     url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/LICENSE

@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 7276c5574bc465658877137db4046d97399c2453e4412fd1f221c09dd2b56356
+  source_record_sha256: 6c2048d1af3a039250f9c79500015389c918ec36a01c04444130b131feb559ea
   interface_sha256: be2334dfa3998a50f5b0adbd0d24a2c92e0e6d6d00fc7e0d17271c6306d4e669
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 10240
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: MCSPQueue.tla
   passed: true
@@ -20,20 +20,20 @@ executions:
   distinct_states: 16228
   action_counts:
     Init: 1
-    PopCheckIdx: 15110
-    PopCheckValue: 18101
-    PopNextBlockLocked: 2176
-    PopNextBlockStart: 2550
-    PopNextBlockUnlock: 2162
-    PopStart: 7721
-    PushEnd: 1816
+    PushNextBlockStart: 133
+    PushNextBlockLocked: 133
+    PushNextBlockUnlock: 133
+    PushFlushBlockStart: 3000
     PushFlushBlockDo: 3000
     PushFlushBlockEnd: 3000
-    PushFlushBlockStart: 3000
-    PushNextBlockLocked: 133
-    PushNextBlockStart: 133
-    PushNextBlockUnlock: 133
-    PushPending: 3000
-    PushPrepare: 1816
     PushStart: 1816
+    PushPrepare: 1816
+    PushEnd: 1816
+    PushPending: 3000
+    PopStart: 7721
+    PopCheckValue: 18101
+    PopCheckIdx: 15110
+    PopNextBlockStart: 2550
+    PopNextBlockLocked: 2176
+    PopNextBlockUnlock: 2162
 interface_result: passed

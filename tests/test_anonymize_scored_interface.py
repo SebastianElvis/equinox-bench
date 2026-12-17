@@ -7,6 +7,8 @@ import yaml
 
 from tla_dataset_curator.anonymize_scored_interface import (
     _alias_leak_count,
+    _config_leak_count,
+    alias_config_scope,
     _render_observable_section,
     _replace_code_identifiers,
     _source_name_leak_count,
@@ -316,3 +318,28 @@ Write the module.
     assert aliases == {"variables": {}, "actions": {}, "operators": {}}
     assert "- Variables: `state`" in prompt
     assert "- Operators: `Init`, `Next`" in prompt
+
+
+def test_alias_config_scope_writes_only_public_names(tmp_path: Path) -> None:
+    """The public configuration names a scope operator by its alias."""
+
+    (tmp_path / "hidden-eval-data").mkdir()
+    (tmp_path / "task-input/configurations").mkdir(parents=True)
+    behavior = tmp_path / "hidden-eval-data/behavior.cfg"
+    small = tmp_path / "task-input/configurations/small.cfg"
+    behavior.write_text("CONSTANT Proc <- MCProc\n", encoding="utf-8")
+    small.write_text("CONSTANT Proc <- MCProc\nNil = Nil\n", encoding="utf-8")
+    contract = {
+        "source_operators": {"MCProc": "O1", "Nil": "O2"},
+        "config_scope_operators": {"MCProc": "{p1, p2}"},
+        "exported_constant_substitutions": {"Proc": "MCProc"},
+    }
+    assert _config_leak_count(tmp_path, contract) == 1
+
+    contract = alias_config_scope(tmp_path, contract)
+
+    assert contract["config_scope_operators"] == {"O1": "{p1, p2}"}
+    assert contract["exported_constant_substitutions"] == {"Proc": "O1"}
+    assert behavior.read_text(encoding="utf-8") == "CONSTANT Proc <- O1\n"
+    # `Nil` is bound on the left, so the candidate must declare that name.
+    assert _config_leak_count(tmp_path, contract) == 0

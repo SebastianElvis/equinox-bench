@@ -10,6 +10,6 @@ source_operators:
   NatOverride: O1
   ClockConstraint: O2
 config_scope_operators:
-  NatOverride: 0 .. MaxNat
+  O1: 0 .. MaxNat
 exported_operator_substitutions:
-  Nat: NatOverride
+  Nat: O1

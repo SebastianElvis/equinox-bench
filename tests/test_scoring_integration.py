@@ -175,6 +175,34 @@ def test_candidate_contract_rejects_extra_and_wrong_kind_constants() -> None:
     ]
 
 
+def test_candidate_interface_passes_an_operator_argument(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n"
+        "O2(S, P(_)) == CHOOSE x \\in S : P(x)\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    probe = _candidate_interface_module(DeclaredInterface(operators=["O2(S, P(_))"]))
+    (tmp_path / "CandidateInterface.tla").write_text(probe, encoding="utf-8")
+
+    output = _toolchain().sany("CandidateInterface.tla", tmp_path)
+
+    assert "Semantic errors:" not in output.stdout + output.stderr
+
+
+def test_candidate_contract_accepts_a_constant_that_the_configuration_binds() -> None:
+    errors = _candidate_contract_errors(
+        DeclaredInterface(constants=["Proc"]),
+        Module(name="Solution", constants=("Proc", "None", "Helper")),
+        required_constants=["Proc"],
+        bound_constants=["None"],
+    )
+
+    assert errors == ["extra candidate constants: Helper"]
+
+
 def test_candidate_contract_rejects_a_missing_required_constant() -> None:
     errors = _candidate_contract_errors(
         DeclaredInterface(constants=["Node"]),

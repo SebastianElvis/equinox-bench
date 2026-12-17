@@ -1,9 +1,9 @@
 config_scope_operators:
-  IngredientsVal: '{"matches_OF_INGREDIENT", "paper_OF_INGREDIENT", "tobacco_OF_INGREDIENT"}'
-  OffersVal: '{ IngredientsVal \ {i} : i \in IngredientsVal }'
+  O4: '{"matches_OF_INGREDIENT", "paper_OF_INGREDIENT", "tobacco_OF_INGREDIENT"}'
+  O5: '{ O4 \ {i} : i \in O4 }'
 config_scope_substitutions:
-  Ingredients: IngredientsVal
-  Offers: OffersVal
+  Ingredients: O4
+  Offers: O5
 source_variables:
   smokers: V2
   dealer: V1

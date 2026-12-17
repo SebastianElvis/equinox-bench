@@ -1,12 +1,12 @@
 inputs:
-  source_record_sha256: 7f930613c4480407ada4ea0744f59eda4957bac4d6112523a68fc06f4c255ea1
+  source_record_sha256: 3faee83d7db16fd133828ff6166eb4ba1cdcd62649a2c8ca0b8a9b8cb72fb20c
   interface_sha256: 73b4db3086dda4f755e4258694b6434c29884447b5216eaf7ef84398de81d619
   curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
-  max_heap_mb: 8192
+  max_heap_mb: 49152
   tlc_timeout_seconds_per_config: 600
-  workers: 3
+  workers: 16
 parsing:
 - entry_module: MCChangRoberts.tla
   passed: true

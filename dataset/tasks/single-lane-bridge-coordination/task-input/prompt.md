@@ -2,7 +2,7 @@
 
 ## Model
 
-Model cars circulating through ordered positions that include a single-lane
+Model cars circulating through ordered positions that include a one-lane
 bridge. Cars in `CarsRight` move toward decreasing positions and cars in the
 disjoint set `CarsLeft` move toward increasing positions. Cars may share the
 bridge only when moving in the same direction, and no two cars may occupy the
@@ -41,8 +41,9 @@ its direction to match every car already on the bridge.
 ## Transitions
 
 A location-change action takes a car. It moves the car to its next location
-and appends it to the waiting queue when it reaches an entrance immediately
-outside the bridge. An outside-bridge move applies that change when the
+and appends it to the waiting queue in two cases only: a car in `CarsRight`
+reaches the position just above the bridge, or a car in `CarsLeft` reaches the
+position just below the bridge. An outside-bridge move applies that change when the
 destination is not on the bridge. An inside-bridge move applies it to a car
 that is already on the bridge when its destination is unoccupied.
 
@@ -73,6 +74,9 @@ liveness property requires every car on the bridge eventually to leave it. A
 second liveness property requires every car outside the bridge eventually to
 enter it.
 
+`O1`, `O2`, `O3`, and `O4` denote the configured values of `CarsRight`,
+`CarsLeft`, `Bridge`, and `Positions`, respectively.
+
 ## Observable Interface
 
 Expose exactly these required names and signatures.
@@ -81,9 +85,6 @@ Expose exactly these required names and signatures.
 - Variables: `V1`, `V2`
 - Actions: none
 - Operators: `Init`, `Next`, `O1`, `O2`, `O3`, `O4`
-
-`O1`, `O2`, `O3`, and `O4` denote the configured values of `CarsRight`,
-`CarsLeft`, `Bridge`, and `Positions`, respectively.
 
 ## Deliverables
 
