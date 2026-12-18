@@ -48,18 +48,18 @@ checks their consistency independently of the transition guards.
 
 **Scope and assumptions.**
 
-The public configurations retain the original finite scopes.
+The small configuration matches the behavior comparison. The other
+configurations exercise slot reuse at shorter publication bounds.
 
 | Configuration | Writers | Readers | Ring size | Publication bound |
 |---|---:|---:|---:|---:|
 | Edge | 1 | 1 | 1 | 2 |
-| Small | 2 | 1 | 2 | 2 |
+| Small | 2 | 2 | 4 | 10 |
 | Medium | 2 | 2 | 2 | 3 |
 
-The edge configuration exercises immediate slot reuse. The small
-configuration allows overlapping writer operations. The medium
-configuration additionally exercises multicast consumption,
-reader backpressure, and ring wraparound.
+The edge case exercises immediate slot reuse. The small configuration
+checks multicast delivery over multiple wrap rounds. The medium
+configuration exercises backpressure on a two-slot ring.
 
 The source execution uses both pinned configurations. They use
 two writers, four slots, and a publication bound of ten. The

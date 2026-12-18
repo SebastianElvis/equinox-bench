@@ -52,8 +52,8 @@ The finite configurations use the same integer-based actor domain
 as the pinned source.
 
 - The edge configuration uses one actor.
-- The small configuration uses two actors.
-- The medium configuration uses three actors.
+- The small configuration uses three actors for the behavior comparison.
+- The medium configuration retains the two-actor case.
 
 The behavior configuration uses three actors, matching the
 official model-checking configuration.
