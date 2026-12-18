@@ -127,8 +127,8 @@ assumptions over the six observable variables.
 `Request` has no fairness requirement.
 
 `Spec` starts in `Init`, permits only `Next` steps and stuttering, and
-requires `Liveness`. The progress properties below must be checked
-independently of these fairness assumptions.
+requires `Liveness`. Check the three progress properties under `Spec`.
+Do not include them in `Liveness` or assume them in `Spec`.
 
 ## Properties
 
