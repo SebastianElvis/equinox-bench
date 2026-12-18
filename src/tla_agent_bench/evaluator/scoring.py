@@ -66,13 +66,19 @@ BEHAVIOR_DIRECTIONS: dict[Check, str] = {
 _BEHAVIOR_VERDICTS: dict[str | None, CheckVerdict] = {
     "pass": "pass",
     "behavior_mismatch": "fail",
+    "candidate_fault": "fail",
     "resource_limit": "resource_limit",
     "timeout": "resource_limit",
 }
 
-_BEHAVIOR_SUMMARIES: dict[CheckVerdict, str] = {
+#: The summary for each check verdict. The raw verdict `candidate_fault` has its
+#: own summary, because TLC stopped before it found a behavior difference.
+_BEHAVIOR_SUMMARIES: dict[str | None, str] = {
     "pass": "The source comparison agreed in this direction.",
     "fail": "The source comparison found a behavior difference.",
+    "candidate_fault": (
+        "TLC could not evaluate the candidate under the comparison scope."
+    ),
     "resource_limit": "The comparison used its declared resource limit.",
     "infrastructure_error": "The evaluator could not complete this comparison.",
 }
@@ -272,7 +278,7 @@ def _behavior_check(
         passed=verdict == "pass",
         verdict=verdict,
         checks_run=1,
-        summary=_BEHAVIOR_SUMMARIES[verdict],
+        summary=_BEHAVIOR_SUMMARIES.get(raw, _BEHAVIOR_SUMMARIES[verdict]),
         diagnostics=record if isinstance(record, dict) else {},
     )
 

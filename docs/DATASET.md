@@ -248,8 +248,9 @@ The curator reads `bounded_behavior_comparison` from
 `analysis/bounded-behavior-comparison.yaml`. An absent or stale report gives
 `unknown`. A malformed current report is an explicit validation error. Only a
 source-derived positive control that passes both directions gives `satisfied`.
-An explicit `resource_limit` gives `not_satisfied`. A behavior mismatch or an
-infrastructure error gives `unknown` and requires investigation. The record
+An explicit `resource_limit` gives `not_satisfied`. A behavior mismatch, a
+candidate fault, or an infrastructure error gives `unknown` and requires
+investigation. The record
 binds the package inputs, generated control, TLA+ JAR, immutable evaluator
 image, and scored resource profile. Do not reduce a source bound to make this
 property pass.

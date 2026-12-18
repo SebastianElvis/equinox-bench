@@ -210,6 +210,16 @@ failure gives this verdict. The result names the blocked checks in
 `evaluator_error`. The run leaves the denominator because an infrastructure
 failure is not a candidate failure.
 
+A comparison failure that the classifier does not recognize can come from the
+candidate. The evaluator then reads a TLC run of the candidate alone, under the
+finite configuration of the comparison. If that run stops at an evaluation fault
+or a resource limit, the evaluator reads a run of the source alone. If the source
+run completes, the failure belongs to the candidate. After a fault, each
+unresolved behavior check records the raw verdict `candidate_fault`, and the
+check verdict is `fail`. After a resource limit, the check verdict is
+`resource_limit`. Any other result stays `infrastructure_error`. The state-label
+binding is an evaluator rewrite, so the candidate runs alone without it.
+
 A confirmed Docker memory kill is a resource limit. The wrapper inspects the
 container OOM state before it removes the container. It gives all five checks
 `resource_limit` when Docker reports an OOM kill. A generic exit 137 does not
@@ -222,9 +232,9 @@ A candidate whose package does not build reaches no comparison. That is a
 
 Every TLC invocation enforces its own declared timeout. The network-disabled Docker
 wrapper computes a separate aggregate behavior-comparison deadline from the execution
-check bound and the two source comparisons, with cleanup margin. This outer
-deadline is not a second fixed per-task scoring budget and must never be
-shorter than the declared inner work.
+check bound, the two source comparisons, and one more run of each module alone,
+with cleanup margin. This outer deadline is not a second fixed per-task scoring
+budget and must never be shorter than the declared inner work.
 
 The behavior timeout is also a scored comparison limit. A direct comparison
 that reaches this timeout gives `resource_limit`. A full-graph comparison gives
@@ -494,8 +504,9 @@ Report the host profile with a result set when timings matter.
 The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs its TLC stages sequentially, each with
 its task-declared timeout. `total_evaluator_timeout_seconds` derives the outer Docker
-deadline from the execution-check bound and the two source comparisons, plus a
-bounded startup and cleanup margin; the deadline therefore cannot preempt a
+deadline from the execution-check bound, the two source comparisons, and one
+more run of each module alone, plus a bounded startup and cleanup margin; the
+deadline therefore cannot preempt a
 healthy inner stage. If that aggregate backstop is reached, the wrapper
 force-removes the named Docker container. Killing only the Docker CLI is insufficient because the
 daemon-owned evaluator would otherwise continue with private mounts attached.

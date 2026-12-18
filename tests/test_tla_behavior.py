@@ -2261,3 +2261,211 @@ def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
     # The configuration already binds `Bound`, so the copy takes that binding.
     assert "Bound <- [BaseTlaAgentBenchCache] Two" in settings
     assert "TlaAgentBenchCacheModel_Bound" not in text
+
+
+class _ModuleRunToolchain(_FakeToolchain):
+    """Fail both comparisons, then end each module-alone run as configured."""
+
+    def __init__(
+        self, jar: Path, candidate: int | None, source: int | None
+    ) -> None:
+        super().__init__(jar)
+        self.exits = {
+            "BehaviorWrapperGraph.tla": candidate,
+            "BehaviorUpstreamGraph.tla": source,
+        }
+        self.comparison_exits: dict[str, int] = {}
+        self.runs: list[tuple[str, bool]] = []
+
+    def tlc(
+        self, module: str, cwd: Path, config: str | None, timeout: int,
+        workers: int = 1, **kwargs: object) -> ProcessResult:
+        graph = kwargs.get("dump_graph")
+        if module in self.exits:
+            self.runs.append((module.removesuffix(".tla"), graph is not None))
+        exit_code = self.exits.get(module, self.comparison_exits.get(module, 153))
+        if graph is not None and exit_code == 0:
+            (cwd / str(graph)).write_text(
+                'digraph {\n0 [label="state = 0", style=filled];\n}\n',
+                encoding="utf-8",
+            )
+        return ProcessResult(
+            command=["tlc", module],
+            exit_code=exit_code,
+            timed_out=exit_code is None,
+            duration_seconds=0.01,
+            distinct_states=1,
+        )
+
+
+def _pin_fake_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    jar = tmp_path / "tla2tools.jar"
+    jar.write_bytes(b"behavior test jar")
+    monkeypatch.setattr(
+        "tla_agent_bench.tla.probe.TLAPLUS_TOOLS_SHA256",
+        hashlib.sha256(b"behavior test jar").hexdigest(),
+    )
+    return jar
+
+
+@pytest.mark.parametrize(
+    ("candidate", "source", "verdict", "runs"),
+    [
+        (75, 0, "candidate_fault", 2),
+        (75, 75, "infrastructure_error", 2),
+        (75, 153, "infrastructure_error", 2),
+        (0, 0, "infrastructure_error", 1),
+        (153, 0, "infrastructure_error", 1),
+        (None, 0, "resource_limit", 2),
+        (None, None, "infrastructure_error", 2),
+    ],
+    ids=[
+        "candidate", "both", "source-unknown", "neither", "candidate-unknown",
+        "candidate-limit", "both-limits",
+    ],
+)
+def test_only_a_stop_of_the_candidate_alone_counts_against_it(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    candidate: int | None,
+    source: int | None,
+    verdict: str,
+    runs: int,
+) -> None:
+    """The exit status None is a timeout. No run writes a dump."""
+
+    manifest, wrapper, contract, config = _behavior_package(tmp_path)
+    toolchain = _ModuleRunToolchain(
+        _pin_fake_jar(tmp_path, monkeypatch), candidate, source
+    )
+
+    result = evaluate_task_behavior(
+        manifest, wrapper, contract, config, toolchain, timeout_seconds=11
+    )
+
+    assert {check["verdict"] for check in result["checks"].values()} == {verdict}
+    assert result["behavior_equivalence_assessed"] is False
+    assert toolchain.runs == [
+        ("BehaviorWrapperGraph", False),
+        ("BehaviorUpstreamGraph", False),
+    ][:runs]
+
+
+def test_attribution_keeps_a_direction_that_has_a_verdict(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest, wrapper, contract, config = _behavior_package(tmp_path)
+    toolchain = _ModuleRunToolchain(
+        _pin_fake_jar(tmp_path, monkeypatch), candidate=75, source=0
+    )
+    toolchain.comparison_exits["BehaviorUpstreamToWrapper.tla"] = 0
+
+    result = evaluate_task_behavior(
+        manifest, wrapper, contract, config, toolchain, timeout_seconds=11
+    )
+
+    assert result["checks"]["source_behavior_in_candidate"]["verdict"] == "pass"
+    assert "attribution" not in result["checks"]["source_behavior_in_candidate"]
+    assert (
+        result["checks"]["candidate_behavior_in_source"]["verdict"]
+        == "candidate_fault"
+    )
+
+
+def test_full_graph_attribution_reuses_the_graph_runs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The full-graph path already ran each module alone."""
+
+    manifest, wrapper, contract, config = _behavior_package(tmp_path)
+    (wrapper / "Solution.tla").write_text(
+        "---- MODULE Solution ----\nCONSTANT Node\nVARIABLES state, aux\n"
+        "Init == state = 0 /\\ aux = 0\n"
+        "Next == state' = 1 - state /\\ aux' = aux\n====\n",
+        encoding="utf-8",
+    )
+    toolchain = _ModuleRunToolchain(
+        _pin_fake_jar(tmp_path, monkeypatch), candidate=75, source=0
+    )
+
+    result = evaluate_task_behavior(
+        manifest, wrapper, contract, config, toolchain, timeout_seconds=11
+    )
+
+    assert {check["verdict"] for check in result["checks"].values()} == {
+        "candidate_fault"
+    }
+    assert toolchain.runs == [
+        ("BehaviorUpstreamGraph", True),
+        ("BehaviorWrapperGraph", True),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("exit_code", "stdout", "verdict"),
+    [
+        (14, "Error: The first argument of Assert evaluated to FALSE", "specification_fault"),
+        (75, "Error: The second argument of \\div is 0.", "specification_fault"),
+        (
+            255,
+            "Error: Overflow when computing 2^40\n"
+            "Error: The error occurred when TLC was evaluating the nested\n"
+            "expressions at the following positions:",
+            "specification_fault",
+        ),
+        (255, "Error: symmetry values must be function records", "infrastructure_error"),
+        (153, "Error: TLC threw an unexpected exception.", "infrastructure_error"),
+        (75, "java.lang.OutOfMemoryError: Java heap space", "resource_limit"),
+    ],
+    ids=[
+        "assert-14",
+        "evaluation-75",
+        "general-255-with-trace",
+        "general-255-without-trace",
+        "system-153",
+        "heap",
+    ],
+)
+def test_module_run_classifies_the_tlc_exit_status(
+    tmp_path: Path,
+    exit_code: int,
+    stdout: str,
+    verdict: str,
+) -> None:
+    """Only a fault inside the evaluated specification can name the candidate.
+
+    The statuses are the `tlc2.output.EC.ExitStatus` constants of the pinned
+    TLA+ Tools 1.7.4. Status 255 also covers failures before evaluation, so it
+    counts only with TLC's evaluation trace.
+    """
+
+    class Toolchain:
+        def sany(self, *_args, **_kwargs) -> ProcessResult:
+            return ProcessResult(command=[], exit_code=0, duration_seconds=0.1)
+
+        def tlc(self, *_args, **_kwargs) -> ProcessResult:
+            return ProcessResult(
+                command=[],
+                exit_code=exit_code,
+                duration_seconds=0.1,
+                stdout=stdout,
+            )
+
+    _, result = _extract_full_graph(
+        toolchain=Toolchain(),
+        work=tmp_path,
+        module_name="BehaviorGraph",
+        protocol_module="Protocol",
+        state_variables=["state"],
+        contract=ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["state"],
+        ),
+        finite_config="",
+        state_constraint=None,
+        timeout_seconds=1,
+        workers=1,
+        dump=False,
+    )
+
+    assert result["verdict"] == verdict
