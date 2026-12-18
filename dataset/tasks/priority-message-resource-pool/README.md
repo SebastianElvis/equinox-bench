@@ -74,7 +74,9 @@ temporal properties that the candidate must satisfy.
 
 **Scope and assumptions.**
 
-These configurations define machine-checking scopes. They do not change the protocol behavior.
+The small configuration matches the behavior comparison with three
+clients and two resources. The medium configuration retains the
+two-client case with two resources. The edge case uses one resource.
 
 - `small`: `task-input/configurations/small.cfg` with a 120-second timeout and a 1000000-state limit.
 - `medium`: `task-input/configurations/medium.cfg` with a 120-second timeout and a 1000000-state limit.
