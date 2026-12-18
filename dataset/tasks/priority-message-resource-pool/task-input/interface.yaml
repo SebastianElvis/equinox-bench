@@ -1,3 +1,6 @@
+constants:
+- Clients
+- Resources
 variables:
 - pending
 - granted
@@ -17,7 +20,11 @@ operators:
 - Init
 - Next
 - Spec
+- Message
 - TypeOK
 - Safety
+- OwnershipMutex
 - Liveness
-- StateConstraint
+- ClientsWillReturn
+- ClientsWillObtain
+- InfOftenSatisfied
