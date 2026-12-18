@@ -1,0 +1,14 @@
+source_state_constraint: StateConstraint
+wrapper_state_constraint: StateConstraint
+source_variables:
+  ringbuffer: ringbuffer
+  next_sequence: nextSeq
+  claimed_sequence: claimed
+  published: publishedParity
+  read: cursor
+  pc: phase
+  consumed: consumed
+source_operators:
+  TypeOk: TypeOK
+  NoDataRaces: Safety
+  Liveliness: Liveness

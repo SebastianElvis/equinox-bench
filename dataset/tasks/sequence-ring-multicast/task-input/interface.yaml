@@ -1,14 +1,17 @@
+constants:
+- MaxPublished
+- Writers
+- Readers
+- Size
+- 'NULL'
 variables:
-- slots
-- slotReaders
-- slotWriters
+- ringbuffer
 - nextSeq
 - claimed
 - publishedParity
 - cursor
 - phase
 - consumed
-- publishedSeq
 actions:
 - BeginWrite(writer)
 - EndWrite(writer)
