@@ -1,15 +1,15 @@
+constants:
+- N
 variables:
 - active
 - color
 - counter
 - pending
-- tokenPos
-- tokenSum
-- tokenColor
+- token
 actions:
 - StartRound
 - PassToken(i)
-- Send(i, j)
+- Send(i)
 - Receive(i)
 - Deactivate(i)
 operators:
