@@ -75,7 +75,9 @@ _BEHAVIOR_VALUE_MISMATCH = re.compile(
     r"is either undefined or not an operator\.[\s\S]{0,32768}?"
     r"\b(?:in|of module) Solution\b|"
     r"TLC encountered a non-enumerable quantifier bound[\s\S]{0,32768}?"
-    r"\b(?:in|of module) Solution\b)",
+    r"\b(?:in|of module) Solution\b|"
+    # A positive control checks the source symmetry, so a bad one is the candidate's.
+    r"The symmetry (?:values must be function records|operator must specify a set of functions))",
     re.IGNORECASE,
 )
 _JAVA_HEAP_EXHAUSTION = re.compile(
@@ -2544,7 +2546,7 @@ def _cache_constant_definitions(work: Path, wrapper: Path, config: Path) -> None
     definitions: list[str] = []
     overrides: dict[tuple[str, str], str] = {}
     for alias, module, substitutions in re.findall(
-        r"(?ms)^(\w+) == INSTANCE (\w+)\b(.*?)(?=\n\s*\n|\n====)", text
+        r"(?ms)^(\w+) == INSTANCE (\w+)\b(.*?)(?=\n\S|\n\s*\n)", text
     ):
         if module not in files or module.endswith(_CACHE):
             continue

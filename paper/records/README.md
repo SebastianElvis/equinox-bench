@@ -31,6 +31,33 @@ attempt again with the scored profile, including its 8 TLC workers:
 were calibrated again and merged into the control records. The raw repository
 does not yet hold these local result roots.
 
+An audit of the never-solved tasks (issue 78) found evaluator and task
+defects. After the repair, the four-agent campaign was scored again. The
+rescore reads each submission from `clean-agent-submissions.json` and applies
+G1 to G5 in Docker, one submission at a time. Four evaluator images from
+source commits `11afb27d`, `cec8e4e3`, `3a41dfa6`, and `7b923a55` score the
+runs. The later images change only cases that the earlier image reported as an
+infrastructure error. The plan binds each image to its source commit.
+
+Some runs keep their earlier record:
+
+- 32 runs omit a scored `.tla` or `.cfg` file from the public evidence, so they
+  keep the earlier verdict. One more run, of `ewd840-apalache-instance`, was
+  scored again from the raw repository.
+- 5 runs of `saswap-succinct-atomic-swap` omit `Solution.tla`, and their task
+  digest changed. They are recorded as failed validation with no checks.
+- 7 runs failed validation before. The public evidence omits the file that
+  caused the failure, so they keep that result.
+- 1 run has no saved submission.
+
+The rescore writes an empty file for each omitted auxiliary file that is not a
+`.tla` or `.cfg` file. The scorer reads no such file. The run record keeps the
+digest of the original submission.
+
+The control records come from the same revision. `tlacurator
+calibrate-references` and `tlacurator calibrate-controls` ran for the 115
+tasks with 8 workers and 600 seconds for each direction.
+
 The repair campaign replaces nine Claude Code generations and three OpenCode generations.
 `clean-generation-retries.json` preserves the nine Claude Code attempts.
 `glm53/generation-retries.json` preserves the three OpenCode attempts.

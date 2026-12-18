@@ -1813,6 +1813,12 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(
+        ok.model_copy(update={"exit_code": 75, "stdout": "The symmetry values must be function records."})
+    ) == "behavior_mismatch"
+    assert _classify_tlc(
+        ok.model_copy(update={"exit_code": 75, "stdout": "The symmetry operator must specify a set of functions."})
+    ) == "behavior_mismatch"
     assert _classify_tlc(enumeration_mismatch) == "behavior_mismatch"
     assert _classify_tlc(undefined_candidate_identifier) == "behavior_mismatch"
     assert _classify_tlc(undefined_source_identifier) == "infrastructure_error"
@@ -2298,7 +2304,7 @@ def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
     config = tmp_path / "Wrapper.cfg"
     wrapper.write_text(
         "---- MODULE Wrapper ----\nCONSTANT N\nVARIABLE y\n"
-        "Model == INSTANCE Protocol\n    WITH N <- N, x <- y\n\n====\n",
+        "Model == INSTANCE Protocol\n    WITH N <- N, x <- y\nShown == y\n====\n",
         encoding="utf-8",
     )
     config.write_text("CONSTANTS\n    N = 2\n    Bound <- [Base] Two\n", encoding="utf-8")
@@ -2313,7 +2319,8 @@ def test_cache_evaluates_an_extended_constant_once(tmp_path: Path) -> None:
         tmp_path / "ProtocolTlaAgentBenchCache.tla"
     ).read_text(encoding="utf-8")
     text = wrapper.read_text(encoding="utf-8")
-    assert "TlaAgentBenchCacheModel == INSTANCE ProtocolTlaAgentBenchCache\n    WITH N <- N, x <- y" in text
+    # The WITH clause ends before the next unindented definition.
+    assert "TlaAgentBenchCacheModel == INSTANCE ProtocolTlaAgentBenchCache\n    WITH N <- N, x <- y\n\n" in text
     assert "TlaAgentBenchCacheModel_Table == TlaAgentBenchCacheModel!Table" in text
     settings = config.read_text(encoding="utf-8")
     assert "Table <- [Base] TlaAgentBenchCacheModel_Table" in settings
