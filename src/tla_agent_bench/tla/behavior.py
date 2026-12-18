@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import yaml
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Literal, Mapping, Sequence
 
@@ -104,6 +105,16 @@ _SYMBOLIC_CONSTANT_BINDING_PREFIX = "BehaviorSymbol_"
 # literal, because a string names a state label rather than protocol data.
 _STRING_LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 _MAX_GRAPH_BYTES = SCORED_EVALUATOR_PROFILE.max_graph_bytes
+#: Exit statuses of TLA+ Tools 1.7.4 (`tlc2.output.EC.ExitStatus`). Status 14
+#: (VIOLATION_ASSERT) and status 75 (FAILURE_SPEC_EVAL) report that TLC stopped
+#: while it evaluated the specification. Status 150 (parse), 151
+#: (configuration), and 153 (system) report a failure outside that evaluation.
+_SPECIFICATION_FAULT_EXITS = frozenset({14, 75})
+#: Status 255 is the general ERROR status. TLC also uses it when an expression
+#: fails during state exploration, and it then prints the expressions that it
+#: was evaluating. Only that output makes status 255 a specification fault.
+_TLC_GENERAL_ERROR = 255
+_TLC_EVALUATION_TRACE = "The error occurred when TLC was evaluating the nested"
 
 
 def _resource_exhaustion(result: ProcessResult) -> str | None:
@@ -2619,7 +2630,15 @@ def _extract_full_graph(
     workers: int,
     module_names: Mapping[str, ModuleNames] | None = None,
     states_only: bool = False,
+    dump: bool = True,
 ) -> tuple[RawGraph | None, dict[str, Any]]:
+    """Run one compared module alone and read its reachable graph.
+
+    The verdict is `specification_fault` when TLC stopped while it evaluated
+    the specification. With `dump=False`, TLC writes no graph and no state
+    dump, and the summary reports only how the run ended.
+    """
+
     wrapper = work / f"{module_name}.tla"
     config = work / f"{module_name}.cfg"
     graph_name = f"{module_name}.{'dump' if states_only else 'dot'}"
@@ -2661,22 +2680,27 @@ def _extract_full_graph(
         timeout_seconds,
         workers=workers,
         check_deadlocks=False,
-        dump_graph=None if states_only else graph_name,
-        dump_states=graph_name if states_only else None,
+        dump_graph=graph_name if dump and not states_only else None,
+        dump_states=graph_name if dump and states_only else None,
     )
+    shutil.rmtree(work / "states", ignore_errors=True)
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
     summary["tlc"] = _process_summary(tlc, passed=tlc_ok, work=work)
     if not tlc_ok:
         resource_limit = (
             "timeout_seconds" if tlc.timed_out else _resource_exhaustion(tlc)
         )
-        summary["verdict"] = (
-            "resource_limit"
-            if resource_limit is not None
-            else "infrastructure_error"
-        )
         if resource_limit is not None:
+            summary["verdict"] = "resource_limit"
             summary["resource_limit"] = resource_limit
+        elif tlc.exit_code in _SPECIFICATION_FAULT_EXITS or (
+            tlc.exit_code == _TLC_GENERAL_ERROR
+            and _TLC_EVALUATION_TRACE in tlc.stdout + "\n" + tlc.stderr
+        ):
+            summary["verdict"] = "specification_fault"
+        return None, summary
+    if not dump:
+        summary["verdict"] = "pass"
         return None, summary
     graph_path = work / graph_name
     if not graph_path.is_file():
@@ -2930,6 +2954,8 @@ def evaluate_task_behavior(
         ),
     )
     checks: dict[str, dict[str, Any]] = {}
+    candidate_run: dict[str, Any] | None = None
+    source_run: dict[str, Any] | None = None
     finite_config = config_file.read_text(encoding="utf-8")
 
     with tempfile.TemporaryDirectory(
@@ -2992,6 +3018,7 @@ def evaluate_task_behavior(
                 workers=workers,
                 module_names=module_names,
             )
+            candidate_run, source_run = wrapper_graph_result, source_graph_result
             graph_pairs = (
                 (
                     "source_behavior_in_candidate",
@@ -3133,6 +3160,62 @@ def evaluate_task_behavior(
                     # container's temporary space before the next direction.
                     shutil.rmtree(work / "states", ignore_errors=True)
                 checks[check_name] = check
+
+        # An unrecognized failure does not name the module that caused it. It
+        # counts against the candidate only when the candidate stops alone, at a
+        # fault or a resource limit, and the source completes alone. The
+        # full-graph path already ran both.
+        unresolved = [
+            check
+            for check in checks.values()
+            if check["verdict"] == "infrastructure_error"
+        ]
+        if unresolved:
+            run_alone = partial(
+                _extract_full_graph,
+                toolchain=toolchain,
+                work=work,
+                finite_config=finite_config,
+                timeout_seconds=timeout_seconds,
+                workers=workers,
+                module_names=module_names,
+                dump=False,
+            )
+            if candidate_run is None or (
+                candidate_run["verdict"] == "specification_fault"
+                and contract.symbolic_constant_bindings
+            ):
+                # The evaluator binds a state-label alias to the source literal.
+                # A fault from that rewrite is not a candidate fault, so the
+                # candidate runs here without it.
+                _, candidate_run = run_alone(
+                    module_name="BehaviorWrapperGraph",
+                    protocol_module=contract.wrapper_module,
+                    state_variables=wrapper_variables,
+                    contract=contract.model_copy(
+                        update={"symbolic_constant_bindings": {}}
+                    ),
+                    state_constraint=contract.wrapper_state_constraint,
+                )
+            candidate_verdict = {
+                "specification_fault": "candidate_fault",
+                "resource_limit": "resource_limit",
+            }.get(candidate_run["verdict"])
+            if candidate_verdict is not None and source_run is None:
+                _, source_run = run_alone(
+                    module_name="BehaviorUpstreamGraph",
+                    protocol_module=contract.source_module,
+                    state_variables=source_variables,
+                    contract=contract,
+                    state_constraint=contract.source_state_constraint,
+                )
+            for check in unresolved:
+                check["attribution"] = {
+                    "candidate_alone": candidate_run,
+                    "source_alone": source_run,
+                }
+                if candidate_verdict is not None and source_run["verdict"] == "pass":
+                    check["verdict"] = candidate_verdict
 
     behavior_pass = all(check["passed"] for check in checks.values())
     behavior_comparison_succeeded = all(

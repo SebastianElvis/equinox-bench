@@ -55,6 +55,7 @@ class BehaviorComparisonChecks(StrictModel):
     required_behavior: Literal[
         "pass",
         "behavior_mismatch",
+        "candidate_fault",
         "not_run",
         "resource_limit",
         "infrastructure_error",
@@ -62,6 +63,7 @@ class BehaviorComparisonChecks(StrictModel):
     extra_behavior: Literal[
         "pass",
         "behavior_mismatch",
+        "candidate_fault",
         "not_run",
         "resource_limit",
         "infrastructure_error",
