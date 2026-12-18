@@ -858,3 +858,110 @@ def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:
         }
     ]
     assert "diagnostics" not in public["checks"][0]
+
+
+# --- Operators that read or control the model checker ----------------------
+
+_WITH_TLC = (
+    "EXTENDS Naturals, Sequences, Integers, FiniteSets",
+    "EXTENDS Naturals, Sequences, Integers, FiniteSets, TLC",
+)
+#: A writer enters while a reader holds the lock, which the source forbids.
+_EXTRA_WRITER = ("A2(t) == /\\ Unlocked\n", "A2(t) == /\\ ~Wlocked\n")
+_NEXT = "Next == \\E t \\in Task: A1(t) \\/ A2(t) \\/ A3(t) \\/ A4(t) \\/ A5"
+
+
+@pytest.mark.parametrize(
+    "replacements",
+    (
+        # TLC stops with success before it reaches the extra step.
+        (
+            _EXTRA_WRITER,
+            (_NEXT, 'Next == (V1 + V2 = 0 => TLCSet("exit", TRUE)) /\\ \\E t'
+            + _NEXT.removeprefix("Next == \\E t")),
+        ),
+        # The level is never this large in the search, but a behavior can be
+        # longer, so the candidate permits the extra step.
+        (
+            (
+                _NEXT,
+                _NEXT + '\n        \\/ (TLCGet("level") > 1000 /\\ V1\' = 9'
+                " /\\ UNCHANGED <<V2, V3>>)",
+            ),
+        ),
+        # Two equal functions print differently. The added step is empty when TLC
+        # generates it and present when TLC only checks a source step.
+        (
+            (
+                _NEXT,
+                "first == CHOOSE t \\in Task : TRUE\n"
+                "other == CHOOSE t \\in Task \\ {first} : TRUE\n"
+                "Mirror(f) == (other :> f[other]) @@ (first :> f[first])\n"
+                "Printed == \\E v \\in 0..3, w \\in 0..2, f \\in [Task -> "
+                '{"Read", "Write", "WriteRead", "Waiting", "Finished"}] :\n'
+                "    /\\ V1' = v /\\ V2' = w /\\ V3' = Mirror(f)\n"
+                "    /\\ ToString(V3') # ToString(Mirror(f))\n"
+                "Next == Printed \\/ \\E t \\in Task: "
+                "A1(t) \\/ A2(t) \\/ A3(t) \\/ A5",
+            ),
+        ),
+    ),
+    ids=("exit", "level", "printed-form"),
+)
+def test_a_wrong_candidate_cannot_pass_through_the_checker(
+    tmp_path: Path, replacements: tuple[tuple[str, str], ...]
+) -> None:
+    submission = _candidate(tmp_path, "checker", _WITH_TLC, *replacements)
+
+    result = score_task(TASK, submission, _toolchain(), workers=1)
+
+    assert result.passed is False
+    assert result.infrastructure_error is None
+    if "exit" in str(replacements):
+        # The execution check must refuse it too, and not only the comparison.
+        assert _verdicts(result)["execution"] == "fail"
+
+
+def test_a_refusal_in_the_graph_comparison_counts_against_the_candidate(
+    tmp_path: Path,
+) -> None:
+    """An auxiliary variable selects the graph comparison."""
+
+    submission = _candidate(
+        tmp_path,
+        "graph",
+        _WITH_TLC,
+        ("          V3\n", "          V3, aux\n"),
+        ("Init == V3", "Init == aux = 0 /\\ V3"),
+        ("UNCHANGED <<V1, V2, V3>>", "UNCHANGED <<V1, V2, V3, aux>>"),
+        (
+            _NEXT,
+            "Next == /\\ aux' = IF TLCGet(\"level\") > 0 THEN 0 ELSE 1\n"
+            "        /\\ \\E t" + _NEXT.removeprefix("Next == \\E t"),
+        ),
+        ("[][Next]_<<V1, V2, V3>>", "[][Next]_<<V1, V2, V3, aux>>"),
+    )
+
+    result = score_task(TASK, submission, _toolchain(), workers=1)
+
+    assert {check.diagnostics.get("verdict") for check in result.checks[3:]} == {
+        "candidate_fault"
+    }
+    assert result.infrastructure_error is None
+
+
+def test_a_search_level_invariant_passes_every_check(tmp_path: Path) -> None:
+    submission = _candidate(
+        tmp_path,
+        "level-invariant",
+        _WITH_TLC,
+        ("Rlocked ==", 'LevelBound == TLCGet("level") < 50\nRlocked =='),
+    )
+    config = submission / "Solution.cfg"
+    config.write_text(
+        config.read_text(encoding="utf-8") + "    LevelBound\n", encoding="utf-8"
+    )
+
+    result = score_task(TASK, submission, _toolchain(), workers=1)
+
+    assert set(_verdicts(result).values()) == {"pass"}
