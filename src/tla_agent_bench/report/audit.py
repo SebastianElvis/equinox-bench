@@ -1240,8 +1240,13 @@ def _audit_negative_controls(
     A missed control or an execution error is a diagnostic result. The audit
     preserves that result and checks its identity and expected verdicts. It
     does not remove the task or invalidate unrelated campaign evidence.
+
+    Schema 1.1 is the record of the published campaign, which called the
+    comparison directly. Schema 2.0 scores each control through every check.
     """
 
+    if payload.get("schema_version") == "2.0":
+        return _audit_scored_negative_controls(payload, expected_task_digests)
     expected_controls = {
         "omit_nonstuttering_behavior",
         "add_initial_shape_change_behavior",
@@ -1315,6 +1320,98 @@ def _audit_negative_controls(
         "errors": sorted(errors),
         "tasks_covered": len(by_task),
         "not_attempted": sorted(set(expected_task_digests) - set(by_task)),
+    }
+
+
+def _audit_scored_negative_controls(
+    payload: dict[str, Any], expected_task_digests: dict[str, str]
+) -> dict[str, Any]:
+    """Check the controls that the complete evaluator scored."""
+
+    targets = {
+        "omit_nonstuttering_behavior": "required_behavior",
+        "add_foreign_step": "extra_behavior",
+    }
+    known_outcomes = {
+        "rejected",
+        "missed",
+        "rejected_for_another_reason",
+        "no_verdict",
+        "no_baseline",
+        "not_buildable",
+    }
+    if not isinstance(payload.get("evaluator_image"), str) or not payload[
+        "evaluator_image"
+    ]:
+        raise ValueError("negative controls name no evaluator image")
+    outcomes: dict[str, Counter[str]] = {name: Counter() for name in targets}
+    by_task: dict[str, set[str]] = defaultdict(set)
+    detected = 0
+    missed: list[str] = []
+    undecided: list[str] = []
+    errors: list[str] = []
+    for item in _list(payload.get("records"), "negative controls"):
+        record = _mapping(item, "negative control")
+        task, control = str(record.get("task")), str(record.get("control"))
+        identity = f"{task}/{control}"
+        if control not in targets or record.get("target_check") != targets[control]:
+            raise ValueError("negative control has an unexpected target check")
+        if control in by_task[task]:
+            raise ValueError(f"negative control is repeated: {identity}")
+        by_task[task].add(control)
+        if task not in expected_task_digests:
+            raise ValueError(
+                f"negative controls name tasks outside the scored set: {task}"
+            )
+        if record.get("task_digest") != expected_task_digests[task]:
+            raise ValueError("negative control is stale")
+        outcome = str(record.get("outcome"))
+        if outcome not in known_outcomes:
+            raise ValueError(f"negative control has an unknown outcome: {identity}")
+        outcomes[control][outcome] += 1
+        evidence = _mapping(record.get("evidence"), "negative control evidence")
+        rejected = (
+            outcome == "rejected"
+            and record.get("error") is None
+            and evidence.get(targets[control]) == "behavior_difference"
+        )
+        if record.get("detected") is not rejected:
+            raise ValueError("detected negative control is inconsistent")
+        if rejected:
+            detected += 1
+        elif record.get("error") is not None:
+            errors.append(identity)
+        elif outcome == "missed":
+            missed.append(identity)
+        else:
+            undecided.append(identity)
+    partial = sorted(
+        task for task, controls in by_task.items() if controls != set(targets)
+    )
+    if partial:
+        raise ValueError(
+            "negative-control matrix is incomplete for: " + ", ".join(partial)
+        )
+    coverage = {}
+    for control, counts in outcomes.items():
+        planned = sum(counts.values())
+        decided = counts["rejected"] + counts["missed"]
+        coverage[control] = {
+            "planned": planned,
+            "decided": decided,
+            "rejected": counts["rejected"],
+            "verdict_coverage": decided / planned if planned else None,
+            "rejection_rate": counts["rejected"] / decided if decided else None,
+        }
+    return {
+        "records": sum(map(len, by_task.values())),
+        "detected": detected,
+        "missed": sorted(missed),
+        "undecided": sorted(undecided),
+        "errors": sorted(errors),
+        "tasks_covered": len(by_task),
+        "not_attempted": sorted(set(expected_task_digests) - set(by_task)),
+        "coverage": coverage,
     }
 
 
@@ -1467,6 +1564,8 @@ def audit_clean_evaluation(
             "negative_controls": _digest(negative_controls_path),
         },
     }
+    if "coverage" in negative_controls:
+        result["negative_control_coverage"] = negative_controls["coverage"]
     if len(evaluator_sources) > 1:
         result["compatible_evaluator_images"] = [
             {

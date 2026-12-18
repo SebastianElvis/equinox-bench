@@ -164,11 +164,11 @@ def test_reused_controls_must_exist_and_hold_a_record(tmp_path: Path) -> None:
     from tla_agent_bench.run.campaign import calibrate_controls
 
     with pytest.raises(ValueError, match="control record is missing"):
-        calibrate_controls([], tmp_path, reuse=True)
+        calibrate_controls([], tmp_path, evaluator_image="unused", reuse=True)
 
     for name in ("reference-calibration.json", "behavior-control-calibration.json"):
         (tmp_path / name).write_text("{}\n", encoding="utf-8")
-    calibrate_controls([], tmp_path, reuse=True)
+    calibrate_controls([], tmp_path, evaluator_image="unused", reuse=True)
 
 
 def test_an_empty_campaign_is_an_error(tmp_path: Path) -> None:

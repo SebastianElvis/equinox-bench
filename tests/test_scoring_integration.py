@@ -24,14 +24,25 @@ from tla_agent_bench.evaluator.scoring import (
     behavior_reference,
 )
 from tla_agent_bench.interface import declared_interface
-from tla_agent_bench.models import DeclaredInterface
+from tla_agent_bench.models import DeclaredInterface, TaskSpec
 from tla_toolkit.toolchain import TlaToolchain
 from tla_toolkit.semantics import Module
 from tla_agent_bench.tla.behavior import (
     load_behavior_contract,
     ObservableBehaviorContract,
 )
+from tla_agent_bench.tla.controls import (
+    BehaviorControl,
+    control_next_definition,
+)
 from tla_agent_bench.tla.source_copy import copy_source_as_candidate
+from tla_dataset_curator.behavior_suitability import write_control_submission
+from tla_dataset_curator.calibrate_behavior_controls import (
+    TARGET_CHECKS,
+    Evidence,
+    _initial_state,
+    check_evidence,
+)
 from tla_agent_bench.io import load_model
 from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
@@ -611,3 +622,34 @@ def test_redaction_keeps_verdicts_and_drops_diagnostics() -> None:
         }
     ]
     assert "diagnostics" not in public["checks"][0]
+
+
+# --- Negative controls through every check ----------------------------------
+
+
+@pytest.mark.parametrize("control", list(BehaviorControl))
+def test_each_negative_control_fails_its_target_behavior_check(
+    tmp_path: Path, control: BehaviorControl
+) -> None:
+    """The control is an ordinary submission of an unchanged task package."""
+
+    package = ROOT / "dataset/tasks/readers-writers-lock"
+    task = load_model(package / "hidden-eval-data/manifest.yaml", TaskSpec)
+    contract = load_behavior_contract(package)
+    toolchain = _toolchain()
+    definition = control_next_definition(
+        control, contract, _initial_state(package, task, toolchain)
+    )
+    write_control_submission(tmp_path, package, task, next_definition=definition)
+
+    result = score_task(package, tmp_path, toolchain)
+
+    target = TARGET_CHECKS[control]
+    (other,) = set(TARGET_CHECKS.values()) - {target}
+    verdicts = _verdicts(result)
+    assert verdicts[Check.PACKAGE_BUILD.value] == "pass"
+    assert verdicts[Check.EXECUTION.value] == "pass"
+    assert verdicts[target.value] == "fail"
+    assert verdicts[other.value] == "pass"
+    checks = {item.check: item.model_dump(mode="json") for item in result.checks}
+    assert check_evidence(checks[target]) is Evidence.DIFFERENCE

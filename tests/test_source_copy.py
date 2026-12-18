@@ -20,6 +20,7 @@ def _copy(
     root: str,
     *others: str,
     variables: dict[str, str] | None = None,
+    next_definition: str | None = None,
     **contract: object,
 ) -> str:
     """Write each module body, and copy the module `Protocol`."""
@@ -40,6 +41,7 @@ def _copy(
             **contract,
         ),
         modules=paths[1:],
+        next_definition=next_definition,
     )
 
 
@@ -280,7 +282,8 @@ def test_a_public_alias_reads_an_unnamed_instance(tmp_path: Path) -> None:
         source_operators={"Ready": "O1", "Both": "O2"},
     )
 
-    assert _holds(candidate, "INSTANCE Theorems WITH pending <- V2, state <- V1")
+    assert "INSTANCE" not in candidate
+    assert _holds(candidate, "Ready == V1 /\\ V2")
     assert "O1 == Ready" in candidate
     assert "O2(p1) == Both(p1)" in candidate
 
@@ -344,7 +347,7 @@ def test_a_wide_character_in_a_comment_keeps_the_columns(tmp_path: Path) -> None
 
 
 def test_a_wrong_position_is_an_error() -> None:
-    module = ModuleText("Protocol", (), (1, 0), (2, 1), ((1, 1, 5),))
+    module = ModuleText("Protocol", (), (1, 0), (2, 1), (), ((1, 1, 5),), ())
 
     with pytest.raises(ValueError, match="holds 'other', not 'state'"):
         _ModuleEditor("other\n====", module).replace(1, 1, "state", "V1")
@@ -374,3 +377,82 @@ def test_an_unknown_public_operator_is_an_error(tmp_path: Path) -> None:
             "Next == UNCHANGED state\n====\n",
             source_operators={"Missing": "O1"},
         )
+
+
+def test_an_identity_instance_moves_into_the_copy(tmp_path: Path) -> None:
+    """The copy must not share the instantiated definitions with the source."""
+
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
+EXTENDS Naturals
+Node == 1..2
+VARIABLE state
+vars == <<state>>
+INSTANCE Base
+====
+""",
+        """---- MODULE Base ----
+EXTENDS FiniteSets
+CONSTANT Node
+VARIABLE state
+vars == << state >>  \\* the same definition with another layout
+Init == state = Cardinality(Node)
+Next == UNCHANGED vars
+====
+""",
+    )
+
+    assert "INSTANCE" not in candidate
+    assert "CONSTANT" not in candidate
+    assert candidate.count("vars ==") == 1
+    assert _holds(candidate, "Init == V1 = Cardinality(Node)")
+
+
+def test_an_inlined_instance_keeps_the_columns(tmp_path: Path) -> None:
+    candidate = _copy(
+        tmp_path,
+        "---- MODULE Protocol ----\nVARIABLE state\n"
+        "INSTANCE Base Safe == /\\ FALSE\n"
+        + " " * 22
+        + "/\\ FALSE => TRUE\n====\n",
+        "---- MODULE Base ----\n"
+        "VARIABLE state Init == /\\ state = TRUE\n"
+        + " " * 23
+        + "/\\ TRUE\nNext == UNCHANGED state\n====\n",
+    )
+    lines = candidate.splitlines()
+
+    for name in ("Init ==", "Safe =="):
+        first = next(index for index, line in enumerate(lines) if name in line)
+        assert lines[first].index("/\\") == lines[first + 1].index("/\\")
+
+
+def test_two_different_definitions_of_one_name_are_an_error(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="SANY did not resolve"):
+        _copy(
+            tmp_path,
+            "---- MODULE Protocol ----\nVARIABLE state\nOne == TRUE\n"
+            "INSTANCE Base\n====\n",
+            "---- MODULE Base ----\nVARIABLE state\nOne == FALSE\n"
+            "Init == state = One\nNext == UNCHANGED state\n====\n",
+        )
+
+
+def test_a_replacement_reads_the_source_next_state_operator(tmp_path: Path) -> None:
+    candidate = _copy(
+        tmp_path,
+        """---- MODULE Protocol ----
+VARIABLE state
+Init == state = TRUE
+Next == state' = ~state
+Spec == Init /\\ [][Next]_state
+====
+""",
+        source_operators={"Init": "O1"},
+        next_definition=f"    O1 /\\ {SOURCE_DEFINITION_PREFIX}Next",
+    )
+
+    assert _holds(candidate, f"{SOURCE_DEFINITION_PREFIX}Next == V1' = ~V1")
+    assert _holds(candidate, f"[][{SOURCE_DEFINITION_PREFIX}Next]_V1")
+    assert _holds(candidate, f"Next == O1 /\\ {SOURCE_DEFINITION_PREFIX}Next ====")

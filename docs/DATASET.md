@@ -925,6 +925,8 @@ uv run tlacurator calibrate-references \
 
 The command copies the source under the public names. SANY gives the exact
 position of each state variable, and the copy changes only those positions. The
+copy also holds the text of an unnamed `INSTANCE` that maps each declaration to
+its own name, because G1 looks for the public names in `Solution.tla`. The
 command reports an error when a position does not hold the expected name, or
 when the copy declares other state variables. It then
 runs all five gates in the resolved evaluator image. The image must carry the
@@ -965,23 +967,39 @@ Run the source-derived negative controls with:
 
 ```sh
 uv run tlacurator calibrate-controls \
-  dataset/tasks/<task> --output behavior-control-calibration.json
+  dataset/tasks/<task> \
+  --evaluator-image IMAGE_ID \
+  --output behavior-control-calibration.json
 ```
 
-The command makes two temporary candidates. One candidate removes all
-nonstuttering steps. The required-behavior check must reject it. The other
-candidate adds a finite, shape-changing step from an initial state. The
-extra-behavior check must reject it. A shape change can also make the reverse
-value comparison fail. The control record therefore permits either `pass` or
-`behavior_mismatch` for the required-behavior check. It never permits an
-infrastructure error. The command does not edit an imported source file. Run
-the control for each scored task. Keep a control that the evaluator does not
-detect as a dataset or evaluator defect.
+Each control is an ordinary submission, and the evaluator scores it through all
+five gates with the unchanged task package. The command first scores the
+positive control of the task as a baseline. It then scores two negative
+controls. Each one copies the source and changes only the next-state operator:
 
-The negative control uses the same source copy as the positive control, so
-it covers the same packages. Its coverage is a subset of the scored set and it
-admits no task. A control that the evaluator builds but does not detect stays
-an error, because that result reports an evaluator defect.
+- `omit_nonstuttering_behavior` has only stuttering steps. G4 must reject it.
+- `add_foreign_step` gives one state variable a value that the protocol does not
+  use. The new value has the same type, so TLC can compare it. G5 must reject it.
+
+The target gate decides the control. The record gives the evidence of both
+behavior gates and one outcome:
+
+| Outcome | Meaning |
+|---|---|
+| `rejected` | The target gate found a behavior difference. The other behavior gate found none. |
+| `missed` | The target gate completed and found no difference. Examine the evaluator. |
+| `rejected_for_another_reason` | A gate failed, but not for the added difference. An evaluation error is an example. |
+| `no_verdict` | A behavior gate did not complete, or the container did not score the control. |
+| `no_baseline` | The positive control did not pass, so a rejection proves nothing. |
+| `not_buildable` | The command could not make the control. The record keeps the reason. |
+
+The summary gives the verdict coverage beside the rejection rate. The coverage
+is the decided controls divided by the planned controls. A decided control is
+`rejected` or `missed`. The rejection rate is the rejected controls divided by
+the decided controls.
+
+A negative control admits no task. Keep a control that the evaluator does not
+reject as a dataset defect or an evaluator defect.
 
 Normalize identifiers, remove names and citations, and compare prompt n-grams
 against paper text, source documentation, and public TLA+ datasets. A curator

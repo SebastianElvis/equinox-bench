@@ -39,6 +39,21 @@ class OmittedSubstitution:
     value: str
 
 
+@dataclass(frozen=True, order=True)
+class IdentityInstance:
+    """One unnamed INSTANCE that maps each declaration to its own name.
+
+    The body of the target, without its declarations, has the same meaning.
+    """
+
+    module: str
+    line: int
+    column: int
+    end_line: int
+    end_column: int
+    target: str
+
+
 @dataclass(frozen=True)
 class ModuleText:
     """The module body, from the end of EXTENDS to the module end."""
@@ -47,8 +62,14 @@ class ModuleText:
     extends: tuple[str, ...]
     body: tuple[int, int]
     end: tuple[int, int]
+    #: The range of each CONSTANT and VARIABLE statement: the first line and
+    #: column, then the last line and column.
+    declarations: tuple[tuple[int, int, int, int], ...]
     #: The line, the first column, and the length of each token.
     tokens: tuple[tuple[int, int, int], ...]
+    #: The range and the tokens of each operator definition, in source order.
+    operators: tuple[tuple[tuple[int, int, int, int], tuple[str, ...]], ...]
+
 
 @dataclass(frozen=True)
 class Positions:
@@ -65,6 +86,7 @@ class Positions:
     modules: dict[str, ModuleText]
     sites: tuple[Site, ...]
     omitted: tuple[OmittedSubstitution, ...]
+    identity_instances: tuple[IdentityInstance, ...]
 
 
 def read_positions(module_path: Path) -> Positions:
@@ -85,8 +107,16 @@ def read_positions(module_path: Path) -> Positions:
                 extends=tuple(item["extends"]),
                 body=(item["body_line"], item["body_column"]),
                 end=(item["end_line"], item["end_column"]),
+                declarations=tuple(
+                    (first, start, last, end)
+                    for first, start, last, end in item["declarations"]
+                ),
                 tokens=tuple(
                     (line, column, length) for line, column, length in item["tokens"]
+                ),
+                operators=tuple(
+                    (tuple(operator["range"]), tuple(operator["tokens"]))
+                    for operator in item["operators"]
                 ),
             )
             for item in payload["modules"]
@@ -111,6 +141,21 @@ def read_positions(module_path: Path) -> Positions:
                         item["value"],
                     )
                     for item in payload["omitted"]
+                }
+            )
+        ),
+        identity_instances=tuple(
+            sorted(
+                {
+                    IdentityInstance(
+                        item["module"],
+                        item["line"],
+                        item["column"],
+                        item["end_line"],
+                        item["end_column"],
+                        item["target"],
+                    )
+                    for item in payload["identity_instances"]
                 }
             )
         ),
