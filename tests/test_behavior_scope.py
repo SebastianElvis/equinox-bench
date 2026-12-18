@@ -318,8 +318,8 @@ def test_nano_scope_uses_public_state_aliases() -> None:
     contract = _contract("tlaplus-nano-blockchain-small")
 
     assert contract.config_scope_operators["N"] == (
-        "INSTANCE Nano WITH distributedLedger <- V1, "
-        "lastHash <- V3, received <- V4"
+        "INSTANCE Nano WITH KeyPair <- O2, Ownership <- O3, "
+        "distributedLedger <- V1, lastHash <- V3, received <- V4"
     )
     assert "V2[hash]" in contract.config_scope_operators["HashOf"]
     assert "hashFunction" not in contract.config_scope_operators["HashOf"]
@@ -329,7 +329,7 @@ def test_nano_scope_uses_public_state_aliases() -> None:
 
     scope = _wrapper(contract).split("Source == INSTANCE", maxsplit=1)[0]
     assert (
-        "N == INSTANCE Nano WITH distributedLedger <- V1, "
-        "lastHash <- V3, received <- V4"
+        "N == INSTANCE Nano WITH KeyPair <- O2, Ownership <- O3, "
+        "distributedLedger <- V1, lastHash <- V3, received <- V4"
     ) in scope
     assert "hashFunction" not in scope

@@ -2533,7 +2533,7 @@ def _cache_constant_definitions(work: Path, wrapper: Path, config: Path) -> None
     definitions: list[str] = []
     overrides: dict[tuple[str, str], str] = {}
     for alias, module, substitutions in re.findall(
-        r"(?ms)^(\w+) == INSTANCE (\w+)\b(.*?)(?=\n\s*\n|\n====)", text
+        r"(?ms)^(\w+) == INSTANCE (\w+)\b(.*?)(?=\n\S|\n\s*\n)", text
     ):
         if module not in files or module.endswith(_CACHE):
             continue
