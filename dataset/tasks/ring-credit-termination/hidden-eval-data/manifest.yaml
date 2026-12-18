@@ -57,12 +57,15 @@ local_files:
   sha256: 7288b3fd77a208bf773ac4b13d52a6d1f999b3c01daf89117e78407eee18988c
 - source_path: specifications/ewd998/README.md
   sha256: 150346e0f7fc0485181a6ccda2aa563d777785b9945ea444f430b34b11872af9
+curator_model:
+- local_path: analysis/model/EWD998Bounded.cfg
+  sha256: 294813596dae49a7370b0aabb5595891e033b45b46a2cb845a4e52aa4738f792
 configurations:
 - kind: small
   timeout_seconds: 120
   max_states: 200000
 - kind: medium
-  max_states: 1500000
+  max_states: 1520618
 - kind: edge
   timeout_seconds: 120
   max_states: 20000
