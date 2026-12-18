@@ -14,15 +14,13 @@ position in the ring. Define `Id` as the function that maps each
 node to its identifier.
 
 Any subset of nodes may initiate the election, including the empty
-subset. Nodes do not fail. The ring membership and identifiers do
-not change.
+subset.
 
 ## State
 
 Maintain the following observable state.
 
 - `msgs` maps each node to a set of incoming identifiers.
-  Messages are unordered, and duplicate identifiers collapse.
 - `pc` maps each node to its control location.
 - `initiator` maps each node to a Boolean that indicates whether
   it initiates the election.
@@ -35,6 +33,16 @@ A non-initiator starts in state `"lost"`.
 Every node starts at control location `"n0"`.
 
 The initiator assignment remains unchanged throughout the execution.
+
+## Communication
+
+Messages travel in one direction around the ring.
+Every send adds an identifier to the incoming message set
+of the sender's successor.
+
+Messages are unordered, and duplicate identifiers collapse.
+A node may select any one pending identifier when handling
+an incoming message.
 
 ## Transitions
 
@@ -75,7 +83,19 @@ Each action leaves all state components unchanged except for the
 updates described above. Messages do not disappear except through
 the specified receive action.
 
-## Properties and fairness
+## Faults
+
+Nodes do not fail. The ring membership and identifiers do
+not change.
+
+## Fairness
+
+`Spec` permits stuttering and requires weak fairness for the
+combined step relation of each individual node.
+
+Do not require strong fairness or fairness for individual messages.
+
+## Properties
 
 `TypeOK` checks the domains of all observable variables.
 Each incoming message set contains only node identifiers.
@@ -90,10 +110,6 @@ must be in state `"lost"`.
 `Liveness` requires that if at least one node is initially a
 candidate, some node eventually wins.
 
-`Spec` permits stuttering and requires weak fairness for the
-combined step relation of each individual node.
-
-Do not require strong fairness or fairness for individual messages.
 Do not require a winner when no node initiates the election.
 
 ## Observable Interface
