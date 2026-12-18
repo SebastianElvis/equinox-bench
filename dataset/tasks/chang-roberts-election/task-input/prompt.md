@@ -1,60 +1,131 @@
-# Chang–Roberts election on a unidirectional ring
+# Natural-language formalization task
 
-Write an executable TLA+ specification of this ring-election
-protocol.
+Write an executable TLA+ specification of a leader-election protocol
+on a unidirectional ring.
 
 ## Model
 
-`N` is one of `1`, `3`, or `4`. Nodes are exactly `1..N`, arranged in one directed ring;
-the successor of `N` is `1`, and every other node's successor is `n+1`.
-Natural constants `Id1` through `Id4` supply the finite-scope identifiers.
-Define the required operator `Id` as the length-`N` sequence whose first
-entries are those constants, so `Id[n]` is node `n`'s identifier. Identifiers
-of present nodes are pairwise distinct. The exact configured sequences are
-`<<7>>`, `<<3,1,2>>`, and `<<4,1,3,2>>`.
+The ring contains `N` nodes numbered from 1 through `N`.
+The successor of the last node is the first node.
+The successor of each other node is the next node in the ring.
 
-Each node nondeterministically starts either as an initiator (`cand`) or a
-non-initiator (`lost`). `initiator` never changes. Incoming channels are
-unordered sets: `msgs[n]` contains identifiers waiting at node `n`, so
-duplicate copies of the same identifier at one node collapse.
+Each node has a unique natural-number identifier equal to its
+position in the ring. Define `Id` as the function that maps each
+node to its identifier.
 
-The exact observable string literals are:
+Any subset of nodes may initiate the election, including the empty
+subset.
 
-- `pc[n]` is `"Start"` or `"Receive"`;
-- `state[n]` is `"cand"`, `"lost"`, or `"won"`.
+## State
+
+Maintain the following observable state.
+
+- `msgs` maps each node to a set of incoming identifiers.
+- `pc` maps each node to its control location.
+- `initiator` maps each node to a Boolean that indicates whether
+  it initiates the election.
+- `state` maps each node to its election status.
+
+Initially, all incoming message sets are empty.
+Each node independently chooses whether to initiate the election.
+An initiator starts in state `"cand"`.
+A non-initiator starts in state `"lost"`.
+Every node starts at control location `"n0"`.
+
+The initiator assignment remains unchanged throughout the execution.
+
+## Communication
+
+Messages travel in one direction around the ring.
+Every send adds an identifier to the incoming message set
+of the sender's successor.
+
+Messages are unordered, and duplicate identifiers collapse.
+A node may select any one pending identifier when handling
+an incoming message.
 
 ## Transitions
 
-`Start(n)` executes once when `pc[n] = "Start"`. An initiator adds its own
-identifier to its successor's incoming set; a non-initiator sends nothing.
-Either way, it moves to `"Receive"`.
+Each step selects one node and executes one enabled action.
 
-`Handle(n,id)` requires `pc[n] = "Receive"` and `id \in msgs[n]`, and first
-removes that identifier from `msgs[n]`.
+### Initial send
 
-- A node already in `"lost"` forwards the identifier to its successor.
-- A candidate receiving `id < Id[n]` becomes `"lost"` and forwards `id`.
-- A candidate receiving `id > Id[n]` discards it.
-- A candidate receiving its own identifier discards it and becomes `"won"`.
+`Start(n)` is enabled when node `n` is at control location `"n0"`.
 
-The receive control location loops. Nodes do not fail, channels do not lose
-messages, and membership and identifiers do not change.
+An initiator adds its own identifier to the incoming message set
+of its successor. A non-initiator sends nothing.
 
-## Properties and fairness
+In both cases, the node moves to control location `"n1"`.
+This action does not change the election status of any node.
 
-`Safety` includes types and states that any winner is an initiator with the
-smallest identifier among all initiators, while every other node is lost.
-There is at most one winner.
+### Message handling
 
-`Spec` is stuttering-closed and weakly fair for each individual node's whole
-step relation (`Start(n)` or some enabled `Handle(n,id)`). The source liveness
-claim is conditional: if at least one node starts as a candidate, eventually
-some node wins. Do not claim progress without an initiator or add strong
-fairness.
+`Handle(n)` is enabled when node `n` is at control location `"n1"`
+and its incoming message set is nonempty.
 
-## Observable interface and deliverables
+The node nondeterministically selects one identifier from its
+incoming message set and removes it.
 
-Keep every variable, literal, action signature, and required operator exactly
-as declared in `interface.yaml`. Helpers and auxiliary variables are allowed and
-projected away. Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and
-optional local helpers. Use direct TLA+.
+Apply the following rules in the same atomic step.
+
+- A node in state `"lost"` forwards the identifier to its successor.
+- Otherwise, if the received identifier is smaller than the node's
+  own identifier, the node changes its state to `"lost"` and
+  forwards the received identifier to its successor.
+- Otherwise, if the received identifier is larger than the node's
+  own identifier, the node discards it.
+- Otherwise, the node discards the identifier and changes its state
+  to `"won"`.
+
+The node remains at control location `"n1"`.
+
+Each action leaves all state components unchanged except for the
+updates described above. Messages do not disappear except through
+the specified receive action.
+
+## Faults
+
+Nodes do not fail. The ring membership and identifiers do
+not change.
+
+## Fairness
+
+`Spec` permits stuttering and requires weak fairness for the
+combined step relation of each individual node.
+
+Do not require strong fairness or fairness for individual messages.
+
+## Properties
+
+`TypeOK` checks the domains of all observable variables.
+Each incoming message set contains only node identifiers.
+The control locations are `"n0"`, `"n1"`, and `"Done"`.
+The election states are `"cand"`, `"lost"`, and `"won"`.
+No transition enters `"Done"`.
+
+`Safety` requires that every winner is an initiator with the smallest
+identifier among all initiators. If a node wins, every other node
+must be in state `"lost"`.
+
+`Liveness` requires that if at least one node is initially a
+candidate, some node eventually wins.
+
+Do not require a winner when no node initiates the election.
+
+## Observable Interface
+
+Expose exactly these required names and signatures.
+
+- Constants: `N`
+- Variables: `msgs`, `pc`, `initiator`, `state`
+- Actions: `Start(n)`, `Handle(n)`
+- Operators: `Id`, `Init`, `Next`, `Spec`, `TypeOK`, `Safety`, `Liveness`
+
+## Deliverables
+
+Write an executable module named `Solution` in direct TLA+.
+You may introduce helpers and auxiliary state.
+Preserve the required observable state and transition behavior.
+
+Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and any
+required local helper files.

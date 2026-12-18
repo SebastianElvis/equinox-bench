@@ -1,0 +1,10 @@
+source_variables:
+  readers: readers
+  writers: writers
+  waiting: waiting
+
+source_actions:
+  TryRead: RequestRead
+  TryWrite: RequestWrite
+  ReadOrWrite: Admit
+  Stop: Finish

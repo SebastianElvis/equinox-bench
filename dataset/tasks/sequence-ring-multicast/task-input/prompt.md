@@ -2,126 +2,206 @@
 
 ## Model
 
-`Producers` and `Consumers` are finite, nonempty, disjoint sets. `Size` and
-`MaxSeq` are positive integers. The ring indices are `0..Size-1`. Published
-values are their globally assigned sequence numbers `0..MaxSeq-1`; `-1` is
-the initial empty sentinel.
+Model a shared ring buffer with multiple writers and readers.
+Writers claim globally ordered sequence numbers and publish the
+claimed numbers as event values. Every reader consumes the same
+event stream in sequence order.
 
-Each sequence maps to slot `sequence % Size`. Its wrap round is
-`sequence \div Size`. A slot's Boolean publication marker is true for a
-published even round and false for a published odd round. All markers start
-false, so an uninitialized round-zero slot is not yet published; completing a
-write flips the marker.
+`Writers` and `Readers` are finite, nonempty, disjoint sets of
+thread identifiers. `Size` and `MaxPublished` are positive integers.
+The constant `NULL` is distinct from every integer.
+
+The ring has indices `0..(Size - 1)`. Sequence number `s` occupies
+slot `s % Size`. Its wrap round is `s \div Size`.
 
 ## State
 
-Use these exact public aliases and TLA+ set expressions:
+Use the following seven observable variables.
 
-- `Participants == Producers \cup Consumers`;
-- `Indices == 0..(Size - 1)`;
-- `Sequences == 0..(MaxSeq - 1)`; and
-- `Phases == {"advance", "access"}`.
+- `ringbuffer` is a record containing three fields. The field
+  `"slots"` maps each index to an integer event value or `NULL`.
+  The field `"readers"` maps each index to a subset of `Readers`.
+  The field `"writers"` maps each index to a subset of `Writers`.
+  The two sets record the threads currently accessing that slot.
+- `nextSeq` is a natural number identifying the next sequence
+  available for a writer to claim.
+- `claimed` maps each writer to its most recently claimed integer
+  sequence number.
+- `publishedParity` maps each index to a Boolean publication marker.
+- `cursor` maps each reader to the integer sequence number of its
+  most recently completed read.
+- `phase` maps every writer and reader to either `"Advance"` or
+  `"Access"`.
+- `consumed` maps every reader to a sequence of natural numbers
+  recording the event values it has read.
 
-The required observable variables have these exact types:
+Initially every slot contains `NULL` and every slot access set
+is empty. The next sequence number is zero. Every writer claim
+and reader cursor is -1. All publication markers are false,
+all consumption histories are empty, and all threads are in
+the `"Advance"` phase.
 
-- `slots \in [Indices -> -1..(MaxSeq - 1)]`;
-- `slotReaders \in [Indices -> SUBSET Consumers]`;
-- `slotWriters \in [Indices -> SUBSET Producers]`;
-- `nextSeq \in 0..MaxSeq`;
-- `claimed \in [Producers -> -1..(MaxSeq - 1)]`;
-- `publishedParity \in [Indices -> BOOLEAN]`;
-- `cursor \in [Consumers -> -1..(MaxSeq - 1)]`;
-- `phase \in [Participants -> Phases]`;
-- `consumed \in [Consumers -> Seq(Sequences)]`; and
-- `publishedSeq \in SUBSET Sequences`.
+## Shared-memory interaction
 
-- `slots` stores the sequence value currently written in every ring slot.
-- `slotReaders[i]` and `slotWriters[i]` track participants currently accessing
-  slot `i`.
-- `nextSeq` is the next globally claimable sequence.
-- `claimed[w]` is producer `w`'s most recent claim.
-- `publishedParity` stores the wrap-parity publication marker per slot.
-- `cursor[r]` is the last sequence whose read was fully completed by `r`.
-- `phase[a]` is `"advance"` between operations or `"access"` during the
-  participant's split slot access.
-- `consumed[r]` is the sequence of values read by `r`.
-- `publishedSeq` is a monotone history of completed publications.
+A writer reserves a sequence number before completing publication.
+Writers may finish their publications in a different order from
+the order in which they claimed their sequence numbers.
 
-Initially slots, claims, and cursors are `-1`; access sets and publication
-history are empty; parity markers are false; `nextSeq` is zero; histories are
-empty sequences; and every phase is `"advance"`.
+The slowest reader limits how far writers can advance. A writer
+can claim sequence number `s` only when the minimum reader cursor
+is at least `s - Size`.
+
+For any integer sequence number `s`, its publication test compares
+the marker of slot `s % Size` with the Boolean value of
+`(s \div Size) % 2 = 0`. The sequence passes this test when
+the two Boolean values are equal.
+
+Completing a write flips the marker of its slot. This distinguishes
+successive uses of the same slot as the ring wraps.
+
+Readers examine only the sequence immediately following their
+completed cursor. A later publication cannot allow a reader to
+skip an earlier sequence.
 
 ## Transitions
 
-`BeginWrite(writer)` requires an advancing producer and `nextSeq < MaxSeq`.
-Let `seq = nextSeq`, `index = seq % Size`, and let `minCursor` be the least
-consumer cursor. Backpressure requires `minCursor >= seq - Size`. The target
-slot must have no active reader or writer. Atomically:
+Each transition performs one of the following atomic actions.
+Every state component not explicitly updated by an action remains
+unchanged.
 
-- claim `seq` for `writer` and increment `nextSeq`;
-- write `seq` into the slot;
-- add `writer` to that slot's writer set;
-- change the producer phase to `"access"`.
+### Begin a write
 
-`EndWrite(writer)` requires an accessing producer still present in the writer
-set for its claimed slot. It removes that access, flips the slot's publication
-parity, adds the claimed sequence to `publishedSeq`, and returns the producer
-to `"advance"`.
+`BeginWrite(writer)` requires the writer to be in the `"Advance"`
+phase. Let `s` be the current value of `nextSeq` and let `i` be
+the corresponding ring index.
 
-`BeginRead(reader)` requires an advancing consumer. Let
-`seq = cursor[reader] + 1` and `index = seq % Size`. Require `seq < nextSeq`,
-require the slot's parity to mark exactly `seq`'s wrap round as published, and
-require no active writer on the slot. Atomically add the consumer to the
-slot's reader set, append the stored slot value to its `consumed` history, and
-change its phase to `"access"`.
+The minimum reader cursor must be at least `s - Size`.
 
-`EndRead(reader)` requires an accessing consumer present in the reader set for
-the slot of `cursor[reader] + 1`. It removes that access, advances the cursor
-by one, and returns the consumer to `"advance"`.
+The action performs all of the following updates atomically.
 
-`Next` existentially selects one instance of these four actions. Stuttering is
-provided only by the temporal specification.
+- Set the writer's claim to `s`.
+- Increment `nextSeq` by one.
+- Change the writer's phase to `"Access"`.
+- Add the writer to the writer set of slot `i`.
+- Store the value `s` in slot `i`.
 
-## Concurrency and ordering
+### Complete a write
 
-Claims are globally unique because `BeginWrite` atomically increments
-`nextSeq`. Producers may complete publications out of claim order. Consumers
-read only their next sequence, so a published later sequence cannot bypass an
-unpublished gap. A slot cannot be overwritten until every consumer has
-advanced through the sequence one full ring behind. Active readers and writers
-of the same slot never overlap.
+`EndWrite(writer)` requires the writer to be in the `"Access"`
+phase. Determine the target slot from its current claim.
+
+Remove the writer from that slot's writer set, flip the slot's
+publication marker, and return the writer to `"Advance"`.
+The writer retains its most recent claim.
+
+### Begin a read
+
+`BeginRead(reader)` requires the reader to be in the `"Advance"`
+phase. Let `s` be its completed cursor plus one and let `i` be
+the corresponding ring index.
+
+The publication test for `s` must hold.
+
+Change the reader's phase to `"Access"`, add the reader to the
+reader set of slot `i`, and append the current value of that slot
+to the reader's consumption history.
+
+The completed cursor remains unchanged during this action.
+
+### Complete a read
+
+`EndRead(reader)` requires the reader to be in the `"Access"`
+phase. Determine the target slot from its completed cursor plus
+one.
+
+Remove the reader from that slot's reader set, increment its
+completed cursor by one, and return it to `"Advance"`.
+
+### Next-state relation
+
+`Init` specifies the initial state described above.
+
+`Next` is the disjunction of the four actions, existentially
+quantified over their respective writer or reader identifiers.
+The actions use exactly the enabling conditions given above.
+
+`Spec` combines initialization, the next-state relation allowing
+stuttering over all seven observable variables, and the fairness
+conditions below.
+
+## Faults
+
+Threads do not crash or change membership. Events are neither
+lost nor corrupted. Threads may be delayed arbitrarily, subject
+to the stated fairness assumptions.
 
 ## Fairness
 
-Use weak fairness for each consumer's `BeginRead` and `EndRead`. Producer
-actions have no fairness requirement.
+For every reader separately, impose weak fairness on
+`BeginRead(reader)` and weak fairness on `EndRead(reader)`.
+
+Each continuously enabled reader action must eventually occur.
+Writer actions have no fairness requirement.
+
+A writer may therefore leave a claimed sequence unpublished
+indefinitely. Readers must respect such publication gaps.
 
 ## Properties
 
-`Safety` includes type correctness, absence of overlapping reader/writer or
-multiple-writer slot access, exact in-order histories
-`consumed[r] = <<0, 1, ..., Len(consumed[r])-1>>`, and phase-sensitive cursor
-alignment: in `"advance"` the cursor is `Len(consumed[r])-1`, while in
-`"access"` the just-appended read has not yet advanced the cursor, so it is
-`Len(consumed[r])-2`.
+`TypeOK` checks the state domains described above, including
+the record fields, thread sets, integer claims and cursors,
+Boolean publication markers, thread phases, and consumption
+histories.
 
-For `i` in `0..MaxSeq-1`, say its prefix is published when every sequence in
-`0..i` belongs to `publishedSeq`. `Liveness` requires that once a prefix
-through `i` is published, every consumer eventually has a history of length at
-least `i+1`.
+`Safety` requires every slot to satisfy both conditions below.
 
-`StateConstraint` bounds only `nextSeq <= MaxSeq`.
+- Its reader set or its writer set is empty.
+- Its writer set contains at most one writer.
 
-The evaluator executes candidate-authored `Safety` and `Liveness` directly as
-diagnostic properties. Independent hidden safety and liveness properties
-remain authoritative.
+For `Liveness`, first determine an available sequence number
+in each state using the following rule.
 
-## Observable interface
+Form a candidate set containing all current writer claims and
+one less than the minimum current writer claim.
 
-Declare exactly the ten observable variables and four actions in the task
-manifest. Auxiliary state and helper operators are allowed.
+Use a bounded `CHOOSE` over this set to select a number `k`
+satisfying the following implication. If `k` passes the publication
+test, then no writer currently claims `k + 1` with `k + 1`
+also passing the publication test.
+
+Use the same parity test for every candidate, including negative
+candidates. The choice rule does not require a numerical maximum.
+
+For every reader `r` and each integer `i` from zero through
+`MaxPublished - 1`, require that eventually the following
+implication holds forever.
+
+If `i` lies in the range from zero through the selected available
+sequence number in the current state, then the history of `r`
+has length at least `i + 1` and its element at position `i + 1`
+equals `i`.
+
+The temporal operators apply to the entire implication.
+
+`StateConstraint` is exactly `nextSeq <= MaxPublished`.
+Apply this bound as a model-checking state constraint.
+The write action itself uses the capacity condition described
+in the transitions.
+
+## Observable Interface
+
+Expose exactly these required names and signatures.
+
+- Constants: `MaxPublished`, `Writers`, `Readers`, `Size`, `NULL`
+- Variables: `ringbuffer`, `nextSeq`, `claimed`, `publishedParity`, `cursor`, `phase`, `consumed`
+- Actions: `BeginWrite(writer)`, `EndWrite(writer)`, `BeginRead(reader)`, `EndRead(reader)`
+- Operators: `Init`, `Next`, `Spec`, `TypeOK`, `Safety`, `Liveness`, `StateConstraint`
 
 ## Deliverables
 
-Provide `Solution.tla`, `Solution.cfg`, and `submission.json`, defining all
-required operators from the task manifest.
+Provide an executable `Solution.tla`, its `Solution.cfg`,
+and `submission.json`. Define all required constants, variables,
+actions, and operators with the signatures listed above.
+
+Use direct TLA+ for the model. Helper operators are permitted
+without changing the observable state or transition semantics.
