@@ -33,7 +33,23 @@ generated states.
 
 **Required behavior.**
 
-The scored `task-input/prompt.md` is the authoritative natural-language task definition. A candidate must implement the observable declaration in `hidden-eval-data/manifest.yaml`. The machine-readable source adapter and TLC configuration support validation. They do not add protocol behavior.
+The public task description in `task-input/prompt.md` defines the
+required protocol behavior. The candidate must implement the observable
+interface in `task-input/interface.yaml`.
+
+The source adapter maps the six allocator, client, and network state
+variables to their public names. All seven action families retain their
+original names and arities.
+
+The message representation preserves the source record fields `type`,
+`clt`, and `rsrc`, together with their original value domains.
+
+The public operators `Spec`, `Message`, `TypeOK`, `Safety`, and
+`OwnershipMutex` correspond to `Specification`, `Messages`,
+`TypeInvariant`, `Invariant`, and `ResourceMutex`, respectively.
+
+The task distinguishes the source fairness assumptions from the three
+temporal properties that the candidate must satisfy.
 
 **Behavior discriminators.**
 
@@ -64,13 +80,47 @@ These configurations define machine-checking scopes. They do not change the prot
 - `medium`: `task-input/configurations/medium.cfg` with a 120-second timeout and a 1000000-state limit.
 - `edge`: `task-input/configurations/edge.cfg` with a 120-second timeout and a 1000000-state limit.
 
+**Fairness and liveness.**
+
+The source includes `Liveness` in `Specification` as a conjunction
+of weak fairness assumptions over scheduling, allocation, conditional
+resource return, and individual message reception.
+
+Scheduling appends newly scheduled clients behind existing clients.
+Once a resource needed by the earliest waiting client becomes free,
+later clients cannot reserve it while that demand persists.
+
+Allocation is weakly fair per client. Message reception is weakly fair
+per message, including return messages that must release previous
+reservations before the allocator can accept a new request from the
+same client.
+
+Once a client's local demand is empty, returning its entire remaining
+holding is weakly fair. Request generation itself has no fairness
+requirement.
+
+The pinned configuration checks the refinement property `SchedAllocator`.
+A separate TLC run under the unchanged source specification, with three
+clients and two resources, checked all three temporal properties:
+
+- `ClientsWillReturn`
+- `ClientsWillObtain`
+- `InfOftenSatisfied`
+
+TLC explored 17,701 distinct states without finding a violation.
+The existing weak fairness assumptions are sufficient for these
+properties in the checked finite configuration.
+
+Each public configuration explicitly checks the three temporal
+properties under the same fairness assumptions.
+
 ## Records
 
 <!-- tlacurator:records:start -->
 | Property | State | Explanation |
 |---|---|---|
 | `source_record` | `satisfied` | the pinned source, license, and imported file hashes are present. |
-| `bounded_execution` | `unknown` | the bounded execution did not check the observable interface. |
+| `bounded_execution` | `satisfied` | the pinned source passed its recorded bounded execution. |
 | `bounded_behavior_comparison` | `unknown` | a bounded behavior comparison is not recorded. |
 | `task_definition` | `satisfied` | the prompt and observable interface are present. |
 <!-- tlacurator:records:end -->
@@ -78,7 +128,6 @@ These configurations define machine-checking scopes. They do not change the prot
 **Known gaps.**
 
 <!-- tlacurator:gaps:start -->
-- `bounded_execution` is `unknown`: the bounded execution did not check the observable interface.
 - `bounded_behavior_comparison` is `unknown`: a bounded behavior comparison is not recorded.
 <!-- tlacurator:gaps:end -->
 
@@ -96,17 +145,12 @@ source guards and updates under consistently anonymized state names.
 `AllocatorRefinement.tla` proves that the scheduling allocator refines
 `SimpleAllocator`.
 
-The source technical note is archived at
-`source-records/resource-allocator-case-study.pdf` with
-SHA-256
-`6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77`.
-Its adjacent `.LICENSE.md` records the complete redistribution notice.
-The pinned executable module is vendored at
-the imported files in this task package.
+The imported executable modules and the technical note `allocator.pdf`
+are stored in `upstream/specifications/allocator/`.
 
-The official repository states that all examples are licensed under MIT.
-The redistributed technical note retains an adjacent complete MIT notice.
-New benchmark prose follows the repository's benchmark-data licensing policy.
+The source license is available in `upstream/LICENSE.md`.
+The pinned revision and SHA-256 digests of all imported files are
+recorded in `hidden-eval-data/manifest.yaml`.
 
 **References.**
 
