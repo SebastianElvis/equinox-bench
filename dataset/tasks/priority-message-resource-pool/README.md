@@ -25,7 +25,7 @@ explicit ordering step guarantees that an eligible request eventually
 remains eligible. Reconstructing that relationship from prose is substantially
 harder than writing a TLC-accepted state machine.
 
-The three task scopes reproduce the module's behavior. The medium scope has
+The three task scopes reproduce the module's behavior. The small scope has
 exactly the official implementation model's 17,701 distinct states and 64,414
 generated states.
 
