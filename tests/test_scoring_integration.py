@@ -30,8 +30,8 @@ from tla_toolkit.semantics import Module
 from tla_agent_bench.tla.behavior import (
     load_behavior_contract,
     ObservableBehaviorContract,
-    rewrite_source_as_candidate,
 )
+from tla_agent_bench.tla.source_copy import copy_source_as_candidate
 from tla_agent_bench.io import load_model
 from tla_agent_bench.evaluator.validation import (
     ValidationFailure,
@@ -410,13 +410,11 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     """
 
     task_root = ROOT / "dataset/tasks/simple-resource-allocator"
-    source_text = (
-        task_root / "upstream/specifications/allocator/SimpleAllocator.tla"
-    ).read_text(encoding="utf-8")
+    source = task_root / "upstream/specifications/allocator/SimpleAllocator.tla"
     submission = tmp_path / "reference"
     submission.mkdir()
     contract = load_behavior_contract(task_root)
-    candidate_text = rewrite_source_as_candidate(source_text, contract)
+    candidate_text = copy_source_as_candidate(source, contract)
     (submission / "Solution.tla").write_text(
         candidate_text, encoding="utf-8"
     )
@@ -447,15 +445,16 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
     """The evaluator uses the same public dependency that generation used."""
 
     task_root = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
-    source_text = (
+    source = (
         task_root
         / "upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla"
-    ).read_text(encoding="utf-8")
+    )
+    public_json = task_root / "task-input/files/Json.tla"
     contract = load_behavior_contract(task_root)
     submission = tmp_path / "reference-with-public-json"
     submission.mkdir()
     (submission / "Solution.tla").write_text(
-        rewrite_source_as_candidate(source_text, contract),
+        copy_source_as_candidate(source, contract, modules=[public_json]),
         encoding="utf-8",
     )
     (submission / "Solution.cfg").write_text(
@@ -466,7 +465,7 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
         encoding="utf-8",
     )
     (submission / "Json.tla").write_bytes(
-        (task_root / "task-input/files/Json.tla").read_bytes()
+        public_json.read_bytes()
     )
     (submission / "submission.json").write_text(
         json.dumps(
@@ -485,6 +484,39 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
 
     assert _verdicts(result) == {check.value: "pass" for check in Check}
     assert result.passed
+
+
+def test_the_source_copy_keeps_the_scope_of_a_negation(tmp_path: Path) -> None:
+    """A moved bullet would change `~(A /\\ B)` to `(~A) /\\ B`."""
+
+    source = tmp_path / "Protocol.tla"
+    source.write_text(
+        """---- MODULE Protocol ----
+VARIABLE s
+Init == s = FALSE
+Next == s' = s
+Safe == IF s THEN TRUE ELSE ~ /\\ TRUE
+                              /\\ FALSE
+====
+""",
+        encoding="utf-8",
+    )
+    candidate = copy_source_as_candidate(
+        source,
+        ObservableBehaviorContract(
+            source_module="Protocol",
+            variables=["V1"],
+            source_variables={"s": "V1"},
+        ),
+    )
+    (tmp_path / "Solution.tla").write_text(candidate, encoding="utf-8")
+    (tmp_path / "Solution.cfg").write_text(
+        "INIT Init\nNEXT Next\nINVARIANT Safe\n", encoding="utf-8"
+    )
+
+    result = _toolchain().tlc("Solution.tla", tmp_path, "Solution.cfg", 60)
+
+    assert result.exit_code == 0
 
 
 # --- Infrastructure errors stay distinct from protocol failures -------------

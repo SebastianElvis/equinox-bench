@@ -12,9 +12,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from enum import StrEnum
+from pathlib import Path
 from typing import Sequence
 
-from .behavior import ObservableBehaviorContract, rewrite_source_as_candidate
+from .behavior import ObservableBehaviorContract
+from .source_copy import copy_source_as_candidate
 
 
 CONTROL_NEXT_OPERATOR = "TlaAgentBenchControlNext"
@@ -36,22 +38,18 @@ class SourceDerivedControl:
 
 
 def source_derived_control(
-    source: str,
+    source: Path,
     contract: ObservableBehaviorContract,
     control: BehaviorControl,
     *,
-    inherited_modules: Sequence[str] = (),
+    modules: Sequence[Path] = (),
 ) -> SourceDerivedControl:
     """Return one mechanical mutation of a source-derived candidate.
 
-    `inherited_modules` carries the text of every module the source root
-    reaches, so the rewriter can read an inherited operator and an instantiated
-    module's declarations.
+    `modules` holds every other module that the source root reaches.
     """
 
-    candidate = rewrite_source_as_candidate(
-        source, contract, inherited_modules=inherited_modules
-    )
+    candidate = copy_source_as_candidate(source, contract, modules=modules)
     if re.search(rf"\b{re.escape(CONTROL_NEXT_OPERATOR)}\b", candidate):
         raise ValueError(
             f"source-derived candidate already declares {CONTROL_NEXT_OPERATOR}"

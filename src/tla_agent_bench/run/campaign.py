@@ -56,7 +56,7 @@ def calibrate_controls(
     """Write the control records, or check the records that already exist.
 
     A control is a diagnostic, not an admission gate. A source that the
-    rewriter cannot reach records `buildable: false` and does not stop the
+    curator cannot copy records `buildable: false` and does not stop the
     campaign. A control that was built and then did not pass reports itself
     here and carries on, because the audit records which tasks failed.
     """

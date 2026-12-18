@@ -24,9 +24,9 @@ from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     load_behavior_contract,
     evaluate_task_behavior,
-    rewrite_source_as_candidate,
-    source_closure_module_texts,
+    source_closure_paths,
 )
+from tla_agent_bench.tla.source_copy import copy_source_as_candidate
 from tla_agent_bench.tla.probe import pinned_toolchain
 from tla_dataset_curator.behavior_suitability import (
     BehaviorComparisonChecks,
@@ -197,15 +197,14 @@ def run(args: argparse.Namespace) -> int:
         contract = load_behavior_contract(task_root, contract_path)
         task = load_model(task_root / TASK_MANIFEST, TaskSpec)
         source_path = task_root / "upstream" / task.source_record.root
-        # A source module that a thin INSTANCE wrapper hides offers no
-        # definition to rewrite, so the evaluator cannot build a control for
-        # it. That is a property of the rewriter, not of the task, so record
-        # it apart from a control that was built and then failed.
+        # The copy raises an error when it cannot place every edit. That is a
+        # property of the source text, not of the task, so record it apart
+        # from a control that was built and then failed.
         try:
-            candidate_text = rewrite_source_as_candidate(
-                source_path.read_text(encoding="utf-8"),
+            candidate_text = copy_source_as_candidate(
+                source_path,
                 contract,
-                inherited_modules=source_closure_module_texts(task, task_root),
+                modules=source_closure_paths(task, task_root),
             )
         except (OSError, ValueError) as exc:
             records.append(
@@ -347,8 +346,8 @@ def run(args: argparse.Namespace) -> int:
         print(text, end="")
     else:
         args.output.write_text(text, encoding="utf-8")
-    # The control is a diagnostic, not an admission gate, so a task the
-    # rewriter cannot reach does not fail the run. A control that was built and
+    # The control is a diagnostic, not an admission gate, so a task that the
+    # command cannot copy does not fail the run. A control that was built and
     # then did not pass still exits non-zero, because that is a defect to
     # investigate.
     return (

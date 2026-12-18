@@ -22,6 +22,7 @@ import subprocess
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 # The exporter belongs to one exact JAR, so an installed copy keeps it beside
@@ -117,12 +118,62 @@ def _jar() -> Path:
     return jar
 
 
-def _classpath() -> str:
-    if not (SHIM_CLASSES / f"{SHIM_CLASS_NAME}.class").is_file():
+def _classpath(exporter: str) -> str:
+    if not (SHIM_CLASSES / f"{exporter}.class").is_file():
         raise SemanticsUnavailable(
             "SANY exporter not built; run ./scripts/build-sany-shim"
         )
     return os.pathsep.join([str(_jar()), str(SHIM_CLASSES)])
+
+
+def run_exporter(
+    exporter: str,
+    module_path: Path,
+    *,
+    search_paths: tuple[Path, ...] = (),
+    timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
+    """Run one SANY exporter on one module and return its JSON output."""
+
+    if not module_path.is_file():
+        raise ValueError(f"module does not exist: {module_path}")
+    with tempfile.TemporaryDirectory(prefix="tlabench-sany-semantics-") as raw:
+        work = Path(raw)
+        command = [
+            "java",
+            f"-Djava.io.tmpdir={work}",
+            "-cp",
+            _classpath(exporter),
+            exporter,
+            str(module_path.resolve()),
+            *(str(item.resolve()) for item in search_paths),
+        ]
+        env = {
+            "PATH": os.environ.get("PATH", ""),
+            "HOME": str(work),
+            "TMPDIR": str(work),
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+        }
+        try:
+            result = subprocess.run(
+                command,
+                cwd=work,
+                env=env,
+                text=True,
+                capture_output=True,
+                timeout=timeout_seconds,
+                check=False,
+            )
+        except FileNotFoundError as exc:
+            raise SemanticsUnavailable("java not found; install a JDK") from exc
+    if result.returncode < 0:
+        raise SemanticsUnavailable(f"signal {-result.returncode} stopped {exporter}")
+    if result.returncode != 0:
+        raise ValueError(
+            f"SANY did not resolve {module_path.name}: {result.stderr.strip()[-2000:]}"
+        )
+    return json.loads(result.stdout)
 
 
 def read_module(
@@ -137,40 +188,12 @@ def read_module(
     read a module must report that, because a guess becomes a wrong record.
     """
 
-    if not module_path.is_file():
-        raise ValueError(f"module does not exist: {module_path}")
-    with tempfile.TemporaryDirectory(prefix="tlabench-sany-semantics-") as raw:
-        work = Path(raw)
-        command = [
-            "java",
-            f"-Djava.io.tmpdir={work}",
-            "-cp",
-            _classpath(),
-            SHIM_CLASS_NAME,
-            str(module_path.resolve()),
-            *(str(item.resolve()) for item in search_paths),
-        ]
-        env = {
-            "PATH": os.environ.get("PATH", ""),
-            "HOME": str(work),
-            "TMPDIR": str(work),
-            "LANG": "C.UTF-8",
-            "LC_ALL": "C.UTF-8",
-        }
-        result = subprocess.run(
-            command,
-            cwd=work,
-            env=env,
-            text=True,
-            capture_output=True,
-            timeout=timeout_seconds,
-            check=False,
-        )
-    if result.returncode != 0:
-        raise ValueError(
-            f"SANY did not resolve {module_path.name}: {result.stderr.strip()[-2000:]}"
-        )
-    payload = json.loads(result.stdout)
+    payload = run_exporter(
+        SHIM_CLASS_NAME,
+        module_path,
+        search_paths=search_paths,
+        timeout_seconds=timeout_seconds,
+    )
     modules: dict[str, Module] = {}
     for raw in payload["modules"]:
         definitions = tuple(

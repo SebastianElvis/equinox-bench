@@ -12,7 +12,6 @@ from pydantic import Field, StrictInt, model_validator
 
 from ..intake import PROMPT_READY_STATUSES, validate_intake_task
 from .modules import (
-    declared_module_name,
     dependency_closure,
     extends_references,
     module_references,
@@ -50,7 +49,7 @@ from tla_toolkit.trace_basis import (
     parse_dot_graph,
 )
 from tla_toolkit.semantics import Module, read_module
-from tla_toolkit.signatures import parse_module_interface, strip_comments
+from tla_toolkit.signatures import strip_comments
 from tla_toolkit.toolchain import sany_succeeded
 from tla_toolkit.trace_inclusion import observable_trace_inclusion
 
@@ -1706,22 +1705,18 @@ def render_source_candidate(contract: ObservableBehaviorContract) -> str:
     )
 
 
-def source_closure_module_texts(
-    task: TaskSpec, package_root: Path
-) -> list[str]:
-    """Return the text of every module the pinned source root reaches.
+def source_closure_paths(task: TaskSpec, package_root: Path) -> list[Path]:
+    """Return each module that the pinned source root reaches, but not the root.
 
-    The rewriter reads operator arities and instantiated declarations from
-    these, because a source root reaches an operator through EXTENDS or through
-    an unnamed INSTANCE as readily as it defines one. The pinned source record
-    states the module search paths, so the walk resolves each name the way the
-    import did.
+    A source root reaches an operator through EXTENDS or through an unnamed
+    INSTANCE as readily as it defines one. The pinned source record states the
+    module search paths, so the walk resolves each name the way the import did.
     """
 
     checkout = package_root / "upstream"
     root = (checkout / task.source_record.root).resolve()
     return [
-        path.read_text(encoding="utf-8")
+        path
         for path in dependency_closure(
             checkout,
             task.source_record.root,
@@ -1731,313 +1726,20 @@ def source_closure_module_texts(
     ]
 
 
-_INSTANCE_REFERENCE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
-_WITH_KEYWORD = re.compile(r"\s*WITH\b")
-_SUBSTITUTION_ARROW = re.compile(r"<-")
-_TRAILING_IDENTIFIER = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\s*$")
+def source_closure_module_texts(
+    task: TaskSpec, package_root: Path
+) -> list[str]:
+    """Return the text of every module the pinned source root reaches."""
 
-
-def _instantiable_declarations(
-    inherited_modules: Sequence[str],
-) -> dict[str, set[str]]:
-    """Return the names an instance of each module must substitute.
-
-    An instance substitutes every constant and variable the module declares,
-    and a module inherits a declaration through EXTENDS. So this reads the
-    EXTENDS closure and not the module text alone. An instantiated module does
-    not hand on its own declarations, so the closure follows EXTENDS only.
-    """
-
-    own: dict[str, set[str]] = {}
-    extended: dict[str, set[str]] = {}
-    for inherited in inherited_modules:
-        interface = parse_module_interface(inherited.encode("utf-8"))
-        name = interface["module_name"]
-        if name is None:
-            continue
-        own.setdefault(name, set()).update(
-            interface["constants"], interface["variables"]
-        )
-        extended.setdefault(name, set()).update(extends_references(inherited))
-    declarations: dict[str, set[str]] = {}
-    for name in own:
-        pending = [name]
-        visited: set[str] = set()
-        reached: set[str] = set()
-        while pending:
-            current = pending.pop()
-            if current in visited:
-                continue
-            visited.add(current)
-            reached.update(own.get(current, set()))
-            pending.extend(extended.get(current, set()))
-        declarations[name] = reached
-    return declarations
-
-
-def _substitute_nested_instances(
-    module_text: str,
-    aliases: dict[str, str],
-    inherited_modules: Sequence[str],
-) -> str:
-    """Carry a variable rename through a nested INSTANCE that declares it.
-
-    A source module can instantiate a second module that declares the same
-    state variable. TLA+ substitutes a declaration the WITH clause leaves out
-    by its own name, which the enclosing module has in scope. Renaming that
-    variable takes the name away, so the implicit substitution no longer
-    resolves and SANY rejects the module. This writes the substitution the
-    source left implicit.
-
-    The left side of a WITH item names a declaration of the instantiated
-    module, so the rename must not reach it. This restores every such name that
-    the rename changed. An instance whose module declares no renamed name keeps
-    the exact text the source wrote.
-    """
-
-    renamed = {name: alias for name, alias in aliases.items() if name != alias}
-    if not renamed:
-        return module_text
-    restore = {alias: name for name, alias in renamed.items()}
-    declarations = _instantiable_declarations(inherited_modules)
-    if not declarations:
-        return module_text
-    # `strip_comments_and_strings` keeps every offset, so a match in the
-    # blanked copy points at the same character in the module text. No INSTANCE
-    # inside a comment or a string is found.
-    blanked = strip_comments_and_strings(module_text)
-    instances = list(_INSTANCE_REFERENCE.finditer(blanked))
-    if not instances:
-        return module_text
-    # TLA+ writes `<-` only in an instance substitution, so every arrow belongs
-    # to the instance that precedes it.
-    arrows = [match.start() for match in _SUBSTITUTION_ARROW.finditer(blanked)]
-    edits: list[tuple[int, int, str]] = []
-    for index, instance in enumerate(instances):
-        following = (
-            instances[index + 1].start()
-            if index + 1 < len(instances)
-            else len(blanked)
-        )
-        declared = declarations.get(instance.group(1), set())
-        wanted = {name for name in renamed if name in declared}
-        if not wanted:
-            continue
-        with_clause = _WITH_KEYWORD.match(blanked, instance.end())
-        if with_clause is None:
-            rendered = ", ".join(
-                f"{name} <- {renamed[name]}" for name in sorted(wanted)
-            )
-            edits.append((instance.end(), instance.end(), f" WITH {rendered}"))
-            continue
-        stated: set[str] = set()
-        for arrow in arrows:
-            if not instance.end() <= arrow < following:
-                continue
-            left = _TRAILING_IDENTIFIER.search(blanked[:arrow])
-            if left is None:
-                continue
-            source_name = restore.get(left.group(1))
-            if source_name is not None and source_name in declared:
-                edits.append((left.start(1), left.end(1), source_name))
-                stated.add(source_name)
-            elif left.group(1) in declared:
-                stated.add(left.group(1))
-        missing = sorted(wanted.difference(stated))
-        if missing:
-            rendered = ", ".join(f"{name} <- {renamed[name]}" for name in missing)
-            edits.append((with_clause.end(), with_clause.end(), f" {rendered},"))
-    for start, end, text in sorted(edits, reverse=True):
-        module_text = module_text[:start] + text + module_text[end:]
-    return module_text
+    return [
+        path.read_text(encoding="utf-8")
+        for path in source_closure_paths(task, package_root)
+    ]
 
 
 _EXTENDS_STATEMENT = re.compile(
     r"\bEXTENDS\s+[A-Za-z]\w*(?:\s*,\s*[A-Za-z]\w*)*"
 )
-
-
-def _copy_variable_modules(
-    source: str, inherited_modules: Sequence[str]
-) -> str:
-    """Copy each extended source module that declares a variable into the root.
-
-    EXTENDS adds a module's declarations as if the root wrote them. The
-    rewriter renames a variable only in the root text, so it copies such a
-    module first. Other modules stay extended, so TLC keeps their overrides.
-    """
-
-    modules = {declared_module_name(text): text for text in inherited_modules}
-    copied: set[str] = set()
-
-    def declares_variables(name: str) -> bool:
-        text = modules.get(name)
-        return text is not None and (
-            re.search(r"\bVARIABLES?\b", strip_comments_and_strings(text))
-            is not None
-            or any(declares_variables(base) for base in extends_references(text))
-        )
-
-    def expand(text: str) -> tuple[int, int, list[str], str]:
-        stripped = strip_comments_and_strings(text)
-        start = re.search(r"-{4,}\s*MODULE\s+\w+\s*-{4,}", stripped).end()
-        end = list(re.finditer(r"(?m)^={4,}\s*$", stripped))[-1].start()
-        statement = _EXTENDS_STATEMENT.search(stripped, start, end)
-        if statement is None:
-            return start, end, [], text[start:end]
-        kept: list[str] = []
-        bodies: list[str] = []
-        for name in re.findall(r"[A-Za-z]\w*", statement.group(0))[1:]:
-            if not declares_variables(name):
-                kept.append(name)
-            elif name not in copied:
-                copied.add(name)
-                _, _, inherited, body = expand(modules[name])
-                kept.extend(inherited)
-                bodies.append(body)
-        body = "".join(
-            [text[start : statement.start()], *bodies, text[statement.end() : end]]
-        )
-        return start, end, kept, body
-
-    start, end, kept, body = expand(source)
-    if not copied:
-        return source
-    extends = f"\nEXTENDS {', '.join(dict.fromkeys(kept))}" if kept else ""
-    return source[:start] + extends + body + source[end:]
-
-
-def rewrite_source_as_candidate(
-    source: str,
-    contract: ObservableBehaviorContract,
-    *,
-    inherited_modules: Sequence[str] = (),
-) -> str:
-    """Rename one exact-state source root into a positive-control candidate.
-
-    A source root reaches an operator through EXTENDS or through an unnamed
-    INSTANCE as readily as it defines one. `inherited_modules` carries the text
-    of every module the root reaches that way, so the rewriter can read the
-    arity of an inherited operator and the declarations of an instantiated
-    module. The root wins on a name that two modules declare, because that is
-    the name TLA+ resolves.
-    """
-
-    source = _copy_variable_modules(source, inherited_modules)
-    operator_arities: dict[str, int] = {}
-    for inherited in inherited_modules:
-        operator_arities.update(
-            parse_module_interface(inherited.encode("utf-8"))["operators"]
-        )
-    interface = parse_module_interface(source.encode("utf-8"))
-    operator_arities.update(interface["operators"])
-    header = re.compile(
-        rf"(----\s+MODULE\s+){re.escape(contract.source_module)}(\s+----)"
-    )
-    rewritten, count = header.subn(r"\1Solution\2", source, count=1)
-    if count != 1:
-        raise ValueError("source candidate rewrite cannot find the module header")
-    substitutions = sorted(
-        contract.source_variables.items(),
-        key=lambda item: (-len(item[0]), item[0]),
-    )
-    if substitutions:
-        aliases = dict(substitutions)
-        # A record label is not a variable. `[value |-> value]` names a field
-        # on the left and reads a variable on the right, and `record.value`
-        # reads a field. Renaming either one changes the shape of the record,
-        # which makes the control disagree with the source it came from.
-        # Exclude a name that one `.` precedes, or a label that `[` or `,`
-        # opens and `|->` closes. `1..v`, `DOMAIN v |->`, `[Next]_v`, and
-        # `WF_v` still read the variable.
-        identifier = re.compile(
-            r"(?:(?<=[\]>]_)|(?<=[WS]F_)|(?<!\w)(?<!(?<!\.)\.))(?:"
-            + "|".join(re.escape(name) for name, _ in substitutions)
-            + r")\b"
-        )
-        def rename(match: re.Match[str]) -> str:
-            text, start, end = match.string, match.start(), match.end()
-            opener = text[max(0, start - 4000) : start].rstrip()[-1:]
-            if opener in ("[", ",") and re.match(r"\s*\|->", text[end:]):
-                return match.group(0)
-            return aliases[match.group(0)]
-
-        # A TLA+ string ends on its line, so a stray quote in a comment does
-        # not hide the code that follows it.
-        string_literal = re.compile(r'"(?:\\.|[^"\\\n])*"')
-        pieces = string_literal.split(rewritten)
-        literals = string_literal.findall(rewritten)
-        rendered: list[str] = []
-        for index, piece in enumerate(pieces):
-            rendered.append(
-                identifier.sub(rename, piece)
-            )
-            if index < len(literals):
-                rendered.append(literals[index])
-        rewritten = "".join(rendered)
-        rewritten = _substitute_nested_instances(
-            rewritten, aliases, inherited_modules
-        )
-    additions = []
-    for path, name in (
-        (contract.source_init_operator_path, contract.init_operator),
-        (contract.source_next_operator_path, contract.next_operator),
-    ):
-        if path and path != [name]:
-            # The source may define this name for another behavior. Keep that
-            # definition under a reserved name, so the control can bind it.
-            if name in operator_arities:
-                rewritten = re.sub(
-                    rf"(?<![.!\w]){re.escape(name)}\b",
-                    f"TlaAgentBenchSource{name}",
-                    rewritten,
-                )
-            additions.append(f"{name} == {'!'.join(path)}")
-    endings = list(re.finditer(r"(?m)^={4,}\s*$", rewritten))
-    if not endings:
-        raise ValueError("source candidate rewrite cannot find the module end")
-    end = endings[-1].start()
-    public_aliases = dict(
-        [
-            *contract.source_operators.items(),
-            *contract.source_actions.items(),
-        ]
-    )
-    for source_name, alias in public_aliases.items():
-        if source_name == alias:
-            continue
-        arity = operator_arities.get(source_name)
-        if arity is None:
-            raise ValueError(
-                f"source candidate rewrite cannot find operator {source_name}"
-            )
-        parameters = [f"p{index}" for index in range(1, arity + 1)]
-        # An operator parameter such as `Op(_)` keeps its arity in the head.
-        head = re.search(
-            rf"(?m)^\s*{re.escape(source_name)}\s*\(((?:[^()]|\([^()]*\))*)\)\s*==",
-            strip_comments_and_strings("\n".join([rewritten, *inherited_modules])),
-        )
-        shapes = re.findall(r"\w+\s*(\([^()]*\))?", head.group(1)) if head else []
-        signature = (
-            f"{alias}({', '.join(map(str.__add__, parameters, shapes or [''] * arity))})"
-            if parameters
-            else alias
-        )
-        reference = (
-            f"{source_name}({', '.join(parameters)})"
-            if parameters
-            else source_name
-        )
-        additions.append(f"{signature} == {reference}")
-    if additions:
-        rewritten = (
-            rewritten[:end].rstrip()
-            + "\n\n"
-            + "\n\n".join(additions)
-            + "\n"
-            + rewritten[end:]
-        )
-    return rewritten
 
 
 def _symmetry_operator(

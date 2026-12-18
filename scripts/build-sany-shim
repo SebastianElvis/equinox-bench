@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compile the SANY semantic exporter against the pinned TLA+ Tools JAR.
+"""Compile the SANY exporters against the pinned TLA+ Tools JAR.
 
-The exporter reads one TLA+ module through SANY, the reference front end, and
+Each exporter reads one TLA+ module through SANY, the reference front end, and
 prints what SANY resolved. Every other reader in this project then shares one
 parser instead of matching TLA+ text with regular expressions.
 
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "src" / "tla_toolkit" / "java" / "SanySemantics.java"
+SOURCES = sorted((ROOT / "src" / "tla_toolkit" / "java").glob("*.java"))
 OUTPUT = ROOT / "tools" / "sany-shim"
 
 
@@ -38,7 +38,7 @@ def main() -> int:
     jar = jar_path()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     result = subprocess.run(
-        ["javac", "-cp", str(jar), "-d", str(OUTPUT), str(SOURCE)],
+        ["javac", "-cp", str(jar), "-d", str(OUTPUT), *map(str, SOURCES)],
         cwd=ROOT,
         text=True,
         capture_output=True,
@@ -46,8 +46,8 @@ def main() -> int:
     )
     if result.returncode != 0:
         sys.stderr.write(result.stdout + result.stderr)
-        raise SystemExit("the SANY exporter did not compile")
-    print(f"Built the SANY exporter at {OUTPUT.relative_to(ROOT)}")
+        raise SystemExit("the SANY exporters did not compile")
+    print(f"Built the SANY exporters at {OUTPUT.relative_to(ROOT)}")
     return 0
 
 

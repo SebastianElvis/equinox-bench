@@ -923,7 +923,10 @@ uv run tlacurator calibrate-references \
   --output reference-calibration.json
 ```
 
-The command rewrites the unchanged source root under the public names. It then
+The command copies the source under the public names. SANY gives the exact
+position of each state variable, and the copy changes only those positions. The
+command reports an error when a position does not hold the expected name, or
+when the copy declares other state variables. It then
 runs all five gates in the resolved evaluator image. The image must carry the
 evaluator-code digest for the current checkout. The task record stores one
 immutable image ID and its source commit. The image ID determines the layers,
@@ -944,16 +947,14 @@ immutable evaluator image, and image source commit. Keep an infrastructure
 failure distinct from a resource limit and a behavior mismatch.
 
 A positive control is a diagnostic. A prospective scored plan uses its
-current task record as an admission property. The evaluator builds the
-control by rewriting the pinned source, and a
-source module that a thin `INSTANCE` wrapper hides offers no definition to
-rewrite. That property belongs to the rewriter, not to the task, and it does
-not change whether the evaluator can score a submission for that task. Scoring
-needs the source adapter and the finite configuration, not the rewrite.
+current task record as an admission property. A source that the command cannot
+copy does not change whether the evaluator can score a submission for that
+task. Scoring needs the source adapter and the finite configuration, not the
+copy.
 
 The command therefore records three outcomes. A control that passes reports
-`buildable: true` and `behavior_pass: true`. A control the rewriter cannot
-build reports `buildable: false`. A control that was built and did not pass
+`buildable: true` and `behavior_pass: true`. A source that the command cannot
+copy reports `buildable: false`. A control that was built and did not pass
 reports `behavior_pass: false`, and that is a dataset defect to investigate.
 A behavior gate that a failed prerequisite blocks reports `not_run`. The
 aggregate sets `behavior_equivalence_assessed` to `false` for that result.
@@ -977,7 +978,7 @@ infrastructure error. The command does not edit an imported source file. Run
 the control for each scored task. Keep a control that the evaluator does not
 detect as a dataset or evaluator defect.
 
-The negative control uses the same source rewrite as the positive control, so
+The negative control uses the same source copy as the positive control, so
 it covers the same packages. Its coverage is a subset of the scored set and it
 admits no task. A control that the evaluator builds but does not detect stays
 an error, because that result reports an evaluator defect.

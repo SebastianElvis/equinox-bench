@@ -31,10 +31,10 @@ from tla_agent_bench.task_package import (
 from tla_agent_bench.tla.behavior import (
     ObservableBehaviorContract,
     load_behavior_contract,
-    rewrite_source_as_candidate,
-    source_closure_module_texts,
+    source_closure_paths,
 )
-from tla_agent_bench.tla.modules import declared_module_name, dependency_closure
+from tla_agent_bench.tla.modules import declared_module_name
+from tla_agent_bench.tla.source_copy import copy_source_as_candidate
 
 
 Digest = str
@@ -95,12 +95,10 @@ def selected_small_configuration(task: TaskSpec) -> ModelConfiguration:
 def source_control_text(package: Path, task: TaskSpec) -> str:
     """Build the exact source-derived positive-control module."""
 
-    contract = load_behavior_contract(package)
-    source = package / "upstream" / task.source_record.root
-    return rewrite_source_as_candidate(
-        source.read_text(encoding="utf-8"),
-        contract,
-        inherited_modules=source_closure_module_texts(task, package),
+    return copy_source_as_candidate(
+        package / "upstream" / task.source_record.root,
+        load_behavior_contract(package),
+        modules=source_closure_paths(task, package),
     )
 
 
@@ -123,16 +121,8 @@ def source_control_dependencies(
     form one unambiguous submission.
     """
 
-    checkout = package / "upstream"
-    root = (checkout / task.source_record.root).resolve()
     dependencies: dict[str, bytes] = {}
-    for path in dependency_closure(
-        checkout,
-        task.source_record.root,
-        module_search_paths=task.source_record.module_search_paths,
-    ):
-        if path.resolve() == root:
-            continue
+    for path in source_closure_paths(task, package):
         content = path.read_bytes()
         module_name = declared_module_name(content.decode("utf-8"))
         if module_name is None:
