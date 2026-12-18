@@ -74,7 +74,9 @@ _BEHAVIOR_VALUE_MISMATCH = re.compile(
     r"is either undefined or not an operator\.[\s\S]{0,32768}?"
     r"\b(?:in|of module) Solution\b|"
     r"TLC encountered a non-enumerable quantifier bound[\s\S]{0,32768}?"
-    r"\b(?:in|of module) Solution\b)",
+    r"\b(?:in|of module) Solution\b|"
+    # A positive control checks the source symmetry, so a bad one is the candidate's.
+    r"The symmetry values must be function records)",
     re.IGNORECASE,
 )
 _JAVA_HEAP_EXHAUSTION = re.compile(

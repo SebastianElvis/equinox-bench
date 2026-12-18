@@ -1813,6 +1813,9 @@ def test_tlc_result_classification_is_honest() -> None:
     assert _classify_tlc(shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(tuple_shape_mismatch) == "behavior_mismatch"
     assert _classify_tlc(function_shape_mismatch) == "behavior_mismatch"
+    assert _classify_tlc(
+        ok.model_copy(update={"exit_code": 75, "stdout": "The symmetry values must be function records."})
+    ) == "behavior_mismatch"
     assert _classify_tlc(enumeration_mismatch) == "behavior_mismatch"
     assert _classify_tlc(undefined_candidate_identifier) == "behavior_mismatch"
     assert _classify_tlc(undefined_source_identifier) == "infrastructure_error"
