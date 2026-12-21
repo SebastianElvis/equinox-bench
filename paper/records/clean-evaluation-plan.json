@@ -64,15 +64,15 @@
     "required_behavior_rejection_rate",
     "extra_behavior_rejection_rate"
   ],
-  "validated_evaluator_image": "tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e",
-  "evaluator_source_commit": "727ba2d846d488302ce63716e698239e051dabe3",
+  "validated_evaluator_image": "tla-agent-bench:fix78d@sha256:429e6066824e08d1ed6ca614ed05fa43f1e242a9a5b872296cacae7ceb02b0ca",
+  "evaluator_source_commit": "7b923a5055602dfd8982166cdad6f76259702682",
   "docker_scoring_smoke": {
     "agent": "claude",
     "task": "abstract-thread-barrier",
     "model": "claude-opus-5",
     "seed": 1,
     "all_five_checks": "pass",
-    "evaluator_image": "tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e",
+    "evaluator_image": "tla-agent-bench:fix78@sha256:e3a0ce9da73326713979d5a491df3b1fa09614e7e64b68a6f9c51a09185b28b7",
     "evaluator_version": "0.1.0",
     "task_digest": "sha256:20a5d1c14faed940eb88cd016e999dd3e9c3a371cae8cc33a40df708206adb0f",
     "submission_digest": "sha256:2a2e6fbb6dd6f17f1fc00793bb69786bfc7b2cfb5e82fb4e81fa15c9af89f9a7"
@@ -81,6 +81,22 @@
     {
       "evaluator_image": "tla-agent-bench:encoding-fix4@sha256:66bb4510cee8f14e5e330f174aa559b720481d3b358d9e4d7c9e1e7c1f7b1c07",
       "evaluator_source_commit": "d7a11de8b010b9e62a01eba8dd326ffe7d5d2f1f"
+    },
+    {
+      "evaluator_image": "tla-agent-bench:encoding-fix5@sha256:877d826f801301e0132cf531a53aef4361bd592fc1fddee609410e1f88b4401e",
+      "evaluator_source_commit": "727ba2d846d488302ce63716e698239e051dabe3"
+    },
+    {
+      "evaluator_image": "tla-agent-bench:fix78@sha256:e3a0ce9da73326713979d5a491df3b1fa09614e7e64b68a6f9c51a09185b28b7",
+      "evaluator_source_commit": "11afb27de345f59382403cd2153852a109db79c1"
+    },
+    {
+      "evaluator_image": "tla-agent-bench:fix78b@sha256:c25e427689ef9f76a48128e48b13cc02f59267ae3dda93645fb2411490c01306",
+      "evaluator_source_commit": "cec8e4e3b5db0ba718656eae232710c7c98a7962"
+    },
+    {
+      "evaluator_image": "tla-agent-bench:fix78c@sha256:2e1a7b7fbd9f53718d4a0a58e73463d6807c4ab23dc6574e214c92ec95bfc367",
+      "evaluator_source_commit": "3a41dfa6e39a826d1db5d5175a7d2b327bdf3d4f"
     }
   ],
   "completion_audit": "paper/records/clean-evaluation-audit.json"

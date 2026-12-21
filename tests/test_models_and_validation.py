@@ -248,6 +248,38 @@ def test_submission_may_import_the_standard_library(tmp_path: Path) -> None:
         validate_submission(task_root, tmp_path)
 
 
+@pytest.mark.parametrize(
+    "module",
+    [
+        "Solution",
+        "CandidateInterface",
+        "BehaviorUpstreamToWrapper",
+        "BehaviorWrapperToUpstream",
+        "BehaviorUpstreamGraph",
+        "BehaviorWrapperGraph",
+        "SolutionTlaAgentBenchCache",
+    ],
+)
+def test_submission_rejects_an_evaluator_module_name(
+    tmp_path: Path, module: str
+) -> None:
+    """A directory does not separate modules, because SANY reads one name."""
+
+    source = ROOT / "tests/fixtures/submissions/chang-roberts-election"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    helper = tmp_path / "sub" / f"{module}.tla"
+    helper.parent.mkdir()
+    helper.write_text(f"---- MODULE {module} ----\n====\n", encoding="utf-8")
+    manifest_path = tmp_path / "submission.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["auxiliary_files"] = [f"sub/{helper.name}"]
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    with pytest.raises(ValidationFailure, match="collides with an evaluator module"):
+        validate_submission(ROOT / "dataset/tasks/chang-roberts-election", tmp_path)
+
+
 def test_submission_rejects_a_private_module_name_collision(
     tmp_path: Path,
 ) -> None:
