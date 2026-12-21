@@ -103,6 +103,24 @@ literal, so a number, a set, or an expression stays the candidate's own
 definition. The behavior record lists every binding in
 `contract.symbolic_constant_bindings`.
 
+#### Operators that depend on the model checker
+
+Gates 4 and 5 are correct only if a candidate formula depends on the current
+state and the next state. TLC replaces some operators of the `TLC` and
+`Randomization` modules with Java code that breaks this rule. The TLC runs of
+gates 2, 4, and 5 load `TLCOverrides.java`, which replaces that code. The pinned
+JAR stays unchanged.
+
+| Operator | Behavior in gates 2, 4, and 5 |
+|----------|-------------------------------|
+| `RandomElement`, `RandomSubset`, `RandomSetOfSubsets`, `TestRandomSetOfSubsets`, `JavaTime` | TLC refuses the operator. |
+| `TLCGet` | TLC refuses the operator. Gate 2 permits `TLCGet("level")`, because one prompt requires it. |
+| `TLCSet` | With a number, the value is `TRUE`. TLC refuses any other first argument. |
+| `ToString` | Equal values give equal text. |
+
+TLC refuses an operator only when it evaluates the operator. A refusal fails the
+gate. It is not an infrastructure error.
+
 A task passes only when all five gates pass. Gate 4 and gate 5 together require
 equivalence at the declared finite scope. Report the two markers
 separately. A cumulative order over the five gates counts gate 5 only over the

@@ -5,8 +5,10 @@ import re
 import subprocess
 import time
 from pathlib import Path
+from typing import Literal
 
 from .process import ProcessResult
+from .semantics import SHIM_CLASSES
 
 GENERATED_RE = re.compile(r"(\d+) states generated")
 DISTINCT_RE = re.compile(r"(\d+) distinct states found")
@@ -91,7 +93,15 @@ class TlaToolchain:
         self.java = java
         self.max_heap_mb = max_heap_mb
 
-    def _run(self, args: list[str], cwd: Path, timeout: int) -> ProcessResult:
+    def _run(
+        self,
+        args: list[str],
+        cwd: Path,
+        timeout: int,
+        *,
+        classpath: str | None = None,
+        options: tuple[str, ...] = (),
+    ) -> ProcessResult:
         heap = [f"-Xmx{self.max_heap_mb}m"] if self.max_heap_mb is not None else []
         # SANY unpacks the standard modules from the JAR into the temporary
         # directory, and TLC puts its disk state queue there. The default
@@ -103,8 +113,9 @@ class TlaToolchain:
             self.java,
             *heap,
             f"-Djava.io.tmpdir={cwd}",
+            *options,
             "-cp",
-            str(self.jar),
+            classpath or str(self.jar),
             *args,
         ]
         started = time.monotonic()
@@ -161,6 +172,8 @@ class TlaToolchain:
         config: str | None,
         timeout: int,
         workers: int = 1,
+        *,
+        checker_access: Literal["all", "level", "none"],
         coverage: bool = False,
         simulation_seed: int | None = None,
         simulation_traces: int | None = None,
@@ -169,6 +182,14 @@ class TlaToolchain:
         dump_graph: str | None = None,
         dump_states: str | None = None,
     ) -> ProcessResult:
+        """Run TLC on one module.
+
+        `checker_access` limits what the specification can learn from TLC.
+        "all" runs the unchanged TLC. "none" refuses every library operator
+        that reads or controls the checker. "level" also permits
+        `TLCGet("level")`.
+        """
+
         args = ["tlc2.TLC", "-cleanup", "-workers", str(workers)]
         if not check_deadlocks:
             args.append("-deadlock")
@@ -207,4 +228,20 @@ class TlaToolchain:
                 ]
             )
         args.append(module.removesuffix(".tla"))
-        return self._run(args, cwd, timeout)
+        if checker_access == "all":
+            return self._run(args, cwd, timeout)
+        if not (SHIM_CLASSES / "tlc2/overrides/TLCOverrides.class").is_file():
+            raise ToolchainUnavailable(
+                "TLC operator overrides not built; run ./scripts/build-sany-shim"
+            )
+        return self._run(
+            args,
+            cwd,
+            timeout,
+            # The manifest of the JAR also loads a `CommunityModules.jar` beside
+            # it, which can have its own `TLCOverrides`. Put ours first.
+            classpath=os.pathsep.join([str(SHIM_CLASSES), str(self.jar)]),
+            options=(
+                f"-Dtla.toolkit.level={str(checker_access == 'level').lower()}",
+            ),
+        )

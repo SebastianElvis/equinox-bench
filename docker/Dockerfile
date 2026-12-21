@@ -8,13 +8,15 @@ ADD --chmod=0644 \
     https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar \
     /opt/tla/tla2tools.jar
 
-# The evaluator reads a TLA+ module through SANY, so the image needs the
-# compiled exporter. A JDK builds it here; the final image keeps only the JRE.
+# The evaluator reads a TLA+ module through SANY and replaces some TLC operators,
+# so the image needs the compiled Java classes. A JDK builds them here; the final
+# image keeps only the JRE.
 FROM eclipse-temurin:21-jdk-jammy@sha256:55fb9bf738f5d9b4a6c01b39337e3070d3e27370dd3c478fd1d5d3cd2233c6d8 AS shim
 COPY --from=tools /opt/tla/tla2tools.jar /opt/tla/tla2tools.jar
-COPY src/tla_toolkit/java/SanySemantics.java /tmp/java/SanySemantics.java
+COPY src/tla_toolkit/java /tmp/java
 RUN mkdir -p /opt/tla/sany-shim \
-    && javac -cp /opt/tla/tla2tools.jar -d /opt/tla/sany-shim /tmp/java/SanySemantics.java
+    && javac -cp /opt/tla/tla2tools.jar -d /opt/tla/sany-shim \
+        $(find /tmp/java -name "*.java")
 
 # Build one project wheel from the locked build dependencies. The final image
 # does not contain these build dependencies.

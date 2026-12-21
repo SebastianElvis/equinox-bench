@@ -2682,6 +2682,7 @@ def _extract_full_graph(
         check_deadlocks=False,
         dump_graph=graph_name if dump and not states_only else None,
         dump_states=graph_name if dump and states_only else None,
+        checker_access="none",
     )
     shutil.rmtree(work / "states", ignore_errors=True)
     tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
@@ -3151,6 +3152,7 @@ def evaluate_task_behavior(
                         timeout_seconds,
                         workers=workers,
                         check_deadlocks=False,
+                        checker_access="none",
                     )
                     check["tlc"] = _check_summary(tlc, work)
                     check["verdict"] = check["tlc"]["verdict"]
