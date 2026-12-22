@@ -1,7 +1,7 @@
 inputs:
   source_record_sha256: bab0f1be678b447d25ceda5ef04e2a293bf0066bebf9d8ac59dde575fdca0237
-  interface_sha256: 6a9026a0b8b184a8e50a48e9c43f6c97e8fad4a053227c7b914bec3989383419
-  curator_model_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  interface_sha256: 52d9490ec933f4cf6734a76a8895e787a039d65bc95c720d27a578866fb72648
+  curator_model_sha256: 58cbd08ab1bc7a6ac138ca47bcfce7d89be0a3df4f8d7988e0b975d6f7c84019
 toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 limits:
   max_heap_mb: 8192
@@ -13,19 +13,16 @@ parsing:
   exit_code: 0
 executions:
 - entry_module: specifications/ewd998/EWD998.tla
-  config: specifications/ewd998/EWD998.cfg
-  passed: false
-- entry_module: specifications/ewd998/EWD998.tla
-  config: specifications/ewd998/EWD998Small.cfg
+  config: analysis/model/EWD998Bounded.cfg
   passed: true
   exit_code: 0
   states_found: 11238019
   distinct_states: 1520618
   action_counts:
-    Deactivate: 2123073
     Init: 192
-    InitiateProbe: 1541940
-    PassToken: 373492
-    RecvMsg: 2953176
+    InitiateProbe: 1548315
+    PassToken: 376613
     SendMsg: 4246146
-interface_result: unmeasured
+    RecvMsg: 2953176
+    Deactivate: 2123073
+interface_result: passed
