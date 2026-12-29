@@ -84,30 +84,10 @@ The source temporal property uses a bounded `CHOOSE` expression
 to select an available sequence. The public property preserves
 that choice rule.
 
-An independent bounded check also tested delivery of every
-contiguously published prefix. A prefix through sequence `i`
-was considered published when `i < next_sequence` and every
-writer still in the access phase held a claim greater than `i`.
-The check required every reader eventually to contain the
-correct value at position `i + 1` of its consumption history.
-
-The following checks used the two-writer, two-reader scope with
-four slots and a publication bound of ten.
-
-| Reader fairness | Prefix delivery | Distinct states |
-|---|---|---:|
-| Both weak fairness assumptions | Passed | 14,365 |
-| Without weak fairness on BeginRead | Temporal counterexample | 14,365 |
-| Without weak fairness on EndRead | Temporal counterexample | 14,365 |
-
-Without fairness on beginning a read, a reader may remain ready
-indefinitely while published events are available. Without
-fairness on completing a read, a reader may remain in the access
-phase indefinitely and fail to consume subsequent events.
-
-These bounded checks support the original reader fairness
-assumptions for prefix delivery in the tested scope. They do
-not establish progress of writers or an unbounded proof.
+The run with `Disruptor_MPMC_liveliness.cfg` checked the source property
+`Liveliness` under these reader fairness assumptions. The record in
+`analysis/bounded-execution.yaml` reports 14,365 distinct states for this run.
+This check gives no guarantee that writers will make progress.
 
 ## Records
 
@@ -137,8 +117,7 @@ remain unchanged. The source adapter preserves the observable
 state structure and maps the public names to source declarations.
 
 The bounded-execution record covers both original source
-configurations. The additional fairness experiments were performed
-separately using temporary model-checking wrappers.
+configurations.
 
 **References.**
 

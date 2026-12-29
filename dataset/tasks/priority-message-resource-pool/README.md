@@ -101,20 +101,15 @@ Once a client's local demand is empty, returning its entire remaining
 holding is weakly fair. Request generation itself has no fairness
 requirement.
 
-The pinned configuration checks the refinement property `SchedAllocator`.
-A separate TLC run under the unchanged source specification, with three
-clients and two resources, checked all three temporal properties:
+The upstream configuration checks the refinement property `SchedAllocator`.
+The curator configuration `analysis/model/AllocatorProgress.cfg` uses the
+same three clients and two resources. It checks `ClientsWillReturn`,
+`ClientsWillObtain`, and `InfOftenSatisfied` under the original
+`Specification`. Each public configuration checks these three properties.
 
-- `ClientsWillReturn`
-- `ClientsWillObtain`
-- `InfOftenSatisfied`
-
-TLC explored 17,701 distinct states without finding a violation.
-The existing weak fairness assumptions are sufficient for these
-properties in the checked finite configuration.
-
-Each public configuration explicitly checks the three temporal
-properties under the same fairness assumptions.
+`analysis/bounded-execution.yaml` records the run. TLC explored 17,701
+distinct states and found no violation under the source weak fairness
+assumptions in this finite model.
 
 ## Records
 
