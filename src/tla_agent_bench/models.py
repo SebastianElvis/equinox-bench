@@ -412,6 +412,8 @@ class CuratorModelFile(StrictModel):
 
 class TaskSpec(StrictModel):
     task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    # A curator can name the package that represents this source in default plans.
+    duplicate_lineage: str | None = Field(default=None, pattern=r"^[a-z0-9][a-z0-9-]*$")
     split: Split
     category: Category
     difficulty: Difficulty | None = None

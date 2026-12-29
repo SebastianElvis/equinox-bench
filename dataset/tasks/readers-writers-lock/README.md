@@ -1,5 +1,12 @@
 # readers-writers-lock
 
+**Default score plan.**
+
+This package shares its source revision, root module, and configurations
+with `readers-writers-fifo`. Both describe the same transition system.
+The manifest records `duplicate_lineage` so the default plan counts this
+algorithm once. An explicit task list can still select this package.
+
 ## Summary
 
 A readers-writers coordination protocol with concurrent readers and exclusive writers.

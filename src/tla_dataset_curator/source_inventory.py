@@ -18,7 +18,7 @@ from pathlib import Path, PurePosixPath
 import yaml
 
 from tla_agent_bench.io import load_model
-from tla_agent_bench.dataset import PropertyName
+from tla_agent_bench.dataset import PropertyName, is_duplicate_lineage
 from tla_agent_bench.models import (
     CATEGORY_LABELS,
     DatasetPropertyState,
@@ -180,6 +180,7 @@ def collect_packages(root: Path = ROOT) -> list[PackageRow]:
             and bounded
             and task_definition_ready
             and not behavior_suitability_failed
+            and not is_duplicate_lineage(task, task_root.parent)
             and behavior_path.is_file()
             and isinstance(adapter, dict)
             and adapter.get("source_variables")

@@ -53,8 +53,8 @@ from ..executor import (
     accounting_budget_compliant,
     get_executor,
 )
-from ..io import sha256_file
-from ..models import StrictModel
+from ..io import load_model, sha256_file
+from ..models import StrictModel, TaskSpec
 from ..scored_profile import (
     SCORED_EVALUATOR_PROFILE,
     evaluator_code_sha256,
@@ -268,7 +268,7 @@ def plan_scored_evaluation(
     model = executor.model
     reasoning_effort = executor.effort
 
-    from ..dataset import PropertyName
+    from ..dataset import PropertyName, is_duplicate_lineage
     from ..models import DatasetPropertyState
 
     _, selected = _load_selection(
@@ -299,9 +299,13 @@ def plan_scored_evaluation(
         ]
     records_with_reference = []
     for item in selected:
-        task_root = package_root_from_manifest(
-            REPOSITORY / item["manifest_path"]
-        )
+        manifest = REPOSITORY / item["manifest_path"]
+        task_root = package_root_from_manifest(manifest)
+        # Explicit task IDs keep historical packages available for replay.
+        if not task_ids and is_duplicate_lineage(
+            load_model(manifest, TaskSpec), task_root.parent
+        ):
+            continue
         contract_path = task_root / SOURCE_ADAPTER
         config_path = task_root / BEHAVIOR_CONFIG
         if contract_path.is_file() and config_path.is_file():

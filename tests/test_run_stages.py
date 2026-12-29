@@ -122,7 +122,7 @@ def test_stage_range_is_contiguous_and_ordered() -> None:
 # The scored planner takes a task whose properties hold and whose package
 # carries a private behavior reference. The dataset decides the count, so
 # this states the count the current dataset yields.
-SCORED_TASK_COUNT = 120
+SCORED_TASK_COUNT = 116
 
 
 def test_default_scored_plan_requires_private_reference_inputs() -> None:
@@ -147,6 +147,39 @@ def test_default_scored_plan_requires_private_reference_inputs() -> None:
         assert (
             task_root / "hidden-eval-data/behavior.cfg"
         ).is_file()
+
+
+def test_duplicate_lineages_are_available_by_explicit_id_only() -> None:
+    duplicates = [
+        "chang-roberts-ring-election-checker",
+        "disruptor-mpmc",
+        "readers-writers-lock",
+        "resource-allocator-implementation",
+    ]
+    default = plan_scored_evaluation(agent=AgentKind.CODEX)
+    assert set(duplicates).isdisjoint(default.task_ids)
+    replay = plan_scored_evaluation(agent=AgentKind.CODEX, task_ids=duplicates)
+    assert replay.task_ids == duplicates
+
+
+@pytest.mark.parametrize(
+    "target, error",
+    [
+        ("readers-writers-lock", "invalid duplicate_lineage"),
+        ("missing-package", "invalid duplicate_lineage"),
+        ("disruptor-mpmc", "must represent its lineage"),
+        ("chang-roberts-election", "different source"),
+    ],
+)
+def test_reject_invalid_lineage_targets(target: str, error: str) -> None:
+    from tla_agent_bench.dataset import is_duplicate_lineage, task_manifest_path
+    from tla_agent_bench.io import load_model
+    from tla_agent_bench.models import TaskSpec
+
+    task = load_model(ROOT / task_manifest_path("readers-writers-lock"), TaskSpec)
+    task = task.model_copy(update={"duplicate_lineage": target})
+    with pytest.raises(ValueError, match=error):
+        is_duplicate_lineage(task, ROOT / "dataset/tasks")
 
 
 def test_default_scored_plan_excludes_known_behavior_defects() -> None:

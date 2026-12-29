@@ -68,7 +68,13 @@ def test_package_inventory_names_every_task_and_marks_the_bounded_set() -> None:
     scored = {row.task_id for row in packages if row.scored}
     plan = plan_scored_evaluation(agent=AgentKind.CODEX, seeds=[1])
     assert scored == set(plan.task_ids)
-    assert bounded - scored == {
+    duplicates = {
+        "chang-roberts-ring-election-checker",
+        "disruptor-mpmc",
+        "readers-writers-lock",
+        "resource-allocator-implementation",
+    }
+    assert bounded - scored == duplicates | {
         "bosco-one-step-core",
         "linux-qspinlock",
         "practical-smr-multipaxos",
