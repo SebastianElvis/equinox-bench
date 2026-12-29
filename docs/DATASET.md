@@ -158,6 +158,13 @@ source project as:
 
 Benchmark authors will no longer invent behavior variants.
 
+When two packages describe the same behavior, select one for the default
+plan. In the other manifest, set `duplicate_lineage` to the selected task
+ID. Explain the decision in the package README. The target must use the
+same repository, commit, and root module. It must have no such marker.
+The marker does not change any of the four property states. An explicit
+task list can still select the package for a separate run.
+
 ### Contamination control
 
 A source import policy pins a public source module. The scoring reference
@@ -274,8 +281,8 @@ remove the negative record. Read [File layout](#file-layout) for the interface.
 The current dataset holds 201 committed task packages: 4 development tasks,
 3 private tasks, and 194 unassigned tasks. `dataset/metadata.yaml`
 records 201 tasks with `source_record: satisfied`. It
-records 118 tasks with `bounded_execution: satisfied`, 75 with
-`not_satisfied`, and 8 with `unknown`. It records 0 tasks with
+records 123 tasks with `bounded_execution: satisfied`, 75 with
+`not_satisfied`, and 3 with `unknown`. It records 0 tasks with
 `bounded_behavior_comparison: satisfied`, 2 with `not_satisfied`, and 199 with
 `unknown`.
 This state does not mean that they are suitable. It records 199 tasks with
