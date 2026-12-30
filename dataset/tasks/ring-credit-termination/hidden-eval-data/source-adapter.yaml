@@ -1,0 +1,14 @@
+source_state_constraint: StateConstraint
+wrapper_state_constraint: StateConstraint
+source_variables:
+  active: active
+  color: color
+  counter: counter
+  pending: pending
+  token: token
+source_actions:
+  InitiateProbe: StartRound
+  SendMsg: Send
+  RecvMsg: Receive
+source_operators:
+  TerminationDetection: Safety

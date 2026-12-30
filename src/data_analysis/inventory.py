@@ -152,6 +152,15 @@ def _package_lines(rows: list[PackageRow]) -> list[str]:
     return lines
 
 
+def _selection_caption(
+    rows: list[PackageRow], campaign_task_ids: set[str] | None
+) -> str:
+    if campaign_task_ids is not None:
+        return f"The reported campaign used {len(campaign_task_ids)} evaluation tasks. "
+    count = sum(row.scored for row in rows)
+    return f"The default plan selects {count} evaluation tasks. "
+
+
 def _package_tables(
     rows: list[PackageRow], campaign_task_ids: set[str] | None = None
 ) -> list[str]:
@@ -177,11 +186,7 @@ def _package_tables(
             rest[start : start + per_page] for start in range(0, len(rest), per_page)
         )
     bounded = sum(1 for row in rows if row.bounded)
-    scored = (
-        sum(1 for row in rows if row.scored)
-        if campaign_task_ids is None
-        else len(campaign_task_ids)
-    )
+    scope = _selection_caption(rows, campaign_task_ids)
     tables = []
     for index, chunk in enumerate(chunks):
         if index == 0:
@@ -191,8 +196,7 @@ def _package_tables(
                 "full paths and dependency hashes. \\texttt{Protocol family} "
                 "also fixes the domain. \\texttt{Bounded} marks the "
                 f"{bounded} packages that satisfy bounded execution. "
-                f"Behavior-suitability and alias-map filters yield {scored} "
-                "evaluation tasks. A dash marks a recorded defect. "
+                f"{scope}A dash marks a recorded defect. "
                 "Table~\\ref{tab:source-inventory} gives source revisions "
                 f"and licenses. Continued over {len(chunks)} pages."
             )
@@ -250,11 +254,7 @@ def render_families(
     order = list(CATEGORY_LABELS.values())
     committed = Counter(row.family for row in rows)
     bounded = Counter(row.family for row in rows if row.bounded)
-    scored = (
-        sum(1 for row in rows if row.scored)
-        if campaign_task_ids is None
-        else len(campaign_task_ids)
-    )
+    scope = _selection_caption(rows, campaign_task_ids)
     lines = [
         f"{_tex(family)} & {DOMAIN_LABELS[_family_domain(rows, family)]} & "
         f"{committed[family]} & {bounded[family]} \\\\"
@@ -266,7 +266,7 @@ def render_families(
         "\\texttt{Domain} is distributed (\\texttt{dist.}) or concurrent "
         "(\\texttt{conc.}). \\texttt{Committed} counts imported packages; "
         "\\texttt{Bounded} counts packages that satisfy bounded execution. "
-        f"Further filters yield {scored} evaluation tasks. "
+        f"{scope}"
         "Table~\\ref{tab:task-inventory} names each package's family."
     )
     return "\n".join(

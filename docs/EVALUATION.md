@@ -183,12 +183,14 @@ The campaign task-set migration also requires `task_definition: satisfied`.
 A current negative task-definition review therefore excludes the task before
 the migration freezes the new identities. A stale review gives `unknown` and
 also stays outside the migrated task set. A frozen legacy plan keeps its
-fail-closed identity check. The task-definition filter, the private-reference
-check, and the negative-evidence check produce the current 115-task set.
+fail-closed identity check. The default planner excludes explicit
+`not_satisfied` evidence for bounded behavior comparison and admits `unknown`
+evidence for that property. These checks leave 120 packages with private
+references. The planner excludes four packages with a `duplicate_lineage`
+record. The current default plan contains 116 tasks.
 
-The default planner excludes explicit
-`not_satisfied` evidence and admits `unknown` evidence. This rule produces the
-current 115-task set. An explicit task list can preserve an older frozen plan.
+An explicit list can select the old task IDs. The reported campaign still
+uses its frozen list of 115 tasks. All identity checks still apply.
 A new strict experiment must use `--require-behavior-suitability`. This option
 selects only tasks whose property is `satisfied`. The plan records this
 requirement.
@@ -711,7 +713,7 @@ tlabench run results/k3-terra \
 ```
 
 Run the OpenCode and GLM-5.3 experiment in a separate result root. Freeze the
-current default 115-task set before generation:
+current default 116-task set before generation:
 
 ```sh
 tlabench run results/k3-glm53 \
@@ -734,7 +736,8 @@ tlabench run results/k3-glm53 \
   --preserve-existing-plan --from score
 ```
 
-Each frozen plan contains 345 runs, one for each task and attempt identity.
+Each frozen plan in the reported campaign contains 345 runs.
+A new default plan with three seeds contains 348 runs.
 The generation limits are 5,400 seconds, 300 agent tool calls, and a
 20,000,000-token safety ceiling. The retained `official_pass` field also
 applies the earlier 250,000-token accounting rule. The paper uses the

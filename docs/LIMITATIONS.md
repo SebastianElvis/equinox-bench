@@ -10,7 +10,7 @@ consistent. An item that you close here also changes those two files.
 
 | ID | Limitation | State | Closes when |
 |----|------------|-------|-------------|
-| L1 | No admitted task declares a liveness property | open | The five packages satisfy bounded execution. |
+| L1 | No admitted task declares a liveness property | closed | All five packages pass bounded execution and enter the default plan. |
 | L2 | The evaluator reported 73 infrastructure errors | closed | — |
 | L3 | Scored tasks lack current behavior-comparison suitability records | open | Strict controls support every scored task. |
 | L4 | The calibration gives no verdict for 72 negative controls | open | All 230 controls report a verdict. |
@@ -47,18 +47,23 @@ L8 is closed.
 
 ## L1 — No admitted task declares a liveness property
 
-Five packages declare a liveness property. None of the five satisfies bounded
-execution, so none enters the score plan. The results therefore cover
-safety-style behavior only. The five packages are `chang-roberts-election`,
-`priority-message-resource-pool`, `readers-writers-fifo`,
-`ring-credit-termination`, and `sequence-ring-multicast`. Each one records the
-same defect: the bounded execution record does not match the current package
-records.
+Closed for the current dataset. The following five packages now pass
+bounded execution and enter the default score plan.
 
-- [ ] Run the admission probe again on the five packages.
-- [ ] Repair the stale bounded-execution records.
-- [ ] Confirm that a repaired package enters the score plan.
-- [ ] Update `paper/sections/discussion.tex`.
+- `chang-roberts-election`
+- `priority-message-resource-pool`
+- `readers-writers-fifo`
+- `ring-credit-termination`
+- `sequence-ring-multicast`
+
+The package records cover the source checks in their finite scopes.
+The resource pool uses a curator configuration to check all three progress
+properties under the source fairness assumptions. Four of the five packages
+replace other packages from the same source in the default plan.
+
+The reported campaign used a frozen set of 115 tasks. Its results do not
+measure candidate liveness. The current default plan contains 116 tasks.
+The evaluator still compares bounded traces and does not establish fairness.
 
 ## L2 — The evaluator reported 73 infrastructure errors
 

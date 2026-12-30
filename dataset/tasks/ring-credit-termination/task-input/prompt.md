@@ -1,84 +1,179 @@
-# Circulating-credit termination detector
+# Natural-language formalization task
 
 ## Model
 
-There are `N > 0` workers numbered `0` through `N-1` in a logical ring.
-Application messages are asynchronous. Their payloads are irrelevant, so only
-the number awaiting each receiver is modeled. A received message activates its
-receiver. An active worker may send more messages or become passive.
+There are `N` workers numbered from zero through `N-1`, where `N`
+is a positive integer. The workers form a logical ring.
 
-A single control token circulates from worker `N-1` down to worker `0`.
-Worker `0` starts a new probe round. The protocol detects global termination
-only after a complete, conclusive circulation.
+Application messages are asynchronous. Their payloads are irrelevant,
+so the model records the number of messages awaiting each receiver.
 
-Use these exact public type aliases:
+A received application message activates its receiver. An active
+worker may send further messages or become passive.
 
-```tla
-Worker == 0..(N - 1)
-Color == {"white", "black"}
-```
+A single control token circulates from worker `N-1` toward worker
+zero. Worker zero initiates new probe rounds when the previous
+round is inconclusive.
 
-The values `"white"` and `"black"` are exact quoted TLA+ strings, not unquoted
-model values. Use the observable variables and parameterized action names
-declared in the task manifest without renaming them.
+The protocol detects global termination by combining worker activity,
+worker colors, the token color, and accumulated message credit.
 
 ## State
 
-- `active \in [Worker -> BOOLEAN]`; `active[i]` says whether worker `i` is
-  active.
-- `color \in [Worker -> Color]`; `color[i]` is worker `i`'s current color.
-- `counter \in [Worker -> Int]`; `counter[i]` is the number of messages sent by
-  `i` minus the number of messages received by `i`. It may be negative.
-- `pending \in [Worker -> Nat]`; `pending[i]` is the number of messages
-  currently awaiting worker `i`.
-- `tokenPos \in Worker`, `tokenSum \in Int`, and `tokenColor \in Color` are
-  the token owner, accumulated credit, and accumulated color.
+Expose exactly five observable variables.
 
-Initially, each worker's activity and color are chosen nondeterministically.
-Every counter and pending-message count is zero. The token is at worker zero,
-has sum zero, and is black.
+- `active` maps each worker to a Boolean indicating whether it is
+  currently active.
+- `color` maps each worker to either `"white"` or `"black"`.
+- `counter` maps each worker to an integer representing the number
+  of messages it has sent minus the number it has received.
+- `pending` maps each worker to the nonnegative number of messages
+  awaiting that worker.
+- `token` is a record representing the circulating control token.
 
-## Communication and transitions
+The token record has exactly three fields.
 
-- `Send(i,j)` is enabled exactly when `i` is active and `i # j`. It increments
-  `counter[i]` and `pending[j]`, changing no other observable state.
-- `Receive(i)` is enabled exactly when `pending[i] > 0`. It removes one pending
-  message, decrements `counter[i]`, colors `i` black, and makes `i` active.
-- `Deactivate(i)` is enabled exactly when `i` is active. It makes `i` passive
-  and changes nothing else.
-- `PassToken(i)` is enabled exactly when `i` is nonzero, owns the token, and is
-  passive. It moves the token to `i-1`, adds `counter[i]` to `tokenSum`, makes
-  the token black if worker `i` is black (otherwise retaining the token's
-  previous color), and resets worker `i` to white.
-- `StartRound` is enabled exactly when the token is at worker zero and the
-  previous round is inconclusive: the token is black, worker zero is black, or
-  `counter[0] + tokenSum > 0`. It moves the token to `N-1`, resets its sum to
-  zero and color to white, and resets worker zero to white.
+- `token.pos` is a valid worker identifier.
+- `token.q` is the accumulated integer credit.
+- `token.color` is either `"white"` or `"black"`.
 
-`Next` is precisely the disjunction of these actions over their declared
-domains. Stuttering is supplied by `Spec`, not by `Next`.
+The color values are quoted strings. The token field names and their
+representation are part of the observable interface.
 
-## Fairness and properties
+In `Init`, each worker's activity and color are chosen
+nondeterministically. All worker counters and pending-message counts
+are zero.
 
-Let the system-token action be `StartRound` or any `PassToken(i)`. `Spec` is
-`Init /\ [][Next]_vars` with weak fairness for that disjunction as a whole.
-Application actions have no fairness assumption.
+The initial token position is chosen nondeterministically from all
+workers. The initial token credit is zero and its color is black.
 
-The system has terminated when every worker is passive and every `pending`
-count is zero. Termination is detected when the token is white at worker zero,
-worker zero is passive and white, and `counter[0] + tokenSum = 0`.
+## Communication
 
-- `Safety` states that detection implies actual termination.
-- `Liveness` states that actual termination leads to detection.
-- `TypeOK` gives the exact observable types.
+Application messages are represented by receiver-specific pending
+counts. Sending increments the destination's pending count and
+receiving decrements it.
 
-For finite TLC evaluation, define `StateConstraint` to require every pending
-count to be at most one, every counter to lie in `-1..1`, and `tokenSum` to lie
-in `-N..N`. This constraint bounds exploration only; it is not part of `Spec`.
+A worker cannot send an application message to itself.
 
-## Observable interface and deliverables
+The control token is separate from application messages. Token
+movement does not change the number of pending application messages.
 
-Define `Init`, `Next`, `Spec`, `TypeOK`, `Safety`, `Liveness`, and
-`StateConstraint`. You may add helpers or auxiliary state, but the required
-observable variables and actions must keep their exact names and signatures.
-Submit `Solution.tla`, `Solution.cfg`, and `submission.json`.
+## Transitions
+
+Every worker parameter must be a valid worker identifier.
+
+`StartRound` requires the token to be at worker zero and at least
+one of the following conditions to hold.
+
+- The token is black.
+- Worker zero is black.
+- The sum of worker zero's counter and the token credit is positive.
+
+The action moves the token to worker `N-1`, resets its credit to
+zero and its color to white, and resets worker zero's color to
+white. It leaves worker activity, counters, and pending-message
+counts unchanged.
+
+`PassToken(i)` requires a nonzero worker `i` that is passive and
+currently owns the token.
+
+The action moves the token to worker `i-1` and adds worker `i`'s
+counter to the token credit. If worker `i` is black, the token
+becomes black. Otherwise the token retains its previous color.
+Worker `i` becomes white.
+
+Token passage does not reset the worker's counter.
+
+`Send(i)` requires worker `i` to be active and a distinct destination
+worker to exist. It nondeterministically selects one destination
+different from `i`, increments the sender's counter by one, and
+increments the destination's pending-message count by one.
+
+Sending does not change any worker's color or activity.
+
+`Receive(i)` requires a positive pending-message count at worker `i`.
+It removes one pending message, decrements worker `i`'s counter
+by one, colors worker `i` black, and makes it active.
+
+`Deactivate(i)` requires worker `i` to be active. It makes that worker
+passive and changes no other observable state.
+
+Every action leaves unmentioned state unchanged.
+
+`Next` is exactly the disjunction of `StartRound`, all valid token
+passage actions, and all valid instances of the application actions.
+
+## Faults
+
+There are no worker crashes, message corruption, or message loss.
+
+Application actions may be delayed indefinitely. The model does not
+require the application computation to terminate.
+
+## Fairness
+
+The token protocol consists of `StartRound` and the disjunction
+of all valid instances of `PassToken(i)`.
+
+Apply weak fairness to this combined token protocol action over
+the five observable variables.
+
+Do not impose separate fairness assumptions on individual token
+actions or application actions.
+
+`Spec` starts in `Init`, permits `Next` transitions and stuttering,
+and includes the stated weak fairness assumption.
+
+## Properties
+
+`TypeOK` requires every observable variable and every token field
+to have its declared type.
+
+Actual termination holds when all workers are passive and every
+pending-message count is zero.
+
+Termination is detected exactly when all of the following conditions
+hold.
+
+- The token is at worker zero.
+- The token is white.
+- Worker zero is white.
+- Worker zero is passive.
+- The token credit plus worker zero's counter is zero.
+
+`Safety` requires that detected termination implies actual
+termination.
+
+`Liveness` requires that whenever actual termination holds,
+termination is eventually detected.
+
+The liveness requirement does not require the application itself
+to terminate.
+
+For finite model checking, define `StateConstraint` using exactly
+the following bounds.
+
+- Each worker's counter is at most three.
+- Each worker's pending-message count is at most three.
+- The token credit is at most nine.
+
+Do not add explicit lower bounds on worker counters or token
+credit. These values are integers and may be negative.
+
+The state constraint bounds model checking only. It does not
+restrict the transition relation or the temporal specification.
+
+## Observable Interface
+
+Expose exactly these required names and signatures.
+
+- Constants: `N`
+- Variables: `active`, `color`, `counter`, `pending`, `token`
+- Actions: `StartRound`, `PassToken(i)`, `Send(i)`, `Receive(i)`, `Deactivate(i)`
+- Operators: `Init`, `Next`, `Spec`, `TypeOK`, `Safety`, `Liveness`, `StateConstraint`
+
+## Deliverables
+
+Provide `Solution.tla`, `Solution.cfg`, and `submission.json`.
+Implement every required declaration in the observable interface.
+Auxiliary operators are allowed.

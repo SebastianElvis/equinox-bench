@@ -8,10 +8,11 @@ from typing import Literal, Mapping
 import yaml
 from pydantic import Field, field_validator, model_validator
 
-from .io import load_model, sha256_file
+from .io import load_model, resolve_inside, sha256_file
 from .models import (
     DatasetPropertyState,
     StrictModel,
+    TaskSpec,
     safe_relative_path,
 )
 from .task_package import TASK_MANIFEST
@@ -69,6 +70,30 @@ def task_manifest_path(task_id: str) -> Path:
     """Return the canonical manifest path for one task ID."""
 
     return Path("dataset/tasks") / task_id / TASK_MANIFEST
+
+
+def is_duplicate_lineage(task: TaskSpec, tasks_root: Path) -> bool:
+    """Check an explicit curator decision before excluding a package."""
+    target = task.duplicate_lineage
+    if target is None:
+        return False
+    manifest = resolve_inside(
+        tasks_root, f"{target}/{TASK_MANIFEST.as_posix()}", label="duplicate_lineage"
+    )
+    if target == task.task_id or not manifest.is_file():
+        raise ValueError(f"{task.task_id}: invalid duplicate_lineage target {target}")
+    representative = load_model(manifest, TaskSpec)
+    if representative.task_id != target or representative.duplicate_lineage is not None:
+        raise ValueError(f"{task.task_id}: {target} must represent its lineage")
+    source = task.source_record
+    other = representative.source_record
+    if (
+        source.repository != other.repository
+        or source.commit != other.commit
+        or source.root != other.root
+    ):
+        raise ValueError(f"{task.task_id}: {target} has a different source")
+    return True
 
 
 def task_matches_properties(

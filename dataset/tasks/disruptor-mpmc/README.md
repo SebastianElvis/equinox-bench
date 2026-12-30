@@ -1,5 +1,12 @@
 # disruptor-mpmc
 
+**Default score plan.**
+
+This package shares its source revision, root module, and configurations
+with `sequence-ring-multicast`. Both describe the same transition system.
+The manifest records `duplicate_lineage` so the default plan counts this
+algorithm once. An explicit task list can still select this package.
+
 ## Summary
 
 The multiple-producer, multiple-consumer LMAX Disruptor ring-buffer protocol.

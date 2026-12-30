@@ -1,5 +1,12 @@
 # Chang Roberts Ring Election Checker
 
+**Default score plan.**
+
+This package shares its source revision, root module, and configurations
+with `chang-roberts-election`. Both describe the same transition system.
+The manifest records `duplicate_lineage` so the default plan counts this
+algorithm once. An explicit task list can still select this package.
+
 ## Summary
 
 A finite TLC checker for the Chang-Roberts leader-election algorithm on a unidirectional ring with unique process identifiers.
