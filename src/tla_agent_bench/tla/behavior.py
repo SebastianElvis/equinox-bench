@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import tempfile
 import yaml
+from collections import Counter
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path, PurePosixPath
@@ -146,80 +148,59 @@ def _symbolic_constant_binding(alias: str) -> str:
     return f"{_SYMBOLIC_CONSTANT_BINDING_PREFIX}{alias}"
 
 
+class _LabelCollision(ValueError):
+    """A candidate merged two distinct interface labels."""
+
+
+def _string_literals(module: Module) -> dict[str, str]:
+    """Return unambiguous, visible literal definitions resolved by SANY."""
+    counts = Counter(item.name for item in module.definitions)
+    return {
+        item.name: item.string_value
+        for item in module.definitions
+        if counts[item.name] == 1
+        and not item.local
+        and item.arity == 0
+        and item.string_value is not None
+    }
+
+
 def derive_symbolic_constant_bindings(
     contract: "ObservableBehaviorContract",
     *,
     source_module: Module,
     candidate_module: Module,
-    source_texts: Sequence[str],
-    candidate_texts: Sequence[str],
 ) -> dict[str, str]:
-    """Return the interface-named string constants that the candidate defines.
+    """Bind renamed labels only when the mapping preserves distinctions.
 
-    A prompt names a state label through an alias such as ``O12`` and does not
-    state its spelling. The source defines that label as one string literal.
-    The candidate must define the alias, but its spelling is not protocol
-    content, so the comparison gives the alias the source value.
-
-    The reader binds a name only when SANY resolves a nullary source definition
-    and exactly one pinned module text defines it as one string literal. A
-    number, a set, or an expression stays the candidate's own definition, so
-    the binding cannot hide a protocol difference.
-
-    The candidate must also define the alias as one string literal, so the
-    alias is a label in both specifications. A candidate that gives the alias
-    another meaning keeps its own definition. A candidate literal that equals
-    another source label also keeps its definition, because the two aliases
-    may only have swapped names.
+    An alias can spell a label differently, but it cannot give two distinct
+    source labels the same value. Check that before skipping unchanged or
+    swapped labels. Expressions and non-string definitions stay untouched.
     """
-
-    source_nullary = {
-        definition.name
-        for definition in source_module.definitions
-        if definition.arity == 0
-    }
-    candidate_nullary = {
-        definition.name
-        for definition in candidate_module.definitions
-        if definition.arity == 0
-    }
+    source = _string_literals(source_module)
+    candidate = _string_literals(candidate_module)
     occupied = {
         *contract.nullary_operator_overrides,
         *contract.module_scoped_operator_overrides,
         *contract.exported_operator_substitutions,
         *contract.config_model_values,
     }
-
-    def literal_definitions(name: str, texts: Sequence[str]) -> list[str]:
-        pattern = re.compile(
-            rf"^[ \t]*{re.escape(name)}[ \t]*==[ \t]*"
-            rf"({_STRING_LITERAL.pattern})[ \t]*(?:\\\*.*)?$",
-            re.MULTILINE,
-        )
-        return [match.group(1) for text in texts for match in pattern.finditer(text)]
-
-    source_values: dict[str, str] = {}
-    for source_name, alias in sorted(contract.source_operators.items()):
-        values = literal_definitions(source_name, source_texts)
-        if len(values) == 1:
-            source_values[alias] = values[0]
-    labels = set(source_values.values())
+    labels = {
+        alias: source[name]
+        for name, alias in contract.source_operators.items()
+        if name in source
+    }
+    source_values = set(labels.values())
+    seen: dict[str, str] = {}
     bindings: dict[str, str] = {}
-    for source_name, alias in sorted(contract.source_operators.items()):
-        if (
-            source_name not in source_nullary
-            or alias not in candidate_nullary
-            or alias in occupied
-        ):
+    for alias, original in sorted(labels.items()):
+        if alias not in candidate or alias in occupied:
             continue
-        candidate_values = literal_definitions(alias, candidate_texts)
-        if (
-            alias in source_values
-            and len(candidate_values) == 1
-            and candidate_values[0] != source_values[alias]
-            and candidate_values[0] not in labels
-        ):
-            bindings[alias] = source_values[alias]
+        value = candidate[alias]
+        if seen.setdefault(value, original) != original:
+            raise _LabelCollision("distinct source labels share a candidate value")
+        if value not in source_values:
+            bindings[alias] = json.dumps(original, ensure_ascii=False)
     return bindings
 
 
@@ -1007,6 +988,13 @@ class ObservableBehaviorContract(StrictModel):
             )
         return self
 
+    @property
+    def behavior_state_constraint(self) -> str | None:
+        """Only evaluator-owned definitions can bound either search direction."""
+        constraint = self.shared_scope_state_constraint or self.source_state_constraint
+        if constraint is None and self.wrapper_state_constraint is not None:
+            raise ValueError("candidate constraint has no evaluator-owned scope")
+        return constraint
 
     def source_variable_names(self) -> list[StateIdentifier]:
         """Return the source names behind the public candidate aliases."""
@@ -2072,7 +2060,6 @@ def render_refinement_wrapper(
     source_module: str,
     target_module: str,
     contract: ObservableBehaviorContract,
-    source_state_constraint: str | None = None,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     """Generate an exhaustive source-to-target action-inclusion checker."""
@@ -2245,8 +2232,13 @@ def render_refinement_wrapper(
             f"BehaviorStateConstraint == "
             f"{contract.shared_scope_state_constraint}\n"
         )
-    elif source_state_constraint is not None:
-        constraint = f"\nBehaviorStateConstraint == Source!{source_state_constraint}\n"
+    elif contract.source_state_constraint is not None:
+        # Source and Target name the direction of inclusion. In G5 the
+        # pinned specification is Target, while Source is the submission.
+        pinned = "Source" if source_module == contract.source_module else "Target"
+        constraint = (
+            f"\nBehaviorStateConstraint == {pinned}!{contract.source_state_constraint}\n"
+        )
     symmetry_name = _symmetry_operator(contract, source_module)
     symmetry = (
         f"\nBehaviorSymmetry == Source!{symmetry_name}\n"
@@ -2351,7 +2343,6 @@ def render_graph_wrapper(
     protocol_module: str,
     state_variables: Sequence[str],
     contract: ObservableBehaviorContract,
-    state_constraint: str | None,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     """Render one full-state graph wrapper for observable trace comparison."""
@@ -2438,8 +2429,19 @@ def render_graph_wrapper(
             + f"\n\nBehaviorStateConstraint == "
             f"{contract.shared_scope_state_constraint}\n"
         )
-    elif state_constraint is not None:
-        constraint = f"\nBehaviorStateConstraint == Model!{state_constraint}\n"
+    elif contract.source_state_constraint is not None:
+        pinned = "Model"
+        if protocol_module == contract.wrapper_module:
+            # Evaluate the pinned predicate on the same observable variables.
+            # The candidate's private variables stay local to Model.
+            pinned = "Source"
+            scope = _instance(
+                pinned, contract.source_module, contract, module_names=module_names
+            )
+            constraint = f"\n{scope}\n"
+        constraint += (
+            f"\nBehaviorStateConstraint == {pinned}!{contract.source_state_constraint}\n"
+        )
     symmetry_name = _symmetry_operator(contract, protocol_module)
     symmetry = (
         f"\nBehaviorSymmetry == Model!{symmetry_name}\n"
@@ -2468,20 +2470,24 @@ def render_graph_config(
     *,
     contract: ObservableBehaviorContract,
     protocol_module: str,
-    state_constraint: str | None,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
+    modules = (protocol_module,)
+    if (
+        protocol_module == contract.wrapper_module
+        and contract.shared_scope_module is None
+        and contract.source_state_constraint is not None
+    ):
+        modules = (protocol_module, contract.source_module)
     base = render_behavior_config(
         finite_config,
-        state_constraint=(
-            contract.shared_scope_state_constraint or state_constraint
-        ),
+        state_constraint=contract.behavior_state_constraint,
         nullary_operator_overrides=contract.nullary_operator_overrides,
         module_scoped_operator_overrides=contract.module_scoped_operator_overrides,
         config_model_values=contract.config_model_values,
         declared_constants=contract.constants,
         parameterized_constant_arities=contract.parameterized_constant_arities,
-        instantiated_modules=(protocol_module,),
+        instantiated_modules=modules,
         exported_operator_substitutions=contract.exported_operator_substitutions,
         exported_operator_reference_module=contract.source_module,
         exported_constant_substitutions=contract.exported_constant_substitutions,
@@ -2495,7 +2501,7 @@ def render_graph_config(
             else None
         ),
         symbolic_constant_overrides=_symbolic_constant_overrides(
-            contract, (protocol_module,), module_names
+            contract, modules, module_names
         ),
     )
     lines = base.splitlines()
@@ -2625,7 +2631,6 @@ def _extract_full_graph(
     state_variables: Sequence[str],
     contract: ObservableBehaviorContract,
     finite_config: str,
-    state_constraint: str | None,
     timeout_seconds: int,
     workers: int,
     module_names: Mapping[str, ModuleNames] | None = None,
@@ -2648,7 +2653,6 @@ def _extract_full_graph(
             protocol_module=protocol_module,
             state_variables=state_variables,
             contract=contract,
-            state_constraint=state_constraint,
             module_names=module_names,
         ),
         encoding="utf-8",
@@ -2658,7 +2662,6 @@ def _extract_full_graph(
             finite_config,
             contract=contract,
             protocol_module=protocol_module,
-            state_constraint=state_constraint,
             module_names=module_names,
         ),
         encoding="utf-8",
@@ -2916,17 +2919,16 @@ def evaluate_task_behavior(
         contract.source_module: ModuleNames.of(source_root),
         contract.wrapper_module: ModuleNames.of(wrapper_root_module),
     }
-    symbolic_bindings = derive_symbolic_constant_bindings(
-        contract,
-        source_module=source_root,
-        candidate_module=wrapper_root_module,
-        source_texts=[
-            path.read_text(encoding="utf-8") for path, _ in module_files
-        ],
-        candidate_texts=[
-            path.read_text(encoding="utf-8") for path, _ in wrapper_modules
-        ],
-    )
+    collision = False
+    try:
+        symbolic_bindings = derive_symbolic_constant_bindings(
+            contract,
+            source_module=source_root,
+            candidate_module=wrapper_root_module,
+        )
+    except _LabelCollision:
+        symbolic_bindings = {}
+        collision = True
     if symbolic_bindings:
         contract = ObservableBehaviorContract.model_validate(
             {
@@ -2944,14 +2946,12 @@ def evaluate_task_behavior(
             "BehaviorUpstreamToWrapper",
             contract.source_module,
             contract.wrapper_module,
-            contract.source_state_constraint,
         ),
         (
             "candidate_behavior_in_source",
             "BehaviorWrapperToUpstream",
             contract.wrapper_module,
             contract.source_module,
-            contract.wrapper_state_constraint,
         ),
     )
     checks: dict[str, dict[str, Any]] = {}
@@ -2983,7 +2983,15 @@ def evaluate_task_behavior(
                 f"source module is not present in imported files: {source_filename}"
             )
 
-        if auxiliary_projection:
+        if collision and graph_sink is None:
+            # Binding would undo a real collapse of two observable labels.
+            for direction, *_ in directions:
+                checks[direction] = {
+                    "verdict": "candidate_fault",
+                    "reason": "duplicate_symbolic_label",
+                    "passed": False,
+                }
+        elif auxiliary_projection:
             source_graph, source_graph_result = _extract_full_graph(
                 states_only=graph_sink is not None,
                 toolchain=toolchain,
@@ -2993,7 +3001,6 @@ def evaluate_task_behavior(
                 state_variables=source_variables,
                 contract=contract,
                 finite_config=finite_config,
-                state_constraint=contract.source_state_constraint,
                 timeout_seconds=timeout_seconds,
                 workers=workers,
                 module_names=module_names,
@@ -3014,7 +3021,6 @@ def evaluate_task_behavior(
                 state_variables=wrapper_variables,
                 contract=contract,
                 finite_config=finite_config,
-                state_constraint=contract.wrapper_state_constraint,
                 timeout_seconds=timeout_seconds,
                 workers=workers,
                 module_names=module_names,
@@ -3064,7 +3070,7 @@ def evaluate_task_behavior(
                     check["verdict"] = "resource_limit"
                 checks[check_name] = check
         else:
-            for check_name, wrapper_name, source, target, constraint in directions:
+            for check_name, wrapper_name, source, target in directions:
                 wrapper_file = work / f"{wrapper_name}.tla"
                 wrapper_file.write_text(
                     render_refinement_wrapper(
@@ -3072,7 +3078,6 @@ def evaluate_task_behavior(
                         source_module=source,
                         target_module=target,
                         contract=contract,
-                        source_state_constraint=constraint,
                         module_names=module_names,
                     ),
                     encoding="utf-8",
@@ -3081,9 +3086,7 @@ def evaluate_task_behavior(
                 (work / cfg_name).write_text(
                     render_behavior_config(
                         finite_config,
-                        state_constraint=(
-                            contract.shared_scope_state_constraint or constraint
-                        ),
+                        state_constraint=contract.behavior_state_constraint,
                         nullary_operator_overrides=(
                             contract.nullary_operator_overrides
                         ),
@@ -3197,7 +3200,6 @@ def evaluate_task_behavior(
                     contract=contract.model_copy(
                         update={"symbolic_constant_bindings": {}}
                     ),
-                    state_constraint=contract.wrapper_state_constraint,
                 )
             candidate_verdict = {
                 "specification_fault": "candidate_fault",
@@ -3209,7 +3211,6 @@ def evaluate_task_behavior(
                     protocol_module=contract.source_module,
                     state_variables=source_variables,
                     contract=contract,
-                    state_constraint=contract.source_state_constraint,
                 )
             for check in unresolved:
                 check["attribution"] = {

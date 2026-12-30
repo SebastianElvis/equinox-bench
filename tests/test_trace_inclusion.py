@@ -178,3 +178,47 @@ def test_trace_inclusion_caps_total_dominated_replacements() -> None:
     assert result["explored_product_states"] == 7
     assert result["active_product_states"] < 7
     assert result["pruned_product_states"] == 1
+
+
+def test_structured_observations_compare_by_value() -> None:
+    def included(left: str, right: str) -> bool:
+        def graph(value: str) -> RawGraph:
+            return RawGraph({"s": {"x": value}}, ("s",), ())
+
+        result = observable_trace_inclusion(
+            graph(left), graph(right), ["x"], allow_stuttering=True
+        )
+        return result["included"]
+
+    left = '[a |-> {1, 2}, b |-> (r1 :> <<1, 2>> @@ r2 :> "a,b")]'
+    right = '[b |-> (r2 :> "a,b" @@ r1 :> <<1, 2>>),\n a |-> {2, 1}]'
+    assert included(left, right) and included(right, left)
+    assert not included(left, right.replace("<<1, 2>>", "<<2, 1>>"))
+    assert not included(left, right.replace('"a,b"', '"a, b"'))
+    assert not included('"r1"', 'r1')
+    assert not included('[a |-> 1, b |-> 2]', '[b |-> 1, a |-> 2]')
+    assert included(" {2, 0, 1} ", "0..2")
+    assert included("{ }", "1..0")
+    assert included("[a |-> -2..0]", "[a |-> {-1, 0, -2}]")
+    assert not included("{0, 2}", "0..2")
+    assert not included("1..2000000000", "1..2000000001")
+    assert not included("[a |-> 1]", "(a :> 1)")
+    assert included('<<1, 2>>', '(2 :> 2 @@ 1 :> 1)')
+    assert included('[a |-> 1]', '("a" :> 1)')
+    assert included(r'[a |-> "x\", ]", b |-> {}]', r'[b |-> {}, a |-> "x\", ]"]')
+    assert not included("{1, 2}", "{1, 2} trailing")
+    assert not included("[a |-> 1, a |-> 2]", "[a |-> 2]")
+
+
+def test_reordered_record_is_a_stuttering_step_only_when_allowed() -> None:
+    before = {"x": "[a |-> 1, b |-> 2]"}
+    after = {"x": "[b |-> 2, a |-> 1]"}
+    source = RawGraph(
+        {"s": before, "t": after}, ("s",), (RawEdge("s", "t", "Reorder"),)
+    )
+    target = RawGraph({"u": before}, ("u",), ())
+    for stutter in (True, False):
+        result = observable_trace_inclusion(
+            source, target, ["x"], allow_stuttering=stutter
+        )
+        assert result["included"] is stutter

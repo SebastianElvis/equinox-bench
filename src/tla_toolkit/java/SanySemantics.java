@@ -29,6 +29,7 @@ import tla2sany.semantic.OpDefNode;
 import tla2sany.semantic.ExprOrOpArgNode;
 import tla2sany.semantic.OpApplNode;
 import tla2sany.semantic.SemanticNode;
+import tla2sany.semantic.StringNode;
 import tla2sany.semantic.SymbolNode;
 import tla2sany.semantic.ThmOrAssumpDefNode;
 import util.SimpleFilenameToStream;
@@ -183,6 +184,11 @@ public final class SanySemantics {
                 + (origin == null ? "null" : quote(origin.getName().toString()))
         );
         if (node.getBody() != null) {
+            SemanticNode body = unwrap(node.getBody());
+            if (node.getArity() == 0 && body instanceof StringNode) {
+                String literal = ((StringNode) body).getRep().toString();
+                fields.add(quote("string_value") + ":" + quote(literal));
+            }
             fields.add(
                 quote("body") + ":" + quote(node.getBody().toString().trim())
             );

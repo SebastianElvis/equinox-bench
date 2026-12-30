@@ -289,7 +289,11 @@ def _behavior_check(
         passed=verdict == "pass",
         verdict=verdict,
         checks_run=1,
-        summary=_BEHAVIOR_SUMMARIES.get(raw, _BEHAVIOR_SUMMARIES[verdict]),
+        summary=(
+            "The candidate gives distinct state labels the same value."
+            if isinstance(record, dict) and record.get("reason") == "duplicate_symbolic_label"
+            else _BEHAVIOR_SUMMARIES.get(raw, _BEHAVIOR_SUMMARIES[verdict])
+        ),
         diagnostics=record if isinstance(record, dict) else {},
     )
 

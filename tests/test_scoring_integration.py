@@ -613,6 +613,73 @@ def test_fault_from_the_label_binding_stays_an_infrastructure_error(
     _assert_candidate_fault(score_task(task, faulty, _toolchain()))
 
 
+@pytest.mark.parametrize("auxiliary", [False, True])
+@pytest.mark.parametrize("empty_constraint", [False, True])
+def test_candidate_constraint_cannot_hide_extra_behavior(
+    tmp_path: Path, auxiliary: bool, empty_constraint: bool
+) -> None:
+    """The candidate can announce termination while a node is still active."""
+    task = ROOT / "dataset/tasks/asynchronous-termination-abstraction"
+    if auxiliary:
+        # Keep the full-graph control small while exercising the same predicate.
+        task = shutil.copytree(task, tmp_path / task.name)
+        (task / "hidden-eval-data/behavior.cfg").write_text(
+            "CONSTANT N = 1\n", encoding="utf-8"
+        )
+    source = task / "upstream/specifications/ewd998/AsyncTerminationDetection.tla"
+    candidate = rewrite_source_as_candidate(
+        source.read_text(encoding="utf-8"), load_behavior_contract(task)
+    )
+    assert "\nNext ==" in candidate and "O10 == StateConstraint" in candidate
+    candidate = candidate.replace(
+        "\nNext ==", "\nNext ==\n  \\/ (V3' = TRUE /\\ UNCHANGED <<V1, V2>>)", 1
+    )
+    if empty_constraint:
+        candidate, count = re.subn(r"(?m)^O10 ==.*$", "O10 == V1 # V1", candidate)
+        assert count == 1
+    if auxiliary:
+        candidate = _with_auxiliary_state(candidate)
+    submission = tmp_path / "early-termination"
+    submission.mkdir()
+    (submission / "Solution.tla").write_text(candidate, encoding="utf-8")
+    # G2/G3 use a finite run independent of the candidate's O10.
+    (submission / "Solution.cfg").write_text(
+        "INIT Init\nNEXT Next\nCONSTANT N = 1\nCONSTRAINT StateConstraint\nCHECK_DEADLOCK FALSE\n",
+        encoding="utf-8",
+    )
+    (submission / "submission.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "entry_module": "Solution",
+                "configurations": ["Solution.cfg"],
+                "auxiliary_files": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    verdicts = _verdicts(score_task(task, submission, _toolchain()))
+    assert verdicts == {
+        c.value: "fail" if c == Check.EXTRA_BEHAVIOR else "pass" for c in Check
+    }
+
+
+def _with_auxiliary_state(candidate: str) -> str:
+    """Keep all visible steps and force comparison through graph projection."""
+    markers = ("\nVARIABLES", "\nInit ==", "\nNext ==", "\nSpec ==")
+    assert all(key in candidate for key in markers)
+    return (
+        candidate.replace("\nVARIABLES", "\nVARIABLE Aux\nVARIABLES", 1)
+        .replace("\nInit ==", "\nBaseInit ==", 1)
+        .replace("\nNext ==", "\nBaseNext ==", 1)
+        .replace(
+            "\nSpec ==",
+            "\nInit == BaseInit /\\ Aux = 0\nNext == BaseNext /\\ UNCHANGED Aux\n\nSpec ==",
+            1,
+        )
+    )
+
+
 ARMONIK = ROOT / "dataset/tasks/armonik-object-processing-1"
 RENAMED_LABELS = (
     ROOT / "tests/fixtures/submissions/armonik-object-processing-1-renamed-labels"
@@ -630,6 +697,28 @@ def test_interface_named_state_labels_compare_by_name() -> None:
     result = score_task(ARMONIK, RENAMED_LABELS, _toolchain())
 
     assert _verdicts(result) == {check.value: "pass" for check in Check}
+
+
+@pytest.mark.parametrize("collision", [False, True])
+def test_symbolic_labels_ignore_comments_but_preserve_distinctions(
+    tmp_path: Path, collision: bool
+) -> None:
+    submission = tmp_path / "labels"
+    shutil.copytree(RENAMED_LABELS, submission)
+    module = submission / "Solution.tla"
+    text = module.read_text(encoding="utf-8")
+    if collision:
+        # O9 and O11 represent distinct lifecycle states.
+        assert 'O9 == "finalized"' in text and 'O11 == "registered"' in text
+        text = text.replace('O11 == "registered"', 'O11 == "finalized"')
+    else:
+        text, count = re.subn(r'(?m)^(O\d+ == "[^"]+")$', r'\1 (* label *)', text)
+        assert count == 6
+    module.write_text(text, encoding="utf-8")
+    verdicts = _verdicts(score_task(ARMONIK, submission, _toolchain()))
+    for check in Check:
+        reject = collision and check in {Check.REQUIRED_BEHAVIOR, Check.EXTRA_BEHAVIOR}
+        assert verdicts[check.value] == ("fail" if reject else "pass"), verdicts
 
 
 def test_symbolic_label_binding_keeps_a_behaviour_difference(
@@ -746,7 +835,10 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     assert result.passed
 
 
-def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> None:
+@pytest.mark.parametrize("auxiliary", [False, True])
+def test_public_json_dependency_reaches_every_score_check(
+    tmp_path: Path, auxiliary: bool
+) -> None:
     """The evaluator uses the same public dependency that generation used."""
 
     task_root = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
@@ -757,10 +849,10 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
     contract = load_behavior_contract(task_root)
     submission = tmp_path / "reference-with-public-json"
     submission.mkdir()
-    (submission / "Solution.tla").write_text(
-        rewrite_source_as_candidate(source_text, contract),
-        encoding="utf-8",
-    )
+    candidate = rewrite_source_as_candidate(source_text, contract)
+    if auxiliary:
+        candidate = _with_auxiliary_state(candidate)
+    (submission / "Solution.tla").write_text(candidate, encoding="utf-8")
     (submission / "Solution.cfg").write_text(
         "INIT Init\nNEXT Next\n\n"
         + (task_root / "task-input/configurations/small.cfg").read_text(

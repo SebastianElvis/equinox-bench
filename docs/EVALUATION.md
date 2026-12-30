@@ -80,6 +80,14 @@ score.
    configuration, inside the budget, and terminates normally.
 3. Vacuity check: the candidate reaches more than one distinct state.
 
+Gates 2 and 3 run the submitted configuration and check that it executes
+and reaches more than one distinct state. Gates 4 and 5 independently use
+the evaluator's finite configuration. Both directions take their search
+constraint from the shared scope module when present, otherwise from the
+pinned source applied to the observable state. The public constraint named
+by the adapter remains available for the submitted run. Its definition
+cannot narrow either behavior search, including after auxiliary projection.
+
 Gates 4 and 5 are the two directions of the equivalence check. The evaluator
 applies both of them to every scored submission, so neither result depends on
 the other one.
@@ -91,17 +99,18 @@ the other one.
 
 The two directions cover visible safety properties at the declared scope.
 
-Gates 4 and 5 compare the observable variables by value. A prompt can name a
-state label only through an interface alias, such as `O12`, and leave its
-spelling open. When the source defines that alias as one string literal, both
-comparisons bind the candidate's definition of the alias to the source
-literal. The binding applies only when the candidate also defines the alias as
-one string literal, and that literal is not another source label. A candidate
-that gives the alias another meaning keeps its own definition, and two aliases
-that only swap names keep their definitions. The binding covers only a single string
-literal, so a number, a set, or an expression stays the candidate's own
-definition. The behavior record lists every binding in
-`contract.symbolic_constant_bindings`.
+Gates 4 and 5 compare observable variables by value. For an interface alias
+such as `O12`, SANY must resolve both definitions to nullary string literals
+before the evaluator binds a renamed label to the source spelling. Comments
+and line breaks do not affect the binding. A candidate that merges distinct
+source labels fails both behavior gates. An expression, a non-string value,
+or a literal that already names another source label keeps its own meaning.
+The behavior record lists the bindings in `contract.symbolic_constant_bindings`.
+
+For candidates with auxiliary state, both directions compare projected
+traces. Record fields, finite function entries and set elements can appear
+in any order. Tuple positions and the contents of strings remain significant.
+The comparison keeps an unrecognized TLC rendering opaque.
 
 #### Operators that depend on the model checker
 

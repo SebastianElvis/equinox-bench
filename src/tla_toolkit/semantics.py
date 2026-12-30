@@ -62,6 +62,8 @@ class Definition:
     #: False when part of the relation is an unnamed inline action, which no
     #: interface can declare and no coverage report can count.
     leaf_actions_complete: bool = True
+    #: Decoded value only for a nullary definition whose body is a string literal.
+    string_value: str | None = None
 
 
 @dataclass(frozen=True)
@@ -182,6 +184,7 @@ def read_module(
                 module=item.get("module"),
                 line=int(item.get("line", -1)),
                 body=item.get("body"),
+                string_value=item.get("string_value"),
                 level=item.get("level"),
                 leaf_actions=tuple(item.get("leaf_actions", ())),
                 leaf_actions_complete=bool(
