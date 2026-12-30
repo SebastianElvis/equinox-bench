@@ -32,7 +32,7 @@ from tla_agent_bench.tla.behavior import (
 )
 from tla_dataset_curator.cli import _parser
 from tla_agent_bench.models import ProcessResult
-from tla_toolkit.semantics import Definition, Module, SemanticsUnavailable
+from tla_toolkit.semantics import Definition, Module, SemanticsUnavailable, read_module
 
 
 def _contract() -> ObservableBehaviorContract:
@@ -2062,53 +2062,42 @@ def _symbol_contract() -> ObservableBehaviorContract:
     )
 
 
-def _nullary(*names: str) -> tuple[Definition, ...]:
+def _nullary(**values: str | None) -> tuple[Definition, ...]:
     return tuple(
         Definition(
-            name=name, arity=0, parameters=(), local=False, module="M", line=1
+            name=name,
+            arity=0,
+            parameters=(),
+            local=False,
+            module="M",
+            line=1,
+            string_value=value,
         )
-        for name in names
+        for name, value in values.items()
     )
 
 
 def test_symbolic_bindings_take_only_single_string_literals() -> None:
-    """Only an alias-named string label takes the source value.
-
-    A number, a set, or a name that two modules define stays the candidate's
-    own definition, so the binding cannot hide a protocol difference.
-    """
-
+    """Numbers, sets and names with multiple definitions are not labels."""
     bindings = derive_symbolic_constant_bindings(
         _symbol_contract(),
         source_module=Module(
             name="Protocol",
-            definitions=_nullary("UNKNOWN", "Quorum", "States", "TWICE"),
+            definitions=(
+                *_nullary(UNKNOWN="UNKNOWN", Quorum=None, States=None, TWICE="a"),
+                *_nullary(TWICE="b"),
+            ),
         ),
         candidate_module=Module(
-            name="Solution", definitions=_nullary("O1", "O2", "O3", "O4")
+            name="Solution",
+            definitions=_nullary(O1="unknown", O2="two", O3=None, O4="a"),
         ),
-        source_texts=[
-            'UNKNOWN == "UNKNOWN"   \\* not yet known\n'
-            "Quorum == 2\n"
-            "States == {UNKNOWN}\n"
-            'TWICE == "a"\n',
-            'TWICE == "b"\n',
-        ],
-        candidate_texts=[
-            'O1 == "unknown"\nO2 == "two"\nO3 == {O1}\nO4 == "a"\n'
-        ],
     )
-
     assert bindings == {"O1": '"UNKNOWN"'}
 
 
 def test_symbolic_bindings_keep_a_candidate_meaning() -> None:
-    """A candidate keeps an alias that it does not define as a new label.
-
-    An alias that the candidate uses for another expression, or whose literal
-    is another source label, keeps the candidate definition.
-    """
-
+    """Swapped labels and nonliteral expressions keep their definitions."""
     contract = ObservableBehaviorContract(
         source_module="Protocol",
         variables=["state"],
@@ -2117,28 +2106,48 @@ def test_symbolic_bindings_keep_a_candidate_meaning() -> None:
     bindings = derive_symbolic_constant_bindings(
         contract,
         source_module=Module(
-            name="Protocol", definitions=_nullary("WHITE", "BLACK", "NONE")
+            name="Protocol", definitions=_nullary(WHITE="white", BLACK="black", NONE="none")
         ),
         candidate_module=Module(
-            name="Solution", definitions=_nullary("O1", "O2", "O3")
+            name="Solution", definitions=_nullary(O1="black", O2="white", O3=None)
         ),
-        source_texts=['WHITE == "white"\nBLACK == "black"\nNONE == "none"\n'],
-        candidate_texts=['O1 == "black"\nO2 == "white"\nO3 == <<state>>\n'],
     )
-
     assert bindings == {}
 
 
 def test_symbolic_bindings_skip_an_undefined_candidate_alias() -> None:
     bindings = derive_symbolic_constant_bindings(
         _symbol_contract(),
-        source_module=Module(name="Protocol", definitions=_nullary("UNKNOWN")),
+        source_module=Module(name="Protocol", definitions=_nullary(UNKNOWN="UNKNOWN")),
         candidate_module=Module(name="Solution"),
-        source_texts=['UNKNOWN == "UNKNOWN"\n'],
-        candidate_texts=[],
     )
-
     assert bindings == {}
+
+
+def test_sany_preserves_escaped_label_values(tmp_path: Path) -> None:
+    source = _write_module(
+        tmp_path / "Protocol.tla", "Protocol", r'UNKNOWN == "a\"b\\c"'
+    )
+    renamed = _write_module(
+        tmp_path / "Solution.tla", "Solution", 'O1 ==\n    ("other") (* label *)'
+    )
+    bindings = derive_symbolic_constant_bindings(
+        _symbol_contract(),
+        source_module=read_module(source).root_module(),
+        candidate_module=read_module(renamed).root_module(),
+    )
+    assert bindings == {"O1": r'"a\"b\\c"'}
+
+
+def test_label_collision_includes_an_unchanged_label() -> None:
+    with pytest.raises(ValueError, match="distinct source labels"):
+        derive_symbolic_constant_bindings(
+            _symbol_contract(),
+            source_module=Module(
+                name="Protocol", definitions=_nullary(UNKNOWN="a", TWICE="b")
+            ),
+            candidate_module=Module(name="Solution", definitions=_nullary(O1="a", O4="a")),
+        )
 
 
 def test_symbolic_bindings_override_only_the_defining_module() -> None:

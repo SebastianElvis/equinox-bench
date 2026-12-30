@@ -1,20 +1,25 @@
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Callable, Hashable
+from functools import lru_cache
 from typing import Any
 
+from .tlc_values import value_key
 from .trace_basis import RawEdge, RawGraph
 
 
 def _observable_tuple(
-    state: dict[str, str], variables: list[str]
-) -> tuple[str, ...]:
+    state: dict[str, str],
+    variables: list[str],
+    key: Callable[[str], Hashable],
+) -> tuple[Hashable, ...]:
     missing = [name for name in variables if name not in state]
     if missing:
         raise ValueError(
             "TLC state omits observable variables: " + ", ".join(missing)
         )
-    return tuple(state[name] for name in variables)
+    return tuple(key(state[name]) for name in variables)
 
 
 def observable_trace_inclusion(
@@ -38,12 +43,14 @@ def observable_trace_inclusion(
         raise ValueError("observable variables must be nonempty and unique")
     if max_product_states < 1:
         raise ValueError("max_product_states must be positive")
+    # Share repeated values within this comparison, never across submissions.
+    key = lru_cache(maxsize=4096)(value_key)
     source_projection = {
-        state_id: _observable_tuple(state, variables)
+        state_id: _observable_tuple(state, variables, key)
         for state_id, state in source.states.items()
     }
     target_projection = {
-        state_id: _observable_tuple(state, variables)
+        state_id: _observable_tuple(state, variables, key)
         for state_id, state in target.states.items()
     }
     source_outgoing: dict[str, list[RawEdge]] = {

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import tempfile
 import yaml
+from collections import Counter
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path, PurePosixPath
@@ -146,80 +148,59 @@ def _symbolic_constant_binding(alias: str) -> str:
     return f"{_SYMBOLIC_CONSTANT_BINDING_PREFIX}{alias}"
 
 
+class _LabelCollision(ValueError):
+    """A candidate merged two distinct interface labels."""
+
+
+def _string_literals(module: Module) -> dict[str, str]:
+    """Return unambiguous, visible literal definitions resolved by SANY."""
+    counts = Counter(item.name for item in module.definitions)
+    return {
+        item.name: item.string_value
+        for item in module.definitions
+        if counts[item.name] == 1
+        and not item.local
+        and item.arity == 0
+        and item.string_value is not None
+    }
+
+
 def derive_symbolic_constant_bindings(
     contract: "ObservableBehaviorContract",
     *,
     source_module: Module,
     candidate_module: Module,
-    source_texts: Sequence[str],
-    candidate_texts: Sequence[str],
 ) -> dict[str, str]:
-    """Return the interface-named string constants that the candidate defines.
+    """Bind renamed labels only when the mapping preserves distinctions.
 
-    A prompt names a state label through an alias such as ``O12`` and does not
-    state its spelling. The source defines that label as one string literal.
-    The candidate must define the alias, but its spelling is not protocol
-    content, so the comparison gives the alias the source value.
-
-    The reader binds a name only when SANY resolves a nullary source definition
-    and exactly one pinned module text defines it as one string literal. A
-    number, a set, or an expression stays the candidate's own definition, so
-    the binding cannot hide a protocol difference.
-
-    The candidate must also define the alias as one string literal, so the
-    alias is a label in both specifications. A candidate that gives the alias
-    another meaning keeps its own definition. A candidate literal that equals
-    another source label also keeps its definition, because the two aliases
-    may only have swapped names.
+    An alias can spell a label differently, but it cannot give two distinct
+    source labels the same value. Check that before skipping unchanged or
+    swapped labels. Expressions and non-string definitions stay untouched.
     """
-
-    source_nullary = {
-        definition.name
-        for definition in source_module.definitions
-        if definition.arity == 0
-    }
-    candidate_nullary = {
-        definition.name
-        for definition in candidate_module.definitions
-        if definition.arity == 0
-    }
+    source = _string_literals(source_module)
+    candidate = _string_literals(candidate_module)
     occupied = {
         *contract.nullary_operator_overrides,
         *contract.module_scoped_operator_overrides,
         *contract.exported_operator_substitutions,
         *contract.config_model_values,
     }
-
-    def literal_definitions(name: str, texts: Sequence[str]) -> list[str]:
-        pattern = re.compile(
-            rf"^[ \t]*{re.escape(name)}[ \t]*==[ \t]*"
-            rf"({_STRING_LITERAL.pattern})[ \t]*(?:\\\*.*)?$",
-            re.MULTILINE,
-        )
-        return [match.group(1) for text in texts for match in pattern.finditer(text)]
-
-    source_values: dict[str, str] = {}
-    for source_name, alias in sorted(contract.source_operators.items()):
-        values = literal_definitions(source_name, source_texts)
-        if len(values) == 1:
-            source_values[alias] = values[0]
-    labels = set(source_values.values())
+    labels = {
+        alias: source[name]
+        for name, alias in contract.source_operators.items()
+        if name in source
+    }
+    source_values = set(labels.values())
+    seen: dict[str, str] = {}
     bindings: dict[str, str] = {}
-    for source_name, alias in sorted(contract.source_operators.items()):
-        if (
-            source_name not in source_nullary
-            or alias not in candidate_nullary
-            or alias in occupied
-        ):
+    for alias, original in sorted(labels.items()):
+        if alias not in candidate or alias in occupied:
             continue
-        candidate_values = literal_definitions(alias, candidate_texts)
-        if (
-            alias in source_values
-            and len(candidate_values) == 1
-            and candidate_values[0] != source_values[alias]
-            and candidate_values[0] not in labels
-        ):
-            bindings[alias] = source_values[alias]
+        value = candidate[alias]
+        if seen.setdefault(value, original) != original:
+            raise _LabelCollision("distinct source labels share a candidate value")
+        if value not in source_values:
+            bindings[alias] = json.dumps(original, ensure_ascii=False)
     return bindings
 
 
@@ -2938,17 +2919,16 @@ def evaluate_task_behavior(
         contract.source_module: ModuleNames.of(source_root),
         contract.wrapper_module: ModuleNames.of(wrapper_root_module),
     }
-    symbolic_bindings = derive_symbolic_constant_bindings(
-        contract,
-        source_module=source_root,
-        candidate_module=wrapper_root_module,
-        source_texts=[
-            path.read_text(encoding="utf-8") for path, _ in module_files
-        ],
-        candidate_texts=[
-            path.read_text(encoding="utf-8") for path, _ in wrapper_modules
-        ],
-    )
+    collision = False
+    try:
+        symbolic_bindings = derive_symbolic_constant_bindings(
+            contract,
+            source_module=source_root,
+            candidate_module=wrapper_root_module,
+        )
+    except _LabelCollision:
+        symbolic_bindings = {}
+        collision = True
     if symbolic_bindings:
         contract = ObservableBehaviorContract.model_validate(
             {
@@ -3003,7 +2983,15 @@ def evaluate_task_behavior(
                 f"source module is not present in imported files: {source_filename}"
             )
 
-        if auxiliary_projection:
+        if collision and graph_sink is None:
+            # Binding would undo a real collapse of two observable labels.
+            for direction, *_ in directions:
+                checks[direction] = {
+                    "verdict": "candidate_fault",
+                    "reason": "duplicate_symbolic_label",
+                    "passed": False,
+                }
+        elif auxiliary_projection:
             source_graph, source_graph_result = _extract_full_graph(
                 states_only=graph_sink is not None,
                 toolchain=toolchain,

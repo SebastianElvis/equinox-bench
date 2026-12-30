@@ -699,6 +699,28 @@ def test_interface_named_state_labels_compare_by_name() -> None:
     assert _verdicts(result) == {check.value: "pass" for check in Check}
 
 
+@pytest.mark.parametrize("collision", [False, True])
+def test_symbolic_labels_ignore_comments_but_preserve_distinctions(
+    tmp_path: Path, collision: bool
+) -> None:
+    submission = tmp_path / "labels"
+    shutil.copytree(RENAMED_LABELS, submission)
+    module = submission / "Solution.tla"
+    text = module.read_text(encoding="utf-8")
+    if collision:
+        # O9 and O11 represent distinct lifecycle states.
+        assert 'O9 == "finalized"' in text and 'O11 == "registered"' in text
+        text = text.replace('O11 == "registered"', 'O11 == "finalized"')
+    else:
+        text, count = re.subn(r'(?m)^(O\d+ == "[^"]+")$', r'\1 (* label *)', text)
+        assert count == 6
+    module.write_text(text, encoding="utf-8")
+    verdicts = _verdicts(score_task(ARMONIK, submission, _toolchain()))
+    for check in Check:
+        reject = collision and check in {Check.REQUIRED_BEHAVIOR, Check.EXTRA_BEHAVIOR}
+        assert verdicts[check.value] == ("fail" if reject else "pass"), verdicts
+
+
 def test_symbolic_label_binding_keeps_a_behaviour_difference(
     tmp_path: Path,
 ) -> None:
@@ -813,7 +835,10 @@ def test_committed_interface_task_reaches_every_check(tmp_path: Path) -> None:
     assert result.passed
 
 
-def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> None:
+@pytest.mark.parametrize("auxiliary", [False, True])
+def test_public_json_dependency_reaches_every_score_check(
+    tmp_path: Path, auxiliary: bool
+) -> None:
     """The evaluator uses the same public dependency that generation used."""
 
     task_root = ROOT / "dataset/tasks/alexander-dual-writes-vector-clock"
@@ -824,10 +849,10 @@ def test_public_json_dependency_reaches_every_score_check(tmp_path: Path) -> Non
     contract = load_behavior_contract(task_root)
     submission = tmp_path / "reference-with-public-json"
     submission.mkdir()
-    (submission / "Solution.tla").write_text(
-        rewrite_source_as_candidate(source_text, contract),
-        encoding="utf-8",
-    )
+    candidate = rewrite_source_as_candidate(source_text, contract)
+    if auxiliary:
+        candidate = _with_auxiliary_state(candidate)
+    (submission / "Solution.tla").write_text(candidate, encoding="utf-8")
     (submission / "Solution.cfg").write_text(
         "INIT Init\nNEXT Next\n\n"
         + (task_root / "task-input/configurations/small.cfg").read_text(
