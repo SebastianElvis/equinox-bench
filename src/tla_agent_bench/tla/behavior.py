@@ -1007,6 +1007,13 @@ class ObservableBehaviorContract(StrictModel):
             )
         return self
 
+    @property
+    def behavior_state_constraint(self) -> str | None:
+        """Only evaluator-owned definitions can bound either search direction."""
+        constraint = self.shared_scope_state_constraint or self.source_state_constraint
+        if constraint is None and self.wrapper_state_constraint is not None:
+            raise ValueError("candidate constraint has no evaluator-owned scope")
+        return constraint
 
     def source_variable_names(self) -> list[StateIdentifier]:
         """Return the source names behind the public candidate aliases."""
@@ -2072,7 +2079,6 @@ def render_refinement_wrapper(
     source_module: str,
     target_module: str,
     contract: ObservableBehaviorContract,
-    source_state_constraint: str | None = None,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     """Generate an exhaustive source-to-target action-inclusion checker."""
@@ -2245,8 +2251,13 @@ def render_refinement_wrapper(
             f"BehaviorStateConstraint == "
             f"{contract.shared_scope_state_constraint}\n"
         )
-    elif source_state_constraint is not None:
-        constraint = f"\nBehaviorStateConstraint == Source!{source_state_constraint}\n"
+    elif contract.source_state_constraint is not None:
+        # Source and Target name the direction of inclusion. In G5 the
+        # pinned specification is Target, while Source is the submission.
+        pinned = "Source" if source_module == contract.source_module else "Target"
+        constraint = (
+            f"\nBehaviorStateConstraint == {pinned}!{contract.source_state_constraint}\n"
+        )
     symmetry_name = _symmetry_operator(contract, source_module)
     symmetry = (
         f"\nBehaviorSymmetry == Source!{symmetry_name}\n"
@@ -2351,7 +2362,6 @@ def render_graph_wrapper(
     protocol_module: str,
     state_variables: Sequence[str],
     contract: ObservableBehaviorContract,
-    state_constraint: str | None,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
     """Render one full-state graph wrapper for observable trace comparison."""
@@ -2438,8 +2448,19 @@ def render_graph_wrapper(
             + f"\n\nBehaviorStateConstraint == "
             f"{contract.shared_scope_state_constraint}\n"
         )
-    elif state_constraint is not None:
-        constraint = f"\nBehaviorStateConstraint == Model!{state_constraint}\n"
+    elif contract.source_state_constraint is not None:
+        pinned = "Model"
+        if protocol_module == contract.wrapper_module:
+            # Evaluate the pinned predicate on the same observable variables.
+            # The candidate's private variables stay local to Model.
+            pinned = "Source"
+            scope = _instance(
+                pinned, contract.source_module, contract, module_names=module_names
+            )
+            constraint = f"\n{scope}\n"
+        constraint += (
+            f"\nBehaviorStateConstraint == {pinned}!{contract.source_state_constraint}\n"
+        )
     symmetry_name = _symmetry_operator(contract, protocol_module)
     symmetry = (
         f"\nBehaviorSymmetry == Model!{symmetry_name}\n"
@@ -2468,20 +2489,24 @@ def render_graph_config(
     *,
     contract: ObservableBehaviorContract,
     protocol_module: str,
-    state_constraint: str | None,
     module_names: Mapping[str, ModuleNames] | None = None,
 ) -> str:
+    modules = (protocol_module,)
+    if (
+        protocol_module == contract.wrapper_module
+        and contract.shared_scope_module is None
+        and contract.source_state_constraint is not None
+    ):
+        modules = (protocol_module, contract.source_module)
     base = render_behavior_config(
         finite_config,
-        state_constraint=(
-            contract.shared_scope_state_constraint or state_constraint
-        ),
+        state_constraint=contract.behavior_state_constraint,
         nullary_operator_overrides=contract.nullary_operator_overrides,
         module_scoped_operator_overrides=contract.module_scoped_operator_overrides,
         config_model_values=contract.config_model_values,
         declared_constants=contract.constants,
         parameterized_constant_arities=contract.parameterized_constant_arities,
-        instantiated_modules=(protocol_module,),
+        instantiated_modules=modules,
         exported_operator_substitutions=contract.exported_operator_substitutions,
         exported_operator_reference_module=contract.source_module,
         exported_constant_substitutions=contract.exported_constant_substitutions,
@@ -2495,7 +2520,7 @@ def render_graph_config(
             else None
         ),
         symbolic_constant_overrides=_symbolic_constant_overrides(
-            contract, (protocol_module,), module_names
+            contract, modules, module_names
         ),
     )
     lines = base.splitlines()
@@ -2625,7 +2650,6 @@ def _extract_full_graph(
     state_variables: Sequence[str],
     contract: ObservableBehaviorContract,
     finite_config: str,
-    state_constraint: str | None,
     timeout_seconds: int,
     workers: int,
     module_names: Mapping[str, ModuleNames] | None = None,
@@ -2648,7 +2672,6 @@ def _extract_full_graph(
             protocol_module=protocol_module,
             state_variables=state_variables,
             contract=contract,
-            state_constraint=state_constraint,
             module_names=module_names,
         ),
         encoding="utf-8",
@@ -2658,7 +2681,6 @@ def _extract_full_graph(
             finite_config,
             contract=contract,
             protocol_module=protocol_module,
-            state_constraint=state_constraint,
             module_names=module_names,
         ),
         encoding="utf-8",
@@ -2944,14 +2966,12 @@ def evaluate_task_behavior(
             "BehaviorUpstreamToWrapper",
             contract.source_module,
             contract.wrapper_module,
-            contract.source_state_constraint,
         ),
         (
             "candidate_behavior_in_source",
             "BehaviorWrapperToUpstream",
             contract.wrapper_module,
             contract.source_module,
-            contract.wrapper_state_constraint,
         ),
     )
     checks: dict[str, dict[str, Any]] = {}
@@ -2993,7 +3013,6 @@ def evaluate_task_behavior(
                 state_variables=source_variables,
                 contract=contract,
                 finite_config=finite_config,
-                state_constraint=contract.source_state_constraint,
                 timeout_seconds=timeout_seconds,
                 workers=workers,
                 module_names=module_names,
@@ -3014,7 +3033,6 @@ def evaluate_task_behavior(
                 state_variables=wrapper_variables,
                 contract=contract,
                 finite_config=finite_config,
-                state_constraint=contract.wrapper_state_constraint,
                 timeout_seconds=timeout_seconds,
                 workers=workers,
                 module_names=module_names,
@@ -3064,7 +3082,7 @@ def evaluate_task_behavior(
                     check["verdict"] = "resource_limit"
                 checks[check_name] = check
         else:
-            for check_name, wrapper_name, source, target, constraint in directions:
+            for check_name, wrapper_name, source, target in directions:
                 wrapper_file = work / f"{wrapper_name}.tla"
                 wrapper_file.write_text(
                     render_refinement_wrapper(
@@ -3072,7 +3090,6 @@ def evaluate_task_behavior(
                         source_module=source,
                         target_module=target,
                         contract=contract,
-                        source_state_constraint=constraint,
                         module_names=module_names,
                     ),
                     encoding="utf-8",
@@ -3081,9 +3098,7 @@ def evaluate_task_behavior(
                 (work / cfg_name).write_text(
                     render_behavior_config(
                         finite_config,
-                        state_constraint=(
-                            contract.shared_scope_state_constraint or constraint
-                        ),
+                        state_constraint=contract.behavior_state_constraint,
                         nullary_operator_overrides=(
                             contract.nullary_operator_overrides
                         ),
@@ -3197,7 +3212,6 @@ def evaluate_task_behavior(
                     contract=contract.model_copy(
                         update={"symbolic_constant_bindings": {}}
                     ),
-                    state_constraint=contract.wrapper_state_constraint,
                 )
             candidate_verdict = {
                 "specification_fault": "candidate_fault",
@@ -3209,7 +3223,6 @@ def evaluate_task_behavior(
                     protocol_module=contract.source_module,
                     state_variables=source_variables,
                     contract=contract,
-                    state_constraint=contract.source_state_constraint,
                 )
             for check in unresolved:
                 check["attribution"] = {

@@ -613,6 +613,73 @@ def test_fault_from_the_label_binding_stays_an_infrastructure_error(
     _assert_candidate_fault(score_task(task, faulty, _toolchain()))
 
 
+@pytest.mark.parametrize("auxiliary", [False, True])
+@pytest.mark.parametrize("empty_constraint", [False, True])
+def test_candidate_constraint_cannot_hide_extra_behavior(
+    tmp_path: Path, auxiliary: bool, empty_constraint: bool
+) -> None:
+    """The candidate can announce termination while a node is still active."""
+    task = ROOT / "dataset/tasks/asynchronous-termination-abstraction"
+    if auxiliary:
+        # Keep the full-graph control small while exercising the same predicate.
+        task = shutil.copytree(task, tmp_path / task.name)
+        (task / "hidden-eval-data/behavior.cfg").write_text(
+            "CONSTANT N = 1\n", encoding="utf-8"
+        )
+    source = task / "upstream/specifications/ewd998/AsyncTerminationDetection.tla"
+    candidate = rewrite_source_as_candidate(
+        source.read_text(encoding="utf-8"), load_behavior_contract(task)
+    )
+    assert "\nNext ==" in candidate and "O10 == StateConstraint" in candidate
+    candidate = candidate.replace(
+        "\nNext ==", "\nNext ==\n  \\/ (V3' = TRUE /\\ UNCHANGED <<V1, V2>>)", 1
+    )
+    if empty_constraint:
+        candidate, count = re.subn(r"(?m)^O10 ==.*$", "O10 == V1 # V1", candidate)
+        assert count == 1
+    if auxiliary:
+        candidate = _with_auxiliary_state(candidate)
+    submission = tmp_path / "early-termination"
+    submission.mkdir()
+    (submission / "Solution.tla").write_text(candidate, encoding="utf-8")
+    # G2/G3 use a finite run independent of the candidate's O10.
+    (submission / "Solution.cfg").write_text(
+        "INIT Init\nNEXT Next\nCONSTANT N = 1\nCONSTRAINT StateConstraint\nCHECK_DEADLOCK FALSE\n",
+        encoding="utf-8",
+    )
+    (submission / "submission.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "entry_module": "Solution",
+                "configurations": ["Solution.cfg"],
+                "auxiliary_files": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    verdicts = _verdicts(score_task(task, submission, _toolchain()))
+    assert verdicts == {
+        c.value: "fail" if c == Check.EXTRA_BEHAVIOR else "pass" for c in Check
+    }
+
+
+def _with_auxiliary_state(candidate: str) -> str:
+    """Keep all visible steps and force comparison through graph projection."""
+    markers = ("\nVARIABLES", "\nInit ==", "\nNext ==", "\nSpec ==")
+    assert all(key in candidate for key in markers)
+    return (
+        candidate.replace("\nVARIABLES", "\nVARIABLE Aux\nVARIABLES", 1)
+        .replace("\nInit ==", "\nBaseInit ==", 1)
+        .replace("\nNext ==", "\nBaseNext ==", 1)
+        .replace(
+            "\nSpec ==",
+            "\nInit == BaseInit /\\ Aux = 0\nNext == BaseNext /\\ UNCHANGED Aux\n\nSpec ==",
+            1,
+        )
+    )
+
+
 ARMONIK = ROOT / "dataset/tasks/armonik-object-processing-1"
 RENAMED_LABELS = (
     ROOT / "tests/fixtures/submissions/armonik-object-processing-1-renamed-labels"

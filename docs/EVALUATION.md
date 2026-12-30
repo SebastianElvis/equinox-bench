@@ -80,6 +80,14 @@ score.
    configuration, inside the budget, and terminates normally.
 3. Vacuity check: the candidate reaches more than one distinct state.
 
+Gates 2 and 3 run the submitted configuration and check that it executes
+and reaches more than one distinct state. Gates 4 and 5 independently use
+the evaluator's finite configuration. Both directions take their search
+constraint from the shared scope module when present, otherwise from the
+pinned source applied to the observable state. The public constraint named
+by the adapter remains available for the submitted run. Its definition
+cannot narrow either behavior search, including after auxiliary projection.
+
 Gates 4 and 5 are the two directions of the equivalence check. The evaluator
 applies both of them to every scored submission, so neither result depends on
 the other one.

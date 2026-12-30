@@ -396,7 +396,6 @@ def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> 
         source_module="Protocol",
         target_module="Solution",
         contract=_contract(),
-        source_state_constraint="Bounded",
     )
 
     assert "Source == INSTANCE Protocol" in wrapper
@@ -423,13 +422,11 @@ def test_graph_wrapper_binds_auxiliary_state_without_sharing_it() -> None:
         protocol_module="Solution",
         state_variables=["history", "state"],
         contract=contract,
-        state_constraint=None,
     )
     config = render_graph_config(
         "CONSTANT Node = n1\nSPECIFICATION WrapperSpec\n",
         contract=contract,
         protocol_module="Solution",
-        state_constraint=None,
     )
     assert "VARIABLES history, state" in wrapper
     assert "Model == INSTANCE Solution" in wrapper
@@ -456,7 +453,6 @@ def test_graph_wrapper_maps_source_state_to_public_aliases() -> None:
         protocol_module="Protocol",
         state_variables=["state"],
         contract=contract,
-        state_constraint=None,
     )
 
     assert "VARIABLES V1" in wrapper
@@ -513,7 +509,6 @@ def test_full_graph_extraction_forwards_the_declared_workers(
             variables=["state"],
         ),
         finite_config="",
-        state_constraint=None,
         timeout_seconds=20,
         workers=7,
     )
@@ -559,7 +554,6 @@ def test_full_graph_timeout_is_a_resource_limit(tmp_path: Path) -> None:
             variables=["state"],
         ),
         finite_config="",
-        state_constraint=None,
         timeout_seconds=20,
         workers=1,
     )
@@ -611,7 +605,6 @@ def test_full_graph_size_limit_is_a_resource_limit(
             variables=["state"],
         ),
         finite_config="",
-        state_constraint=None,
         timeout_seconds=20,
         workers=1,
     )
@@ -2167,7 +2160,6 @@ def test_symbolic_bindings_override_only_the_defining_module() -> None:
         "CONSTANTS\n  Node = {n1}\n",
         contract=contract,
         protocol_module="Solution",
-        state_constraint=None,
         module_names=module_names,
     )
 
@@ -2528,7 +2520,6 @@ def test_module_run_classifies_the_tlc_exit_status(
             variables=["state"],
         ),
         finite_config="",
-        state_constraint=None,
         timeout_seconds=1,
         workers=1,
         dump=False,

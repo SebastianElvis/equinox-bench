@@ -91,7 +91,7 @@ def test_sdp_wrapper_owns_all_checker_constants() -> None:
         ("disruptor-spmc", "Disruptor_SPMC.cfg", "O8"),
     ],
 )
-def test_disruptor_scope_uses_the_public_constraint(
+def test_disruptor_comparison_uses_pinned_constraint_in_both_graphs(
     task_id: str,
     source_config_name: str,
     public_constraint: str,
@@ -116,32 +116,47 @@ def test_disruptor_scope_uses_the_public_constraint(
         protocol_module=contract.source_module,
         state_variables=list(contract.source_variables),
         contract=contract,
-        state_constraint=contract.source_state_constraint,
     )
     candidate_graph = render_graph_wrapper(
         module_name="BehaviorWrapperGraph",
         protocol_module=contract.wrapper_module,
         state_variables=contract.variables,
         contract=contract,
-        state_constraint=contract.wrapper_state_constraint,
     )
     source_graph_config = render_graph_config(
         small_config,
         contract=contract,
         protocol_module=contract.source_module,
-        state_constraint=contract.source_state_constraint,
     )
     candidate_graph_config = render_graph_config(
         small_config,
         contract=contract,
         protocol_module=contract.wrapper_module,
-        state_constraint=contract.wrapper_state_constraint,
     )
 
     assert "BehaviorStateConstraint == Model!StateConstraint" in source_graph
-    assert f"BehaviorStateConstraint == Model!{public_constraint}" in candidate_graph
+    assert f"Source == INSTANCE {contract.source_module}" in candidate_graph
+    assert "BehaviorStateConstraint == Source!StateConstraint" in candidate_graph
+    assert f"Model!{public_constraint}" not in candidate_graph
+    reverse = render_refinement_wrapper(
+        module_name="BehaviorWrapperToUpstream",
+        source_module=contract.wrapper_module,
+        target_module=contract.source_module,
+        contract=contract,
+    )
+    assert "BehaviorStateConstraint == Target!StateConstraint" in reverse
+    assert f"Source!{public_constraint}" not in reverse
     assert source_graph_config.count("CONSTRAINT BehaviorStateConstraint") == 1
     assert candidate_graph_config.count("CONSTRAINT BehaviorStateConstraint") == 1
+
+
+def test_comparison_rejects_a_candidate_only_scope() -> None:
+    contract = load_behavior_contract(TASKS / "disruptor-mpmc")
+    contract = contract.model_copy(update={"source_state_constraint": None})
+    with pytest.raises(ValueError, match="no evaluator-owned scope"):
+        render_graph_config(
+            "", contract=contract, protocol_module=contract.wrapper_module
+        )
 
 
 def test_ewd840_scope_keeps_the_state_order() -> None:
@@ -205,26 +220,22 @@ def test_qspinlock_renderers_apply_each_symmetry_name() -> None:
         protocol_module=contract.source_module,
         state_variables=list(contract.source_variables),
         contract=contract,
-        state_constraint=None,
     )
     candidate_graph = render_graph_wrapper(
         module_name="BehaviorWrapperGraph",
         protocol_module=contract.wrapper_module,
         state_variables=contract.variables,
         contract=contract,
-        state_constraint=None,
     )
     source_graph_config = render_graph_config(
         finite_config,
         contract=contract,
         protocol_module=contract.source_module,
-        state_constraint=None,
     )
     candidate_graph_config = render_graph_config(
         finite_config,
         contract=contract,
         protocol_module=contract.wrapper_module,
-        state_constraint=None,
     )
 
     assert "BehaviorSymmetry == Model!Perms" in source_graph
